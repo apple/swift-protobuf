@@ -760,7 +760,12 @@ extension MessageStorage {
 
         var extensionSchema: ExtensionSchema?
         var messageBytes: UnsafeRawBufferPointer?
-        let success = try reader.withReaderForNextGroup(
+        // `withReaderForNextGroup` always advances the reader to wherever the closure stopped, so
+        // run it on a copy and only commit the new position once the whole group was consumed.
+        // When returning false, `reader` must still point at the start of the group so the caller
+        // can skip all of it.
+        var groupReader = reader
+        let success = try groupReader.withReaderForNextGroup(
             withFieldNumber: KnownField.messageSetItem.number
         ) { subReader in
             while subReader.hasAvailableData {
@@ -809,6 +814,7 @@ extension MessageStorage {
             // group into unknown fields.
             return false
         }
+        reader = groupReader
 
         guard let extensionSchema, let messageBytes else {
             // If we didn't get both a type ID and a message, silently drop it.
