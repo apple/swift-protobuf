@@ -134,15 +134,9 @@ public struct ProtoFileToModuleMappings {
 
         var collector = Set<String>()
 
-        for dependency in file.dependencies {
-            if let depModule = mappings[dependency.name] {
-                collector.insert(depModule)
-            }
-        }
-
         // NOTE: This api is only used by gRPC (or things like it), with
         // `import public` now re-exporting things, this likely can go away or just
-        // be reduced just the above loop, without the need for special casing the
+        // be reduced to just the direct dependencies, without special casing the
         // `import public` cases. It will come down to what should expectations
         // be for protobuf messages, enums, and extensions with repsect to something
         // that generates on top if it. i.e. - should they re-export things or
@@ -156,16 +150,10 @@ public struct ProtoFileToModuleMappings {
         //    importing the proto containing the import public statement.
         // To properly expose the types for use, it means in each file, the public imports
         // from the dependencies have to be hoisted and also imported.
-        var visited = Set<String>()
-        var toScan = file.dependencies
-        while let dep = toScan.popLast() {
-            for pubDep in dep.publicDependencies {
-                let pubDepName = pubDep.name
-                if visited.contains(pubDepName) { continue }
-                visited.insert(pubDepName)
-                toScan.append(pubDep)
-                if let pubDepModule = mappings[pubDepName] {
-                    collector.insert(pubDepModule)
+        for dependency in file.dependencies {
+            for exposedFile in dependency.publicImportClosure() {
+                if let module = mappings[exposedFile.name] {
+                    collector.insert(module)
                 }
             }
         }

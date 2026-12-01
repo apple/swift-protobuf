@@ -1085,4 +1085,113 @@ final class Test_Descriptor: XCTestCase {
         XCTAssertEqual(unsetTopLevelMsg.visibility, .visibilityUnset)
         XCTAssertFalse(unsetTopLevelMsg.isEnumNamespaceMessage)
     }
+
+    func testPublicImportClosure_NoPublicImports() throws {
+        let set = DescriptorSet(protos: [
+            makeFileProto("dep.proto"),
+            makeFileProto("main.proto", imports: ["dep.proto"]),
+        ])
+        for name in ["dep.proto", "main.proto"] {
+            let file = try XCTUnwrap(set.fileDescriptor(named: name))
+            let closure = file.publicImportClosure()
+            XCTAssertEqual(closure.count, 1)
+            XCTAssertTrue(closure[0] === file)
+        }
+    }
+
+    func testPublicImportClosure_OnlyFollowsPublicImports() throws {
+        let set = DescriptorSet(protos: [
+            makeFileProto("reexported.proto"),
+            makeFileProto("plain.proto", publicImports: ["reexported.proto"]),
+            makeFileProto("weak.proto", publicImports: ["reexported.proto"]),
+            makeFileProto(
+                "main.proto",
+                imports: ["plain.proto"],
+                weakImports: ["weak.proto"],
+                optionImports: ["option.proto"]
+            ),
+        ])
+        let main = try XCTUnwrap(set.fileDescriptor(named: "main.proto"))
+        XCTAssertEqual(main.publicImportClosure().map(\.name), ["main.proto"])
+
+        let plain = try XCTUnwrap(set.fileDescriptor(named: "plain.proto"))
+        XCTAssertEqual(plain.publicImportClosure().map(\.name), ["reexported.proto", "plain.proto"])
+    }
+
+    func testPublicImportClosure_Chain() throws {
+        let set = DescriptorSet(protos: [
+            makeFileProto("c.proto"),
+            makeFileProto("b.proto", publicImports: ["c.proto"]),
+            makeFileProto("a.proto", publicImports: ["b.proto"]),
+        ])
+        let a = try XCTUnwrap(set.fileDescriptor(named: "a.proto"))
+        let closure = a.publicImportClosure()
+        XCTAssertEqual(closure.map(\.name), ["c.proto", "b.proto", "a.proto"])
+        XCTAssertTrue(closure.last === a)
+
+        let b = try XCTUnwrap(set.fileDescriptor(named: "b.proto"))
+        XCTAssertEqual(b.publicImportClosure().map(\.name), ["c.proto", "b.proto"])
+    }
+
+    func testPublicImportClosure_DeclarationOrder() throws {
+        // `public_dependency` lists indices into `dependency`; the closure follows
+        // the `public_dependency` order, skipping the plain import in between.
+        let mainProto = try Google_Protobuf_FileDescriptorProto(
+            textFormatString: """
+                name: "main.proto"
+                dependency: ["first.proto", "plain.proto", "second.proto", "third.proto"]
+                public_dependency: [3, 0, 2]
+                """
+        )
+        let set = DescriptorSet(protos: [
+            makeFileProto("first.proto"),
+            makeFileProto("hidden.proto"),
+            makeFileProto("plain.proto", publicImports: ["hidden.proto"]),
+            makeFileProto("second.proto"),
+            makeFileProto("third.proto"),
+            mainProto,
+        ])
+        let main = try XCTUnwrap(set.fileDescriptor(named: "main.proto"))
+        XCTAssertEqual(
+            main.publicImportClosure().map(\.name),
+            ["third.proto", "first.proto", "second.proto", "main.proto"]
+        )
+    }
+
+    func testPublicImportClosure_Diamond() throws {
+        // a -> (b, c), b -> (d, e), c -> d, d -> e: every file appears once, and each
+        // file comes after all of its public dependencies.
+        let set = DescriptorSet(protos: [
+            makeFileProto("e.proto"),
+            makeFileProto("d.proto", publicImports: ["e.proto"]),
+            makeFileProto("c.proto", publicImports: ["d.proto"]),
+            makeFileProto("b.proto", publicImports: ["d.proto", "e.proto"]),
+            makeFileProto("a.proto", publicImports: ["b.proto", "c.proto"]),
+        ])
+        let a = try XCTUnwrap(set.fileDescriptor(named: "a.proto"))
+        XCTAssertEqual(
+            a.publicImportClosure().map(\.name),
+            ["e.proto", "d.proto", "b.proto", "c.proto", "a.proto"]
+        )
+
+        let c = try XCTUnwrap(set.fileDescriptor(named: "c.proto"))
+        XCTAssertEqual(c.publicImportClosure().map(\.name), ["e.proto", "d.proto", "c.proto"])
+    }
+
+    private func makeFileProto(
+        _ name: String,
+        publicImports: [String] = [],
+        imports: [String] = [],
+        weakImports: [String] = [],
+        optionImports: [String] = []
+    ) -> Google_Protobuf_FileDescriptorProto {
+        var proto = Google_Protobuf_FileDescriptorProto()
+        proto.name = name
+        proto.dependency = publicImports + imports + weakImports
+        proto.publicDependency = publicImports.indices.map { Int32($0) }
+        let weakStart = publicImports.count + imports.count
+        proto.weakDependency = weakImports.indices.map { Int32(weakStart + $0) }
+        proto.optionDependency = optionImports
+        return proto
+    }
 }
