@@ -704,14 +704,19 @@ extension MessageStorage {
             return
         }
 
-        // Reserve additional capacity for the number of values in the buffer. In the varint case,
-        // it's still likely cheaper to do a quick pre-scan than to potentially reallocate multiple
-        // times.
-        let count =
-            hasVarints
-            ? Varint.countVarintsInBuffer(start: elementsPointer, count: elementsBuffer.count)
-            : elementsBuffer.count / MemoryLayout<T>.size
-        pointer.pointee.reserveCapacity(pointer.pointee.count + count)
+        // For the first chunk, reserve exactly enough capacity for the values in the buffer. In the
+        // varint case, it's still likely cheaper to do a quick pre-scan than to potentially
+        // reallocate multiple times. We don't reserve for later chunks because
+        // `reserveCapacity(_:)` does not grow geometrically, so a field split across many chunks
+        // would reallocate and copy on every chunk; letting `append(_:)` handle the growth keeps
+        // decoding linear.
+        if pointer.pointee.isEmpty {
+            let count =
+                hasVarints
+                ? Varint.countVarintsInBuffer(start: elementsPointer, count: elementsBuffer.count)
+                : elementsBuffer.count / MemoryLayout<T>.size
+            pointer.pointee.reserveCapacity(count)
+        }
 
         // Recursion budget is irrelevant here because we should never recurse into groups or
         // messages here; they're not supported as packed fields.
