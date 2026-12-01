@@ -62,6 +62,44 @@ final class Test_Struct: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("\"1\"")
     }
 
+    func test_JSON_nonFiniteNumberThrows() {
+        for number in [Double.infinity, -Double.infinity, Double.nan] {
+            let msg = Google_Protobuf_Struct(fields: [
+                "a": Google_Protobuf_Value(numberValue: 1),
+                "b": Google_Protobuf_Value(numberValue: number),
+            ])
+            assertThrowsValueNumberNotFinite(try msg.jsonString(), "\(number)")
+            assertThrowsValueNumberNotFinite(try msg.jsonUTF8Bytes() as [UInt8], "\(number)")
+        }
+    }
+
+    func test_JSON_nonFiniteNumberInMapOfStructThrows() {
+        var msg = SwiftProtoTesting_MapWellKnownTypes()
+        msg.structField[0] = Google_Protobuf_Struct(fields: ["a": Google_Protobuf_Value(numberValue: 1)])
+        msg.structField[1] = Google_Protobuf_Struct(fields: ["b": Google_Protobuf_Value(numberValue: .infinity)])
+
+        var deterministicOptions = JSONEncodingOptions()
+        deterministicOptions.useDeterministicOrdering = true
+        for options in [JSONEncodingOptions(), deterministicOptions] {
+            assertThrowsValueNumberNotFinite(try msg.jsonString(options: options))
+            assertThrowsValueNumberNotFinite(try msg.jsonUTF8Bytes(options: options) as [UInt8])
+        }
+    }
+
+    private func assertThrowsValueNumberNotFinite<T>(
+        _ expression: @autoclosure () throws -> T,
+        _ message: String = "",
+        file: XCTestFileArgType = #filePath,
+        line: UInt = #line
+    ) {
+        XCTAssertThrowsError(try expression(), message, file: file, line: line) { error in
+            guard case JSONEncodingError.valueNumberNotFinite = error else {
+                XCTFail("Unexpected error: \(error)", file: file, line: line)
+                return
+            }
+        }
+    }
+
     func test_JSON_duplicateKeyRejected() throws {
         // A Struct is a map<string, Value>, so a repeated key is rejected
         // rather than silently overwritten, matching the reference parser

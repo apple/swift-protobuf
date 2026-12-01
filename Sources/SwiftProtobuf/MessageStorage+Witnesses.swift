@@ -321,43 +321,78 @@ extension MessageStorage {
         // Create a temporary allocation to hold the map iterator. Though never *guaranteed* by the
         // language, this is very likely to be allocated on the stack rather than the heap.
         try withUnsafeTemporaryAllocation(byteCount: iteratorSize, alignment: iteratorAlignment) { iteratorBuffer in
-            // Initialize the iterator into the buffer.
+            // The iteration lives in a separate `rethrows` method rather than inline in this closure.
+            // With the loop written inline here, SILGen in Swift 6.3 and 6.4 (seen with 6.3.3 and
+            // 6.4.3) lowers the error edge of the enclosing `try withUnsafeTemporaryAllocation` to
+            // `unreachable`, so the process crashes whenever `perform` throws. Release builds still
+            // inline the helper, which is fine because the bug is in SILGen, before inlining runs.
+            try iterateMapEntries(
+                pointer: pointer,
+                mapSchema: mapSchema,
+                iterator: iteratorBuffer.baseAddress!,
+                useDeterministicOrdering: useDeterministicOrdering,
+                workingSpace: workingSpace,
+                perform: perform
+            )
+        }
+    }
+
+    /// Initializes a map iterator in the given memory, performs the given closure for each entry in
+    /// the map, and then deinitializes the iterator.
+    ///
+    /// - Parameters:
+    ///   - pointer: The raw pointer to the map field's storage.
+    ///   - mapSchema: The schema of the map entry message.
+    ///   - iterator: Uninitialized memory, sized and aligned for the map iterator, that will hold the
+    ///     iterator during the iteration.
+    ///   - useDeterministicOrdering: If true, the iteration order is deterministic.
+    ///   - workingSpace: The map-entry-shaped `MessageStorage` that will be used to hold the
+    ///     key and value of each entry during the iteration.
+    ///   - perform: The closure to perform for each map entry.
+    private func iterateMapEntries(
+        pointer: UnsafeMutableRawPointer,
+        mapSchema: MessageSchema,
+        iterator: UnsafeMutableRawPointer,
+        useDeterministicOrdering: Bool,
+        workingSpace: MessageStorage,
+        perform: (MessageStorage) throws -> IterationBehavior
+    ) rethrows {
+        // Initialize the iterator into the buffer.
+        mapSchema.invokeWitness(
+            .mapInitializeIterator(
+                pointer: pointer,
+                iterator: iterator,
+                useDeterministicOrdering: useDeterministicOrdering
+            )
+        )
+        defer {
             mapSchema.invokeWitness(
-                .mapInitializeIterator(
-                    pointer: pointer,
-                    iterator: iteratorBuffer.baseAddress!,
+                .mapDeinitializeIterator(
+                    iterator: iterator,
                     useDeterministicOrdering: useDeterministicOrdering
                 )
             )
-            defer {
+        }
+
+        func gotNextElement() -> Bool {
+            var success: Bool = false
+            withUnsafeMutablePointer(to: &success) { successPointer in
                 mapSchema.invokeWitness(
-                    .mapDeinitializeIterator(
-                        iterator: iteratorBuffer.baseAddress!,
-                        useDeterministicOrdering: useDeterministicOrdering
+                    .mapNextElement(
+                        iterator: iterator,
+                        useDeterministicOrdering: useDeterministicOrdering,
+                        workingSpace: workingSpace,
+                        success: successPointer
                     )
                 )
             }
+            return success
+        }
 
-            func gotNextElement() -> Bool {
-                var success: Bool = false
-                withUnsafeMutablePointer(to: &success) { successPointer in
-                    mapSchema.invokeWitness(
-                        .mapNextElement(
-                            iterator: iteratorBuffer.baseAddress!,
-                            useDeterministicOrdering: useDeterministicOrdering,
-                            workingSpace: workingSpace,
-                            success: successPointer
-                        )
-                    )
-                }
-                return success
-            }
-
-            // Iterate through the map elements, copying the key and value into the working space.
-            while gotNextElement() {
-                let behavior = try perform(workingSpace)
-                guard behavior == .continue else { break }
-            }
+        // Iterate through the map elements, copying the key and value into the working space.
+        while gotNextElement() {
+            let behavior = try perform(workingSpace)
+            guard behavior == .continue else { break }
         }
     }
 
