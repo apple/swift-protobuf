@@ -460,6 +460,118 @@ final class Test_MessageSet: XCTestCase {
         )
     }
 
+    func testParse_NonCanonicalItemFieldWireTypes() throws {
+        let cases: [[UInt8]] = [
+            // type_id as length-delimited, with payload bytes that look like tags.
+            [0x0b, 0x12, 0x08, 0x00, 0x0c, 0x18, 0x00, 0x18, 0x80, 0x00, 0x0b, 0x0c],
+            [0x0b, 0x12, 0x02, 0x0c, 0x63, 0x0c],
+            // type_id as length-delimited, with a payload that looks like an end-group tag
+            // followed by a valid item for TestMessageSetExtension1.
+            [
+                0x0b,
+                0x12, 0x0c,  // type_id, length-delimited, 12 bytes
+                0x0b,
+                0x10, 0xb0, 0xa6, 0x5e,  // Extension ID
+                0x1a, 0x02, 0x78, 0x7b,  // Payload message
+                0x28, 0x00,
+                0x0c,
+                0x0c,
+            ],
+            // message as varint, with a value that looks like an end-group tag.
+            [0x0b, 0x18, 0x0c, 0x0c],
+        ]
+        for bytes in cases {
+            let serialized = Data(bytes)
+
+            let msg = try SwiftProtoTesting_WireFormat_TestMessageSet(
+                serializedBytes: serialized,
+                extensions: SwiftProtoTesting_UnittestMset_Extensions
+            )
+            XCTAssertFalse(msg.hasSwiftProtoTesting_TestMessageSetExtension1_messageSetExtension, "\(bytes)")
+            assertMessage(msg, hasExtensions: [], expectedUnknowns: serialized)
+            XCTAssertFalse(msg.textFormatString().isEmpty, "\(bytes)")
+            XCTAssertFalse(msg.debugDescription.isEmpty, "\(bytes)")
+            XCTAssertEqual(try msg.serializedBytes() as [UInt8], bytes)
+
+            var options = BinaryDecodingOptions()
+            options.discardUnknownFields = true
+            let discarded = try SwiftProtoTesting_WireFormat_TestMessageSet(
+                serializedBytes: serialized,
+                extensions: SwiftProtoTesting_UnittestMset_Extensions,
+                options: options
+            )
+            assertMessage(discarded, hasExtensions: [], expectedUnknowns: Data())
+        }
+    }
+
+    func testParse_NonCanonicalItemFieldWireTypesFollowedByItem() throws {
+        // The bad item is preserved as an unknown field and the following item still parses.
+        let serialized = Data([
+            0x0b, 0x18, 0x0c, 0x0c,
+            0x0b,
+            0x10, 0xb0, 0xa6, 0x5e,  // Extension ID
+            0x1a, 0x02, 0x78, 0x7b,  // Payload message
+            0x0c,
+        ])
+        let msg = try SwiftProtoTesting_WireFormat_TestMessageSet(
+            serializedBytes: serialized,
+            extensions: SwiftProtoTesting_UnittestMset_Extensions
+        )
+        XCTAssertEqual(msg.SwiftProtoTesting_TestMessageSetExtension1_messageSetExtension.i, 123)
+        assertMessage(
+            msg,
+            hasExtensions: [
+                SwiftProtoTesting_TestMessageSetExtension1.Extensions.message_set_extension.fieldNumber
+            ],
+            expectedUnknowns: Data([0x0b, 0x18, 0x0c, 0x0c])
+        )
+    }
+
+    func testParse_UnknownTypeIDAfterMessage() throws {
+        let serialized = Data([
+            0x0b,
+            0x1a, 0x02, 0x78, 0x7b,  // Payload message
+            0x10, 0x07,  // Unknown extension ID
+            0x0c,
+        ])
+        let msg = try SwiftProtoTesting_WireFormat_TestMessageSet(
+            serializedBytes: serialized,
+            extensions: SwiftProtoTesting_UnittestMset_Extensions
+        )
+        assertMessage(msg, hasExtensions: [], expectedUnknowns: serialized)
+
+        var options = BinaryDecodingOptions()
+        options.discardUnknownFields = true
+        let discarded = try SwiftProtoTesting_WireFormat_TestMessageSet(
+            serializedBytes: serialized,
+            extensions: SwiftProtoTesting_UnittestMset_Extensions,
+            options: options
+        )
+        assertMessage(discarded, hasExtensions: [], expectedUnknowns: Data())
+    }
+
+    func testParse_NonCanonicalItemFieldWireTypesInBrokenGroup() {
+        let cases: [([UInt8], BinaryDecodingError)] = [
+            // Missing end-group tag.
+            ([0x0b, 0x12, 0x02, 0x0c, 0x63], .truncated),
+            ([0x0b, 0x18, 0x0c], .truncated),
+            // Mismatched end-group tag.
+            ([0x0b, 0x18, 0x00, 0x14], .malformedProtobuf),
+            ([0x0b, 0x12, 0x01, 0x0c, 0x14], .malformedProtobuf),
+        ]
+        for (bytes, expectedError) in cases {
+            XCTAssertThrowsError(
+                try SwiftProtoTesting_WireFormat_TestMessageSet(
+                    serializedBytes: Data(bytes),
+                    extensions: SwiftProtoTesting_UnittestMset_Extensions
+                ),
+                "\(bytes)"
+            ) { error in
+                XCTAssertEqual(error as? BinaryDecodingError, expectedError, "\(bytes)")
+            }
+        }
+    }
+
     func assertMessage<M: Message>(
         _ message: M,
         hasExtensions expectedFieldNumbers: [Int],
