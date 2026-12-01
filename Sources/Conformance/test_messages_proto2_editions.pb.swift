@@ -2747,7 +2747,7 @@ nonisolated extension ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2: S
           var hadOneofValue = false
           if let current = _storage._oneofField {
             hadOneofValue = true
-            if case .oneofNestedMessage(let m) = current {v = m}
+            if case .oneofNestedMessage(let m) = current {v = m; _storage._oneofField = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -4695,7 +4695,7 @@ nonisolated extension ProtobufTestMessages_Editions_Proto2_TestLargeOneof: Swift
         var hadOneofValue = false
         if let current = self.largeOneof {
           hadOneofValue = true
-          if case .a1(let m) = current {v = m}
+          if case .a1(let m) = current {v = m; self.largeOneof = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -4708,7 +4708,7 @@ nonisolated extension ProtobufTestMessages_Editions_Proto2_TestLargeOneof: Swift
         var hadOneofValue = false
         if let current = self.largeOneof {
           hadOneofValue = true
-          if case .a2(let m) = current {v = m}
+          if case .a2(let m) = current {v = m; self.largeOneof = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -4721,7 +4721,7 @@ nonisolated extension ProtobufTestMessages_Editions_Proto2_TestLargeOneof: Swift
         var hadOneofValue = false
         if let current = self.largeOneof {
           hadOneofValue = true
-          if case .a3(let m) = current {v = m}
+          if case .a3(let m) = current {v = m; self.largeOneof = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -4734,7 +4734,7 @@ nonisolated extension ProtobufTestMessages_Editions_Proto2_TestLargeOneof: Swift
         var hadOneofValue = false
         if let current = self.largeOneof {
           hadOneofValue = true
-          if case .a4(let m) = current {v = m}
+          if case .a4(let m) = current {v = m; self.largeOneof = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -4747,7 +4747,7 @@ nonisolated extension ProtobufTestMessages_Editions_Proto2_TestLargeOneof: Swift
         var hadOneofValue = false
         if let current = self.largeOneof {
           hadOneofValue = true
-          if case .a5(let m) = current {v = m}
+          if case .a5(let m) = current {v = m; self.largeOneof = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

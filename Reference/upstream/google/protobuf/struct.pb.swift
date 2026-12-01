@@ -312,7 +312,7 @@ nonisolated extension Google_Protobuf_Value: Message, _MessageImplementationBase
         var hadOneofValue = false
         if let current = self.kind {
           hadOneofValue = true
-          if case .structValue(let m) = current {v = m}
+          if case .structValue(let m) = current {v = m; self.kind = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -325,7 +325,7 @@ nonisolated extension Google_Protobuf_Value: Message, _MessageImplementationBase
         var hadOneofValue = false
         if let current = self.kind {
           hadOneofValue = true
-          if case .listValue(let m) = current {v = m}
+          if case .listValue(let m) = current {v = m; self.kind = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
