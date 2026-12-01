@@ -279,6 +279,40 @@ public final class FileDescriptor {
     /// `DescriptorSet`, so only their filenames are provided.
     public let optionDependencies: [String]
 
+    /// Returns this file together with every file it re-exports via
+    /// `import public`, directly or transitively, each appearing once.
+    ///
+    /// Only `import public` is followed; plain, `weak`, and `option` imports
+    /// are not. Files are ordered so that each file's public dependencies
+    /// (visited in declaration order, recursively) come before the file
+    /// itself, so this file is always the last element.
+    ///
+    /// This mirrors the C++ `FileDescriptor::GetPublicImportClosure()`.
+    public func publicImportClosure() -> [FileDescriptor] {
+        if publicDependencies.isEmpty {
+            return [self]
+        }
+
+        var closure = [FileDescriptor]()
+        var visited: Set<ObjectIdentifier> = [ObjectIdentifier(self)]
+        // Each frame is a file and the index of its next public dependency to visit.
+        var stack: [(file: FileDescriptor, nextDependency: Int)] = [(self, 0)]
+        while let top = stack.last {
+            let publicDependencies = top.file.publicDependencies
+            if top.nextDependency < publicDependencies.count {
+                let dependency = publicDependencies[top.nextDependency]
+                stack[stack.count - 1].nextDependency += 1
+                if visited.insert(ObjectIdentifier(dependency)).inserted {
+                    stack.append((dependency, 0))
+                }
+            } else {
+                closure.append(top.file)
+                stack.removeLast()
+            }
+        }
+        return closure
+    }
+
     /// The enum defintions at the file scope level.
     public let enums: [EnumDescriptor]
     /// The message defintions at the file scope level.
