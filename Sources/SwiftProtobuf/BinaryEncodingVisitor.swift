@@ -131,21 +131,17 @@ internal struct BinaryEncodingVisitor: Visitor {
             return
         }
         let any = message as! Google_Protobuf_Any
-        guard let valueMessage = try any._storage.messageForBinaryEncoding() else {
+        let encodedInPlace = try any._storage.traverseForBinaryEncoding(
+            visitor: &self,
+            unknownFields: any.unknownFields
+        ) { visitor, valueMessage, valueSize in
+            visitor.encoder.startField(fieldNumber: 2, wireFormat: .lengthDelimited)
+            visitor.encoder.putVarInt(value: valueSize)
+            try visitor.encode(message: valueMessage)
+        }
+        if !encodedInPlace {
             try message.traverse(visitor: &self)
-            return
         }
-        let typeURL = any._storage._typeURL
-        if !typeURL.isEmpty {
-            try visitSingularStringField(value: typeURL, fieldNumber: 1)
-        }
-        let valueSize = try BinaryEncodingSizeVisitor.serializedSize(of: valueMessage)
-        if valueSize > 0 {
-            encoder.startField(fieldNumber: 2, wireFormat: .lengthDelimited)
-            encoder.putVarInt(value: valueSize)
-            try encode(message: valueMessage)
-        }
-        try any.unknownFields.traverse(visitor: &self)
     }
 
     mutating func visitSingularGroupField<G: Message>(value: G, fieldNumber: Int) throws {

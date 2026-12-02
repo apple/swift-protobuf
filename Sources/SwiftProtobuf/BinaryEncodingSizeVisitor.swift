@@ -494,23 +494,18 @@ internal struct BinaryEncodingSizeVisitor: Visitor {
             return try message.serializedDataSize()
         }
         let any = message as! Google_Protobuf_Any
-        guard let valueMessage = try any._storage.messageForBinaryEncoding() else {
+        var sizer = BinaryEncodingSizeVisitor()
+        let sizedInPlace = try any._storage.traverseForBinaryEncoding(
+            visitor: &sizer,
+            unknownFields: any.unknownFields
+        ) { sizer, _, valueSize in
+            let tagSize = FieldTag(fieldNumber: 2, wireFormat: .lengthDelimited).encodedSize
+            sizer.serializedSize += tagSize + Varint.encodedSize(of: UInt64(valueSize)) + valueSize
+        }
+        guard sizedInPlace else {
             return try message.serializedDataSize()
         }
-        var size = 0
-        let typeURL = any._storage._typeURL
-        if !typeURL.isEmpty {
-            var sizer = BinaryEncodingSizeVisitor()
-            try sizer.visitSingularStringField(value: typeURL, fieldNumber: 1)
-            size += sizer.serializedSize
-        }
-        let valueSize = try serializedSize(of: valueMessage)
-        if valueSize > 0 {
-            let tagSize = FieldTag(fieldNumber: 2, wireFormat: .lengthDelimited).encodedSize
-            size += tagSize + Varint.encodedSize(of: UInt64(valueSize)) + valueSize
-        }
-        size += any.unknownFields.data.count
-        return size
+        return sizer.serializedSize
     }
 }
 
