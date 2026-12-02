@@ -379,12 +379,12 @@ private func decodeEscapedUTF8(
             }
 
             if let out = out {
-                for byte in scalar.utf8 {
+                Unicode.UTF8.encode(scalar) { byte in
                     (out + written).initialize(to: byte)
                     written += 1
                 }
             } else {
-                written += scalar.utf8.count
+                written += Unicode.UTF8.width(scalar)
             }
         } else {
             let decodedByte: UInt8
