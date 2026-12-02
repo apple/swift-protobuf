@@ -1266,7 +1266,7 @@ nonisolated extension Proto3Unittest_TestAllTypes: SwiftProtobuf.Message, SwiftP
           var hadOneofValue = false
           if let current = _storage._oneofField {
             hadOneofValue = true
-            if case .oneofNestedMessage(let m) = current {v = m}
+            if case .oneofNestedMessage(let m) = current {v = m; _storage._oneofField = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {

@@ -200,7 +200,7 @@ nonisolated extension SwiftProtoTesting_Merging_TestMessage: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .oneofNestedMessage(let m) = current {v = m}
+          if case .oneofNestedMessage(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

@@ -924,7 +924,7 @@ nonisolated extension SwiftProtoTesting_Message3: SwiftProtobuf.Message, SwiftPr
           var hadOneofValue = false
           if let current = _storage._o {
             hadOneofValue = true
-            if case .oneofMessage(let m) = current {v = m}
+            if case .oneofMessage(let m) = current {v = m; _storage._o = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {

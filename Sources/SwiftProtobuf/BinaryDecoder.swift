@@ -915,25 +915,30 @@ internal struct BinaryDecoder: Decoder {
     }
 
     internal mutating func decodeSingularGroupField<G: Message>(value: inout G?) throws {
-        var group = value ?? G()
-        if try decodeFullGroup(group: &group, fieldNumber: fieldNumber) {
-            value = group
-            consumed = true
+        guard fieldWireFormat == WireFormat.startGroup else {
+            return
         }
+        if value == nil {
+            value = G()
+        }
+        // Decode directly into the existing value so it stays uniquely
+        // referenced and is not copied when the field appears more than once.
+        try decodeFullGroup(group: &value!, fieldNumber: fieldNumber)
+        consumed = true
     }
 
     internal mutating func decodeRepeatedGroupField<G: Message>(value: inout [G]) throws {
-        var group = G()
-        if try decodeFullGroup(group: &group, fieldNumber: fieldNumber) {
-            value.append(group)
-            consumed = true
+        guard fieldWireFormat == WireFormat.startGroup else {
+            return
         }
+        var group = G()
+        try decodeFullGroup(group: &group, fieldNumber: fieldNumber)
+        value.append(group)
+        consumed = true
     }
 
-    private mutating func decodeFullGroup<G: Message>(group: inout G, fieldNumber: Int) throws -> Bool {
-        guard fieldWireFormat == WireFormat.startGroup else {
-            return false
-        }
+    private mutating func decodeFullGroup<G: Message>(group: inout G, fieldNumber: Int) throws {
+        assert(fieldWireFormat == WireFormat.startGroup)
         try incrementRecursionDepth()
 
         // This works by making a clone of the current decoder state and
@@ -967,7 +972,6 @@ internal struct BinaryDecoder: Decoder {
         consume(length: available - subDecoder.available)
         assert(recursionBudget == subDecoder.recursionBudget)
         decrementRecursionDepth()
-        return true
     }
 
     internal mutating func decodeMapField<KeyType, ValueType: MapValueType>(
