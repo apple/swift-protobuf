@@ -128,6 +128,25 @@ final class Test_Required: XCTestCase, PBTestHelpers {
         XCTAssertTrue(msg.isInitialized)
     }
 
+    func test_map_encodeUninitializedValueThrows() {
+        var msg = SwiftProtoTesting_TestRequiredMessageMap()
+        msg.mapField[0] = SwiftProtoTesting_TestRequired()
+        msg.mapField[1] = SwiftProtoTesting_TestRequired()
+
+        var deterministicOptions = BinaryEncodingOptions()
+        deterministicOptions.useDeterministicOrdering = true
+        for options in [BinaryEncodingOptions(), deterministicOptions] {
+            do {
+                let _: [UInt8] = try msg.serializedBytes(options: options)
+                XCTFail("Encoding should have failed: \(msg)")
+            } catch BinaryEncodingError.missingRequiredFields {
+                // Correct error!
+            } catch {
+                XCTFail("Encoding got wrong error: \(error)")
+            }
+        }
+    }
+
     func test_Extensions_isInitialized() {
         var msg = SwiftProtoTesting_TestAllExtensions()
 
