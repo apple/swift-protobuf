@@ -294,9 +294,12 @@ extension Test_ParsingMerge {
         // The nested message ends in the middle of a varint.
         let bytes = WireWriter.build { $0.lengthDelimitedField(112, [0x08, 0x80]) }
         XCTAssertThrowsError(try msg.merge(serializedBytes: bytes))
-        // `merge(serializedBytes:)` documents that the message may be partially
-        // updated when it throws; the oneof is left unset in this case.
-        XCTAssertNil(msg.oneofField)
+        // The oneof message is merged in place, so the existing value is kept
+        // when the nested message fails to decode.
+        guard case .oneofNestedMessage(let nested)? = msg.oneofField else {
+            return XCTFail("Unexpected oneof value: \(String(describing: msg.oneofField))")
+        }
+        XCTAssertEqual(nested.bb, 7)
     }
 
     // MARK: Oneof group field
@@ -343,9 +346,12 @@ extension Test_ParsingMerge {
         bytes.tag(4, 3)
         bytes.varintField(5, 8)
         XCTAssertThrowsError(try msg.merge(serializedBytes: bytes.bytes))
-        // `merge(serializedBytes:)` documents that the message may be partially
-        // updated when it throws; the oneof is left unset in this case.
-        XCTAssertNil(msg.foo)
+        // Like a regular singular message field, the fields decoded before the
+        // error are kept.
+        guard case .fooGroup(let group)? = msg.foo else {
+            return XCTFail("Unexpected oneof value: \(String(describing: msg.foo))")
+        }
+        XCTAssertEqual(group.a, 8)
     }
 
     // MARK: Singular group field
