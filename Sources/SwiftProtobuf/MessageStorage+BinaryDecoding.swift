@@ -822,8 +822,14 @@ extension MessageStorage {
             return true
         }
 
+        // The extension payload is a message nested inside this one, so it costs one unit of the
+        // recursion budget just like a regular message field or extension would. (The group that
+        // wraps the item is not counted as a separate message.)
+        guard reader.recursionBudget > 1 else {
+            throw BinaryDecodingError.messageDepthLimit
+        }
         let submessageStorage = extensionStorage.uniqueMessageStorage(forSingularMessageField: extensionSchema)
-        var subReader = WireFormatReader(buffer: messageBytes, recursionBudget: reader.recursionBudget)
+        var subReader = WireFormatReader(buffer: messageBytes, recursionBudget: reader.recursionBudget &- 1)
         try submessageStorage.merge(
             byReadingFrom: &subReader,
             extensions: extensions,
