@@ -204,6 +204,12 @@ public enum MessageWitnessOperation {
     /// the other iterator witnesses, so we just delegate to the underlying Swift `Dictionary`.
     case mapCheckEquality(lhs: UnsafeRawPointer, rhs: UnsafeRawPointer, result: UnsafeMutablePointer<Bool>)
 
+    /// Hashes the map located at `pointer` into `hasher`.
+    ///
+    /// Like `mapCheckEquality`, this delegates to the underlying Swift `Dictionary` so that the
+    /// hash value does not depend on iteration order and is consistent with map equality.
+    case mapHash(pointer: UnsafeRawPointer, hasher: UnsafeMutablePointer<Hasher>)
+
     /// Compares the message at `lhs` with the message at `rhs` for equality and populates `result` with the result.
     case messageEqual(lhs: UnsafeRawPointer, rhs: UnsafeRawPointer, result: UnsafeMutablePointer<Bool>)
 }

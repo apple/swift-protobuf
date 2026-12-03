@@ -424,4 +424,64 @@ final class Test_Map: XCTestCase, PBTestHelpers {
         XCTAssertEqual(m2.mapInt32Enum[1], .baz)
         XCTAssertEqual(m2.mapInt32Enum[2], .UNRECOGNIZED(999))
     }
+
+    func test_hashIsIndependentOfInsertionOrder() throws {
+        let keys = Array(Int32(0)..<64)
+        func populate(_ m: inout MessageTestType, key k: Int32) {
+            var foreign = SwiftProtoTesting_ForeignMessage()
+            foreign.c = k
+            m.mapInt32Int32[k] = k &* 3
+            m.mapInt64Int64[Int64(k)] = Int64(k) &* 5
+            m.mapStringString["key\(k)"] = "value\(k)"
+            m.mapInt32Float[k] = Float(k) / 2
+            m.mapInt32Double[k] = Double(k) / 4
+            m.mapBoolBool[k % 2 == 0] = k % 2 != 0
+            m.mapInt32Bytes[k] = Data([UInt8(truncatingIfNeeded: k), 1, 2])
+            m.mapInt32Enum[k] = k % 2 == 0 ? .bar : .baz
+            m.mapInt32ForeignMessage[k] = foreign
+            m.mapStringForeignMessage["key\(k)"] = foreign
+        }
+
+        // Swift dictionaries are seeded per instance, so repeat a few times to make it likely that
+        // equal maps iterate their entries in different orders.
+        for _ in 0..<10 {
+            var forward = MessageTestType()
+            var reverse = MessageTestType()
+            for k in keys {
+                populate(&forward, key: k)
+            }
+            for k in keys.reversed() {
+                populate(&reverse, key: k)
+            }
+            assertEqualWithMatchingHashes(forward, reverse)
+
+            let bytes: [UInt8] = try forward.serializedBytes()
+            let decoded = try MessageTestType(serializedBytes: bytes)
+            assertEqualWithMatchingHashes(forward, decoded)
+            assertEqualWithMatchingHashes(reverse, decoded)
+        }
+    }
+
+    func test_hashTreatsSignedZerosAsEqual() {
+        var positive = MessageTestType()
+        positive.mapInt32Float = [1: 0.0, 2: 2.5]
+        positive.mapInt32Double = [1: 0.0, 2: 2.5]
+        var negative = MessageTestType()
+        negative.mapInt32Float = [2: 2.5, 1: -0.0]
+        negative.mapInt32Double = [2: 2.5, 1: -0.0]
+        assertEqualWithMatchingHashes(positive, negative)
+    }
+
+    private func assertEqualWithMatchingHashes(
+        _ lhs: MessageTestType,
+        _ rhs: MessageTestType,
+        file: XCTestFileArgType = #filePath,
+        line: UInt = #line
+    ) {
+        XCTAssertEqual(lhs, rhs, file: file, line: line)
+        XCTAssertEqual(lhs.hashValue, rhs.hashValue, file: file, line: line)
+        XCTAssertTrue(Set([lhs]).contains(rhs), file: file, line: line)
+        XCTAssertEqual(Set([lhs, rhs]).count, 1, file: file, line: line)
+        XCTAssertEqual([lhs: 1][rhs], 1, file: file, line: line)
+    }
 }

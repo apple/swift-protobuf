@@ -147,6 +147,9 @@ public enum MapEntryWitnesses<K: ProtobufMapKey, V: ProtobufMapParticipant> {
                 lhs.bindMemory(to: DictType.self, capacity: 1).pointee
                 == rhs.bindMemory(to: DictType.self, capacity: 1).pointee
 
+        case .mapHash(let pointer, let hasher):
+            hasher.pointee.combine(pointer.bindMemory(to: DictType.self, capacity: 1).pointee)
+
         default:
             preconditionFailure("Unreachable")
         }
