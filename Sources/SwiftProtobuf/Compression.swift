@@ -263,7 +263,7 @@ package enum Compression {
                 var idx = i
                 while idx < tree.count {
                     tree[idx] &+= freq
-                    idx &+= idx & -idx  // Remove lowest set bit
+                    idx &+= idx & -idx  // Add lowest set bit
                 }
             }
         }
