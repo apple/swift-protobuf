@@ -120,6 +120,21 @@ final class Test_BinaryDecodingOptions: XCTestCase {
                     (1, false),
                 ]
             ),
+
+            // Limit applies to message set extensions:                     // outer is msg 1
+            //     [swift_proto_testing.TestMessageSetExtension1.message_set_extension] {  // sub msg 2
+            //       i: 123
+            //     }
+            (
+                [11, 16, 176, 166, 94, 26, 2, 120, 123, 12],
+                SwiftProtoTesting_WireFormat_TestMessageSet.self,
+                SwiftProtoTesting_UnittestMset_Extensions,
+                [
+                    (10, true),
+                    (2, true),
+                    (1, false),
+                ]
+            ),
         ]
 
         for (i, (binaryInput, messageType, extensions, testCases)) in tests.enumerated() {

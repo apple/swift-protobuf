@@ -572,6 +572,66 @@ final class Test_MessageSet: XCTestCase {
         }
     }
 
+    /// Builds a chain of `TestMessageSet` -> `TestMessageSetExtension1` -> `recursive` -> ... that is
+    /// `depth` messages deep (counting the outermost `TestMessageSet` as 1).
+    private func makeNestedMessageSet(depth: Int) -> SwiftProtoTesting_WireFormat_TestMessageSet {
+        precondition(depth >= 1)
+        var msg = SwiftProtoTesting_WireFormat_TestMessageSet()
+        if depth >= 2 {
+            msg.SwiftProtoTesting_TestMessageSetExtension1_messageSetExtension = .with {
+                $0.i = Int32(depth)
+                if depth >= 3 {
+                    $0.recursive = makeNestedMessageSet(depth: depth - 2)
+                }
+            }
+        }
+        return msg
+    }
+
+    private func decodeNestedMessageSet(
+        _ bytes: [UInt8],
+        options: BinaryDecodingOptions = BinaryDecodingOptions()
+    ) throws -> SwiftProtoTesting_WireFormat_TestMessageSet {
+        try SwiftProtoTesting_WireFormat_TestMessageSet(
+            serializedBytes: bytes,
+            extensions: SwiftProtoTesting_UnittestMset_Extensions,
+            options: options
+        )
+    }
+
+    func testParse_MessageDepthLimit() throws {
+        // Each message in the chain counts once against the limit, the same as regular message
+        // fields and extensions.
+        for depth in [2, 3, 4, 5, 10, 11, 50, 51] {
+            let msg = makeNestedMessageSet(depth: depth)
+            let bytes: [UInt8] = try msg.serializedBytes()
+
+            var options = BinaryDecodingOptions()
+            options.messageDepthLimit = depth
+            XCTAssertEqual(try decodeNestedMessageSet(bytes, options: options), msg, "depth: \(depth)")
+
+            options.messageDepthLimit = depth - 1
+            XCTAssertThrowsError(try decodeNestedMessageSet(bytes, options: options), "depth: \(depth)") { error in
+                XCTAssertEqual(error as? BinaryDecodingError, .messageDepthLimit, "depth: \(depth)")
+            }
+        }
+    }
+
+    func testParse_MessageDepthLimitDefault() throws {
+        let defaultLimit = BinaryDecodingOptions().messageDepthLimit
+
+        let atLimit = makeNestedMessageSet(depth: defaultLimit)
+        XCTAssertEqual(try decodeNestedMessageSet(try atLimit.serializedBytes()), atLimit)
+
+        for depth in [defaultLimit + 1, defaultLimit + 2] {
+            let tooDeep = makeNestedMessageSet(depth: depth)
+            XCTAssertThrowsError(try decodeNestedMessageSet(try tooDeep.serializedBytes()), "depth: \(depth)") {
+                error in
+                XCTAssertEqual(error as? BinaryDecodingError, .messageDepthLimit, "depth: \(depth)")
+            }
+        }
+    }
+
     func assertMessage<M: Message>(
         _ message: M,
         hasExtensions expectedFieldNumbers: [Int],
