@@ -33,8 +33,8 @@ package struct EnumSchemaCalculator {
     package var schemaBytes: [UInt8] { schemaWriter.bytes }
 
     /// Creates a new enum schema calculator for an enum with the given descriptor values.
-    init(fullyQualifiedName: String, isClosed: Bool, enumValues: [EnumValueDescriptor]) {
-        self.init(
+    init(fullyQualifiedName: String, isClosed: Bool, enumValues: [EnumValueDescriptor]) throws {
+        try self.init(
             fullyQualifiedName: fullyQualifiedName,
             isClosed: isClosed,
             rawValues: enumValues.map(\.number)
@@ -42,8 +42,18 @@ package struct EnumSchemaCalculator {
     }
 
     /// Creates a new enum schema calculator for an enum with the given raw values.
-    package init(fullyQualifiedName: String, isClosed: Bool, rawValues: [Int32]) {
+    ///
+    /// - Throws: `GenerationError` if the enum cannot be represented by the schema encoding.
+    package init(fullyQualifiedName: String, isClosed: Bool, rawValues: [Int32]) throws {
         self.schemaWriter = .init()
+
+        func schemaError(_ reason: String) -> GenerationError {
+            .message(message: "\(fullyQualifiedName): \(reason)")
+        }
+
+        guard fullyQualifiedName.utf8.count <= 0x3FFF else {
+            throw schemaError("the fully-qualified name is longer than \(0x3FFF) bytes.")
+        }
 
         // Byte 0: Version indicator (1 byte).
         schemaWriter.writeBase128Int(0, byteWidth: 1)
@@ -83,6 +93,9 @@ package struct EnumSchemaCalculator {
 
             let sparseValues = sortedUnsignedValues[bestBitmaskValueCount...]
             let sparseCount = sparseValues.count
+            guard sparseCount <= 0x1F_FFFF else {
+                throw schemaError("has too many values to be represented.")
+            }
 
             // Bytes 1-3: Bitmask byte count (bits 0-19) and `isClosed = 1` flag (bit 20).
             let maskByteCountAndClosedFlag =
@@ -113,6 +126,9 @@ package struct EnumSchemaCalculator {
         } else {
             // Bytes 1-3: Value count (bits 0-19) with `isClosed = 0` (bit 20).
             let uniqueValueCount = Set(rawValues).count
+            guard uniqueValueCount < (1 << 20) else {
+                throw schemaError("has too many values to be represented.")
+            }
             schemaWriter.writeBase128Int(UInt64(uniqueValueCount), byteWidth: 3)
         }
 

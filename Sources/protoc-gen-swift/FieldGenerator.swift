@@ -28,10 +28,17 @@ package enum FieldPresence {
 
     /// The raw unsigned integer that should be stored as the presence field in the memory layout
     /// descriptor.
-    var rawPresence: UInt16 {
+    ///
+    /// The schema stores this value in 14 bits, so has-bit indices and `oneof` offsets are both
+    /// limited to `0...0x1FFF`; the inverted `oneof` offset is masked to those 14 bits.
+    package var rawPresence: UInt16 {
         switch self {
-        case .hasBit(let index): return index
-        case .oneofMember(let offset): return ~offset
+        case .hasBit(let index):
+            precondition(index <= 0x1FFF, "Has-bit index \(index) exceeds the schema limit of 8191")
+            return index
+        case .oneofMember(let offset):
+            precondition(offset <= 0x1FFF, "Oneof offset \(offset) exceeds the schema limit of 8191")
+            return (~offset) & 0x3FFF
         }
     }
 }

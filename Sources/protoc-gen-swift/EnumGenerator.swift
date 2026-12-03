@@ -55,8 +55,8 @@ class EnumGenerator {
         descriptor: EnumDescriptor,
         generatorOptions: GeneratorOptions,
         namer: SwiftProtobufNamer
-    ) -> EnumGenerator {
-        descriptor.isClosed
+    ) throws -> EnumGenerator {
+        try descriptor.isClosed
             ? ClosedEnumGenerator(descriptor: descriptor, generatorOptions: generatorOptions, namer: namer)
             : OpenEnumGenerator(descriptor: descriptor, generatorOptions: generatorOptions, namer: namer)
     }
@@ -65,7 +65,7 @@ class EnumGenerator {
         descriptor: EnumDescriptor,
         generatorOptions: GeneratorOptions,
         namer: SwiftProtobufNamer
-    ) {
+    ) throws {
         self.enumDescriptor = descriptor
         self.generatorOptions = generatorOptions
         self.namer = namer
@@ -86,7 +86,7 @@ class EnumGenerator {
         swiftFullName = namer.fullName(enum: descriptor)
         swiftDefaultValue = namer.dottedRelativeName(enumValue: enumDescriptor.values.first!)
 
-        self.enumSchemaCalculator = EnumSchemaCalculator(
+        self.enumSchemaCalculator = try EnumSchemaCalculator(
             fullyQualifiedName: generatorOptions.experimentalHiddenNames.contains(.types)
                 ? "" : enumDescriptor.fullName,
             isClosed: enumDescriptor.isClosed,

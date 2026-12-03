@@ -103,7 +103,7 @@ class ExtensionSetGenerator {
             return "\(namer.swiftProtobufModulePrefix)\(label)\(modifier)ExtensionField"
         }
 
-        func generateProtobufExtensionDeclarations(printer p: inout CodePrinter) {
+        func generateProtobufExtensionDeclarations(printer p: inout CodePrinter) throws {
             let extensionName: String
             if fieldDescriptor.containingType.useMessageSetWireFormat && fieldDescriptor.type == .message
                 && (!fieldDescriptor.isRepeated && !fieldDescriptor.isRequired)
@@ -114,7 +114,7 @@ class ExtensionSetGenerator {
                 extensionName = fieldDescriptor.fullName
             }
 
-            let extensionSchemaCalculator = MessageSchemaCalculator(
+            let extensionSchemaCalculator = try MessageSchemaCalculator(
                 extensionField: self,
                 extensionName: generatorOptions.experimentalHiddenNames.contains(.fields) ? "" : extensionName
             )
@@ -368,7 +368,7 @@ class ExtensionSetGenerator {
         p.print("]")
     }
 
-    func generateProtobufExtensionDeclarations(printer p: inout CodePrinter) {
+    func generateProtobufExtensionDeclarations(printer p: inout CodePrinter) throws {
         guard !extensions.isEmpty else { return }
 
         p.print(
@@ -410,7 +410,7 @@ class ExtensionSetGenerator {
             } else {
                 addNewline = true
             }
-            e.generateProtobufExtensionDeclarations(printer: &p)
+            try e.generateProtobufExtensionDeclarations(printer: &p)
         }
         if currentScope != nil { endScope() }
     }

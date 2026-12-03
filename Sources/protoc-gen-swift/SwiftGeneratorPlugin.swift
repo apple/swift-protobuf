@@ -49,7 +49,7 @@ struct SwiftGeneratorPlugin: CodeGenerator {
             // of the type definitions.
             if options.experimentalWeakImports {
                 var schemaPrinter = CodePrinter(addNewlines: true)
-                fileGenerator.generateOutputSchemaFile(printer: &schemaPrinter)
+                try fileGenerator.generateOutputSchemaFile(printer: &schemaPrinter)
                 try generatorOutputs.add(fileName: fileGenerator.outputSchemaFilename, contents: schemaPrinter.content)
             }
         }
