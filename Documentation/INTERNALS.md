@@ -30,19 +30,11 @@ When the minimum Swift version gets updated, update:
 - Audit all the `#if` directives in the code and tests that use at
   `swift(...)` to check the version being compiled against, and
   remove the ones that are no longer needed.
-- Update `Package.swift` and `SwiftProtobuf.podspec` files to list the
-  versions supported. Eventually the version specific `Package@*.swift`
-  files will go away.
+- Update `Package.swift` to list the versions supported. Eventually the
+  version specific `Package@*.swift` files will go away.
 
-  NOTE: As the minimum Xcode version updates, that also implicitly updates
-  the minimum supports Apple OS versions. Those updates also go into the
-  podspec file. If the an older Xcode might support the NIO Swift version,
-  we still listed the lower Swift version but higher Xcode version in the
-  `README.md` and we adopt the deployment minimums from the Xcode in
-  `SwiftProtobuf.podspec`.
-
-  The deployment minimums for Xcode versions can be found on the [Developer
-  Support: Xcode](https://developer.apple.com/support/xcode/) page.
+  NOTE: If an older Xcode might support the NIO Swift version, we still list
+  the lower Swift version but higher Xcode version in the `README.md`.
 
 ## Field Storage
 
