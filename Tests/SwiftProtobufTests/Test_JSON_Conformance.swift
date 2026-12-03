@@ -383,6 +383,39 @@ final class Test_JSON_Conformance: XCTestCase {
         }
     }
 
+    func testJSONNameMatchingAnotherFieldsProtoName() {
+        typealias M = SwiftProtoTesting_TestJSONNameCollision
+
+        // Expectations come from running the reference parser
+        // (json::JsonStringToMessage) over the same descriptor: a name that is
+        // one field's proto name and another field's json_name resolves to the
+        // field that owns the proto name, in either field order.
+        func assertDecodes(
+            _ json: String,
+            _ expected: M,
+            file: XCTestFileArgType = #filePath,
+            line: UInt = #line
+        ) {
+            XCTAssertEqual(try M(jsonString: json), expected, json, file: file, line: line)
+        }
+
+        // "a" is field 1's proto name and field 2's json_name.
+        assertDecodes(#"{"a":1}"#, M.with { $0.a = 1 })
+        assertDecodes(#"{"first":1}"#, M.with { $0.a = 1 })
+        assertDecodes(#"{"b":1}"#, M.with { $0.b = 1 })
+
+        // "c_d" is field 3's proto name and field 4's json_name.
+        assertDecodes(#"{"c_d":1}"#, M.with { $0.cD = 1 })
+        assertDecodes(#"{"second":1}"#, M.with { $0.cD = 1 })
+        assertDecodes(#"{"e":1}"#, M.with { $0.e = 1 })
+
+        // "g" is field 6's proto name and field 5's json_name, so the json_name
+        // is the one seen first here.
+        assertDecodes(#"{"g":1}"#, M.with { $0.g = 1 })
+        assertDecodes(#"{"third":1}"#, M.with { $0.g = 1 })
+        assertDecodes(#"{"f":1}"#, M.with { $0.f = 1 })
+    }
+
     func testFieldNameDuplicate() {
         typealias M = SwiftProtoTesting_Test3_TestAllTypesProto3
         func assertDuplicate(_ json: String, file: XCTestFileArgType = #filePath, line: UInt = #line) {
