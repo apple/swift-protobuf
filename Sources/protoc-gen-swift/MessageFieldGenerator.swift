@@ -178,6 +178,11 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             case .enum:
                 willBeSetArgument = "willBeSet: newValue != \(swiftDefaultValue), "
                 defaultValueArgument = "default: \(swiftDefaultValue), "
+            case .float, .double:
+                // Compare the bit pattern so that `-0.0` is treated as a non-default value and
+                // preserved, matching the behavior of the other runtimes.
+                willBeSetArgument = "willBeSet: newValue.bitPattern != 0, "
+                defaultValueArgument = ""
             case .message, .group:
                 preconditionFailure("message/group fields should have been handled by hasFieldPresence")
             default:

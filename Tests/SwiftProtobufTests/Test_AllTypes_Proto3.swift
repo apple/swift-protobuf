@@ -597,6 +597,78 @@ final class Test_AllTypes_Proto3: XCTestCase, PBTestHelpers {
         XCTAssertEqual(a, b)
     }
 
+    func testNegativeZero_optionalFloat() throws {
+        let empty = MessageTestType()
+        var m = empty
+        m.optionalFloat = -0.0
+        XCTAssertEqual(m.optionalFloat.sign, .minus)
+        XCTAssertNotEqual(m, empty)
+
+        // Binary
+        let bytes: [UInt8] = try m.serializedBytes()
+        XCTAssertEqual(bytes, [93, 0, 0, 0, 128])
+        let fromBinary = try MessageTestType(serializedBytes: bytes)
+        XCTAssertEqual(fromBinary.optionalFloat.sign, .minus)
+        XCTAssertEqual(fromBinary, m)
+        XCTAssertEqual(fromBinary.hashValue, m.hashValue)
+
+        // JSON
+        let fromJSON = try MessageTestType(jsonString: "{\"optionalFloat\":-0}")
+        XCTAssertEqual(fromJSON.optionalFloat.sign, .minus)
+        XCTAssertEqual(fromJSON, m)
+        XCTAssertEqual(try MessageTestType(jsonString: "{\"optionalFloat\":\"-0\"}"), m)
+        XCTAssertEqual(try MessageTestType(jsonString: try m.jsonString()), m)
+
+        // TextFormat
+        let fromText = try MessageTestType(textFormatString: "optional_float: -0")
+        XCTAssertEqual(fromText.optionalFloat.sign, .minus)
+        XCTAssertEqual(fromText, m)
+        XCTAssertEqual(try MessageTestType(textFormatString: m.textFormatString()), m)
+
+        // Setting back to positive zero restores the default.
+        m.optionalFloat = 0.0
+        XCTAssertEqual(m.optionalFloat.sign, .plus)
+        XCTAssertEqual(m, empty)
+        XCTAssertEqual(m.hashValue, empty.hashValue)
+        XCTAssertEqual(try m.serializedBytes(), [])
+    }
+
+    func testNegativeZero_optionalDouble() throws {
+        let empty = MessageTestType()
+        var m = empty
+        m.optionalDouble = -0.0
+        XCTAssertEqual(m.optionalDouble.sign, .minus)
+        XCTAssertNotEqual(m, empty)
+
+        // Binary
+        let bytes: [UInt8] = try m.serializedBytes()
+        XCTAssertEqual(bytes, [97, 0, 0, 0, 0, 0, 0, 0, 128])
+        let fromBinary = try MessageTestType(serializedBytes: bytes)
+        XCTAssertEqual(fromBinary.optionalDouble.sign, .minus)
+        XCTAssertEqual(fromBinary, m)
+        XCTAssertEqual(fromBinary.hashValue, m.hashValue)
+
+        // JSON
+        let fromJSON = try MessageTestType(jsonString: "{\"optionalDouble\":-0}")
+        XCTAssertEqual(fromJSON.optionalDouble.sign, .minus)
+        XCTAssertEqual(fromJSON, m)
+        XCTAssertEqual(try MessageTestType(jsonString: "{\"optionalDouble\":\"-0\"}"), m)
+        XCTAssertEqual(try MessageTestType(jsonString: try m.jsonString()), m)
+
+        // TextFormat
+        let fromText = try MessageTestType(textFormatString: "optional_double: -0")
+        XCTAssertEqual(fromText.optionalDouble.sign, .minus)
+        XCTAssertEqual(fromText, m)
+        XCTAssertEqual(try MessageTestType(textFormatString: m.textFormatString()), m)
+
+        // Setting back to positive zero restores the default.
+        m.optionalDouble = 0.0
+        XCTAssertEqual(m.optionalDouble.sign, .plus)
+        XCTAssertEqual(m, empty)
+        XCTAssertEqual(m.hashValue, empty.hashValue)
+        XCTAssertEqual(try m.serializedBytes(), [])
+    }
+
     func testEncoding_optionalBool() throws {
         assertEncode([104, 1]) { (o: inout MessageTestType) in o.optionalBool = true }
         assertDecodeSucceeds([104, 1]) { (o: MessageTestType) in

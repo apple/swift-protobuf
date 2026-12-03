@@ -521,40 +521,10 @@ extension MessageStorage {
             self.updateValue(of: field, to: source.value(of: field) as Int64)
 
         case .double:
-            let value = source.value(of: field) as Double
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                // Preserve `-0.0` on proto3 implicit-presence fields without leaving non-zero
-                // sign bits in `buffer` alongside a cleared has-bit.
-                let willBeSet = schema.fieldHasPresence(field) ? true : (value != 0 || value.sign == .minus)
-                updateValue(
-                    at: offset,
-                    to: willBeSet ? value : 0,
-                    willBeSet: willBeSet,
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: value, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
+            self.updateValue(of: field, to: source.value(of: field) as Double)
 
         case .float:
-            let value = source.value(of: field) as Float
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                // Preserve `-0.0` on proto3 implicit-presence fields without leaving non-zero
-                // sign bits in `buffer` alongside a cleared has-bit.
-                let willBeSet = schema.fieldHasPresence(field) ? true : (value != 0 || value.sign == .minus)
-                updateValue(
-                    at: offset,
-                    to: willBeSet ? value : 0,
-                    willBeSet: willBeSet,
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: value, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
+            self.updateValue(of: field, to: source.value(of: field) as Float)
 
         case .string:
             self.updateValue(of: field, to: source.value(of: field) as String)

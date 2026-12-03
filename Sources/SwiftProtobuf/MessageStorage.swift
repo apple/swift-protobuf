@@ -610,16 +610,24 @@ extension MessageStorage {
     }
 
     /// Updates the `Float` value at the given offset in the storage, along with its presence.
+    ///
+    /// When the value will not be set, zero is stored instead of `newValue` so that the storage
+    /// never retains a sign bit (from `-0.0`) for a field that is not present, which would break
+    /// bitwise equality and hashing.
     @_alwaysEmitIntoClient @inline(__always)
     public func updateValue(at offset: Int, to newValue: Float, willBeSet: Bool, hasBit: HasBit) {
-        typedPointer(at: offset, as: Float.self).pointee = newValue
+        typedPointer(at: offset, as: Float.self).pointee = willBeSet ? newValue : 0
         _ = updatePresence(hasBit: hasBit, willBeSet: willBeSet)
     }
 
     /// Updates the `Double` value at the given offset in the storage, along with its presence.
+    ///
+    /// When the value will not be set, zero is stored instead of `newValue` so that the storage
+    /// never retains a sign bit (from `-0.0`) for a field that is not present, which would break
+    /// bitwise equality and hashing.
     @_alwaysEmitIntoClient @inline(__always)
     public func updateValue(at offset: Int, to newValue: Double, willBeSet: Bool, hasBit: HasBit) {
-        typedPointer(at: offset, as: Double.self).pointee = newValue
+        typedPointer(at: offset, as: Double.self).pointee = willBeSet ? newValue : 0
         _ = updatePresence(hasBit: hasBit, willBeSet: willBeSet)
     }
 
@@ -1133,6 +1141,9 @@ extension MessageStorage {
     }
 
     /// Updates the `Float` value of the given field, tracking its presence accordingly.
+    ///
+    /// For fields without explicit presence, `-0.0` is treated as a non-default value (by comparing
+    /// the bit pattern) so that it is preserved.
     func updateValue(of field: MessageSchema.Field, to newValue: Float) {
         let offset = schema.byteOffset(of: field)
         switch field.presence {
@@ -1140,7 +1151,7 @@ extension MessageStorage {
             updateValue(
                 at: offset,
                 to: newValue,
-                willBeSet: schema.fieldHasPresence(field) ? true : (newValue != 0),
+                willBeSet: schema.fieldHasPresence(field) ? true : (newValue.bitPattern != 0),
                 hasBit: (hasByteOffset, hasMask)
             )
         case .oneOfMember(let oneofOffset):
@@ -1149,6 +1160,9 @@ extension MessageStorage {
     }
 
     /// Updates the `Double` value of the given field, tracking its presence accordingly.
+    ///
+    /// For fields without explicit presence, `-0.0` is treated as a non-default value (by comparing
+    /// the bit pattern) so that it is preserved.
     func updateValue(of field: MessageSchema.Field, to newValue: Double) {
         let offset = schema.byteOffset(of: field)
         switch field.presence {
@@ -1156,7 +1170,7 @@ extension MessageStorage {
             updateValue(
                 at: offset,
                 to: newValue,
-                willBeSet: schema.fieldHasPresence(field) ? true : (newValue != 0),
+                willBeSet: schema.fieldHasPresence(field) ? true : (newValue.bitPattern != 0),
                 hasBit: (hasByteOffset, hasMask)
             )
         case .oneOfMember(let oneofOffset):
