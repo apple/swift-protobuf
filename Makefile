@@ -178,7 +178,6 @@ PROTOS_DIRS=Sources/SwiftProtobuf Sources/SwiftProtobufPluginLibrary Sources/pro
 	default \
 	docs \
 	install \
-	pod-lib-lint \
 	reference \
 	regenerate \
 	regenerate-compiletests-multimodule-protos \
@@ -719,9 +718,3 @@ test-conformance: check-for-conformance-runner build Sources/Conformance/failure
 	  --text_format_failure_list Sources/Conformance/text_format_failure_list_swift.txt \
 	  --maximum_edition 2026 \
 	  $(SWIFT_CONFORMANCE_PLUGIN)
-
-# Validate the CocoaPods podspec file against the current tree state.
-pod-lib-lint:
-	@if [ `uname -s` = "Darwin" ] ; then \
-	  pod lib lint SwiftProtobuf.podspec ; \
-	fi
