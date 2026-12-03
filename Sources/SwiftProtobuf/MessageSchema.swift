@@ -413,6 +413,23 @@ public final class MessageSchema: @unchecked Sendable {
             "The schema string should have a pointer-based representation; this is a generator bug"
         )
         let schemaBuffer = schema.rawBufferPointer
+        assert(
+            schemaBuffer.count >= messageSchemaHeaderSize,
+            "The schema is too short to contain a message schema header; this is a generator bug"
+        )
+        precondition(Self.version(from: schemaBuffer) == 0, "This runtime only supports version 0 message schemas")
+        let nameLengthOffset = messageSchemaHeaderSize + Self.fieldCount(from: schemaBuffer) * fieldSchemaSize
+        // The field schemas are followed by the message name, which starts with its length as a
+        // 2-byte base-128 integer, so the schema must have at least those 2 bytes after the fields.
+        assert(
+            schemaBuffer.count >= nameLengthOffset + 2,
+            "The schema size in bytes was not consistent with the number of fields; this is a generator bug"
+        )
+        assert(
+            schemaBuffer.count >= nameLengthOffset + 2
+                + fixed2ByteBase128(in: schemaBuffer, atByteOffset: nameLengthOffset),
+            "The schema is too short to contain the message name; this is a generator bug"
+        )
         self.schema = schemaBuffer
         self.reflection = reflection
         // Use a placeholder if nil so all stored properties are initialized before
@@ -469,6 +486,7 @@ public final class MessageSchema: @unchecked Sendable {
         if repeatedCount > 0 {
             let alignment = MemoryLayout<RepeatedFieldForLayout>.alignment
             computedSize = (computedSize + alignment - 1) & ~(alignment - 1)
+            Self.checkBucketOffset(computedSize)
             packedBucketOffsetsLo |= (UInt64(computedSize) &<< 16)
             computedSize += repeatedCount * MemoryLayout<RepeatedFieldForLayout>.stride
         }
@@ -477,6 +495,7 @@ public final class MessageSchema: @unchecked Sendable {
         if mapCount > 0 {
             let alignment = MemoryLayout<MapFieldForLayout>.alignment
             computedSize = (computedSize + alignment - 1) & ~(alignment - 1)
+            Self.checkBucketOffset(computedSize)
             packedBucketOffsetsLo |= (UInt64(computedSize) &<< 32)
             computedSize += mapCount * MemoryLayout<MapFieldForLayout>.stride
         }
@@ -485,6 +504,7 @@ public final class MessageSchema: @unchecked Sendable {
         if messageCount > 0 {
             let alignment = MemoryLayout<SingularMessageFieldForLayout>.alignment
             computedSize = (computedSize + alignment - 1) & ~(alignment - 1)
+            Self.checkBucketOffset(computedSize)
             packedBucketOffsetsLo |= (UInt64(computedSize) &<< 48)
             computedSize += messageCount * MemoryLayout<SingularMessageFieldForLayout>.stride
         }
@@ -493,6 +513,7 @@ public final class MessageSchema: @unchecked Sendable {
         if stringCount > 0 {
             let alignment = MemoryLayout<String>.alignment
             computedSize = (computedSize + alignment - 1) & ~(alignment - 1)
+            Self.checkBucketOffset(computedSize)
             packedBucketOffsetsHi |= UInt64(computedSize)
             computedSize += stringCount * MemoryLayout<String>.stride
         }
@@ -501,6 +522,7 @@ public final class MessageSchema: @unchecked Sendable {
         if bytesCount > 0 {
             let alignment = MemoryLayout<Data>.alignment
             computedSize = (computedSize + alignment - 1) & ~(alignment - 1)
+            Self.checkBucketOffset(computedSize)
             packedBucketOffsetsHi |= (UInt64(computedSize) &<< 16)
             computedSize += bytesCount * MemoryLayout<Data>.stride
         }
@@ -539,17 +561,6 @@ public final class MessageSchema: @unchecked Sendable {
                 }
             }
         }
-
-        precondition(version == 0, "This runtime only supports version 0 message schemas")
-        precondition(
-            self.schema.count >= messageSchemaHeaderSize + self.fieldCount * fieldSchemaSize,
-            """
-            The schema size in bytes was not consistent with the number of fields \
-            (got \(self.schema.count), expected at least \
-            \(messageSchemaHeaderSize + self.fieldCount * fieldSchemaSize)); \
-            this is a generator bug
-            """
-        )
     }
 }
 
@@ -582,13 +593,23 @@ extension MessageSchema {
         fixed3ByteBase128(in: schema, atByteOffset: 4)
     }
 
-    /// The version of the schema data.
+    /// Helper function to read the version of the given schema string.
     ///
     /// Currently, the runtime only supports version 0. If the schema needs to change in a breaking
     /// way, the generator should increment the version and the runtime implementation should detect
     /// the new version while maintaining the ability to read the older schemas.
-    private var version: UInt8 {
+    private static func version(from schema: UnsafeRawBufferPointer) -> UInt8 {
         schema.load(fromByteOffset: 0, as: UInt8.self)
+    }
+
+    /// Asserts in debug builds that a computed storage bucket offset fits in the 16 bits used to
+    /// store it.
+    ///
+    /// The generator rejects messages whose layout would exceed this, so this only guards against
+    /// malformed schemas.
+    @inline(__always)
+    private static func checkBucketOffset(_ offset: Int) {
+        assert(offset <= Int(UInt16.max), "The message storage layout is too large; this is a generator bug")
     }
 
     /// The extensibility mode of the message.
