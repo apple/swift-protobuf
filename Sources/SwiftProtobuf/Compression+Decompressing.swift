@@ -34,13 +34,15 @@ extension Compression {
             preconditionFailure("Compressed data too short to contain size header")
         }
 
-        let size = Int(UInt32(b0) | (UInt32(b1) &<< 8) | (UInt32(b2) &<< 16) | (UInt32(b3) &<< 24))
+        let rawSize = UInt32(b0) | (UInt32(b1) &<< 8) | (UInt32(b2) &<< 16) | (UInt32(b3) &<< 24)
 
         // The most significant bit of the size is reserved for future
-        // expansion.
-        guard (size & 0x8000_0000) == 0 else {
+        // expansion. Check it before converting to `Int`, which may only be
+        // 32 bits wide.
+        guard (rawSize & 0x8000_0000) == 0 else {
             preconditionFailure("Reserved bit in size header is set")
         }
+        let size = Int(truncatingIfNeeded: rawSize)
 
         var output: [UInt8] = []
         output.reserveCapacity(size)
@@ -111,6 +113,9 @@ extension Compression {
                 let startIndex = output.count - matchOffset
                 guard startIndex >= 0 else {
                     preconditionFailure("Invalid match offset")
+                }
+                guard matchLength <= size - output.count else {
+                    preconditionFailure("Invalid match length")
                 }
 
                 for i in 0..<matchLength {
