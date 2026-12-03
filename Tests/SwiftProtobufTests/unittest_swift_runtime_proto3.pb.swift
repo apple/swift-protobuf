@@ -111,12 +111,12 @@ nonisolated struct SwiftProtoTesting_Message3: @unchecked Swift.Sendable {
 
   var optionalFloat: Float {
     get { _storage.value(at: 104, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: newValue != 0, hasBit: (1, 8)) }
+    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (1, 8)) }
   }
 
   var optionalDouble: Double {
     get { _storage.value(at: 184, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(at: 184, to: newValue, willBeSet: newValue != 0, hasBit: (1, 16)) }
+    set { _uniqueStorage().updateValue(at: 184, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (1, 16)) }
   }
 
   var optionalBool: Bool {

@@ -63,7 +63,7 @@ nonisolated struct Google_Protobuf_DoubleValue: @unchecked Swift.Sendable {
   /// The double value.
   var value: Double {
     get { _storage.value(at: 8, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (0, 1)) }
   }
 
   init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
@@ -90,7 +90,7 @@ nonisolated struct Google_Protobuf_FloatValue: @unchecked Swift.Sendable {
   /// The float value.
   var value: Float {
     get { _storage.value(at: 4, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (0, 1)) }
   }
 
   init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }

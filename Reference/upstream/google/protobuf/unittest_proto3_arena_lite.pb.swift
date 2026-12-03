@@ -134,12 +134,12 @@ nonisolated struct Proto3ArenaLiteUnittest_TestAllTypes: @unchecked Swift.Sendab
 
   var optionalFloat: Float {
     get { _storage.value(at: 48, hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: newValue != 0, hasBit: (1, 128)) }
+    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (1, 128)) }
   }
 
   var optionalDouble: Double {
     get { _storage.value(at: 104, hasBit: (2, 1)) }
-    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: newValue != 0, hasBit: (2, 1)) }
+    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (2, 1)) }
   }
 
   var optionalBool: Bool {

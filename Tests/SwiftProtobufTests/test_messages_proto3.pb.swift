@@ -120,12 +120,12 @@ nonisolated struct SwiftProtoTesting_Test3_TestAllTypesProto3: @unchecked Swift.
 
   var optionalFloat: Float {
     get { _storage.value(at: 80, hasBit: (3, 4)) }
-    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: newValue != 0, hasBit: (3, 4)) }
+    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (3, 4)) }
   }
 
   var optionalDouble: Double {
     get { _storage.value(at: 224, hasBit: (3, 8)) }
-    set { _uniqueStorage().updateValue(at: 224, to: newValue, willBeSet: newValue != 0, hasBit: (3, 8)) }
+    set { _uniqueStorage().updateValue(at: 224, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (3, 8)) }
   }
 
   var optionalBool: Bool {
