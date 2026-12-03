@@ -487,4 +487,18 @@ extension MessageStorage {
         }
         return result
     }
+
+    /// Hashes the map field in this storage into the given hasher.
+    ///
+    /// The hash is computed by the underlying Swift `Dictionary`, so it is independent of the
+    /// dictionary's iteration order and consistent with `isMapField(_:equalToSameFieldIn:)`.
+    ///
+    /// - Precondition: The field must be present and must be a map field.
+    func hashMapField(_ field: MessageSchema.Field, into hasher: inout Hasher) {
+        let mapSchema = messageSchema(for: field)
+        let pointer = rawPointer(for: field)
+        withUnsafeMutablePointer(to: &hasher) {
+            mapSchema.invokeWitness(.mapHash(pointer: pointer, hasher: $0))
+        }
+    }
 }

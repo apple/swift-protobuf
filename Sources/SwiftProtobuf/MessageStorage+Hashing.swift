@@ -26,8 +26,6 @@ extension MessageStorage {
     /// differently from one where that field is not present but has a default defined to be 100.
     @inline(never)
     func hash(into hasher: inout Hasher) {
-        var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
-
         // Hash all of the trivial values (including has-bits) as a single slice of bytes up front.
         let firstNontrivialStorageOffset = schema.firstNontrivialOffset
         if firstNontrivialStorageOffset != 0 {
@@ -48,17 +46,7 @@ extension MessageStorage {
 
             switch field.fieldMode.cardinality {
             case .map:
-                guard let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) else {
-                    continue
-                }
-                forEachMapEntry(
-                    in: field,
-                    useDeterministicOrdering: false,
-                    workingSpace: workingSpace
-                ) {
-                    $0.hash(into: &hasher)
-                    return .continue
-                }
+                hashMapField(field, into: &hasher)
 
             case .array:
                 switch field.rawFieldType {

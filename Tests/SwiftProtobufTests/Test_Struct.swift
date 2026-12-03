@@ -158,6 +158,39 @@ final class Test_Struct: XCTestCase, PBTestHelpers {
         XCTAssertNotEqual(a1literalHash, a2decodedHash)
     }
 
+    func test_hashIsIndependentOfInsertionOrder() throws {
+        let keys = (0..<32).map { "key\($0)" }
+        func value(for index: Int) -> Google_Protobuf_Value {
+            var nested = Google_Protobuf_Struct()
+            nested.fields["a"] = Google_Protobuf_Value(numberValue: Double(index))
+            nested.fields["b"] = Google_Protobuf_Value(numberValue: Double(index) / 2)
+            var value = Google_Protobuf_Value()
+            value.structValue = nested
+            return value
+        }
+
+        // Swift dictionaries are seeded per instance, so repeat a few times to make it likely that
+        // equal maps iterate their entries in different orders.
+        for _ in 0..<10 {
+            var forward = Google_Protobuf_Struct()
+            var reverse = Google_Protobuf_Struct()
+            for (index, key) in keys.enumerated() {
+                forward.fields[key] = value(for: index)
+            }
+            for (index, key) in keys.enumerated().reversed() {
+                reverse.fields[key] = value(for: index)
+            }
+            let decoded = try Google_Protobuf_Struct(jsonString: try forward.jsonString())
+
+            for (lhs, rhs) in [(forward, reverse), (forward, decoded), (reverse, decoded)] {
+                XCTAssertEqual(lhs, rhs)
+                XCTAssertEqual(lhs.hashValue, rhs.hashValue)
+                XCTAssertTrue(Set([lhs]).contains(rhs))
+                XCTAssertEqual([lhs: 1][rhs], 1)
+            }
+        }
+    }
+
     func test_JSON_nested_struct() throws {
         // Every entry in a Struct holds a Value, so the max depth is 1/2 of the limit.
         let limit = JSONDecodingOptions().messageDepthLimit / 2
