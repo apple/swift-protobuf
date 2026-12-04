@@ -163,7 +163,9 @@ extension Message {
     /// of a message.
     @_spi(ForGeneratedCodeOnly)
     public func _protobuf_extensionStorage() -> ExtensionStorage {
-        storageForRuntime.extensionStorage
+        // If the message has never had any extensions set, return the shared empty storage
+        // instead of allocating; callers only read from it.
+        storageForRuntime.extensionStorage ?? .empty
     }
 
     /// Convenience method for generated code to retrieve the underlying storage for the extensions
@@ -171,6 +173,6 @@ extension Message {
     @_spi(ForGeneratedCodeOnly)
     public mutating func _protobuf_uniqueExtensionStorage() -> ExtensionStorage {
         _protobuf_ensureUniqueStorage(accessToken: .init())
-        return storageForRuntime.extensionStorage
+        return storageForRuntime.allocatedExtensionStorage()
     }
 }

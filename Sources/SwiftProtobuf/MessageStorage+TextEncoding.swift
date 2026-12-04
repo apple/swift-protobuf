@@ -37,7 +37,7 @@ extension MessageStorage {
         if options.printUnknownFields {
             emitUnknownFields(bytes: unknownFields.data, into: &encoder)
         }
-        extensionStorage.serializeText(into: &encoder, options: options)
+        extensionStorage?.serializeText(into: &encoder, options: options)
     }
 
     /// Emits the text format representation of the receiver as a well-known-type `Any` to the

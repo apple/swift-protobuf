@@ -25,7 +25,7 @@ import Foundation
 /// `_MessageLayout`), each extension value is self-describing (it contains its own
 /// `_MessageExtension`).
 ///
-/// Ideally this would be `~Copyable`, but we store these in a `Dictionary` so we can't use
+/// Ideally this would be `~Copyable`, but we store these in an `Array` so we can't use
 /// non-copyable types as values yet. These values don't need to be and should not be shared, nor
 /// should they escape the owning `ExtensionStorage`, so they provide some low-level unsafe pointer
 /// APIs that would otherwise be dangerous. The owning `ExtensionStorage` is fully responsible for

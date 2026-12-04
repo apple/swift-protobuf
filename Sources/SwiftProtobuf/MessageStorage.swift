@@ -63,7 +63,11 @@ import Foundation
     public var unknownFields: UnknownStorage
 
     /// The storage used for extension field values.
-    public var extensionStorage: ExtensionStorage
+    ///
+    /// This is allocated lazily the first time an extension field is set or decoded, so that
+    /// messages without extensions do not pay for an extra heap allocation. Use
+    /// `allocatedExtensionStorage()` to get storage for mutation.
+    public var extensionStorage: ExtensionStorage? = nil
 
     /// Creates a new message storage instance for a message with the given layout.
     public init(schema: MessageSchema) {
@@ -76,7 +80,6 @@ import Foundation
             byteBuffer.initialize(repeating: 0)
         }
         self.unknownFields = UnknownStorage()
-        self.extensionStorage = ExtensionStorage()
     }
 
     deinit {
@@ -84,6 +87,21 @@ import Foundation
             deinitializeField(field)
         }
         buffer.deallocate()
+    }
+}
+
+extension MessageStorage {
+    /// Returns the extension storage for this message, allocating it first if necessary.
+    ///
+    /// This must only be called when the receiver is about to be mutated (i.e., it is already known
+    /// to be uniquely referenced).
+    func allocatedExtensionStorage() -> ExtensionStorage {
+        if let extensionStorage {
+            return extensionStorage
+        }
+        let newStorage = ExtensionStorage()
+        extensionStorage = newStorage
+        return newStorage
     }
 }
 
@@ -223,7 +241,9 @@ extension MessageStorage {
         // fashion, and copy the unknowns and extensions as well.
         destination.buffer.copyMemory(from: .init(rebasing: buffer[..<schema.firstNontrivialOffset]))
         destination.unknownFields = unknownFields
-        destination.extensionStorage = extensionStorage.copy()
+        if let extensionStorage, !extensionStorage.values.isEmpty {
+            destination.extensionStorage = extensionStorage.copy()
+        }
 
         // If there are no non-trivial fields, we're done.
         guard schema.firstNontrivialOffset != schema.storageSize else {
@@ -1776,7 +1796,7 @@ extension MessageStorage {
 
         // If any extension fields are groups or messages, we need to check their initialization
         // state.
-        guard extensionStorage.allSubmessagesAreInitialized else { return false }
+        guard extensionStorage?.allSubmessagesAreInitialized ?? true else { return false }
 
         return true
     }

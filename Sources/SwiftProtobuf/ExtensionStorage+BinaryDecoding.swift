@@ -485,12 +485,12 @@ extension ExtensionStorage {
         // We don't use `appendValue` here because it's more efficient to check for presence and
         // get the pointer to the array once and do multiple appends to it.
         let arrayValue: ExtensionValueStorage
-        if let existingValue = values[ext.field.fieldNumber] {
+        if let existingValue = storedValue(forFieldNumber: ext.field.fieldNumber) {
             arrayValue = existingValue
         } else {
             // Create an empty array to append the packed values to.
             arrayValue = ExtensionValueStorage(schema: ext, value: [T]())
-            values[ext.field.fieldNumber] = arrayValue
+            setStoredValue(arrayValue)
         }
         let pointer = arrayValue.unsafeMutablePointerToValue(as: [T].self)
 

@@ -32,7 +32,9 @@ extension MessageStorage {
             hasher.combine(bytes: .init(rebasing: buffer[..<firstNontrivialStorageOffset]))
         }
         hasher.combine(unknownFields.data)
-        extensionStorage.hash(into: &hasher)
+        // An empty extension storage contributes nothing to the hash, so a message whose extension
+        // storage was never allocated hashes the same as one whose storage is allocated but empty.
+        extensionStorage?.hash(into: &hasher)
 
         // If the message contains only trivial fields, we are done since we hashed them above.
         guard firstNontrivialStorageOffset != schema.storageSize else {
