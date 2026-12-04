@@ -203,8 +203,9 @@ internal class AnyMessageStorage {
         case .message(let message):
             valueMessage = message
         case .contentJSON(let contentJSON, let options):
-            // preTraverse() checks this for the top level only, so it is repeated
-            // here for a nested Any.
+            // The generated traverse() gets this check from preTraverse(), but the
+            // binary encoders no longer reach it for this state, so the decode that
+            // is allowed to fail happens here instead.
             guard let messageType = Google_Protobuf_Any.messageType(forTypeURL: _typeURL) else {
                 throw BinaryEncodingError.anyTranscodeFailure
             }

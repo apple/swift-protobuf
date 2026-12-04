@@ -126,22 +126,21 @@ internal struct BinaryEncodingVisitor: Visitor {
     /// bytes, so nested Anys don't get reserialized by every enclosing pass.
     /// The size is given by `BinaryEncodingSizeVisitor.serializedSize(of:)`.
     mutating func encode<M: Message>(message: M) throws {
-        guard M.self == Google_Protobuf_Any.self else {
-            try message.traverse(visitor: &self)
-            return
+        if M.self == Google_Protobuf_Any.self {
+            let any = message as! Google_Protobuf_Any
+            if try any._storage.traverseForBinaryEncoding(
+                visitor: &self,
+                unknownFields: any.unknownFields,
+                visitValue: { visitor, valueMessage, valueSize in
+                    visitor.encoder.startField(fieldNumber: 2, wireFormat: .lengthDelimited)
+                    visitor.encoder.putVarInt(value: valueSize)
+                    try visitor.encode(message: valueMessage)
+                }
+            ) {
+                return
+            }
         }
-        let any = message as! Google_Protobuf_Any
-        let encodedInPlace = try any._storage.traverseForBinaryEncoding(
-            visitor: &self,
-            unknownFields: any.unknownFields
-        ) { visitor, valueMessage, valueSize in
-            visitor.encoder.startField(fieldNumber: 2, wireFormat: .lengthDelimited)
-            visitor.encoder.putVarInt(value: valueSize)
-            try visitor.encode(message: valueMessage)
-        }
-        if !encodedInPlace {
-            try message.traverse(visitor: &self)
-        }
+        try message.traverse(visitor: &self)
     }
 
     mutating func visitSingularGroupField<G: Message>(value: G, fieldNumber: Int) throws {

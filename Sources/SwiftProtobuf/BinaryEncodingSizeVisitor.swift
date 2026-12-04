@@ -490,22 +490,21 @@ internal struct BinaryEncodingSizeVisitor: Visitor {
     /// from that message directly instead of building its `value` bytes, so
     /// nested Anys don't get reserialized by every enclosing pass.
     static func serializedSize<M: Message>(of message: M) throws -> Int {
-        guard M.self == Google_Protobuf_Any.self else {
-            return try message.serializedDataSize()
+        if M.self == Google_Protobuf_Any.self {
+            let any = message as! Google_Protobuf_Any
+            var sizer = BinaryEncodingSizeVisitor()
+            if try any._storage.traverseForBinaryEncoding(
+                visitor: &sizer,
+                unknownFields: any.unknownFields,
+                visitValue: { sizer, _, valueSize in
+                    let tagSize = FieldTag(fieldNumber: 2, wireFormat: .lengthDelimited).encodedSize
+                    sizer.serializedSize += tagSize + Varint.encodedSize(of: UInt64(valueSize)) + valueSize
+                }
+            ) {
+                return sizer.serializedSize
+            }
         }
-        let any = message as! Google_Protobuf_Any
-        var sizer = BinaryEncodingSizeVisitor()
-        let sizedInPlace = try any._storage.traverseForBinaryEncoding(
-            visitor: &sizer,
-            unknownFields: any.unknownFields
-        ) { sizer, _, valueSize in
-            let tagSize = FieldTag(fieldNumber: 2, wireFormat: .lengthDelimited).encodedSize
-            sizer.serializedSize += tagSize + Varint.encodedSize(of: UInt64(valueSize)) + valueSize
-        }
-        guard sizedInPlace else {
-            return try message.serializedDataSize()
-        }
-        return sizer.serializedSize
+        return try message.serializedDataSize()
     }
 }
 
