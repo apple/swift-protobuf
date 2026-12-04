@@ -904,11 +904,15 @@ extension MessageSchema {
     /// avoiding strong references to weakly imported message types and their `Equatable` conformance.
     @_spi(ForGeneratedCodeOnly)
     public func areEqual(_ lhs: UnsafeRawPointer, _ rhs: UnsafeRawPointer) -> Bool {
-        var isEqual = false
-        withUnsafeMutablePointer(to: &isEqual) { resultPtr in
-            invokeWitness(.messageEqual(lhs: lhs, rhs: rhs, result: resultPtr))
+        var lStorage: Unmanaged<MessageStorage>? = nil
+        var rStorage: Unmanaged<MessageStorage>? = nil
+        withUnsafeMutablePointer(to: &lStorage) {
+            invokeWitness(.messageGetStorage(pointer: lhs, result: $0))
         }
-        return isEqual
+        withUnsafeMutablePointer(to: &rStorage) {
+            invokeWitness(.messageGetStorage(pointer: rhs, result: $0))
+        }
+        return lStorage!.takeUnretainedValue().isEqual(to: rStorage!.takeUnretainedValue())
     }
 }
 
