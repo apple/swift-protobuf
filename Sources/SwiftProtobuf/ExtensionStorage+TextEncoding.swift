@@ -21,14 +21,14 @@ import Foundation
 extension ExtensionStorage {
     /// Serializes the extension fields in the receiver to the given text format encoder.
     func serializeText(into encoder: inout TextFormatEncoder, options: TextFormatEncodingOptions) {
-        for (_, value) in values {
+        forEachStoredValue { _, value in
             serializeExtensionValue(value, into: &encoder, options: options)
         }
     }
 
     /// Serializes a single extension field in the storage into the given text format encoder.
     private func serializeExtensionValue(
-        _ value: ExtensionValueStorage,
+        _ value: borrowing ExtensionValueStorage,
         into encoder: inout TextFormatEncoder,
         options: TextFormatEncodingOptions
     ) {

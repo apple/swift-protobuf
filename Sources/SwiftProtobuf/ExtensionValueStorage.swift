@@ -25,12 +25,11 @@ import Foundation
 /// `_MessageLayout`), each extension value is self-describing (it contains its own
 /// `_MessageExtension`).
 ///
-/// Ideally this would be `~Copyable`, but we store these in an `Array` so we can't use
-/// non-copyable types as values yet. These values don't need to be and should not be shared, nor
-/// should they escape the owning `ExtensionStorage`, so they provide some low-level unsafe pointer
-/// APIs that would otherwise be dangerous. The owning `ExtensionStorage` is fully responsible for
-/// deallocating these values.
-@usableFromInline package struct ExtensionValueStorage {
+/// These values are non-copyable because each one uniquely owns its heap storage (if any), which
+/// is deinitialized and deallocated when the value is destroyed. They should not escape the
+/// owning `ExtensionStorage`, so they provide some low-level unsafe pointer APIs that would
+/// otherwise be dangerous.
+@usableFromInline package struct ExtensionValueStorage: ~Copyable {
     /// The message extension that this field represents.
     @usableFromInline let schema: ExtensionSchema
 
@@ -66,8 +65,11 @@ import Foundation
         self.storage = UInt64(UInt(bitPattern: typedStorage))
     }
 
-    /// Creates a new extension storage value for the given non-POD value (string, data, repeated
-    /// fields).
+    /// Creates a new extension storage value with uninitialized heap storage for a message, group,
+    /// or repeated enum value.
+    ///
+    /// The caller must initialize the heap storage (using the appropriate witness) before the
+    /// value is destroyed, because destroying it deinitializes that storage.
     @_alwaysEmitIntoClient @inline(__always)
     init(uninitializedMessageExtensionField schema: ExtensionSchema) {
         self.schema = schema
@@ -75,12 +77,18 @@ import Foundation
         self.storage = UInt64(UInt(bitPattern: pointer))
     }
 
+    /// Creates a new extension storage value that is a bitwise copy of the given trivial (POD or
+    /// singular enum) value.
+    ///
+    /// - Precondition: `other` must not hold a pointer to heap-allocated storage.
+    init(bitwiseCopyingTrivialValueOf other: borrowing ExtensionValueStorage) {
+        self.schema = other.schema
+        self.storage = other.storage
+    }
+
     /// Deinitializes the value stored in the receiver and deallocates its heap storage if it uses
     /// any.
-    ///
-    /// The receiver should not be used after this method is called.
-    @usableFromInline
-    func release() {
+    deinit {
         let field = schema.field
         switch field.fieldMode.cardinality {
         case .map:

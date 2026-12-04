@@ -21,7 +21,7 @@ private typealias MessageType = SwiftProtoTesting_TestAllExtensions
 
 /// Returns the field numbers of the extensions stored in the given message, in storage order.
 private func storedFieldNumbers(_ message: MessageType) -> [UInt32] {
-    message._protobuf_extensionStorage().values.map(\.fieldNumber)
+    message._protobuf_extensionStorage().fieldNumbers
 }
 
 /// Returns a value indicating whether the given message still uses the shared empty extension
@@ -116,6 +116,58 @@ private func usesSharedEmptyExtensionStorage(_ message: MessageType) -> Bool {
         message.SwiftProtoTesting_optionalStringExtension = "b"
         message.SwiftProtoTesting_optionalInt32Extension = 3
         #expect(storedFieldNumbers(message) == [1, 14])
+    }
+
+    @Test func manyOutOfOrderInsertsAndRemovalsKeepValuesSorted() {
+        // Insert enough values in descending field number order that the storage grows several
+        // times and every insert shifts the existing values.
+        var message = MessageType()
+        message.SwiftProtoTesting_repeatedNestedEnumExtension = [.foo, .bar]
+        message.SwiftProtoTesting_repeatedNestedMessageExtension = [.with { $0.bb = 1 }]
+        message.SwiftProtoTesting_repeatedStringExtension = ["a", "b"]
+        message.SwiftProtoTesting_repeatedInt32Extension = [1, 2, 3]
+        message.SwiftProtoTesting_optionalNestedEnumExtension = .baz
+        message.SwiftProtoTesting_optionalNestedMessageExtension = .with { $0.bb = 2 }
+        message.SwiftProtoTesting_optionalBytesExtension = Data([1, 2])
+        message.SwiftProtoTesting_optionalStringExtension = "s"
+        message.SwiftProtoTesting_optionalBoolExtension = true
+        message.SwiftProtoTesting_optionalDoubleExtension = 1.5
+        message.SwiftProtoTesting_optionalFixed64Extension = 8
+        message.SwiftProtoTesting_optionalFixed32Extension = 7
+        message.SwiftProtoTesting_optionalUint32Extension = 3
+        message.SwiftProtoTesting_optionalInt32Extension = 1
+        let allFieldNumbers: [UInt32] = [1, 3, 7, 8, 12, 13, 14, 15, 18, 21, 31, 44, 48, 51]
+        #expect(storedFieldNumbers(message) == allFieldNumbers)
+
+        // Removing values from the front, middle, and end of a copy doesn't affect the original.
+        var copy = message
+        copy.clearSwiftProtoTesting_optionalInt32Extension()
+        copy.clearSwiftProtoTesting_optionalStringExtension()
+        copy.SwiftProtoTesting_repeatedNestedEnumExtension = []
+        copy.SwiftProtoTesting_repeatedNestedMessageExtension[0].bb = 3
+        copy.SwiftProtoTesting_optionalBytesExtension = Data([3])
+        #expect(storedFieldNumbers(copy) == [3, 7, 8, 12, 13, 15, 18, 21, 31, 44, 48])
+        #expect(storedFieldNumbers(message) == allFieldNumbers)
+        #expect(message.SwiftProtoTesting_optionalInt32Extension == 1)
+        #expect(message.SwiftProtoTesting_optionalStringExtension == "s")
+        #expect(message.SwiftProtoTesting_repeatedNestedEnumExtension == [.foo, .bar])
+        #expect(message.SwiftProtoTesting_repeatedNestedMessageExtension[0].bb == 1)
+        #expect(message.SwiftProtoTesting_optionalBytesExtension == Data([1, 2]))
+
+        // The values that remain in the copy are intact.
+        #expect(copy.SwiftProtoTesting_optionalUint32Extension == 3)
+        #expect(copy.SwiftProtoTesting_optionalDoubleExtension == 1.5)
+        #expect(copy.SwiftProtoTesting_optionalNestedMessageExtension.bb == 2)
+        #expect(copy.SwiftProtoTesting_optionalNestedEnumExtension == .baz)
+        #expect(copy.SwiftProtoTesting_repeatedInt32Extension == [1, 2, 3])
+        #expect(copy.SwiftProtoTesting_repeatedStringExtension == ["a", "b"])
+        #expect(copy.SwiftProtoTesting_repeatedNestedMessageExtension[0].bb == 3)
+
+        // Re-inserting removed values puts them back in order.
+        copy.SwiftProtoTesting_optionalStringExtension = "t"
+        copy.SwiftProtoTesting_optionalInt32Extension = 4
+        #expect(storedFieldNumbers(copy) == [1, 3, 7, 8, 12, 13, 14, 15, 18, 21, 31, 44, 48])
+        #expect(copy != message)
     }
 
     @Test func unallocatedAndEmptyAllocatedStorageAreEqual() {

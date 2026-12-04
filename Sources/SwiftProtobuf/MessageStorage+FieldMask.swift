@@ -370,7 +370,7 @@ extension MessageStorage {
                 }
             }
 
-            if let sourceExtensions = source.extensionStorage, !sourceExtensions.values.isEmpty {
+            if let sourceExtensions = source.extensionStorage, !sourceExtensions.isEmpty {
                 dest.allocatedExtensionStorage().mergeAllPresentExtensions(
                     from: sourceExtensions,
                     pendingSubmessages: &stack
@@ -640,7 +640,9 @@ extension ExtensionStorage {
         from source: ExtensionStorage,
         pendingSubmessages: inout [(dest: MessageStorage, source: MessageStorage)]
     ) {
-        for (fieldNumber, srcValue) in source.values {
+        // `self` is mutated while `source`'s values are borrowed, so they must not be the same storage.
+        assert(source !== self, "Cannot merge extension storage into itself")
+        source.forEachStoredValue { fieldNumber, srcValue in
             let ext = srcValue.schema
             let field = ext.field
 
@@ -658,8 +660,8 @@ extension ExtensionStorage {
                     appendExtensionArray(ext, from: srcValue, type: [Double].self)
                 case .enum:
                     let count = source.elementCount(forAssumedPresentRepeatedEnumField: ext)
-                    guard count > 0 else { continue }
-                    if storedValue(forFieldNumber: fieldNumber) == nil {
+                    guard count > 0 else { return }
+                    if !index(forFieldNumber: fieldNumber).found {
                         let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
                         ext.enumSchema.invokeWitness(
                             .arrayCopyInitialize(
@@ -676,8 +678,8 @@ extension ExtensionStorage {
                     }
                 case .group, .message:
                     let count = source.elementCount(forAssumedPresentRepeatedMessageField: ext)
-                    guard count > 0 else { continue }
-                    if storedValue(forFieldNumber: fieldNumber) == nil {
+                    guard count > 0 else { return }
+                    if !index(forFieldNumber: fieldNumber).found {
                         let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
                         ext.messageSchema.invokeWitness(
                             .arrayCopyInitialize(
@@ -716,7 +718,7 @@ extension ExtensionStorage {
                     updateValue(of: ext, to: srcValue.value(as: Data.self))
 
                 case .group, .message:
-                    if storedValue(forFieldNumber: fieldNumber) != nil {
+                    if index(forFieldNumber: fieldNumber).found {
                         let srcStorage = source.messageStorage(forAssumedPresentSingularMessageField: ext)
                         let destStorage = self.uniqueMessageStorage(forSingularMessageField: ext)
                         pendingSubmessages.append((dest: destStorage, source: srcStorage))
@@ -736,8 +738,8 @@ extension ExtensionStorage {
 
                 default:
                     // POD scalar or enum raw value stored inline in `ExtensionValueStorage`.
-                    // `setStoredValue` releases any existing value.
-                    setStoredValue(srcValue)
+                    // `setStoredValue` deinitializes any existing value.
+                    setStoredValue(ExtensionValueStorage(bitwiseCopyingTrivialValueOf: srcValue))
                 }
 
             default:
@@ -748,14 +750,15 @@ extension ExtensionStorage {
 
     private func appendExtensionArray<T>(
         _ ext: ExtensionSchema,
-        from srcValue: ExtensionValueStorage,
+        from srcValue: borrowing ExtensionValueStorage,
         type: [T].Type
     ) {
         let srcArray = srcValue.value(as: [T].self)
         guard !srcArray.isEmpty else { return }
-        if let existing = storedValue(forFieldNumber: ext.field.fieldNumber) {
-            existing.unsafeMutablePointerToValue(as: [T].self).pointee.append(contentsOf: srcArray)
-        } else {
+        let found: Void? = withStoredValue(forFieldNumber: ext.field.fieldNumber) {
+            $0.unsafeMutablePointerToValue(as: [T].self).pointee.append(contentsOf: srcArray)
+        }
+        if found == nil {
             setStoredValue(ExtensionValueStorage(schema: ext, value: srcArray))
         }
     }

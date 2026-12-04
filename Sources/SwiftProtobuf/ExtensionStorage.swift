@@ -24,24 +24,50 @@ import Foundation
 /// CoW message that owns it to ensure that a deep copy is made before any mutating operation.
 @_spi(ForGeneratedCodeOnly)
 public final class ExtensionStorage {
+    /// A single stored extension value, along with its field number.
+    ///
+    /// The field number is stored alongside the value (rather than being read from its schema) so
+    /// that lookups can compare field numbers without an extra indirection.
+    @usableFromInline struct Entry: ~Copyable {
+        let fieldNumber: UInt32
+        @usableFromInline var value: ExtensionValueStorage
+
+        init(fieldNumber: UInt32, value: consuming ExtensionValueStorage) {
+            self.fieldNumber = fieldNumber
+            self.value = value
+        }
+    }
+
     /// The stored values of the extension fields, sorted in ascending order by field number.
     ///
-    /// Messages rarely have more than a handful of extensions set, so a sorted array is smaller and
+    /// Messages rarely have more than a handful of extensions set, so a sorted buffer is smaller and
     /// faster than a dictionary for the operations we need: lookups use a binary search, setting
     /// fields in increasing field number order (the common case, e.g., while decoding) is an
     /// append, and serialization, equality, and hashing can iterate in order without sorting.
     ///
-    /// TODO: This only has package visibility to allow MessageSet tests to access the values.
-    /// When we have a true reflection API, use that instead and make this internal again.
-    @usableFromInline package var values: [(fieldNumber: UInt32, value: ExtensionValueStorage)]
+    /// The first `entryCount` elements of this buffer are initialized; the rest of its
+    /// `entryCapacity` elements are uninitialized. It is `nil` until the first value is stored.
+    ///
+    /// Ideally this would be a `UniqueArray<Entry>`, which supports non-copyable elements, but that
+    /// requires a newer runtime than the OS versions we still need to support.
+    @usableFromInline var entries: UnsafeMutablePointer<Entry>?
+
+    /// The number of initialized elements in `entries`.
+    var entryCount: Int
+
+    /// The number of elements that `entries` has room for.
+    var entryCapacity: Int
 
     init() {
-        self.values = []
+        self.entries = nil
+        self.entryCount = 0
+        self.entryCapacity = 0
     }
 
     deinit {
-        for (_, value) in values {
-            value.release()
+        if let entries {
+            entries.deinitialize(count: entryCount)
+            entries.deallocate()
         }
     }
 
@@ -51,15 +77,28 @@ public final class ExtensionStorage {
     /// This instance must never be mutated.
     nonisolated(unsafe) static let empty = ExtensionStorage()
 
+    /// Indicates whether no extension values are stored.
+    var isEmpty: Bool {
+        entryCount == 0
+    }
+
+    /// The field numbers of the stored extension values, in ascending order.
+    ///
+    /// TODO: This only has package visibility to allow tests to inspect which extensions are
+    /// stored. When we have a true reflection API, use that instead and remove this.
+    package var fieldNumbers: [UInt32] {
+        (0..<entryCount).map { entries.unsafelyUnwrapped[$0].fieldNumber }
+    }
+
     /// Returns the index of the entry with the given field number if present, or the index at which
-    /// such an entry would be inserted to keep `values` sorted.
+    /// such an entry would be inserted to keep `entries` sorted.
     @usableFromInline
     func index(forFieldNumber fieldNumber: UInt32) -> (index: Int, found: Bool) {
         var low = 0
-        var high = values.count
+        var high = entryCount
         while low < high {
             let mid = low &+ (high &- low) >> 1
-            let midFieldNumber = values[mid].fieldNumber
+            let midFieldNumber = entries.unsafelyUnwrapped[mid].fieldNumber
             if midFieldNumber < fieldNumber {
                 low = mid &+ 1
             } else if midFieldNumber > fieldNumber {
@@ -71,51 +110,132 @@ public final class ExtensionStorage {
         return (low, false)
     }
 
-    /// Returns the stored value for the given field number, or nil if it is not present.
-    @usableFromInline
-    func storedValue(forFieldNumber fieldNumber: UInt32) -> ExtensionValueStorage? {
+    /// Calls the given closure with the stored value for the given field number and returns its
+    /// result, or returns nil without calling it if no value is stored for that field number.
+    ///
+    /// The value is only borrowed for the duration of the call; the storage must not be mutated
+    /// until the closure returns.
+    ///
+    /// This is `@inlinable` because the public `@_alwaysEmitIntoClient` accessors below call it from
+    /// generated code in other modules. Inlining it there lets the compiler specialize `Result` and
+    /// inline the closure instead of making an unspecialized generic call with a closure context.
+    /// The other helpers are only called from within this module, so they don't need it.
+    @inlinable
+    func withStoredValue<Result>(
+        forFieldNumber fieldNumber: UInt32,
+        _ body: (borrowing ExtensionValueStorage) throws -> Result
+    ) rethrows -> Result? {
         let (index, found) = index(forFieldNumber: fieldNumber)
-        return found ? values[index].value : nil
+        guard found else { return nil }
+        return try body(entries.unsafelyUnwrapped[index].value)
     }
 
-    /// Stores the given value, keeping `values` sorted by field number.
+    /// Calls the given closure with the stored value for the given extension and returns its
+    /// result, first storing the value returned by `makeValue` if no value is stored yet.
     ///
-    /// If a value is already stored for the same field number, it is replaced and released.
+    /// The value is only borrowed for the duration of the call; the storage must not be mutated
+    /// until the closure returns.
+    func withStoredValue<Result>(
+        for ext: ExtensionSchema,
+        insertingIfAbsent makeValue: () -> ExtensionValueStorage,
+        body: (borrowing ExtensionValueStorage) throws -> Result
+    ) rethrows -> Result {
+        let fieldNumber = ext.field.fieldNumber
+        let (index, found) = index(forFieldNumber: fieldNumber)
+        if !found {
+            insertEntry(Entry(fieldNumber: fieldNumber, value: makeValue()), at: index)
+        }
+        return try body(entries.unsafelyUnwrapped[index].value)
+    }
+
+    /// Calls the given closure with the field number and value of each stored extension, in
+    /// ascending order by field number.
+    ///
+    /// The values are only borrowed for the duration of each call; the storage must not be mutated
+    /// until the closure returns.
+    func forEachStoredValue(_ body: (UInt32, borrowing ExtensionValueStorage) throws -> Void) rethrows {
+        guard let entries else { return }
+        for i in 0..<entryCount {
+            try body(entries[i].fieldNumber, entries[i].value)
+        }
+    }
+
+    /// Stores the given value, keeping `entries` sorted by field number.
+    ///
+    /// If a value is already stored for the same field number, it is replaced and deinitialized.
     @usableFromInline
-    func setStoredValue(_ newValue: ExtensionValueStorage) {
-        assert(self !== ExtensionStorage.empty, "The shared empty extension storage must not be mutated")
+    func setStoredValue(_ newValue: consuming ExtensionValueStorage) {
         let fieldNumber = newValue.schema.field.fieldNumber
         // Fast path: fields are most often set in increasing field number order.
-        guard let last = values.last, fieldNumber <= last.fieldNumber else {
-            values.append((fieldNumber, newValue))
+        if entryCount == 0 || entries.unsafelyUnwrapped[entryCount &- 1].fieldNumber < fieldNumber {
+            insertEntry(Entry(fieldNumber: fieldNumber, value: newValue), at: entryCount)
             return
         }
         let (index, found) = index(forFieldNumber: fieldNumber)
         if found {
-            let oldValue = values[index].value
-            values[index].value = newValue
-            oldValue.release()
+            assert(self !== ExtensionStorage.empty, "The shared empty extension storage must not be mutated")
+            // Assigning over the existing value deinitializes it.
+            entries.unsafelyUnwrapped[index].value = newValue
         } else {
-            values.insert((fieldNumber, newValue), at: index)
+            insertEntry(Entry(fieldNumber: fieldNumber, value: newValue), at: index)
         }
     }
 
-    /// Removes and returns the stored value for the given field number, or returns nil if it is not
-    /// present.
-    ///
-    /// The caller is responsible for releasing the returned value.
+    /// Removes and deinitializes the stored value for the given field number, if present.
     @usableFromInline
-    func removeStoredValue(forFieldNumber fieldNumber: UInt32) -> ExtensionValueStorage? {
+    func removeStoredValue(forFieldNumber fieldNumber: UInt32) {
         let (index, found) = index(forFieldNumber: fieldNumber)
-        guard found else { return nil }
-        return values.remove(at: index).value
+        guard found else { return }
+        let base = entries.unsafelyUnwrapped
+        // Move the entry out and close the gap before the removed value is deinitialized, so that
+        // the storage is in a consistent state while that happens.
+        let removed = (base + index).move()
+        let trailingCount = entryCount &- index &- 1
+        if trailingCount > 0 {
+            (base + index).moveInitialize(from: base + index + 1, count: trailingCount)
+        }
+        entryCount &-= 1
+        _ = consume removed
+    }
+
+    /// Inserts the given entry at the given index, growing the buffer if needed.
+    ///
+    /// - Precondition: Inserting the entry at `index` must keep `entries` sorted by field number,
+    ///   and no entry may already be stored for its field number.
+    private func insertEntry(_ entry: consuming Entry, at index: Int) {
+        assert(self !== ExtensionStorage.empty, "The shared empty extension storage must not be mutated")
+        assert(index >= 0 && index <= entryCount, "Extension entry index out of range")
+        if entryCount == entryCapacity {
+            reallocateEntries(capacity: Swift.max(4, entryCapacity &* 2))
+        }
+        let base = entries.unsafelyUnwrapped
+        let trailingCount = entryCount &- index
+        if trailingCount > 0 {
+            (base + index + 1).moveInitialize(from: base + index, count: trailingCount)
+        }
+        (base + index).initialize(to: entry)
+        entryCount &+= 1
+    }
+
+    /// Moves the stored entries into a newly allocated buffer with the given capacity.
+    ///
+    /// - Precondition: `capacity` must be at least `entryCount`.
+    private func reallocateEntries(capacity: Int) {
+        precondition(capacity >= entryCount, "Extension storage capacity must not drop below its count")
+        let newEntries = UnsafeMutablePointer<Entry>.allocate(capacity: capacity)
+        if let entries {
+            newEntries.moveInitialize(from: entries, count: entryCount)
+            entries.deallocate()
+        }
+        entries = newEntries
+        entryCapacity = capacity
     }
 
     @inline(never)
     func copy() -> ExtensionStorage {
         let destination = ExtensionStorage()
-        destination.values.reserveCapacity(values.count)
-        for (fieldNumber, value) in values {
+        destination.reallocateEntries(capacity: entryCount)
+        forEachStoredValue { fieldNumber, value in
             let ext = value.schema
             let field = ext.field
             let destinationValue: ExtensionValueStorage
@@ -183,24 +303,27 @@ public final class ExtensionStorage {
                 default:
                     // It is a POD, so it's safe to just bitwise-copy the value instead of going
                     // through the `copyField` helper.
-                    destinationValue = value
+                    destinationValue = ExtensionValueStorage(bitwiseCopyingTrivialValueOf: value)
                 }
 
             default:
                 preconditionFailure("Unreachable")
             }
 
-            // We append to the destination array directly here instead of using `setStoredValue`
-            // because the source values are already sorted and the new storage is empty.
-            destination.values.append((fieldNumber, destinationValue))
+            // We append to the destination buffer directly here instead of using `setStoredValue`
+            // because the source values are already sorted and the new storage has enough capacity.
+            (destination.entries.unsafelyUnwrapped + destination.entryCount).initialize(
+                to: Entry(fieldNumber: fieldNumber, value: destinationValue)
+            )
+            destination.entryCount &+= 1
         }
         return destination
     }
 
     /// Indicates whether all message and group fields that are present are initialized.
     var allSubmessagesAreInitialized: Bool {
-        for (_, value) in values {
-            let ext = value.schema
+        for i in 0..<entryCount {
+            let ext = entries.unsafelyUnwrapped[i].value.schema
             let field = ext.field
             if field.rawFieldType == .message || field.rawFieldType == .group {
                 switch field.fieldMode.cardinality {
@@ -239,33 +362,33 @@ extension ExtensionStorage {
     /// Returns the value of the given message extension, or the default value if it is not set.
     @_alwaysEmitIntoClient @inline(__always)
     public func value<Value: BitwiseCopyable>(of ext: ExtensionSchema, default: Value) -> Value {
-        storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: Value.self) ?? `default`
+        withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: Value.self) } ?? `default`
     }
 
     /// Returns the protobuf enum value of the given message extension, or the default value if it
     /// is not set.
     @_alwaysEmitIntoClient @inline(__always)
     public func value<Value: Enum>(of ext: ExtensionSchema, default: Value) -> Value {
-        guard let stored = storedValue(forFieldNumber: ext.field.fieldNumber) else {
+        guard let rawValue = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) }) else {
             return `default`
         }
-        return Value(rawValue: Int(stored.value(as: Int32.self)))!
+        return Value(rawValue: Int(rawValue))!
     }
 
     /// Returns the protobuf enum value of the given message extension, or the default value if it
     /// is not set.
     @_alwaysEmitIntoClient @inline(__always)
     public func value<Value: Enum & BitwiseCopyable>(of ext: ExtensionSchema, default: Value) -> Value {
-        guard let stored = storedValue(forFieldNumber: ext.field.fieldNumber) else {
+        guard let rawValue = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) }) else {
             return `default`
         }
-        return Value(rawValue: Int(stored.value(as: Int32.self)))!
+        return Value(rawValue: Int(rawValue))!
     }
 
     /// Returns the value of the given message extension, or the default value if it is not set.
     @_alwaysEmitIntoClient @inline(__always)
     public func value<Value>(of ext: ExtensionSchema, default: Value) -> Value {
-        storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: Value.self) ?? `default`
+        withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: Value.self) } ?? `default`
     }
 
     /// Returns the protobuf enum value of the given message extension, or the default value if it
@@ -276,10 +399,9 @@ extension ExtensionStorage {
     /// weakly imported enum types.
     @_alwaysEmitIntoClient @inline(__always)
     public func enumValue<Value: Enum>(of ext: ExtensionSchema, default defaultValue: Value) -> Value {
-        guard let stored = storedValue(forFieldNumber: ext.field.fieldNumber) else {
+        guard let rawValue = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) }) else {
             return defaultValue
         }
-        let rawValue = stored.value(as: Int32.self)
         return withUnsafeTemporaryAllocation(of: Value.self, capacity: 1) { buffer in
             ext.enumSchema.invokeWitness(
                 .enumInitialize(rawValue: rawValue, pointer: buffer.baseAddress!)
@@ -296,8 +418,8 @@ extension ExtensionStorage {
     /// weakly imported message types.
     @_alwaysEmitIntoClient @inline(__always)
     public func messageValue<Value: Message>(of ext: ExtensionSchema) -> Value {
-        if let stored = storedValue(forFieldNumber: ext.field.fieldNumber) {
-            return stored.value(as: Value.self)
+        if let value = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Value.self) }) {
+            return value
         }
         return withUnsafeTemporaryAllocation(of: Value.self, capacity: 1) { buffer in
             let submessageSchema = ext.messageSchema
@@ -317,7 +439,7 @@ extension ExtensionStorage {
     /// Returns a value indicating whether the given message extension is set.
     @_alwaysEmitIntoClient @inline(__always)
     public func hasValue(for ext: ExtensionSchema) -> Bool {
-        storedValue(forFieldNumber: ext.field.fieldNumber) != nil
+        index(forFieldNumber: ext.field.fieldNumber).found
     }
 
     /// Updates the value of the given message extension.
@@ -386,24 +508,17 @@ extension ExtensionStorage {
     /// Clears the value of the given message extension.
     @_alwaysEmitIntoClient @inline(__always)
     public func clearValue(of ext: ExtensionSchema) {
-        removeStoredValue(forFieldNumber: ext.field.fieldNumber)?.release()
+        removeStoredValue(forFieldNumber: ext.field.fieldNumber)
     }
 
     /// Appends the given value to the array-typed value of the message extension, creating a new
     /// array if it is not already present.
     func appendValue<Value>(_ value: Value, to ext: ExtensionSchema) {
-        if let existingValue = storedValue(forFieldNumber: ext.field.fieldNumber) {
-            existingValue.unsafeMutablePointerToValue(as: [Value].self).pointee.append(value)
-        } else {
-            updateValue(of: ext, to: [value])
-        }
-    }
-
-    /// Returns the `ExtensionValueStorage` for the given extension, assuming that it is already
-    /// known to be present.
-    @_alwaysEmitIntoClient @inline(__always)
-    private func assumedPresentStorage(of ext: ExtensionSchema) -> ExtensionValueStorage {
-        storedValue(forFieldNumber: ext.field.fieldNumber)!
+        withStoredValue(
+            for: ext,
+            insertingIfAbsent: { ExtensionValueStorage(schema: ext, value: [Value]()) },
+            body: { $0.unsafeMutablePointerToValue(as: [Value].self).pointee.append(value) }
+        )
     }
 }
 
@@ -415,15 +530,17 @@ extension ExtensionStorage {
             return true
         }
         // If the number of extension values differs, we know they're unequal.
-        guard self.values.count == other.values.count else {
+        guard self.entryCount == other.entryCount else {
             return false
         }
 
-        // Both arrays are sorted by field number, so equal storages have the same field numbers
+        // Both buffers are sorted by field number, so equal storages have the same field numbers
         // at the same positions and we can compare them pairwise.
-        for (lhs, rhs) in zip(values, other.values) {
-            guard lhs.fieldNumber == rhs.fieldNumber,
-                ExtensionStorage.isExtensionValue(lhs.value, equalTo: rhs.value)
+        for i in 0..<entryCount {
+            let lhs = self.entries.unsafelyUnwrapped + i
+            let rhs = other.entries.unsafelyUnwrapped + i
+            guard lhs.pointee.fieldNumber == rhs.pointee.fieldNumber,
+                ExtensionStorage.isExtensionValue(lhs.pointee.value, equalTo: rhs.pointee.value)
             else {
                 return false
             }
@@ -433,8 +550,8 @@ extension ExtensionStorage {
 
     /// Returns a value indicating whether two values for the same extension field are equal.
     private static func isExtensionValue(
-        _ lhs: ExtensionValueStorage,
-        equalTo rhs: ExtensionValueStorage
+        _ lhs: borrowing ExtensionValueStorage,
+        equalTo rhs: borrowing ExtensionValueStorage
     ) -> Bool {
         let ext = lhs.schema
         let field = ext.field
@@ -507,8 +624,8 @@ extension ExtensionStorage {
 
     @_alwaysEmitIntoClient @inline(__always)
     private static func isExtensionValue<T: BitwiseCopyable & Equatable>(
-        _ lhs: ExtensionValueStorage,
-        equalTo rhs: ExtensionValueStorage,
+        _ lhs: borrowing ExtensionValueStorage,
+        equalTo rhs: borrowing ExtensionValueStorage,
         type: T.Type
     ) -> Bool {
         lhs.value(as: T.self) == rhs.value(as: T.self)
@@ -516,8 +633,8 @@ extension ExtensionStorage {
 
     @_alwaysEmitIntoClient @inline(__always)
     private static func isExtensionValue<T: Equatable>(
-        _ lhs: ExtensionValueStorage,
-        equalTo rhs: ExtensionValueStorage,
+        _ lhs: borrowing ExtensionValueStorage,
+        equalTo rhs: borrowing ExtensionValueStorage,
         type: T.Type
     ) -> Bool {
         lhs.value(as: T.self) == rhs.value(as: T.self)
@@ -527,9 +644,9 @@ extension ExtensionStorage {
 extension ExtensionStorage {
     @inline(never)
     func hash(into hasher: inout Hasher) {
-        // `values` is sorted by field number, so equal storages always hash their entries in the
+        // `entries` is sorted by field number, so equal storages always hash their entries in the
         // same order and we can combine them directly into the hasher.
-        for (fieldNumber, value) in values {
+        forEachStoredValue { fieldNumber, value in
             hasher.combine(fieldNumber)
             let ext = value.schema
             let field = ext.field
