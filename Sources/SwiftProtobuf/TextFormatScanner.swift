@@ -106,6 +106,21 @@ private func uint32FromHexDigit(_ c: UInt8) -> UInt32? {
     return UInt32(u8)
 }
 
+// Code points above the BMP are escaped as a UTF-16 surrogate pair: a head surrogate
+// followed by a trail surrogate, where only the pair encodes a scalar. The C++ tokenizer
+// combines them in FetchUnicodePoint(), and JSONScanner does the same for JSON strings.
+private func isHeadSurrogate(_ codePoint: UInt32) -> Bool {
+    0xD800 <= codePoint && codePoint < 0xDC00
+}
+
+private func isTrailSurrogate(_ codePoint: UInt32) -> Bool {
+    0xDC00 <= codePoint && codePoint < 0xE000
+}
+
+private func combineSurrogatePair(head: UInt32, trail: UInt32) -> UInt32 {
+    0x1_0000 + ((head - 0xD800) << 10) + (trail - 0xDC00)
+}
+
 // Protobuf Text encoding assumes that you're working directly
 // in UTF-8.  So this implementation converts the string to UTF8,
 // then decodes it into a sequence of bytes, then converts
@@ -172,6 +187,16 @@ private func decodeString(_ s: String) -> String? {
                     if escaped == asciiUpperU {
                         guard let second = read4HexDigits(&bytes) else { return nil }
                         codePoint = (codePoint << 16) + second
+                    }
+                    if isHeadSurrogate(codePoint) {
+                        // The scalar isn't known until the trail surrogate is read, and a
+                        // trail surrogate is always spelled with `\u`.
+                        guard bytes.next() == asciiBackslash, bytes.next() == asciiLowerU,
+                            let trail = read4HexDigits(&bytes), isTrailSurrogate(trail)
+                        else {
+                            return nil
+                        }
+                        codePoint = combineSurrogatePair(head: codePoint, trail: trail)
                     }
                     switch codePoint {
                     case 0...0x7f:
@@ -357,6 +382,45 @@ internal struct TextFormatScanner {
         return s!
     }
 
+    /// Read `numDigits` hex digits starting at `p`, advancing past them.
+    private mutating func readHexDigits(_ numDigits: Int) throws -> UInt32 {
+        guard (end - p) >= numDigits else {
+            throw TextFormatDecodingError.malformedText  // unicode escape must 4/8 digits
+        }
+        var value: UInt32 = 0
+        for i in 0..<numDigits {
+            guard let digit = uint32FromHexDigit(p[i]) else {
+                throw TextFormatDecodingError.malformedText  // wasn't a hex digit
+            }
+            value = (value << 4) + digit
+        }
+        p += numDigits
+        return value
+    }
+
+    /// Read the code point of a `\u`/`\U` escape, with `p` pointing at the first hex digit
+    /// and `escaped` holding the `u`/`U` that selects the digit count. A head surrogate is
+    /// combined with the `\u` trail surrogate that has to follow it; emitting the two
+    /// separately would produce a pair of 3-byte surrogate encodings instead of the scalar.
+    ///
+    /// Both passes over a bytes literal call this, so they cannot disagree about how far the
+    /// escape runs or how many bytes it decodes to.
+    private mutating func readUnicodeEscape(escaped: UInt8) throws -> UInt32 {
+        let codePoint = try readHexDigits((escaped == asciiLowerU) ? 4 : 8)
+        guard isHeadSurrogate(codePoint) else {
+            return codePoint
+        }
+        guard (end - p) >= 2, p[0] == asciiBackslash, p[1] == asciiLowerU else {
+            throw TextFormatDecodingError.malformedText  // head surrogate without a trail surrogate
+        }
+        p += 2
+        let trail = try readHexDigits(4)
+        guard isTrailSurrogate(trail) else {
+            throw TextFormatDecodingError.malformedText  // not a trail surrogate
+        }
+        return combineSurrogatePair(head: codePoint, trail: trail)
+    }
+
     /// Scan a string that encodes a byte field, return a count of
     /// the number of bytes that should be decoded from it
     private mutating func validateAndCountBytesFromString(terminator: UInt8, sawBackslash: inout Bool) throws -> Int {
@@ -394,19 +458,7 @@ internal struct TextFormatScanner {
                         }
                         count += 1
                     case asciiLowerU, asciiUpperU:  // 'u' or 'U' unicode escape
-                        let numDigits = (escaped == asciiLowerU) ? 4 : 8
-                        guard (end - p) >= numDigits else {
-                            throw TextFormatDecodingError.malformedText  // unicode escape must 4/8 digits
-                        }
-                        var codePoint: UInt32 = 0
-                        for i in 0..<numDigits {
-                            if let digit = uint32FromHexDigit(p[i]) {
-                                codePoint = (codePoint << 4) + digit
-                            } else {
-                                throw TextFormatDecodingError.malformedText  // wasn't a hex digit
-                            }
-                        }
-                        p += numDigits
+                        let codePoint = try readUnicodeEscape(escaped: escaped)
                         switch codePoint {
                         case 0...0x7f:
                             // 1 byte encoding
@@ -415,7 +467,7 @@ internal struct TextFormatScanner {
                             // 2 byte encoding
                             count += 2
                         case 0xD800...0xDFFF:
-                            // Surrogate pair (low or high), shouldn't get a unicode literal of those.
+                            // An unpaired surrogate; `readUnicodeEscape` already combined the pairs.
                             throw TextFormatDecodingError.malformedText
                         case 0x800...0xffff:
                             // 3 byte encoding
@@ -465,8 +517,8 @@ internal struct TextFormatScanner {
     ///
     /// Assumes that validateAndCountBytesFromString() has already
     /// verified the correctness.  So we get to avoid error checks here.
-    private mutating func parseBytesFromString(terminator: UInt8, into data: inout Data) {
-        data.withUnsafeMutableBytes {
+    private mutating func parseBytesFromString(terminator: UInt8, into data: inout Data) throws {
+        try data.withUnsafeMutableBytes {
             (body: UnsafeMutableRawBufferPointer) in
             if var out = body.baseAddress, body.count > 0 {
                 while p[0] != terminator {
@@ -499,12 +551,7 @@ internal struct TextFormatScanner {
                                 out += 1
                             }
                         case asciiLowerU, asciiUpperU:
-                            let numDigits = (escaped == asciiLowerU) ? 4 : 8
-                            var codePoint: UInt32 = 0
-                            for i in 0..<numDigits {
-                                codePoint = (codePoint << 4) + uint32FromHexDigit(p[i])!
-                            }
-                            p += numDigits
+                            let codePoint = try readUnicodeEscape(escaped: escaped)
                             switch codePoint {
                             case 0...0x7f:
                                 // 1 byte encoding
@@ -803,7 +850,7 @@ internal struct TextFormatScanner {
         let n = try validateAndCountBytesFromString(terminator: c, sawBackslash: &sawBackslash)
         if sawBackslash {
             result = Data(count: n)
-            parseBytesFromString(terminator: c, into: &result)
+            try parseBytesFromString(terminator: c, into: &result)
         } else {
             result = Data(bytes: p, count: n)
             p += n + 1  // Skip string body + close quote
@@ -825,7 +872,7 @@ internal struct TextFormatScanner {
             let n = try validateAndCountBytesFromString(terminator: c, sawBackslash: &sawBackslash)
             if sawBackslash {
                 var b = Data(count: n)
-                parseBytesFromString(terminator: c, into: &b)
+                try parseBytesFromString(terminator: c, into: &b)
                 result.append(b)
             } else {
                 result.append(Data(bytes: p, count: n))
