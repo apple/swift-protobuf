@@ -30,6 +30,9 @@ import WinSDK
 #if canImport(wasi_pthread)
 import wasi_pthread
 #endif
+#elseif arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+// Single-threaded WebAssembly without a C library (for example, Embedded
+// Swift): there is nothing to synchronize, so the lock is a no-op.
 #else
 #error("Unable to identify your C library")
 #endif
@@ -85,6 +88,9 @@ typealias LockPrimitive = SRWLOCK
 #elseif os(FreeBSD) || os(OpenBSD)
 @usableFromInline
 typealias LockPrimitive = pthread_mutex_t?
+#elseif arch(wasm32) && !canImport(WASILibc) && compiler(>=6.1) && !_runtime(_multithreaded)
+@usableFromInline
+typealias LockPrimitive = Void
 #else
 @usableFromInline
 typealias LockPrimitive = pthread_mutex_t
@@ -105,6 +111,8 @@ enum LockOperations: Sendable {
         pthread_mutexattr_init(&attr)
         let err = pthread_mutex_init(mutex, &attr)
         precondition(err == 0, "\(#function) failed in pthread_mutex with error \(err)")
+        #elseif arch(wasm32) && !canImport(WASILibc) && compiler(>=6.1) && !_runtime(_multithreaded)
+        mutex.initialize(to: ())
         #elseif (compiler(<6.1) && !os(WASI)) || (compiler(>=6.1) && _runtime(_multithreaded))
         var attr = pthread_mutexattr_t()
         pthread_mutexattr_init(&attr)

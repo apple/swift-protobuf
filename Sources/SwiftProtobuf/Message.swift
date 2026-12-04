@@ -121,9 +121,15 @@ extension Message {
         //   [class name](
         //      [text format]
         //   )
+        #if hasFeature(Embedded)
+        let className = String(protobufUTF8Name: messageSchema.messageName)
+        #else
         let className = String(reflecting: type(of: self))
+        #endif
         let header = "\(className):\n"
         return header + textFormatString()
+        #elseif hasFeature(Embedded)
+        return String(protobufUTF8Name: messageSchema.messageName)
         #else
         return String(reflecting: type(of: self))
         #endif

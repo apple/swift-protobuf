@@ -19,15 +19,13 @@ import FoundationEssentials
 import Foundation
 #endif
 
-#if !os(WASI)
-#if canImport(Dispatch)
+#if !os(WASI) && canImport(Dispatch)
 import Dispatch
 private let knownTypesQueue =
     DispatchQueue(
         label: "org.swift.protobuf.typeRegistry",
         attributes: .concurrent
     )
-#endif
 #endif
 
 // TODO: Should these first four be exposed as methods to go with
@@ -177,7 +175,7 @@ private enum DispatchFlags {
 }
 
 private func execute(flags: DispatchFlags, _ closure: () -> Void) {
-    #if !os(WASI)
+    #if !os(WASI) && canImport(Dispatch)
     switch flags {
     case .barrier:
         knownTypesQueue.sync(flags: .barrier) {

@@ -244,6 +244,7 @@ extension Google_Protobuf_Timestamp {
     }
 }
 
+#if canImport(FoundationEssentials) || canImport(Foundation)
 extension Google_Protobuf_Timestamp {
     #if !REMOVE_DEPRECATED_APIS
     /// Creates a new ``Google_Protobuf_Timestamp`` initialized relative to 00:00:00
@@ -355,6 +356,7 @@ extension Google_Protobuf_Timestamp {
         )
     }
 }
+#endif  // canImport(FoundationEssentials) || canImport(Foundation)
 
 private func normalizeForTimestamp(
     seconds: Int64,

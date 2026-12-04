@@ -147,10 +147,12 @@ extension Google_Protobuf_Duration: ExpressibleByFloatLiteral {
     /// that is interpreted as a duration in seconds, rounded to the nearest
     /// nanosecond.
     public init(floatLiteral value: Double) {
-        self.init(rounding: value, rule: .toNearestOrAwayFromZero)
+        let (s, n) = roundedDurationComponents(seconds: value, rule: .toNearestOrAwayFromZero)
+        self.init(seconds: s, nanos: n)
     }
 }
 
+#if canImport(FoundationEssentials) || canImport(Foundation)
 extension Google_Protobuf_Duration {
     #if !REMOVE_DEPRECATED_APIS
     /// Creates a new ``Google_Protobuf_Duration`` that is equal to the given
@@ -174,10 +176,7 @@ extension Google_Protobuf_Duration {
         rounding timeInterval: TimeInterval,
         rule: FloatingPointRoundingRule = .toNearestOrAwayFromZero
     ) {
-        let sd = Int64(timeInterval)
-        let nd = ((timeInterval - Double(sd)) * TimeInterval(nanosPerSecond)).rounded(rule)
-        // Normalize is here incase things round up to a full second worth of nanos.
-        let (s, n) = normalizeForDuration(seconds: sd, nanos: Int32(nd))
+        let (s, n) = roundedDurationComponents(seconds: timeInterval, rule: rule)
         self.init(seconds: s, nanos: n)
     }
 
@@ -186,6 +185,7 @@ extension Google_Protobuf_Duration {
         TimeInterval(self.seconds) + TimeInterval(self.nanos) / TimeInterval(nanosPerSecond)
     }
 }
+#endif  // canImport(FoundationEssentials) || canImport(Foundation)
 
 @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
 extension Google_Protobuf_Duration {
@@ -226,6 +226,18 @@ extension Duration {
             attosecondsComponent: Int64(duration.nanos) * attosPerNanosecond
         )
     }
+}
+
+/// Splits a number of seconds into whole seconds and nanoseconds, rounding to the
+/// nearest nanosecond according to the given rule.
+private func roundedDurationComponents(
+    seconds value: Double,
+    rule: FloatingPointRoundingRule
+) -> (seconds: Int64, nanos: Int32) {
+    let sd = Int64(value)
+    let nd = ((value - Double(sd)) * Double(nanosPerSecond)).rounded(rule)
+    // Normalize is here incase things round up to a full second worth of nanos.
+    return normalizeForDuration(seconds: sd, nanos: Int32(nd))
 }
 
 private func normalizeForDuration(

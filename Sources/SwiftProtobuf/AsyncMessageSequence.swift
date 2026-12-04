@@ -13,6 +13,9 @@
 ///
 // -----------------------------------------------------------------------------
 
+// `AsyncSequence` is not available in Embedded Swift.
+#if !hasFeature(Embedded)
+
 @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
 extension AsyncSequence where Element == UInt8 {
     /// Creates an asynchronous sequence of size-delimited messages from this sequence of bytes.
@@ -258,3 +261,5 @@ extension AsyncMessageSequence: Sendable where Base: Sendable {}
 
 @available(*, unavailable)
 extension AsyncMessageSequence.AsyncIterator: Sendable {}
+
+#endif  // !hasFeature(Embedded)

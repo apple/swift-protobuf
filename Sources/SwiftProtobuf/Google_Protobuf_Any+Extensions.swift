@@ -72,6 +72,8 @@ extension Google_Protobuf_Any {
         try self.init(packing: message, options: options, typeURLPrefix: typeURLPrefix)
     }
 
+    // These take an `any Message` existential, which Embedded Swift does not support.
+    #if !hasFeature(Embedded)
     /// Initialize an Any object from the provided message.
     ///
     /// This corresponds to the `pack` operation in the C++ API.
@@ -121,6 +123,7 @@ extension Google_Protobuf_Any {
         options.allowPartial = partial
         try self.init(message: message, options: options, typePrefix: typePrefix)
     }
+    #endif  // !hasFeature(Embedded)
 
     /// Returns true if this ``Google_Protobuf_Any`` message contains the given
     /// message type.
