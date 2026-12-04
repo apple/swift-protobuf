@@ -22,7 +22,7 @@ extension ExtensionStorage {
     /// Computes and returns the size in bytes required to serialize this message.
     public func serializedBytesSize() -> Int {
         var serializedSize = 0
-        for (_, value) in values {
+        forEachStoredValue { _, value in
             serializedSize += serializedByteSize(of: value)
         }
         return serializedSize
@@ -31,7 +31,7 @@ extension ExtensionStorage {
     /// Returns the serialized byte size of the value of the given extension field.
     ///
     /// - Precondition: The field is already known to be present.
-    private func serializedByteSize(of value: ExtensionValueStorage) -> Int {
+    private func serializedByteSize(of value: borrowing ExtensionValueStorage) -> Int {
         // TODO: Unify our field number APIs around `UInt32` to avoid casting.
         let schema = value.schema
         let field = schema.field
@@ -268,7 +268,7 @@ extension ExtensionStorage {
     @inline(__always)
     private func fixedWidthRepeatedFieldSize<T>(
         for fieldNumber: Int,
-        value: ExtensionValueStorage,
+        value: borrowing ExtensionValueStorage,
         isPacked: Bool,
         as type: T.Type
     ) -> Int {

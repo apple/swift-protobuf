@@ -21,14 +21,14 @@ import Foundation
 extension ExtensionStorage {
     /// Serializes the extension fields in the receiver to the given encoder.
     func serializeBytes(into encoder: inout BinaryEncoder, options: BinaryEncodingOptions) throws {
-        for (_, value) in values {
+        try forEachStoredValue { _, value in
             try serializeExtensionValue(value, into: &encoder, options: options)
         }
     }
 
     /// Serializes a single extension field in the storage into the given binary encoder.
     private func serializeExtensionValue(
-        _ value: ExtensionValueStorage,
+        _ value: borrowing ExtensionValueStorage,
         into encoder: inout BinaryEncoder,
         options: BinaryEncodingOptions
     ) throws {

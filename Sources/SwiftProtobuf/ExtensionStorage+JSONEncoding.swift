@@ -21,14 +21,14 @@ import Foundation
 extension ExtensionStorage {
     /// Serializes the values of all of the extension fields into the given JSON encoder.
     func serializeJSON(into encoder: inout JSONEncoder, options: JSONEncodingOptions) throws {
-        for (_, value) in values {
+        try forEachStoredValue { _, value in
             try serializeExtensionValue(value, into: &encoder, options: options)
         }
     }
 
     /// Serializes a single field in the storage into the given JSON encoder.
     private func serializeExtensionValue(
-        _ value: ExtensionValueStorage,
+        _ value: borrowing ExtensionValueStorage,
         into encoder: inout JSONEncoder,
         options: JSONEncodingOptions
     ) throws {
@@ -133,7 +133,7 @@ extension ExtensionStorage {
 
     /// Emits the JSON value for the field with the given number.
     private func emitSingularValue(
-        _ value: ExtensionValueStorage,
+        _ value: borrowing ExtensionValueStorage,
         to encoder: inout JSONEncoder,
         options: JSONEncodingOptions
     ) throws {

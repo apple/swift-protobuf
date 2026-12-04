@@ -202,7 +202,7 @@ public protocol FieldType: Sendable {
 extension FieldType where BaseType: BitwiseCopyable {
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> BaseType? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: BaseType.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: BaseType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -296,7 +296,7 @@ public struct ProtobufString: FieldType {
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> String? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: String.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: String.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -312,7 +312,7 @@ public struct ProtobufBytes: FieldType {
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> Data? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: Data.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: Data.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -426,7 +426,7 @@ public struct RepeatedExtensionField<T: FieldType>: ExtensionField {
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: ValueType.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -470,7 +470,7 @@ public struct PackedExtensionField<T: FieldType>: ExtensionField {
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: ValueType.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -514,10 +514,12 @@ public struct OptionalEnumExtensionField<E: Enum>: ExtensionField where E.RawVal
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        guard let stored = storage.storedValue(forFieldNumber: ext.field.fieldNumber) else {
+        guard
+            let rawValue = storage.withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) })
+        else {
             return nil
         }
-        return E(rawValue: Int(stored.value(as: Int32.self)))
+        return E(rawValue: Int(rawValue))
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -561,7 +563,7 @@ public struct RepeatedEnumExtensionField<E: Enum>: ExtensionField where E.RawVal
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: ValueType.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -605,7 +607,7 @@ public struct PackedEnumExtensionField<E: Enum>: ExtensionField where E.RawValue
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: ValueType.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -653,7 +655,7 @@ public struct OptionalMessageExtensionField<M: Message & Equatable>: ExtensionFi
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: ValueType.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -703,7 +705,7 @@ public struct RepeatedMessageExtensionField<M: Message & Equatable>: ExtensionFi
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: ValueType.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -751,7 +753,7 @@ public struct OptionalGroupExtensionField<G: Message & Hashable>: ExtensionField
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: ValueType.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -799,7 +801,7 @@ public struct RepeatedGroupExtensionField<G: Message & Hashable>: ExtensionField
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: ValueType.self)
+        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -844,31 +846,45 @@ extension Message {
     /// Returns the value of the given extension field on this message, or `nil` if the extension
     /// is not set.
     public func getExtensionValue<T: BitwiseCopyable>(ext: ExtensionSchema) -> T? {
-        storageForRuntime.extensionStorage?.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: T.self)
+        storageForRuntime.extensionStorage?.withStoredValue(forFieldNumber: ext.field.fieldNumber) {
+            $0.value(as: T.self)
+        }
     }
 
     /// Returns the protobuf enum value of the given extension field on this message, or `nil` if
     /// the extension is not set.
     public func getExtensionValue<T: Enum>(ext: ExtensionSchema) -> T? {
-        guard let stored = storageForRuntime.extensionStorage?.storedValue(forFieldNumber: ext.field.fieldNumber) else {
+        guard
+            let rawValue = storageForRuntime.extensionStorage?.withStoredValue(
+                forFieldNumber: ext.field.fieldNumber,
+                { $0.value(as: Int32.self) }
+            )
+        else {
             return nil
         }
-        return T(rawValue: Int(stored.value(as: Int32.self)))
+        return T(rawValue: Int(rawValue))
     }
 
     /// Returns the protobuf enum value of the given extension field on this message, or `nil` if
     /// the extension is not set.
     public func getExtensionValue<T: Enum & BitwiseCopyable>(ext: ExtensionSchema) -> T? {
-        guard let stored = storageForRuntime.extensionStorage?.storedValue(forFieldNumber: ext.field.fieldNumber) else {
+        guard
+            let rawValue = storageForRuntime.extensionStorage?.withStoredValue(
+                forFieldNumber: ext.field.fieldNumber,
+                { $0.value(as: Int32.self) }
+            )
+        else {
             return nil
         }
-        return T(rawValue: Int(stored.value(as: Int32.self)))
+        return T(rawValue: Int(rawValue))
     }
 
     /// Returns the value of the given extension field on this message, or `nil` if the extension
     /// is not set.
     public func getExtensionValue<T>(ext: ExtensionSchema) -> T? {
-        storageForRuntime.extensionStorage?.storedValue(forFieldNumber: ext.field.fieldNumber)?.value(as: T.self)
+        storageForRuntime.extensionStorage?.withStoredValue(forFieldNumber: ext.field.fieldNumber) {
+            $0.value(as: T.self)
+        }
     }
 
     /// Sets the value of the given extension field on this message.

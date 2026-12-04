@@ -484,15 +484,12 @@ extension ExtensionStorage {
 
         // We don't use `appendValue` here because it's more efficient to check for presence and
         // get the pointer to the array once and do multiple appends to it.
-        let arrayValue: ExtensionValueStorage
-        if let existingValue = storedValue(forFieldNumber: ext.field.fieldNumber) {
-            arrayValue = existingValue
-        } else {
+        let pointer = withStoredValue(
+            for: ext,
             // Create an empty array to append the packed values to.
-            arrayValue = ExtensionValueStorage(schema: ext, value: [T]())
-            setStoredValue(arrayValue)
-        }
-        let pointer = arrayValue.unsafeMutablePointerToValue(as: [T].self)
+            insertingIfAbsent: { ExtensionValueStorage(schema: ext, value: [T]()) },
+            body: { $0.unsafeMutablePointerToValue(as: [T].self) }
+        )
 
         // For the first chunk, reserve exactly enough capacity for the values in the buffer. In the
         // varint case, it's still likely cheaper to do a quick pre-scan than to potentially

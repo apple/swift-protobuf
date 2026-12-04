@@ -241,7 +241,7 @@ extension MessageStorage {
         // fashion, and copy the unknowns and extensions as well.
         destination.buffer.copyMemory(from: .init(rebasing: buffer[..<schema.firstNontrivialOffset]))
         destination.unknownFields = unknownFields
-        if let extensionStorage, !extensionStorage.values.isEmpty {
+        if let extensionStorage, !extensionStorage.isEmpty {
             destination.extensionStorage = extensionStorage.copy()
         }
 
