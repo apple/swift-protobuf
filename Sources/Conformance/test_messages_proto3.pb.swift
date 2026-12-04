@@ -181,12 +181,12 @@ nonisolated struct ProtobufTestMessages_Proto3_TestAllTypesProto3: @unchecked Sw
 
   var optionalFloat: Float {
     get { _storage.value(at: 84, hasBit: (3, 32)) }
-    set { _uniqueStorage().updateValue(at: 84, to: newValue, willBeSet: newValue != 0, hasBit: (3, 32)) }
+    set { _uniqueStorage().updateValue(at: 84, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (3, 32)) }
   }
 
   var optionalDouble: Double {
     get { _storage.value(at: 232, hasBit: (3, 64)) }
-    set { _uniqueStorage().updateValue(at: 232, to: newValue, willBeSet: newValue != 0, hasBit: (3, 64)) }
+    set { _uniqueStorage().updateValue(at: 232, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (3, 64)) }
   }
 
   var optionalBool: Bool {

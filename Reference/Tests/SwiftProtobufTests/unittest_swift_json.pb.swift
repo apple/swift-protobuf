@@ -87,12 +87,12 @@ nonisolated struct SwiftProtoTesting_TestMessage: @unchecked Swift.Sendable {
 
   var floatValue: Float {
     get { _storage.value(at: 12, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: newValue != 0, hasBit: (0, 32)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (0, 32)) }
   }
 
   var doubleValue: Double {
     get { _storage.value(at: 32, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: newValue != 0, hasBit: (0, 64)) }
+    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (0, 64)) }
   }
 
   var stringValue: String {

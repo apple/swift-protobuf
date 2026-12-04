@@ -140,12 +140,12 @@ nonisolated struct Proto3Unittest_TestAllTypes: @unchecked Swift.Sendable {
 
   var optionalFloat: Float {
     get { _storage.value(at: 48, hasBit: (2, 2)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: newValue != 0, hasBit: (2, 2)) }
+    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (2, 2)) }
   }
 
   var optionalDouble: Double {
     get { _storage.value(at: 104, hasBit: (2, 4)) }
-    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: newValue != 0, hasBit: (2, 4)) }
+    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (2, 4)) }
   }
 
   var optionalBool: Bool {

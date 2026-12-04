@@ -115,6 +115,70 @@ final class Test_Wrappers: XCTestCase {
         // TODO: Should Google_Protobuf_FloatValue parse quoted numbers?
     }
 
+    func testDoubleValue_negativeZero() throws {
+        let empty = Google_Protobuf_DoubleValue()
+        var m = Google_Protobuf_DoubleValue(-0.0)
+        XCTAssertEqual(m.value.sign, .minus)
+        XCTAssertNotEqual(m, empty)
+        XCTAssertEqual(try m.serializedBytes(), [9, 0, 0, 0, 0, 0, 0, 0, 128])
+        XCTAssertEqual(try Google_Protobuf_DoubleValue(serializedBytes: [9, 0, 0, 0, 0, 0, 0, 0, 128]), m)
+        XCTAssertEqual(try Google_Protobuf_DoubleValue(jsonString: try m.jsonString()), m)
+
+        for json in ["-0", "\"-0\""] {
+            let decoded = try Google_Protobuf_DoubleValue(jsonString: json)
+            XCTAssertEqual(decoded.value.sign, .minus, json)
+            XCTAssertEqual(decoded, m, json)
+            XCTAssertEqual(decoded.hashValue, m.hashValue, json)
+            XCTAssertEqual(try decoded.serializedBytes(), [9, 0, 0, 0, 0, 0, 0, 0, 128], json)
+
+            let anyJSON =
+                "{\"optionalAny\":{\"@type\":\"type.googleapis.com/google.protobuf.DoubleValue\",\"value\":\(json)}}"
+            let decodedAny = try SwiftProtoTesting_Test3_TestAllTypesProto3(jsonString: anyJSON)
+            let unpacked = try Google_Protobuf_DoubleValue(unpackingAny: decodedAny.optionalAny)
+            XCTAssertEqual(unpacked.value.sign, .minus, json)
+            XCTAssertEqual(unpacked, m, json)
+        }
+
+        // Setting back to positive zero restores the default.
+        m.value = 0.0
+        XCTAssertEqual(m.value.sign, .plus)
+        XCTAssertEqual(m, empty)
+        XCTAssertEqual(m.hashValue, empty.hashValue)
+        XCTAssertEqual(try m.serializedBytes(), [])
+    }
+
+    func testFloatValue_negativeZero() throws {
+        let empty = Google_Protobuf_FloatValue()
+        var m = Google_Protobuf_FloatValue(-0.0)
+        XCTAssertEqual(m.value.sign, .minus)
+        XCTAssertNotEqual(m, empty)
+        XCTAssertEqual(try m.serializedBytes(), [13, 0, 0, 0, 128])
+        XCTAssertEqual(try Google_Protobuf_FloatValue(serializedBytes: [13, 0, 0, 0, 128]), m)
+        XCTAssertEqual(try Google_Protobuf_FloatValue(jsonString: try m.jsonString()), m)
+
+        for json in ["-0", "\"-0\""] {
+            let decoded = try Google_Protobuf_FloatValue(jsonString: json)
+            XCTAssertEqual(decoded.value.sign, .minus, json)
+            XCTAssertEqual(decoded, m, json)
+            XCTAssertEqual(decoded.hashValue, m.hashValue, json)
+            XCTAssertEqual(try decoded.serializedBytes(), [13, 0, 0, 0, 128], json)
+
+            let anyJSON =
+                "{\"optionalAny\":{\"@type\":\"type.googleapis.com/google.protobuf.FloatValue\",\"value\":\(json)}}"
+            let decodedAny = try SwiftProtoTesting_Test3_TestAllTypesProto3(jsonString: anyJSON)
+            let unpacked = try Google_Protobuf_FloatValue(unpackingAny: decodedAny.optionalAny)
+            XCTAssertEqual(unpacked.value.sign, .minus, json)
+            XCTAssertEqual(unpacked, m, json)
+        }
+
+        // Setting back to positive zero restores the default.
+        m.value = 0.0
+        XCTAssertEqual(m.value.sign, .plus)
+        XCTAssertEqual(m, empty)
+        XCTAssertEqual(m.hashValue, empty.hashValue)
+        XCTAssertEqual(try m.serializedBytes(), [])
+    }
+
     func testInt64Value() throws {
         var m = Google_Protobuf_Int64Value()
         XCTAssertEqual("\"0\"", try m.jsonString())

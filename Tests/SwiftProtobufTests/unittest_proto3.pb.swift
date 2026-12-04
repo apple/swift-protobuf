@@ -157,12 +157,12 @@ nonisolated struct SwiftProtoTesting_Proto3_TestAllTypes: @unchecked Swift.Senda
 
   var optionalFloat: Float {
     get { _storage.value(at: 48, hasBit: (1, 64)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: newValue != 0, hasBit: (1, 64)) }
+    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (1, 64)) }
   }
 
   var optionalDouble: Double {
     get { _storage.value(at: 104, hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: newValue != 0, hasBit: (1, 128)) }
+    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (1, 128)) }
   }
 
   var optionalBool: Bool {
