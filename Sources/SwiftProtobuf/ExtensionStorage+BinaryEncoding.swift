@@ -21,7 +21,7 @@ import Foundation
 extension ExtensionStorage {
     /// Serializes the extension fields in the receiver to the given encoder.
     func serializeBytes(into encoder: inout BinaryEncoder, options: BinaryEncodingOptions) throws {
-        for (_, value) in values.sorted(by: { $0.key < $1.key }) {
+        for (_, value) in values {
             try serializeExtensionValue(value, into: &encoder, options: options)
         }
     }

@@ -28,7 +28,9 @@ extension MessageStorage {
             serializedSize += serializedByteSize(of: field, mapEntryWorkingSpace: &mapEntryWorkingSpace)
         }
         serializedSize += unknownFields.data.count
-        serializedSize += extensionStorage.serializedBytesSize()
+        if let extensionStorage {
+            serializedSize += extensionStorage.serializedBytesSize()
+        }
         return serializedSize
     }
 

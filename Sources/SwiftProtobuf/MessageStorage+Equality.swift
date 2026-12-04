@@ -59,7 +59,9 @@ extension MessageStorage {
         if unknownFields.data != other.unknownFields.data {
             return false
         }
-        if !extensionStorage.isEqual(to: other.extensionStorage) {
+        // A message whose extension storage was never allocated is equal to one whose extension
+        // storage is allocated but empty.
+        if !(extensionStorage ?? .empty).isEqual(to: other.extensionStorage ?? .empty) {
             return false
         }
 

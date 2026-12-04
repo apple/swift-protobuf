@@ -640,7 +640,7 @@ final class Test_MessageSet: XCTestCase {
         line: UInt = #line
     ) {
         let storage = message._protobuf_extensionStorage()
-        let presentFieldNumbers = storage.values.keys.map(Int.init).sorted()
+        let presentFieldNumbers = storage.values.map { Int($0.fieldNumber) }
         XCTAssertEqual(
             presentFieldNumbers,
             expectedFieldNumbers.sorted(),

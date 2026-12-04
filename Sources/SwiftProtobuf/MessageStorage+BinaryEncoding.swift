@@ -64,7 +64,7 @@ extension MessageStorage {
             try serializeField(field, into: &encoder, mapEntryWorkingSpace: &mapEntryWorkingSpace, options: options)
         }
         encoder.appendUnknown(data: unknownFields.data)
-        try extensionStorage.serializeBytes(into: &encoder, options: options)
+        try extensionStorage?.serializeBytes(into: &encoder, options: options)
     }
 
     /// Serializes a single field in the storage into the given binary encoder.

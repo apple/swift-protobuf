@@ -116,7 +116,7 @@ extension MessageStorage {
                 guard isPresent(field) else { continue }
                 try serializeField(field, into: &encoder, mapEntryWorkingSpace: &mapEntryWorkingSpace, options: options)
             }
-            try extensionStorage.serializeJSON(into: &encoder, options: options)
+            try extensionStorage?.serializeJSON(into: &encoder, options: options)
         }
     }
 

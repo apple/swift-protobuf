@@ -211,7 +211,7 @@ extension MessageStorage {
             // extension, and we need to support that.
             if schema.extensibilityMode == .extensible || schema.extensibilityMode == .messageSet,
                 let extensionSchema = extensions?[fieldNumber: UInt32(tag.fieldNumber), in: schema],
-                try extensionStorage.decodeNextExtension(
+                try allocatedExtensionStorage().decodeNextExtension(
                     extensionSchema,
                     from: &reader,
                     tag: tag,
@@ -841,7 +841,9 @@ extension MessageStorage {
         guard reader.recursionBudget > 1 else {
             throw BinaryDecodingError.messageDepthLimit
         }
-        let submessageStorage = extensionStorage.uniqueMessageStorage(forSingularMessageField: extensionSchema)
+        let submessageStorage = allocatedExtensionStorage().uniqueMessageStorage(
+            forSingularMessageField: extensionSchema
+        )
         var subReader = WireFormatReader(buffer: messageBytes, recursionBudget: reader.recursionBudget &- 1)
         try submessageStorage.merge(
             byReadingFrom: &subReader,

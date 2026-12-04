@@ -370,9 +370,9 @@ extension MessageStorage {
                 }
             }
 
-            if !source.extensionStorage.values.isEmpty {
-                dest.extensionStorage.mergeAllPresentExtensions(
-                    from: source.extensionStorage,
+            if let sourceExtensions = source.extensionStorage, !sourceExtensions.values.isEmpty {
+                dest.allocatedExtensionStorage().mergeAllPresentExtensions(
+                    from: sourceExtensions,
                     pendingSubmessages: &stack
                 )
             }
@@ -659,7 +659,7 @@ extension ExtensionStorage {
                 case .enum:
                     let count = source.elementCount(forAssumedPresentRepeatedEnumField: ext)
                     guard count > 0 else { continue }
-                    if values[fieldNumber] == nil {
+                    if storedValue(forFieldNumber: fieldNumber) == nil {
                         let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
                         ext.enumSchema.invokeWitness(
                             .arrayCopyInitialize(
@@ -667,7 +667,7 @@ extension ExtensionStorage {
                                 destination: destValue.unsafeMutableRawPointer
                             )
                         )
-                        values[fieldNumber] = destValue
+                        setStoredValue(destValue)
                     } else {
                         source.forEachRawValue(inAssumedPresentRepeatedEnumField: ext) { rawValue in
                             self.appendEnumValue(withRawValue: rawValue, toRepeatedEnumField: ext)
@@ -677,7 +677,7 @@ extension ExtensionStorage {
                 case .group, .message:
                     let count = source.elementCount(forAssumedPresentRepeatedMessageField: ext)
                     guard count > 0 else { continue }
-                    if values[fieldNumber] == nil {
+                    if storedValue(forFieldNumber: fieldNumber) == nil {
                         let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
                         ext.messageSchema.invokeWitness(
                             .arrayCopyInitialize(
@@ -685,7 +685,7 @@ extension ExtensionStorage {
                                 destination: destValue.unsafeMutableRawPointer
                             )
                         )
-                        values[fieldNumber] = destValue
+                        setStoredValue(destValue)
                     } else {
                         source.forEachMessage(inAssumedPresentRepeatedMessageField: ext) { srcStorage in
                             let destStorage =
@@ -716,7 +716,7 @@ extension ExtensionStorage {
                     updateValue(of: ext, to: srcValue.value(as: Data.self))
 
                 case .group, .message:
-                    if values[fieldNumber] != nil {
+                    if storedValue(forFieldNumber: fieldNumber) != nil {
                         let srcStorage = source.messageStorage(forAssumedPresentSingularMessageField: ext)
                         let destStorage = self.uniqueMessageStorage(forSingularMessageField: ext)
                         pendingSubmessages.append((dest: destStorage, source: srcStorage))
@@ -728,7 +728,7 @@ extension ExtensionStorage {
                                 destination: destValue.unsafeMutableRawPointer
                             )
                         )
-                        values[fieldNumber] = destValue
+                        setStoredValue(destValue)
                     }
 
                 case .string:
@@ -736,8 +736,8 @@ extension ExtensionStorage {
 
                 default:
                     // POD scalar or enum raw value stored inline in `ExtensionValueStorage`.
-                    values[fieldNumber]?.release()
-                    values[fieldNumber] = srcValue
+                    // `setStoredValue` releases any existing value.
+                    setStoredValue(srcValue)
                 }
 
             default:
@@ -753,10 +753,10 @@ extension ExtensionStorage {
     ) {
         let srcArray = srcValue.value(as: [T].self)
         guard !srcArray.isEmpty else { return }
-        if let existing = values[ext.field.fieldNumber] {
+        if let existing = storedValue(forFieldNumber: ext.field.fieldNumber) {
             existing.unsafeMutablePointerToValue(as: [T].self).pointee.append(contentsOf: srcArray)
         } else {
-            values[ext.field.fieldNumber] = ExtensionValueStorage(schema: ext, value: srcArray)
+            setStoredValue(ExtensionValueStorage(schema: ext, value: srcArray))
         }
     }
 }
