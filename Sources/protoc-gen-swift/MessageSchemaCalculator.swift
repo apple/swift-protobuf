@@ -17,7 +17,7 @@ import SwiftProtobuf
 
 /// Iterates over the fields of a message to compute the encoded schema string that will be emitted
 /// into generated code.
-struct MessageSchemaCalculator {
+package struct MessageSchemaCalculator {
     /// Manages the generation of the Swift string literal that encodes the message schema in the
     /// generated source.
     private var schemaWriter: SchemaWriter
@@ -32,6 +32,9 @@ struct MessageSchemaCalculator {
         schemaWriter.schemaCode
     }
 
+    /// The raw UTF-8 bytes of the encoded message schema, exposed for testing.
+    package var schemaBytes: [UInt8] { schemaWriter.bytes }
+
     /// The fully-qualified names of all submessages used by the message whose schema is being
     /// calculated.
     ///
@@ -42,14 +45,32 @@ struct MessageSchemaCalculator {
     }
 
     /// Creates a new message schema calculator for a message containing the given fields.
-    init(
+    ///
+    /// - Throws: `GenerationError` if the message cannot be represented by the schema encoding
+    ///   (for example, if it has too many fields or its storage layout is too large).
+    package init(
         fullyQualifiedName: String,
         fieldsSortedByNumber: [any FieldGenerator],
         extensibilityMode: ExtensibilityMode = .nonextensible
-    ) {
+    ) throws {
         self.schemaWriter = .init()
 
+        func layoutError(_ reason: String) -> GenerationError {
+            .message(message: "\(fullyQualifiedName): \(reason)")
+        }
+
         let fieldCount = fieldsSortedByNumber.count
+        guard fieldCount <= maxFieldCount else {
+            throw layoutError("has \(fieldCount) fields, but at most \(maxFieldCount) are supported.")
+        }
+        guard fullyQualifiedName.utf8.count <= maxNameLength else {
+            throw layoutError("the fully-qualified name is longer than \(maxNameLength) bytes.")
+        }
+        for field in fieldsSortedByNumber {
+            guard field.number >= 1 && field.number <= maxFieldNumber else {
+                throw layoutError("field number \(field.number) is outside the supported range.")
+            }
+        }
 
         // Compute the field density threshold. This is the largest value `N` such that all fields
         // `1..<N` are defined.
@@ -74,6 +95,12 @@ struct MessageSchemaCalculator {
         var explicitPresenceCount = 0
         var hasBitIndex: UInt16 = 0
         var deferredOneofMembers = [any FieldGenerator]()
+        let nonOneofFieldCount = fieldsSortedByNumber.lazy.filter { $0.oneofIndex == nil }.count
+        guard nonOneofFieldCount <= maxHasBitCount else {
+            throw layoutError(
+                "has \(nonOneofFieldCount) fields outside of a oneof, but at most \(maxHasBitCount) are supported."
+            )
+        }
         for field in fieldsSortedByPresence {
             if field.oneofIndex != nil {
                 deferredOneofMembers.append(field)
@@ -111,7 +138,11 @@ struct MessageSchemaCalculator {
                 byteOffset += MemoryLayout<UInt32>.alignment - misalignment
             }
             for field in deferredOneofMembers {
-                field.presence = .oneofMember(UInt16(byteOffset + field.oneofIndex! * MemoryLayout<UInt32>.stride))
+                let oneofOffset = byteOffset + field.oneofIndex! * MemoryLayout<UInt32>.stride
+                guard oneofOffset <= maxPresenceValue else {
+                    throw layoutError("the storage offset for a oneof exceeds \(maxPresenceValue) bytes.")
+                }
+                field.presence = .oneofMember(UInt16(oneofOffset))
             }
             byteOffset += deferredOneofMembers.count * MemoryLayout<UInt32>.stride
         }
@@ -152,11 +183,32 @@ struct MessageSchemaCalculator {
             if misalignment != 0 {
                 byteOffset += stride - misalignment
             }
+            guard byteOffset <= maxStableFieldOffset else {
+                throw layoutError("the storage offset for field \(field.number) exceeds \(maxStableFieldOffset) bytes.")
+            }
             field.storageOffsetOrIndex = byteOffset
             byteOffset += stride
             submessageOrEnumCollector.collect(field)
         }
         let stableSize = byteOffset
+        guard stableSize <= maxStableSize else {
+            throw layoutError("the fixed-size storage exceeds \(maxStableSize) bytes.")
+        }
+
+        // The runtime computes the starting offset of each non-empty unstable-size bucket and
+        // stores it in 16 bits, so check that those offsets fit using the largest (64-bit)
+        // layout of each bucket's element type.
+        var unstableOffset = stableSize
+        for (count, stride) in [
+            (repeatedFields.count, 8), (mapFields.count, 8), (messageFields.count, 8),
+            (stringFields.count, 16), (bytesFields.count, 16),
+        ] where count > 0 {
+            unstableOffset = (unstableOffset + 7) & ~7
+            guard unstableOffset <= Int(UInt16.max) else {
+                throw layoutError("the storage layout exceeds the maximum supported size.")
+            }
+            unstableOffset += count * stride
+        }
 
         // Helper to assign zero-based indices to unstable-size fields within their respective buckets.
         func assignIndices(to bucket: [any FieldGenerator]) {
@@ -170,6 +222,9 @@ struct MessageSchemaCalculator {
         assignIndices(to: messageFields)
         assignIndices(to: stringFields)
         assignIndices(to: bytesFields)
+        guard submessageOrEnumCollector.usedFields.count <= maxSubmessageOrEnumIndex else {
+            throw layoutError("references more than \(maxSubmessageOrEnumIndex) distinct message or enum types.")
+        }
 
         // Now we have all the information we need to generate the schema string. First we write
         // the header, then the fields in order of field number.
@@ -209,7 +264,21 @@ struct MessageSchemaCalculator {
     }
 
     /// Creates a new message schema writer for a single extension field.
-    init(extensionField: any FieldGenerator, extensionName: String) {
+    ///
+    /// - Throws: `GenerationError` if the extension cannot be represented by the schema encoding.
+    package init(extensionField: any FieldGenerator, extensionName: String) throws {
+        guard extensionName.utf8.count <= maxNameLength else {
+            throw GenerationError.message(
+                message: "\(extensionName): the extension name is longer than \(maxNameLength) bytes."
+            )
+        }
+        // The field number shares its 5-byte encoding with the field mode, so it is limited to the
+        // same 29 bits as regular fields.
+        guard extensionField.number >= 1 && extensionField.number <= maxFieldNumber else {
+            throw GenerationError.message(
+                message: "\(extensionName): field number \(extensionField.number) is outside the supported range."
+            )
+        }
         submessageOrEnumCollector.collect(extensionField)
 
         self.schemaWriter = .init()
@@ -230,6 +299,32 @@ struct MessageSchemaCalculator {
         schemaWriter.writeString(extensionName)
     }
 }
+
+/// The maximum number of fields in a message.
+private let maxFieldCount = 65_536
+
+/// The largest field number (for regular fields and extensions) that fits in a field schema.
+private let maxFieldNumber = 0x1FFF_FFFF
+
+/// The largest value that can be stored in the 14-bit presence slot of a field schema (has-bit
+/// indices and `oneof` offsets are encoded as signed 14-bit values).
+private let maxPresenceValue = 0x1FFF
+
+/// The maximum number of has-bits (i.e., fields that are not `oneof` members) in a message.
+private let maxHasBitCount = maxPresenceValue + 1
+
+/// The largest byte offset of a stable-size field (18 bits; the storage bucket uses the rest).
+private let maxStableFieldOffset = 0x3_FFFF
+
+/// The largest size of the stable-size storage region (19 bits; the extensibility mode uses the
+/// rest).
+private let maxStableSize = 0x7_FFFF
+
+/// The largest submessage or enum index (a 2-byte base-128 integer).
+private let maxSubmessageOrEnumIndex = 0x3FFF
+
+/// The longest fully-qualified message or extension name (a 2-byte base-128 length).
+private let maxNameLength = 0x3FFF
 
 /// Collects the message and enum types referenced by a message whose schema is being generated,
 /// assigning each one a unique index that will be used when looking them up by the runtime.

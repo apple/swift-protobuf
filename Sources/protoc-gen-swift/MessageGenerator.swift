@@ -39,7 +39,7 @@ class MessageGenerator {
         generatorOptions: GeneratorOptions,
         namer: SwiftProtobufNamer,
         extensionSet: ExtensionSetGenerator
-    ) {
+    ) throws {
         self.descriptor = descriptor
         self.generatorOptions = generatorOptions
         self.namer = namer
@@ -72,12 +72,12 @@ class MessageGenerator {
 
         extensionSet.add(extensionFields: descriptor.extensions)
 
-        enums = descriptor.enums.map {
-            EnumGenerator.makeEnumGenerator(descriptor: $0, generatorOptions: generatorOptions, namer: namer)
+        enums = try descriptor.enums.map {
+            try EnumGenerator.makeEnumGenerator(descriptor: $0, generatorOptions: generatorOptions, namer: namer)
         }
 
-        messages = descriptor.messages.filter { !$0.options.mapEntry }.map {
-            MessageGenerator(
+        messages = try descriptor.messages.filter { !$0.options.mapEntry }.map {
+            try MessageGenerator(
                 descriptor: $0,
                 generatorOptions: generatorOptions,
                 namer: namer,
@@ -88,9 +88,9 @@ class MessageGenerator {
         // Since map entry schemas contain a synthesized name based on the name of the
         // field, this dictionary will always contain unique entries for the map fields
         // that were found in the descriptor.
-        mapEntries = Dictionary(
+        mapEntries = try Dictionary(
             uniqueKeysWithValues: descriptor.fields.filter(\.isMap).map {
-                let entryGenerator = MapEntryGenerator(
+                let entryGenerator = try MapEntryGenerator(
                     descriptor: $0.messageType,
                     generatorOptions: generatorOptions,
                     namer: namer
@@ -107,7 +107,7 @@ class MessageGenerator {
         } else {
             extensibilityMode = .nonextensible
         }
-        self.messageSchemaCalculator = MessageSchemaCalculator(
+        self.messageSchemaCalculator = try MessageSchemaCalculator(
             fullyQualifiedName: generatorOptions.experimentalHiddenNames.contains(.types) ? "" : descriptor.fullName,
             fieldsSortedByNumber: fieldsSortedByNumber,
             extensibilityMode: extensibilityMode

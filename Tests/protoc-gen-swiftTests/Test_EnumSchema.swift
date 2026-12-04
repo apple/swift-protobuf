@@ -17,8 +17,8 @@ private func withEnumSchema(
     isClosed: Bool = true,
     rawValues: [Int32],
     body: (EnumSchema) -> Void
-) {
-    let calculator = EnumSchemaCalculator(
+) throws {
+    let calculator = try EnumSchemaCalculator(
         fullyQualifiedName: fullyQualifiedName,
         isClosed: isClosed,
         rawValues: rawValues
@@ -33,8 +33,8 @@ private func withEnumSchema(
     }
 }
 
-@Test func denseSmallEnum() {
-    withEnumSchema(fullyQualifiedName: "pkg.DenseEnum", isClosed: true, rawValues: [0, 1, 2]) { schema in
+@Test func denseSmallEnum() throws {
+    try withEnumSchema(fullyQualifiedName: "pkg.DenseEnum", isClosed: true, rawValues: [0, 1, 2]) { schema in
         #expect(schema.isClosed == true)
         #expect(schema.maskByteCount == 1)
         #expect(schema.sparseCount == 0)
@@ -50,10 +50,10 @@ private func withEnumSchema(
     }
 }
 
-@Test func smallGapStaysInBitmask() {
+@Test func smallGapStaysInBitmask() throws {
     // Values 0, 1, 10, 11 fit in 2 bitmask bytes (covering 0..<14), which is smaller than
     // 1 bitmask byte + 2 sparse entries (1 + 10 = 11 bytes).
-    withEnumSchema(isClosed: true, rawValues: [0, 1, 10, 11]) { schema in
+    try withEnumSchema(isClosed: true, rawValues: [0, 1, 10, 11]) { schema in
         #expect(schema.maskByteCount == 2)
         #expect(schema.sparseCount == 0)
         #expect(schema.valueCount == 4)
@@ -65,9 +65,9 @@ private func withEnumSchema(
     }
 }
 
-@Test func largeGapSplitsBitmaskAndSparse() {
+@Test func largeGapSplitsBitmaskAndSparse() throws {
     // Values 0, 1 go in 1 bitmask byte; 1000 goes in the sparse array.
-    withEnumSchema(isClosed: true, rawValues: [0, 1, 1000]) { schema in
+    try withEnumSchema(isClosed: true, rawValues: [0, 1, 1000]) { schema in
         #expect(schema.maskByteCount == 1)
         #expect(schema.sparseCount == 1)
         #expect(schema.valueCount == 3)
@@ -82,7 +82,7 @@ private func withEnumSchema(
     }
 }
 
-@Test func multiByteSparseValuesAndBoundaries() {
+@Test func multiByteSparseValuesAndBoundaries() throws {
     // Exercise all 5 bytes of the fixed5ByteBase128 encoding:
     // - 0, 1, 2 (in bitmask)
     // - 100 (1-byte base-128: < 2^7)
@@ -96,7 +96,7 @@ private func withEnumSchema(
     ]
     let valueSet = Set(values)
 
-    withEnumSchema(isClosed: true, rawValues: values) { schema in
+    try withEnumSchema(isClosed: true, rawValues: values) { schema in
         #expect(schema.maskByteCount == 1)
         #expect(schema.sparseCount == 11)
         #expect(schema.valueCount == values.count)
@@ -116,8 +116,8 @@ private func withEnumSchema(
     }
 }
 
-@Test func sparseOnlyEnum() {
-    withEnumSchema(isClosed: true, rawValues: [-10, -1, 500, 1000]) { schema in
+@Test func sparseOnlyEnum() throws {
+    try withEnumSchema(isClosed: true, rawValues: [-10, -1, 500, 1000]) { schema in
         #expect(schema.maskByteCount == 0)
         #expect(schema.sparseCount == 4)
         #expect(schema.valueCount == 4)
@@ -131,8 +131,8 @@ private func withEnumSchema(
     }
 }
 
-@Test func duplicateRawValuesAliases() {
-    withEnumSchema(isClosed: true, rawValues: [0, 1, 1, 2, 100, 100]) { schema in
+@Test func duplicateRawValuesAliases() throws {
+    try withEnumSchema(isClosed: true, rawValues: [0, 1, 1, 2, 100, 100]) { schema in
         #expect(schema.maskByteCount == 1)
         #expect(schema.sparseCount == 1)
         #expect(schema.valueCount == 4)
@@ -145,21 +145,21 @@ private func withEnumSchema(
     }
 }
 
-@Test func unsortedRawValues() {
+@Test func unsortedRawValues() throws {
     let unsorted: [Int32] = [1000, -1, 2, 500, -10, 0, 100, 1]
-    let sortedCalculator = EnumSchemaCalculator(
+    let sortedCalculator = try EnumSchemaCalculator(
         fullyQualifiedName: "pkg.MyEnum",
         isClosed: true,
         rawValues: unsorted.sorted()
     )
-    let unsortedCalculator = EnumSchemaCalculator(
+    let unsortedCalculator = try EnumSchemaCalculator(
         fullyQualifiedName: "pkg.MyEnum",
         isClosed: true,
         rawValues: unsorted
     )
     #expect(unsortedCalculator.schemaBytes == sortedCalculator.schemaBytes)
 
-    withEnumSchema(isClosed: true, rawValues: unsorted) { schema in
+    try withEnumSchema(isClosed: true, rawValues: unsorted) { schema in
         #expect(schema.maskByteCount == 1)
         #expect(schema.sparseCount == 5)
         #expect(schema.valueCount == 8)
@@ -173,8 +173,8 @@ private func withEnumSchema(
     }
 }
 
-@Test func openEnumSemantics() {
-    withEnumSchema(fullyQualifiedName: "pkg.OpenEnum", isClosed: false, rawValues: [0, 1, 100, -1]) { schema in
+@Test func openEnumSemantics() throws {
+    try withEnumSchema(fullyQualifiedName: "pkg.OpenEnum", isClosed: false, rawValues: [0, 1, 100, -1]) { schema in
         #expect(schema.isClosed == false)
         #expect(schema.maskByteCount == 0)
         #expect(schema.sparseCount == 0)

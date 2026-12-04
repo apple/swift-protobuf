@@ -42,7 +42,7 @@ class MapEntryGenerator {
         descriptor: Descriptor,
         generatorOptions: GeneratorOptions,
         namer: SwiftProtobufNamer,
-    ) {
+    ) throws {
         assert(descriptor.mapKeyAndValue != nil, "should only be created for map entries")
         let keyDescriptor = descriptor.mapKeyAndValue!.key
         let valueDescriptor = descriptor.mapKeyAndValue!.value
@@ -61,7 +61,7 @@ class MapEntryGenerator {
         }
         let fieldsSortedByNumber = fields.sorted { $0.number < $1.number }
 
-        self.entrySchemaCalculator = MessageSchemaCalculator(
+        self.entrySchemaCalculator = try MessageSchemaCalculator(
             fullyQualifiedName: generatorOptions.experimentalHiddenNames.contains(.types) ? "" : descriptor.fullName,
             fieldsSortedByNumber: fieldsSortedByNumber,
             extensibilityMode: .mapEntry

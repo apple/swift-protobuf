@@ -108,6 +108,16 @@ package class FileGenerator {
     /// Generate, if `errorString` gets filled in, then report error instead of using
     /// what written into `printer`.
     package func generateOutputFile(printer p: inout CodePrinter, errorString: inout String?) {
+        do {
+            try generateOutputFileContents(printer: &p, errorString: &errorString)
+        } catch let error as GenerationError {
+            errorString = error.description
+        } catch {
+            errorString = "\(error)"
+        }
+    }
+
+    private func generateOutputFileContents(printer p: inout CodePrinter, errorString: inout String?) throws {
         guard
             fileDescriptor.options.swiftPrefix.isEmpty
                 || isValidSwiftIdentifier(
@@ -188,12 +198,12 @@ package class FileGenerator {
 
         extensionSet.add(extensionFields: fileDescriptor.extensions)
 
-        let enums = fileDescriptor.enums.map {
-            EnumGenerator.makeEnumGenerator(descriptor: $0, generatorOptions: generatorOptions, namer: namer)
+        let enums = try fileDescriptor.enums.map {
+            try EnumGenerator.makeEnumGenerator(descriptor: $0, generatorOptions: generatorOptions, namer: namer)
         }
 
-        let messages = fileDescriptor.messages.map {
-            MessageGenerator(
+        let messages = try fileDescriptor.messages.map {
+            try MessageGenerator(
                 descriptor: $0,
                 generatorOptions: generatorOptions,
                 namer: namer,
@@ -229,7 +239,7 @@ package class FileGenerator {
             // This is done after the other two as the only time developers will need
             // these symbols is if they are manually building their own ExtensionMap;
             // so the others are assumed more interesting.
-            extensionSet.generateProtobufExtensionDeclarations(printer: &p)
+            try extensionSet.generateProtobufExtensionDeclarations(printer: &p)
         }
 
         if !enums.isEmpty || !messages.isEmpty {
@@ -246,7 +256,7 @@ package class FileGenerator {
         }
     }
 
-    func generateOutputSchemaFile(printer p: inout CodePrinter) {
+    func generateOutputSchemaFile(printer p: inout CodePrinter) throws {
         // IMPORTANT: This file must only contain top-level constants and functions. It must
         // never declare any nominal types or protocol conformances (including
         // `_GeneratedWithProtocGenSwiftVersion`), nor reference the generated Swift types in
@@ -282,12 +292,12 @@ package class FileGenerator {
             )
         extensionSet.add(extensionFields: fileDescriptor.extensions)
 
-        let enums = fileDescriptor.enums.map {
-            EnumGenerator.makeEnumGenerator(descriptor: $0, generatorOptions: generatorOptions, namer: namer)
+        let enums = try fileDescriptor.enums.map {
+            try EnumGenerator.makeEnumGenerator(descriptor: $0, generatorOptions: generatorOptions, namer: namer)
         }
 
-        let messages = fileDescriptor.messages.map {
-            MessageGenerator(
+        let messages = try fileDescriptor.messages.map {
+            try MessageGenerator(
                 descriptor: $0,
                 generatorOptions: generatorOptions,
                 namer: namer,

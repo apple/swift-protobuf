@@ -16,9 +16,11 @@
 import Foundation
 
 /// Manages the generation of a schema string for a single platform.
-struct SchemaWriter {
+package struct SchemaWriter {
     /// Contains the raw UTF-8 bytes of the encoded schema.
-    private(set) var bytes: [UInt8] = []
+    package private(set) var bytes: [UInt8] = []
+
+    package init() {}
 
     /// Returns the Swift string literal (without quotes) that encodes the schema in the generated
     /// source.
@@ -47,12 +49,14 @@ struct SchemaWriter {
 
     /// Appends the given integer to the encoded schema in base 128 format, using the given
     /// number of bytes to represent it.
-    mutating func writeBase128Int(_ value: UInt64, byteWidth: Int) {
+    package mutating func writeBase128Int(_ value: UInt64, byteWidth: Int) {
+        precondition(byteWidth > 0 && byteWidth <= 9, "Invalid base-128 byte width \(byteWidth)")
         var v = value
         for _ in 0..<byteWidth {
             bytes.append(UInt8(truncatingIfNeeded: v & 0x7f))
             v &>>= 7
         }
+        precondition(v == 0, "Value \(value) exceeds \(byteWidth)-byte base-128 capacity")
     }
 
     /// Appends the UTF-8 bytes of the given string to the encoded schema.
