@@ -833,6 +833,32 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeFails("optional_string: \"\\342\\230\" \"\\236\"")
     }
 
+    func testEncoding_optionalString_unicodeEscapes() throws {
+        assertTextFormatDecodeSucceeds("optional_string: \"\\u0041\\u00e9\\u261e\"") { (o: MessageTestType) in
+            o.optionalString == "A\u{e9}\u{261e}"
+        }
+        assertTextFormatDecodeSucceeds("optional_string: \"\\U0001f600\"") { (o: MessageTestType) in
+            o.optionalString == "\u{1f600}"
+        }
+        // A head surrogate and the trail surrogate after it spell one scalar between them,
+        // see FetchUnicodePoint() in the C++ tokenizer.
+        assertTextFormatDecodeSucceeds("optional_string: \"\\ud83d\\ude00\"") { (o: MessageTestType) in
+            o.optionalString == "\u{1f600}"
+        }
+        assertTextFormatDecodeSucceeds("optional_string: \"a\\ud83d\\ude00b\"") { (o: MessageTestType) in
+            o.optionalString == "a\u{1f600}b"
+        }
+        // Unpaired surrogates are still rejected, and a trail surrogate only uses the 4 digit
+        // form, so these stay errors.
+        assertTextFormatDecodeFails("optional_string: \"\\ud83d\"")
+        assertTextFormatDecodeFails("optional_string: \"\\ud83dx\"")
+        assertTextFormatDecodeFails("optional_string: \"\\ude00\"")
+        assertTextFormatDecodeFails("optional_string: \"\\ud83d\\ud83d\"")
+        assertTextFormatDecodeFails("optional_string: \"\\ud83d\\U0000de00\"")
+        // A pair can't be split across two concatenated pieces.
+        assertTextFormatDecodeFails("optional_string: \"\\ud83d\" \"\\ude00\"")
+    }
+
     func testEncoding_optionalBytes() throws {
         let o = SwiftProtoTesting_Proto3_TestAllTypes.with { $0.optionalBytes = Data() }
         XCTAssertEqual("", o.textFormatString())
@@ -885,6 +911,27 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeFails("optional_bytes: \"\\x1")
         assertTextFormatDecodeFails("optional_bytes: \"\\x12")
         assertTextFormatDecodeFails("optional_bytes: \"\\x12q")
+    }
+
+    func testEncoding_optionalBytes_unicodeEscapes() throws {
+        assertTextFormatDecodeSucceeds("optional_bytes: \"\\u0041\\u00e9\\u261e\"") { (o: MessageTestType) in
+            o.optionalBytes == Data([0x41, 0xC3, 0xA9, 0xE2, 0x98, 0x9E])
+        }
+        assertTextFormatDecodeSucceeds("optional_bytes: \"\\U0001f600\"") { (o: MessageTestType) in
+            o.optionalBytes == Data([0xF0, 0x9F, 0x98, 0x80])
+        }
+        // The counting pass and the writing pass both have to see 4 bytes here.
+        assertTextFormatDecodeSucceeds("optional_bytes: \"\\ud83d\\ude00\"") { (o: MessageTestType) in
+            o.optionalBytes == Data([0xF0, 0x9F, 0x98, 0x80])
+        }
+        assertTextFormatDecodeSucceeds("optional_bytes: \"A\\ud83d\\ude00B\"") { (o: MessageTestType) in
+            o.optionalBytes == Data([0x41, 0xF0, 0x9F, 0x98, 0x80, 0x42])
+        }
+        assertTextFormatDecodeFails("optional_bytes: \"\\ud83d\"")
+        assertTextFormatDecodeFails("optional_bytes: \"\\ude00\"")
+        assertTextFormatDecodeFails("optional_bytes: \"\\ud83d\\ud83d\"")
+        assertTextFormatDecodeFails("optional_bytes: \"\\ud83d\\ude0\"")
+        assertTextFormatDecodeFails("optional_bytes: \"\\ud83d\" \"\\ude00\"")
     }
 
     func testEncoding_optionalBytes_roundtrip() throws {
