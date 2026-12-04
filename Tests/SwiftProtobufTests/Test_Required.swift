@@ -426,6 +426,62 @@ final class Test_Required: XCTestCase, PBTestHelpers {
         XCTAssertTrue(msg.isInitialized)
     }
 
+    func testMapEntryWithOmittedValueIsNotInitialized() throws {
+        // A map entry with only a key, a completely empty map entry, and an entry whose value has
+        // the wrong wire type (so it goes to unknown fields). In all cases the value is missing, so
+        // the default value that gets inserted is missing its required field.
+        let keyOnly: [UInt8] = [10, 2, 8, 1]
+        let empty: [UInt8] = [10, 0]
+        let wrongWireTypeValue: [UInt8] = [10, 4, 8, 1, 16, 5]
+        var partialOptions = BinaryDecodingOptions()
+        partialOptions.allowPartial = true
+        for bytes in [keyOnly, empty, wrongWireTypeValue] {
+            XCTAssertThrowsError(try SwiftProtoTesting_MapWithNestedRequiredValues(serializedBytes: bytes)) {
+                XCTAssertEqual($0 as? BinaryDecodingError, .missingRequiredFields, "While decoding \(bytes)")
+            }
+            let msg = try SwiftProtoTesting_MapWithNestedRequiredValues(
+                serializedBytes: bytes,
+                options: partialOptions
+            )
+            XCTAssertEqual(msg.map1.count, 1)
+            XCTAssertFalse(msg.isInitialized)
+        }
+    }
+
+    func testMapEntryWithOmittedValueReplacedBySameKey() throws {
+        // A key-only entry for key 1 followed by a complete entry for key 1 replaces the
+        // uninitialized value, so the result is initialized.
+        let bytes: [UInt8] = [10, 2, 8, 1, 10, 6, 8, 1, 18, 2, 8, 5]
+        let msg = try SwiftProtoTesting_MapWithNestedRequiredValues(serializedBytes: bytes)
+        XCTAssertEqual(msg.map1.count, 1)
+        XCTAssertEqual(msg.map1[1]?.req1, 5)
+        XCTAssertTrue(msg.isInitialized)
+    }
+
+    func testMapEntryWithCompleteValueReplacedByOmittedValue() throws {
+        // A complete entry for key 1 followed by a key-only entry for key 1 replaces the
+        // initialized value with an uninitialized default.
+        let bytes: [UInt8] = [10, 6, 8, 1, 18, 2, 8, 5, 10, 2, 8, 1]
+        XCTAssertThrowsError(try SwiftProtoTesting_MapWithNestedRequiredValues(serializedBytes: bytes)) {
+            XCTAssertEqual($0 as? BinaryDecodingError, .missingRequiredFields)
+        }
+        var partialOptions = BinaryDecodingOptions()
+        partialOptions.allowPartial = true
+        let msg = try SwiftProtoTesting_MapWithNestedRequiredValues(serializedBytes: bytes, options: partialOptions)
+        XCTAssertEqual(msg.map1.count, 1)
+        XCTAssertEqual(msg.map1[1]?.hasReq1, false)
+        XCTAssertFalse(msg.isInitialized)
+    }
+
+    func testMapEntryWithOmittedValueFollowedByDifferentKey() {
+        // A key-only entry for key 1 followed by a complete entry for key 2 still leaves key 1
+        // with an uninitialized value.
+        let bytes: [UInt8] = [10, 2, 8, 1, 10, 6, 8, 2, 18, 2, 8, 5]
+        XCTAssertThrowsError(try SwiftProtoTesting_MapWithNestedRequiredValues(serializedBytes: bytes)) {
+            XCTAssertEqual($0 as? BinaryDecodingError, .missingRequiredFields)
+        }
+    }
+
     // Helper to assert decoding fails with a not initialized error.
     fileprivate func assertDecodeFailsNotInitialized(
         _ bytes: [UInt8],

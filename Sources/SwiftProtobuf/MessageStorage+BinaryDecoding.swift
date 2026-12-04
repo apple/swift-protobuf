@@ -244,6 +244,19 @@ extension MessageStorage {
                         options: options,
                         isInitializedShallow: &isInitializedShallow
                     )
+                    if !options.allowPartial && isInitializedShallow {
+                        // If the entry omitted its value, nothing was decoded into it and so the
+                        // shallow check above never saw it. If the value type has required fields,
+                        // the default value that gets inserted is not initialized, so force the
+                        // deep check at the end of decoding.
+                        let valueField = KnownField.mapEntryValue(in: workingSpace.schema)
+                        if !workingSpace.isPresent(valueField)
+                            && (valueField.rawFieldType == .message || valueField.rawFieldType == .group)
+                            && workingSpace.messageSchema(for: valueField).requiredCount > 0
+                        {
+                            isInitializedShallow = false
+                        }
+                    }
                     insertMapEntry(in: field, from: workingSpace)
                     success = true
                 } else {
