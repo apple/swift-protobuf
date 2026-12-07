@@ -20,15 +20,41 @@ import FoundationEssentials
 import Foundation
 #endif
 
+/// Exact UTF-8 `Substring` key matching `_NameMap`'s byte-level proto field name
+/// lookup, preventing Unicode canonical-equivalence collisions (such as `U+212A`
+/// KELVIN SIGN matching ASCII `'K'`) in `FieldMaskPathTree` and `PathStepKey`.
+internal struct FieldNameKey: Hashable {
+    internal let rawValue: Substring
+
+    internal init(_ rawValue: Substring) {
+        self.rawValue = rawValue
+    }
+
+    internal static func == (lhs: FieldNameKey, rhs: FieldNameKey) -> Bool {
+        lhs.rawValue.utf8.elementsEqual(rhs.rawValue.utf8)
+    }
+
+    internal func hash(into hasher: inout Hasher) {
+        if rawValue.utf8.withContiguousStorageIfAvailable({ bytes in
+            hasher.combine(bytes: UnsafeRawBufferPointer(bytes))
+        }) == nil {
+            Array(rawValue.utf8).withUnsafeBytes { bytes in
+                hasher.combine(bytes: bytes)
+            }
+        }
+        hasher.combine(UInt8(0xFF))
+    }
+}
+
 /// Flat-arena trie of canonicalized `FieldMask` paths (matching C++
 /// `FieldMaskTree`). Each node stores only single path components so inserting,
 /// deduplicating parent-covered paths, and pruning `PathVisitor` traversal run
 /// in linear time and memory without recursive stack growth.
 internal struct FieldMaskPathTree {
-    internal enum Children {
+    internal enum Children<Key: Hashable> {
         case none
-        case single(Substring, Int)
-        case multiple([Substring: Int])
+        case single(Key, Int)
+        case multiple([Key: Int])
 
         internal var isEmpty: Bool {
             if case .none = self {
@@ -37,7 +63,7 @@ internal struct FieldMaskPathTree {
             return false
         }
 
-        internal subscript(key: Substring) -> Int? {
+        internal subscript(key: Key) -> Int? {
             get {
                 switch self {
                 case .none:
@@ -68,30 +94,20 @@ internal struct FieldMaskPathTree {
                 }
             }
         }
-
-        internal func forEachValue(_ body: (Int) -> Void) {
-            switch self {
-            case .none:
-                break
-            case .single(_, let index):
-                body(index)
-            case .multiple(let dict):
-                for index in dict.values {
-                    body(index)
-                }
-            }
-        }
     }
 
     internal struct Node {
-        internal var children: Children = .none
+        internal var children: Children<FieldNameKey> = .none
         internal var isLeaf = false
-        internal var leafPath: String?
         internal var insertionOrder = 0
     }
 
     internal private(set) var nodes: [Node] = [Node()]
     private var nextOrder = 0
+
+    internal var isEmpty: Bool {
+        nodes[0].children.isEmpty
+    }
 
     internal init(
         paths: [String],
@@ -113,7 +129,7 @@ internal struct FieldMaskPathTree {
         }
         // Fast path: if the root field is already covered by a parent leaf,
         // avoid scanning the remainder of the path.
-        if let existingRootChild = nodes[0].children[firstSegment],
+        if let existingRootChild = nodes[0].children[FieldNameKey(firstSegment)],
             nodes[existingRootChild].isLeaf
         {
             return
@@ -138,12 +154,16 @@ internal struct FieldMaskPathTree {
             }
             let dotIndex = path[segmentStart...].firstIndex(of: ".")
             let segment = dotIndex.map { path[segmentStart..<$0] } ?? path[segmentStart...]
-            if let existing = nodes[nodeIndex].children[segment] {
+            let key = FieldNameKey(segment)
+            if let existing = nodes[nodeIndex].children[key] {
                 nodeIndex = existing
             } else {
                 let newIndex = nodes.count
-                nodes.append(Node())
-                nodes[nodeIndex].children[segment] = newIndex
+                var newNode = Node()
+                newNode.insertionOrder = nextOrder
+                nextOrder += 1
+                nodes.append(newNode)
+                nodes[nodeIndex].children[key] = newIndex
                 nodeIndex = newIndex
             }
             guard let dotIndex else {
@@ -153,7 +173,6 @@ internal struct FieldMaskPathTree {
         }
         if !nodes[nodeIndex].isLeaf {
             nodes[nodeIndex].isLeaf = true
-            nodes[nodeIndex].leafPath = path
             nodes[nodeIndex].insertionOrder = nextOrder
             nextOrder += 1
             nodes[nodeIndex].children = .none
@@ -161,53 +180,29 @@ internal struct FieldMaskPathTree {
     }
 
     internal func child(of nodeIndex: Int, named name: String) -> Int? {
-        nodes[nodeIndex].children[name[...]]
+        nodes[nodeIndex].children[FieldNameKey(name[...])]
     }
 
-    /// Returns surviving canonical leaf paths (excluding duplicates and child
-    /// paths covered by a parent path) in stable first-seen order, ensuring any
-    /// sibling `"value"` leaf runs before `"type_url"` so overwriting both
-    /// fields of a `Google_Protobuf_Any` replaces `state` before updating
-    /// `type_url`.
-    internal func canonicalLeaves() -> [(nodeIndex: Int, path: String)] {
-        var leaves: [(nodeIndex: Int, path: String, order: Int)] = []
-        var stack: [Int] = [0]
-        while let current = stack.popLast() {
-            let node = nodes[current]
-            var swappedValueIndex: Int?
-            var swappedTypeURLIndex: Int?
-            var swappedValueOrder = 0
-            var swappedTypeURLOrder = 0
-            if let typeURLIdx = node.children["type_url"],
-                let valueIdx = node.children["value"],
-                nodes[typeURLIdx].isLeaf,
-                nodes[valueIdx].isLeaf,
-                nodes[typeURLIdx].insertionOrder < nodes[valueIdx].insertionOrder
-            {
-                swappedTypeURLIndex = typeURLIdx
-                swappedValueIndex = valueIdx
-                swappedValueOrder = nodes[typeURLIdx].insertionOrder
-                swappedTypeURLOrder = nodes[valueIdx].insertionOrder
-            }
-            node.children.forEachValue { childIndex in
-                let child = nodes[childIndex]
-                if child.isLeaf, let path = child.leafPath {
-                    let order: Int
-                    if childIndex == swappedValueIndex {
-                        order = swappedValueOrder
-                    } else if childIndex == swappedTypeURLIndex {
-                        order = swappedTypeURLOrder
-                    } else {
-                        order = child.insertionOrder
-                    }
-                    leaves.append((childIndex, path, order))
-                } else {
-                    stack.append(childIndex)
-                }
-            }
+    internal func child(of nodeIndex: Int, matching protoName: _NameMap.Name) -> Int? {
+        switch nodes[nodeIndex].children {
+        case .none:
+            return nil
+        case .single(let existingKey, let index):
+            return existingKey.rawValue.utf8.elementsEqual(protoName.utf8Buffer) ? index : nil
+        case .multiple(let dict):
+            return dict[FieldNameKey(protoName.description[...])]
         }
-        leaves.sort { $0.order < $1.order }
-        return leaves.map { ($0.nodeIndex, $0.path) }
+    }
+
+    /// Returns the entries of a `.multiple` child dictionary in deterministic first-seen order.
+    internal func orderedChildren(of dict: [FieldNameKey: Int]) -> [(segment: Substring, childIndex: Int)] {
+        var entries: [(segment: Substring, childIndex: Int)] = []
+        entries.reserveCapacity(dict.count)
+        for (key, childIndex) in dict {
+            entries.append((key.rawValue, childIndex))
+        }
+        entries.sort { nodes[$0.childIndex].insertionOrder < nodes[$1.childIndex].insertionOrder }
+        return entries
     }
 }
 
@@ -230,16 +225,106 @@ private func hasEmptySegment(_ remainingPath: Substring) -> Bool {
     return prevWasDot
 }
 
-/// Extracted binary payload for a `Google_Protobuf_Any` `"value"` sub-path,
-/// carrying any decoded binary recursion budget so `setAnySubPath` preserves
-/// `BinaryDecodingOptions.messageDepthLimit`.
+/// Extracted binary payload for a `Google_Protobuf_Any` `"value"` sub-path, carrying any decoded binary recursion
+/// budget so `setAnySubPath` preserves `BinaryDecodingOptions.messageDepthLimit`.
 internal struct AnyBinaryFieldValue {
     internal let data: Data
     internal let binaryRemainingDepth: Int?
 }
 
-// Visitor captures all values of message with their paths
-struct PathVisitor<T: Message>: Visitor {
+/// Masked values extracted from a source message along with the non-leaf trie nodes whose intermediate submessages were
+/// explicitly present on the source.
+internal struct ExtractedPathValues {
+    internal var leafValues: [Int: Any] = [:]
+    internal var presentSourceNodes: Set<Int> = []
+}
+
+/// Iteratively extracts all masked leaf values and present intermediate submessage nodes from `source` without
+/// recursing on the native call stack.
+internal func extractPathValues<M: Message>(
+    from source: M,
+    tree: FieldMaskPathTree
+) throws -> ExtractedPathValues {
+    var extracted = ExtractedPathValues()
+    if let anySource = source as? Google_Protobuf_Any {
+        try extractAnyPathValues(
+            from: anySource,
+            nodeIndex: 0,
+            tree: tree,
+            into: &extracted.leafValues
+        )
+        return extracted
+    }
+    var worklist: [(message: any Message, nodeIndex: Int)] = []
+    try extractSingleLevel(
+        from: source,
+        nodeIndex: 0,
+        tree: tree,
+        extracted: &extracted,
+        worklist: &worklist
+    )
+    while let (message, nodeIndex) = worklist.popLast() {
+        if let anyValue = message as? Google_Protobuf_Any {
+            try extractAnyPathValues(
+                from: anyValue,
+                nodeIndex: nodeIndex,
+                tree: tree,
+                into: &extracted.leafValues
+            )
+        } else {
+            try extractSingleLevel(
+                from: message,
+                nodeIndex: nodeIndex,
+                tree: tree,
+                extracted: &extracted,
+                worklist: &worklist
+            )
+        }
+    }
+    return extracted
+}
+
+private func extractSingleLevel<M: Message>(
+    from message: M,
+    nodeIndex: Int,
+    tree: FieldMaskPathTree,
+    extracted: inout ExtractedPathValues,
+    worklist: inout [(message: any Message, nodeIndex: Int)]
+) throws {
+    guard let nameProviding = M.self as? any _ProtoNameProviding.Type else {
+        return
+    }
+    var leafValues: [Int: Any] = [:]
+    var presentNodes: Set<Int> = []
+    var pending: [(message: any Message, nodeIndex: Int)] = []
+    swap(&leafValues, &extracted.leafValues)
+    swap(&presentNodes, &extracted.presentSourceNodes)
+    swap(&pending, &worklist)
+    var visitor = PathVisitor(
+        nameMap: nameProviding._protobuf_nameMap,
+        tree: tree,
+        nodeIndex: nodeIndex,
+        values: leafValues,
+        presentSourceNodes: presentNodes,
+        worklist: pending
+    )
+    leafValues = [:]
+    presentNodes = []
+    pending = []
+    defer {
+        extracted.leafValues = visitor.values
+        extracted.presentSourceNodes = visitor.presentSourceNodes
+        worklist = visitor.worklist
+    }
+    try message.traverse(visitor: &visitor)
+}
+
+// Single-level visitor that captures leaf values and queues nested submessages
+// for iterative traversal by `extractPathValues`.
+struct PathVisitor: Visitor {
+
+    // Proto field name lookup table for the currently visited message
+    private let nameMap: _NameMap
 
     // Canonicalized path trie used to prune traversal to masked paths only
     private let tree: FieldMaskPathTree
@@ -248,19 +333,39 @@ struct PathVisitor<T: Message>: Visitor {
     private let nodeIndex: Int
 
     // Captured values keyed by canonical leaf node index in `tree`
-    private(set) var values: [Int: Any] = [:]
+    private(set) var values: [Int: Any]
+
+    // Present non-leaf trie nodes observed on the source message
+    private(set) var presentSourceNodes: Set<Int>
+
+    // Present non-leaf child submessages deferred to the iterative worklist
+    private(set) var worklist: [(message: any Message, nodeIndex: Int)]
 
     internal init(
+        nameMap: _NameMap,
         tree: FieldMaskPathTree,
-        nodeIndex: Int = 0
+        nodeIndex: Int = 0,
+        values: [Int: Any] = [:],
+        presentSourceNodes: Set<Int> = [],
+        worklist: [(message: any Message, nodeIndex: Int)] = []
     ) {
+        self.nameMap = nameMap
         self.tree = tree
         self.nodeIndex = nodeIndex
+        self.values = values
+        self.presentSourceNodes = presentSourceNodes
+        self.worklist = worklist
+    }
+
+    private func childIndex(forFieldNumber fieldNumber: Int) -> Int? {
+        guard let protoName = nameMap.names(for: fieldNumber)?.proto else {
+            return nil
+        }
+        return tree.child(of: nodeIndex, matching: protoName)
     }
 
     private mutating func visit(_ value: Any, fieldNumber: Int) {
-        guard let name = T.name(for: fieldNumber),
-            let childIndex = tree.child(of: nodeIndex, named: name),
+        guard let childIndex = childIndex(forFieldNumber: fieldNumber),
             tree.nodes[childIndex].isLeaf
         else {
             return
@@ -271,10 +376,8 @@ struct PathVisitor<T: Message>: Visitor {
     private mutating func visitMessageField<M: Message>(
         _ value: M,
         fieldNumber: Int
-    ) throws {
-        guard let name = T.name(for: fieldNumber),
-            let childIndex = tree.child(of: nodeIndex, named: name)
-        else {
+    ) {
+        guard let childIndex = childIndex(forFieldNumber: fieldNumber) else {
             return
         }
         let childNode = tree.nodes[childIndex]
@@ -285,25 +388,8 @@ struct PathVisitor<T: Message>: Visitor {
         guard !childNode.children.isEmpty else {
             return
         }
-        if let anyValue = value as? Google_Protobuf_Any {
-            let anyValues = try extractAnyPathValues(
-                from: anyValue,
-                nodeIndex: childIndex,
-                tree: tree
-            )
-            values.merge(anyValues) { _, new in
-                new
-            }
-        } else {
-            var visitor = PathVisitor<M>(
-                tree: tree,
-                nodeIndex: childIndex
-            )
-            try value.traverse(visitor: &visitor)
-            values.merge(visitor.values) { _, new in
-                new
-            }
-        }
+        presentSourceNodes.insert(childIndex)
+        worklist.append((value, childIndex))
     }
 
     internal mutating func visitExtensionFields(
@@ -385,11 +471,11 @@ struct PathVisitor<T: Message>: Visitor {
     }
 
     mutating func visitSingularMessageField<M: Message>(value: M, fieldNumber: Int) throws {
-        try visitMessageField(value, fieldNumber: fieldNumber)
+        visitMessageField(value, fieldNumber: fieldNumber)
     }
 
     mutating func visitSingularGroupField<G: Message>(value: G, fieldNumber: Int) throws {
-        try visitMessageField(value, fieldNumber: fieldNumber)
+        visitMessageField(value, fieldNumber: fieldNumber)
     }
 
     mutating func visitRepeatedFloatField(value: [Float], fieldNumber: Int) throws {
@@ -545,12 +631,12 @@ struct PathVisitor<T: Message>: Visitor {
     }
 }
 
-internal func extractAnyPathValues(
+private func extractAnyPathValues(
     from any: Google_Protobuf_Any,
     nodeIndex: Int,
-    tree: FieldMaskPathTree
-) throws -> [Int: Any] {
-    var result: [Int: Any] = [:]
+    tree: FieldMaskPathTree,
+    into result: inout [Int: Any]
+) throws {
     if let typeURLChild = tree.child(of: nodeIndex, named: "type_url"),
         tree.nodes[typeURLChild].isLeaf,
         !any._storage._typeURL.isEmpty
@@ -583,7 +669,6 @@ internal func extractAnyPathValues(
             )
         }
     }
-    return result
 }
 
 #endif

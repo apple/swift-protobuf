@@ -52,25 +52,8 @@ extension Message {
     public static func isPathValid(
         _ path: String
     ) -> Bool {
-        var message = Self()
-        return message.hasPath(path: path)
-    }
-
-    internal mutating func hasPath(path: String) -> Bool {
-        do {
-            try set(path: path[...], value: nil, mergeOption: .init())
-            return true
-        } catch let error as PathDecodingError {
-            return error != .pathNotFound
-        } catch {
-            return false
-        }
-    }
-
-    internal mutating func isPathValid(
-        _ path: String
-    ) -> Bool {
-        hasPath(path: path)
+        var cache: [PathStepKey: PathStepKind] = [:]
+        return isFieldMaskPathValid(path[...], on: Self.self, cache: &cache)
     }
 }
 
@@ -96,37 +79,19 @@ extension Message {
         let tree = FieldMaskPathTree(paths: fieldMask.paths) { segment in
             Self.number(for: segment) != nil
         }
-        let canonicalLeaves = tree.canonicalLeaves()
-        if canonicalLeaves.isEmpty {
+        if tree.isEmpty {
             return
         }
-        let values: [Int: Any]
-        if let sourceAny = source as? Google_Protobuf_Any {
-            values = try extractAnyPathValues(
-                from: sourceAny,
-                nodeIndex: 0,
-                tree: tree
-            )
-        } else {
-            var visitor = PathVisitor<Self>(tree: tree, nodeIndex: 0)
-            try source.traverse(visitor: &visitor)
-            values = visitor.values
-        }
+        let extracted = try extractPathValues(from: source, tree: tree)
         // Stage mutations on a copy so a throw on a later path never leaves
         // `self` partially modified.
         var workingCopy = self
-        // TODO: setting all values with only one decoding
-        for (nodeIndex, path) in canonicalLeaves {
-            do {
-                try workingCopy.set(
-                    path: path[...],
-                    value: values[nodeIndex],
-                    mergeOption: mergeOption
-                )
-            } catch PathDecodingError.pathNotFound {
-                continue
-            }
-        }
+        try applyFieldMaskTree(
+            tree,
+            extracted: extracted,
+            mergeOption: mergeOption,
+            into: &workingCopy
+        )
         self = workingCopy
     }
 }

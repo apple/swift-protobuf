@@ -41,134 +41,240 @@ extension Message {
         guard let type = Self.self as? any _ProtoNameProviding.Type else {
             return nil
         }
+        let nameMap = type._protobuf_nameMap
         let number: Int?
         if let lookedUp = field.utf8.withContiguousStorageIfAvailable({ bytes in
-            type._protobuf_nameMap.number(forProtoName: UnsafeRawBufferPointer(bytes))
+            nameMap.number(forProtoName: UnsafeRawBufferPointer(bytes))
         }) {
             number = lookedUp
         } else {
             number = Array(field.utf8).withUnsafeBytes { bytes in
-                type._protobuf_nameMap.number(forProtoName: bytes)
+                nameMap.number(forProtoName: bytes)
             }
         }
         guard let number,
-            let names = type._protobuf_nameMap.names(for: number),
-            names.proto.description[...] == field
+            let names = nameMap.names(for: number),
+            field.utf8.elementsEqual(names.proto.utf8Buffer)
         else {
             return nil
         }
         return number
     }
+}
 
-    static func name(for field: Int) -> String? {
-        guard let type = Self.self as? any _ProtoNameProviding.Type else {
-            return nil
+/// Cache key for iterative schema-step probing (`(Message.Type, fieldName)`).
+internal struct PathStepKey: Hashable {
+    internal let typeID: ObjectIdentifier
+    internal let fieldName: FieldNameKey
+}
+
+/// Classification of a single field name on a `Message` type during path validation.
+internal enum PathStepKind {
+    case notFound
+    case leaf
+    case singularMessage(any Message.Type)
+}
+
+/// Iteratively validates a dotted `FieldMask` path on `rootType` in O(1) stack space without allocating nested
+/// submessages.
+internal func isFieldMaskPathValid(
+    _ path: Substring,
+    on rootType: any Message.Type,
+    cache: inout [PathStepKey: PathStepKind]
+) -> Bool {
+    var currentType: any Message.Type = rootType
+    var segmentStart = path.startIndex
+    while true {
+        let dot = path[segmentStart...].firstIndex(of: ".")
+        let segment = dot.map { path[segmentStart..<$0] } ?? path[segmentStart...]
+        guard !segment.isEmpty else {
+            return false
         }
-        return type._protobuf_nameMap.names(for: field)?.proto.description
+        if let dot {
+            let kind = cachedProbeFieldStep(on: currentType, segment: segment, cache: &cache)
+            guard case .singularMessage(let nextType) = kind else {
+                return false
+            }
+            currentType = nextType
+            segmentStart = path.index(after: dot)
+        } else {
+            return currentType.hasField(named: segment)
+        }
     }
 }
 
-// Decoder that set value of a message field by the given path
-struct PathDecoder<T: Message>: Decoder {
+private func cachedProbeFieldStep(
+    on messageType: any Message.Type,
+    segment: Substring,
+    cache: inout [PathStepKey: PathStepKind]
+) -> PathStepKind {
+    let key = PathStepKey(typeID: ObjectIdentifier(messageType), fieldName: FieldNameKey(segment))
+    if let cached = cache[key] {
+        return cached
+    }
+    let kind = messageType.probeFieldStep(segment: segment)
+    if case .notFound = kind {
+        return .notFound
+    }
+    cache[key] = kind
+    return kind
+}
 
-    // The value should be set to the path
-    private let value: Any?
+/// Iteratively checks whether any leaf under `rootNodeIndex` in `tree` forms a valid path starting at `rootType`.
+private func hasAnyValidPath(
+    at rootNodeIndex: Int,
+    on rootType: any Message.Type,
+    tree: FieldMaskPathTree,
+    cache: inout [PathStepKey: PathStepKind]
+) -> Bool {
+    var stack: [(nodeIndex: Int, messageType: any Message.Type)] = [(rootNodeIndex, rootType)]
+    while let (nodeIndex, messageType) = stack.popLast() {
+        switch tree.nodes[nodeIndex].children {
+        case .none:
+            break
+        case .single(let key, let childIndex):
+            let segment = key.rawValue
+            if tree.nodes[childIndex].isLeaf {
+                if messageType.hasField(named: segment) {
+                    return true
+                }
+            } else if case .singularMessage(let childType) = cachedProbeFieldStep(
+                on: messageType,
+                segment: segment,
+                cache: &cache
+            ) {
+                stack.append((childIndex, childType))
+            }
+        case .multiple(let dict):
+            for (key, childIndex) in dict {
+                let segment = key.rawValue
+                if tree.nodes[childIndex].isLeaf {
+                    if messageType.hasField(named: segment) {
+                        return true
+                    }
+                } else if case .singularMessage(let childType) = cachedProbeFieldStep(
+                    on: messageType,
+                    segment: segment,
+                    cache: &cache
+                ) {
+                    stack.append((childIndex, childType))
+                }
+            }
+        }
+    }
+    return false
+}
 
-    // Field number should be overriden by decoder
+/// Single-step non-recursive `Decoder` used to probe field kinds, extract or write back singular submessages along an
+/// explicit zipper stack, and apply masked leaf values.
+private struct PathFieldDecoder: Decoder {
+    internal enum Operation {
+        case probeKind
+        case extractSubmessage(createIfMissing: Bool)
+        case writebackSubmessage(any Message)
+        case setLeaf(value: Any?, mergeOption: Google_Protobuf_FieldMask.MergeOptions)
+    }
+
+    internal enum StepOutcome {
+        case notFoundOrNotMessage
+        case leaf
+        case singularMessage(any Message.Type)
+        case absentInBoth(any Message.Type)
+        case extractedSubmessage(any Message, createdInDst: Bool)
+    }
+
     private let fieldNumber: Int
     private var number: Int?
+    private let operation: Operation
 
-    // Remaining sub-path after the first component, or nil when at a leaf
-    private let nextPath: Substring?
-
-    // Merge options to be concidered while setting value
-    private let mergeOption: Google_Protobuf_FieldMask.MergeOptions
+    internal private(set) var stepOutcome: StepOutcome = .notFoundOrNotMessage
+    internal private(set) var didDecodeField = false
 
     // Set when replaceMessageFields requests clearing a present singular
     // message/group field so the caller can clear oneof storage if generated
     // decodeMessage ignored the nil writeback.
     internal private(set) var pendingOneofClearFieldNumber: Int?
 
-    private var replaceRepeatedFields: Bool {
-        mergeOption.replaceRepeatedFields
+    internal init(
+        fieldNumber: Int,
+        operation: Operation
+    ) {
+        self.fieldNumber = fieldNumber
+        self.number = fieldNumber
+        self.operation = operation
     }
 
-    init(
-        path: Substring,
-        value: Any?,
-        mergeOption: Google_Protobuf_FieldMask.MergeOptions
-    ) throws {
-        let firstComponent: Substring
-        let remaining: Substring?
-        if let dot = path.firstIndex(of: ".") {
-            firstComponent = path[..<dot]
-            remaining = path[path.index(after: dot)...]
-        } else {
-            firstComponent = path
-            remaining = nil
-        }
-        guard !firstComponent.isEmpty,
-            let number = T.number(for: firstComponent)
-        else {
-            throw PathDecodingError.pathNotFound
-        }
-        self.fieldNumber = number
-        self.number = number
-        self.nextPath = remaining
-        self.value = value
-        self.mergeOption = mergeOption
-    }
-
-    private func setValue<V>(_ value: inout V, defaultValue: V) throws {
-        if nextPath != nil {
-            throw PathDecodingError.pathNotFound
-        }
-        if self.value == nil {
-            value = defaultValue
-            return
-        }
-        guard let castedValue = self.value as? V else {
+    private mutating func setValue<V>(_ value: inout V, defaultValue: @autoclosure () -> V) throws {
+        switch operation {
+        case .probeKind:
+            stepOutcome = .leaf
+        case .extractSubmessage:
+            stepOutcome = .notFoundOrNotMessage
+        case .writebackSubmessage:
             throw PathDecodingError.typeMismatch
-        }
-        value = castedValue
-    }
-
-    private func setRepeatedValue<V>(_ value: inout [V]) throws {
-        if nextPath != nil {
-            throw PathDecodingError.pathNotFound
-        }
-        var castedValue: [V] = []
-        if self.value != nil {
-            guard let v = self.value as? [V] else {
+        case .setLeaf(let leafValue, _):
+            didDecodeField = true
+            if leafValue == nil {
+                value = defaultValue()
+                return
+            }
+            guard let castedValue = leafValue as? V else {
                 throw PathDecodingError.typeMismatch
             }
-            castedValue = v
-        }
-        if replaceRepeatedFields {
             value = castedValue
-        } else {
-            value.append(contentsOf: castedValue)
         }
     }
 
-    private func setMapValue<K, V>(
+    private mutating func setRepeatedValue<V>(_ value: inout [V]) throws {
+        switch operation {
+        case .probeKind:
+            stepOutcome = .leaf
+        case .extractSubmessage:
+            stepOutcome = .notFoundOrNotMessage
+        case .writebackSubmessage:
+            throw PathDecodingError.typeMismatch
+        case .setLeaf(let leafValue, let mergeOption):
+            didDecodeField = true
+            var castedValue: [V] = []
+            if let leafValue {
+                guard let v = leafValue as? [V] else {
+                    throw PathDecodingError.typeMismatch
+                }
+                castedValue = v
+            }
+            if mergeOption.replaceRepeatedFields {
+                value = castedValue
+            } else {
+                value.append(contentsOf: castedValue)
+            }
+        }
+    }
+
+    private mutating func setMapValue<K, V>(
         _ value: inout [K: V]
     ) throws {
-        if nextPath != nil {
-            throw PathDecodingError.pathNotFound
-        }
-        var castedValue: [K: V] = [:]
-        if self.value != nil {
-            guard let v = self.value as? [K: V] else {
-                throw PathDecodingError.typeMismatch
+        switch operation {
+        case .probeKind:
+            stepOutcome = .leaf
+        case .extractSubmessage:
+            stepOutcome = .notFoundOrNotMessage
+        case .writebackSubmessage:
+            throw PathDecodingError.typeMismatch
+        case .setLeaf(let leafValue, let mergeOption):
+            didDecodeField = true
+            var castedValue: [K: V] = [:]
+            if let leafValue {
+                guard let v = leafValue as? [K: V] else {
+                    throw PathDecodingError.typeMismatch
+                }
+                castedValue = v
             }
-            castedValue = v
-        }
-        if replaceRepeatedFields {
-            value = castedValue
-        } else {
-            value.merge(castedValue) { _, new in
-                new
+            if mergeOption.replaceRepeatedFields {
+                value = castedValue
+            } else {
+                value.merge(castedValue) { _, new in
+                    new
+                }
             }
         }
     }
@@ -176,9 +282,27 @@ struct PathDecoder<T: Message>: Decoder {
     private mutating func setMessageValue<M: Message>(
         _ value: inout M?
     ) throws {
-        guard let nextPath else {
+        switch operation {
+        case .probeKind:
+            stepOutcome = .singularMessage(M.self)
+        case .extractSubmessage(let createIfMissing):
+            if let existing = value {
+                value = nil
+                stepOutcome = .extractedSubmessage(existing, createdInDst: false)
+            } else if createIfMissing {
+                stepOutcome = .extractedSubmessage(M(), createdInDst: true)
+            } else {
+                stepOutcome = .absentInBoth(M.self)
+            }
+        case .writebackSubmessage(let child):
+            guard let typed = child as? M else {
+                throw PathDecodingError.typeMismatch
+            }
+            value = typed
+        case .setLeaf(let leafValue, let mergeOption):
+            didDecodeField = true
             // A singular message field named directly by the mask.
-            guard let sourceValue = self.value else {
+            guard let sourceValue = leafValue else {
                 // When the source has no value for it, clear the destination if
                 // replaceMessageFields is set; otherwise leave it untouched.
                 if mergeOption.replaceMessageFields, value != nil {
@@ -198,39 +322,9 @@ struct PathDecoder<T: Message>: Decoder {
                 value = src
                 return
             }
+            value = nil
             try mergeMessage(src, into: &dst)
             value = dst
-            return
-        }
-        if M.self == Google_Protobuf_Any.self {
-            if value != nil {
-                var dstAny = value! as! Google_Protobuf_Any
-                try setAnySubPath(path: nextPath, value: self.value, into: &dstAny)
-                value = dstAny as? M
-            } else {
-                var sub = Google_Protobuf_Any()
-                try setAnySubPath(path: nextPath, value: self.value, into: &sub)
-                value = sub as? M
-            }
-            return
-        }
-        var decoder = try PathDecoder<M>(
-            path: nextPath,
-            value: self.value,
-            mergeOption: mergeOption
-        )
-        if value != nil {
-            try value!.decodeMessage(decoder: &decoder)
-            if let fieldToClear = decoder.pendingOneofClearFieldNumber {
-                try value!.clearFieldIfPresent(fieldNumber: fieldToClear)
-            }
-        } else {
-            var sub = M()
-            try sub.decodeMessage(decoder: &decoder)
-            if let fieldToClear = decoder.pendingOneofClearFieldNumber {
-                try sub.clearFieldIfPresent(fieldNumber: fieldToClear)
-            }
-            value = sub
         }
     }
 
@@ -489,33 +583,351 @@ struct PathDecoder<T: Message>: Decoder {
         messageType: any Message.Type,
         fieldNumber: Int
     ) throws {
-        preconditionFailure(
-            "Internal Error: Path decoder should never decode an extension field"
-        )
+        switch operation {
+        case .probeKind, .extractSubmessage:
+            stepOutcome = .notFoundOrNotMessage
+        case .writebackSubmessage, .setLeaf:
+            preconditionFailure(
+                "Internal Error: PathFieldDecoder should never decode an extension field"
+            )
+        }
     }
+}
 
+private enum ExtractSubmessageResult {
+    case notFoundOrNotMessage
+    case absentInBoth(any Message.Type)
+    case extracted(fieldNumber: Int, child: any Message, createdInDst: Bool)
+}
+
+private struct ApplyTreeFrame {
+    var message: any Message
+    let nodeIndex: Int
+    let remainingChildren: [(segment: Substring, childIndex: Int)]
+    var nextChildIndex: Int
+    let activeFieldNumber: Int
+    let activeChildCreatedInDst: Bool
+    var appliedAnyValidPath: Bool
+}
+
+/// Iteratively applies all canonical paths in `tree` to `root` using an explicit heap zipper stack, skipping absent
+/// intermediate submessages when neither source nor destination contains them.
+internal func applyFieldMaskTree<M: Message>(
+    _ tree: FieldMaskPathTree,
+    extracted: ExtractedPathValues,
+    mergeOption: Google_Protobuf_FieldMask.MergeOptions,
+    into root: inout M
+) throws {
+    var validationCache: [PathStepKey: PathStepKind] = [:]
+    var stack: [ApplyTreeFrame] = []
+    var createdAncestorCount = 0
+
+    var currentMessage: any Message = root
+    root = M()
+    var currentNodeIndex = 0
+    var currentSingleChild: (segment: Substring, childIndex: Int)?
+    var currentMultipleChildren: [(segment: Substring, childIndex: Int)] = []
+    var currentPos = 0
+    var currentApplied = false
+    var loadedChildren = false
+
+    while true {
+        if !loadedChildren {
+            loadedChildren = true
+            // Google_Protobuf_Any only has leaf fields "type_url" and "value".
+            // Always apply "value" before "type_url" so overwriting both replaces
+            // `state` before changing `_typeURL` without transcoding stale state.
+            if var dstAny = currentMessage as? Google_Protobuf_Any {
+                currentMessage = Google_Protobuf_Empty()
+                let node = tree.nodes[currentNodeIndex]
+                if let valueChild = node.children[FieldNameKey("value")],
+                    tree.nodes[valueChild].isLeaf
+                {
+                    try setAnySubPath(
+                        path: "value",
+                        value: extracted.leafValues[valueChild],
+                        into: &dstAny
+                    )
+                    currentApplied = true
+                }
+                if let typeURLChild = node.children[FieldNameKey("type_url")],
+                    tree.nodes[typeURLChild].isLeaf
+                {
+                    try setAnySubPath(
+                        path: "type_url",
+                        value: extracted.leafValues[typeURLChild],
+                        into: &dstAny
+                    )
+                    currentApplied = true
+                }
+                currentMessage = dstAny
+                currentSingleChild = nil
+                currentMultipleChildren = []
+                currentPos = 0
+            } else {
+                switch tree.nodes[currentNodeIndex].children {
+                case .none:
+                    currentSingleChild = nil
+                    currentMultipleChildren = []
+                    currentPos = 0
+                case .single(let key, let childIndex):
+                    currentSingleChild = (key.rawValue, childIndex)
+                    currentMultipleChildren = []
+                    currentPos = 0
+                case .multiple(let dict):
+                    currentSingleChild = nil
+                    currentMultipleChildren = tree.orderedChildren(of: dict)
+                    currentPos = 0
+                }
+            }
+        }
+
+        var descended = false
+        while true {
+            let segment: Substring
+            let childIndex: Int
+            if let single = currentSingleChild {
+                segment = single.segment
+                childIndex = single.childIndex
+                currentSingleChild = nil
+            } else if currentPos < currentMultipleChildren.count {
+                let entry = currentMultipleChildren[currentPos]
+                segment = entry.segment
+                childIndex = entry.childIndex
+                currentPos += 1
+            } else {
+                break
+            }
+
+            if tree.nodes[childIndex].isLeaf {
+                if try currentMessage.applyLeafField(
+                    segment: segment,
+                    value: extracted.leafValues[childIndex],
+                    mergeOption: mergeOption
+                ) {
+                    currentApplied = true
+                }
+            } else {
+                let createIfMissing = extracted.presentSourceNodes.contains(childIndex)
+                let extractResult = try currentMessage.extractSubmessageField(
+                    segment: segment,
+                    createIfMissing: createIfMissing
+                )
+                switch extractResult {
+                case .notFoundOrNotMessage:
+                    continue
+                case .absentInBoth(let childType):
+                    if createdAncestorCount > 0,
+                        !currentApplied,
+                        hasAnyValidPath(
+                            at: childIndex,
+                            on: childType,
+                            tree: tree,
+                            cache: &validationCache
+                        )
+                    {
+                        currentApplied = true
+                    }
+                    continue
+                case .extracted(let fieldNumber, let childMessage, let createdInDst):
+                    let hasMoreSiblings = currentPos < currentMultipleChildren.count
+                    stack.append(
+                        ApplyTreeFrame(
+                            message: currentMessage,
+                            nodeIndex: currentNodeIndex,
+                            remainingChildren: hasMoreSiblings ? currentMultipleChildren : [],
+                            nextChildIndex: hasMoreSiblings ? currentPos : 0,
+                            activeFieldNumber: fieldNumber,
+                            activeChildCreatedInDst: createdInDst,
+                            appliedAnyValidPath: currentApplied
+                        )
+                    )
+                    if createdInDst {
+                        createdAncestorCount += 1
+                    }
+                    currentMessage = childMessage
+                    currentNodeIndex = childIndex
+                    currentSingleChild = nil
+                    currentMultipleChildren = []
+                    currentPos = 0
+                    currentApplied = false
+                    loadedChildren = false
+                    descended = true
+                }
+                if descended {
+                    break
+                }
+            }
+        }
+
+        if descended {
+            continue
+        }
+
+        guard var parent = stack.popLast() else {
+            root = currentMessage as! M
+            return
+        }
+        if parent.activeChildCreatedInDst {
+            createdAncestorCount -= 1
+            if currentApplied {
+                try parent.message.writebackSubmessageField(
+                    fieldNumber: parent.activeFieldNumber,
+                    child: currentMessage
+                )
+                parent.appliedAnyValidPath = true
+            }
+        } else {
+            try parent.message.writebackSubmessageField(
+                fieldNumber: parent.activeFieldNumber,
+                child: currentMessage
+            )
+            if currentApplied {
+                parent.appliedAnyValidPath = true
+            }
+        }
+        currentMessage = parent.message
+        currentNodeIndex = parent.nodeIndex
+        currentSingleChild = nil
+        currentMultipleChildren = parent.remainingChildren
+        currentPos = parent.nextChildIndex
+        currentApplied = parent.appliedAnyValidPath
+        loadedChildren = true
+    }
 }
 
 extension Message {
-    internal mutating func `set`(
-        path: Substring,
+    fileprivate static func hasField(named segment: Substring) -> Bool {
+        if Self.self == Google_Protobuf_Any.self {
+            return segment == "type_url" || segment == "value"
+        }
+        return Self.number(for: segment) != nil
+    }
+
+    fileprivate static func probeFieldStep(segment: Substring) -> PathStepKind {
+        if Self.self == Google_Protobuf_Any.self {
+            return (segment == "type_url" || segment == "value") ? .leaf : .notFound
+        }
+        guard let fieldNumber = Self.number(for: segment) else {
+            return .notFound
+        }
+        var probeMessage = Self()
+        var decoder = PathFieldDecoder(fieldNumber: fieldNumber, operation: .probeKind)
+        do {
+            try probeMessage.decodeMessage(decoder: &decoder)
+        } catch {
+            return .notFound
+        }
+        switch decoder.stepOutcome {
+        case .leaf:
+            return .leaf
+        case .singularMessage(let childType):
+            return .singularMessage(childType)
+        case .notFoundOrNotMessage, .absentInBoth, .extractedSubmessage:
+            return .notFound
+        }
+    }
+
+    fileprivate mutating func applyLeafField(
+        segment: Substring,
         value: Any?,
         mergeOption: Google_Protobuf_FieldMask.MergeOptions
-    ) throws {
-        if Self.self == Google_Protobuf_Any.self {
-            var anySelf = self as! Google_Protobuf_Any
-            try setAnySubPath(path: path, value: value, into: &anySelf)
-            self = anySelf as! Self
-            return
+    ) throws -> Bool {
+        guard let fieldNumber = Self.number(for: segment) else {
+            return false
         }
-        var decoder = try PathDecoder<Self>(
-            path: path,
-            value: value,
-            mergeOption: mergeOption
+        var decoder = PathFieldDecoder(
+            fieldNumber: fieldNumber,
+            operation: .setLeaf(value: value, mergeOption: mergeOption)
         )
         try decodeMessage(decoder: &decoder)
         if let fieldToClear = decoder.pendingOneofClearFieldNumber {
             try clearFieldIfPresent(fieldNumber: fieldToClear)
+        }
+        return decoder.didDecodeField
+    }
+
+    fileprivate mutating func extractSubmessageField(
+        segment: Substring,
+        createIfMissing: Bool
+    ) throws -> ExtractSubmessageResult {
+        guard let fieldNumber = Self.number(for: segment) else {
+            return .notFoundOrNotMessage
+        }
+        var decoder = PathFieldDecoder(
+            fieldNumber: fieldNumber,
+            operation: .extractSubmessage(createIfMissing: createIfMissing)
+        )
+        try decodeMessage(decoder: &decoder)
+        switch decoder.stepOutcome {
+        case .absentInBoth(let childType):
+            return .absentInBoth(childType)
+        case .extractedSubmessage(let child, let createdInDst):
+            return .extracted(fieldNumber: fieldNumber, child: child, createdInDst: createdInDst)
+        case .notFoundOrNotMessage, .leaf, .singularMessage:
+            return .notFoundOrNotMessage
+        }
+    }
+
+    fileprivate mutating func writebackSubmessageField(
+        fieldNumber: Int,
+        child: any Message
+    ) throws {
+        var decoder = PathFieldDecoder(
+            fieldNumber: fieldNumber,
+            operation: .writebackSubmessage(child)
+        )
+        try decodeMessage(decoder: &decoder)
+    }
+
+    fileprivate mutating func writebackExtensionField(
+        fieldNumber: Int,
+        child: any Message
+    ) throws {
+        if let extType = Self.self as? any ExtensibleMessage.Type {
+            try extType.writebackExtensionField(
+                fieldNumber: fieldNumber,
+                child: child,
+                into: &self
+            )
+        }
+    }
+
+    fileprivate mutating func mergeSingleLevel(
+        from src: any Message,
+        pendingChildren: inout [PendingChildMerge]
+    ) throws {
+        guard let typedSrc = src as? Self else {
+            throw PathDecodingError.typeMismatch
+        }
+        try mergeSingleLevel(fromTyped: typedSrc, pendingChildren: &pendingChildren)
+    }
+
+    fileprivate mutating func mergeSingleLevel(
+        fromTyped typedSrc: Self,
+        pendingChildren: inout [PendingChildMerge]
+    ) throws {
+        var visitor = MessageMergeVisitor()
+        try typedSrc.traverse(visitor: &visitor)
+        if !visitor.fields.isEmpty {
+            var pending: [PendingChildMerge] = []
+            swap(&pending, &pendingChildren)
+            var decoder = MessageMergeDecoder(fields: visitor.fields, pendingMerges: pending)
+            pending = []
+            defer {
+                pendingChildren = decoder.pendingMerges
+            }
+            try decodeMessage(decoder: &decoder)
+        }
+        if let extType = Self.self as? any ExtensibleMessage.Type {
+            try extType.mergeExtensionsSingleLevel(
+                from: typedSrc,
+                into: &self,
+                pendingChildren: &pendingChildren
+            )
+        }
+        if !typedSrc.unknownFields.data.isEmpty {
+            self.unknownFields.append(protobufData: typedSrc.unknownFields.data)
         }
     }
 
@@ -546,38 +958,153 @@ extension Message {
     }
 }
 
+extension ExtensibleMessage {
+    fileprivate static func mergeExtensionsSingleLevel<M: Message>(
+        from src: M,
+        into dst: inout M,
+        pendingChildren: inout [PendingChildMerge]
+    ) throws {
+        let typedSrc = src as! Self
+        guard !typedSrc._protobuf_extensionFieldValues.isEmpty else {
+            return
+        }
+        var typedDst = dst as! Self
+        dst = M()
+        try typedDst._protobuf_extensionFieldValues.mergeSingleLevel(
+            from: typedSrc._protobuf_extensionFieldValues,
+            pendingMerges: &pendingChildren
+        )
+        dst = typedDst as! M
+    }
+
+    fileprivate static func writebackExtensionField<M: Message>(
+        fieldNumber: Int,
+        child: any Message,
+        into dst: inout M
+    ) throws {
+        var typedDst = dst as! Self
+        dst = M()
+        var writer = PathFieldDecoder(
+            fieldNumber: fieldNumber,
+            operation: .writebackSubmessage(child)
+        )
+        try typedDst._protobuf_extensionFieldValues.modify(index: fieldNumber) { slot in
+            try slot?.decodeExtensionField(decoder: &writer)
+        }
+        dst = typedDst as! M
+    }
+}
+
 private struct MessageFieldFound: Error {}
 
 private struct NonEmptyFieldFound: Error {}
 
-/// Merges `src` into `dst` with protobuf `MergeFrom` semantics directly in
-/// memory, avoiding binary serialization round-trips.
+internal struct PendingChildMerge {
+    internal let fieldNumber: Int
+    internal let isExtension: Bool
+    internal let src: any Message
+    internal let dst: any Message
+}
+
+private struct MergeMessageFrame {
+    var dst: any Message
+    var remainingChildren: [PendingChildMerge]
+    var activeFieldNumber: Int
+    var activeIsExtension: Bool
+}
+
+/// Iteratively merges `src` into `dst` with protobuf `MergeFrom` semantics directly in memory, avoiding binary
+/// serialization round-trips and recursive call stack growth.
 private func mergeMessage<M: Message>(_ src: M, into dst: inout M) throws {
     if M.self == Google_Protobuf_Any.self {
         var dstAny = dst as! Google_Protobuf_Any
+        dst = M()
         try mergeAny(src as! Google_Protobuf_Any, into: &dstAny)
         dst = dstAny as! M
         return
     }
-    var visitor = MessageMergeVisitor()
-    try src.traverse(visitor: &visitor)
-    if !visitor.fields.isEmpty {
-        var decoder = MessageMergeDecoder(fields: visitor.fields)
-        try dst.decodeMessage(decoder: &decoder)
+    var pendingChildren: [PendingChildMerge] = []
+    try dst.mergeSingleLevel(fromTyped: src, pendingChildren: &pendingChildren)
+    if pendingChildren.isEmpty {
+        return
     }
-    if let srcExt = src as? any ExtensibleMessage,
-        !srcExt._protobuf_extensionFieldValues.isEmpty,
-        var dstExt = dst as? any ExtensibleMessage
-    {
-        try dstExt._protobuf_extensionFieldValues.merge(
-            from: srcExt._protobuf_extensionFieldValues
+
+    var stack: [MergeMessageFrame] = []
+    var currentSrc: any Message
+    var currentDst: any Message
+    do {
+        let firstChild = pendingChildren.removeLast()
+        let rootDst: any Message = dst
+        dst = M()
+        stack.append(
+            MergeMessageFrame(
+                dst: rootDst,
+                remainingChildren: pendingChildren,
+                activeFieldNumber: firstChild.fieldNumber,
+                activeIsExtension: firstChild.isExtension
+            )
         )
-        if let updated = dstExt as? M {
-            dst = updated
-        }
+        pendingChildren = []
+        currentSrc = firstChild.src
+        currentDst = firstChild.dst
     }
-    if !src.unknownFields.data.isEmpty {
-        dst.unknownFields.append(protobufData: src.unknownFields.data)
+
+    while true {
+        if let srcAny = currentSrc as? Google_Protobuf_Any {
+            var dstAny = currentDst as! Google_Protobuf_Any
+            currentDst = Google_Protobuf_Empty()
+            try mergeAny(srcAny, into: &dstAny)
+            currentDst = dstAny
+        } else {
+            try currentDst.mergeSingleLevel(
+                from: currentSrc,
+                pendingChildren: &pendingChildren
+            )
+        }
+
+        if let nextChild = pendingChildren.popLast() {
+            stack.append(
+                MergeMessageFrame(
+                    dst: currentDst,
+                    remainingChildren: pendingChildren,
+                    activeFieldNumber: nextChild.fieldNumber,
+                    activeIsExtension: nextChild.isExtension
+                )
+            )
+            pendingChildren = []
+            currentSrc = nextChild.src
+            currentDst = nextChild.dst
+            continue
+        }
+
+        while !stack.isEmpty {
+            let topIndex = stack.count - 1
+            let fieldNumber = stack[topIndex].activeFieldNumber
+            let isExtension = stack[topIndex].activeIsExtension
+            if isExtension {
+                try stack[topIndex].dst.writebackExtensionField(
+                    fieldNumber: fieldNumber,
+                    child: currentDst
+                )
+            } else {
+                try stack[topIndex].dst.writebackSubmessageField(
+                    fieldNumber: fieldNumber,
+                    child: currentDst
+                )
+            }
+            if let nextChild = stack[topIndex].remainingChildren.popLast() {
+                stack[topIndex].activeFieldNumber = nextChild.fieldNumber
+                stack[topIndex].activeIsExtension = nextChild.isExtension
+                currentSrc = nextChild.src
+                currentDst = nextChild.dst
+                break
+            }
+            currentDst = stack.removeLast().dst
+        }
+        if stack.isEmpty {
+            dst = currentDst as! M
+            return
+        }
     }
 }
 
@@ -734,33 +1261,30 @@ private func materializeTypeURLChangeOnly(
 }
 
 private func hasSerializedContent(_ message: any Message) throws -> Bool {
-    if let any = message as? Google_Protobuf_Any {
-        return try anyHasSerializedContent(any)
+    var current: any Message = message
+    while let any = current as? Google_Protobuf_Any {
+        if !any._storage._typeURL.isEmpty || !any.unknownFields.data.isEmpty {
+            return true
+        }
+        switch any._storage.state {
+        case .binary(let data):
+            return !data.isEmpty
+        case .message(let inner):
+            current = inner
+        case .contentJSON(let contentJSON, let options):
+            return try
+                !(any._storage.serializedContentJSONBytes(
+                    contentJSON: contentJSON,
+                    options: options
+                ).isEmpty)
+        }
     }
     var visitor = NonEmptyCheckVisitor()
     do {
-        try message.traverse(visitor: &visitor)
+        try current.traverse(visitor: &visitor)
         return false
     } catch is NonEmptyFieldFound {
         return true
-    }
-}
-
-private func anyHasSerializedContent(_ any: Google_Protobuf_Any) throws -> Bool {
-    if !any._storage._typeURL.isEmpty || !any.unknownFields.data.isEmpty {
-        return true
-    }
-    switch any._storage.state {
-    case .binary(let data):
-        return !data.isEmpty
-    case .message(let inner):
-        return try hasSerializedContent(inner)
-    case .contentJSON(let contentJSON, let options):
-        return try
-            !(any._storage.serializedContentJSONBytes(
-                contentJSON: contentJSON,
-                options: options
-            ).isEmpty)
     }
 }
 
@@ -1055,15 +1579,24 @@ internal struct MessageMergeVisitor: Visitor {
     internal mutating func visitUnknown(bytes: Data) throws {}
 }
 
-/// Replays fields captured by `MessageMergeVisitor` into a destination message
-/// with protobuf `MergeFrom` semantics.
+/// Replays fields captured by `MessageMergeVisitor` into a destination message with protobuf `MergeFrom` semantics,
+/// deferring overlapping singular submessages to the caller's iterative merge stack.
 internal struct MessageMergeDecoder: Decoder {
     private let fields: [(fieldNumber: Int, value: Any)]
+    private let isExtension: Bool
     private var index = 0
+    private var currentFieldNumber = 0
     private var currentValue: Any?
+    internal private(set) var pendingMerges: [PendingChildMerge]
 
-    internal init(fields: [(fieldNumber: Int, value: Any)]) {
+    internal init(
+        fields: [(fieldNumber: Int, value: Any)],
+        isExtension: Bool = false,
+        pendingMerges: [PendingChildMerge] = []
+    ) {
         self.fields = fields
+        self.isExtension = isExtension
+        self.pendingMerges = pendingMerges
     }
 
     private func setSingular<V>(_ value: inout V) throws {
@@ -1096,13 +1629,20 @@ internal struct MessageMergeDecoder: Decoder {
         }
     }
 
-    private func mergeSingularMessage<M: Message>(_ value: inout M?) throws {
+    private mutating func mergeSingularMessage<M: Message>(_ value: inout M?) throws {
         guard let src = currentValue as? M else {
             throw PathDecodingError.typeMismatch
         }
-        if var dst = value {
-            try mergeMessage(src, into: &dst)
-            value = dst
+        if let dst = value {
+            value = nil
+            pendingMerges.append(
+                PendingChildMerge(
+                    fieldNumber: currentFieldNumber,
+                    isExtension: isExtension,
+                    src: src,
+                    dst: dst
+                )
+            )
         } else {
             value = src
         }
@@ -1117,6 +1657,7 @@ internal struct MessageMergeDecoder: Decoder {
         }
         let field = fields[index]
         index += 1
+        currentFieldNumber = field.fieldNumber
         currentValue = field.value
         return field.fieldNumber
     }

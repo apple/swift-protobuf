@@ -92,17 +92,31 @@ public struct ExtensionFieldValueSet: Hashable, Sendable {
         values.isEmpty
     }
 
-    internal mutating func merge(from other: ExtensionFieldValueSet) throws {
+    internal mutating func mergeSingleLevel(
+        from other: ExtensionFieldValueSet,
+        pendingMerges: inout [PendingChildMerge]
+    ) throws {
         for (fieldNumber, srcField) in other.values {
-            if var dstField = values[fieldNumber] {
+            if values.index(forKey: fieldNumber) != nil {
                 var visitor = MessageMergeVisitor()
                 try srcField.traverse(visitor: &visitor)
                 if !visitor.fields.isEmpty {
-                    var decoder = MessageMergeDecoder(fields: visitor.fields)
-                    while try decoder.nextFieldNumber() != nil {
-                        try dstField.decodeExtensionField(decoder: &decoder)
+                    var pending: [PendingChildMerge] = []
+                    swap(&pending, &pendingMerges)
+                    var decoder = MessageMergeDecoder(
+                        fields: visitor.fields,
+                        isExtension: true,
+                        pendingMerges: pending
+                    )
+                    pending = []
+                    defer {
+                        pendingMerges = decoder.pendingMerges
                     }
-                    values[fieldNumber] = dstField
+                    try modify(index: fieldNumber) { slot in
+                        while try decoder.nextFieldNumber() != nil {
+                            try slot?.decodeExtensionField(decoder: &decoder)
+                        }
+                    }
                 }
             } else {
                 values[fieldNumber] = srcField

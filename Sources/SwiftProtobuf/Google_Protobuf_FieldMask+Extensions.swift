@@ -368,9 +368,9 @@ extension Google_Protobuf_FieldMask {
     public func isValid<M: Message & _ProtoNameProviding>(
         for messageType: M.Type
     ) -> Bool {
-        var message = M()
+        var cache: [PathStepKey: PathStepKind] = [:]
         return paths.allSatisfy { path in
-            message.isPathValid(path)
+            isFieldMaskPathValid(path[...], on: M.self, cache: &cache)
         }
     }
 }
