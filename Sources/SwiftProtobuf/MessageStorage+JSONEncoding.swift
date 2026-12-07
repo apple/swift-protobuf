@@ -393,20 +393,39 @@ extension MessageStorage {
         encoder.startField(name: "@type")
         encoder.putStringValue(value: typeURL)
 
-        guard isValuePresent else {
-            // If the value field is not present, then there's nothing to decode, and we don't
-            // check if the type URL is registered.
-            return
-        }
-
         guard let messageSchema = Google_Protobuf_Any.messageSchema(forTypeURL: typeURL) else {
+            // If the value field is not present, then there's nothing to transcode, so an
+            // unregistered type URL is fine.
+            guard isValuePresent else { return }
             // If the message type is not registered, the binary `value` payload cannot be
             // transcoded to JSON. Match `main`'s `JSONEncodingError.anyTranscodeFailure` behavior
             // for now; we may want to consider a dedicated error (similar to
             // `SwiftProtobufError.JSONDecoding.unknownAnyTypeURL`) in the future.
             throw JSONEncodingError.anyTranscodeFailure
         }
-        let isWKT = CustomJSONWKTClassification(messageSchema: messageSchema) != .notWellKnown
+        let classification = CustomJSONWKTClassification(messageSchema: messageSchema)
+
+        guard isValuePresent else {
+            // An empty `value` is a default-valued message. Regular messages have no fields to
+            // inline, and an empty `google.protobuf.Value` has no JSON representation, so both
+            // omit `"value"`. Every other well-known type with a custom JSON representation
+            // still emits its default (e.g. `0`, `"0s"`, `{}`), matching C++ and upb.
+            if classification == .notWellKnown || classification == .value {
+                return
+            }
+            guard encoder.recursionBudget > 0 else {
+                throw JSONEncodingError.anyTranscodeFailure
+            }
+            encoder.startField(name: "value")
+            try MessageStorage(schema: messageSchema).serializeJSON(
+                into: &encoder,
+                options: options,
+                shouldInlineFields: false
+            )
+            return
+        }
+
+        let isWKT = classification != .notWellKnown
         if isWKT {
             encoder.startField(name: "value")
         }

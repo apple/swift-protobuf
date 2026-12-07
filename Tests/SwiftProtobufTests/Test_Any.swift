@@ -1981,6 +1981,89 @@ final class Test_Any: XCTestCase {
         }
     }
 
+    func test_Any_WKT_defaultValueEncodesValue() throws {
+        // Default-valued custom-JSON WKTs pack to an empty `value`, but still emit their
+        // default JSON representation as `"value"` (matching C++ and upb), and round-trip.
+        func check<M: Message & Equatable>(_ type: M.Type, file: StaticString = #filePath, line: UInt = #line) throws {
+            let any = try Google_Protobuf_Any(packing: M())
+            XCTAssertTrue(any.value.isEmpty, file: file, line: line)
+            let defaultJSON = try M().jsonString()
+            let expected = #"{"@type":"type.googleapis.com/\#(M.protoMessageName)","value":\#(defaultJSON)}"#
+            let encoded = try any.jsonString()
+            XCTAssertEqual(encoded, expected, file: file, line: line)
+
+            let decoded = try Google_Protobuf_Any(jsonString: encoded)
+            XCTAssertEqual(try M(unpackingAny: decoded), M(), file: file, line: line)
+            XCTAssertEqual(try decoded.jsonString(), expected, file: file, line: line)
+        }
+        try check(Google_Protobuf_Int32Value.self)
+        try check(Google_Protobuf_Int64Value.self)
+        try check(Google_Protobuf_UInt32Value.self)
+        try check(Google_Protobuf_UInt64Value.self)
+        try check(Google_Protobuf_FloatValue.self)
+        try check(Google_Protobuf_DoubleValue.self)
+        try check(Google_Protobuf_BoolValue.self)
+        try check(Google_Protobuf_StringValue.self)
+        try check(Google_Protobuf_BytesValue.self)
+        try check(Google_Protobuf_Duration.self)
+        try check(Google_Protobuf_Timestamp.self)
+        try check(Google_Protobuf_FieldMask.self)
+        try check(Google_Protobuf_Struct.self)
+        try check(Google_Protobuf_ListValue.self)
+        try check(Google_Protobuf_Any.self)
+
+        XCTAssertEqual(
+            try Google_Protobuf_Any(packing: Google_Protobuf_Int32Value()).jsonString(),
+            #"{"@type":"type.googleapis.com/google.protobuf.Int32Value","value":0}"#
+        )
+        XCTAssertEqual(
+            try Google_Protobuf_Any(packing: Google_Protobuf_Duration()).jsonString(),
+            #"{"@type":"type.googleapis.com/google.protobuf.Duration","value":"0s"}"#
+        )
+        XCTAssertEqual(
+            try Google_Protobuf_Any(packing: Google_Protobuf_Struct()).jsonString(),
+            #"{"@type":"type.googleapis.com/google.protobuf.Struct","value":{}}"#
+        )
+        XCTAssertEqual(
+            try Google_Protobuf_Any(packing: Google_Protobuf_Any()).jsonString(),
+            #"{"@type":"type.googleapis.com/google.protobuf.Any","value":{}}"#
+        )
+
+        // An empty `Value`, an empty regular message, and an unregistered type URL still omit
+        // `"value"`.
+        XCTAssertEqual(
+            try Google_Protobuf_Any(packing: Google_Protobuf_Value()).jsonString(),
+            #"{"@type":"type.googleapis.com/google.protobuf.Value"}"#
+        )
+        Google_Protobuf_Any.register(messageType: SwiftProtoTesting_TestAllTypes.self)
+        XCTAssertEqual(
+            try Google_Protobuf_Any(packing: SwiftProtoTesting_TestAllTypes()).jsonString(),
+            #"{"@type":"type.googleapis.com/swift_proto_testing.TestAllTypes"}"#
+        )
+        var unregistered = Google_Protobuf_Any()
+        unregistered.typeURL = "type.googleapis.com/SomeMessage"
+        XCTAssertEqual(try unregistered.jsonString(), #"{"@type":"type.googleapis.com/SomeMessage"}"#)
+
+        // The default WKT still counts toward the depth limit.
+        for leaf in [
+            try Google_Protobuf_Any(packing: Google_Protobuf_Int32Value()),
+            try Google_Protobuf_Any(packing: Google_Protobuf_Duration()),
+            try Google_Protobuf_Any(packing: Google_Protobuf_Any()),
+        ] {
+            var composed = leaf
+            for _ in 0..<98 {
+                composed = try Google_Protobuf_Any(packing: composed)
+            }
+            // 99 Any wrappers + 1 default WKT = 100 messages total: succeeds.
+            XCTAssertTrue(try composed.jsonString().contains(#""value":"#), leaf.typeURL)
+            // 100 Any wrappers + 1 default WKT = 101 messages total: throws anyTranscodeFailure.
+            let composedOverLimit = try Google_Protobuf_Any(packing: composed)
+            XCTAssertThrowsError(try composedOverLimit.jsonString(), leaf.typeURL) { error in
+                XCTAssertEqual(error as? JSONEncodingError, .anyTranscodeFailure)
+            }
+        }
+    }
+
     func test_Any_outOfOrderDepthLimits() throws {
         Google_Protobuf_Any.register(messageType: SwiftProtoTesting_TestAllTypes.self)
 
