@@ -13,7 +13,7 @@
 // -----------------------------------------------------------------------------
 
 import Foundation
-import SwiftProtobuf
+@_spi(ForGeneratedCodeOnly) import SwiftProtobuf
 import XCTest
 
 final class Test_JSON_Extensions: XCTestCase, PBTestHelpers {
@@ -218,4 +218,43 @@ final class Test_JSON_RecursiveNested_Extensions: XCTestCase, PBTestHelpers {
         }
     }
 
+}
+
+/// A repeated `google.protobuf.ListValue` extension on `TestAllExtensions` (field 9001).
+private let repeatedListValueExtension = ExtensionSchema(
+    schema: "\0\u{29}\u{46}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}\u{16}\0my_repeated_list_value",
+    extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema },
+    submessageOrEnumResolver: { .message(Google_Protobuf_ListValue.messageSchema) }
+)
+
+/// A repeated `google.protobuf.Value` extension on `TestAllExtensions` (field 9002).
+private let repeatedValueExtension = ExtensionSchema(
+    schema: "\0\u{2a}\u{46}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}\u{11}\0my_repeated_value",
+    extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema },
+    submessageOrEnumResolver: { .message(Google_Protobuf_Value.messageSchema) }
+)
+
+final class Test_JSON_RepeatedWKTExtensions: XCTestCase, PBTestHelpers {
+    typealias MessageTestType = SwiftProtoTesting_TestAllExtensions
+    let extensions: SimpleExtensionMap = [repeatedListValueExtension, repeatedValueExtension]
+
+    func test_repeatedListValueExtension_nullElements() throws {
+        for json in [#"{"[my_repeated_list_value]":[null]}"#, #"{"[my_repeated_list_value]":[[1],null]}"#] {
+            XCTAssertThrowsError(try MessageTestType(jsonString: json, extensions: extensions), json) { error in
+                XCTAssertEqual((error as? SwiftProtobufError)?.code, .jsonDecodingError, json)
+            }
+        }
+
+        let decoded = try MessageTestType(jsonString: #"{"[my_repeated_list_value]":[[1],[]]}"#, extensions: extensions)
+        XCTAssertEqual(try decoded.jsonString(), #"{"[my_repeated_list_value]":[[1.0],[]]}"#)
+
+        // A top-level `null` still leaves the extension unset.
+        let unset = try MessageTestType(jsonString: #"{"[my_repeated_list_value]":null}"#, extensions: extensions)
+        XCTAssertEqual(try unset.jsonString(), "{}")
+    }
+
+    func test_repeatedValueExtension_nullElements() throws {
+        let decoded = try MessageTestType(jsonString: #"{"[my_repeated_value]":[null,1]}"#, extensions: extensions)
+        XCTAssertEqual(try decoded.jsonString(), #"{"[my_repeated_value]":[null,1.0]}"#)
+    }
 }

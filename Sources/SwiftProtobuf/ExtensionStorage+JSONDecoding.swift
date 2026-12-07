@@ -163,6 +163,13 @@ extension ExtensionStorage {
     ///   - ext: The ``ExtensionSchema`` of the extension field being scanned.
     ///   - reader: The ``JSONReader`` from which to scan the value.
     private func scanRepeatedMessageField(_ ext: ExtensionSchema, from reader: inout JSONReader) throws {
+        // See `MessageStorage.scanRepeatedMessageField` for why `null` elements are rejected here.
+        if reader.at(.identifier),
+            !CustomJSONWKTClassification(messageSchema: ext.messageSchema).hasNonEmptyNullRepresentation,
+            try reader.consumeNullIfPresent()
+        {
+            throw reader.parsingError(reason: "null is not allowed here")
+        }
         let submessageStorage = messageStorage(forNewlyAppendedElementOfRepeatedMessageField: ext)
         try reader.withReaderForNextObject(expectedSchema: submessageStorage.schema) { subReader in
             try submessageStorage.merge(byParsingJSONFrom: &subReader)
