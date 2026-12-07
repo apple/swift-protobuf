@@ -339,4 +339,107 @@ final class Test_BinaryDecodingOptions: XCTestCase {
             XCTAssertTrue(msg2.unknownFields.data.isEmpty)
         }
     }
+
+    func testDiscardingUnknownClosedEnumExtensionValues() throws {
+        // Closed enum extensions put unknown values into unknown fields themselves (they have
+        // already been read off the wire), so ensure that path honors the option too.
+        var discardOptions = BinaryDecodingOptions()
+        discardOptions.discardUnknownFields = true
+
+        // Singular:
+        //   [swift_proto_testing.optional_nested_enum_extension]: 13
+        let inputSingular: [UInt8] = [
+            // Field 21, varint
+            168, 1, 13,
+        ]
+        do {
+            let msg1 = try SwiftProtoTesting_TestAllExtensions(
+                serializedBytes: inputSingular,
+                extensions: SwiftProtoTesting_Unittest_Extensions
+            )
+            XCTAssertFalse(msg1.hasSwiftProtoTesting_optionalNestedEnumExtension)
+            XCTAssertEqual(Array(msg1.unknownFields.data), inputSingular)
+
+            let msg2 = try SwiftProtoTesting_TestAllExtensions(
+                serializedBytes: inputSingular,
+                extensions: SwiftProtoTesting_Unittest_Extensions,
+                options: discardOptions
+            )
+            XCTAssertFalse(msg2.hasSwiftProtoTesting_optionalNestedEnumExtension)
+            XCTAssertTrue(msg2.unknownFields.data.isEmpty)
+        }
+
+        // Repeated (unpacked), mixing known and unknown values:
+        //   [swift_proto_testing.repeated_nested_enum_extension]: FOO
+        //   [swift_proto_testing.repeated_nested_enum_extension]: 13
+        //   [swift_proto_testing.repeated_nested_enum_extension]: BAR
+        let inputRepeated: [UInt8] = [
+            // Field 51, varint
+            152, 3, 1,
+            152, 3, 13,
+            152, 3, 2,
+        ]
+        do {
+            let msg1 = try SwiftProtoTesting_TestAllExtensions(
+                serializedBytes: inputRepeated,
+                extensions: SwiftProtoTesting_Unittest_Extensions
+            )
+            XCTAssertEqual(msg1.SwiftProtoTesting_repeatedNestedEnumExtension, [.foo, .bar])
+            XCTAssertEqual(Array(msg1.unknownFields.data), [152, 3, 13])
+
+            let msg2 = try SwiftProtoTesting_TestAllExtensions(
+                serializedBytes: inputRepeated,
+                extensions: SwiftProtoTesting_Unittest_Extensions,
+                options: discardOptions
+            )
+            XCTAssertEqual(msg2.SwiftProtoTesting_repeatedNestedEnumExtension, [.foo, .bar])
+            XCTAssertTrue(msg2.unknownFields.data.isEmpty)
+        }
+
+        // Repeated (packed), mixing known and unknown values:
+        //   [swift_proto_testing.packed_enum_extension]: [FOREIGN_FOO, 13, FOREIGN_BAR, 14]
+        let inputPacked: [UInt8] = [
+            // Field 103, length delimited
+            186, 6, 4, 4, 13, 5, 14,
+        ]
+        do {
+            let msg1 = try SwiftProtoTesting_TestPackedExtensions(
+                serializedBytes: inputPacked,
+                extensions: SwiftProtoTesting_Unittest_Extensions
+            )
+            XCTAssertEqual(msg1.SwiftProtoTesting_packedEnumExtension, [.foreignFoo, .foreignBar])
+            XCTAssertEqual(Array(msg1.unknownFields.data), [186, 6, 2, 13, 14])
+
+            let msg2 = try SwiftProtoTesting_TestPackedExtensions(
+                serializedBytes: inputPacked,
+                extensions: SwiftProtoTesting_Unittest_Extensions,
+                options: discardOptions
+            )
+            XCTAssertEqual(msg2.SwiftProtoTesting_packedEnumExtension, [.foreignFoo, .foreignBar])
+            XCTAssertTrue(msg2.unknownFields.data.isEmpty)
+        }
+
+        // Repeated (packed), only unknown values:
+        //   [swift_proto_testing.packed_enum_extension]: [13, 14]
+        let inputPackedAllUnknown: [UInt8] = [
+            // Field 103, length delimited
+            186, 6, 2, 13, 14,
+        ]
+        do {
+            let msg1 = try SwiftProtoTesting_TestPackedExtensions(
+                serializedBytes: inputPackedAllUnknown,
+                extensions: SwiftProtoTesting_Unittest_Extensions
+            )
+            XCTAssertTrue(msg1.SwiftProtoTesting_packedEnumExtension.isEmpty)
+            XCTAssertEqual(Array(msg1.unknownFields.data), inputPackedAllUnknown)
+
+            let msg2 = try SwiftProtoTesting_TestPackedExtensions(
+                serializedBytes: inputPackedAllUnknown,
+                extensions: SwiftProtoTesting_Unittest_Extensions,
+                options: discardOptions
+            )
+            XCTAssertTrue(msg2.SwiftProtoTesting_packedEnumExtension.isEmpty)
+            XCTAssertTrue(msg2.unknownFields.data.isEmpty)
+        }
+    }
 }

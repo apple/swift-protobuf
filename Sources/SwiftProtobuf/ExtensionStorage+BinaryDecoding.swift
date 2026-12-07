@@ -86,14 +86,16 @@ extension ExtensionStorage {
                         from: &reader,
                         fieldNumber: tag.fieldNumber,
                         isRepeated: true,
-                        unknownFields: &unknownFields
+                        unknownFields: &unknownFields,
+                        discardUnknownFields: options.discardUnknownFields
                     )
                 case .lengthDelimited:
                     try appendPackedEnumValues(
                         from: &reader,
                         to: schema,
                         fieldNumber: tag.fieldNumber,
-                        unknownFields: &unknownFields
+                        unknownFields: &unknownFields,
+                        discardUnknownFields: options.discardUnknownFields
                     )
                 default:
                     return false
@@ -219,7 +221,8 @@ extension ExtensionStorage {
                     from: &reader,
                     fieldNumber: tag.fieldNumber,
                     isRepeated: false,
-                    unknownFields: &unknownFields
+                    unknownFields: &unknownFields,
+                    discardUnknownFields: options.discardUnknownFields
                 )
 
             case .fixed32:
@@ -365,11 +368,14 @@ extension ExtensionStorage {
         from reader: inout WireFormatReader,
         fieldNumber: Int,
         isRepeated: Bool,
-        unknownFields: inout UnknownStorage
+        unknownFields: inout UnknownStorage,
+        discardUnknownFields: Bool
     ) throws {
         // Read a single raw value from the wire.
         let rawValue = Int32(bitPattern: UInt32(truncatingIfNeeded: try reader.nextVarint()))
         guard ext.enumSchema.isValidValue(rawValue) else {
+            guard !discardUnknownFields else { return }
+
             // Serialize the invalid values into a binary blob that will be passed as a single
             // varint field into unknown fields. This includes cases where the enum schema is not
             // found (i.e., it was weak-linked and the linker dropped it).
@@ -407,7 +413,8 @@ extension ExtensionStorage {
         from reader: inout WireFormatReader,
         to ext: ExtensionSchema,
         fieldNumber: Int,
-        unknownFields: inout UnknownStorage
+        unknownFields: inout UnknownStorage,
+        discardUnknownFields: Bool
     ) throws {
         assert(ext.field.rawFieldType == .enum, "Internal error: should only be called for enum fields")
 
@@ -429,7 +436,7 @@ extension ExtensionStorage {
             // but dropped by the linker.
             if ext.enumSchema.isValidValue(rawValue) {
                 appendEnumValue(withRawValue: rawValue, toRepeatedEnumField: ext)
-            } else {
+            } else if !discardUnknownFields {
                 invalidValues.append(rawValue)
             }
         }
