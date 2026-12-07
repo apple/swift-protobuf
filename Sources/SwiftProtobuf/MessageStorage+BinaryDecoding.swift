@@ -265,7 +265,7 @@ extension MessageStorage {
             } catch InternalBinaryDecodingError.unknownEnumValueInMapValue {
                 success = false
             }
-            if !success {
+            if !success && !options.discardUnknownFields {
                 // Re-parse the entire map entry as unknown fields.
                 let fieldTag = FieldTag(fieldNumber: tag.fieldNumber, wireFormat: .lengthDelimited)
                 let bodySize = slice.count
