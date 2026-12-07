@@ -11805,7 +11805,7 @@ nonisolated extension Proto2Unittest_TestRequired: SwiftProtobuf.GeneratedMessag
     }
   }
   private static let _protobuf_mapEntrySchema_MapFieldEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}*\0proto2_unittest.TestRequired.MapFieldEntry"
-  private static let _protobuf_mapEntrySchema_MapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFieldEntry_string, forMapEntryWithKeyType: ProtobufMapStringField.self, valueType: ProtobufMapMessageField<Proto2Unittest_TestRequired>.self)
+  private static let _protobuf_mapEntrySchema_MapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapMessageField<Proto2Unittest_TestRequired>.self)
 
   func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
 
@@ -13029,7 +13029,7 @@ nonisolated extension Proto2Unittest_TestHugeFieldNumbers: SwiftProtobuf.Generat
     }
   }
   private static let _protobuf_mapEntrySchema_StringStringMapEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}9\0proto2_unittest.TestHugeFieldNumbers.StringStringMapEntry"
-  private static let _protobuf_mapEntrySchema_StringStringMapEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_StringStringMapEntry_string, forMapEntryWithKeyType: ProtobufMapStringField.self, valueType: ProtobufMapStringField.self)
+  private static let _protobuf_mapEntrySchema_StringStringMapEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_StringStringMapEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapStringField.self)
 
   func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
 
@@ -13456,9 +13456,9 @@ nonisolated extension Proto2Unittest_RedactedFields: SwiftProtobuf.GeneratedMess
     }
   }
   private static let _protobuf_mapEntrySchema_MapRedactedStringEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}5\0proto2_unittest.RedactedFields.MapRedactedStringEntry"
-  private static let _protobuf_mapEntrySchema_MapRedactedStringEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapRedactedStringEntry_string, forMapEntryWithKeyType: ProtobufMapStringField.self, valueType: ProtobufMapStringField.self)
+  private static let _protobuf_mapEntrySchema_MapRedactedStringEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapRedactedStringEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapStringField.self)
   private static let _protobuf_mapEntrySchema_MapUnredactedStringEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}7\0proto2_unittest.RedactedFields.MapUnredactedStringEntry"
-  private static let _protobuf_mapEntrySchema_MapUnredactedStringEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapUnredactedStringEntry_string, forMapEntryWithKeyType: ProtobufMapStringField.self, valueType: ProtobufMapStringField.self)
+  private static let _protobuf_mapEntrySchema_MapUnredactedStringEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapUnredactedStringEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapStringField.self)
 
   func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
 
@@ -13576,7 +13576,7 @@ nonisolated extension Proto2Unittest_MessageCreatorMemcpy: SwiftProtobuf.Generat
     }
   }
   private static let _protobuf_mapEntrySchema_M2Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5},\0proto2_unittest.MessageCreatorMemcpy.M2Entry"
-  private static let _protobuf_mapEntrySchema_M2Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_M2Entry_string, forMapEntryWithKeyType: ProtobufMapInt32Field.self, valueType: ProtobufMapInt32Field.self)
+  private static let _protobuf_mapEntrySchema_M2Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_M2Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
 
   func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
 

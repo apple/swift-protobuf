@@ -377,7 +377,7 @@ nonisolated extension SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString
     }
   }
   private static let _protobuf_mapEntrySchema_MapTestCaseEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}X\0swift_proto_testing.enum_value_json_string.EnumCustomJSONStringsMessage.MapTestCaseEntry"
-  private static let _protobuf_mapEntrySchema_MapTestCaseEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapTestCaseEntry_string, forMapEntryWithKeyType: ProtobufMapStringField.self, valueType: ProtobufMapEnumField<SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString>.self)
+  private static let _protobuf_mapEntrySchema_MapTestCaseEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapTestCaseEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapEnumField<SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString>.self)
 
   func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
 

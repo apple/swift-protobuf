@@ -337,7 +337,7 @@ nonisolated extension Proto2Unittest_TestDiffMessage.Item: SwiftProtobuf.Generat
     }
   }
   private static let _protobuf_mapEntrySchema_MpEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5},\0proto2_unittest.TestDiffMessage.Item.MpEntry"
-  private static let _protobuf_mapEntrySchema_MpEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MpEntry_string, forMapEntryWithKeyType: ProtobufMapStringField.self, valueType: ProtobufMapInt32Field.self)
+  private static let _protobuf_mapEntrySchema_MpEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MpEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
 
   func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
 
