@@ -406,6 +406,7 @@ public nonisolated struct Google_Protobuf_ExtensionRangeOptions: ExtensibleMessa
   public var declaration: [Google_Protobuf_ExtensionRangeOptions.Declaration] = []
 
   /// Any features defined in the specific edition.
+  /// See https://protobuf.dev/editions/features/
   public var features: Google_Protobuf_FeatureSet {
     get {_features ?? Google_Protobuf_FeatureSet()}
     set {_features = newValue}
@@ -1272,6 +1273,8 @@ public nonisolated struct Google_Protobuf_FileOptions: ExtensibleMessage, @unche
   public mutating func clearRubyPackage() {_uniqueStorage()._rubyPackage = nil}
 
   /// Any features defined in the specific edition.
+  /// See https://protobuf.dev/editions/features/
+  ///
   /// WARNING: This field should only be used by protobuf plugins or special
   /// cases like the proto compiler. Other uses are discouraged and
   /// developers should rely on the protoreflect APIs for their client language.
@@ -1426,6 +1429,8 @@ public nonisolated struct Google_Protobuf_MessageOptions: ExtensibleMessage, Sen
   public mutating func clearDeprecatedLegacyJsonFieldConflicts() {self._deprecatedLegacyJsonFieldConflicts = nil}
 
   /// Any features defined in the specific edition.
+  /// See https://protobuf.dev/editions/features/
+  ///
   /// WARNING: This field should only be used by protobuf plugins or special
   /// cases like the proto compiler. Other uses are discouraged and
   /// developers should rely on the protoreflect APIs for their client language.
@@ -1611,6 +1616,8 @@ public nonisolated struct Google_Protobuf_FieldOptions: ExtensibleMessage, @unch
   }
 
   /// Any features defined in the specific edition.
+  /// See https://protobuf.dev/editions/features/
+  ///
   /// WARNING: This field should only be used by protobuf plugins or special
   /// cases like the proto compiler. Other uses are discouraged and
   /// developers should rely on the protoreflect APIs for their client language.
@@ -1828,6 +1835,8 @@ public nonisolated struct Google_Protobuf_OneofOptions: ExtensibleMessage, Senda
   // methods supported on all messages.
 
   /// Any features defined in the specific edition.
+  /// See https://protobuf.dev/editions/features/
+  ///
   /// WARNING: This field should only be used by protobuf plugins or special
   /// cases like the proto compiler. Other uses are discouraged and
   /// developers should rely on the protoreflect APIs for their client language.
@@ -1898,6 +1907,8 @@ public nonisolated struct Google_Protobuf_EnumOptions: ExtensibleMessage, Sendab
   public mutating func clearDeprecatedLegacyJsonFieldConflicts() {self._deprecatedLegacyJsonFieldConflicts = nil}
 
   /// Any features defined in the specific edition.
+  /// See https://protobuf.dev/editions/features/
+  ///
   /// WARNING: This field should only be used by protobuf plugins or special
   /// cases like the proto compiler. Other uses are discouraged and
   /// developers should rely on the protoreflect APIs for their client language.
@@ -1943,6 +1954,8 @@ public nonisolated struct Google_Protobuf_EnumValueOptions: ExtensibleMessage, @
   public mutating func clearDeprecated() {_uniqueStorage()._deprecated = nil}
 
   /// Any features defined in the specific edition.
+  /// See https://protobuf.dev/editions/features/
+  ///
   /// WARNING: This field should only be used by protobuf plugins or special
   /// cases like the proto compiler. Other uses are discouraged and
   /// developers should rely on the protoreflect APIs for their client language.
@@ -1997,6 +2010,8 @@ public nonisolated struct Google_Protobuf_ServiceOptions: ExtensibleMessage, Sen
   // methods supported on all messages.
 
   /// Any features defined in the specific edition.
+  /// See https://protobuf.dev/editions/features/
+  ///
   /// WARNING: This field should only be used by protobuf plugins or special
   /// cases like the proto compiler. Other uses are discouraged and
   /// developers should rely on the protoreflect APIs for their client language.
@@ -2062,6 +2077,8 @@ public nonisolated struct Google_Protobuf_MethodOptions: ExtensibleMessage, Send
   public mutating func clearIdempotencyLevel() {self._idempotencyLevel = nil}
 
   /// Any features defined in the specific edition.
+  /// See https://protobuf.dev/editions/features/
+  ///
   /// WARNING: This field should only be used by protobuf plugins or special
   /// cases like the proto compiler. Other uses are discouraged and
   /// developers should rely on the protoreflect APIs for their client language.
@@ -2222,6 +2239,11 @@ public nonisolated struct Google_Protobuf_UninterpretedOption: Sendable {
   fileprivate var _aggregateValue: String? = nil
 }
 
+/// Represents the set of Protobuf Editions features that configure schema
+/// validation, wire encoding, and code generation behavior across files and
+/// individual descriptors.
+/// See https://protobuf.dev/editions/features/
+///
 /// TODO Enums in C++ gencode (and potentially other languages) are
 /// not well scoped.  This means that each of the feature enums below can clash
 /// with each other.  The short names we've chosen maximize call-site
@@ -2233,6 +2255,9 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Controls how field presence is tracked for singular fields, replacing the
+  /// `optional` and `required` labels from proto2 and proto3.
+  /// See https://protobuf.dev/editions/features/#field_presence
   public var fieldPresence: Google_Protobuf_FeatureSet.FieldPresence {
     get {_fieldPresence ?? .unknown}
     set {_fieldPresence = newValue}
@@ -2242,6 +2267,9 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
   /// Clears the value of `fieldPresence`. Subsequent reads from it will return its default value.
   public mutating func clearFieldPresence() {self._fieldPresence = nil}
 
+  /// Controls how enum values outside the defined set are handled during
+  /// parsing and code generation.
+  /// See https://protobuf.dev/editions/features/#enum_type
   public var enumType: Google_Protobuf_FeatureSet.EnumType {
     get {_enumType ?? .unknown}
     set {_enumType = newValue}
@@ -2251,6 +2279,9 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
   /// Clears the value of `enumType`. Subsequent reads from it will return its default value.
   public mutating func clearEnumType() {self._enumType = nil}
 
+  /// Controls wire encoding for repeated primitive fields, replacing the
+  /// `packed` field option from proto2 and proto3.
+  /// See https://protobuf.dev/editions/features/#repeated_field_encoding
   public var repeatedFieldEncoding: Google_Protobuf_FeatureSet.RepeatedFieldEncoding {
     get {_repeatedFieldEncoding ?? .unknown}
     set {_repeatedFieldEncoding = newValue}
@@ -2260,6 +2291,9 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
   /// Clears the value of `repeatedFieldEncoding`. Subsequent reads from it will return its default value.
   public mutating func clearRepeatedFieldEncoding() {self._repeatedFieldEncoding = nil}
 
+  /// Controls whether string fields are validated for UTF-8 conformance during
+  /// wire parsing, unless overridden by a language-specific feature.
+  /// See https://protobuf.dev/editions/features/#utf8_validation
   public var utf8Validation: Google_Protobuf_FeatureSet.Utf8Validation {
     get {_utf8Validation ?? .unknown}
     set {_utf8Validation = newValue}
@@ -2269,6 +2303,9 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
   /// Clears the value of `utf8Validation`. Subsequent reads from it will return its default value.
   public mutating func clearUtf8Validation() {self._utf8Validation = nil}
 
+  /// Controls whether message-typed fields are serialized as length-prefixed
+  /// records or tag-delimited groups.
+  /// See https://protobuf.dev/editions/features/#message_encoding
   public var messageEncoding: Google_Protobuf_FeatureSet.MessageEncoding {
     get {_messageEncoding ?? .unknown}
     set {_messageEncoding = newValue}
@@ -2278,6 +2315,9 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
   /// Clears the value of `messageEncoding`. Subsequent reads from it will return its default value.
   public mutating func clearMessageEncoding() {self._messageEncoding = nil}
 
+  /// Controls JSON parsing, serialization, and schema-level JSON mapping
+  /// validation.
+  /// See https://protobuf.dev/editions/features/#json_format
   public var jsonFormat: Google_Protobuf_FeatureSet.JsonFormat {
     get {_jsonFormat ?? .unknown}
     set {_jsonFormat = newValue}
@@ -2287,6 +2327,9 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
   /// Clears the value of `jsonFormat`. Subsequent reads from it will return its default value.
   public mutating func clearJsonFormat() {self._jsonFormat = nil}
 
+  /// Controls compile-time enforcement of Protobuf naming conventions across
+  /// schema declarations.
+  /// See https://protobuf.dev/editions/features/#enforce_naming
   public var enforceNamingStyle: Google_Protobuf_FeatureSet.EnforceNamingStyle {
     get {_enforceNamingStyle ?? .unknown}
     set {_enforceNamingStyle = newValue}
@@ -2296,6 +2339,10 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
   /// Clears the value of `enforceNamingStyle`. Subsequent reads from it will return its default value.
   public mutating func clearEnforceNamingStyle() {self._enforceNamingStyle = nil}
 
+  /// Controls default symbol import visibility (`export` vs `local`) for
+  /// messages and enums when imported by other `.proto` files. Does not affect
+  /// generated code visibility.
+  /// See https://protobuf.dev/editions/features/#symbol-vis
   public var defaultSymbolVisibility: Google_Protobuf_FeatureSet.VisibilityFeature.DefaultSymbolVisibility {
     get {_defaultSymbolVisibility ?? .unknown}
     set {_defaultSymbolVisibility = newValue}
@@ -2305,6 +2352,9 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
   /// Clears the value of `defaultSymbolVisibility`. Subsequent reads from it will return its default value.
   public mutating func clearDefaultSymbolVisibility() {self._defaultSymbolVisibility = nil}
 
+  /// Controls compile-time enforcement of maximum field, oneof, and enum-value
+  /// counts to prevent oversized message and enum definitions.
+  /// See https://protobuf.dev/editions/features/#enforce_proto_limits
   public var enforceProtoLimits: Google_Protobuf_FeatureSet.ProtoLimitsFeature.EnforceProtoLimits {
     get {_enforceProtoLimits ?? .protoLimitsUnknown}
     set {_enforceProtoLimits = newValue}
@@ -2316,10 +2366,27 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
   public var unknownFields = UnknownStorage()
 
+  /// Possible field presence behaviors for singular fields in Editions.
+  /// See https://protobuf.dev/editions/features/#field_presence
   public nonisolated enum FieldPresence: Int, Enum, Swift.CaseIterable {
+
+    /// Unknown or unspecified field presence; do not use explicitly.
     case unknown = 0
+
+    /// Explicit presence tracking: any explicitly set value is serialized onto
+    /// the wire (even if equal to the default value), and singular non-message
+    /// fields generate `has_*` accessors (matching `optional` in proto2/proto3).
     case explicit = 1
+
+    /// Implicit presence: default values are not serialized onto the wire (even
+    /// if explicitly set), and singular non-message fields do not generate
+    /// `has_*` accessors (matching singular scalar fields without `optional` in
+    /// proto3).
     case implicit = 2
+
+    /// Legacy required presence: the field is required for parsing and
+    /// serialization, and any explicitly set value is serialized onto the wire
+    /// (matching `required` in proto2).
     case legacyRequired = 3
 
     public init() {
@@ -2328,9 +2395,19 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
   }
 
+  /// Possible behaviors for handling unrecognized enum values.
+  /// See https://protobuf.dev/editions/features/#enum_type
   public nonisolated enum EnumType: Int, Enum, Swift.CaseIterable {
+
+    /// Unknown or unspecified enum type; do not use explicitly.
     case unknown = 0
+
+    /// Open enums parse unrecognized out-of-range values directly into the enum
+    /// field (matching proto3 enum behavior).
     case `open` = 1
+
+    /// Closed enums store unrecognized out-of-range values in the message's
+    /// unknown field set (matching proto2 enum behavior).
     case closed = 2
 
     public init() {
@@ -2339,9 +2416,19 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
   }
 
+  /// Possible wire encodings for repeated primitive fields.
+  /// See https://protobuf.dev/editions/features/#repeated_field_encoding
   public nonisolated enum RepeatedFieldEncoding: Int, Enum, Swift.CaseIterable {
+
+    /// Unknown or unspecified encoding; do not use explicitly.
     case unknown = 0
+
+    /// Encodes repeated primitive fields as a single length-delimited record
+    /// containing concatenated elements (matching default proto3 behavior).
     case packed = 1
+
+    /// Encodes each element of a repeated field individually with its own field
+    /// number tag (matching default proto2 behavior).
     case expanded = 2
 
     public init() {
@@ -2350,9 +2437,19 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
   }
 
+  /// Possible UTF-8 validation behaviors for string fields.
+  /// See https://protobuf.dev/editions/features/#utf8_validation
   public nonisolated enum Utf8Validation: Int, Enum, Swift.CaseIterable {
+
+    /// Unknown or unspecified UTF-8 validation; do not use explicitly.
     case unknown = 0
+
+    /// Verifies that string fields contain valid UTF-8 on the wire (matching
+    /// default proto3 behavior).
     case verify = 2
+
+    /// Disables wire-level UTF-8 verification so string fields behave like
+    /// unverified `bytes` on the wire (matching default proto2 behavior).
     case none = 3
 
     public init() {
@@ -2361,9 +2458,18 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
   }
 
+  /// Possible wire encodings for message-typed fields.
+  /// See https://protobuf.dev/editions/features/#message_encoding
   public nonisolated enum MessageEncoding: Int, Enum, Swift.CaseIterable {
+
+    /// Unknown or unspecified message encoding; do not use explicitly.
     case unknown = 0
+
+    /// Encodes message fields using the standard length-delimited wire type.
     case lengthPrefixed = 1
+
+    /// Encodes message fields using start/end group tags instead of a length
+    /// prefix, providing wire compatibility with legacy proto2 `group` fields.
     case delimited = 2
 
     public init() {
@@ -2372,9 +2478,19 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
   }
 
+  /// Possible JSON support and schema-validation modes.
+  /// See https://protobuf.dev/editions/features/#json_format
   public nonisolated enum JsonFormat: Int, Enum, Swift.CaseIterable {
+
+    /// Unknown or unspecified JSON format mode; do not use explicitly.
     case unknown = 0
+
+    /// Requires runtimes to support JSON parsing and serialization and enforces
+    /// compile-time checks for a well-defined JSON mapping (matching proto3).
     case allow = 1
+
+    /// Performs best-effort JSON parsing and serialization without strict
+    /// compile-time JSON mapping checks (matching proto2).
     case legacyBestEffort = 2
 
     public init() {
@@ -2383,10 +2499,25 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
   }
 
+  /// Possible style-enforcement levels for `.proto` identifier names.
+  /// See https://protobuf.dev/editions/features/#enforce_naming
   public nonisolated enum EnforceNamingStyle: Int, Enum, Swift.CaseIterable {
+
+    /// Unknown or unspecified naming style; do not use explicitly.
     case unknown = 0
+
+    /// Enforces strict adherence to the Edition 2024 Protobuf naming style
+    /// guide (`TitleCase` messages/enums/services, `lower_snake_case` fields,
+    /// `UPPER_SNAKE_CASE` enum values).
     case style2024 = 1
+
+    /// Applies legacy pre-Edition 2024 naming enforcement, allowing
+    /// non-conformant identifier names.
     case styleLegacy = 2
+
+    /// Enforces the Edition 2026 naming style guide, adding checks that
+    /// discourage common generated-accessor field-name collisions (e.g. `x` and
+    /// `has_x`).
     case style2026 = 3
 
     public init() {
@@ -2395,6 +2526,8 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
   }
 
+  /// Container message for scoping `DefaultSymbolVisibility` enum values.
+  /// See https://protobuf.dev/editions/features/#symbol-vis
   public nonisolated struct VisibilityFeature: Sendable {
     // SwiftProtobuf.Message conformance is added in an extension below. See the
     // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
@@ -2402,7 +2535,11 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
     public var unknownFields = UnknownStorage()
 
+    /// Possible default import-visibility modes for messages and enums.
+    /// See https://protobuf.dev/editions/features/#symbol-vis
     public nonisolated enum DefaultSymbolVisibility: Int, Enum, Swift.CaseIterable {
+
+      /// Unknown or unspecified visibility; do not use explicitly.
       case unknown = 0
 
       /// Default pre-EDITION_2024, all UNSET visibility are export.
@@ -2428,6 +2565,8 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
     public init() {}
   }
 
+  /// Container message for scoping `EnforceProtoLimits` enum values.
+  /// See https://protobuf.dev/editions/features/#enforce_proto_limits
   public nonisolated struct ProtoLimitsFeature: Sendable {
     // SwiftProtobuf.Message conformance is added in an extension below. See the
     // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
@@ -2435,7 +2574,11 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
 
     public var unknownFields = UnknownStorage()
 
+    /// Possible structure-size limit enforcement modes in `protoc`.
+    /// See https://protobuf.dev/editions/features/#enforce_proto_limits
     public nonisolated enum EnforceProtoLimits: Int, Enum, Swift.CaseIterable {
+
+      /// Unknown or unspecified limit mode; do not use explicitly.
       case protoLimitsUnknown = 0
 
       /// Default pre-EDITION_2026: there are no limit enforcement at the protoc
@@ -2444,8 +2587,10 @@ public nonisolated struct Google_Protobuf_FeatureSet: ExtensibleMessage, Sendabl
       /// or toolchain specific.
       case legacyNoExplicitLimits = 1
 
-      /// A set of limits enforced by Edition 2026 by default. For a detailed
-      /// list of all the limits please consult the Edition 2026 documentation.
+      /// A set of limits enforced by Edition 2026 by default (up to 1500 fields
+      /// and 1000 oneofs per message, 1200 fields per oneof, and 1700 values
+      /// per enum). For a detailed list of all the limits please consult the
+      /// Edition 2026 documentation.
       case protoLimits2026 = 2
 
       public init() {

@@ -210,538 +210,538 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
   case clientStreaming // = 181
   case code // = 182
   case codePoint // = 183
-  case codeUnits // = 184
-  case collection // = 185
-  case collector // = 186
-  case comma // = 187
-  case complexName // = 188
-  case consumedBytes // = 189
-  case contains // = 190
-  case contentsOf // = 191
-  case contiguousBytes // = 192
-  case copy // = 193
-  case count // = 194
-  case countVarintsInBuffer // = 195
-  case csharpNamespace // = 196
-  case ctype // = 197
-  case customCodable // = 198
-  case customDebugStringConvertible // = 199
-  case customStringConvertible // = 200
-  case d // = 201
-  case data // = 202
-  case dataResult // = 203
-  case date // = 204
-  case daySec // = 205
-  case daysSinceEpoch // = 206
-  case debugDescription_ // = 207
-  case debugRedact // = 208
-  case declaration // = 209
-  case decoded // = 210
-  case decodedFromJsonnull // = 211
-  case decodeExtensionField // = 212
-  case decodeExtensionFieldsAsMessageSet // = 213
-  case decodeJson // = 214
-  case decodeMapField // = 215
-  case decodeMessage // = 216
-  case decoder // = 217
-  case decodeRepeated // = 218
-  case decodeRepeatedBoolField // = 219
-  case decodeRepeatedBytesField // = 220
-  case decodeRepeatedDoubleField // = 221
-  case decodeRepeatedEnumField // = 222
-  case decodeRepeatedFixed32Field // = 223
-  case decodeRepeatedFixed64Field // = 224
-  case decodeRepeatedFloatField // = 225
-  case decodeRepeatedGroupField // = 226
-  case decodeRepeatedInt32Field // = 227
-  case decodeRepeatedInt64Field // = 228
-  case decodeRepeatedMessageField // = 229
-  case decodeRepeatedSfixed32Field // = 230
-  case decodeRepeatedSfixed64Field // = 231
-  case decodeRepeatedSint32Field // = 232
-  case decodeRepeatedSint64Field // = 233
-  case decodeRepeatedStringField // = 234
-  case decodeRepeatedUint32Field // = 235
-  case decodeRepeatedUint64Field // = 236
-  case decodeSingular // = 237
-  case decodeSingularBoolField // = 238
-  case decodeSingularBytesField // = 239
-  case decodeSingularDoubleField // = 240
-  case decodeSingularEnumField // = 241
-  case decodeSingularFixed32Field // = 242
-  case decodeSingularFixed64Field // = 243
-  case decodeSingularFloatField // = 244
-  case decodeSingularGroupField // = 245
-  case decodeSingularInt32Field // = 246
-  case decodeSingularInt64Field // = 247
-  case decodeSingularMessageField // = 248
-  case decodeSingularSfixed32Field // = 249
-  case decodeSingularSfixed64Field // = 250
-  case decodeSingularSint32Field // = 251
-  case decodeSingularSint64Field // = 252
-  case decodeSingularStringField // = 253
-  case decodeSingularUint32Field // = 254
-  case decodeSingularUint64Field // = 255
-  case decodeTextFormat // = 256
-  case defaultAnyTypeUrlprefix // = 257
-  case defaults // = 258
-  case defaultSymbolVisibility // = 259
-  case defaultValue // = 260
-  case dependency // = 261
-  case deprecated // = 262
-  case deprecatedLegacyJsonFieldConflicts // = 263
-  case deprecationWarning // = 264
-  case description_ // = 265
-  case dict // = 266
-  case dictionary // = 267
-  case dictionaryLiteral // = 268
-  case digit // = 269
-  case digit0 // = 270
-  case digit1 // = 271
-  case digitCount // = 272
-  case digits // = 273
-  case digitValue // = 274
-  case discardableResult // = 275
-  case discardUnknownFields // = 276
-  case double // = 277
-  case doubleValue // = 278
-  case dst // = 279
-  case dstAny // = 280
-  case dstExt // = 281
-  case dstField // = 282
-  case duplicateAnyTypeURL // = 283
-  case duplicateField // = 284
-  case duplicateSingularField // = 285
-  case duration // = 286
-  case e // = 287
-  case edition // = 288
-  case editionDefault // = 289
-  case editionDefaults // = 290
-  case editionDeprecated // = 291
-  case editionIntroduced // = 292
-  case editionRemoved // = 293
-  case element // = 294
-  case elements // = 295
-  case `else` // = 296
-  case emitExtensionFieldName // = 297
-  case emitFieldName // = 298
-  case emitFieldNumber // = 299
-  case emptyAnyTypeURL // = 300
-  case emptyData // = 301
-  case encodeAsBytes // = 302
-  case encoded // = 303
-  case encodedJsonstring // = 304
-  case encodedSize // = 305
-  case encodeField // = 306
-  case encoder // = 307
-  case end // = 308
-  case endArray // = 309
-  case endMessageField // = 310
-  case endObject // = 311
-  case endRegularField // = 312
-  case enforceNamingStyle // = 313
-  case enforceProtoLimits // = 314
-  case `enum` // = 315
-  case enumReservedRange // = 316
-  case enumType // = 317
-  case enumvalue // = 318
-  case equatable // = 319
-  case error // = 320
-  case excludingFieldNumber // = 321
-  case execute // = 322
-  case expressibleByArrayLiteral // = 323
-  case expressibleByDictionaryLiteral // = 324
-  case ext // = 325
-  case extDecoder // = 326
-  case extendedGraphemeClusterLiteral // = 327
-  case extendedGraphemeClusterLiteralType // = 328
-  case extendee // = 329
-  case extensibleMessage // = 330
-  case `extension` // = 331
-  case extensionField // = 332
-  case extensionFieldNumber // = 333
-  case extensionFieldValueSet // = 334
-  case extensionMap // = 335
-  case extensionRange // = 336
-  case extensions // = 337
-  case extras // = 338
-  case f // = 339
-  case `false` // = 340
-  case features // = 341
-  case featureSetEditionDefault // = 342
-  case featureSupport // = 343
-  case field // = 344
-  case fieldData // = 345
-  case fieldMaskError // = 346
-  case fieldName // = 347
-  case fieldNameCount // = 348
-  case fieldNum // = 349
-  case fieldNumber // = 350
-  case fieldNumberForProto // = 351
-  case fieldPresence // = 352
-  case fields // = 353
-  case fieldSize // = 354
-  case fieldTag // = 355
-  case fieldType // = 356
-  case file // = 357
-  case fileName // = 358
-  case filter // = 359
-  case final // = 360
-  case finiteOnly // = 361
-  case first // = 362
-  case firstItem // = 363
-  case fixedFeatures // = 364
-  case float // = 365
-  case floatLiteral // = 366
-  case floatLiteralType // = 367
-  case `for` // = 368
-  case forMessageName // = 369
-  case formUnion // = 370
-  case forReadingFrom // = 371
-  case forTypeURL // = 372
-  case forwardParser // = 373
-  case forWritingInto // = 374
-  case fractionalDigits // = 375
-  case from // = 376
-  case fromAscii2 // = 377
-  case fromAscii4 // = 378
-  case fromByteOffset // = 379
-  case fromHexDigit // = 380
-  case fullName // = 381
-  case `func` // = 382
-  case function // = 383
-  case g // = 384
-  case get // = 385
-  case getExtensionValue // = 386
-  case googleProtobufAny // = 387
-  case googleProtobufApi // = 388
-  case googleProtobufBoolValue // = 389
-  case googleProtobufBytesValue // = 390
-  case googleProtobufDescriptorProto // = 391
-  case googleProtobufDoubleValue // = 392
-  case googleProtobufDuration // = 393
-  case googleProtobufEdition // = 394
-  case googleProtobufEmpty // = 395
-  case googleProtobufEnum // = 396
-  case googleProtobufEnumDescriptorProto // = 397
-  case googleProtobufEnumOptions // = 398
-  case googleProtobufEnumValue // = 399
-  case googleProtobufEnumValueDescriptorProto // = 400
-  case googleProtobufEnumValueOptions // = 401
-  case googleProtobufExtensionRangeOptions // = 402
-  case googleProtobufFeatureSet // = 403
-  case googleProtobufFeatureSetDefaults // = 404
-  case googleProtobufField // = 405
-  case googleProtobufFieldDescriptorProto // = 406
-  case googleProtobufFieldMask // = 407
-  case googleProtobufFieldOptions // = 408
-  case googleProtobufFileDescriptorProto // = 409
-  case googleProtobufFileDescriptorSet // = 410
-  case googleProtobufFileOptions // = 411
-  case googleProtobufFloatValue // = 412
-  case googleProtobufGeneratedCodeInfo // = 413
-  case googleProtobufInt32Value // = 414
-  case googleProtobufInt64Value // = 415
-  case googleProtobufListValue // = 416
-  case googleProtobufMessageOptions // = 417
-  case googleProtobufMethod // = 418
-  case googleProtobufMethodDescriptorProto // = 419
-  case googleProtobufMethodOptions // = 420
-  case googleProtobufMixin // = 421
-  case googleProtobufNullValue // = 422
-  case googleProtobufOneofDescriptorProto // = 423
-  case googleProtobufOneofOptions // = 424
-  case googleProtobufOption // = 425
-  case googleProtobufServiceDescriptorProto // = 426
-  case googleProtobufServiceOptions // = 427
-  case googleProtobufSourceCodeInfo // = 428
-  case googleProtobufSourceContext // = 429
-  case googleProtobufStringValue // = 430
-  case googleProtobufStruct // = 431
-  case googleProtobufSymbolVisibility // = 432
-  case googleProtobufSyntax // = 433
-  case googleProtobufTimestamp // = 434
-  case googleProtobufType // = 435
-  case googleProtobufUint32Value // = 436
-  case googleProtobufUint64Value // = 437
-  case googleProtobufUninterpretedOption // = 438
-  case googleProtobufValue // = 439
-  case goPackage // = 440
-  case gotData // = 441
-  case group // = 442
-  case groupFieldNumberStack // = 443
-  case groupSize // = 444
-  case `guard` // = 445
-  case hadOneofValue // = 446
-  case handleConflictingOneOf // = 447
-  case handleInstruction // = 448
-  case hasAggregateValue // = 449
-  case hasAllowAlias // = 450
-  case hasBegin // = 451
-  case hasCcEnableArenas // = 452
-  case hasCcGenericServices // = 453
-  case hasClientStreaming // = 454
-  case hasCsharpNamespace // = 455
-  case hasCtype // = 456
-  case hasData // = 457
-  case hasDebugRedact // = 458
-  case hasDefaultSymbolVisibility // = 459
-  case hasDefaultValue // = 460
-  case hasDeprecated // = 461
-  case hasDeprecatedLegacyJsonFieldConflicts // = 462
-  case hasDeprecationWarning // = 463
-  case hasDoubleValue // = 464
-  case hasEdition // = 465
-  case hasEditionDeprecated // = 466
-  case hasEditionIntroduced // = 467
-  case hasEditionRemoved // = 468
-  case hasEnd // = 469
-  case hasEnforceNamingStyle // = 470
-  case hasEnforceProtoLimits // = 471
-  case hasEnumType // = 472
-  case hasExplicitDelta // = 473
-  case hasExtendee // = 474
-  case hasExtensionValue // = 475
-  case hasFeatures // = 476
-  case hasFeatureSupport // = 477
-  case hasFieldPresence // = 478
-  case hasFixedFeatures // = 479
-  case hasFullName // = 480
-  case hasGoPackage // = 481
-  case hash // = 482
-  case hashable // = 483
-  case hasher // = 484
-  case hashVisitor // = 485
-  case hasIdempotencyLevel // = 486
-  case hasIdentifierValue // = 487
-  case hasInputType // = 488
-  case hasIsExtension // = 489
-  case hasJavaGenerateEqualsAndHash // = 490
-  case hasJavaGenericServices // = 491
-  case hasJavaMultipleFiles // = 492
-  case hasJavaOuterClassname // = 493
-  case hasJavaPackage // = 494
-  case hasJavaStringCheckUtf8 // = 495
-  case hasJsonFormat // = 496
-  case hasJsonName // = 497
-  case hasJstype // = 498
-  case hasLabel // = 499
-  case hasLazy // = 500
-  case hasLeadingComments // = 501
-  case hasMapEntry // = 502
-  case hasMaximumEdition // = 503
-  case hasMessageEncoding // = 504
-  case hasMessageSetWireFormat // = 505
-  case hasMinimumEdition // = 506
-  case hasName // = 507
-  case hasNamePart // = 508
-  case hasNegativeIntValue // = 509
-  case hasNoStandardDescriptorAccessor // = 510
-  case hasNumber // = 511
-  case hasObjcClassPrefix // = 512
-  case hasOneofIndex // = 513
-  case hasOptimizeFor // = 514
-  case hasOptions // = 515
-  case hasOutputType // = 516
-  case hasOverridableFeatures // = 517
-  case hasPackage // = 518
-  case hasPacked // = 519
-  case hasPhpClassPrefix // = 520
-  case hasPhpMetadataNamespace // = 521
-  case hasPhpNamespace // = 522
-  case hasPositiveIntValue // = 523
-  case hasProto3Optional // = 524
-  case hasPyGenericServices // = 525
-  case hasRemovalError // = 526
-  case hasRepeated // = 527
-  case hasRepeatedFieldEncoding // = 528
-  case hasReserved // = 529
-  case hasRetention // = 530
-  case hasRubyPackage // = 531
-  case hasSemantic // = 532
-  case hasServerStreaming // = 533
-  case hasSourceCodeInfo // = 534
-  case hasSourceContext // = 535
-  case hasSourceFile // = 536
-  case hasStart // = 537
-  case hasStringValue // = 538
-  case hasSwiftPrefix // = 539
-  case hasSyntax // = 540
-  case hasTrailingComments // = 541
-  case hasType // = 542
-  case hasTypeName // = 543
-  case hasUnverifiedLazy // = 544
-  case hasUtf8Validation // = 545
-  case hasValue // = 546
-  case hasVerification // = 547
-  case hasVisibility // = 548
-  case hasWeak // = 549
-  case hour // = 550
-  case i // = 551
-  case idempotencyLevel // = 552
-  case identifierValue // = 553
-  case `if` // = 554
-  case ignoreUnknownExtensionFields // = 555
-  case ignoreUnknownFields // = 556
-  case index // = 557
-  case init_ // = 558
-  case `inout` // = 559
-  case inputType // = 560
-  case insert // = 561
-  case instruction // = 562
-  case int // = 563
-  case int32 // = 564
-  case int64 // = 565
-  case int8 // = 566
-  case integerLiteral // = 567
-  case integerLiteralType // = 568
-  case intern // = 569
-  case `internal` // = 570
-  case internalState // = 571
-  case intersect // = 572
-  case into // = 573
-  case ints // = 574
-  case invalidAnyTypeURL // = 575
-  case isA // = 576
-  case isEqual // = 577
-  case isEqualTo // = 578
-  case isExtension // = 579
-  case isHexDigit // = 580
-  case isInitialized // = 581
-  case isNegative // = 582
-  case isPathValid // = 583
-  case isReserved // = 584
-  case isValid // = 585
-  case isValidHexDigit // = 586
-  case itemTagsEncodedSize // = 587
-  case iterator // = 588
-  case javaGenerateEqualsAndHash // = 589
-  case javaGenericServices // = 590
-  case javaMultipleFiles // = 591
-  case javaOuterClassname // = 592
-  case javaPackage // = 593
-  case javaStringCheckUtf8 // = 594
-  case jsondecoder // = 595
-  case jsondecoding // = 596
-  case jsondecodingError // = 597
-  case jsondecodingOptions // = 598
-  case jsonEncoder // = 599
-  case jsonencoding // = 600
-  case jsonencodingError // = 601
-  case jsonencodingOptions // = 602
-  case jsonencodingVisitor // = 603
-  case jsonFormat // = 604
-  case jsonmapEncodingVisitor // = 605
-  case jsonName // = 606
-  case jsonPath // = 607
-  case jsonPaths // = 608
-  case jsonscanner // = 609
-  case jsonString // = 610
-  case jsonText // = 611
-  case jsonUtf8Bytes // = 612
-  case jsonUtf8Data // = 613
-  case jstype // = 614
-  case k // = 615
-  case kChunkSize // = 616
-  case key // = 617
-  case keyField // = 618
-  case keyFieldOpt // = 619
-  case keysSeen // = 620
-  case keyType // = 621
-  case kind // = 622
-  case l // = 623
-  case label // = 624
-  case lazy // = 625
-  case leadingComments // = 626
-  case leadingDetachedComments // = 627
-  case leaves // = 628
-  case length // = 629
-  case lessThan // = 630
-  case `let` // = 631
-  case lhs // = 632
-  case line // = 633
-  case list // = 634
-  case listOfMessages // = 635
-  case listValue // = 636
-  case littleEndian // = 637
-  case load // = 638
-  case localHasher // = 639
-  case location // = 640
-  case m // = 641
-  case major // = 642
-  case makeAsyncIterator // = 643
-  case makeIterator // = 644
-  case malformedLength // = 645
-  case mapEntry // = 646
-  case mapKeyType // = 647
-  case mapToMessages // = 648
-  case mapValueType // = 649
-  case mapVisitor // = 650
-  case mask // = 651
-  case maximumEdition // = 652
-  case mdayStart // = 653
-  case merge // = 654
-  case mergeOptions // = 655
-  case message // = 656
-  case messageDepthLimit // = 657
-  case messageEncoding // = 658
-  case messageExtension // = 659
-  case messageFieldPresenceVisitor // = 660
-  case messageImplementationBase // = 661
-  case messageMergeDecoder // = 662
-  case messageMergeVisitor // = 663
-  case messageSet // = 664
-  case messageSetWireFormat // = 665
-  case messageSize // = 666
-  case messageType // = 667
-  case method // = 668
-  case methods // = 669
-  case min // = 670
-  case minimumEdition // = 671
-  case minor // = 672
-  case mixins // = 673
-  case modify // = 674
-  case month // = 675
-  case msgExtension // = 676
-  case multiple // = 677
-  case mutating // = 678
-  case n // = 679
-  case name // = 680
-  case nameDescription // = 681
-  case nameMap // = 682
-  case namePart // = 683
-  case names // = 684
-  case nanos // = 685
-  case negativeIntValue // = 686
-  case nestedOptions // = 687
-  case nestedType // = 688
-  case newExtensible // = 689
-  case newL // = 690
-  case newList // = 691
-  case newMessage // = 692
-  case newValue // = 693
-  case next // = 694
-  case nextByte // = 695
-  case nextFieldNumber // = 696
-  case nextInstruction // = 697
-  case nextInt32 // = 698
-  case nextNullTerminatedString // = 699
-  case nextNullTerminatedStringArray // = 700
-  case nextNumber // = 701
-  case nextUint64 // = 702
-  case nextVarInt // = 703
-  case `nil` // = 704
-  case nilLiteral // = 705
-  case noBytesAvailable // = 706
-  case nodeIndex // = 707
-  case nonEmptyCheckVisitor // = 708
-  case nonisolated // = 709
-  case noStandardDescriptorAccessor // = 710
-  case nullValue // = 711
-  case number // = 712
-  case numberValue // = 713
-  case objcClassPrefix // = 714
-  case of // = 715
+  case collection // = 184
+  case collector // = 185
+  case comma // = 186
+  case complexName // = 187
+  case consumedBytes // = 188
+  case contains // = 189
+  case contentsOf // = 190
+  case contiguousBytes // = 191
+  case copy // = 192
+  case count // = 193
+  case countVarintsInBuffer // = 194
+  case csharpNamespace // = 195
+  case ctype // = 196
+  case customCodable // = 197
+  case customDebugStringConvertible // = 198
+  case customStringConvertible // = 199
+  case d // = 200
+  case data // = 201
+  case dataResult // = 202
+  case date // = 203
+  case daySec // = 204
+  case daysSinceEpoch // = 205
+  case debugDescription_ // = 206
+  case debugRedact // = 207
+  case declaration // = 208
+  case decoded // = 209
+  case decodedFromJsonnull // = 210
+  case decodeExtensionField // = 211
+  case decodeExtensionFieldsAsMessageSet // = 212
+  case decodeJson // = 213
+  case decodeMapField // = 214
+  case decodeMessage // = 215
+  case decoder // = 216
+  case decodeRepeated // = 217
+  case decodeRepeatedBoolField // = 218
+  case decodeRepeatedBytesField // = 219
+  case decodeRepeatedDoubleField // = 220
+  case decodeRepeatedEnumField // = 221
+  case decodeRepeatedFixed32Field // = 222
+  case decodeRepeatedFixed64Field // = 223
+  case decodeRepeatedFloatField // = 224
+  case decodeRepeatedGroupField // = 225
+  case decodeRepeatedInt32Field // = 226
+  case decodeRepeatedInt64Field // = 227
+  case decodeRepeatedMessageField // = 228
+  case decodeRepeatedSfixed32Field // = 229
+  case decodeRepeatedSfixed64Field // = 230
+  case decodeRepeatedSint32Field // = 231
+  case decodeRepeatedSint64Field // = 232
+  case decodeRepeatedStringField // = 233
+  case decodeRepeatedUint32Field // = 234
+  case decodeRepeatedUint64Field // = 235
+  case decodeSingular // = 236
+  case decodeSingularBoolField // = 237
+  case decodeSingularBytesField // = 238
+  case decodeSingularDoubleField // = 239
+  case decodeSingularEnumField // = 240
+  case decodeSingularFixed32Field // = 241
+  case decodeSingularFixed64Field // = 242
+  case decodeSingularFloatField // = 243
+  case decodeSingularGroupField // = 244
+  case decodeSingularInt32Field // = 245
+  case decodeSingularInt64Field // = 246
+  case decodeSingularMessageField // = 247
+  case decodeSingularSfixed32Field // = 248
+  case decodeSingularSfixed64Field // = 249
+  case decodeSingularSint32Field // = 250
+  case decodeSingularSint64Field // = 251
+  case decodeSingularStringField // = 252
+  case decodeSingularUint32Field // = 253
+  case decodeSingularUint64Field // = 254
+  case decodeTextFormat // = 255
+  case defaultAnyTypeUrlprefix // = 256
+  case defaults // = 257
+  case defaultSymbolVisibility // = 258
+  case defaultValue // = 259
+  case dependency // = 260
+  case deprecated // = 261
+  case deprecatedLegacyJsonFieldConflicts // = 262
+  case deprecationWarning // = 263
+  case description_ // = 264
+  case dict // = 265
+  case dictionary // = 266
+  case dictionaryLiteral // = 267
+  case digit // = 268
+  case digit0 // = 269
+  case digit1 // = 270
+  case digitCount // = 271
+  case digits // = 272
+  case digitValue // = 273
+  case discardableResult // = 274
+  case discardUnknownFields // = 275
+  case double // = 276
+  case doubleValue // = 277
+  case dst // = 278
+  case dstAny // = 279
+  case dstExt // = 280
+  case dstField // = 281
+  case duplicateAnyTypeURL // = 282
+  case duplicateField // = 283
+  case duplicateSingularField // = 284
+  case duration // = 285
+  case e // = 286
+  case edition // = 287
+  case editionDefault // = 288
+  case editionDefaults // = 289
+  case editionDeprecated // = 290
+  case editionIntroduced // = 291
+  case editionRemoved // = 292
+  case element // = 293
+  case elements // = 294
+  case `else` // = 295
+  case emitExtensionFieldName // = 296
+  case emitFieldName // = 297
+  case emitFieldNumber // = 298
+  case emptyAnyTypeURL // = 299
+  case emptyData // = 300
+  case encodeAsBytes // = 301
+  case encoded // = 302
+  case encodedJsonstring // = 303
+  case encodedSize // = 304
+  case encodeField // = 305
+  case encoder // = 306
+  case end // = 307
+  case endArray // = 308
+  case endMessageField // = 309
+  case endObject // = 310
+  case endRegularField // = 311
+  case enforceNamingStyle // = 312
+  case enforceProtoLimits // = 313
+  case `enum` // = 314
+  case enumReservedRange // = 315
+  case enumType // = 316
+  case enumvalue // = 317
+  case equatable // = 318
+  case error // = 319
+  case excludingFieldNumber // = 320
+  case execute // = 321
+  case expressibleByArrayLiteral // = 322
+  case expressibleByDictionaryLiteral // = 323
+  case ext // = 324
+  case extDecoder // = 325
+  case extendedGraphemeClusterLiteral // = 326
+  case extendedGraphemeClusterLiteralType // = 327
+  case extendee // = 328
+  case extensibleMessage // = 329
+  case `extension` // = 330
+  case extensionField // = 331
+  case extensionFieldNumber // = 332
+  case extensionFieldValueSet // = 333
+  case extensionMap // = 334
+  case extensionRange // = 335
+  case extensions // = 336
+  case extras // = 337
+  case f // = 338
+  case `false` // = 339
+  case features // = 340
+  case featureSetEditionDefault // = 341
+  case featureSupport // = 342
+  case field // = 343
+  case fieldData // = 344
+  case fieldMaskError // = 345
+  case fieldName // = 346
+  case fieldNameCount // = 347
+  case fieldNum // = 348
+  case fieldNumber // = 349
+  case fieldNumberForProto // = 350
+  case fieldPresence // = 351
+  case fields // = 352
+  case fieldSize // = 353
+  case fieldTag // = 354
+  case fieldType // = 355
+  case file // = 356
+  case fileName // = 357
+  case filter // = 358
+  case final // = 359
+  case finiteOnly // = 360
+  case first // = 361
+  case firstItem // = 362
+  case fixedFeatures // = 363
+  case float // = 364
+  case floatLiteral // = 365
+  case floatLiteralType // = 366
+  case `for` // = 367
+  case forMessageName // = 368
+  case formUnion // = 369
+  case forReadingFrom // = 370
+  case forTypeURL // = 371
+  case forwardParser // = 372
+  case forWritingInto // = 373
+  case fractionalDigits // = 374
+  case from // = 375
+  case fromAscii2 // = 376
+  case fromAscii4 // = 377
+  case fromByteOffset // = 378
+  case fromHexDigit // = 379
+  case fullName // = 380
+  case `func` // = 381
+  case function // = 382
+  case g // = 383
+  case get // = 384
+  case getExtensionValue // = 385
+  case googleProtobufAny // = 386
+  case googleProtobufApi // = 387
+  case googleProtobufBoolValue // = 388
+  case googleProtobufBytesValue // = 389
+  case googleProtobufDescriptorProto // = 390
+  case googleProtobufDoubleValue // = 391
+  case googleProtobufDuration // = 392
+  case googleProtobufEdition // = 393
+  case googleProtobufEmpty // = 394
+  case googleProtobufEnum // = 395
+  case googleProtobufEnumDescriptorProto // = 396
+  case googleProtobufEnumOptions // = 397
+  case googleProtobufEnumValue // = 398
+  case googleProtobufEnumValueDescriptorProto // = 399
+  case googleProtobufEnumValueOptions // = 400
+  case googleProtobufExtensionRangeOptions // = 401
+  case googleProtobufFeatureSet // = 402
+  case googleProtobufFeatureSetDefaults // = 403
+  case googleProtobufField // = 404
+  case googleProtobufFieldDescriptorProto // = 405
+  case googleProtobufFieldMask // = 406
+  case googleProtobufFieldOptions // = 407
+  case googleProtobufFileDescriptorProto // = 408
+  case googleProtobufFileDescriptorSet // = 409
+  case googleProtobufFileOptions // = 410
+  case googleProtobufFloatValue // = 411
+  case googleProtobufGeneratedCodeInfo // = 412
+  case googleProtobufInt32Value // = 413
+  case googleProtobufInt64Value // = 414
+  case googleProtobufListValue // = 415
+  case googleProtobufMessageOptions // = 416
+  case googleProtobufMethod // = 417
+  case googleProtobufMethodDescriptorProto // = 418
+  case googleProtobufMethodOptions // = 419
+  case googleProtobufMixin // = 420
+  case googleProtobufNullValue // = 421
+  case googleProtobufOneofDescriptorProto // = 422
+  case googleProtobufOneofOptions // = 423
+  case googleProtobufOption // = 424
+  case googleProtobufServiceDescriptorProto // = 425
+  case googleProtobufServiceOptions // = 426
+  case googleProtobufSourceCodeInfo // = 427
+  case googleProtobufSourceContext // = 428
+  case googleProtobufStringValue // = 429
+  case googleProtobufStruct // = 430
+  case googleProtobufSymbolVisibility // = 431
+  case googleProtobufSyntax // = 432
+  case googleProtobufTimestamp // = 433
+  case googleProtobufType // = 434
+  case googleProtobufUint32Value // = 435
+  case googleProtobufUint64Value // = 436
+  case googleProtobufUninterpretedOption // = 437
+  case googleProtobufValue // = 438
+  case goPackage // = 439
+  case gotData // = 440
+  case group // = 441
+  case groupFieldNumberStack // = 442
+  case groupSize // = 443
+  case `guard` // = 444
+  case hadOneofValue // = 445
+  case handleConflictingOneOf // = 446
+  case handleInstruction // = 447
+  case hasAggregateValue // = 448
+  case hasAllowAlias // = 449
+  case hasBegin // = 450
+  case hasCcEnableArenas // = 451
+  case hasCcGenericServices // = 452
+  case hasClientStreaming // = 453
+  case hasCsharpNamespace // = 454
+  case hasCtype // = 455
+  case hasData // = 456
+  case hasDebugRedact // = 457
+  case hasDefaultSymbolVisibility // = 458
+  case hasDefaultValue // = 459
+  case hasDeprecated // = 460
+  case hasDeprecatedLegacyJsonFieldConflicts // = 461
+  case hasDeprecationWarning // = 462
+  case hasDoubleValue // = 463
+  case hasEdition // = 464
+  case hasEditionDeprecated // = 465
+  case hasEditionIntroduced // = 466
+  case hasEditionRemoved // = 467
+  case hasEnd // = 468
+  case hasEnforceNamingStyle // = 469
+  case hasEnforceProtoLimits // = 470
+  case hasEnumType // = 471
+  case hasExplicitDelta // = 472
+  case hasExtendee // = 473
+  case hasExtensionValue // = 474
+  case hasFeatures // = 475
+  case hasFeatureSupport // = 476
+  case hasFieldPresence // = 477
+  case hasFixedFeatures // = 478
+  case hasFullName // = 479
+  case hasGoPackage // = 480
+  case hash // = 481
+  case hashable // = 482
+  case hasher // = 483
+  case hashVisitor // = 484
+  case hasIdempotencyLevel // = 485
+  case hasIdentifierValue // = 486
+  case hasInputType // = 487
+  case hasIsExtension // = 488
+  case hasJavaGenerateEqualsAndHash // = 489
+  case hasJavaGenericServices // = 490
+  case hasJavaMultipleFiles // = 491
+  case hasJavaOuterClassname // = 492
+  case hasJavaPackage // = 493
+  case hasJavaStringCheckUtf8 // = 494
+  case hasJsonFormat // = 495
+  case hasJsonName // = 496
+  case hasJstype // = 497
+  case hasLabel // = 498
+  case hasLazy // = 499
+  case hasLeadingComments // = 500
+  case hasMapEntry // = 501
+  case hasMaximumEdition // = 502
+  case hasMessageEncoding // = 503
+  case hasMessageSetWireFormat // = 504
+  case hasMinimumEdition // = 505
+  case hasName // = 506
+  case hasNamePart // = 507
+  case hasNegativeIntValue // = 508
+  case hasNoStandardDescriptorAccessor // = 509
+  case hasNumber // = 510
+  case hasObjcClassPrefix // = 511
+  case hasOneofIndex // = 512
+  case hasOptimizeFor // = 513
+  case hasOptions // = 514
+  case hasOutputType // = 515
+  case hasOverridableFeatures // = 516
+  case hasPackage // = 517
+  case hasPacked // = 518
+  case hasPhpClassPrefix // = 519
+  case hasPhpMetadataNamespace // = 520
+  case hasPhpNamespace // = 521
+  case hasPositiveIntValue // = 522
+  case hasProto3Optional // = 523
+  case hasPyGenericServices // = 524
+  case hasRemovalError // = 525
+  case hasRepeated // = 526
+  case hasRepeatedFieldEncoding // = 527
+  case hasReserved // = 528
+  case hasRetention // = 529
+  case hasRubyPackage // = 530
+  case hasSemantic // = 531
+  case hasServerStreaming // = 532
+  case hasSourceCodeInfo // = 533
+  case hasSourceContext // = 534
+  case hasSourceFile // = 535
+  case hasStart // = 536
+  case hasStringValue // = 537
+  case hasSwiftPrefix // = 538
+  case hasSyntax // = 539
+  case hasTrailingComments // = 540
+  case hasType // = 541
+  case hasTypeName // = 542
+  case hasUnverifiedLazy // = 543
+  case hasUtf8Validation // = 544
+  case hasValue // = 545
+  case hasVerification // = 546
+  case hasVisibility // = 547
+  case hasWeak // = 548
+  case hour // = 549
+  case i // = 550
+  case idempotencyLevel // = 551
+  case identifierValue // = 552
+  case `if` // = 553
+  case ignoreUnknownExtensionFields // = 554
+  case ignoreUnknownFields // = 555
+  case index // = 556
+  case init_ // = 557
+  case `inout` // = 558
+  case inputType // = 559
+  case insert // = 560
+  case instruction // = 561
+  case int // = 562
+  case int32 // = 563
+  case int64 // = 564
+  case int8 // = 565
+  case integerLiteral // = 566
+  case integerLiteralType // = 567
+  case intern // = 568
+  case `internal` // = 569
+  case internalState // = 570
+  case intersect // = 571
+  case into // = 572
+  case ints // = 573
+  case invalidAnyTypeURL // = 574
+  case isA // = 575
+  case isEqual // = 576
+  case isEqualTo // = 577
+  case isExtension // = 578
+  case isHexDigit // = 579
+  case isInitialized // = 580
+  case isNegative // = 581
+  case isPathValid // = 582
+  case isReserved // = 583
+  case isValid // = 584
+  case isValidHexDigit // = 585
+  case itemTagsEncodedSize // = 586
+  case iterator // = 587
+  case javaGenerateEqualsAndHash // = 588
+  case javaGenericServices // = 589
+  case javaMultipleFiles // = 590
+  case javaOuterClassname // = 591
+  case javaPackage // = 592
+  case javaStringCheckUtf8 // = 593
+  case jsondecoder // = 594
+  case jsondecoding // = 595
+  case jsondecodingError // = 596
+  case jsondecodingOptions // = 597
+  case jsonEncoder // = 598
+  case jsonencoding // = 599
+  case jsonencodingError // = 600
+  case jsonencodingOptions // = 601
+  case jsonencodingVisitor // = 602
+  case jsonFormat // = 603
+  case jsonmapEncodingVisitor // = 604
+  case jsonName // = 605
+  case jsonPath // = 606
+  case jsonPaths // = 607
+  case jsonscanner // = 608
+  case jsonString // = 609
+  case jsonText // = 610
+  case jsonUtf8Bytes // = 611
+  case jsonUtf8Data // = 612
+  case jstype // = 613
+  case k // = 614
+  case kChunkSize // = 615
+  case key // = 616
+  case keyField // = 617
+  case keyFieldOpt // = 618
+  case keysSeen // = 619
+  case keyType // = 620
+  case kind // = 621
+  case l // = 622
+  case label // = 623
+  case lazy // = 624
+  case leadingComments // = 625
+  case leadingDetachedComments // = 626
+  case leaves // = 627
+  case length // = 628
+  case lessThan // = 629
+  case `let` // = 630
+  case lhs // = 631
+  case line // = 632
+  case list // = 633
+  case listOfMessages // = 634
+  case listValue // = 635
+  case littleEndian // = 636
+  case load // = 637
+  case localHasher // = 638
+  case location // = 639
+  case m // = 640
+  case major // = 641
+  case makeAsyncIterator // = 642
+  case makeIterator // = 643
+  case malformedLength // = 644
+  case mapEntry // = 645
+  case mapKeyType // = 646
+  case mapToMessages // = 647
+  case mapValueType // = 648
+  case mapVisitor // = 649
+  case mask // = 650
+  case maximumEdition // = 651
+  case mdayStart // = 652
+  case merge // = 653
+  case mergeOptions // = 654
+  case message // = 655
+  case messageDepthLimit // = 656
+  case messageEncoding // = 657
+  case messageExtension // = 658
+  case messageFieldPresenceVisitor // = 659
+  case messageImplementationBase // = 660
+  case messageMergeDecoder // = 661
+  case messageMergeVisitor // = 662
+  case messageSet // = 663
+  case messageSetWireFormat // = 664
+  case messageSize // = 665
+  case messageType // = 666
+  case method // = 667
+  case methods // = 668
+  case min // = 669
+  case minimumEdition // = 670
+  case minor // = 671
+  case mixins // = 672
+  case modify // = 673
+  case month // = 674
+  case msgExtension // = 675
+  case multiple // = 676
+  case mutating // = 677
+  case n // = 678
+  case name // = 679
+  case nameDescription // = 680
+  case nameMap // = 681
+  case namePart // = 682
+  case names // = 683
+  case nanos // = 684
+  case negativeIntValue // = 685
+  case nestedOptions // = 686
+  case nestedType // = 687
+  case newExtensible // = 688
+  case newL // = 689
+  case newList // = 690
+  case newMessage // = 691
+  case newValue // = 692
+  case next // = 693
+  case nextByte // = 694
+  case nextFieldNumber // = 695
+  case nextInstruction // = 696
+  case nextInt32 // = 697
+  case nextNullTerminatedString // = 698
+  case nextNullTerminatedStringArray // = 699
+  case nextNumber // = 700
+  case nextUint64 // = 701
+  case nextVarInt // = 702
+  case `nil` // = 703
+  case nilLiteral // = 704
+  case noBytesAvailable // = 705
+  case nodeIndex // = 706
+  case nonEmptyCheckVisitor // = 707
+  case nonisolated // = 708
+  case noStandardDescriptorAccessor // = 709
+  case nullValue // = 710
+  case number // = 711
+  case numberValue // = 712
+  case objcClassPrefix // = 713
+  case of // = 714
+  case ok // = 715
   case oneOfKind // = 716
   case oneofDecl // = 717
   case oneofIndex // = 718
@@ -770,144 +770,144 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
   case padding // = 741
   case parent // = 742
   case parse // = 743
-  case partial // = 744
-  case path // = 745
-  case pathDecoder // = 746
-  case pathDecodingError // = 747
-  case paths // = 748
-  case pathVisitor // = 749
-  case payload // = 750
-  case payloadSize // = 751
-  case phpClassPrefix // = 752
-  case phpMetadataNamespace // = 753
-  case phpNamespace // = 754
-  case pos // = 755
-  case positiveIntValue // = 756
-  case prefix // = 757
-  case preserveProtoFieldNames // = 758
-  case preTraverse // = 759
-  case previousNumber // = 760
-  case prevWasDot // = 761
-  case printUnknownFields // = 762
-  case programBuffer // = 763
-  case programFormat // = 764
-  case proto2 // = 765
-  case proto3DefaultValue // = 766
-  case proto3Optional // = 767
-  case protobufExtensionFieldValues // = 768
-  case protobufFieldNumber // = 769
-  case protobufGeneratedIsEqualTo // = 770
-  case protobufNameMap // = 771
-  case protobufNewField // = 772
-  case protobufPackage // = 773
-  case protobufApiversion2 // = 774
-  case protobufApiversionCheck // = 775
-  case protobufBool // = 776
-  case protobufBytes // = 777
-  case protobufData // = 778
-  case protobufDouble // = 779
-  case protobufEnumMap // = 780
-  case protobufExtension // = 781
-  case protobufFixed32 // = 782
-  case protobufFixed64 // = 783
-  case protobufFloat // = 784
-  case protobufInt32 // = 785
-  case protobufInt64 // = 786
-  case protobufMap // = 787
-  case protobufMessageMap // = 788
-  case protobufSfixed32 // = 789
-  case protobufSfixed64 // = 790
-  case protobufSint32 // = 791
-  case protobufSint64 // = 792
-  case protobufString // = 793
-  case protobufUint32 // = 794
-  case protobufUint64 // = 795
-  case `protocol` // = 796
-  case protoFieldName // = 797
-  case protoLimitsFeature // = 798
-  case protoMessageName // = 799
-  case protoNameProviding // = 800
-  case protoPaths // = 801
-  case `public` // = 802
-  case publicDependency // = 803
-  case putBoolValue // = 804
-  case putBytesValue // = 805
-  case putDoubleValue // = 806
-  case putEnumValue // = 807
-  case putFixedUint32 // = 808
-  case putFixedUint64 // = 809
-  case putFloatValue // = 810
-  case putInt64 // = 811
-  case putStringValue // = 812
-  case putUint64 // = 813
-  case putUint64Hex // = 814
-  case putVarInt // = 815
-  case putZigZagVarInt // = 816
-  case pyGenericServices // = 817
-  case r // = 818
-  case rawChars // = 819
-  case rawRepresentable // = 820
-  case rawValue_ // = 821
-  case read4HexDigits // = 822
-  case readBytes // = 823
-  case reader // = 824
-  case rebuilt // = 825
-  case register // = 826
-  case remainingProgram // = 827
-  case removalError // = 828
-  case removingAllFieldsOf // = 829
-  case repeated // = 830
-  case repeatedEnumExtensionField // = 831
-  case repeatedExtensionField // = 832
-  case repeatedFieldEncoding // = 833
-  case repeatedGroupExtensionField // = 834
-  case repeatedMessageExtensionField // = 835
-  case repeating // = 836
-  case replaceMessageFields // = 837
-  case replaceRepeatedFields // = 838
-  case requestStreaming // = 839
-  case requestTypeURL // = 840
-  case requiredSize // = 841
-  case responseStreaming // = 842
-  case responseTypeURL // = 843
-  case result // = 844
-  case retention // = 845
-  case `rethrows` // = 846
-  case returnType // = 847
-  case revision // = 848
-  case rhs // = 849
-  case root // = 850
-  case rubyPackage // = 851
-  case s // = 852
-  case sawBackslash // = 853
-  case sawPercentEncoding // = 854
-  case sawSection4Characters // = 855
-  case sawSection5Characters // = 856
-  case scalar // = 857
-  case scan // = 858
-  case scanner // = 859
-  case seconds // = 860
-  case segmentStart // = 861
-  case self_ // = 862
-  case semantic // = 863
-  case sendable // = 864
-  case separator // = 865
-  case serialize // = 866
-  case serializedBytes // = 867
-  case serializedData // = 868
-  case serializedSize // = 869
-  case serverStreaming // = 870
-  case service // = 871
-  case set // = 872
-  case setExtensionValue // = 873
-  case shift // = 874
-  case simpleExtensionMap // = 875
-  case size // = 876
-  case sizer // = 877
-  case source // = 878
-  case sourceCodeInfo // = 879
-  case sourceContext // = 880
-  case sourceEncoding // = 881
+  case parser // = 744
+  case partial // = 745
+  case path // = 746
+  case pathDecoder // = 747
+  case pathDecodingError // = 748
+  case paths // = 749
+  case pathVisitor // = 750
+  case payload // = 751
+  case payloadSize // = 752
+  case phpClassPrefix // = 753
+  case phpMetadataNamespace // = 754
+  case phpNamespace // = 755
+  case pos // = 756
+  case positiveIntValue // = 757
+  case prefix // = 758
+  case preserveProtoFieldNames // = 759
+  case preTraverse // = 760
+  case previousNumber // = 761
+  case prevWasDot // = 762
+  case printUnknownFields // = 763
+  case programBuffer // = 764
+  case programFormat // = 765
+  case proto2 // = 766
+  case proto3DefaultValue // = 767
+  case proto3Optional // = 768
+  case protobufExtensionFieldValues // = 769
+  case protobufFieldNumber // = 770
+  case protobufGeneratedIsEqualTo // = 771
+  case protobufNameMap // = 772
+  case protobufNewField // = 773
+  case protobufPackage // = 774
+  case protobufApiversion2 // = 775
+  case protobufApiversionCheck // = 776
+  case protobufBool // = 777
+  case protobufBytes // = 778
+  case protobufData // = 779
+  case protobufDouble // = 780
+  case protobufEnumMap // = 781
+  case protobufExtension // = 782
+  case protobufFixed32 // = 783
+  case protobufFixed64 // = 784
+  case protobufFloat // = 785
+  case protobufInt32 // = 786
+  case protobufInt64 // = 787
+  case protobufMap // = 788
+  case protobufMessageMap // = 789
+  case protobufSfixed32 // = 790
+  case protobufSfixed64 // = 791
+  case protobufSint32 // = 792
+  case protobufSint64 // = 793
+  case protobufString // = 794
+  case protobufUint32 // = 795
+  case protobufUint64 // = 796
+  case `protocol` // = 797
+  case protoFieldName // = 798
+  case protoLimitsFeature // = 799
+  case protoMessageName // = 800
+  case protoNameProviding // = 801
+  case protoPaths // = 802
+  case `public` // = 803
+  case publicDependency // = 804
+  case putBoolValue // = 805
+  case putBytesValue // = 806
+  case putDoubleValue // = 807
+  case putEnumValue // = 808
+  case putFixedUint32 // = 809
+  case putFixedUint64 // = 810
+  case putFloatValue // = 811
+  case putInt64 // = 812
+  case putStringValue // = 813
+  case putUint64 // = 814
+  case putUint64Hex // = 815
+  case putVarInt // = 816
+  case putZigZagVarInt // = 817
+  case pyGenericServices // = 818
+  case r // = 819
+  case rawChars // = 820
+  case rawRepresentable // = 821
+  case rawValue_ // = 822
+  case read4HexDigits // = 823
+  case readBytes // = 824
+  case reader // = 825
+  case rebuilt // = 826
+  case register // = 827
+  case remainingProgram // = 828
+  case removalError // = 829
+  case removingAllFieldsOf // = 830
+  case repeated // = 831
+  case repeatedEnumExtensionField // = 832
+  case repeatedExtensionField // = 833
+  case repeatedFieldEncoding // = 834
+  case repeatedGroupExtensionField // = 835
+  case repeatedMessageExtensionField // = 836
+  case repeating // = 837
+  case replaceMessageFields // = 838
+  case replaceRepeatedFields // = 839
+  case requestStreaming // = 840
+  case requestTypeURL // = 841
+  case requiredSize // = 842
+  case responseStreaming // = 843
+  case responseTypeURL // = 844
+  case result // = 845
+  case retention // = 846
+  case `rethrows` // = 847
+  case returnType // = 848
+  case revision // = 849
+  case rhs // = 850
+  case root // = 851
+  case rubyPackage // = 852
+  case s // = 853
+  case sawBackslash // = 854
+  case sawPercentEncoding // = 855
+  case sawSection4Characters // = 856
+  case sawSection5Characters // = 857
+  case scalar // = 858
+  case scan // = 859
+  case scanner // = 860
+  case seconds // = 861
+  case segmentStart // = 862
+  case self_ // = 863
+  case semantic // = 864
+  case sendable // = 865
+  case separator // = 866
+  case serialize // = 867
+  case serializedBytes // = 868
+  case serializedData // = 869
+  case serializedSize // = 870
+  case serverStreaming // = 871
+  case service // = 872
+  case set // = 873
+  case setExtensionValue // = 874
+  case shift // = 875
+  case simpleExtensionMap // = 876
+  case size // = 877
+  case sizer // = 878
+  case source // = 879
+  case sourceCodeInfo // = 880
+  case sourceContext // = 881
   case sourceFile // = 882
   case sourceLocation // = 883
   case span // = 884
@@ -994,117 +994,116 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
   case unicode // = 965
   case unicodeScalarLiteral // = 966
   case unicodeScalarLiteralType // = 967
-  case unicodeScalars // = 968
-  case unicodeScalarView // = 969
-  case uninterpretedOption // = 970
-  case union // = 971
-  case uniqueStorage // = 972
-  case unknown // = 973
-  case unknownFields // = 974
-  case unknownStorage // = 975
-  case unpackOptions // = 976
-  case unpackTo // = 977
-  case unsafeBufferPointer // = 978
-  case unsafeMutablePointer // = 979
-  case unsafeMutableRawBufferPointer // = 980
-  case unsafeRawBufferPointer // = 981
-  case unsafeRawPointer // = 982
-  case unverifiedLazy // = 983
-  case updatedOptions // = 984
-  case uppercasedAssumingAscii // = 985
-  case url // = 986
-  case useDeterministicOrdering // = 987
-  case utf8 // = 988
-  case utf8Ptr // = 989
-  case utf8ToDouble // = 990
-  case utf8Validation // = 991
-  case utf8View // = 992
-  case v // = 993
-  case value // = 994
-  case valueField // = 995
-  case values // = 996
-  case valueType // = 997
-  case `var` // = 998
-  case verification // = 999
-  case verificationState // = 1000
-  case version // = 1001
-  case versionString // = 1002
-  case visibility // = 1003
-  case visibilityFeature // = 1004
-  case visitExtensionFields // = 1005
-  case visitExtensionFieldsAsMessageSet // = 1006
-  case visitMapField // = 1007
-  case visitor // = 1008
-  case visitPacked // = 1009
-  case visitPackedBoolField // = 1010
-  case visitPackedDoubleField // = 1011
-  case visitPackedEnumField // = 1012
-  case visitPackedFixed32Field // = 1013
-  case visitPackedFixed64Field // = 1014
-  case visitPackedFloatField // = 1015
-  case visitPackedInt32Field // = 1016
-  case visitPackedInt64Field // = 1017
-  case visitPackedSfixed32Field // = 1018
-  case visitPackedSfixed64Field // = 1019
-  case visitPackedSint32Field // = 1020
-  case visitPackedSint64Field // = 1021
-  case visitPackedUint32Field // = 1022
-  case visitPackedUint64Field // = 1023
-  case visitRepeated // = 1024
-  case visitRepeatedBoolField // = 1025
-  case visitRepeatedBytesField // = 1026
-  case visitRepeatedDoubleField // = 1027
-  case visitRepeatedEnumField // = 1028
-  case visitRepeatedFixed32Field // = 1029
-  case visitRepeatedFixed64Field // = 1030
-  case visitRepeatedFloatField // = 1031
-  case visitRepeatedGroupField // = 1032
-  case visitRepeatedInt32Field // = 1033
-  case visitRepeatedInt64Field // = 1034
-  case visitRepeatedMessageField // = 1035
-  case visitRepeatedSfixed32Field // = 1036
-  case visitRepeatedSfixed64Field // = 1037
-  case visitRepeatedSint32Field // = 1038
-  case visitRepeatedSint64Field // = 1039
-  case visitRepeatedStringField // = 1040
-  case visitRepeatedUint32Field // = 1041
-  case visitRepeatedUint64Field // = 1042
-  case visitSingular // = 1043
-  case visitSingularBoolField // = 1044
-  case visitSingularBytesField // = 1045
-  case visitSingularDoubleField // = 1046
-  case visitSingularEnumField // = 1047
-  case visitSingularFixed32Field // = 1048
-  case visitSingularFixed64Field // = 1049
-  case visitSingularFloatField // = 1050
-  case visitSingularGroupField // = 1051
-  case visitSingularInt32Field // = 1052
-  case visitSingularInt64Field // = 1053
-  case visitSingularMessageField // = 1054
-  case visitSingularSfixed32Field // = 1055
-  case visitSingularSfixed64Field // = 1056
-  case visitSingularSint32Field // = 1057
-  case visitSingularSint64Field // = 1058
-  case visitSingularStringField // = 1059
-  case visitSingularUint32Field // = 1060
-  case visitSingularUint64Field // = 1061
-  case visitUnknown // = 1062
-  case void // = 1063
-  case wasDecoded // = 1064
-  case weak // = 1065
-  case weakDependency // = 1066
-  case `where` // = 1067
-  case wireFormat // = 1068
-  case with // = 1069
-  case withUnsafeBytes // = 1070
-  case withUnsafeMutableBytes // = 1071
-  case work // = 1072
-  case workingCopy // = 1073
-  case wrapped // = 1074
-  case wrappedType // = 1075
-  case wrappedValue // = 1076
-  case written // = 1077
-  case yday // = 1078
+  case unicodeScalarView // = 968
+  case uninterpretedOption // = 969
+  case union // = 970
+  case uniqueStorage // = 971
+  case unknown // = 972
+  case unknownFields // = 973
+  case unknownStorage // = 974
+  case unpackOptions // = 975
+  case unpackTo // = 976
+  case unsafeBufferPointer // = 977
+  case unsafeMutablePointer // = 978
+  case unsafeMutableRawBufferPointer // = 979
+  case unsafeRawBufferPointer // = 980
+  case unsafeRawPointer // = 981
+  case unverifiedLazy // = 982
+  case updatedOptions // = 983
+  case uppercasedAssumingAscii // = 984
+  case url // = 985
+  case useDeterministicOrdering // = 986
+  case utf8 // = 987
+  case utf8Ptr // = 988
+  case utf8ToDouble // = 989
+  case utf8Validation // = 990
+  case utf8View // = 991
+  case v // = 992
+  case value // = 993
+  case valueField // = 994
+  case values // = 995
+  case valueType // = 996
+  case `var` // = 997
+  case verification // = 998
+  case verificationState // = 999
+  case version // = 1000
+  case versionString // = 1001
+  case visibility // = 1002
+  case visibilityFeature // = 1003
+  case visitExtensionFields // = 1004
+  case visitExtensionFieldsAsMessageSet // = 1005
+  case visitMapField // = 1006
+  case visitor // = 1007
+  case visitPacked // = 1008
+  case visitPackedBoolField // = 1009
+  case visitPackedDoubleField // = 1010
+  case visitPackedEnumField // = 1011
+  case visitPackedFixed32Field // = 1012
+  case visitPackedFixed64Field // = 1013
+  case visitPackedFloatField // = 1014
+  case visitPackedInt32Field // = 1015
+  case visitPackedInt64Field // = 1016
+  case visitPackedSfixed32Field // = 1017
+  case visitPackedSfixed64Field // = 1018
+  case visitPackedSint32Field // = 1019
+  case visitPackedSint64Field // = 1020
+  case visitPackedUint32Field // = 1021
+  case visitPackedUint64Field // = 1022
+  case visitRepeated // = 1023
+  case visitRepeatedBoolField // = 1024
+  case visitRepeatedBytesField // = 1025
+  case visitRepeatedDoubleField // = 1026
+  case visitRepeatedEnumField // = 1027
+  case visitRepeatedFixed32Field // = 1028
+  case visitRepeatedFixed64Field // = 1029
+  case visitRepeatedFloatField // = 1030
+  case visitRepeatedGroupField // = 1031
+  case visitRepeatedInt32Field // = 1032
+  case visitRepeatedInt64Field // = 1033
+  case visitRepeatedMessageField // = 1034
+  case visitRepeatedSfixed32Field // = 1035
+  case visitRepeatedSfixed64Field // = 1036
+  case visitRepeatedSint32Field // = 1037
+  case visitRepeatedSint64Field // = 1038
+  case visitRepeatedStringField // = 1039
+  case visitRepeatedUint32Field // = 1040
+  case visitRepeatedUint64Field // = 1041
+  case visitSingular // = 1042
+  case visitSingularBoolField // = 1043
+  case visitSingularBytesField // = 1044
+  case visitSingularDoubleField // = 1045
+  case visitSingularEnumField // = 1046
+  case visitSingularFixed32Field // = 1047
+  case visitSingularFixed64Field // = 1048
+  case visitSingularFloatField // = 1049
+  case visitSingularGroupField // = 1050
+  case visitSingularInt32Field // = 1051
+  case visitSingularInt64Field // = 1052
+  case visitSingularMessageField // = 1053
+  case visitSingularSfixed32Field // = 1054
+  case visitSingularSfixed64Field // = 1055
+  case visitSingularSint32Field // = 1056
+  case visitSingularSint64Field // = 1057
+  case visitSingularStringField // = 1058
+  case visitSingularUint32Field // = 1059
+  case visitSingularUint64Field // = 1060
+  case visitUnknown // = 1061
+  case void // = 1062
+  case wasDecoded // = 1063
+  case weak // = 1064
+  case weakDependency // = 1065
+  case `where` // = 1066
+  case wireFormat // = 1067
+  case with // = 1068
+  case withUnsafeBytes // = 1069
+  case withUnsafeMutableBytes // = 1070
+  case work // = 1071
+  case workingCopy // = 1072
+  case wrapped // = 1073
+  case wrappedType // = 1074
+  case wrappedValue // = 1075
+  case written // = 1076
+  case yday // = 1077
   case UNRECOGNIZED(Int)
 
   init() {
@@ -1297,538 +1296,538 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     case 181: self = .clientStreaming
     case 182: self = .code
     case 183: self = .codePoint
-    case 184: self = .codeUnits
-    case 185: self = .collection
-    case 186: self = .collector
-    case 187: self = .comma
-    case 188: self = .complexName
-    case 189: self = .consumedBytes
-    case 190: self = .contains
-    case 191: self = .contentsOf
-    case 192: self = .contiguousBytes
-    case 193: self = .copy
-    case 194: self = .count
-    case 195: self = .countVarintsInBuffer
-    case 196: self = .csharpNamespace
-    case 197: self = .ctype
-    case 198: self = .customCodable
-    case 199: self = .customDebugStringConvertible
-    case 200: self = .customStringConvertible
-    case 201: self = .d
-    case 202: self = .data
-    case 203: self = .dataResult
-    case 204: self = .date
-    case 205: self = .daySec
-    case 206: self = .daysSinceEpoch
-    case 207: self = .debugDescription_
-    case 208: self = .debugRedact
-    case 209: self = .declaration
-    case 210: self = .decoded
-    case 211: self = .decodedFromJsonnull
-    case 212: self = .decodeExtensionField
-    case 213: self = .decodeExtensionFieldsAsMessageSet
-    case 214: self = .decodeJson
-    case 215: self = .decodeMapField
-    case 216: self = .decodeMessage
-    case 217: self = .decoder
-    case 218: self = .decodeRepeated
-    case 219: self = .decodeRepeatedBoolField
-    case 220: self = .decodeRepeatedBytesField
-    case 221: self = .decodeRepeatedDoubleField
-    case 222: self = .decodeRepeatedEnumField
-    case 223: self = .decodeRepeatedFixed32Field
-    case 224: self = .decodeRepeatedFixed64Field
-    case 225: self = .decodeRepeatedFloatField
-    case 226: self = .decodeRepeatedGroupField
-    case 227: self = .decodeRepeatedInt32Field
-    case 228: self = .decodeRepeatedInt64Field
-    case 229: self = .decodeRepeatedMessageField
-    case 230: self = .decodeRepeatedSfixed32Field
-    case 231: self = .decodeRepeatedSfixed64Field
-    case 232: self = .decodeRepeatedSint32Field
-    case 233: self = .decodeRepeatedSint64Field
-    case 234: self = .decodeRepeatedStringField
-    case 235: self = .decodeRepeatedUint32Field
-    case 236: self = .decodeRepeatedUint64Field
-    case 237: self = .decodeSingular
-    case 238: self = .decodeSingularBoolField
-    case 239: self = .decodeSingularBytesField
-    case 240: self = .decodeSingularDoubleField
-    case 241: self = .decodeSingularEnumField
-    case 242: self = .decodeSingularFixed32Field
-    case 243: self = .decodeSingularFixed64Field
-    case 244: self = .decodeSingularFloatField
-    case 245: self = .decodeSingularGroupField
-    case 246: self = .decodeSingularInt32Field
-    case 247: self = .decodeSingularInt64Field
-    case 248: self = .decodeSingularMessageField
-    case 249: self = .decodeSingularSfixed32Field
-    case 250: self = .decodeSingularSfixed64Field
-    case 251: self = .decodeSingularSint32Field
-    case 252: self = .decodeSingularSint64Field
-    case 253: self = .decodeSingularStringField
-    case 254: self = .decodeSingularUint32Field
-    case 255: self = .decodeSingularUint64Field
-    case 256: self = .decodeTextFormat
-    case 257: self = .defaultAnyTypeUrlprefix
-    case 258: self = .defaults
-    case 259: self = .defaultSymbolVisibility
-    case 260: self = .defaultValue
-    case 261: self = .dependency
-    case 262: self = .deprecated
-    case 263: self = .deprecatedLegacyJsonFieldConflicts
-    case 264: self = .deprecationWarning
-    case 265: self = .description_
-    case 266: self = .dict
-    case 267: self = .dictionary
-    case 268: self = .dictionaryLiteral
-    case 269: self = .digit
-    case 270: self = .digit0
-    case 271: self = .digit1
-    case 272: self = .digitCount
-    case 273: self = .digits
-    case 274: self = .digitValue
-    case 275: self = .discardableResult
-    case 276: self = .discardUnknownFields
-    case 277: self = .double
-    case 278: self = .doubleValue
-    case 279: self = .dst
-    case 280: self = .dstAny
-    case 281: self = .dstExt
-    case 282: self = .dstField
-    case 283: self = .duplicateAnyTypeURL
-    case 284: self = .duplicateField
-    case 285: self = .duplicateSingularField
-    case 286: self = .duration
-    case 287: self = .e
-    case 288: self = .edition
-    case 289: self = .editionDefault
-    case 290: self = .editionDefaults
-    case 291: self = .editionDeprecated
-    case 292: self = .editionIntroduced
-    case 293: self = .editionRemoved
-    case 294: self = .element
-    case 295: self = .elements
-    case 296: self = .else
-    case 297: self = .emitExtensionFieldName
-    case 298: self = .emitFieldName
-    case 299: self = .emitFieldNumber
-    case 300: self = .emptyAnyTypeURL
-    case 301: self = .emptyData
-    case 302: self = .encodeAsBytes
-    case 303: self = .encoded
-    case 304: self = .encodedJsonstring
-    case 305: self = .encodedSize
-    case 306: self = .encodeField
-    case 307: self = .encoder
-    case 308: self = .end
-    case 309: self = .endArray
-    case 310: self = .endMessageField
-    case 311: self = .endObject
-    case 312: self = .endRegularField
-    case 313: self = .enforceNamingStyle
-    case 314: self = .enforceProtoLimits
-    case 315: self = .enum
-    case 316: self = .enumReservedRange
-    case 317: self = .enumType
-    case 318: self = .enumvalue
-    case 319: self = .equatable
-    case 320: self = .error
-    case 321: self = .excludingFieldNumber
-    case 322: self = .execute
-    case 323: self = .expressibleByArrayLiteral
-    case 324: self = .expressibleByDictionaryLiteral
-    case 325: self = .ext
-    case 326: self = .extDecoder
-    case 327: self = .extendedGraphemeClusterLiteral
-    case 328: self = .extendedGraphemeClusterLiteralType
-    case 329: self = .extendee
-    case 330: self = .extensibleMessage
-    case 331: self = .extension
-    case 332: self = .extensionField
-    case 333: self = .extensionFieldNumber
-    case 334: self = .extensionFieldValueSet
-    case 335: self = .extensionMap
-    case 336: self = .extensionRange
-    case 337: self = .extensions
-    case 338: self = .extras
-    case 339: self = .f
-    case 340: self = .false
-    case 341: self = .features
-    case 342: self = .featureSetEditionDefault
-    case 343: self = .featureSupport
-    case 344: self = .field
-    case 345: self = .fieldData
-    case 346: self = .fieldMaskError
-    case 347: self = .fieldName
-    case 348: self = .fieldNameCount
-    case 349: self = .fieldNum
-    case 350: self = .fieldNumber
-    case 351: self = .fieldNumberForProto
-    case 352: self = .fieldPresence
-    case 353: self = .fields
-    case 354: self = .fieldSize
-    case 355: self = .fieldTag
-    case 356: self = .fieldType
-    case 357: self = .file
-    case 358: self = .fileName
-    case 359: self = .filter
-    case 360: self = .final
-    case 361: self = .finiteOnly
-    case 362: self = .first
-    case 363: self = .firstItem
-    case 364: self = .fixedFeatures
-    case 365: self = .float
-    case 366: self = .floatLiteral
-    case 367: self = .floatLiteralType
-    case 368: self = .for
-    case 369: self = .forMessageName
-    case 370: self = .formUnion
-    case 371: self = .forReadingFrom
-    case 372: self = .forTypeURL
-    case 373: self = .forwardParser
-    case 374: self = .forWritingInto
-    case 375: self = .fractionalDigits
-    case 376: self = .from
-    case 377: self = .fromAscii2
-    case 378: self = .fromAscii4
-    case 379: self = .fromByteOffset
-    case 380: self = .fromHexDigit
-    case 381: self = .fullName
-    case 382: self = .func
-    case 383: self = .function
-    case 384: self = .g
-    case 385: self = .get
-    case 386: self = .getExtensionValue
-    case 387: self = .googleProtobufAny
-    case 388: self = .googleProtobufApi
-    case 389: self = .googleProtobufBoolValue
-    case 390: self = .googleProtobufBytesValue
-    case 391: self = .googleProtobufDescriptorProto
-    case 392: self = .googleProtobufDoubleValue
-    case 393: self = .googleProtobufDuration
-    case 394: self = .googleProtobufEdition
-    case 395: self = .googleProtobufEmpty
-    case 396: self = .googleProtobufEnum
-    case 397: self = .googleProtobufEnumDescriptorProto
-    case 398: self = .googleProtobufEnumOptions
-    case 399: self = .googleProtobufEnumValue
-    case 400: self = .googleProtobufEnumValueDescriptorProto
-    case 401: self = .googleProtobufEnumValueOptions
-    case 402: self = .googleProtobufExtensionRangeOptions
-    case 403: self = .googleProtobufFeatureSet
-    case 404: self = .googleProtobufFeatureSetDefaults
-    case 405: self = .googleProtobufField
-    case 406: self = .googleProtobufFieldDescriptorProto
-    case 407: self = .googleProtobufFieldMask
-    case 408: self = .googleProtobufFieldOptions
-    case 409: self = .googleProtobufFileDescriptorProto
-    case 410: self = .googleProtobufFileDescriptorSet
-    case 411: self = .googleProtobufFileOptions
-    case 412: self = .googleProtobufFloatValue
-    case 413: self = .googleProtobufGeneratedCodeInfo
-    case 414: self = .googleProtobufInt32Value
-    case 415: self = .googleProtobufInt64Value
-    case 416: self = .googleProtobufListValue
-    case 417: self = .googleProtobufMessageOptions
-    case 418: self = .googleProtobufMethod
-    case 419: self = .googleProtobufMethodDescriptorProto
-    case 420: self = .googleProtobufMethodOptions
-    case 421: self = .googleProtobufMixin
-    case 422: self = .googleProtobufNullValue
-    case 423: self = .googleProtobufOneofDescriptorProto
-    case 424: self = .googleProtobufOneofOptions
-    case 425: self = .googleProtobufOption
-    case 426: self = .googleProtobufServiceDescriptorProto
-    case 427: self = .googleProtobufServiceOptions
-    case 428: self = .googleProtobufSourceCodeInfo
-    case 429: self = .googleProtobufSourceContext
-    case 430: self = .googleProtobufStringValue
-    case 431: self = .googleProtobufStruct
-    case 432: self = .googleProtobufSymbolVisibility
-    case 433: self = .googleProtobufSyntax
-    case 434: self = .googleProtobufTimestamp
-    case 435: self = .googleProtobufType
-    case 436: self = .googleProtobufUint32Value
-    case 437: self = .googleProtobufUint64Value
-    case 438: self = .googleProtobufUninterpretedOption
-    case 439: self = .googleProtobufValue
-    case 440: self = .goPackage
-    case 441: self = .gotData
-    case 442: self = .group
-    case 443: self = .groupFieldNumberStack
-    case 444: self = .groupSize
-    case 445: self = .guard
-    case 446: self = .hadOneofValue
-    case 447: self = .handleConflictingOneOf
-    case 448: self = .handleInstruction
-    case 449: self = .hasAggregateValue
-    case 450: self = .hasAllowAlias
-    case 451: self = .hasBegin
-    case 452: self = .hasCcEnableArenas
-    case 453: self = .hasCcGenericServices
-    case 454: self = .hasClientStreaming
-    case 455: self = .hasCsharpNamespace
-    case 456: self = .hasCtype
-    case 457: self = .hasData
-    case 458: self = .hasDebugRedact
-    case 459: self = .hasDefaultSymbolVisibility
-    case 460: self = .hasDefaultValue
-    case 461: self = .hasDeprecated
-    case 462: self = .hasDeprecatedLegacyJsonFieldConflicts
-    case 463: self = .hasDeprecationWarning
-    case 464: self = .hasDoubleValue
-    case 465: self = .hasEdition
-    case 466: self = .hasEditionDeprecated
-    case 467: self = .hasEditionIntroduced
-    case 468: self = .hasEditionRemoved
-    case 469: self = .hasEnd
-    case 470: self = .hasEnforceNamingStyle
-    case 471: self = .hasEnforceProtoLimits
-    case 472: self = .hasEnumType
-    case 473: self = .hasExplicitDelta
-    case 474: self = .hasExtendee
-    case 475: self = .hasExtensionValue
-    case 476: self = .hasFeatures
-    case 477: self = .hasFeatureSupport
-    case 478: self = .hasFieldPresence
-    case 479: self = .hasFixedFeatures
-    case 480: self = .hasFullName
-    case 481: self = .hasGoPackage
-    case 482: self = .hash
-    case 483: self = .hashable
-    case 484: self = .hasher
-    case 485: self = .hashVisitor
-    case 486: self = .hasIdempotencyLevel
-    case 487: self = .hasIdentifierValue
-    case 488: self = .hasInputType
-    case 489: self = .hasIsExtension
-    case 490: self = .hasJavaGenerateEqualsAndHash
-    case 491: self = .hasJavaGenericServices
-    case 492: self = .hasJavaMultipleFiles
-    case 493: self = .hasJavaOuterClassname
-    case 494: self = .hasJavaPackage
-    case 495: self = .hasJavaStringCheckUtf8
-    case 496: self = .hasJsonFormat
-    case 497: self = .hasJsonName
-    case 498: self = .hasJstype
-    case 499: self = .hasLabel
-    case 500: self = .hasLazy
-    case 501: self = .hasLeadingComments
-    case 502: self = .hasMapEntry
-    case 503: self = .hasMaximumEdition
-    case 504: self = .hasMessageEncoding
-    case 505: self = .hasMessageSetWireFormat
-    case 506: self = .hasMinimumEdition
-    case 507: self = .hasName
-    case 508: self = .hasNamePart
-    case 509: self = .hasNegativeIntValue
-    case 510: self = .hasNoStandardDescriptorAccessor
-    case 511: self = .hasNumber
-    case 512: self = .hasObjcClassPrefix
-    case 513: self = .hasOneofIndex
-    case 514: self = .hasOptimizeFor
-    case 515: self = .hasOptions
-    case 516: self = .hasOutputType
-    case 517: self = .hasOverridableFeatures
-    case 518: self = .hasPackage
-    case 519: self = .hasPacked
-    case 520: self = .hasPhpClassPrefix
-    case 521: self = .hasPhpMetadataNamespace
-    case 522: self = .hasPhpNamespace
-    case 523: self = .hasPositiveIntValue
-    case 524: self = .hasProto3Optional
-    case 525: self = .hasPyGenericServices
-    case 526: self = .hasRemovalError
-    case 527: self = .hasRepeated
-    case 528: self = .hasRepeatedFieldEncoding
-    case 529: self = .hasReserved
-    case 530: self = .hasRetention
-    case 531: self = .hasRubyPackage
-    case 532: self = .hasSemantic
-    case 533: self = .hasServerStreaming
-    case 534: self = .hasSourceCodeInfo
-    case 535: self = .hasSourceContext
-    case 536: self = .hasSourceFile
-    case 537: self = .hasStart
-    case 538: self = .hasStringValue
-    case 539: self = .hasSwiftPrefix
-    case 540: self = .hasSyntax
-    case 541: self = .hasTrailingComments
-    case 542: self = .hasType
-    case 543: self = .hasTypeName
-    case 544: self = .hasUnverifiedLazy
-    case 545: self = .hasUtf8Validation
-    case 546: self = .hasValue
-    case 547: self = .hasVerification
-    case 548: self = .hasVisibility
-    case 549: self = .hasWeak
-    case 550: self = .hour
-    case 551: self = .i
-    case 552: self = .idempotencyLevel
-    case 553: self = .identifierValue
-    case 554: self = .if
-    case 555: self = .ignoreUnknownExtensionFields
-    case 556: self = .ignoreUnknownFields
-    case 557: self = .index
-    case 558: self = .init_
-    case 559: self = .inout
-    case 560: self = .inputType
-    case 561: self = .insert
-    case 562: self = .instruction
-    case 563: self = .int
-    case 564: self = .int32
-    case 565: self = .int64
-    case 566: self = .int8
-    case 567: self = .integerLiteral
-    case 568: self = .integerLiteralType
-    case 569: self = .intern
-    case 570: self = .internal
-    case 571: self = .internalState
-    case 572: self = .intersect
-    case 573: self = .into
-    case 574: self = .ints
-    case 575: self = .invalidAnyTypeURL
-    case 576: self = .isA
-    case 577: self = .isEqual
-    case 578: self = .isEqualTo
-    case 579: self = .isExtension
-    case 580: self = .isHexDigit
-    case 581: self = .isInitialized
-    case 582: self = .isNegative
-    case 583: self = .isPathValid
-    case 584: self = .isReserved
-    case 585: self = .isValid
-    case 586: self = .isValidHexDigit
-    case 587: self = .itemTagsEncodedSize
-    case 588: self = .iterator
-    case 589: self = .javaGenerateEqualsAndHash
-    case 590: self = .javaGenericServices
-    case 591: self = .javaMultipleFiles
-    case 592: self = .javaOuterClassname
-    case 593: self = .javaPackage
-    case 594: self = .javaStringCheckUtf8
-    case 595: self = .jsondecoder
-    case 596: self = .jsondecoding
-    case 597: self = .jsondecodingError
-    case 598: self = .jsondecodingOptions
-    case 599: self = .jsonEncoder
-    case 600: self = .jsonencoding
-    case 601: self = .jsonencodingError
-    case 602: self = .jsonencodingOptions
-    case 603: self = .jsonencodingVisitor
-    case 604: self = .jsonFormat
-    case 605: self = .jsonmapEncodingVisitor
-    case 606: self = .jsonName
-    case 607: self = .jsonPath
-    case 608: self = .jsonPaths
-    case 609: self = .jsonscanner
-    case 610: self = .jsonString
-    case 611: self = .jsonText
-    case 612: self = .jsonUtf8Bytes
-    case 613: self = .jsonUtf8Data
-    case 614: self = .jstype
-    case 615: self = .k
-    case 616: self = .kChunkSize
-    case 617: self = .key
-    case 618: self = .keyField
-    case 619: self = .keyFieldOpt
-    case 620: self = .keysSeen
-    case 621: self = .keyType
-    case 622: self = .kind
-    case 623: self = .l
-    case 624: self = .label
-    case 625: self = .lazy
-    case 626: self = .leadingComments
-    case 627: self = .leadingDetachedComments
-    case 628: self = .leaves
-    case 629: self = .length
-    case 630: self = .lessThan
-    case 631: self = .let
-    case 632: self = .lhs
-    case 633: self = .line
-    case 634: self = .list
-    case 635: self = .listOfMessages
-    case 636: self = .listValue
-    case 637: self = .littleEndian
-    case 638: self = .load
-    case 639: self = .localHasher
-    case 640: self = .location
-    case 641: self = .m
-    case 642: self = .major
-    case 643: self = .makeAsyncIterator
-    case 644: self = .makeIterator
-    case 645: self = .malformedLength
-    case 646: self = .mapEntry
-    case 647: self = .mapKeyType
-    case 648: self = .mapToMessages
-    case 649: self = .mapValueType
-    case 650: self = .mapVisitor
-    case 651: self = .mask
-    case 652: self = .maximumEdition
-    case 653: self = .mdayStart
-    case 654: self = .merge
-    case 655: self = .mergeOptions
-    case 656: self = .message
-    case 657: self = .messageDepthLimit
-    case 658: self = .messageEncoding
-    case 659: self = .messageExtension
-    case 660: self = .messageFieldPresenceVisitor
-    case 661: self = .messageImplementationBase
-    case 662: self = .messageMergeDecoder
-    case 663: self = .messageMergeVisitor
-    case 664: self = .messageSet
-    case 665: self = .messageSetWireFormat
-    case 666: self = .messageSize
-    case 667: self = .messageType
-    case 668: self = .method
-    case 669: self = .methods
-    case 670: self = .min
-    case 671: self = .minimumEdition
-    case 672: self = .minor
-    case 673: self = .mixins
-    case 674: self = .modify
-    case 675: self = .month
-    case 676: self = .msgExtension
-    case 677: self = .multiple
-    case 678: self = .mutating
-    case 679: self = .n
-    case 680: self = .name
-    case 681: self = .nameDescription
-    case 682: self = .nameMap
-    case 683: self = .namePart
-    case 684: self = .names
-    case 685: self = .nanos
-    case 686: self = .negativeIntValue
-    case 687: self = .nestedOptions
-    case 688: self = .nestedType
-    case 689: self = .newExtensible
-    case 690: self = .newL
-    case 691: self = .newList
-    case 692: self = .newMessage
-    case 693: self = .newValue
-    case 694: self = .next
-    case 695: self = .nextByte
-    case 696: self = .nextFieldNumber
-    case 697: self = .nextInstruction
-    case 698: self = .nextInt32
-    case 699: self = .nextNullTerminatedString
-    case 700: self = .nextNullTerminatedStringArray
-    case 701: self = .nextNumber
-    case 702: self = .nextUint64
-    case 703: self = .nextVarInt
-    case 704: self = .nil
-    case 705: self = .nilLiteral
-    case 706: self = .noBytesAvailable
-    case 707: self = .nodeIndex
-    case 708: self = .nonEmptyCheckVisitor
-    case 709: self = .nonisolated
-    case 710: self = .noStandardDescriptorAccessor
-    case 711: self = .nullValue
-    case 712: self = .number
-    case 713: self = .numberValue
-    case 714: self = .objcClassPrefix
-    case 715: self = .of
+    case 184: self = .collection
+    case 185: self = .collector
+    case 186: self = .comma
+    case 187: self = .complexName
+    case 188: self = .consumedBytes
+    case 189: self = .contains
+    case 190: self = .contentsOf
+    case 191: self = .contiguousBytes
+    case 192: self = .copy
+    case 193: self = .count
+    case 194: self = .countVarintsInBuffer
+    case 195: self = .csharpNamespace
+    case 196: self = .ctype
+    case 197: self = .customCodable
+    case 198: self = .customDebugStringConvertible
+    case 199: self = .customStringConvertible
+    case 200: self = .d
+    case 201: self = .data
+    case 202: self = .dataResult
+    case 203: self = .date
+    case 204: self = .daySec
+    case 205: self = .daysSinceEpoch
+    case 206: self = .debugDescription_
+    case 207: self = .debugRedact
+    case 208: self = .declaration
+    case 209: self = .decoded
+    case 210: self = .decodedFromJsonnull
+    case 211: self = .decodeExtensionField
+    case 212: self = .decodeExtensionFieldsAsMessageSet
+    case 213: self = .decodeJson
+    case 214: self = .decodeMapField
+    case 215: self = .decodeMessage
+    case 216: self = .decoder
+    case 217: self = .decodeRepeated
+    case 218: self = .decodeRepeatedBoolField
+    case 219: self = .decodeRepeatedBytesField
+    case 220: self = .decodeRepeatedDoubleField
+    case 221: self = .decodeRepeatedEnumField
+    case 222: self = .decodeRepeatedFixed32Field
+    case 223: self = .decodeRepeatedFixed64Field
+    case 224: self = .decodeRepeatedFloatField
+    case 225: self = .decodeRepeatedGroupField
+    case 226: self = .decodeRepeatedInt32Field
+    case 227: self = .decodeRepeatedInt64Field
+    case 228: self = .decodeRepeatedMessageField
+    case 229: self = .decodeRepeatedSfixed32Field
+    case 230: self = .decodeRepeatedSfixed64Field
+    case 231: self = .decodeRepeatedSint32Field
+    case 232: self = .decodeRepeatedSint64Field
+    case 233: self = .decodeRepeatedStringField
+    case 234: self = .decodeRepeatedUint32Field
+    case 235: self = .decodeRepeatedUint64Field
+    case 236: self = .decodeSingular
+    case 237: self = .decodeSingularBoolField
+    case 238: self = .decodeSingularBytesField
+    case 239: self = .decodeSingularDoubleField
+    case 240: self = .decodeSingularEnumField
+    case 241: self = .decodeSingularFixed32Field
+    case 242: self = .decodeSingularFixed64Field
+    case 243: self = .decodeSingularFloatField
+    case 244: self = .decodeSingularGroupField
+    case 245: self = .decodeSingularInt32Field
+    case 246: self = .decodeSingularInt64Field
+    case 247: self = .decodeSingularMessageField
+    case 248: self = .decodeSingularSfixed32Field
+    case 249: self = .decodeSingularSfixed64Field
+    case 250: self = .decodeSingularSint32Field
+    case 251: self = .decodeSingularSint64Field
+    case 252: self = .decodeSingularStringField
+    case 253: self = .decodeSingularUint32Field
+    case 254: self = .decodeSingularUint64Field
+    case 255: self = .decodeTextFormat
+    case 256: self = .defaultAnyTypeUrlprefix
+    case 257: self = .defaults
+    case 258: self = .defaultSymbolVisibility
+    case 259: self = .defaultValue
+    case 260: self = .dependency
+    case 261: self = .deprecated
+    case 262: self = .deprecatedLegacyJsonFieldConflicts
+    case 263: self = .deprecationWarning
+    case 264: self = .description_
+    case 265: self = .dict
+    case 266: self = .dictionary
+    case 267: self = .dictionaryLiteral
+    case 268: self = .digit
+    case 269: self = .digit0
+    case 270: self = .digit1
+    case 271: self = .digitCount
+    case 272: self = .digits
+    case 273: self = .digitValue
+    case 274: self = .discardableResult
+    case 275: self = .discardUnknownFields
+    case 276: self = .double
+    case 277: self = .doubleValue
+    case 278: self = .dst
+    case 279: self = .dstAny
+    case 280: self = .dstExt
+    case 281: self = .dstField
+    case 282: self = .duplicateAnyTypeURL
+    case 283: self = .duplicateField
+    case 284: self = .duplicateSingularField
+    case 285: self = .duration
+    case 286: self = .e
+    case 287: self = .edition
+    case 288: self = .editionDefault
+    case 289: self = .editionDefaults
+    case 290: self = .editionDeprecated
+    case 291: self = .editionIntroduced
+    case 292: self = .editionRemoved
+    case 293: self = .element
+    case 294: self = .elements
+    case 295: self = .else
+    case 296: self = .emitExtensionFieldName
+    case 297: self = .emitFieldName
+    case 298: self = .emitFieldNumber
+    case 299: self = .emptyAnyTypeURL
+    case 300: self = .emptyData
+    case 301: self = .encodeAsBytes
+    case 302: self = .encoded
+    case 303: self = .encodedJsonstring
+    case 304: self = .encodedSize
+    case 305: self = .encodeField
+    case 306: self = .encoder
+    case 307: self = .end
+    case 308: self = .endArray
+    case 309: self = .endMessageField
+    case 310: self = .endObject
+    case 311: self = .endRegularField
+    case 312: self = .enforceNamingStyle
+    case 313: self = .enforceProtoLimits
+    case 314: self = .enum
+    case 315: self = .enumReservedRange
+    case 316: self = .enumType
+    case 317: self = .enumvalue
+    case 318: self = .equatable
+    case 319: self = .error
+    case 320: self = .excludingFieldNumber
+    case 321: self = .execute
+    case 322: self = .expressibleByArrayLiteral
+    case 323: self = .expressibleByDictionaryLiteral
+    case 324: self = .ext
+    case 325: self = .extDecoder
+    case 326: self = .extendedGraphemeClusterLiteral
+    case 327: self = .extendedGraphemeClusterLiteralType
+    case 328: self = .extendee
+    case 329: self = .extensibleMessage
+    case 330: self = .extension
+    case 331: self = .extensionField
+    case 332: self = .extensionFieldNumber
+    case 333: self = .extensionFieldValueSet
+    case 334: self = .extensionMap
+    case 335: self = .extensionRange
+    case 336: self = .extensions
+    case 337: self = .extras
+    case 338: self = .f
+    case 339: self = .false
+    case 340: self = .features
+    case 341: self = .featureSetEditionDefault
+    case 342: self = .featureSupport
+    case 343: self = .field
+    case 344: self = .fieldData
+    case 345: self = .fieldMaskError
+    case 346: self = .fieldName
+    case 347: self = .fieldNameCount
+    case 348: self = .fieldNum
+    case 349: self = .fieldNumber
+    case 350: self = .fieldNumberForProto
+    case 351: self = .fieldPresence
+    case 352: self = .fields
+    case 353: self = .fieldSize
+    case 354: self = .fieldTag
+    case 355: self = .fieldType
+    case 356: self = .file
+    case 357: self = .fileName
+    case 358: self = .filter
+    case 359: self = .final
+    case 360: self = .finiteOnly
+    case 361: self = .first
+    case 362: self = .firstItem
+    case 363: self = .fixedFeatures
+    case 364: self = .float
+    case 365: self = .floatLiteral
+    case 366: self = .floatLiteralType
+    case 367: self = .for
+    case 368: self = .forMessageName
+    case 369: self = .formUnion
+    case 370: self = .forReadingFrom
+    case 371: self = .forTypeURL
+    case 372: self = .forwardParser
+    case 373: self = .forWritingInto
+    case 374: self = .fractionalDigits
+    case 375: self = .from
+    case 376: self = .fromAscii2
+    case 377: self = .fromAscii4
+    case 378: self = .fromByteOffset
+    case 379: self = .fromHexDigit
+    case 380: self = .fullName
+    case 381: self = .func
+    case 382: self = .function
+    case 383: self = .g
+    case 384: self = .get
+    case 385: self = .getExtensionValue
+    case 386: self = .googleProtobufAny
+    case 387: self = .googleProtobufApi
+    case 388: self = .googleProtobufBoolValue
+    case 389: self = .googleProtobufBytesValue
+    case 390: self = .googleProtobufDescriptorProto
+    case 391: self = .googleProtobufDoubleValue
+    case 392: self = .googleProtobufDuration
+    case 393: self = .googleProtobufEdition
+    case 394: self = .googleProtobufEmpty
+    case 395: self = .googleProtobufEnum
+    case 396: self = .googleProtobufEnumDescriptorProto
+    case 397: self = .googleProtobufEnumOptions
+    case 398: self = .googleProtobufEnumValue
+    case 399: self = .googleProtobufEnumValueDescriptorProto
+    case 400: self = .googleProtobufEnumValueOptions
+    case 401: self = .googleProtobufExtensionRangeOptions
+    case 402: self = .googleProtobufFeatureSet
+    case 403: self = .googleProtobufFeatureSetDefaults
+    case 404: self = .googleProtobufField
+    case 405: self = .googleProtobufFieldDescriptorProto
+    case 406: self = .googleProtobufFieldMask
+    case 407: self = .googleProtobufFieldOptions
+    case 408: self = .googleProtobufFileDescriptorProto
+    case 409: self = .googleProtobufFileDescriptorSet
+    case 410: self = .googleProtobufFileOptions
+    case 411: self = .googleProtobufFloatValue
+    case 412: self = .googleProtobufGeneratedCodeInfo
+    case 413: self = .googleProtobufInt32Value
+    case 414: self = .googleProtobufInt64Value
+    case 415: self = .googleProtobufListValue
+    case 416: self = .googleProtobufMessageOptions
+    case 417: self = .googleProtobufMethod
+    case 418: self = .googleProtobufMethodDescriptorProto
+    case 419: self = .googleProtobufMethodOptions
+    case 420: self = .googleProtobufMixin
+    case 421: self = .googleProtobufNullValue
+    case 422: self = .googleProtobufOneofDescriptorProto
+    case 423: self = .googleProtobufOneofOptions
+    case 424: self = .googleProtobufOption
+    case 425: self = .googleProtobufServiceDescriptorProto
+    case 426: self = .googleProtobufServiceOptions
+    case 427: self = .googleProtobufSourceCodeInfo
+    case 428: self = .googleProtobufSourceContext
+    case 429: self = .googleProtobufStringValue
+    case 430: self = .googleProtobufStruct
+    case 431: self = .googleProtobufSymbolVisibility
+    case 432: self = .googleProtobufSyntax
+    case 433: self = .googleProtobufTimestamp
+    case 434: self = .googleProtobufType
+    case 435: self = .googleProtobufUint32Value
+    case 436: self = .googleProtobufUint64Value
+    case 437: self = .googleProtobufUninterpretedOption
+    case 438: self = .googleProtobufValue
+    case 439: self = .goPackage
+    case 440: self = .gotData
+    case 441: self = .group
+    case 442: self = .groupFieldNumberStack
+    case 443: self = .groupSize
+    case 444: self = .guard
+    case 445: self = .hadOneofValue
+    case 446: self = .handleConflictingOneOf
+    case 447: self = .handleInstruction
+    case 448: self = .hasAggregateValue
+    case 449: self = .hasAllowAlias
+    case 450: self = .hasBegin
+    case 451: self = .hasCcEnableArenas
+    case 452: self = .hasCcGenericServices
+    case 453: self = .hasClientStreaming
+    case 454: self = .hasCsharpNamespace
+    case 455: self = .hasCtype
+    case 456: self = .hasData
+    case 457: self = .hasDebugRedact
+    case 458: self = .hasDefaultSymbolVisibility
+    case 459: self = .hasDefaultValue
+    case 460: self = .hasDeprecated
+    case 461: self = .hasDeprecatedLegacyJsonFieldConflicts
+    case 462: self = .hasDeprecationWarning
+    case 463: self = .hasDoubleValue
+    case 464: self = .hasEdition
+    case 465: self = .hasEditionDeprecated
+    case 466: self = .hasEditionIntroduced
+    case 467: self = .hasEditionRemoved
+    case 468: self = .hasEnd
+    case 469: self = .hasEnforceNamingStyle
+    case 470: self = .hasEnforceProtoLimits
+    case 471: self = .hasEnumType
+    case 472: self = .hasExplicitDelta
+    case 473: self = .hasExtendee
+    case 474: self = .hasExtensionValue
+    case 475: self = .hasFeatures
+    case 476: self = .hasFeatureSupport
+    case 477: self = .hasFieldPresence
+    case 478: self = .hasFixedFeatures
+    case 479: self = .hasFullName
+    case 480: self = .hasGoPackage
+    case 481: self = .hash
+    case 482: self = .hashable
+    case 483: self = .hasher
+    case 484: self = .hashVisitor
+    case 485: self = .hasIdempotencyLevel
+    case 486: self = .hasIdentifierValue
+    case 487: self = .hasInputType
+    case 488: self = .hasIsExtension
+    case 489: self = .hasJavaGenerateEqualsAndHash
+    case 490: self = .hasJavaGenericServices
+    case 491: self = .hasJavaMultipleFiles
+    case 492: self = .hasJavaOuterClassname
+    case 493: self = .hasJavaPackage
+    case 494: self = .hasJavaStringCheckUtf8
+    case 495: self = .hasJsonFormat
+    case 496: self = .hasJsonName
+    case 497: self = .hasJstype
+    case 498: self = .hasLabel
+    case 499: self = .hasLazy
+    case 500: self = .hasLeadingComments
+    case 501: self = .hasMapEntry
+    case 502: self = .hasMaximumEdition
+    case 503: self = .hasMessageEncoding
+    case 504: self = .hasMessageSetWireFormat
+    case 505: self = .hasMinimumEdition
+    case 506: self = .hasName
+    case 507: self = .hasNamePart
+    case 508: self = .hasNegativeIntValue
+    case 509: self = .hasNoStandardDescriptorAccessor
+    case 510: self = .hasNumber
+    case 511: self = .hasObjcClassPrefix
+    case 512: self = .hasOneofIndex
+    case 513: self = .hasOptimizeFor
+    case 514: self = .hasOptions
+    case 515: self = .hasOutputType
+    case 516: self = .hasOverridableFeatures
+    case 517: self = .hasPackage
+    case 518: self = .hasPacked
+    case 519: self = .hasPhpClassPrefix
+    case 520: self = .hasPhpMetadataNamespace
+    case 521: self = .hasPhpNamespace
+    case 522: self = .hasPositiveIntValue
+    case 523: self = .hasProto3Optional
+    case 524: self = .hasPyGenericServices
+    case 525: self = .hasRemovalError
+    case 526: self = .hasRepeated
+    case 527: self = .hasRepeatedFieldEncoding
+    case 528: self = .hasReserved
+    case 529: self = .hasRetention
+    case 530: self = .hasRubyPackage
+    case 531: self = .hasSemantic
+    case 532: self = .hasServerStreaming
+    case 533: self = .hasSourceCodeInfo
+    case 534: self = .hasSourceContext
+    case 535: self = .hasSourceFile
+    case 536: self = .hasStart
+    case 537: self = .hasStringValue
+    case 538: self = .hasSwiftPrefix
+    case 539: self = .hasSyntax
+    case 540: self = .hasTrailingComments
+    case 541: self = .hasType
+    case 542: self = .hasTypeName
+    case 543: self = .hasUnverifiedLazy
+    case 544: self = .hasUtf8Validation
+    case 545: self = .hasValue
+    case 546: self = .hasVerification
+    case 547: self = .hasVisibility
+    case 548: self = .hasWeak
+    case 549: self = .hour
+    case 550: self = .i
+    case 551: self = .idempotencyLevel
+    case 552: self = .identifierValue
+    case 553: self = .if
+    case 554: self = .ignoreUnknownExtensionFields
+    case 555: self = .ignoreUnknownFields
+    case 556: self = .index
+    case 557: self = .init_
+    case 558: self = .inout
+    case 559: self = .inputType
+    case 560: self = .insert
+    case 561: self = .instruction
+    case 562: self = .int
+    case 563: self = .int32
+    case 564: self = .int64
+    case 565: self = .int8
+    case 566: self = .integerLiteral
+    case 567: self = .integerLiteralType
+    case 568: self = .intern
+    case 569: self = .internal
+    case 570: self = .internalState
+    case 571: self = .intersect
+    case 572: self = .into
+    case 573: self = .ints
+    case 574: self = .invalidAnyTypeURL
+    case 575: self = .isA
+    case 576: self = .isEqual
+    case 577: self = .isEqualTo
+    case 578: self = .isExtension
+    case 579: self = .isHexDigit
+    case 580: self = .isInitialized
+    case 581: self = .isNegative
+    case 582: self = .isPathValid
+    case 583: self = .isReserved
+    case 584: self = .isValid
+    case 585: self = .isValidHexDigit
+    case 586: self = .itemTagsEncodedSize
+    case 587: self = .iterator
+    case 588: self = .javaGenerateEqualsAndHash
+    case 589: self = .javaGenericServices
+    case 590: self = .javaMultipleFiles
+    case 591: self = .javaOuterClassname
+    case 592: self = .javaPackage
+    case 593: self = .javaStringCheckUtf8
+    case 594: self = .jsondecoder
+    case 595: self = .jsondecoding
+    case 596: self = .jsondecodingError
+    case 597: self = .jsondecodingOptions
+    case 598: self = .jsonEncoder
+    case 599: self = .jsonencoding
+    case 600: self = .jsonencodingError
+    case 601: self = .jsonencodingOptions
+    case 602: self = .jsonencodingVisitor
+    case 603: self = .jsonFormat
+    case 604: self = .jsonmapEncodingVisitor
+    case 605: self = .jsonName
+    case 606: self = .jsonPath
+    case 607: self = .jsonPaths
+    case 608: self = .jsonscanner
+    case 609: self = .jsonString
+    case 610: self = .jsonText
+    case 611: self = .jsonUtf8Bytes
+    case 612: self = .jsonUtf8Data
+    case 613: self = .jstype
+    case 614: self = .k
+    case 615: self = .kChunkSize
+    case 616: self = .key
+    case 617: self = .keyField
+    case 618: self = .keyFieldOpt
+    case 619: self = .keysSeen
+    case 620: self = .keyType
+    case 621: self = .kind
+    case 622: self = .l
+    case 623: self = .label
+    case 624: self = .lazy
+    case 625: self = .leadingComments
+    case 626: self = .leadingDetachedComments
+    case 627: self = .leaves
+    case 628: self = .length
+    case 629: self = .lessThan
+    case 630: self = .let
+    case 631: self = .lhs
+    case 632: self = .line
+    case 633: self = .list
+    case 634: self = .listOfMessages
+    case 635: self = .listValue
+    case 636: self = .littleEndian
+    case 637: self = .load
+    case 638: self = .localHasher
+    case 639: self = .location
+    case 640: self = .m
+    case 641: self = .major
+    case 642: self = .makeAsyncIterator
+    case 643: self = .makeIterator
+    case 644: self = .malformedLength
+    case 645: self = .mapEntry
+    case 646: self = .mapKeyType
+    case 647: self = .mapToMessages
+    case 648: self = .mapValueType
+    case 649: self = .mapVisitor
+    case 650: self = .mask
+    case 651: self = .maximumEdition
+    case 652: self = .mdayStart
+    case 653: self = .merge
+    case 654: self = .mergeOptions
+    case 655: self = .message
+    case 656: self = .messageDepthLimit
+    case 657: self = .messageEncoding
+    case 658: self = .messageExtension
+    case 659: self = .messageFieldPresenceVisitor
+    case 660: self = .messageImplementationBase
+    case 661: self = .messageMergeDecoder
+    case 662: self = .messageMergeVisitor
+    case 663: self = .messageSet
+    case 664: self = .messageSetWireFormat
+    case 665: self = .messageSize
+    case 666: self = .messageType
+    case 667: self = .method
+    case 668: self = .methods
+    case 669: self = .min
+    case 670: self = .minimumEdition
+    case 671: self = .minor
+    case 672: self = .mixins
+    case 673: self = .modify
+    case 674: self = .month
+    case 675: self = .msgExtension
+    case 676: self = .multiple
+    case 677: self = .mutating
+    case 678: self = .n
+    case 679: self = .name
+    case 680: self = .nameDescription
+    case 681: self = .nameMap
+    case 682: self = .namePart
+    case 683: self = .names
+    case 684: self = .nanos
+    case 685: self = .negativeIntValue
+    case 686: self = .nestedOptions
+    case 687: self = .nestedType
+    case 688: self = .newExtensible
+    case 689: self = .newL
+    case 690: self = .newList
+    case 691: self = .newMessage
+    case 692: self = .newValue
+    case 693: self = .next
+    case 694: self = .nextByte
+    case 695: self = .nextFieldNumber
+    case 696: self = .nextInstruction
+    case 697: self = .nextInt32
+    case 698: self = .nextNullTerminatedString
+    case 699: self = .nextNullTerminatedStringArray
+    case 700: self = .nextNumber
+    case 701: self = .nextUint64
+    case 702: self = .nextVarInt
+    case 703: self = .nil
+    case 704: self = .nilLiteral
+    case 705: self = .noBytesAvailable
+    case 706: self = .nodeIndex
+    case 707: self = .nonEmptyCheckVisitor
+    case 708: self = .nonisolated
+    case 709: self = .noStandardDescriptorAccessor
+    case 710: self = .nullValue
+    case 711: self = .number
+    case 712: self = .numberValue
+    case 713: self = .objcClassPrefix
+    case 714: self = .of
+    case 715: self = .ok
     case 716: self = .oneOfKind
     case 717: self = .oneofDecl
     case 718: self = .oneofIndex
@@ -1857,144 +1856,144 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     case 741: self = .padding
     case 742: self = .parent
     case 743: self = .parse
-    case 744: self = .partial
-    case 745: self = .path
-    case 746: self = .pathDecoder
-    case 747: self = .pathDecodingError
-    case 748: self = .paths
-    case 749: self = .pathVisitor
-    case 750: self = .payload
-    case 751: self = .payloadSize
-    case 752: self = .phpClassPrefix
-    case 753: self = .phpMetadataNamespace
-    case 754: self = .phpNamespace
-    case 755: self = .pos
-    case 756: self = .positiveIntValue
-    case 757: self = .prefix
-    case 758: self = .preserveProtoFieldNames
-    case 759: self = .preTraverse
-    case 760: self = .previousNumber
-    case 761: self = .prevWasDot
-    case 762: self = .printUnknownFields
-    case 763: self = .programBuffer
-    case 764: self = .programFormat
-    case 765: self = .proto2
-    case 766: self = .proto3DefaultValue
-    case 767: self = .proto3Optional
-    case 768: self = .protobufExtensionFieldValues
-    case 769: self = .protobufFieldNumber
-    case 770: self = .protobufGeneratedIsEqualTo
-    case 771: self = .protobufNameMap
-    case 772: self = .protobufNewField
-    case 773: self = .protobufPackage
-    case 774: self = .protobufApiversion2
-    case 775: self = .protobufApiversionCheck
-    case 776: self = .protobufBool
-    case 777: self = .protobufBytes
-    case 778: self = .protobufData
-    case 779: self = .protobufDouble
-    case 780: self = .protobufEnumMap
-    case 781: self = .protobufExtension
-    case 782: self = .protobufFixed32
-    case 783: self = .protobufFixed64
-    case 784: self = .protobufFloat
-    case 785: self = .protobufInt32
-    case 786: self = .protobufInt64
-    case 787: self = .protobufMap
-    case 788: self = .protobufMessageMap
-    case 789: self = .protobufSfixed32
-    case 790: self = .protobufSfixed64
-    case 791: self = .protobufSint32
-    case 792: self = .protobufSint64
-    case 793: self = .protobufString
-    case 794: self = .protobufUint32
-    case 795: self = .protobufUint64
-    case 796: self = .protocol
-    case 797: self = .protoFieldName
-    case 798: self = .protoLimitsFeature
-    case 799: self = .protoMessageName
-    case 800: self = .protoNameProviding
-    case 801: self = .protoPaths
-    case 802: self = .public
-    case 803: self = .publicDependency
-    case 804: self = .putBoolValue
-    case 805: self = .putBytesValue
-    case 806: self = .putDoubleValue
-    case 807: self = .putEnumValue
-    case 808: self = .putFixedUint32
-    case 809: self = .putFixedUint64
-    case 810: self = .putFloatValue
-    case 811: self = .putInt64
-    case 812: self = .putStringValue
-    case 813: self = .putUint64
-    case 814: self = .putUint64Hex
-    case 815: self = .putVarInt
-    case 816: self = .putZigZagVarInt
-    case 817: self = .pyGenericServices
-    case 818: self = .r
-    case 819: self = .rawChars
-    case 820: self = .rawRepresentable
-    case 821: self = .rawValue_
-    case 822: self = .read4HexDigits
-    case 823: self = .readBytes
-    case 824: self = .reader
-    case 825: self = .rebuilt
-    case 826: self = .register
-    case 827: self = .remainingProgram
-    case 828: self = .removalError
-    case 829: self = .removingAllFieldsOf
-    case 830: self = .repeated
-    case 831: self = .repeatedEnumExtensionField
-    case 832: self = .repeatedExtensionField
-    case 833: self = .repeatedFieldEncoding
-    case 834: self = .repeatedGroupExtensionField
-    case 835: self = .repeatedMessageExtensionField
-    case 836: self = .repeating
-    case 837: self = .replaceMessageFields
-    case 838: self = .replaceRepeatedFields
-    case 839: self = .requestStreaming
-    case 840: self = .requestTypeURL
-    case 841: self = .requiredSize
-    case 842: self = .responseStreaming
-    case 843: self = .responseTypeURL
-    case 844: self = .result
-    case 845: self = .retention
-    case 846: self = .rethrows
-    case 847: self = .returnType
-    case 848: self = .revision
-    case 849: self = .rhs
-    case 850: self = .root
-    case 851: self = .rubyPackage
-    case 852: self = .s
-    case 853: self = .sawBackslash
-    case 854: self = .sawPercentEncoding
-    case 855: self = .sawSection4Characters
-    case 856: self = .sawSection5Characters
-    case 857: self = .scalar
-    case 858: self = .scan
-    case 859: self = .scanner
-    case 860: self = .seconds
-    case 861: self = .segmentStart
-    case 862: self = .self_
-    case 863: self = .semantic
-    case 864: self = .sendable
-    case 865: self = .separator
-    case 866: self = .serialize
-    case 867: self = .serializedBytes
-    case 868: self = .serializedData
-    case 869: self = .serializedSize
-    case 870: self = .serverStreaming
-    case 871: self = .service
-    case 872: self = .set
-    case 873: self = .setExtensionValue
-    case 874: self = .shift
-    case 875: self = .simpleExtensionMap
-    case 876: self = .size
-    case 877: self = .sizer
-    case 878: self = .source
-    case 879: self = .sourceCodeInfo
-    case 880: self = .sourceContext
-    case 881: self = .sourceEncoding
+    case 744: self = .parser
+    case 745: self = .partial
+    case 746: self = .path
+    case 747: self = .pathDecoder
+    case 748: self = .pathDecodingError
+    case 749: self = .paths
+    case 750: self = .pathVisitor
+    case 751: self = .payload
+    case 752: self = .payloadSize
+    case 753: self = .phpClassPrefix
+    case 754: self = .phpMetadataNamespace
+    case 755: self = .phpNamespace
+    case 756: self = .pos
+    case 757: self = .positiveIntValue
+    case 758: self = .prefix
+    case 759: self = .preserveProtoFieldNames
+    case 760: self = .preTraverse
+    case 761: self = .previousNumber
+    case 762: self = .prevWasDot
+    case 763: self = .printUnknownFields
+    case 764: self = .programBuffer
+    case 765: self = .programFormat
+    case 766: self = .proto2
+    case 767: self = .proto3DefaultValue
+    case 768: self = .proto3Optional
+    case 769: self = .protobufExtensionFieldValues
+    case 770: self = .protobufFieldNumber
+    case 771: self = .protobufGeneratedIsEqualTo
+    case 772: self = .protobufNameMap
+    case 773: self = .protobufNewField
+    case 774: self = .protobufPackage
+    case 775: self = .protobufApiversion2
+    case 776: self = .protobufApiversionCheck
+    case 777: self = .protobufBool
+    case 778: self = .protobufBytes
+    case 779: self = .protobufData
+    case 780: self = .protobufDouble
+    case 781: self = .protobufEnumMap
+    case 782: self = .protobufExtension
+    case 783: self = .protobufFixed32
+    case 784: self = .protobufFixed64
+    case 785: self = .protobufFloat
+    case 786: self = .protobufInt32
+    case 787: self = .protobufInt64
+    case 788: self = .protobufMap
+    case 789: self = .protobufMessageMap
+    case 790: self = .protobufSfixed32
+    case 791: self = .protobufSfixed64
+    case 792: self = .protobufSint32
+    case 793: self = .protobufSint64
+    case 794: self = .protobufString
+    case 795: self = .protobufUint32
+    case 796: self = .protobufUint64
+    case 797: self = .protocol
+    case 798: self = .protoFieldName
+    case 799: self = .protoLimitsFeature
+    case 800: self = .protoMessageName
+    case 801: self = .protoNameProviding
+    case 802: self = .protoPaths
+    case 803: self = .public
+    case 804: self = .publicDependency
+    case 805: self = .putBoolValue
+    case 806: self = .putBytesValue
+    case 807: self = .putDoubleValue
+    case 808: self = .putEnumValue
+    case 809: self = .putFixedUint32
+    case 810: self = .putFixedUint64
+    case 811: self = .putFloatValue
+    case 812: self = .putInt64
+    case 813: self = .putStringValue
+    case 814: self = .putUint64
+    case 815: self = .putUint64Hex
+    case 816: self = .putVarInt
+    case 817: self = .putZigZagVarInt
+    case 818: self = .pyGenericServices
+    case 819: self = .r
+    case 820: self = .rawChars
+    case 821: self = .rawRepresentable
+    case 822: self = .rawValue_
+    case 823: self = .read4HexDigits
+    case 824: self = .readBytes
+    case 825: self = .reader
+    case 826: self = .rebuilt
+    case 827: self = .register
+    case 828: self = .remainingProgram
+    case 829: self = .removalError
+    case 830: self = .removingAllFieldsOf
+    case 831: self = .repeated
+    case 832: self = .repeatedEnumExtensionField
+    case 833: self = .repeatedExtensionField
+    case 834: self = .repeatedFieldEncoding
+    case 835: self = .repeatedGroupExtensionField
+    case 836: self = .repeatedMessageExtensionField
+    case 837: self = .repeating
+    case 838: self = .replaceMessageFields
+    case 839: self = .replaceRepeatedFields
+    case 840: self = .requestStreaming
+    case 841: self = .requestTypeURL
+    case 842: self = .requiredSize
+    case 843: self = .responseStreaming
+    case 844: self = .responseTypeURL
+    case 845: self = .result
+    case 846: self = .retention
+    case 847: self = .rethrows
+    case 848: self = .returnType
+    case 849: self = .revision
+    case 850: self = .rhs
+    case 851: self = .root
+    case 852: self = .rubyPackage
+    case 853: self = .s
+    case 854: self = .sawBackslash
+    case 855: self = .sawPercentEncoding
+    case 856: self = .sawSection4Characters
+    case 857: self = .sawSection5Characters
+    case 858: self = .scalar
+    case 859: self = .scan
+    case 860: self = .scanner
+    case 861: self = .seconds
+    case 862: self = .segmentStart
+    case 863: self = .self_
+    case 864: self = .semantic
+    case 865: self = .sendable
+    case 866: self = .separator
+    case 867: self = .serialize
+    case 868: self = .serializedBytes
+    case 869: self = .serializedData
+    case 870: self = .serializedSize
+    case 871: self = .serverStreaming
+    case 872: self = .service
+    case 873: self = .set
+    case 874: self = .setExtensionValue
+    case 875: self = .shift
+    case 876: self = .simpleExtensionMap
+    case 877: self = .size
+    case 878: self = .sizer
+    case 879: self = .source
+    case 880: self = .sourceCodeInfo
+    case 881: self = .sourceContext
     case 882: self = .sourceFile
     case 883: self = .sourceLocation
     case 884: self = .span
@@ -2081,117 +2080,116 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     case 965: self = .unicode
     case 966: self = .unicodeScalarLiteral
     case 967: self = .unicodeScalarLiteralType
-    case 968: self = .unicodeScalars
-    case 969: self = .unicodeScalarView
-    case 970: self = .uninterpretedOption
-    case 971: self = .union
-    case 972: self = .uniqueStorage
-    case 973: self = .unknown
-    case 974: self = .unknownFields
-    case 975: self = .unknownStorage
-    case 976: self = .unpackOptions
-    case 977: self = .unpackTo
-    case 978: self = .unsafeBufferPointer
-    case 979: self = .unsafeMutablePointer
-    case 980: self = .unsafeMutableRawBufferPointer
-    case 981: self = .unsafeRawBufferPointer
-    case 982: self = .unsafeRawPointer
-    case 983: self = .unverifiedLazy
-    case 984: self = .updatedOptions
-    case 985: self = .uppercasedAssumingAscii
-    case 986: self = .url
-    case 987: self = .useDeterministicOrdering
-    case 988: self = .utf8
-    case 989: self = .utf8Ptr
-    case 990: self = .utf8ToDouble
-    case 991: self = .utf8Validation
-    case 992: self = .utf8View
-    case 993: self = .v
-    case 994: self = .value
-    case 995: self = .valueField
-    case 996: self = .values
-    case 997: self = .valueType
-    case 998: self = .var
-    case 999: self = .verification
-    case 1000: self = .verificationState
-    case 1001: self = .version
-    case 1002: self = .versionString
-    case 1003: self = .visibility
-    case 1004: self = .visibilityFeature
-    case 1005: self = .visitExtensionFields
-    case 1006: self = .visitExtensionFieldsAsMessageSet
-    case 1007: self = .visitMapField
-    case 1008: self = .visitor
-    case 1009: self = .visitPacked
-    case 1010: self = .visitPackedBoolField
-    case 1011: self = .visitPackedDoubleField
-    case 1012: self = .visitPackedEnumField
-    case 1013: self = .visitPackedFixed32Field
-    case 1014: self = .visitPackedFixed64Field
-    case 1015: self = .visitPackedFloatField
-    case 1016: self = .visitPackedInt32Field
-    case 1017: self = .visitPackedInt64Field
-    case 1018: self = .visitPackedSfixed32Field
-    case 1019: self = .visitPackedSfixed64Field
-    case 1020: self = .visitPackedSint32Field
-    case 1021: self = .visitPackedSint64Field
-    case 1022: self = .visitPackedUint32Field
-    case 1023: self = .visitPackedUint64Field
-    case 1024: self = .visitRepeated
-    case 1025: self = .visitRepeatedBoolField
-    case 1026: self = .visitRepeatedBytesField
-    case 1027: self = .visitRepeatedDoubleField
-    case 1028: self = .visitRepeatedEnumField
-    case 1029: self = .visitRepeatedFixed32Field
-    case 1030: self = .visitRepeatedFixed64Field
-    case 1031: self = .visitRepeatedFloatField
-    case 1032: self = .visitRepeatedGroupField
-    case 1033: self = .visitRepeatedInt32Field
-    case 1034: self = .visitRepeatedInt64Field
-    case 1035: self = .visitRepeatedMessageField
-    case 1036: self = .visitRepeatedSfixed32Field
-    case 1037: self = .visitRepeatedSfixed64Field
-    case 1038: self = .visitRepeatedSint32Field
-    case 1039: self = .visitRepeatedSint64Field
-    case 1040: self = .visitRepeatedStringField
-    case 1041: self = .visitRepeatedUint32Field
-    case 1042: self = .visitRepeatedUint64Field
-    case 1043: self = .visitSingular
-    case 1044: self = .visitSingularBoolField
-    case 1045: self = .visitSingularBytesField
-    case 1046: self = .visitSingularDoubleField
-    case 1047: self = .visitSingularEnumField
-    case 1048: self = .visitSingularFixed32Field
-    case 1049: self = .visitSingularFixed64Field
-    case 1050: self = .visitSingularFloatField
-    case 1051: self = .visitSingularGroupField
-    case 1052: self = .visitSingularInt32Field
-    case 1053: self = .visitSingularInt64Field
-    case 1054: self = .visitSingularMessageField
-    case 1055: self = .visitSingularSfixed32Field
-    case 1056: self = .visitSingularSfixed64Field
-    case 1057: self = .visitSingularSint32Field
-    case 1058: self = .visitSingularSint64Field
-    case 1059: self = .visitSingularStringField
-    case 1060: self = .visitSingularUint32Field
-    case 1061: self = .visitSingularUint64Field
-    case 1062: self = .visitUnknown
-    case 1063: self = .void
-    case 1064: self = .wasDecoded
-    case 1065: self = .weak
-    case 1066: self = .weakDependency
-    case 1067: self = .where
-    case 1068: self = .wireFormat
-    case 1069: self = .with
-    case 1070: self = .withUnsafeBytes
-    case 1071: self = .withUnsafeMutableBytes
-    case 1072: self = .work
-    case 1073: self = .workingCopy
-    case 1074: self = .wrapped
-    case 1075: self = .wrappedType
-    case 1076: self = .wrappedValue
-    case 1077: self = .written
-    case 1078: self = .yday
+    case 968: self = .unicodeScalarView
+    case 969: self = .uninterpretedOption
+    case 970: self = .union
+    case 971: self = .uniqueStorage
+    case 972: self = .unknown
+    case 973: self = .unknownFields
+    case 974: self = .unknownStorage
+    case 975: self = .unpackOptions
+    case 976: self = .unpackTo
+    case 977: self = .unsafeBufferPointer
+    case 978: self = .unsafeMutablePointer
+    case 979: self = .unsafeMutableRawBufferPointer
+    case 980: self = .unsafeRawBufferPointer
+    case 981: self = .unsafeRawPointer
+    case 982: self = .unverifiedLazy
+    case 983: self = .updatedOptions
+    case 984: self = .uppercasedAssumingAscii
+    case 985: self = .url
+    case 986: self = .useDeterministicOrdering
+    case 987: self = .utf8
+    case 988: self = .utf8Ptr
+    case 989: self = .utf8ToDouble
+    case 990: self = .utf8Validation
+    case 991: self = .utf8View
+    case 992: self = .v
+    case 993: self = .value
+    case 994: self = .valueField
+    case 995: self = .values
+    case 996: self = .valueType
+    case 997: self = .var
+    case 998: self = .verification
+    case 999: self = .verificationState
+    case 1000: self = .version
+    case 1001: self = .versionString
+    case 1002: self = .visibility
+    case 1003: self = .visibilityFeature
+    case 1004: self = .visitExtensionFields
+    case 1005: self = .visitExtensionFieldsAsMessageSet
+    case 1006: self = .visitMapField
+    case 1007: self = .visitor
+    case 1008: self = .visitPacked
+    case 1009: self = .visitPackedBoolField
+    case 1010: self = .visitPackedDoubleField
+    case 1011: self = .visitPackedEnumField
+    case 1012: self = .visitPackedFixed32Field
+    case 1013: self = .visitPackedFixed64Field
+    case 1014: self = .visitPackedFloatField
+    case 1015: self = .visitPackedInt32Field
+    case 1016: self = .visitPackedInt64Field
+    case 1017: self = .visitPackedSfixed32Field
+    case 1018: self = .visitPackedSfixed64Field
+    case 1019: self = .visitPackedSint32Field
+    case 1020: self = .visitPackedSint64Field
+    case 1021: self = .visitPackedUint32Field
+    case 1022: self = .visitPackedUint64Field
+    case 1023: self = .visitRepeated
+    case 1024: self = .visitRepeatedBoolField
+    case 1025: self = .visitRepeatedBytesField
+    case 1026: self = .visitRepeatedDoubleField
+    case 1027: self = .visitRepeatedEnumField
+    case 1028: self = .visitRepeatedFixed32Field
+    case 1029: self = .visitRepeatedFixed64Field
+    case 1030: self = .visitRepeatedFloatField
+    case 1031: self = .visitRepeatedGroupField
+    case 1032: self = .visitRepeatedInt32Field
+    case 1033: self = .visitRepeatedInt64Field
+    case 1034: self = .visitRepeatedMessageField
+    case 1035: self = .visitRepeatedSfixed32Field
+    case 1036: self = .visitRepeatedSfixed64Field
+    case 1037: self = .visitRepeatedSint32Field
+    case 1038: self = .visitRepeatedSint64Field
+    case 1039: self = .visitRepeatedStringField
+    case 1040: self = .visitRepeatedUint32Field
+    case 1041: self = .visitRepeatedUint64Field
+    case 1042: self = .visitSingular
+    case 1043: self = .visitSingularBoolField
+    case 1044: self = .visitSingularBytesField
+    case 1045: self = .visitSingularDoubleField
+    case 1046: self = .visitSingularEnumField
+    case 1047: self = .visitSingularFixed32Field
+    case 1048: self = .visitSingularFixed64Field
+    case 1049: self = .visitSingularFloatField
+    case 1050: self = .visitSingularGroupField
+    case 1051: self = .visitSingularInt32Field
+    case 1052: self = .visitSingularInt64Field
+    case 1053: self = .visitSingularMessageField
+    case 1054: self = .visitSingularSfixed32Field
+    case 1055: self = .visitSingularSfixed64Field
+    case 1056: self = .visitSingularSint32Field
+    case 1057: self = .visitSingularSint64Field
+    case 1058: self = .visitSingularStringField
+    case 1059: self = .visitSingularUint32Field
+    case 1060: self = .visitSingularUint64Field
+    case 1061: self = .visitUnknown
+    case 1062: self = .void
+    case 1063: self = .wasDecoded
+    case 1064: self = .weak
+    case 1065: self = .weakDependency
+    case 1066: self = .where
+    case 1067: self = .wireFormat
+    case 1068: self = .with
+    case 1069: self = .withUnsafeBytes
+    case 1070: self = .withUnsafeMutableBytes
+    case 1071: self = .work
+    case 1072: self = .workingCopy
+    case 1073: self = .wrapped
+    case 1074: self = .wrappedType
+    case 1075: self = .wrappedValue
+    case 1076: self = .written
+    case 1077: self = .yday
     default: self = .UNRECOGNIZED(rawValue)
     }
   }
@@ -2382,541 +2380,541 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     case .clientStreaming: return 181
     case .code: return 182
     case .codePoint: return 183
-    case .codeUnits: return 184
-    case .collection: return 185
-    case .collector: return 186
-    case .comma: return 187
-    case .complexName: return 188
-    case .consumedBytes: return 189
-    case .contains: return 190
-    case .contentsOf: return 191
-    case .contiguousBytes: return 192
-    case .copy: return 193
-    case .count: return 194
-    case .countVarintsInBuffer: return 195
-    case .csharpNamespace: return 196
-    case .ctype: return 197
-    case .customCodable: return 198
-    case .customDebugStringConvertible: return 199
-    case .customStringConvertible: return 200
-    case .d: return 201
-    case .data: return 202
-    case .dataResult: return 203
-    case .date: return 204
-    case .daySec: return 205
-    case .daysSinceEpoch: return 206
-    case .debugDescription_: return 207
-    case .debugRedact: return 208
-    case .declaration: return 209
-    case .decoded: return 210
-    case .decodedFromJsonnull: return 211
-    case .decodeExtensionField: return 212
-    case .decodeExtensionFieldsAsMessageSet: return 213
-    case .decodeJson: return 214
-    case .decodeMapField: return 215
-    case .decodeMessage: return 216
-    case .decoder: return 217
-    case .decodeRepeated: return 218
-    case .decodeRepeatedBoolField: return 219
-    case .decodeRepeatedBytesField: return 220
-    case .decodeRepeatedDoubleField: return 221
-    case .decodeRepeatedEnumField: return 222
-    case .decodeRepeatedFixed32Field: return 223
-    case .decodeRepeatedFixed64Field: return 224
-    case .decodeRepeatedFloatField: return 225
-    case .decodeRepeatedGroupField: return 226
-    case .decodeRepeatedInt32Field: return 227
-    case .decodeRepeatedInt64Field: return 228
-    case .decodeRepeatedMessageField: return 229
-    case .decodeRepeatedSfixed32Field: return 230
-    case .decodeRepeatedSfixed64Field: return 231
-    case .decodeRepeatedSint32Field: return 232
-    case .decodeRepeatedSint64Field: return 233
-    case .decodeRepeatedStringField: return 234
-    case .decodeRepeatedUint32Field: return 235
-    case .decodeRepeatedUint64Field: return 236
-    case .decodeSingular: return 237
-    case .decodeSingularBoolField: return 238
-    case .decodeSingularBytesField: return 239
-    case .decodeSingularDoubleField: return 240
-    case .decodeSingularEnumField: return 241
-    case .decodeSingularFixed32Field: return 242
-    case .decodeSingularFixed64Field: return 243
-    case .decodeSingularFloatField: return 244
-    case .decodeSingularGroupField: return 245
-    case .decodeSingularInt32Field: return 246
-    case .decodeSingularInt64Field: return 247
-    case .decodeSingularMessageField: return 248
-    case .decodeSingularSfixed32Field: return 249
-    case .decodeSingularSfixed64Field: return 250
-    case .decodeSingularSint32Field: return 251
-    case .decodeSingularSint64Field: return 252
-    case .decodeSingularStringField: return 253
-    case .decodeSingularUint32Field: return 254
-    case .decodeSingularUint64Field: return 255
-    case .decodeTextFormat: return 256
-    case .defaultAnyTypeUrlprefix: return 257
-    case .defaults: return 258
-    case .defaultSymbolVisibility: return 259
-    case .defaultValue: return 260
-    case .dependency: return 261
-    case .deprecated: return 262
-    case .deprecatedLegacyJsonFieldConflicts: return 263
-    case .deprecationWarning: return 264
-    case .description_: return 265
-    case .dict: return 266
-    case .dictionary: return 267
-    case .dictionaryLiteral: return 268
-    case .digit: return 269
-    case .digit0: return 270
-    case .digit1: return 271
-    case .digitCount: return 272
-    case .digits: return 273
-    case .digitValue: return 274
-    case .discardableResult: return 275
-    case .discardUnknownFields: return 276
-    case .double: return 277
-    case .doubleValue: return 278
-    case .dst: return 279
-    case .dstAny: return 280
-    case .dstExt: return 281
-    case .dstField: return 282
-    case .duplicateAnyTypeURL: return 283
-    case .duplicateField: return 284
-    case .duplicateSingularField: return 285
-    case .duration: return 286
-    case .e: return 287
-    case .edition: return 288
-    case .editionDefault: return 289
-    case .editionDefaults: return 290
-    case .editionDeprecated: return 291
-    case .editionIntroduced: return 292
-    case .editionRemoved: return 293
-    case .element: return 294
-    case .elements: return 295
-    case .else: return 296
-    case .emitExtensionFieldName: return 297
-    case .emitFieldName: return 298
-    case .emitFieldNumber: return 299
-    case .emptyAnyTypeURL: return 300
-    case .emptyData: return 301
-    case .encodeAsBytes: return 302
-    case .encoded: return 303
-    case .encodedJsonstring: return 304
-    case .encodedSize: return 305
-    case .encodeField: return 306
-    case .encoder: return 307
-    case .end: return 308
-    case .endArray: return 309
-    case .endMessageField: return 310
-    case .endObject: return 311
-    case .endRegularField: return 312
-    case .enforceNamingStyle: return 313
-    case .enforceProtoLimits: return 314
-    case .enum: return 315
-    case .enumReservedRange: return 316
-    case .enumType: return 317
-    case .enumvalue: return 318
-    case .equatable: return 319
-    case .error: return 320
-    case .excludingFieldNumber: return 321
-    case .execute: return 322
-    case .expressibleByArrayLiteral: return 323
-    case .expressibleByDictionaryLiteral: return 324
-    case .ext: return 325
-    case .extDecoder: return 326
-    case .extendedGraphemeClusterLiteral: return 327
-    case .extendedGraphemeClusterLiteralType: return 328
-    case .extendee: return 329
-    case .extensibleMessage: return 330
-    case .extension: return 331
-    case .extensionField: return 332
-    case .extensionFieldNumber: return 333
-    case .extensionFieldValueSet: return 334
-    case .extensionMap: return 335
-    case .extensionRange: return 336
-    case .extensions: return 337
-    case .extras: return 338
-    case .f: return 339
-    case .false: return 340
-    case .features: return 341
-    case .featureSetEditionDefault: return 342
-    case .featureSupport: return 343
-    case .field: return 344
-    case .fieldData: return 345
-    case .fieldMaskError: return 346
-    case .fieldName: return 347
-    case .fieldNameCount: return 348
-    case .fieldNum: return 349
-    case .fieldNumber: return 350
-    case .fieldNumberForProto: return 351
-    case .fieldPresence: return 352
-    case .fields: return 353
-    case .fieldSize: return 354
-    case .fieldTag: return 355
-    case .fieldType: return 356
-    case .file: return 357
-    case .fileName: return 358
-    case .filter: return 359
-    case .final: return 360
-    case .finiteOnly: return 361
-    case .first: return 362
-    case .firstItem: return 363
-    case .fixedFeatures: return 364
-    case .float: return 365
-    case .floatLiteral: return 366
-    case .floatLiteralType: return 367
-    case .for: return 368
-    case .forMessageName: return 369
-    case .formUnion: return 370
-    case .forReadingFrom: return 371
-    case .forTypeURL: return 372
-    case .forwardParser: return 373
-    case .forWritingInto: return 374
-    case .fractionalDigits: return 375
-    case .from: return 376
-    case .fromAscii2: return 377
-    case .fromAscii4: return 378
-    case .fromByteOffset: return 379
-    case .fromHexDigit: return 380
-    case .fullName: return 381
-    case .func: return 382
-    case .function: return 383
-    case .g: return 384
-    case .get: return 385
-    case .getExtensionValue: return 386
-    case .googleProtobufAny: return 387
-    case .googleProtobufApi: return 388
-    case .googleProtobufBoolValue: return 389
-    case .googleProtobufBytesValue: return 390
-    case .googleProtobufDescriptorProto: return 391
-    case .googleProtobufDoubleValue: return 392
-    case .googleProtobufDuration: return 393
-    case .googleProtobufEdition: return 394
-    case .googleProtobufEmpty: return 395
-    case .googleProtobufEnum: return 396
-    case .googleProtobufEnumDescriptorProto: return 397
-    case .googleProtobufEnumOptions: return 398
-    case .googleProtobufEnumValue: return 399
-    case .googleProtobufEnumValueDescriptorProto: return 400
-    case .googleProtobufEnumValueOptions: return 401
-    case .googleProtobufExtensionRangeOptions: return 402
-    case .googleProtobufFeatureSet: return 403
-    case .googleProtobufFeatureSetDefaults: return 404
-    case .googleProtobufField: return 405
-    case .googleProtobufFieldDescriptorProto: return 406
-    case .googleProtobufFieldMask: return 407
-    case .googleProtobufFieldOptions: return 408
-    case .googleProtobufFileDescriptorProto: return 409
-    case .googleProtobufFileDescriptorSet: return 410
-    case .googleProtobufFileOptions: return 411
-    case .googleProtobufFloatValue: return 412
-    case .googleProtobufGeneratedCodeInfo: return 413
-    case .googleProtobufInt32Value: return 414
-    case .googleProtobufInt64Value: return 415
-    case .googleProtobufListValue: return 416
-    case .googleProtobufMessageOptions: return 417
-    case .googleProtobufMethod: return 418
-    case .googleProtobufMethodDescriptorProto: return 419
-    case .googleProtobufMethodOptions: return 420
-    case .googleProtobufMixin: return 421
-    case .googleProtobufNullValue: return 422
-    case .googleProtobufOneofDescriptorProto: return 423
-    case .googleProtobufOneofOptions: return 424
-    case .googleProtobufOption: return 425
-    case .googleProtobufServiceDescriptorProto: return 426
-    case .googleProtobufServiceOptions: return 427
-    case .googleProtobufSourceCodeInfo: return 428
-    case .googleProtobufSourceContext: return 429
-    case .googleProtobufStringValue: return 430
-    case .googleProtobufStruct: return 431
-    case .googleProtobufSymbolVisibility: return 432
-    case .googleProtobufSyntax: return 433
-    case .googleProtobufTimestamp: return 434
-    case .googleProtobufType: return 435
-    case .googleProtobufUint32Value: return 436
-    case .googleProtobufUint64Value: return 437
-    case .googleProtobufUninterpretedOption: return 438
-    case .googleProtobufValue: return 439
-    case .goPackage: return 440
-    case .gotData: return 441
-    case .group: return 442
-    case .groupFieldNumberStack: return 443
-    case .groupSize: return 444
-    case .guard: return 445
-    case .hadOneofValue: return 446
-    case .handleConflictingOneOf: return 447
-    case .handleInstruction: return 448
-    case .hasAggregateValue: return 449
-    case .hasAllowAlias: return 450
-    case .hasBegin: return 451
-    case .hasCcEnableArenas: return 452
-    case .hasCcGenericServices: return 453
-    case .hasClientStreaming: return 454
-    case .hasCsharpNamespace: return 455
-    case .hasCtype: return 456
-    case .hasData: return 457
-    case .hasDebugRedact: return 458
-    case .hasDefaultSymbolVisibility: return 459
-    case .hasDefaultValue: return 460
-    case .hasDeprecated: return 461
-    case .hasDeprecatedLegacyJsonFieldConflicts: return 462
-    case .hasDeprecationWarning: return 463
-    case .hasDoubleValue: return 464
-    case .hasEdition: return 465
-    case .hasEditionDeprecated: return 466
-    case .hasEditionIntroduced: return 467
-    case .hasEditionRemoved: return 468
-    case .hasEnd: return 469
-    case .hasEnforceNamingStyle: return 470
-    case .hasEnforceProtoLimits: return 471
-    case .hasEnumType: return 472
-    case .hasExplicitDelta: return 473
-    case .hasExtendee: return 474
-    case .hasExtensionValue: return 475
-    case .hasFeatures: return 476
-    case .hasFeatureSupport: return 477
-    case .hasFieldPresence: return 478
-    case .hasFixedFeatures: return 479
-    case .hasFullName: return 480
-    case .hasGoPackage: return 481
-    case .hash: return 482
-    case .hashable: return 483
-    case .hasher: return 484
-    case .hashVisitor: return 485
-    case .hasIdempotencyLevel: return 486
-    case .hasIdentifierValue: return 487
-    case .hasInputType: return 488
-    case .hasIsExtension: return 489
-    case .hasJavaGenerateEqualsAndHash: return 490
-    case .hasJavaGenericServices: return 491
-    case .hasJavaMultipleFiles: return 492
-    case .hasJavaOuterClassname: return 493
-    case .hasJavaPackage: return 494
-    case .hasJavaStringCheckUtf8: return 495
-    case .hasJsonFormat: return 496
-    case .hasJsonName: return 497
-    case .hasJstype: return 498
-    case .hasLabel: return 499
+    case .collection: return 184
+    case .collector: return 185
+    case .comma: return 186
+    case .complexName: return 187
+    case .consumedBytes: return 188
+    case .contains: return 189
+    case .contentsOf: return 190
+    case .contiguousBytes: return 191
+    case .copy: return 192
+    case .count: return 193
+    case .countVarintsInBuffer: return 194
+    case .csharpNamespace: return 195
+    case .ctype: return 196
+    case .customCodable: return 197
+    case .customDebugStringConvertible: return 198
+    case .customStringConvertible: return 199
+    case .d: return 200
+    case .data: return 201
+    case .dataResult: return 202
+    case .date: return 203
+    case .daySec: return 204
+    case .daysSinceEpoch: return 205
+    case .debugDescription_: return 206
+    case .debugRedact: return 207
+    case .declaration: return 208
+    case .decoded: return 209
+    case .decodedFromJsonnull: return 210
+    case .decodeExtensionField: return 211
+    case .decodeExtensionFieldsAsMessageSet: return 212
+    case .decodeJson: return 213
+    case .decodeMapField: return 214
+    case .decodeMessage: return 215
+    case .decoder: return 216
+    case .decodeRepeated: return 217
+    case .decodeRepeatedBoolField: return 218
+    case .decodeRepeatedBytesField: return 219
+    case .decodeRepeatedDoubleField: return 220
+    case .decodeRepeatedEnumField: return 221
+    case .decodeRepeatedFixed32Field: return 222
+    case .decodeRepeatedFixed64Field: return 223
+    case .decodeRepeatedFloatField: return 224
+    case .decodeRepeatedGroupField: return 225
+    case .decodeRepeatedInt32Field: return 226
+    case .decodeRepeatedInt64Field: return 227
+    case .decodeRepeatedMessageField: return 228
+    case .decodeRepeatedSfixed32Field: return 229
+    case .decodeRepeatedSfixed64Field: return 230
+    case .decodeRepeatedSint32Field: return 231
+    case .decodeRepeatedSint64Field: return 232
+    case .decodeRepeatedStringField: return 233
+    case .decodeRepeatedUint32Field: return 234
+    case .decodeRepeatedUint64Field: return 235
+    case .decodeSingular: return 236
+    case .decodeSingularBoolField: return 237
+    case .decodeSingularBytesField: return 238
+    case .decodeSingularDoubleField: return 239
+    case .decodeSingularEnumField: return 240
+    case .decodeSingularFixed32Field: return 241
+    case .decodeSingularFixed64Field: return 242
+    case .decodeSingularFloatField: return 243
+    case .decodeSingularGroupField: return 244
+    case .decodeSingularInt32Field: return 245
+    case .decodeSingularInt64Field: return 246
+    case .decodeSingularMessageField: return 247
+    case .decodeSingularSfixed32Field: return 248
+    case .decodeSingularSfixed64Field: return 249
+    case .decodeSingularSint32Field: return 250
+    case .decodeSingularSint64Field: return 251
+    case .decodeSingularStringField: return 252
+    case .decodeSingularUint32Field: return 253
+    case .decodeSingularUint64Field: return 254
+    case .decodeTextFormat: return 255
+    case .defaultAnyTypeUrlprefix: return 256
+    case .defaults: return 257
+    case .defaultSymbolVisibility: return 258
+    case .defaultValue: return 259
+    case .dependency: return 260
+    case .deprecated: return 261
+    case .deprecatedLegacyJsonFieldConflicts: return 262
+    case .deprecationWarning: return 263
+    case .description_: return 264
+    case .dict: return 265
+    case .dictionary: return 266
+    case .dictionaryLiteral: return 267
+    case .digit: return 268
+    case .digit0: return 269
+    case .digit1: return 270
+    case .digitCount: return 271
+    case .digits: return 272
+    case .digitValue: return 273
+    case .discardableResult: return 274
+    case .discardUnknownFields: return 275
+    case .double: return 276
+    case .doubleValue: return 277
+    case .dst: return 278
+    case .dstAny: return 279
+    case .dstExt: return 280
+    case .dstField: return 281
+    case .duplicateAnyTypeURL: return 282
+    case .duplicateField: return 283
+    case .duplicateSingularField: return 284
+    case .duration: return 285
+    case .e: return 286
+    case .edition: return 287
+    case .editionDefault: return 288
+    case .editionDefaults: return 289
+    case .editionDeprecated: return 290
+    case .editionIntroduced: return 291
+    case .editionRemoved: return 292
+    case .element: return 293
+    case .elements: return 294
+    case .else: return 295
+    case .emitExtensionFieldName: return 296
+    case .emitFieldName: return 297
+    case .emitFieldNumber: return 298
+    case .emptyAnyTypeURL: return 299
+    case .emptyData: return 300
+    case .encodeAsBytes: return 301
+    case .encoded: return 302
+    case .encodedJsonstring: return 303
+    case .encodedSize: return 304
+    case .encodeField: return 305
+    case .encoder: return 306
+    case .end: return 307
+    case .endArray: return 308
+    case .endMessageField: return 309
+    case .endObject: return 310
+    case .endRegularField: return 311
+    case .enforceNamingStyle: return 312
+    case .enforceProtoLimits: return 313
+    case .enum: return 314
+    case .enumReservedRange: return 315
+    case .enumType: return 316
+    case .enumvalue: return 317
+    case .equatable: return 318
+    case .error: return 319
+    case .excludingFieldNumber: return 320
+    case .execute: return 321
+    case .expressibleByArrayLiteral: return 322
+    case .expressibleByDictionaryLiteral: return 323
+    case .ext: return 324
+    case .extDecoder: return 325
+    case .extendedGraphemeClusterLiteral: return 326
+    case .extendedGraphemeClusterLiteralType: return 327
+    case .extendee: return 328
+    case .extensibleMessage: return 329
+    case .extension: return 330
+    case .extensionField: return 331
+    case .extensionFieldNumber: return 332
+    case .extensionFieldValueSet: return 333
+    case .extensionMap: return 334
+    case .extensionRange: return 335
+    case .extensions: return 336
+    case .extras: return 337
+    case .f: return 338
+    case .false: return 339
+    case .features: return 340
+    case .featureSetEditionDefault: return 341
+    case .featureSupport: return 342
+    case .field: return 343
+    case .fieldData: return 344
+    case .fieldMaskError: return 345
+    case .fieldName: return 346
+    case .fieldNameCount: return 347
+    case .fieldNum: return 348
+    case .fieldNumber: return 349
+    case .fieldNumberForProto: return 350
+    case .fieldPresence: return 351
+    case .fields: return 352
+    case .fieldSize: return 353
+    case .fieldTag: return 354
+    case .fieldType: return 355
+    case .file: return 356
+    case .fileName: return 357
+    case .filter: return 358
+    case .final: return 359
+    case .finiteOnly: return 360
+    case .first: return 361
+    case .firstItem: return 362
+    case .fixedFeatures: return 363
+    case .float: return 364
+    case .floatLiteral: return 365
+    case .floatLiteralType: return 366
+    case .for: return 367
+    case .forMessageName: return 368
+    case .formUnion: return 369
+    case .forReadingFrom: return 370
+    case .forTypeURL: return 371
+    case .forwardParser: return 372
+    case .forWritingInto: return 373
+    case .fractionalDigits: return 374
+    case .from: return 375
+    case .fromAscii2: return 376
+    case .fromAscii4: return 377
+    case .fromByteOffset: return 378
+    case .fromHexDigit: return 379
+    case .fullName: return 380
+    case .func: return 381
+    case .function: return 382
+    case .g: return 383
+    case .get: return 384
+    case .getExtensionValue: return 385
+    case .googleProtobufAny: return 386
+    case .googleProtobufApi: return 387
+    case .googleProtobufBoolValue: return 388
+    case .googleProtobufBytesValue: return 389
+    case .googleProtobufDescriptorProto: return 390
+    case .googleProtobufDoubleValue: return 391
+    case .googleProtobufDuration: return 392
+    case .googleProtobufEdition: return 393
+    case .googleProtobufEmpty: return 394
+    case .googleProtobufEnum: return 395
+    case .googleProtobufEnumDescriptorProto: return 396
+    case .googleProtobufEnumOptions: return 397
+    case .googleProtobufEnumValue: return 398
+    case .googleProtobufEnumValueDescriptorProto: return 399
+    case .googleProtobufEnumValueOptions: return 400
+    case .googleProtobufExtensionRangeOptions: return 401
+    case .googleProtobufFeatureSet: return 402
+    case .googleProtobufFeatureSetDefaults: return 403
+    case .googleProtobufField: return 404
+    case .googleProtobufFieldDescriptorProto: return 405
+    case .googleProtobufFieldMask: return 406
+    case .googleProtobufFieldOptions: return 407
+    case .googleProtobufFileDescriptorProto: return 408
+    case .googleProtobufFileDescriptorSet: return 409
+    case .googleProtobufFileOptions: return 410
+    case .googleProtobufFloatValue: return 411
+    case .googleProtobufGeneratedCodeInfo: return 412
+    case .googleProtobufInt32Value: return 413
+    case .googleProtobufInt64Value: return 414
+    case .googleProtobufListValue: return 415
+    case .googleProtobufMessageOptions: return 416
+    case .googleProtobufMethod: return 417
+    case .googleProtobufMethodDescriptorProto: return 418
+    case .googleProtobufMethodOptions: return 419
+    case .googleProtobufMixin: return 420
+    case .googleProtobufNullValue: return 421
+    case .googleProtobufOneofDescriptorProto: return 422
+    case .googleProtobufOneofOptions: return 423
+    case .googleProtobufOption: return 424
+    case .googleProtobufServiceDescriptorProto: return 425
+    case .googleProtobufServiceOptions: return 426
+    case .googleProtobufSourceCodeInfo: return 427
+    case .googleProtobufSourceContext: return 428
+    case .googleProtobufStringValue: return 429
+    case .googleProtobufStruct: return 430
+    case .googleProtobufSymbolVisibility: return 431
+    case .googleProtobufSyntax: return 432
+    case .googleProtobufTimestamp: return 433
+    case .googleProtobufType: return 434
+    case .googleProtobufUint32Value: return 435
+    case .googleProtobufUint64Value: return 436
+    case .googleProtobufUninterpretedOption: return 437
+    case .googleProtobufValue: return 438
+    case .goPackage: return 439
+    case .gotData: return 440
+    case .group: return 441
+    case .groupFieldNumberStack: return 442
+    case .groupSize: return 443
+    case .guard: return 444
+    case .hadOneofValue: return 445
+    case .handleConflictingOneOf: return 446
+    case .handleInstruction: return 447
+    case .hasAggregateValue: return 448
+    case .hasAllowAlias: return 449
+    case .hasBegin: return 450
+    case .hasCcEnableArenas: return 451
+    case .hasCcGenericServices: return 452
+    case .hasClientStreaming: return 453
+    case .hasCsharpNamespace: return 454
+    case .hasCtype: return 455
+    case .hasData: return 456
+    case .hasDebugRedact: return 457
+    case .hasDefaultSymbolVisibility: return 458
+    case .hasDefaultValue: return 459
+    case .hasDeprecated: return 460
+    case .hasDeprecatedLegacyJsonFieldConflicts: return 461
+    case .hasDeprecationWarning: return 462
+    case .hasDoubleValue: return 463
+    case .hasEdition: return 464
+    case .hasEditionDeprecated: return 465
+    case .hasEditionIntroduced: return 466
+    case .hasEditionRemoved: return 467
+    case .hasEnd: return 468
+    case .hasEnforceNamingStyle: return 469
+    case .hasEnforceProtoLimits: return 470
+    case .hasEnumType: return 471
+    case .hasExplicitDelta: return 472
+    case .hasExtendee: return 473
+    case .hasExtensionValue: return 474
+    case .hasFeatures: return 475
+    case .hasFeatureSupport: return 476
+    case .hasFieldPresence: return 477
+    case .hasFixedFeatures: return 478
+    case .hasFullName: return 479
+    case .hasGoPackage: return 480
+    case .hash: return 481
+    case .hashable: return 482
+    case .hasher: return 483
+    case .hashVisitor: return 484
+    case .hasIdempotencyLevel: return 485
+    case .hasIdentifierValue: return 486
+    case .hasInputType: return 487
+    case .hasIsExtension: return 488
+    case .hasJavaGenerateEqualsAndHash: return 489
+    case .hasJavaGenericServices: return 490
+    case .hasJavaMultipleFiles: return 491
+    case .hasJavaOuterClassname: return 492
+    case .hasJavaPackage: return 493
+    case .hasJavaStringCheckUtf8: return 494
+    case .hasJsonFormat: return 495
+    case .hasJsonName: return 496
+    case .hasJstype: return 497
+    case .hasLabel: return 498
+    case .hasLazy: return 499
     default: break
     }
     switch self {
-    case .hasLazy: return 500
-    case .hasLeadingComments: return 501
-    case .hasMapEntry: return 502
-    case .hasMaximumEdition: return 503
-    case .hasMessageEncoding: return 504
-    case .hasMessageSetWireFormat: return 505
-    case .hasMinimumEdition: return 506
-    case .hasName: return 507
-    case .hasNamePart: return 508
-    case .hasNegativeIntValue: return 509
-    case .hasNoStandardDescriptorAccessor: return 510
-    case .hasNumber: return 511
-    case .hasObjcClassPrefix: return 512
-    case .hasOneofIndex: return 513
-    case .hasOptimizeFor: return 514
-    case .hasOptions: return 515
-    case .hasOutputType: return 516
-    case .hasOverridableFeatures: return 517
-    case .hasPackage: return 518
-    case .hasPacked: return 519
-    case .hasPhpClassPrefix: return 520
-    case .hasPhpMetadataNamespace: return 521
-    case .hasPhpNamespace: return 522
-    case .hasPositiveIntValue: return 523
-    case .hasProto3Optional: return 524
-    case .hasPyGenericServices: return 525
-    case .hasRemovalError: return 526
-    case .hasRepeated: return 527
-    case .hasRepeatedFieldEncoding: return 528
-    case .hasReserved: return 529
-    case .hasRetention: return 530
-    case .hasRubyPackage: return 531
-    case .hasSemantic: return 532
-    case .hasServerStreaming: return 533
-    case .hasSourceCodeInfo: return 534
-    case .hasSourceContext: return 535
-    case .hasSourceFile: return 536
-    case .hasStart: return 537
-    case .hasStringValue: return 538
-    case .hasSwiftPrefix: return 539
-    case .hasSyntax: return 540
-    case .hasTrailingComments: return 541
-    case .hasType: return 542
-    case .hasTypeName: return 543
-    case .hasUnverifiedLazy: return 544
-    case .hasUtf8Validation: return 545
-    case .hasValue: return 546
-    case .hasVerification: return 547
-    case .hasVisibility: return 548
-    case .hasWeak: return 549
-    case .hour: return 550
-    case .i: return 551
-    case .idempotencyLevel: return 552
-    case .identifierValue: return 553
-    case .if: return 554
-    case .ignoreUnknownExtensionFields: return 555
-    case .ignoreUnknownFields: return 556
-    case .index: return 557
-    case .init_: return 558
-    case .inout: return 559
-    case .inputType: return 560
-    case .insert: return 561
-    case .instruction: return 562
-    case .int: return 563
-    case .int32: return 564
-    case .int64: return 565
-    case .int8: return 566
-    case .integerLiteral: return 567
-    case .integerLiteralType: return 568
-    case .intern: return 569
-    case .internal: return 570
-    case .internalState: return 571
-    case .intersect: return 572
-    case .into: return 573
-    case .ints: return 574
-    case .invalidAnyTypeURL: return 575
-    case .isA: return 576
-    case .isEqual: return 577
-    case .isEqualTo: return 578
-    case .isExtension: return 579
-    case .isHexDigit: return 580
-    case .isInitialized: return 581
-    case .isNegative: return 582
-    case .isPathValid: return 583
-    case .isReserved: return 584
-    case .isValid: return 585
-    case .isValidHexDigit: return 586
-    case .itemTagsEncodedSize: return 587
-    case .iterator: return 588
-    case .javaGenerateEqualsAndHash: return 589
-    case .javaGenericServices: return 590
-    case .javaMultipleFiles: return 591
-    case .javaOuterClassname: return 592
-    case .javaPackage: return 593
-    case .javaStringCheckUtf8: return 594
-    case .jsondecoder: return 595
-    case .jsondecoding: return 596
-    case .jsondecodingError: return 597
-    case .jsondecodingOptions: return 598
-    case .jsonEncoder: return 599
-    case .jsonencoding: return 600
-    case .jsonencodingError: return 601
-    case .jsonencodingOptions: return 602
-    case .jsonencodingVisitor: return 603
-    case .jsonFormat: return 604
-    case .jsonmapEncodingVisitor: return 605
-    case .jsonName: return 606
-    case .jsonPath: return 607
-    case .jsonPaths: return 608
-    case .jsonscanner: return 609
-    case .jsonString: return 610
-    case .jsonText: return 611
-    case .jsonUtf8Bytes: return 612
-    case .jsonUtf8Data: return 613
-    case .jstype: return 614
-    case .k: return 615
-    case .kChunkSize: return 616
-    case .key: return 617
-    case .keyField: return 618
-    case .keyFieldOpt: return 619
-    case .keysSeen: return 620
-    case .keyType: return 621
-    case .kind: return 622
-    case .l: return 623
-    case .label: return 624
-    case .lazy: return 625
-    case .leadingComments: return 626
-    case .leadingDetachedComments: return 627
-    case .leaves: return 628
-    case .length: return 629
-    case .lessThan: return 630
-    case .let: return 631
-    case .lhs: return 632
-    case .line: return 633
-    case .list: return 634
-    case .listOfMessages: return 635
-    case .listValue: return 636
-    case .littleEndian: return 637
-    case .load: return 638
-    case .localHasher: return 639
-    case .location: return 640
-    case .m: return 641
-    case .major: return 642
-    case .makeAsyncIterator: return 643
-    case .makeIterator: return 644
-    case .malformedLength: return 645
-    case .mapEntry: return 646
-    case .mapKeyType: return 647
-    case .mapToMessages: return 648
-    case .mapValueType: return 649
-    case .mapVisitor: return 650
-    case .mask: return 651
-    case .maximumEdition: return 652
-    case .mdayStart: return 653
-    case .merge: return 654
-    case .mergeOptions: return 655
-    case .message: return 656
-    case .messageDepthLimit: return 657
-    case .messageEncoding: return 658
-    case .messageExtension: return 659
-    case .messageFieldPresenceVisitor: return 660
-    case .messageImplementationBase: return 661
-    case .messageMergeDecoder: return 662
-    case .messageMergeVisitor: return 663
-    case .messageSet: return 664
-    case .messageSetWireFormat: return 665
-    case .messageSize: return 666
-    case .messageType: return 667
-    case .method: return 668
-    case .methods: return 669
-    case .min: return 670
-    case .minimumEdition: return 671
-    case .minor: return 672
-    case .mixins: return 673
-    case .modify: return 674
-    case .month: return 675
-    case .msgExtension: return 676
-    case .multiple: return 677
-    case .mutating: return 678
-    case .n: return 679
-    case .name: return 680
-    case .nameDescription: return 681
-    case .nameMap: return 682
-    case .namePart: return 683
-    case .names: return 684
-    case .nanos: return 685
-    case .negativeIntValue: return 686
-    case .nestedOptions: return 687
-    case .nestedType: return 688
-    case .newExtensible: return 689
-    case .newL: return 690
-    case .newList: return 691
-    case .newMessage: return 692
-    case .newValue: return 693
-    case .next: return 694
-    case .nextByte: return 695
-    case .nextFieldNumber: return 696
-    case .nextInstruction: return 697
-    case .nextInt32: return 698
-    case .nextNullTerminatedString: return 699
-    case .nextNullTerminatedStringArray: return 700
-    case .nextNumber: return 701
-    case .nextUint64: return 702
-    case .nextVarInt: return 703
-    case .nil: return 704
-    case .nilLiteral: return 705
-    case .noBytesAvailable: return 706
-    case .nodeIndex: return 707
-    case .nonEmptyCheckVisitor: return 708
-    case .nonisolated: return 709
-    case .noStandardDescriptorAccessor: return 710
-    case .nullValue: return 711
-    case .number: return 712
-    case .numberValue: return 713
-    case .objcClassPrefix: return 714
-    case .of: return 715
+    case .hasLeadingComments: return 500
+    case .hasMapEntry: return 501
+    case .hasMaximumEdition: return 502
+    case .hasMessageEncoding: return 503
+    case .hasMessageSetWireFormat: return 504
+    case .hasMinimumEdition: return 505
+    case .hasName: return 506
+    case .hasNamePart: return 507
+    case .hasNegativeIntValue: return 508
+    case .hasNoStandardDescriptorAccessor: return 509
+    case .hasNumber: return 510
+    case .hasObjcClassPrefix: return 511
+    case .hasOneofIndex: return 512
+    case .hasOptimizeFor: return 513
+    case .hasOptions: return 514
+    case .hasOutputType: return 515
+    case .hasOverridableFeatures: return 516
+    case .hasPackage: return 517
+    case .hasPacked: return 518
+    case .hasPhpClassPrefix: return 519
+    case .hasPhpMetadataNamespace: return 520
+    case .hasPhpNamespace: return 521
+    case .hasPositiveIntValue: return 522
+    case .hasProto3Optional: return 523
+    case .hasPyGenericServices: return 524
+    case .hasRemovalError: return 525
+    case .hasRepeated: return 526
+    case .hasRepeatedFieldEncoding: return 527
+    case .hasReserved: return 528
+    case .hasRetention: return 529
+    case .hasRubyPackage: return 530
+    case .hasSemantic: return 531
+    case .hasServerStreaming: return 532
+    case .hasSourceCodeInfo: return 533
+    case .hasSourceContext: return 534
+    case .hasSourceFile: return 535
+    case .hasStart: return 536
+    case .hasStringValue: return 537
+    case .hasSwiftPrefix: return 538
+    case .hasSyntax: return 539
+    case .hasTrailingComments: return 540
+    case .hasType: return 541
+    case .hasTypeName: return 542
+    case .hasUnverifiedLazy: return 543
+    case .hasUtf8Validation: return 544
+    case .hasValue: return 545
+    case .hasVerification: return 546
+    case .hasVisibility: return 547
+    case .hasWeak: return 548
+    case .hour: return 549
+    case .i: return 550
+    case .idempotencyLevel: return 551
+    case .identifierValue: return 552
+    case .if: return 553
+    case .ignoreUnknownExtensionFields: return 554
+    case .ignoreUnknownFields: return 555
+    case .index: return 556
+    case .init_: return 557
+    case .inout: return 558
+    case .inputType: return 559
+    case .insert: return 560
+    case .instruction: return 561
+    case .int: return 562
+    case .int32: return 563
+    case .int64: return 564
+    case .int8: return 565
+    case .integerLiteral: return 566
+    case .integerLiteralType: return 567
+    case .intern: return 568
+    case .internal: return 569
+    case .internalState: return 570
+    case .intersect: return 571
+    case .into: return 572
+    case .ints: return 573
+    case .invalidAnyTypeURL: return 574
+    case .isA: return 575
+    case .isEqual: return 576
+    case .isEqualTo: return 577
+    case .isExtension: return 578
+    case .isHexDigit: return 579
+    case .isInitialized: return 580
+    case .isNegative: return 581
+    case .isPathValid: return 582
+    case .isReserved: return 583
+    case .isValid: return 584
+    case .isValidHexDigit: return 585
+    case .itemTagsEncodedSize: return 586
+    case .iterator: return 587
+    case .javaGenerateEqualsAndHash: return 588
+    case .javaGenericServices: return 589
+    case .javaMultipleFiles: return 590
+    case .javaOuterClassname: return 591
+    case .javaPackage: return 592
+    case .javaStringCheckUtf8: return 593
+    case .jsondecoder: return 594
+    case .jsondecoding: return 595
+    case .jsondecodingError: return 596
+    case .jsondecodingOptions: return 597
+    case .jsonEncoder: return 598
+    case .jsonencoding: return 599
+    case .jsonencodingError: return 600
+    case .jsonencodingOptions: return 601
+    case .jsonencodingVisitor: return 602
+    case .jsonFormat: return 603
+    case .jsonmapEncodingVisitor: return 604
+    case .jsonName: return 605
+    case .jsonPath: return 606
+    case .jsonPaths: return 607
+    case .jsonscanner: return 608
+    case .jsonString: return 609
+    case .jsonText: return 610
+    case .jsonUtf8Bytes: return 611
+    case .jsonUtf8Data: return 612
+    case .jstype: return 613
+    case .k: return 614
+    case .kChunkSize: return 615
+    case .key: return 616
+    case .keyField: return 617
+    case .keyFieldOpt: return 618
+    case .keysSeen: return 619
+    case .keyType: return 620
+    case .kind: return 621
+    case .l: return 622
+    case .label: return 623
+    case .lazy: return 624
+    case .leadingComments: return 625
+    case .leadingDetachedComments: return 626
+    case .leaves: return 627
+    case .length: return 628
+    case .lessThan: return 629
+    case .let: return 630
+    case .lhs: return 631
+    case .line: return 632
+    case .list: return 633
+    case .listOfMessages: return 634
+    case .listValue: return 635
+    case .littleEndian: return 636
+    case .load: return 637
+    case .localHasher: return 638
+    case .location: return 639
+    case .m: return 640
+    case .major: return 641
+    case .makeAsyncIterator: return 642
+    case .makeIterator: return 643
+    case .malformedLength: return 644
+    case .mapEntry: return 645
+    case .mapKeyType: return 646
+    case .mapToMessages: return 647
+    case .mapValueType: return 648
+    case .mapVisitor: return 649
+    case .mask: return 650
+    case .maximumEdition: return 651
+    case .mdayStart: return 652
+    case .merge: return 653
+    case .mergeOptions: return 654
+    case .message: return 655
+    case .messageDepthLimit: return 656
+    case .messageEncoding: return 657
+    case .messageExtension: return 658
+    case .messageFieldPresenceVisitor: return 659
+    case .messageImplementationBase: return 660
+    case .messageMergeDecoder: return 661
+    case .messageMergeVisitor: return 662
+    case .messageSet: return 663
+    case .messageSetWireFormat: return 664
+    case .messageSize: return 665
+    case .messageType: return 666
+    case .method: return 667
+    case .methods: return 668
+    case .min: return 669
+    case .minimumEdition: return 670
+    case .minor: return 671
+    case .mixins: return 672
+    case .modify: return 673
+    case .month: return 674
+    case .msgExtension: return 675
+    case .multiple: return 676
+    case .mutating: return 677
+    case .n: return 678
+    case .name: return 679
+    case .nameDescription: return 680
+    case .nameMap: return 681
+    case .namePart: return 682
+    case .names: return 683
+    case .nanos: return 684
+    case .negativeIntValue: return 685
+    case .nestedOptions: return 686
+    case .nestedType: return 687
+    case .newExtensible: return 688
+    case .newL: return 689
+    case .newList: return 690
+    case .newMessage: return 691
+    case .newValue: return 692
+    case .next: return 693
+    case .nextByte: return 694
+    case .nextFieldNumber: return 695
+    case .nextInstruction: return 696
+    case .nextInt32: return 697
+    case .nextNullTerminatedString: return 698
+    case .nextNullTerminatedStringArray: return 699
+    case .nextNumber: return 700
+    case .nextUint64: return 701
+    case .nextVarInt: return 702
+    case .nil: return 703
+    case .nilLiteral: return 704
+    case .noBytesAvailable: return 705
+    case .nodeIndex: return 706
+    case .nonEmptyCheckVisitor: return 707
+    case .nonisolated: return 708
+    case .noStandardDescriptorAccessor: return 709
+    case .nullValue: return 710
+    case .number: return 711
+    case .numberValue: return 712
+    case .objcClassPrefix: return 713
+    case .of: return 714
+    case .ok: return 715
     case .oneOfKind: return 716
     case .oneofDecl: return 717
     case .oneofIndex: return 718
@@ -2945,144 +2943,144 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     case .padding: return 741
     case .parent: return 742
     case .parse: return 743
-    case .partial: return 744
-    case .path: return 745
-    case .pathDecoder: return 746
-    case .pathDecodingError: return 747
-    case .paths: return 748
-    case .pathVisitor: return 749
-    case .payload: return 750
-    case .payloadSize: return 751
-    case .phpClassPrefix: return 752
-    case .phpMetadataNamespace: return 753
-    case .phpNamespace: return 754
-    case .pos: return 755
-    case .positiveIntValue: return 756
-    case .prefix: return 757
-    case .preserveProtoFieldNames: return 758
-    case .preTraverse: return 759
-    case .previousNumber: return 760
-    case .prevWasDot: return 761
-    case .printUnknownFields: return 762
-    case .programBuffer: return 763
-    case .programFormat: return 764
-    case .proto2: return 765
-    case .proto3DefaultValue: return 766
-    case .proto3Optional: return 767
-    case .protobufExtensionFieldValues: return 768
-    case .protobufFieldNumber: return 769
-    case .protobufGeneratedIsEqualTo: return 770
-    case .protobufNameMap: return 771
-    case .protobufNewField: return 772
-    case .protobufPackage: return 773
-    case .protobufApiversion2: return 774
-    case .protobufApiversionCheck: return 775
-    case .protobufBool: return 776
-    case .protobufBytes: return 777
-    case .protobufData: return 778
-    case .protobufDouble: return 779
-    case .protobufEnumMap: return 780
-    case .protobufExtension: return 781
-    case .protobufFixed32: return 782
-    case .protobufFixed64: return 783
-    case .protobufFloat: return 784
-    case .protobufInt32: return 785
-    case .protobufInt64: return 786
-    case .protobufMap: return 787
-    case .protobufMessageMap: return 788
-    case .protobufSfixed32: return 789
-    case .protobufSfixed64: return 790
-    case .protobufSint32: return 791
-    case .protobufSint64: return 792
-    case .protobufString: return 793
-    case .protobufUint32: return 794
-    case .protobufUint64: return 795
-    case .protocol: return 796
-    case .protoFieldName: return 797
-    case .protoLimitsFeature: return 798
-    case .protoMessageName: return 799
-    case .protoNameProviding: return 800
-    case .protoPaths: return 801
-    case .public: return 802
-    case .publicDependency: return 803
-    case .putBoolValue: return 804
-    case .putBytesValue: return 805
-    case .putDoubleValue: return 806
-    case .putEnumValue: return 807
-    case .putFixedUint32: return 808
-    case .putFixedUint64: return 809
-    case .putFloatValue: return 810
-    case .putInt64: return 811
-    case .putStringValue: return 812
-    case .putUint64: return 813
-    case .putUint64Hex: return 814
-    case .putVarInt: return 815
-    case .putZigZagVarInt: return 816
-    case .pyGenericServices: return 817
-    case .r: return 818
-    case .rawChars: return 819
-    case .rawRepresentable: return 820
-    case .rawValue_: return 821
-    case .read4HexDigits: return 822
-    case .readBytes: return 823
-    case .reader: return 824
-    case .rebuilt: return 825
-    case .register: return 826
-    case .remainingProgram: return 827
-    case .removalError: return 828
-    case .removingAllFieldsOf: return 829
-    case .repeated: return 830
-    case .repeatedEnumExtensionField: return 831
-    case .repeatedExtensionField: return 832
-    case .repeatedFieldEncoding: return 833
-    case .repeatedGroupExtensionField: return 834
-    case .repeatedMessageExtensionField: return 835
-    case .repeating: return 836
-    case .replaceMessageFields: return 837
-    case .replaceRepeatedFields: return 838
-    case .requestStreaming: return 839
-    case .requestTypeURL: return 840
-    case .requiredSize: return 841
-    case .responseStreaming: return 842
-    case .responseTypeURL: return 843
-    case .result: return 844
-    case .retention: return 845
-    case .rethrows: return 846
-    case .returnType: return 847
-    case .revision: return 848
-    case .rhs: return 849
-    case .root: return 850
-    case .rubyPackage: return 851
-    case .s: return 852
-    case .sawBackslash: return 853
-    case .sawPercentEncoding: return 854
-    case .sawSection4Characters: return 855
-    case .sawSection5Characters: return 856
-    case .scalar: return 857
-    case .scan: return 858
-    case .scanner: return 859
-    case .seconds: return 860
-    case .segmentStart: return 861
-    case .self_: return 862
-    case .semantic: return 863
-    case .sendable: return 864
-    case .separator: return 865
-    case .serialize: return 866
-    case .serializedBytes: return 867
-    case .serializedData: return 868
-    case .serializedSize: return 869
-    case .serverStreaming: return 870
-    case .service: return 871
-    case .set: return 872
-    case .setExtensionValue: return 873
-    case .shift: return 874
-    case .simpleExtensionMap: return 875
-    case .size: return 876
-    case .sizer: return 877
-    case .source: return 878
-    case .sourceCodeInfo: return 879
-    case .sourceContext: return 880
-    case .sourceEncoding: return 881
+    case .parser: return 744
+    case .partial: return 745
+    case .path: return 746
+    case .pathDecoder: return 747
+    case .pathDecodingError: return 748
+    case .paths: return 749
+    case .pathVisitor: return 750
+    case .payload: return 751
+    case .payloadSize: return 752
+    case .phpClassPrefix: return 753
+    case .phpMetadataNamespace: return 754
+    case .phpNamespace: return 755
+    case .pos: return 756
+    case .positiveIntValue: return 757
+    case .prefix: return 758
+    case .preserveProtoFieldNames: return 759
+    case .preTraverse: return 760
+    case .previousNumber: return 761
+    case .prevWasDot: return 762
+    case .printUnknownFields: return 763
+    case .programBuffer: return 764
+    case .programFormat: return 765
+    case .proto2: return 766
+    case .proto3DefaultValue: return 767
+    case .proto3Optional: return 768
+    case .protobufExtensionFieldValues: return 769
+    case .protobufFieldNumber: return 770
+    case .protobufGeneratedIsEqualTo: return 771
+    case .protobufNameMap: return 772
+    case .protobufNewField: return 773
+    case .protobufPackage: return 774
+    case .protobufApiversion2: return 775
+    case .protobufApiversionCheck: return 776
+    case .protobufBool: return 777
+    case .protobufBytes: return 778
+    case .protobufData: return 779
+    case .protobufDouble: return 780
+    case .protobufEnumMap: return 781
+    case .protobufExtension: return 782
+    case .protobufFixed32: return 783
+    case .protobufFixed64: return 784
+    case .protobufFloat: return 785
+    case .protobufInt32: return 786
+    case .protobufInt64: return 787
+    case .protobufMap: return 788
+    case .protobufMessageMap: return 789
+    case .protobufSfixed32: return 790
+    case .protobufSfixed64: return 791
+    case .protobufSint32: return 792
+    case .protobufSint64: return 793
+    case .protobufString: return 794
+    case .protobufUint32: return 795
+    case .protobufUint64: return 796
+    case .protocol: return 797
+    case .protoFieldName: return 798
+    case .protoLimitsFeature: return 799
+    case .protoMessageName: return 800
+    case .protoNameProviding: return 801
+    case .protoPaths: return 802
+    case .public: return 803
+    case .publicDependency: return 804
+    case .putBoolValue: return 805
+    case .putBytesValue: return 806
+    case .putDoubleValue: return 807
+    case .putEnumValue: return 808
+    case .putFixedUint32: return 809
+    case .putFixedUint64: return 810
+    case .putFloatValue: return 811
+    case .putInt64: return 812
+    case .putStringValue: return 813
+    case .putUint64: return 814
+    case .putUint64Hex: return 815
+    case .putVarInt: return 816
+    case .putZigZagVarInt: return 817
+    case .pyGenericServices: return 818
+    case .r: return 819
+    case .rawChars: return 820
+    case .rawRepresentable: return 821
+    case .rawValue_: return 822
+    case .read4HexDigits: return 823
+    case .readBytes: return 824
+    case .reader: return 825
+    case .rebuilt: return 826
+    case .register: return 827
+    case .remainingProgram: return 828
+    case .removalError: return 829
+    case .removingAllFieldsOf: return 830
+    case .repeated: return 831
+    case .repeatedEnumExtensionField: return 832
+    case .repeatedExtensionField: return 833
+    case .repeatedFieldEncoding: return 834
+    case .repeatedGroupExtensionField: return 835
+    case .repeatedMessageExtensionField: return 836
+    case .repeating: return 837
+    case .replaceMessageFields: return 838
+    case .replaceRepeatedFields: return 839
+    case .requestStreaming: return 840
+    case .requestTypeURL: return 841
+    case .requiredSize: return 842
+    case .responseStreaming: return 843
+    case .responseTypeURL: return 844
+    case .result: return 845
+    case .retention: return 846
+    case .rethrows: return 847
+    case .returnType: return 848
+    case .revision: return 849
+    case .rhs: return 850
+    case .root: return 851
+    case .rubyPackage: return 852
+    case .s: return 853
+    case .sawBackslash: return 854
+    case .sawPercentEncoding: return 855
+    case .sawSection4Characters: return 856
+    case .sawSection5Characters: return 857
+    case .scalar: return 858
+    case .scan: return 859
+    case .scanner: return 860
+    case .seconds: return 861
+    case .segmentStart: return 862
+    case .self_: return 863
+    case .semantic: return 864
+    case .sendable: return 865
+    case .separator: return 866
+    case .serialize: return 867
+    case .serializedBytes: return 868
+    case .serializedData: return 869
+    case .serializedSize: return 870
+    case .serverStreaming: return 871
+    case .service: return 872
+    case .set: return 873
+    case .setExtensionValue: return 874
+    case .shift: return 875
+    case .simpleExtensionMap: return 876
+    case .size: return 877
+    case .sizer: return 878
+    case .source: return 879
+    case .sourceCodeInfo: return 880
+    case .sourceContext: return 881
     case .sourceFile: return 882
     case .sourceLocation: return 883
     case .span: return 884
@@ -3169,120 +3167,119 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     case .unicode: return 965
     case .unicodeScalarLiteral: return 966
     case .unicodeScalarLiteralType: return 967
-    case .unicodeScalars: return 968
-    case .unicodeScalarView: return 969
-    case .uninterpretedOption: return 970
-    case .union: return 971
-    case .uniqueStorage: return 972
-    case .unknown: return 973
-    case .unknownFields: return 974
-    case .unknownStorage: return 975
-    case .unpackOptions: return 976
-    case .unpackTo: return 977
-    case .unsafeBufferPointer: return 978
-    case .unsafeMutablePointer: return 979
-    case .unsafeMutableRawBufferPointer: return 980
-    case .unsafeRawBufferPointer: return 981
-    case .unsafeRawPointer: return 982
-    case .unverifiedLazy: return 983
-    case .updatedOptions: return 984
-    case .uppercasedAssumingAscii: return 985
-    case .url: return 986
-    case .useDeterministicOrdering: return 987
-    case .utf8: return 988
-    case .utf8Ptr: return 989
-    case .utf8ToDouble: return 990
-    case .utf8Validation: return 991
-    case .utf8View: return 992
-    case .v: return 993
-    case .value: return 994
-    case .valueField: return 995
-    case .values: return 996
-    case .valueType: return 997
-    case .var: return 998
-    case .verification: return 999
+    case .unicodeScalarView: return 968
+    case .uninterpretedOption: return 969
+    case .union: return 970
+    case .uniqueStorage: return 971
+    case .unknown: return 972
+    case .unknownFields: return 973
+    case .unknownStorage: return 974
+    case .unpackOptions: return 975
+    case .unpackTo: return 976
+    case .unsafeBufferPointer: return 977
+    case .unsafeMutablePointer: return 978
+    case .unsafeMutableRawBufferPointer: return 979
+    case .unsafeRawBufferPointer: return 980
+    case .unsafeRawPointer: return 981
+    case .unverifiedLazy: return 982
+    case .updatedOptions: return 983
+    case .uppercasedAssumingAscii: return 984
+    case .url: return 985
+    case .useDeterministicOrdering: return 986
+    case .utf8: return 987
+    case .utf8Ptr: return 988
+    case .utf8ToDouble: return 989
+    case .utf8Validation: return 990
+    case .utf8View: return 991
+    case .v: return 992
+    case .value: return 993
+    case .valueField: return 994
+    case .values: return 995
+    case .valueType: return 996
+    case .var: return 997
+    case .verification: return 998
+    case .verificationState: return 999
     default: break
     }
     switch self {
-    case .verificationState: return 1000
-    case .version: return 1001
-    case .versionString: return 1002
-    case .visibility: return 1003
-    case .visibilityFeature: return 1004
-    case .visitExtensionFields: return 1005
-    case .visitExtensionFieldsAsMessageSet: return 1006
-    case .visitMapField: return 1007
-    case .visitor: return 1008
-    case .visitPacked: return 1009
-    case .visitPackedBoolField: return 1010
-    case .visitPackedDoubleField: return 1011
-    case .visitPackedEnumField: return 1012
-    case .visitPackedFixed32Field: return 1013
-    case .visitPackedFixed64Field: return 1014
-    case .visitPackedFloatField: return 1015
-    case .visitPackedInt32Field: return 1016
-    case .visitPackedInt64Field: return 1017
-    case .visitPackedSfixed32Field: return 1018
-    case .visitPackedSfixed64Field: return 1019
-    case .visitPackedSint32Field: return 1020
-    case .visitPackedSint64Field: return 1021
-    case .visitPackedUint32Field: return 1022
-    case .visitPackedUint64Field: return 1023
-    case .visitRepeated: return 1024
-    case .visitRepeatedBoolField: return 1025
-    case .visitRepeatedBytesField: return 1026
-    case .visitRepeatedDoubleField: return 1027
-    case .visitRepeatedEnumField: return 1028
-    case .visitRepeatedFixed32Field: return 1029
-    case .visitRepeatedFixed64Field: return 1030
-    case .visitRepeatedFloatField: return 1031
-    case .visitRepeatedGroupField: return 1032
-    case .visitRepeatedInt32Field: return 1033
-    case .visitRepeatedInt64Field: return 1034
-    case .visitRepeatedMessageField: return 1035
-    case .visitRepeatedSfixed32Field: return 1036
-    case .visitRepeatedSfixed64Field: return 1037
-    case .visitRepeatedSint32Field: return 1038
-    case .visitRepeatedSint64Field: return 1039
-    case .visitRepeatedStringField: return 1040
-    case .visitRepeatedUint32Field: return 1041
-    case .visitRepeatedUint64Field: return 1042
-    case .visitSingular: return 1043
-    case .visitSingularBoolField: return 1044
-    case .visitSingularBytesField: return 1045
-    case .visitSingularDoubleField: return 1046
-    case .visitSingularEnumField: return 1047
-    case .visitSingularFixed32Field: return 1048
-    case .visitSingularFixed64Field: return 1049
-    case .visitSingularFloatField: return 1050
-    case .visitSingularGroupField: return 1051
-    case .visitSingularInt32Field: return 1052
-    case .visitSingularInt64Field: return 1053
-    case .visitSingularMessageField: return 1054
-    case .visitSingularSfixed32Field: return 1055
-    case .visitSingularSfixed64Field: return 1056
-    case .visitSingularSint32Field: return 1057
-    case .visitSingularSint64Field: return 1058
-    case .visitSingularStringField: return 1059
-    case .visitSingularUint32Field: return 1060
-    case .visitSingularUint64Field: return 1061
-    case .visitUnknown: return 1062
-    case .void: return 1063
-    case .wasDecoded: return 1064
-    case .weak: return 1065
-    case .weakDependency: return 1066
-    case .where: return 1067
-    case .wireFormat: return 1068
-    case .with: return 1069
-    case .withUnsafeBytes: return 1070
-    case .withUnsafeMutableBytes: return 1071
-    case .work: return 1072
-    case .workingCopy: return 1073
-    case .wrapped: return 1074
-    case .wrappedType: return 1075
-    case .wrappedValue: return 1076
-    case .written: return 1077
-    case .yday: return 1078
+    case .version: return 1000
+    case .versionString: return 1001
+    case .visibility: return 1002
+    case .visibilityFeature: return 1003
+    case .visitExtensionFields: return 1004
+    case .visitExtensionFieldsAsMessageSet: return 1005
+    case .visitMapField: return 1006
+    case .visitor: return 1007
+    case .visitPacked: return 1008
+    case .visitPackedBoolField: return 1009
+    case .visitPackedDoubleField: return 1010
+    case .visitPackedEnumField: return 1011
+    case .visitPackedFixed32Field: return 1012
+    case .visitPackedFixed64Field: return 1013
+    case .visitPackedFloatField: return 1014
+    case .visitPackedInt32Field: return 1015
+    case .visitPackedInt64Field: return 1016
+    case .visitPackedSfixed32Field: return 1017
+    case .visitPackedSfixed64Field: return 1018
+    case .visitPackedSint32Field: return 1019
+    case .visitPackedSint64Field: return 1020
+    case .visitPackedUint32Field: return 1021
+    case .visitPackedUint64Field: return 1022
+    case .visitRepeated: return 1023
+    case .visitRepeatedBoolField: return 1024
+    case .visitRepeatedBytesField: return 1025
+    case .visitRepeatedDoubleField: return 1026
+    case .visitRepeatedEnumField: return 1027
+    case .visitRepeatedFixed32Field: return 1028
+    case .visitRepeatedFixed64Field: return 1029
+    case .visitRepeatedFloatField: return 1030
+    case .visitRepeatedGroupField: return 1031
+    case .visitRepeatedInt32Field: return 1032
+    case .visitRepeatedInt64Field: return 1033
+    case .visitRepeatedMessageField: return 1034
+    case .visitRepeatedSfixed32Field: return 1035
+    case .visitRepeatedSfixed64Field: return 1036
+    case .visitRepeatedSint32Field: return 1037
+    case .visitRepeatedSint64Field: return 1038
+    case .visitRepeatedStringField: return 1039
+    case .visitRepeatedUint32Field: return 1040
+    case .visitRepeatedUint64Field: return 1041
+    case .visitSingular: return 1042
+    case .visitSingularBoolField: return 1043
+    case .visitSingularBytesField: return 1044
+    case .visitSingularDoubleField: return 1045
+    case .visitSingularEnumField: return 1046
+    case .visitSingularFixed32Field: return 1047
+    case .visitSingularFixed64Field: return 1048
+    case .visitSingularFloatField: return 1049
+    case .visitSingularGroupField: return 1050
+    case .visitSingularInt32Field: return 1051
+    case .visitSingularInt64Field: return 1052
+    case .visitSingularMessageField: return 1053
+    case .visitSingularSfixed32Field: return 1054
+    case .visitSingularSfixed64Field: return 1055
+    case .visitSingularSint32Field: return 1056
+    case .visitSingularSint64Field: return 1057
+    case .visitSingularStringField: return 1058
+    case .visitSingularUint32Field: return 1059
+    case .visitSingularUint64Field: return 1060
+    case .visitUnknown: return 1061
+    case .void: return 1062
+    case .wasDecoded: return 1063
+    case .weak: return 1064
+    case .weakDependency: return 1065
+    case .where: return 1066
+    case .wireFormat: return 1067
+    case .with: return 1068
+    case .withUnsafeBytes: return 1069
+    case .withUnsafeMutableBytes: return 1070
+    case .work: return 1071
+    case .workingCopy: return 1072
+    case .wrapped: return 1073
+    case .wrappedType: return 1074
+    case .wrappedValue: return 1075
+    case .written: return 1076
+    case .yday: return 1077
     case .UNRECOGNIZED(let i): return i
     default: break
     }
@@ -3478,7 +3475,6 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     .clientStreaming,
     .code,
     .codePoint,
-    .codeUnits,
     .collection,
     .collector,
     .comma,
@@ -4010,6 +4006,7 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     .numberValue,
     .objcClassPrefix,
     .of,
+    .ok,
     .oneOfKind,
     .oneofDecl,
     .oneofIndex,
@@ -4038,6 +4035,7 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     .padding,
     .parent,
     .parse,
+    .parser,
     .partial,
     .path,
     .pathDecoder,
@@ -4175,7 +4173,6 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     .source,
     .sourceCodeInfo,
     .sourceContext,
-    .sourceEncoding,
     .sourceFile,
     .sourceLocation,
     .span,
@@ -4262,7 +4259,6 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
     .unicode,
     .unicodeScalarLiteral,
     .unicodeScalarLiteralType,
-    .unicodeScalars,
     .unicodeScalarView,
     .uninterpretedOption,
     .union,
@@ -4380,5 +4376,5 @@ nonisolated enum SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftPr
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnum: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE\0\u{1}addPath\0\u{1}adjusted\0\u{1}aggregateValue\0\u{1}allCases\0\u{1}allowAlias\0\u{1}alwaysPrintEnumsAsInts\0\u{1}alwaysPrintInt64sAsNumbers\0\u{1}annotation\0\u{1}any\0\u{1}AnyExtensionField\0\u{1}AnyMessageExtension\0\u{1}AnyMessageStorage\0\u{1}anySelf\0\u{1}AnyUnpackError\0\u{1}append\0\u{1}appendCurrent\0\u{1}appended\0\u{1}appendUIntHex\0\u{1}appendUnknown\0\u{1}areAllInitialized\0\u{1}Array\0\u{1}arrayDepth\0\u{1}arrayLiteral\0\u{1}arraySeparator\0\u{1}as\0\u{1}asciiZero\0\u{1}async\0\u{1}AsyncIterator\0\u{1}AsyncIteratorProtocol\0\u{1}AsyncMessageSequence\0\u{1}available\0\u{1}b\0\u{1}Base\0\u{1}base64Values\0\u{1}baseAddress\0\u{1}BaseType\0\u{1}begin\0\u{1}binary\0\u{1}BinaryDecoder\0\u{1}BinaryDecoding\0\u{1}BinaryDecodingError\0\u{1}BinaryDecodingOptions\0\u{1}BinaryDelimited\0\u{1}BinaryEncoder\0\u{1}BinaryEncodingError\0\u{1}BinaryEncodingMessageSetSizeVisitor\0\u{1}BinaryEncodingMessageSetVisitor\0\u{1}BinaryEncodingOptions\0\u{1}BinaryEncodingSizeVisitor\0\u{1}BinaryEncodingVisitor\0\u{1}binaryOptions\0\u{1}binaryProtobufDelimitedMessages\0\u{1}binaryRemainingDepth\0\u{1}BinaryStreamDecoding\0\u{1}binaryStreamDecodingError\0\u{1}bitPattern\0\u{1}body\0\u{1}Bool\0\u{1}booleanLiteral\0\u{1}BooleanLiteralType\0\u{1}boolValue\0\u{1}buffer\0\u{1}byte\0\u{1}bytecode\0\u{1}BytecodeReader\0\u{1}bytes\0\u{1}bytesInGroup\0\u{1}bytesNeeded\0\u{1}bytesRead\0\u{1}c\0\u{1}candidate\0\u{1}canonical\0\u{1}capitalizeNext\0\u{1}cardinality\0\u{1}case\0\u{1}CaseIterable\0\u{1}castedValue\0\u{1}ccEnableArenas\0\u{1}ccGenericServices\0\u{1}Character\0\u{1}chars\0\u{1}checker\0\u{1}checkProgramFormat\0\u{1}chunk\0\u{1}class\0\u{1}clearAggregateValue\0\u{1}clearAllowAlias\0\u{1}clearBegin\0\u{1}clearCcEnableArenas\0\u{1}clearCcGenericServices\0\u{1}clearClientStreaming\0\u{1}clearCsharpNamespace\0\u{1}clearCtype\0\u{1}clearDebugRedact\0\u{1}clearDefaultSymbolVisibility\0\u{1}clearDefaultValue\0\u{1}clearDeprecated\0\u{1}clearDeprecatedLegacyJsonFieldConflicts\0\u{1}clearDeprecationWarning\0\u{1}clearDoubleValue\0\u{1}clearEdition\0\u{1}clearEditionDeprecated\0\u{1}clearEditionIntroduced\0\u{1}clearEditionRemoved\0\u{1}clearEnd\0\u{1}clearEnforceNamingStyle\0\u{1}clearEnforceProtoLimits\0\u{1}clearEnumType\0\u{1}clearExtendee\0\u{1}clearExtensionValue\0\u{1}clearFeatures\0\u{1}clearFeatureSupport\0\u{1}clearFieldPresence\0\u{1}clearFixedFeatures\0\u{1}clearFullName\0\u{1}clearGoPackage\0\u{1}clearIdempotencyLevel\0\u{1}clearIdentifierValue\0\u{1}clearInputType\0\u{1}clearIsExtension\0\u{1}clearJavaGenerateEqualsAndHash\0\u{1}clearJavaGenericServices\0\u{1}clearJavaMultipleFiles\0\u{1}clearJavaOuterClassname\0\u{1}clearJavaPackage\0\u{1}clearJavaStringCheckUtf8\0\u{1}clearJsonFormat\0\u{1}clearJsonName\0\u{1}clearJstype\0\u{1}clearLabel\0\u{1}clearLazy\0\u{1}clearLeadingComments\0\u{1}clearMapEntry\0\u{1}clearMaximumEdition\0\u{1}clearMessageEncoding\0\u{1}clearMessageSetWireFormat\0\u{1}clearMinimumEdition\0\u{1}clearName\0\u{1}clearNamePart\0\u{1}clearNegativeIntValue\0\u{1}clearNoStandardDescriptorAccessor\0\u{1}clearNumber\0\u{1}clearObjcClassPrefix\0\u{1}clearOneofIndex\0\u{1}clearOptimizeFor\0\u{1}clearOptions\0\u{1}clearOutputType\0\u{1}clearOverridableFeatures\0\u{1}clearPackage\0\u{1}clearPacked\0\u{1}clearPhpClassPrefix\0\u{1}clearPhpMetadataNamespace\0\u{1}clearPhpNamespace\0\u{1}clearPositiveIntValue\0\u{1}clearProto3Optional\0\u{1}clearPyGenericServices\0\u{1}clearRemovalError\0\u{1}clearRepeated\0\u{1}clearRepeatedFieldEncoding\0\u{1}clearReserved\0\u{1}clearRetention\0\u{1}clearRubyPackage\0\u{1}clearSemantic\0\u{1}clearServerStreaming\0\u{1}clearSourceCodeInfo\0\u{1}clearSourceContext\0\u{1}clearSourceFile\0\u{1}clearStart\0\u{1}clearStringValue\0\u{1}clearSwiftPrefix\0\u{1}clearSyntax\0\u{1}clearTrailingComments\0\u{1}clearType\0\u{1}clearTypeName\0\u{1}clearUnverifiedLazy\0\u{1}clearUtf8Validation\0\u{1}clearValue\0\u{1}clearVerification\0\u{1}clearVisibility\0\u{1}clearWeak\0\u{1}clientStreaming\0\u{1}code\0\u{1}codePoint\0\u{1}codeUnits\0\u{1}Collection\0\u{1}collector\0\u{1}comma\0\u{1}complexName\0\u{1}consumedBytes\0\u{1}contains\0\u{1}contentsOf\0\u{1}ContiguousBytes\0\u{1}copy\0\u{1}count\0\u{1}countVarintsInBuffer\0\u{1}csharpNamespace\0\u{1}ctype\0\u{1}customCodable\0\u{1}CustomDebugStringConvertible\0\u{1}CustomStringConvertible\0\u{1}D\0\u{1}Data\0\u{1}dataResult\0\u{1}date\0\u{1}daySec\0\u{1}daysSinceEpoch\0\u{1}debugDescription\0\u{1}debugRedact\0\u{1}declaration\0\u{1}decoded\0\u{1}decodedFromJSONNull\0\u{1}decodeExtensionField\0\u{1}decodeExtensionFieldsAsMessageSet\0\u{1}decodeJSON\0\u{1}decodeMapField\0\u{1}decodeMessage\0\u{1}Decoder\0\u{1}decodeRepeated\0\u{1}decodeRepeatedBoolField\0\u{1}decodeRepeatedBytesField\0\u{1}decodeRepeatedDoubleField\0\u{1}decodeRepeatedEnumField\0\u{1}decodeRepeatedFixed32Field\0\u{1}decodeRepeatedFixed64Field\0\u{1}decodeRepeatedFloatField\0\u{1}decodeRepeatedGroupField\0\u{1}decodeRepeatedInt32Field\0\u{1}decodeRepeatedInt64Field\0\u{1}decodeRepeatedMessageField\0\u{1}decodeRepeatedSFixed32Field\0\u{1}decodeRepeatedSFixed64Field\0\u{1}decodeRepeatedSInt32Field\0\u{1}decodeRepeatedSInt64Field\0\u{1}decodeRepeatedStringField\0\u{1}decodeRepeatedUInt32Field\0\u{1}decodeRepeatedUInt64Field\0\u{1}decodeSingular\0\u{1}decodeSingularBoolField\0\u{1}decodeSingularBytesField\0\u{1}decodeSingularDoubleField\0\u{1}decodeSingularEnumField\0\u{1}decodeSingularFixed32Field\0\u{1}decodeSingularFixed64Field\0\u{1}decodeSingularFloatField\0\u{1}decodeSingularGroupField\0\u{1}decodeSingularInt32Field\0\u{1}decodeSingularInt64Field\0\u{1}decodeSingularMessageField\0\u{1}decodeSingularSFixed32Field\0\u{1}decodeSingularSFixed64Field\0\u{1}decodeSingularSInt32Field\0\u{1}decodeSingularSInt64Field\0\u{1}decodeSingularStringField\0\u{1}decodeSingularUInt32Field\0\u{1}decodeSingularUInt64Field\0\u{1}decodeTextFormat\0\u{1}defaultAnyTypeURLPrefix\0\u{1}defaults\0\u{1}defaultSymbolVisibility\0\u{1}defaultValue\0\u{1}dependency\0\u{1}deprecated\0\u{1}deprecatedLegacyJsonFieldConflicts\0\u{1}deprecationWarning\0\u{1}description\0\u{1}dict\0\u{1}Dictionary\0\u{1}dictionaryLiteral\0\u{1}digit\0\u{1}digit0\0\u{1}digit1\0\u{1}digitCount\0\u{1}digits\0\u{1}digitValue\0\u{1}discardableResult\0\u{1}discardUnknownFields\0\u{1}Double\0\u{1}doubleValue\0\u{1}dst\0\u{1}dstAny\0\u{1}dstExt\0\u{1}dstField\0\u{1}duplicateAnyTypeURL\0\u{1}duplicateField\0\u{1}duplicateSingularField\0\u{1}duration\0\u{1}E\0\u{1}edition\0\u{1}EditionDefault\0\u{1}editionDefaults\0\u{1}editionDeprecated\0\u{1}editionIntroduced\0\u{1}editionRemoved\0\u{1}Element\0\u{1}elements\0\u{1}else\0\u{1}emitExtensionFieldName\0\u{1}emitFieldName\0\u{1}emitFieldNumber\0\u{1}emptyAnyTypeURL\0\u{1}emptyData\0\u{1}encodeAsBytes\0\u{1}encoded\0\u{1}encodedJSONString\0\u{1}encodedSize\0\u{1}encodeField\0\u{1}encoder\0\u{1}end\0\u{1}endArray\0\u{1}endMessageField\0\u{1}endObject\0\u{1}endRegularField\0\u{1}enforceNamingStyle\0\u{1}enforceProtoLimits\0\u{1}enum\0\u{1}EnumReservedRange\0\u{1}enumType\0\u{1}enumvalue\0\u{1}Equatable\0\u{1}Error\0\u{1}excludingFieldNumber\0\u{1}execute\0\u{1}ExpressibleByArrayLiteral\0\u{1}ExpressibleByDictionaryLiteral\0\u{1}ext\0\u{1}extDecoder\0\u{1}extendedGraphemeClusterLiteral\0\u{1}ExtendedGraphemeClusterLiteralType\0\u{1}extendee\0\u{1}ExtensibleMessage\0\u{1}extension\0\u{1}ExtensionField\0\u{1}extensionFieldNumber\0\u{1}ExtensionFieldValueSet\0\u{1}ExtensionMap\0\u{1}extensionRange\0\u{1}extensions\0\u{1}extras\0\u{1}F\0\u{1}false\0\u{1}features\0\u{1}FeatureSetEditionDefault\0\u{1}featureSupport\0\u{1}field\0\u{1}fieldData\0\u{1}FieldMaskError\0\u{1}fieldName\0\u{1}fieldNameCount\0\u{1}fieldNum\0\u{1}fieldNumber\0\u{1}fieldNumberForProto\0\u{1}fieldPresence\0\u{1}fields\0\u{1}fieldSize\0\u{1}FieldTag\0\u{1}FieldType\0\u{1}file\0\u{1}fileName\0\u{1}filter\0\u{1}final\0\u{1}finiteOnly\0\u{1}first\0\u{1}firstItem\0\u{1}fixedFeatures\0\u{1}Float\0\u{1}floatLiteral\0\u{1}FloatLiteralType\0\u{1}for\0\u{1}forMessageName\0\u{1}formUnion\0\u{1}forReadingFrom\0\u{1}forTypeURL\0\u{1}ForwardParser\0\u{1}forWritingInto\0\u{1}fractionalDigits\0\u{1}from\0\u{1}fromAscii2\0\u{1}fromAscii4\0\u{1}fromByteOffset\0\u{1}fromHexDigit\0\u{1}fullName\0\u{1}func\0\u{1}function\0\u{1}G\0\u{1}get\0\u{1}getExtensionValue\0\u{1}Google_Protobuf_Any\0\u{1}Google_Protobuf_Api\0\u{1}Google_Protobuf_BoolValue\0\u{1}Google_Protobuf_BytesValue\0\u{1}Google_Protobuf_DescriptorProto\0\u{1}Google_Protobuf_DoubleValue\0\u{1}Google_Protobuf_Duration\0\u{1}Google_Protobuf_Edition\0\u{1}Google_Protobuf_Empty\0\u{1}Google_Protobuf_Enum\0\u{1}Google_Protobuf_EnumDescriptorProto\0\u{1}Google_Protobuf_EnumOptions\0\u{1}Google_Protobuf_EnumValue\0\u{1}Google_Protobuf_EnumValueDescriptorProto\0\u{1}Google_Protobuf_EnumValueOptions\0\u{1}Google_Protobuf_ExtensionRangeOptions\0\u{1}Google_Protobuf_FeatureSet\0\u{1}Google_Protobuf_FeatureSetDefaults\0\u{1}Google_Protobuf_Field\0\u{1}Google_Protobuf_FieldDescriptorProto\0\u{1}Google_Protobuf_FieldMask\0\u{1}Google_Protobuf_FieldOptions\0\u{1}Google_Protobuf_FileDescriptorProto\0\u{1}Google_Protobuf_FileDescriptorSet\0\u{1}Google_Protobuf_FileOptions\0\u{1}Google_Protobuf_FloatValue\0\u{1}Google_Protobuf_GeneratedCodeInfo\0\u{1}Google_Protobuf_Int32Value\0\u{1}Google_Protobuf_Int64Value\0\u{1}Google_Protobuf_ListValue\0\u{1}Google_Protobuf_MessageOptions\0\u{1}Google_Protobuf_Method\0\u{1}Google_Protobuf_MethodDescriptorProto\0\u{1}Google_Protobuf_MethodOptions\0\u{1}Google_Protobuf_Mixin\0\u{1}Google_Protobuf_NullValue\0\u{1}Google_Protobuf_OneofDescriptorProto\0\u{1}Google_Protobuf_OneofOptions\0\u{1}Google_Protobuf_Option\0\u{1}Google_Protobuf_ServiceDescriptorProto\0\u{1}Google_Protobuf_ServiceOptions\0\u{1}Google_Protobuf_SourceCodeInfo\0\u{1}Google_Protobuf_SourceContext\0\u{1}Google_Protobuf_StringValue\0\u{1}Google_Protobuf_Struct\0\u{1}Google_Protobuf_SymbolVisibility\0\u{1}Google_Protobuf_Syntax\0\u{1}Google_Protobuf_Timestamp\0\u{1}Google_Protobuf_Type\0\u{1}Google_Protobuf_UInt32Value\0\u{1}Google_Protobuf_UInt64Value\0\u{1}Google_Protobuf_UninterpretedOption\0\u{1}Google_Protobuf_Value\0\u{1}goPackage\0\u{1}gotData\0\u{1}group\0\u{1}groupFieldNumberStack\0\u{1}groupSize\0\u{1}guard\0\u{1}hadOneofValue\0\u{1}handleConflictingOneOf\0\u{1}handleInstruction\0\u{1}hasAggregateValue\0\u{1}hasAllowAlias\0\u{1}hasBegin\0\u{1}hasCcEnableArenas\0\u{1}hasCcGenericServices\0\u{1}hasClientStreaming\0\u{1}hasCsharpNamespace\0\u{1}hasCtype\0\u{1}hasData\0\u{1}hasDebugRedact\0\u{1}hasDefaultSymbolVisibility\0\u{1}hasDefaultValue\0\u{1}hasDeprecated\0\u{1}hasDeprecatedLegacyJsonFieldConflicts\0\u{1}hasDeprecationWarning\0\u{1}hasDoubleValue\0\u{1}hasEdition\0\u{1}hasEditionDeprecated\0\u{1}hasEditionIntroduced\0\u{1}hasEditionRemoved\0\u{1}hasEnd\0\u{1}hasEnforceNamingStyle\0\u{1}hasEnforceProtoLimits\0\u{1}hasEnumType\0\u{1}hasExplicitDelta\0\u{1}hasExtendee\0\u{1}hasExtensionValue\0\u{1}hasFeatures\0\u{1}hasFeatureSupport\0\u{1}hasFieldPresence\0\u{1}hasFixedFeatures\0\u{1}hasFullName\0\u{1}hasGoPackage\0\u{1}hash\0\u{1}Hashable\0\u{1}hasher\0\u{1}HashVisitor\0\u{1}hasIdempotencyLevel\0\u{1}hasIdentifierValue\0\u{1}hasInputType\0\u{1}hasIsExtension\0\u{1}hasJavaGenerateEqualsAndHash\0\u{1}hasJavaGenericServices\0\u{1}hasJavaMultipleFiles\0\u{1}hasJavaOuterClassname\0\u{1}hasJavaPackage\0\u{1}hasJavaStringCheckUtf8\0\u{1}hasJsonFormat\0\u{1}hasJsonName\0\u{1}hasJstype\0\u{1}hasLabel\0\u{1}hasLazy\0\u{1}hasLeadingComments\0\u{1}hasMapEntry\0\u{1}hasMaximumEdition\0\u{1}hasMessageEncoding\0\u{1}hasMessageSetWireFormat\0\u{1}hasMinimumEdition\0\u{1}hasName\0\u{1}hasNamePart\0\u{1}hasNegativeIntValue\0\u{1}hasNoStandardDescriptorAccessor\0\u{1}hasNumber\0\u{1}hasObjcClassPrefix\0\u{1}hasOneofIndex\0\u{1}hasOptimizeFor\0\u{1}hasOptions\0\u{1}hasOutputType\0\u{1}hasOverridableFeatures\0\u{1}hasPackage\0\u{1}hasPacked\0\u{1}hasPhpClassPrefix\0\u{1}hasPhpMetadataNamespace\0\u{1}hasPhpNamespace\0\u{1}hasPositiveIntValue\0\u{1}hasProto3Optional\0\u{1}hasPyGenericServices\0\u{1}hasRemovalError\0\u{1}hasRepeated\0\u{1}hasRepeatedFieldEncoding\0\u{1}hasReserved\0\u{1}hasRetention\0\u{1}hasRubyPackage\0\u{1}hasSemantic\0\u{1}hasServerStreaming\0\u{1}hasSourceCodeInfo\0\u{1}hasSourceContext\0\u{1}hasSourceFile\0\u{1}hasStart\0\u{1}hasStringValue\0\u{1}hasSwiftPrefix\0\u{1}hasSyntax\0\u{1}hasTrailingComments\0\u{1}hasType\0\u{1}hasTypeName\0\u{1}hasUnverifiedLazy\0\u{1}hasUtf8Validation\0\u{1}hasValue\0\u{1}hasVerification\0\u{1}hasVisibility\0\u{1}hasWeak\0\u{1}hour\0\u{1}i\0\u{1}idempotencyLevel\0\u{1}identifierValue\0\u{1}if\0\u{1}ignoreUnknownExtensionFields\0\u{1}ignoreUnknownFields\0\u{1}index\0\u{1}init\0\u{1}inout\0\u{1}inputType\0\u{1}insert\0\u{1}Instruction\0\u{1}Int\0\u{1}Int32\0\u{1}Int64\0\u{1}Int8\0\u{1}integerLiteral\0\u{1}IntegerLiteralType\0\u{1}intern\0\u{1}Internal\0\u{1}InternalState\0\u{1}intersect\0\u{1}into\0\u{1}ints\0\u{1}invalidAnyTypeURL\0\u{1}isA\0\u{1}isEqual\0\u{1}isEqualTo\0\u{1}isExtension\0\u{1}isHexDigit\0\u{1}isInitialized\0\u{1}isNegative\0\u{1}isPathValid\0\u{1}isReserved\0\u{1}isValid\0\u{1}isValidHexDigit\0\u{1}itemTagsEncodedSize\0\u{1}iterator\0\u{1}javaGenerateEqualsAndHash\0\u{1}javaGenericServices\0\u{1}javaMultipleFiles\0\u{1}javaOuterClassname\0\u{1}javaPackage\0\u{1}javaStringCheckUtf8\0\u{1}JSONDecoder\0\u{1}JSONDecoding\0\u{1}JSONDecodingError\0\u{1}JSONDecodingOptions\0\u{1}jsonEncoder\0\u{1}JSONEncoding\0\u{1}JSONEncodingError\0\u{1}JSONEncodingOptions\0\u{1}JSONEncodingVisitor\0\u{1}jsonFormat\0\u{1}JSONMapEncodingVisitor\0\u{1}jsonName\0\u{1}jsonPath\0\u{1}jsonPaths\0\u{1}JSONScanner\0\u{1}jsonString\0\u{1}jsonText\0\u{1}jsonUTF8Bytes\0\u{1}jsonUTF8Data\0\u{1}jstype\0\u{1}k\0\u{1}kChunkSize\0\u{1}Key\0\u{1}keyField\0\u{1}keyFieldOpt\0\u{1}keysSeen\0\u{1}KeyType\0\u{1}kind\0\u{1}l\0\u{1}label\0\u{1}lazy\0\u{1}leadingComments\0\u{1}leadingDetachedComments\0\u{1}leaves\0\u{1}length\0\u{1}lessThan\0\u{1}let\0\u{1}lhs\0\u{1}line\0\u{1}list\0\u{1}listOfMessages\0\u{1}listValue\0\u{1}littleEndian\0\u{1}load\0\u{1}localHasher\0\u{1}location\0\u{1}M\0\u{1}major\0\u{1}makeAsyncIterator\0\u{1}makeIterator\0\u{1}malformedLength\0\u{1}mapEntry\0\u{1}MapKeyType\0\u{1}mapToMessages\0\u{1}MapValueType\0\u{1}mapVisitor\0\u{1}mask\0\u{1}maximumEdition\0\u{1}mdayStart\0\u{1}merge\0\u{1}MergeOptions\0\u{1}message\0\u{1}messageDepthLimit\0\u{1}messageEncoding\0\u{1}MessageExtension\0\u{1}MessageFieldPresenceVisitor\0\u{1}MessageImplementationBase\0\u{1}MessageMergeDecoder\0\u{1}MessageMergeVisitor\0\u{1}MessageSet\0\u{1}messageSetWireFormat\0\u{1}messageSize\0\u{1}messageType\0\u{1}method\0\u{1}methods\0\u{1}min\0\u{1}minimumEdition\0\u{1}minor\0\u{1}mixins\0\u{1}modify\0\u{1}month\0\u{1}msgExtension\0\u{1}multiple\0\u{1}mutating\0\u{1}n\0\u{1}name\0\u{1}NameDescription\0\u{1}NameMap\0\u{1}NamePart\0\u{1}names\0\u{1}nanos\0\u{1}negativeIntValue\0\u{1}nestedOptions\0\u{1}nestedType\0\u{1}newExtensible\0\u{1}newL\0\u{1}newList\0\u{1}newMessage\0\u{1}newValue\0\u{1}next\0\u{1}nextByte\0\u{1}nextFieldNumber\0\u{1}nextInstruction\0\u{1}nextInt32\0\u{1}nextNullTerminatedString\0\u{1}nextNullTerminatedStringArray\0\u{1}nextNumber\0\u{1}nextUInt64\0\u{1}nextVarInt\0\u{1}nil\0\u{1}nilLiteral\0\u{1}noBytesAvailable\0\u{1}nodeIndex\0\u{1}NonEmptyCheckVisitor\0\u{1}nonisolated\0\u{1}noStandardDescriptorAccessor\0\u{1}nullValue\0\u{1}number\0\u{1}numberValue\0\u{1}objcClassPrefix\0\u{1}of\0\u{1}OneOf_Kind\0\u{1}oneofDecl\0\u{1}oneofIndex\0\u{1}oneofs\0\u{1}optimizeFor\0\u{1}OptimizeMode\0\u{1}OptionalEnumExtensionField\0\u{1}OptionalExtensionField\0\u{1}OptionalGroupExtensionField\0\u{1}OptionalMessageExtensionField\0\u{1}optionDependency\0\u{1}OptionRetention\0\u{1}options\0\u{1}OptionTargetType\0\u{1}order\0\u{1}other\0\u{1}others\0\u{1}out\0\u{1}outputType\0\u{1}overridableFeatures\0\u{1}p\0\u{1}package\0\u{1}packed\0\u{1}PackedEnumExtensionField\0\u{1}PackedExtensionField\0\u{1}padding\0\u{1}parent\0\u{1}parse\0\u{1}partial\0\u{1}path\0\u{1}PathDecoder\0\u{1}PathDecodingError\0\u{1}paths\0\u{1}PathVisitor\0\u{1}payload\0\u{1}payloadSize\0\u{1}phpClassPrefix\0\u{1}phpMetadataNamespace\0\u{1}phpNamespace\0\u{1}pos\0\u{1}positiveIntValue\0\u{1}prefix\0\u{1}preserveProtoFieldNames\0\u{1}preTraverse\0\u{1}previousNumber\0\u{1}prevWasDot\0\u{1}printUnknownFields\0\u{1}programBuffer\0\u{1}programFormat\0\u{1}proto2\0\u{1}proto3DefaultValue\0\u{1}proto3Optional\0\u{1}protobuf_extensionFieldValues\0\u{1}protobuf_fieldNumber\0\u{1}protobuf_generated_isEqualTo\0\u{1}protobuf_nameMap\0\u{1}protobuf_newField\0\u{1}protobuf_package\0\u{1}ProtobufAPIVersion_2\0\u{1}ProtobufAPIVersionCheck\0\u{1}ProtobufBool\0\u{1}ProtobufBytes\0\u{1}protobufData\0\u{1}ProtobufDouble\0\u{1}ProtobufEnumMap\0\u{1}protobufExtension\0\u{1}ProtobufFixed32\0\u{1}ProtobufFixed64\0\u{1}ProtobufFloat\0\u{1}ProtobufInt32\0\u{1}ProtobufInt64\0\u{1}ProtobufMap\0\u{1}ProtobufMessageMap\0\u{1}ProtobufSFixed32\0\u{1}ProtobufSFixed64\0\u{1}ProtobufSInt32\0\u{1}ProtobufSInt64\0\u{1}ProtobufString\0\u{1}ProtobufUInt32\0\u{1}ProtobufUInt64\0\u{1}protocol\0\u{1}protoFieldName\0\u{1}ProtoLimitsFeature\0\u{1}protoMessageName\0\u{1}ProtoNameProviding\0\u{1}protoPaths\0\u{1}public\0\u{1}publicDependency\0\u{1}putBoolValue\0\u{1}putBytesValue\0\u{1}putDoubleValue\0\u{1}putEnumValue\0\u{1}putFixedUInt32\0\u{1}putFixedUInt64\0\u{1}putFloatValue\0\u{1}putInt64\0\u{1}putStringValue\0\u{1}putUInt64\0\u{1}putUInt64Hex\0\u{1}putVarInt\0\u{1}putZigZagVarInt\0\u{1}pyGenericServices\0\u{1}R\0\u{1}rawChars\0\u{1}RawRepresentable\0\u{1}RawValue\0\u{1}read4HexDigits\0\u{1}readBytes\0\u{1}reader\0\u{1}rebuilt\0\u{1}register\0\u{1}remainingProgram\0\u{1}removalError\0\u{1}removingAllFieldsOf\0\u{1}repeated\0\u{1}RepeatedEnumExtensionField\0\u{1}RepeatedExtensionField\0\u{1}repeatedFieldEncoding\0\u{1}RepeatedGroupExtensionField\0\u{1}RepeatedMessageExtensionField\0\u{1}repeating\0\u{1}replaceMessageFields\0\u{1}replaceRepeatedFields\0\u{1}requestStreaming\0\u{1}requestTypeURL\0\u{1}requiredSize\0\u{1}responseStreaming\0\u{1}responseTypeURL\0\u{1}result\0\u{1}retention\0\u{1}rethrows\0\u{1}ReturnType\0\u{1}revision\0\u{1}rhs\0\u{1}root\0\u{1}rubyPackage\0\u{1}s\0\u{1}sawBackslash\0\u{1}sawPercentEncoding\0\u{1}sawSection4Characters\0\u{1}sawSection5Characters\0\u{1}Scalar\0\u{1}scan\0\u{1}scanner\0\u{1}seconds\0\u{1}segmentStart\0\u{1}self\0\u{1}semantic\0\u{1}Sendable\0\u{1}separator\0\u{1}serialize\0\u{1}serializedBytes\0\u{1}serializedData\0\u{1}serializedSize\0\u{1}serverStreaming\0\u{1}service\0\u{1}set\0\u{1}setExtensionValue\0\u{1}shift\0\u{1}SimpleExtensionMap\0\u{1}size\0\u{1}sizer\0\u{1}source\0\u{1}sourceCodeInfo\0\u{1}sourceContext\0\u{1}sourceEncoding\0\u{1}sourceFile\0\u{1}SourceLocation\0\u{1}span\0\u{1}split\0\u{1}stack\0\u{1}start\0\u{1}startArray\0\u{1}startArrayObject\0\u{1}startField\0\u{1}startIndex\0\u{1}startMessageField\0\u{1}startObject\0\u{1}startRegularField\0\u{1}state\0\u{1}static\0\u{1}StaticString\0\u{1}storage\0\u{1}String\0\u{1}stringLiteral\0\u{1}StringLiteralType\0\u{1}stringResult\0\u{1}stringValue\0\u{1}strtod\0\u{1}struct\0\u{1}structValue\0\u{1}sub\0\u{1}subDecoder\0\u{1}subscript\0\u{1}Substring\0\u{1}subtract\0\u{1}subVisitor\0\u{1}swappedTypeURLIndex\0\u{1}swappedTypeURLOrder\0\u{1}swappedValueIndex\0\u{1}swappedValueOrder\0\u{1}Swift\0\u{1}swiftPrefix\0\u{1}SwiftProtobufContiguousBytes\0\u{1}SwiftProtobufError\0\u{1}syntax\0\u{1}T\0\u{1}tag\0\u{1}targetFieldNumber\0\u{1}targets\0\u{1}terminator\0\u{1}testDecoder\0\u{1}text\0\u{1}textDecoder\0\u{1}TextFormatDecoder\0\u{1}TextFormatDecoding\0\u{1}textFormatDecodingError\0\u{1}TextFormatDecodingOptions\0\u{1}TextFormatEncodingOptions\0\u{1}TextFormatEncodingVisitor\0\u{1}textFormatString\0\u{1}throwOrIgnore\0\u{1}throws\0\u{1}timeInterval\0\u{1}timeIntervalSince1970\0\u{1}timeIntervalSinceReferenceDate\0\u{1}tmp\0\u{1}tooLarge\0\u{1}total\0\u{1}totalArrayDepth\0\u{1}totalSize\0\u{1}trailingComments\0\u{1}traverse\0\u{1}tree\0\u{1}trim\0\u{1}true\0\u{1}try\0\u{1}type\0\u{1}typealias\0\u{1}TypeEnum\0\u{1}typeName\0\u{1}typePrefix\0\u{1}typeStart\0\u{1}typeUnknown\0\u{1}typeURL\0\u{1}UInt32\0\u{1}UInt64\0\u{1}UInt8\0\u{1}unchecked\0\u{1}Unicode\0\u{1}unicodeScalarLiteral\0\u{1}UnicodeScalarLiteralType\0\u{1}unicodeScalars\0\u{1}UnicodeScalarView\0\u{1}uninterpretedOption\0\u{1}union\0\u{1}uniqueStorage\0\u{1}unknown\0\u{1}unknownFields\0\u{1}UnknownStorage\0\u{1}unpackOptions\0\u{1}unpackTo\0\u{1}UnsafeBufferPointer\0\u{1}UnsafeMutablePointer\0\u{1}UnsafeMutableRawBufferPointer\0\u{1}UnsafeRawBufferPointer\0\u{1}UnsafeRawPointer\0\u{1}unverifiedLazy\0\u{1}updatedOptions\0\u{1}uppercasedAssumingASCII\0\u{1}url\0\u{1}useDeterministicOrdering\0\u{1}utf8\0\u{1}utf8Ptr\0\u{1}utf8ToDouble\0\u{1}utf8Validation\0\u{1}UTF8View\0\u{1}V\0\u{1}value\0\u{1}valueField\0\u{1}values\0\u{1}ValueType\0\u{1}var\0\u{1}verification\0\u{1}VerificationState\0\u{1}version\0\u{1}versionString\0\u{1}visibility\0\u{1}VisibilityFeature\0\u{1}visitExtensionFields\0\u{1}visitExtensionFieldsAsMessageSet\0\u{1}visitMapField\0\u{1}Visitor\0\u{1}visitPacked\0\u{1}visitPackedBoolField\0\u{1}visitPackedDoubleField\0\u{1}visitPackedEnumField\0\u{1}visitPackedFixed32Field\0\u{1}visitPackedFixed64Field\0\u{1}visitPackedFloatField\0\u{1}visitPackedInt32Field\0\u{1}visitPackedInt64Field\0\u{1}visitPackedSFixed32Field\0\u{1}visitPackedSFixed64Field\0\u{1}visitPackedSInt32Field\0\u{1}visitPackedSInt64Field\0\u{1}visitPackedUInt32Field\0\u{1}visitPackedUInt64Field\0\u{1}visitRepeated\0\u{1}visitRepeatedBoolField\0\u{1}visitRepeatedBytesField\0\u{1}visitRepeatedDoubleField\0\u{1}visitRepeatedEnumField\0\u{1}visitRepeatedFixed32Field\0\u{1}visitRepeatedFixed64Field\0\u{1}visitRepeatedFloatField\0\u{1}visitRepeatedGroupField\0\u{1}visitRepeatedInt32Field\0\u{1}visitRepeatedInt64Field\0\u{1}visitRepeatedMessageField\0\u{1}visitRepeatedSFixed32Field\0\u{1}visitRepeatedSFixed64Field\0\u{1}visitRepeatedSInt32Field\0\u{1}visitRepeatedSInt64Field\0\u{1}visitRepeatedStringField\0\u{1}visitRepeatedUInt32Field\0\u{1}visitRepeatedUInt64Field\0\u{1}visitSingular\0\u{1}visitSingularBoolField\0\u{1}visitSingularBytesField\0\u{1}visitSingularDoubleField\0\u{1}visitSingularEnumField\0\u{1}visitSingularFixed32Field\0\u{1}visitSingularFixed64Field\0\u{1}visitSingularFloatField\0\u{1}visitSingularGroupField\0\u{1}visitSingularInt32Field\0\u{1}visitSingularInt64Field\0\u{1}visitSingularMessageField\0\u{1}visitSingularSFixed32Field\0\u{1}visitSingularSFixed64Field\0\u{1}visitSingularSInt32Field\0\u{1}visitSingularSInt64Field\0\u{1}visitSingularStringField\0\u{1}visitSingularUInt32Field\0\u{1}visitSingularUInt64Field\0\u{1}visitUnknown\0\u{1}Void\0\u{1}wasDecoded\0\u{1}weak\0\u{1}weakDependency\0\u{1}where\0\u{1}wireFormat\0\u{1}with\0\u{1}withUnsafeBytes\0\u{1}withUnsafeMutableBytes\0\u{1}work\0\u{1}workingCopy\0\u{1}Wrapped\0\u{1}WrappedType\0\u{1}wrappedValue\0\u{1}written\0\u{1}yday\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE\0\u{1}addPath\0\u{1}adjusted\0\u{1}aggregateValue\0\u{1}allCases\0\u{1}allowAlias\0\u{1}alwaysPrintEnumsAsInts\0\u{1}alwaysPrintInt64sAsNumbers\0\u{1}annotation\0\u{1}any\0\u{1}AnyExtensionField\0\u{1}AnyMessageExtension\0\u{1}AnyMessageStorage\0\u{1}anySelf\0\u{1}AnyUnpackError\0\u{1}append\0\u{1}appendCurrent\0\u{1}appended\0\u{1}appendUIntHex\0\u{1}appendUnknown\0\u{1}areAllInitialized\0\u{1}Array\0\u{1}arrayDepth\0\u{1}arrayLiteral\0\u{1}arraySeparator\0\u{1}as\0\u{1}asciiZero\0\u{1}async\0\u{1}AsyncIterator\0\u{1}AsyncIteratorProtocol\0\u{1}AsyncMessageSequence\0\u{1}available\0\u{1}b\0\u{1}Base\0\u{1}base64Values\0\u{1}baseAddress\0\u{1}BaseType\0\u{1}begin\0\u{1}binary\0\u{1}BinaryDecoder\0\u{1}BinaryDecoding\0\u{1}BinaryDecodingError\0\u{1}BinaryDecodingOptions\0\u{1}BinaryDelimited\0\u{1}BinaryEncoder\0\u{1}BinaryEncodingError\0\u{1}BinaryEncodingMessageSetSizeVisitor\0\u{1}BinaryEncodingMessageSetVisitor\0\u{1}BinaryEncodingOptions\0\u{1}BinaryEncodingSizeVisitor\0\u{1}BinaryEncodingVisitor\0\u{1}binaryOptions\0\u{1}binaryProtobufDelimitedMessages\0\u{1}binaryRemainingDepth\0\u{1}BinaryStreamDecoding\0\u{1}binaryStreamDecodingError\0\u{1}bitPattern\0\u{1}body\0\u{1}Bool\0\u{1}booleanLiteral\0\u{1}BooleanLiteralType\0\u{1}boolValue\0\u{1}buffer\0\u{1}byte\0\u{1}bytecode\0\u{1}BytecodeReader\0\u{1}bytes\0\u{1}bytesInGroup\0\u{1}bytesNeeded\0\u{1}bytesRead\0\u{1}c\0\u{1}candidate\0\u{1}canonical\0\u{1}capitalizeNext\0\u{1}cardinality\0\u{1}case\0\u{1}CaseIterable\0\u{1}castedValue\0\u{1}ccEnableArenas\0\u{1}ccGenericServices\0\u{1}Character\0\u{1}chars\0\u{1}checker\0\u{1}checkProgramFormat\0\u{1}chunk\0\u{1}class\0\u{1}clearAggregateValue\0\u{1}clearAllowAlias\0\u{1}clearBegin\0\u{1}clearCcEnableArenas\0\u{1}clearCcGenericServices\0\u{1}clearClientStreaming\0\u{1}clearCsharpNamespace\0\u{1}clearCtype\0\u{1}clearDebugRedact\0\u{1}clearDefaultSymbolVisibility\0\u{1}clearDefaultValue\0\u{1}clearDeprecated\0\u{1}clearDeprecatedLegacyJsonFieldConflicts\0\u{1}clearDeprecationWarning\0\u{1}clearDoubleValue\0\u{1}clearEdition\0\u{1}clearEditionDeprecated\0\u{1}clearEditionIntroduced\0\u{1}clearEditionRemoved\0\u{1}clearEnd\0\u{1}clearEnforceNamingStyle\0\u{1}clearEnforceProtoLimits\0\u{1}clearEnumType\0\u{1}clearExtendee\0\u{1}clearExtensionValue\0\u{1}clearFeatures\0\u{1}clearFeatureSupport\0\u{1}clearFieldPresence\0\u{1}clearFixedFeatures\0\u{1}clearFullName\0\u{1}clearGoPackage\0\u{1}clearIdempotencyLevel\0\u{1}clearIdentifierValue\0\u{1}clearInputType\0\u{1}clearIsExtension\0\u{1}clearJavaGenerateEqualsAndHash\0\u{1}clearJavaGenericServices\0\u{1}clearJavaMultipleFiles\0\u{1}clearJavaOuterClassname\0\u{1}clearJavaPackage\0\u{1}clearJavaStringCheckUtf8\0\u{1}clearJsonFormat\0\u{1}clearJsonName\0\u{1}clearJstype\0\u{1}clearLabel\0\u{1}clearLazy\0\u{1}clearLeadingComments\0\u{1}clearMapEntry\0\u{1}clearMaximumEdition\0\u{1}clearMessageEncoding\0\u{1}clearMessageSetWireFormat\0\u{1}clearMinimumEdition\0\u{1}clearName\0\u{1}clearNamePart\0\u{1}clearNegativeIntValue\0\u{1}clearNoStandardDescriptorAccessor\0\u{1}clearNumber\0\u{1}clearObjcClassPrefix\0\u{1}clearOneofIndex\0\u{1}clearOptimizeFor\0\u{1}clearOptions\0\u{1}clearOutputType\0\u{1}clearOverridableFeatures\0\u{1}clearPackage\0\u{1}clearPacked\0\u{1}clearPhpClassPrefix\0\u{1}clearPhpMetadataNamespace\0\u{1}clearPhpNamespace\0\u{1}clearPositiveIntValue\0\u{1}clearProto3Optional\0\u{1}clearPyGenericServices\0\u{1}clearRemovalError\0\u{1}clearRepeated\0\u{1}clearRepeatedFieldEncoding\0\u{1}clearReserved\0\u{1}clearRetention\0\u{1}clearRubyPackage\0\u{1}clearSemantic\0\u{1}clearServerStreaming\0\u{1}clearSourceCodeInfo\0\u{1}clearSourceContext\0\u{1}clearSourceFile\0\u{1}clearStart\0\u{1}clearStringValue\0\u{1}clearSwiftPrefix\0\u{1}clearSyntax\0\u{1}clearTrailingComments\0\u{1}clearType\0\u{1}clearTypeName\0\u{1}clearUnverifiedLazy\0\u{1}clearUtf8Validation\0\u{1}clearValue\0\u{1}clearVerification\0\u{1}clearVisibility\0\u{1}clearWeak\0\u{1}clientStreaming\0\u{1}code\0\u{1}codePoint\0\u{1}Collection\0\u{1}collector\0\u{1}comma\0\u{1}complexName\0\u{1}consumedBytes\0\u{1}contains\0\u{1}contentsOf\0\u{1}ContiguousBytes\0\u{1}copy\0\u{1}count\0\u{1}countVarintsInBuffer\0\u{1}csharpNamespace\0\u{1}ctype\0\u{1}customCodable\0\u{1}CustomDebugStringConvertible\0\u{1}CustomStringConvertible\0\u{1}D\0\u{1}Data\0\u{1}dataResult\0\u{1}date\0\u{1}daySec\0\u{1}daysSinceEpoch\0\u{1}debugDescription\0\u{1}debugRedact\0\u{1}declaration\0\u{1}decoded\0\u{1}decodedFromJSONNull\0\u{1}decodeExtensionField\0\u{1}decodeExtensionFieldsAsMessageSet\0\u{1}decodeJSON\0\u{1}decodeMapField\0\u{1}decodeMessage\0\u{1}Decoder\0\u{1}decodeRepeated\0\u{1}decodeRepeatedBoolField\0\u{1}decodeRepeatedBytesField\0\u{1}decodeRepeatedDoubleField\0\u{1}decodeRepeatedEnumField\0\u{1}decodeRepeatedFixed32Field\0\u{1}decodeRepeatedFixed64Field\0\u{1}decodeRepeatedFloatField\0\u{1}decodeRepeatedGroupField\0\u{1}decodeRepeatedInt32Field\0\u{1}decodeRepeatedInt64Field\0\u{1}decodeRepeatedMessageField\0\u{1}decodeRepeatedSFixed32Field\0\u{1}decodeRepeatedSFixed64Field\0\u{1}decodeRepeatedSInt32Field\0\u{1}decodeRepeatedSInt64Field\0\u{1}decodeRepeatedStringField\0\u{1}decodeRepeatedUInt32Field\0\u{1}decodeRepeatedUInt64Field\0\u{1}decodeSingular\0\u{1}decodeSingularBoolField\0\u{1}decodeSingularBytesField\0\u{1}decodeSingularDoubleField\0\u{1}decodeSingularEnumField\0\u{1}decodeSingularFixed32Field\0\u{1}decodeSingularFixed64Field\0\u{1}decodeSingularFloatField\0\u{1}decodeSingularGroupField\0\u{1}decodeSingularInt32Field\0\u{1}decodeSingularInt64Field\0\u{1}decodeSingularMessageField\0\u{1}decodeSingularSFixed32Field\0\u{1}decodeSingularSFixed64Field\0\u{1}decodeSingularSInt32Field\0\u{1}decodeSingularSInt64Field\0\u{1}decodeSingularStringField\0\u{1}decodeSingularUInt32Field\0\u{1}decodeSingularUInt64Field\0\u{1}decodeTextFormat\0\u{1}defaultAnyTypeURLPrefix\0\u{1}defaults\0\u{1}defaultSymbolVisibility\0\u{1}defaultValue\0\u{1}dependency\0\u{1}deprecated\0\u{1}deprecatedLegacyJsonFieldConflicts\0\u{1}deprecationWarning\0\u{1}description\0\u{1}dict\0\u{1}Dictionary\0\u{1}dictionaryLiteral\0\u{1}digit\0\u{1}digit0\0\u{1}digit1\0\u{1}digitCount\0\u{1}digits\0\u{1}digitValue\0\u{1}discardableResult\0\u{1}discardUnknownFields\0\u{1}Double\0\u{1}doubleValue\0\u{1}dst\0\u{1}dstAny\0\u{1}dstExt\0\u{1}dstField\0\u{1}duplicateAnyTypeURL\0\u{1}duplicateField\0\u{1}duplicateSingularField\0\u{1}duration\0\u{1}E\0\u{1}edition\0\u{1}EditionDefault\0\u{1}editionDefaults\0\u{1}editionDeprecated\0\u{1}editionIntroduced\0\u{1}editionRemoved\0\u{1}Element\0\u{1}elements\0\u{1}else\0\u{1}emitExtensionFieldName\0\u{1}emitFieldName\0\u{1}emitFieldNumber\0\u{1}emptyAnyTypeURL\0\u{1}emptyData\0\u{1}encodeAsBytes\0\u{1}encoded\0\u{1}encodedJSONString\0\u{1}encodedSize\0\u{1}encodeField\0\u{1}encoder\0\u{1}end\0\u{1}endArray\0\u{1}endMessageField\0\u{1}endObject\0\u{1}endRegularField\0\u{1}enforceNamingStyle\0\u{1}enforceProtoLimits\0\u{1}enum\0\u{1}EnumReservedRange\0\u{1}enumType\0\u{1}enumvalue\0\u{1}Equatable\0\u{1}Error\0\u{1}excludingFieldNumber\0\u{1}execute\0\u{1}ExpressibleByArrayLiteral\0\u{1}ExpressibleByDictionaryLiteral\0\u{1}ext\0\u{1}extDecoder\0\u{1}extendedGraphemeClusterLiteral\0\u{1}ExtendedGraphemeClusterLiteralType\0\u{1}extendee\0\u{1}ExtensibleMessage\0\u{1}extension\0\u{1}ExtensionField\0\u{1}extensionFieldNumber\0\u{1}ExtensionFieldValueSet\0\u{1}ExtensionMap\0\u{1}extensionRange\0\u{1}extensions\0\u{1}extras\0\u{1}F\0\u{1}false\0\u{1}features\0\u{1}FeatureSetEditionDefault\0\u{1}featureSupport\0\u{1}field\0\u{1}fieldData\0\u{1}FieldMaskError\0\u{1}fieldName\0\u{1}fieldNameCount\0\u{1}fieldNum\0\u{1}fieldNumber\0\u{1}fieldNumberForProto\0\u{1}fieldPresence\0\u{1}fields\0\u{1}fieldSize\0\u{1}FieldTag\0\u{1}FieldType\0\u{1}file\0\u{1}fileName\0\u{1}filter\0\u{1}final\0\u{1}finiteOnly\0\u{1}first\0\u{1}firstItem\0\u{1}fixedFeatures\0\u{1}Float\0\u{1}floatLiteral\0\u{1}FloatLiteralType\0\u{1}for\0\u{1}forMessageName\0\u{1}formUnion\0\u{1}forReadingFrom\0\u{1}forTypeURL\0\u{1}ForwardParser\0\u{1}forWritingInto\0\u{1}fractionalDigits\0\u{1}from\0\u{1}fromAscii2\0\u{1}fromAscii4\0\u{1}fromByteOffset\0\u{1}fromHexDigit\0\u{1}fullName\0\u{1}func\0\u{1}function\0\u{1}G\0\u{1}get\0\u{1}getExtensionValue\0\u{1}Google_Protobuf_Any\0\u{1}Google_Protobuf_Api\0\u{1}Google_Protobuf_BoolValue\0\u{1}Google_Protobuf_BytesValue\0\u{1}Google_Protobuf_DescriptorProto\0\u{1}Google_Protobuf_DoubleValue\0\u{1}Google_Protobuf_Duration\0\u{1}Google_Protobuf_Edition\0\u{1}Google_Protobuf_Empty\0\u{1}Google_Protobuf_Enum\0\u{1}Google_Protobuf_EnumDescriptorProto\0\u{1}Google_Protobuf_EnumOptions\0\u{1}Google_Protobuf_EnumValue\0\u{1}Google_Protobuf_EnumValueDescriptorProto\0\u{1}Google_Protobuf_EnumValueOptions\0\u{1}Google_Protobuf_ExtensionRangeOptions\0\u{1}Google_Protobuf_FeatureSet\0\u{1}Google_Protobuf_FeatureSetDefaults\0\u{1}Google_Protobuf_Field\0\u{1}Google_Protobuf_FieldDescriptorProto\0\u{1}Google_Protobuf_FieldMask\0\u{1}Google_Protobuf_FieldOptions\0\u{1}Google_Protobuf_FileDescriptorProto\0\u{1}Google_Protobuf_FileDescriptorSet\0\u{1}Google_Protobuf_FileOptions\0\u{1}Google_Protobuf_FloatValue\0\u{1}Google_Protobuf_GeneratedCodeInfo\0\u{1}Google_Protobuf_Int32Value\0\u{1}Google_Protobuf_Int64Value\0\u{1}Google_Protobuf_ListValue\0\u{1}Google_Protobuf_MessageOptions\0\u{1}Google_Protobuf_Method\0\u{1}Google_Protobuf_MethodDescriptorProto\0\u{1}Google_Protobuf_MethodOptions\0\u{1}Google_Protobuf_Mixin\0\u{1}Google_Protobuf_NullValue\0\u{1}Google_Protobuf_OneofDescriptorProto\0\u{1}Google_Protobuf_OneofOptions\0\u{1}Google_Protobuf_Option\0\u{1}Google_Protobuf_ServiceDescriptorProto\0\u{1}Google_Protobuf_ServiceOptions\0\u{1}Google_Protobuf_SourceCodeInfo\0\u{1}Google_Protobuf_SourceContext\0\u{1}Google_Protobuf_StringValue\0\u{1}Google_Protobuf_Struct\0\u{1}Google_Protobuf_SymbolVisibility\0\u{1}Google_Protobuf_Syntax\0\u{1}Google_Protobuf_Timestamp\0\u{1}Google_Protobuf_Type\0\u{1}Google_Protobuf_UInt32Value\0\u{1}Google_Protobuf_UInt64Value\0\u{1}Google_Protobuf_UninterpretedOption\0\u{1}Google_Protobuf_Value\0\u{1}goPackage\0\u{1}gotData\0\u{1}group\0\u{1}groupFieldNumberStack\0\u{1}groupSize\0\u{1}guard\0\u{1}hadOneofValue\0\u{1}handleConflictingOneOf\0\u{1}handleInstruction\0\u{1}hasAggregateValue\0\u{1}hasAllowAlias\0\u{1}hasBegin\0\u{1}hasCcEnableArenas\0\u{1}hasCcGenericServices\0\u{1}hasClientStreaming\0\u{1}hasCsharpNamespace\0\u{1}hasCtype\0\u{1}hasData\0\u{1}hasDebugRedact\0\u{1}hasDefaultSymbolVisibility\0\u{1}hasDefaultValue\0\u{1}hasDeprecated\0\u{1}hasDeprecatedLegacyJsonFieldConflicts\0\u{1}hasDeprecationWarning\0\u{1}hasDoubleValue\0\u{1}hasEdition\0\u{1}hasEditionDeprecated\0\u{1}hasEditionIntroduced\0\u{1}hasEditionRemoved\0\u{1}hasEnd\0\u{1}hasEnforceNamingStyle\0\u{1}hasEnforceProtoLimits\0\u{1}hasEnumType\0\u{1}hasExplicitDelta\0\u{1}hasExtendee\0\u{1}hasExtensionValue\0\u{1}hasFeatures\0\u{1}hasFeatureSupport\0\u{1}hasFieldPresence\0\u{1}hasFixedFeatures\0\u{1}hasFullName\0\u{1}hasGoPackage\0\u{1}hash\0\u{1}Hashable\0\u{1}hasher\0\u{1}HashVisitor\0\u{1}hasIdempotencyLevel\0\u{1}hasIdentifierValue\0\u{1}hasInputType\0\u{1}hasIsExtension\0\u{1}hasJavaGenerateEqualsAndHash\0\u{1}hasJavaGenericServices\0\u{1}hasJavaMultipleFiles\0\u{1}hasJavaOuterClassname\0\u{1}hasJavaPackage\0\u{1}hasJavaStringCheckUtf8\0\u{1}hasJsonFormat\0\u{1}hasJsonName\0\u{1}hasJstype\0\u{1}hasLabel\0\u{1}hasLazy\0\u{1}hasLeadingComments\0\u{1}hasMapEntry\0\u{1}hasMaximumEdition\0\u{1}hasMessageEncoding\0\u{1}hasMessageSetWireFormat\0\u{1}hasMinimumEdition\0\u{1}hasName\0\u{1}hasNamePart\0\u{1}hasNegativeIntValue\0\u{1}hasNoStandardDescriptorAccessor\0\u{1}hasNumber\0\u{1}hasObjcClassPrefix\0\u{1}hasOneofIndex\0\u{1}hasOptimizeFor\0\u{1}hasOptions\0\u{1}hasOutputType\0\u{1}hasOverridableFeatures\0\u{1}hasPackage\0\u{1}hasPacked\0\u{1}hasPhpClassPrefix\0\u{1}hasPhpMetadataNamespace\0\u{1}hasPhpNamespace\0\u{1}hasPositiveIntValue\0\u{1}hasProto3Optional\0\u{1}hasPyGenericServices\0\u{1}hasRemovalError\0\u{1}hasRepeated\0\u{1}hasRepeatedFieldEncoding\0\u{1}hasReserved\0\u{1}hasRetention\0\u{1}hasRubyPackage\0\u{1}hasSemantic\0\u{1}hasServerStreaming\0\u{1}hasSourceCodeInfo\0\u{1}hasSourceContext\0\u{1}hasSourceFile\0\u{1}hasStart\0\u{1}hasStringValue\0\u{1}hasSwiftPrefix\0\u{1}hasSyntax\0\u{1}hasTrailingComments\0\u{1}hasType\0\u{1}hasTypeName\0\u{1}hasUnverifiedLazy\0\u{1}hasUtf8Validation\0\u{1}hasValue\0\u{1}hasVerification\0\u{1}hasVisibility\0\u{1}hasWeak\0\u{1}hour\0\u{1}i\0\u{1}idempotencyLevel\0\u{1}identifierValue\0\u{1}if\0\u{1}ignoreUnknownExtensionFields\0\u{1}ignoreUnknownFields\0\u{1}index\0\u{1}init\0\u{1}inout\0\u{1}inputType\0\u{1}insert\0\u{1}Instruction\0\u{1}Int\0\u{1}Int32\0\u{1}Int64\0\u{1}Int8\0\u{1}integerLiteral\0\u{1}IntegerLiteralType\0\u{1}intern\0\u{1}Internal\0\u{1}InternalState\0\u{1}intersect\0\u{1}into\0\u{1}ints\0\u{1}invalidAnyTypeURL\0\u{1}isA\0\u{1}isEqual\0\u{1}isEqualTo\0\u{1}isExtension\0\u{1}isHexDigit\0\u{1}isInitialized\0\u{1}isNegative\0\u{1}isPathValid\0\u{1}isReserved\0\u{1}isValid\0\u{1}isValidHexDigit\0\u{1}itemTagsEncodedSize\0\u{1}iterator\0\u{1}javaGenerateEqualsAndHash\0\u{1}javaGenericServices\0\u{1}javaMultipleFiles\0\u{1}javaOuterClassname\0\u{1}javaPackage\0\u{1}javaStringCheckUtf8\0\u{1}JSONDecoder\0\u{1}JSONDecoding\0\u{1}JSONDecodingError\0\u{1}JSONDecodingOptions\0\u{1}jsonEncoder\0\u{1}JSONEncoding\0\u{1}JSONEncodingError\0\u{1}JSONEncodingOptions\0\u{1}JSONEncodingVisitor\0\u{1}jsonFormat\0\u{1}JSONMapEncodingVisitor\0\u{1}jsonName\0\u{1}jsonPath\0\u{1}jsonPaths\0\u{1}JSONScanner\0\u{1}jsonString\0\u{1}jsonText\0\u{1}jsonUTF8Bytes\0\u{1}jsonUTF8Data\0\u{1}jstype\0\u{1}k\0\u{1}kChunkSize\0\u{1}Key\0\u{1}keyField\0\u{1}keyFieldOpt\0\u{1}keysSeen\0\u{1}KeyType\0\u{1}kind\0\u{1}l\0\u{1}label\0\u{1}lazy\0\u{1}leadingComments\0\u{1}leadingDetachedComments\0\u{1}leaves\0\u{1}length\0\u{1}lessThan\0\u{1}let\0\u{1}lhs\0\u{1}line\0\u{1}list\0\u{1}listOfMessages\0\u{1}listValue\0\u{1}littleEndian\0\u{1}load\0\u{1}localHasher\0\u{1}location\0\u{1}M\0\u{1}major\0\u{1}makeAsyncIterator\0\u{1}makeIterator\0\u{1}malformedLength\0\u{1}mapEntry\0\u{1}MapKeyType\0\u{1}mapToMessages\0\u{1}MapValueType\0\u{1}mapVisitor\0\u{1}mask\0\u{1}maximumEdition\0\u{1}mdayStart\0\u{1}merge\0\u{1}MergeOptions\0\u{1}message\0\u{1}messageDepthLimit\0\u{1}messageEncoding\0\u{1}MessageExtension\0\u{1}MessageFieldPresenceVisitor\0\u{1}MessageImplementationBase\0\u{1}MessageMergeDecoder\0\u{1}MessageMergeVisitor\0\u{1}MessageSet\0\u{1}messageSetWireFormat\0\u{1}messageSize\0\u{1}messageType\0\u{1}method\0\u{1}methods\0\u{1}min\0\u{1}minimumEdition\0\u{1}minor\0\u{1}mixins\0\u{1}modify\0\u{1}month\0\u{1}msgExtension\0\u{1}multiple\0\u{1}mutating\0\u{1}n\0\u{1}name\0\u{1}NameDescription\0\u{1}NameMap\0\u{1}NamePart\0\u{1}names\0\u{1}nanos\0\u{1}negativeIntValue\0\u{1}nestedOptions\0\u{1}nestedType\0\u{1}newExtensible\0\u{1}newL\0\u{1}newList\0\u{1}newMessage\0\u{1}newValue\0\u{1}next\0\u{1}nextByte\0\u{1}nextFieldNumber\0\u{1}nextInstruction\0\u{1}nextInt32\0\u{1}nextNullTerminatedString\0\u{1}nextNullTerminatedStringArray\0\u{1}nextNumber\0\u{1}nextUInt64\0\u{1}nextVarInt\0\u{1}nil\0\u{1}nilLiteral\0\u{1}noBytesAvailable\0\u{1}nodeIndex\0\u{1}NonEmptyCheckVisitor\0\u{1}nonisolated\0\u{1}noStandardDescriptorAccessor\0\u{1}nullValue\0\u{1}number\0\u{1}numberValue\0\u{1}objcClassPrefix\0\u{1}of\0\u{1}ok\0\u{1}OneOf_Kind\0\u{1}oneofDecl\0\u{1}oneofIndex\0\u{1}oneofs\0\u{1}optimizeFor\0\u{1}OptimizeMode\0\u{1}OptionalEnumExtensionField\0\u{1}OptionalExtensionField\0\u{1}OptionalGroupExtensionField\0\u{1}OptionalMessageExtensionField\0\u{1}optionDependency\0\u{1}OptionRetention\0\u{1}options\0\u{1}OptionTargetType\0\u{1}order\0\u{1}other\0\u{1}others\0\u{1}out\0\u{1}outputType\0\u{1}overridableFeatures\0\u{1}p\0\u{1}package\0\u{1}packed\0\u{1}PackedEnumExtensionField\0\u{1}PackedExtensionField\0\u{1}padding\0\u{1}parent\0\u{1}parse\0\u{1}parser\0\u{1}partial\0\u{1}path\0\u{1}PathDecoder\0\u{1}PathDecodingError\0\u{1}paths\0\u{1}PathVisitor\0\u{1}payload\0\u{1}payloadSize\0\u{1}phpClassPrefix\0\u{1}phpMetadataNamespace\0\u{1}phpNamespace\0\u{1}pos\0\u{1}positiveIntValue\0\u{1}prefix\0\u{1}preserveProtoFieldNames\0\u{1}preTraverse\0\u{1}previousNumber\0\u{1}prevWasDot\0\u{1}printUnknownFields\0\u{1}programBuffer\0\u{1}programFormat\0\u{1}proto2\0\u{1}proto3DefaultValue\0\u{1}proto3Optional\0\u{1}protobuf_extensionFieldValues\0\u{1}protobuf_fieldNumber\0\u{1}protobuf_generated_isEqualTo\0\u{1}protobuf_nameMap\0\u{1}protobuf_newField\0\u{1}protobuf_package\0\u{1}ProtobufAPIVersion_2\0\u{1}ProtobufAPIVersionCheck\0\u{1}ProtobufBool\0\u{1}ProtobufBytes\0\u{1}protobufData\0\u{1}ProtobufDouble\0\u{1}ProtobufEnumMap\0\u{1}protobufExtension\0\u{1}ProtobufFixed32\0\u{1}ProtobufFixed64\0\u{1}ProtobufFloat\0\u{1}ProtobufInt32\0\u{1}ProtobufInt64\0\u{1}ProtobufMap\0\u{1}ProtobufMessageMap\0\u{1}ProtobufSFixed32\0\u{1}ProtobufSFixed64\0\u{1}ProtobufSInt32\0\u{1}ProtobufSInt64\0\u{1}ProtobufString\0\u{1}ProtobufUInt32\0\u{1}ProtobufUInt64\0\u{1}protocol\0\u{1}protoFieldName\0\u{1}ProtoLimitsFeature\0\u{1}protoMessageName\0\u{1}ProtoNameProviding\0\u{1}protoPaths\0\u{1}public\0\u{1}publicDependency\0\u{1}putBoolValue\0\u{1}putBytesValue\0\u{1}putDoubleValue\0\u{1}putEnumValue\0\u{1}putFixedUInt32\0\u{1}putFixedUInt64\0\u{1}putFloatValue\0\u{1}putInt64\0\u{1}putStringValue\0\u{1}putUInt64\0\u{1}putUInt64Hex\0\u{1}putVarInt\0\u{1}putZigZagVarInt\0\u{1}pyGenericServices\0\u{1}R\0\u{1}rawChars\0\u{1}RawRepresentable\0\u{1}RawValue\0\u{1}read4HexDigits\0\u{1}readBytes\0\u{1}reader\0\u{1}rebuilt\0\u{1}register\0\u{1}remainingProgram\0\u{1}removalError\0\u{1}removingAllFieldsOf\0\u{1}repeated\0\u{1}RepeatedEnumExtensionField\0\u{1}RepeatedExtensionField\0\u{1}repeatedFieldEncoding\0\u{1}RepeatedGroupExtensionField\0\u{1}RepeatedMessageExtensionField\0\u{1}repeating\0\u{1}replaceMessageFields\0\u{1}replaceRepeatedFields\0\u{1}requestStreaming\0\u{1}requestTypeURL\0\u{1}requiredSize\0\u{1}responseStreaming\0\u{1}responseTypeURL\0\u{1}result\0\u{1}retention\0\u{1}rethrows\0\u{1}ReturnType\0\u{1}revision\0\u{1}rhs\0\u{1}root\0\u{1}rubyPackage\0\u{1}s\0\u{1}sawBackslash\0\u{1}sawPercentEncoding\0\u{1}sawSection4Characters\0\u{1}sawSection5Characters\0\u{1}Scalar\0\u{1}scan\0\u{1}scanner\0\u{1}seconds\0\u{1}segmentStart\0\u{1}self\0\u{1}semantic\0\u{1}Sendable\0\u{1}separator\0\u{1}serialize\0\u{1}serializedBytes\0\u{1}serializedData\0\u{1}serializedSize\0\u{1}serverStreaming\0\u{1}service\0\u{1}set\0\u{1}setExtensionValue\0\u{1}shift\0\u{1}SimpleExtensionMap\0\u{1}size\0\u{1}sizer\0\u{1}source\0\u{1}sourceCodeInfo\0\u{1}sourceContext\0\u{1}sourceFile\0\u{1}SourceLocation\0\u{1}span\0\u{1}split\0\u{1}stack\0\u{1}start\0\u{1}startArray\0\u{1}startArrayObject\0\u{1}startField\0\u{1}startIndex\0\u{1}startMessageField\0\u{1}startObject\0\u{1}startRegularField\0\u{1}state\0\u{1}static\0\u{1}StaticString\0\u{1}storage\0\u{1}String\0\u{1}stringLiteral\0\u{1}StringLiteralType\0\u{1}stringResult\0\u{1}stringValue\0\u{1}strtod\0\u{1}struct\0\u{1}structValue\0\u{1}sub\0\u{1}subDecoder\0\u{1}subscript\0\u{1}Substring\0\u{1}subtract\0\u{1}subVisitor\0\u{1}swappedTypeURLIndex\0\u{1}swappedTypeURLOrder\0\u{1}swappedValueIndex\0\u{1}swappedValueOrder\0\u{1}Swift\0\u{1}swiftPrefix\0\u{1}SwiftProtobufContiguousBytes\0\u{1}SwiftProtobufError\0\u{1}syntax\0\u{1}T\0\u{1}tag\0\u{1}targetFieldNumber\0\u{1}targets\0\u{1}terminator\0\u{1}testDecoder\0\u{1}text\0\u{1}textDecoder\0\u{1}TextFormatDecoder\0\u{1}TextFormatDecoding\0\u{1}textFormatDecodingError\0\u{1}TextFormatDecodingOptions\0\u{1}TextFormatEncodingOptions\0\u{1}TextFormatEncodingVisitor\0\u{1}textFormatString\0\u{1}throwOrIgnore\0\u{1}throws\0\u{1}timeInterval\0\u{1}timeIntervalSince1970\0\u{1}timeIntervalSinceReferenceDate\0\u{1}tmp\0\u{1}tooLarge\0\u{1}total\0\u{1}totalArrayDepth\0\u{1}totalSize\0\u{1}trailingComments\0\u{1}traverse\0\u{1}tree\0\u{1}trim\0\u{1}true\0\u{1}try\0\u{1}type\0\u{1}typealias\0\u{1}TypeEnum\0\u{1}typeName\0\u{1}typePrefix\0\u{1}typeStart\0\u{1}typeUnknown\0\u{1}typeURL\0\u{1}UInt32\0\u{1}UInt64\0\u{1}UInt8\0\u{1}unchecked\0\u{1}Unicode\0\u{1}unicodeScalarLiteral\0\u{1}UnicodeScalarLiteralType\0\u{1}UnicodeScalarView\0\u{1}uninterpretedOption\0\u{1}union\0\u{1}uniqueStorage\0\u{1}unknown\0\u{1}unknownFields\0\u{1}UnknownStorage\0\u{1}unpackOptions\0\u{1}unpackTo\0\u{1}UnsafeBufferPointer\0\u{1}UnsafeMutablePointer\0\u{1}UnsafeMutableRawBufferPointer\0\u{1}UnsafeRawBufferPointer\0\u{1}UnsafeRawPointer\0\u{1}unverifiedLazy\0\u{1}updatedOptions\0\u{1}uppercasedAssumingASCII\0\u{1}url\0\u{1}useDeterministicOrdering\0\u{1}utf8\0\u{1}utf8Ptr\0\u{1}utf8ToDouble\0\u{1}utf8Validation\0\u{1}UTF8View\0\u{1}V\0\u{1}value\0\u{1}valueField\0\u{1}values\0\u{1}ValueType\0\u{1}var\0\u{1}verification\0\u{1}VerificationState\0\u{1}version\0\u{1}versionString\0\u{1}visibility\0\u{1}VisibilityFeature\0\u{1}visitExtensionFields\0\u{1}visitExtensionFieldsAsMessageSet\0\u{1}visitMapField\0\u{1}Visitor\0\u{1}visitPacked\0\u{1}visitPackedBoolField\0\u{1}visitPackedDoubleField\0\u{1}visitPackedEnumField\0\u{1}visitPackedFixed32Field\0\u{1}visitPackedFixed64Field\0\u{1}visitPackedFloatField\0\u{1}visitPackedInt32Field\0\u{1}visitPackedInt64Field\0\u{1}visitPackedSFixed32Field\0\u{1}visitPackedSFixed64Field\0\u{1}visitPackedSInt32Field\0\u{1}visitPackedSInt64Field\0\u{1}visitPackedUInt32Field\0\u{1}visitPackedUInt64Field\0\u{1}visitRepeated\0\u{1}visitRepeatedBoolField\0\u{1}visitRepeatedBytesField\0\u{1}visitRepeatedDoubleField\0\u{1}visitRepeatedEnumField\0\u{1}visitRepeatedFixed32Field\0\u{1}visitRepeatedFixed64Field\0\u{1}visitRepeatedFloatField\0\u{1}visitRepeatedGroupField\0\u{1}visitRepeatedInt32Field\0\u{1}visitRepeatedInt64Field\0\u{1}visitRepeatedMessageField\0\u{1}visitRepeatedSFixed32Field\0\u{1}visitRepeatedSFixed64Field\0\u{1}visitRepeatedSInt32Field\0\u{1}visitRepeatedSInt64Field\0\u{1}visitRepeatedStringField\0\u{1}visitRepeatedUInt32Field\0\u{1}visitRepeatedUInt64Field\0\u{1}visitSingular\0\u{1}visitSingularBoolField\0\u{1}visitSingularBytesField\0\u{1}visitSingularDoubleField\0\u{1}visitSingularEnumField\0\u{1}visitSingularFixed32Field\0\u{1}visitSingularFixed64Field\0\u{1}visitSingularFloatField\0\u{1}visitSingularGroupField\0\u{1}visitSingularInt32Field\0\u{1}visitSingularInt64Field\0\u{1}visitSingularMessageField\0\u{1}visitSingularSFixed32Field\0\u{1}visitSingularSFixed64Field\0\u{1}visitSingularSInt32Field\0\u{1}visitSingularSInt64Field\0\u{1}visitSingularStringField\0\u{1}visitSingularUInt32Field\0\u{1}visitSingularUInt64Field\0\u{1}visitUnknown\0\u{1}Void\0\u{1}wasDecoded\0\u{1}weak\0\u{1}weakDependency\0\u{1}where\0\u{1}wireFormat\0\u{1}with\0\u{1}withUnsafeBytes\0\u{1}withUnsafeMutableBytes\0\u{1}work\0\u{1}workingCopy\0\u{1}Wrapped\0\u{1}WrappedType\0\u{1}wrappedValue\0\u{1}written\0\u{1}yday\0")
 }

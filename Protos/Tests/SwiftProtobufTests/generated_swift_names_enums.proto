@@ -187,7 +187,6 @@ message GeneratedSwiftReservedEnums {
   enum clientStreaming { NONE_clientStreaming = 0; }
   enum code { NONE_code = 0; }
   enum codePoint { NONE_codePoint = 0; }
-  enum codeUnits { NONE_codeUnits = 0; }
   enum Collection { NONE_Collection = 0; }
   enum collector { NONE_collector = 0; }
   enum comma { NONE_comma = 0; }
@@ -719,6 +718,7 @@ message GeneratedSwiftReservedEnums {
   enum numberValue { NONE_numberValue = 0; }
   enum objcClassPrefix { NONE_objcClassPrefix = 0; }
   enum of { NONE_of = 0; }
+  enum ok { NONE_ok = 0; }
   enum OneOf_Kind { NONE_OneOf_Kind = 0; }
   enum oneofDecl { NONE_oneofDecl = 0; }
   enum oneofIndex { NONE_oneofIndex = 0; }
@@ -747,6 +747,7 @@ message GeneratedSwiftReservedEnums {
   enum padding { NONE_padding = 0; }
   enum parent { NONE_parent = 0; }
   enum parse { NONE_parse = 0; }
+  enum parser { NONE_parser = 0; }
   enum partial { NONE_partial = 0; }
   enum path { NONE_path = 0; }
   enum PathDecoder { NONE_PathDecoder = 0; }
@@ -884,7 +885,6 @@ message GeneratedSwiftReservedEnums {
   enum source { NONE_source = 0; }
   enum sourceCodeInfo { NONE_sourceCodeInfo = 0; }
   enum sourceContext { NONE_sourceContext = 0; }
-  enum sourceEncoding { NONE_sourceEncoding = 0; }
   enum sourceFile { NONE_sourceFile = 0; }
   enum SourceLocation { NONE_SourceLocation = 0; }
   enum span { NONE_span = 0; }
@@ -971,7 +971,6 @@ message GeneratedSwiftReservedEnums {
   enum Unicode { NONE_Unicode = 0; }
   enum unicodeScalarLiteral { NONE_unicodeScalarLiteral = 0; }
   enum UnicodeScalarLiteralType { NONE_UnicodeScalarLiteralType = 0; }
-  enum unicodeScalars { NONE_unicodeScalars = 0; }
   enum UnicodeScalarView { NONE_UnicodeScalarView = 0; }
   enum uninterpretedOption { NONE_uninterpretedOption = 0; }
   enum union { NONE_union = 0; }
