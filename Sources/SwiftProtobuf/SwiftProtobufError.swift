@@ -184,7 +184,12 @@ extension SwiftProtobufError: CustomStringConvertible {
 
 extension SwiftProtobufError: CustomDebugStringConvertible {
     public var debugDescription: String {
-        "\(String(reflecting: self.code)) (at \(String(reflecting: self.location))): \(String(reflecting: self.message))"
+        #if hasFeature(Embedded)
+        return self.description
+        #else
+        return
+            "\(String(reflecting: self.code)) (at \(String(reflecting: self.location))): \(String(reflecting: self.message))"
+        #endif
     }
 }
 

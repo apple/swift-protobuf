@@ -86,6 +86,7 @@ extension Message {
                 inputColumn: 0
             )
         }
+        #if canImport(FoundationEssentials) || canImport(Foundation)
         if let data = jsonString.data(using: String.Encoding.utf8) {
             return try array(fromJSONUTF8Bytes: data, extensions: extensions, options: options)
         } else {
@@ -96,6 +97,10 @@ extension Message {
                 inputColumn: 0
             )
         }
+        #else
+        let data = Array(jsonString.utf8)
+        return try array(fromJSONUTF8Bytes: data, extensions: extensions, options: options)
+        #endif
     }
 
     /// Creates a new array of messages by decoding the given ``SwiftProtobufContiguousBytes``

@@ -364,7 +364,9 @@ public struct OptionalExtensionField<T: FieldType>: ExtensionField {
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return String(reflecting: value)
         #else
         return String(reflecting: type(of: self))
@@ -408,7 +410,9 @@ public struct RepeatedExtensionField<T: FieldType>: ExtensionField {
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return "[" + value.map { String(reflecting: $0) }.joined(separator: ",") + "]"
         #else
         return String(reflecting: type(of: self))
@@ -452,7 +456,9 @@ public struct PackedExtensionField<T: FieldType>: ExtensionField {
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return "[" + value.map { String(reflecting: $0) }.joined(separator: ",") + "]"
         #else
         return String(reflecting: type(of: self))
@@ -496,7 +502,9 @@ public struct OptionalEnumExtensionField<E: Enum>: ExtensionField where E.RawVal
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return String(reflecting: value)
         #else
         return String(reflecting: type(of: self))
@@ -545,7 +553,9 @@ public struct RepeatedEnumExtensionField<E: Enum>: ExtensionField where E.RawVal
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return "[" + value.map { String(reflecting: $0) }.joined(separator: ",") + "]"
         #else
         return String(reflecting: type(of: self))
@@ -589,7 +599,9 @@ public struct PackedEnumExtensionField<E: Enum>: ExtensionField where E.RawValue
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return "[" + value.map { String(reflecting: $0) }.joined(separator: ",") + "]"
         #else
         return String(reflecting: type(of: self))
@@ -633,7 +645,9 @@ public struct OptionalMessageExtensionField<M: Message & Equatable>: ExtensionFi
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return String(reflecting: value)
         #else
         return String(reflecting: type(of: self))
@@ -681,7 +695,9 @@ public struct RepeatedMessageExtensionField<M: Message & Equatable>: ExtensionFi
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return "[" + value.map { String(reflecting: $0) }.joined(separator: ",") + "]"
         #else
         return String(reflecting: type(of: self))
@@ -731,7 +747,9 @@ public struct OptionalGroupExtensionField<G: Message & Hashable>: ExtensionField
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return value.debugDescription
         #else
         return String(reflecting: type(of: self))
@@ -779,7 +797,9 @@ public struct RepeatedGroupExtensionField<G: Message & Hashable>: ExtensionField
     }
 
     public var debugDescription: String {
-        #if DEBUG
+        #if hasFeature(Embedded)
+        return ""
+        #elseif DEBUG
         return "[" + value.map { $0.debugDescription }.joined(separator: ",") + "]"
         #else
         return String(reflecting: type(of: self))

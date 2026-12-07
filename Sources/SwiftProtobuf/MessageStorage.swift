@@ -24,6 +24,32 @@ import WASILibc
 import Darwin
 #elseif os(Windows)
 import CRT
+#elseif hasFeature(Embedded)
+/// A pure-Swift replacement for the C library's `memcmp`, used by Embedded Swift on platforms without a C
+/// library (for example, WebAssembly).
+internal func memcmp(_ lhs: UnsafeRawPointer, _ rhs: UnsafeRawPointer, _ count: Int) -> Int32 {
+    // Compare a machine word at a time, and only fall back to comparing individual bytes to find
+    // the first difference (or to handle the trailing bytes).
+    let wordSize = MemoryLayout<UInt>.size
+    var offset = 0
+    while offset + wordSize <= count
+        && lhs.loadUnaligned(fromByteOffset: offset, as: UInt.self)
+            == rhs.loadUnaligned(fromByteOffset: offset, as: UInt.self)
+    {
+        offset += wordSize
+    }
+    while offset < count {
+        let l = lhs.load(fromByteOffset: offset, as: UInt8.self)
+        let r = rhs.load(fromByteOffset: offset, as: UInt8.self)
+        if l != r {
+            return l < r ? -1 : 1
+        }
+        offset += 1
+    }
+    return 0
+}
+#else
+#error("Unable to identify your C library")
 #endif
 
 #if canImport(FoundationEssentials)
