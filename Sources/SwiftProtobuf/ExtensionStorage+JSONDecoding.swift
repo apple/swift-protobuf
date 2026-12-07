@@ -94,13 +94,12 @@ extension ExtensionStorage {
     ///   - schema: The ``ExtensionSchema`` of the extension being scanned.
     ///   - reader: The ``JSONReader`` from which to scan the value.
     private func scanSingularValue(of schema: ExtensionSchema, from reader: inout JSONReader) throws {
-        let isNull = try reader.consumeNullIfPresent()
-        if isNull {
-            clearValue(of: schema)
+        let field = schema.field
+        if try reader.consumeNullIfPresent() {
+            try scanNull(of: schema, from: &reader)
             return
         }
 
-        let field = schema.field
         switch field.rawFieldType {
         case .bool:
             updateValue(of: schema, to: try reader.consumeBool())
@@ -142,6 +141,53 @@ extension ExtensionStorage {
 
         default:
             preconditionFailure("Unreachable")
+        }
+    }
+
+    /// Handles a JSON `null` for a singular extension field.
+    ///
+    /// For most fields, `null` clears the extension. The exceptions are `google.protobuf.NullValue`
+    /// and `google.protobuf.Value`, where `null` is a real value and must be stored, just as for
+    /// regular fields.
+    ///
+    /// - Parameters:
+    ///   - schema: The ``ExtensionSchema`` of the extension being scanned.
+    ///   - reader: The ``JSONReader`` from which the `null` was scanned.
+    private func scanNull(of schema: ExtensionSchema, from reader: inout JSONReader) throws {
+        let classification: CustomJSONWKTClassification
+        switch schema.field.rawFieldType {
+        case .enum:
+            classification = CustomJSONWKTClassification(enumSchema: schema.enumSchema)
+        case .group, .message:
+            classification = CustomJSONWKTClassification(messageSchema: schema.messageSchema)
+        default:
+            classification = .notWellKnown
+        }
+
+        switch classification {
+        case .nullValue:
+            updateValue(of: schema, to: Int32(0))
+
+        case .value:
+            // Even for JSON `null`, a `google.protobuf.Value` extension materializes a submessage
+            // with `nullValue` set, so count it toward the recursion budget just like
+            // `parseAsValue(from:)`.
+            try reader.decrementRecursionBudget()
+            defer { reader.incrementRecursionBudget() }
+
+            let submessageStorage = uniqueMessageStorage(forSingularMessageField: schema)
+            let nullValueField = KnownField.valueNullValue(in: submessageStorage.schema)
+            guard case .oneOfMember(let oneofOffset) = nullValueField.presence else {
+                preconditionFailure("expected nullValue to be a oneof member; this is a generator bug")
+            }
+            submessageStorage.updateValue(
+                at: submessageStorage.schema.byteOffset(of: nullValueField),
+                to: Int32(0),
+                oneofPresence: (oneofOffset, 1)
+            )
+
+        default:
+            clearValue(of: schema)
         }
     }
 

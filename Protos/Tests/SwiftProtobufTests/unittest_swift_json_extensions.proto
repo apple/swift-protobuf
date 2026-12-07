@@ -1,0 +1,30 @@
+// Protos/Tests/SwiftProtobufTests/unittest_swift_json_extensions.proto - test proto
+//
+// Copyright (c) 2014 - 2026 Apple Inc. and the project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.txt for license information:
+// https://github.com/apple/swift-protobuf/blob/main/LICENSE.txt
+//
+// -----------------------------------------------------------------------------
+///
+/// Extensions whose types have a non-empty JSON `null` representation
+/// (`google.protobuf.Value` and `google.protobuf.NullValue`). This uses editions
+/// rather than proto2 because proto2 files can't use the open enum
+/// `google.protobuf.NullValue`.
+///
+// -----------------------------------------------------------------------------
+
+edition = "2023";
+
+package swift_proto_testing;
+
+import "google/protobuf/struct.proto";
+import "unittest.proto";
+
+extend TestAllExtensions {
+  google.protobuf.Value json_value_extension = 2000;
+  google.protobuf.NullValue json_null_value_extension = 2001;
+  repeated google.protobuf.Value json_repeated_value_extension = 2002;
+  repeated google.protobuf.NullValue json_repeated_null_value_extension = 2003;
+}
