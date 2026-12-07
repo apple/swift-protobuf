@@ -176,6 +176,61 @@ internal class AnyMessageStorage {
         }
     }
 
+    /// Visits the fields of this Any with the contained message encoded in place
+    /// of the `value` bytes, and returns true. Returns false, having visited
+    /// nothing, when the value is already held as bytes; the caller then uses the
+    /// generated `traverse(visitor:)`.
+    ///
+    /// Building `_value` for a `.message` or `.contentJSON` state serializes the
+    /// contained message, and the binary encoders read it during both the size
+    /// and the write pass (and the generated `traverse` reads it twice). If that
+    /// message holds another such Any, every level multiplies the work, so the
+    /// contained message is encoded in place instead.
+    ///
+    /// This mirrors the generated `Google_Protobuf_Any.traverse(visitor:)`,
+    /// including skipping an empty `value`, so the two binary encoders only have
+    /// to supply `visitValue`: writing field 2 from the contained message and the
+    /// size already computed for it here.
+    internal func traverseForBinaryEncoding<V: Visitor>(
+        visitor: inout V,
+        unknownFields: UnknownStorage,
+        visitValue: (inout V, any Message, Int) throws -> Void
+    ) throws -> Bool {
+        let valueMessage: any Message
+        switch state {
+        case .binary:
+            return false
+        case .message(let message):
+            valueMessage = message
+        case .contentJSON(let contentJSON, let options):
+            // The generated traverse() gets this check from preTraverse(), but the
+            // binary encoders no longer reach it for this state, so the decode that
+            // is allowed to fail happens here instead.
+            guard let messageType = Google_Protobuf_Any.messageType(forTypeURL: _typeURL) else {
+                throw BinaryEncodingError.anyTranscodeFailure
+            }
+            do {
+                valueMessage = try unpack(
+                    contentJSON: contentJSON,
+                    extensions: SimpleExtensionMap(),
+                    options: options,
+                    as: messageType
+                )
+            } catch {
+                throw BinaryEncodingError.anyTranscodeFailure
+            }
+        }
+        if !_typeURL.isEmpty {
+            try visitor.visitSingularStringField(value: _typeURL, fieldNumber: 1)
+        }
+        let valueSize = try BinaryEncodingSizeVisitor.serializedSize(of: valueMessage)
+        if valueSize > 0 {
+            try visitValue(&visitor, valueMessage, valueSize)
+        }
+        try unknownFields.traverse(visitor: &visitor)
+        return true
+    }
+
     enum InternalState {
         // a serialized binary
         // Note: Unlike contentJSON below, binary does not bother to capture the
