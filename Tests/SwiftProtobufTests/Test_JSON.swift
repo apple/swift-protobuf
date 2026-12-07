@@ -1122,6 +1122,63 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{")
         assertJSONDecodeFails("}")
     }
+
+    func testWhitespace_onlyJSONWhitespaceAllowed() {
+        // JSON only allows space, tab, line feed, and carriage return as whitespace.
+        assertJSONDecodeSucceeds(
+            " \t\r\n{ \t\r\n\"optionalInt32\" \t\r\n: \t\r\n1 \t\r\n, \"optionalInt64\":2 \t\r\n} \t\r\n"
+        ) {
+            $0.optionalInt32 == 1 && $0.optionalInt64 == 2
+        }
+
+        // Vertical tab (\v) and form feed (\f) are whitespace in TextFormat, but not in JSON.
+        for ws in ["\u{0B}", "\u{0C}"] {
+            assertJSONDecodeFails("\(ws){\"optionalInt32\":1}")
+            assertJSONDecodeFails("{\"optionalInt32\":1}\(ws)")
+            assertJSONDecodeFails("{\(ws)\"optionalInt32\":1}")
+            assertJSONDecodeFails("{\"optionalInt32\"\(ws):1}")
+            assertJSONDecodeFails("{\"optionalInt32\":\(ws)1}")
+            assertJSONDecodeFails("{\"optionalInt32\":1\(ws),\"optionalInt64\":2}")
+            assertJSONDecodeFails("{\"optionalInt32\":1,\(ws)\"optionalInt64\":2}")
+            assertJSONDecodeFails("{\"optionalInt32\":1\(ws)}")
+            assertJSONDecodeFails("{\"repeatedInt32\":[1\(ws),2]}")
+        }
+    }
+
+    func testWhitespace_notAllowedAfterMinus() throws {
+        assertJSONDecodeSucceeds("{\"optionalInt32\":-42}") { $0.optionalInt32 == -42 }
+        assertJSONDecodeSucceeds("{\"optionalDouble\":-1.5}") { $0.optionalDouble == -1.5 }
+        assertJSONDecodeSucceeds("{\"optionalNestedEnum\":-1}") { $0.optionalNestedEnum == .neg }
+
+        for ws in [" ", "\t", "\n", "\r"] {
+            assertJSONDecodeFails("{\"optionalInt32\":-\(ws)42}")
+            assertJSONDecodeFails("{\"optionalInt64\":-\(ws)42}")
+            assertJSONDecodeFails("{\"optionalSint32\":-\(ws)42}")
+            assertJSONDecodeFails("{\"optionalFloat\":-\(ws)1.5}")
+            assertJSONDecodeFails("{\"optionalDouble\":-\(ws)1.5}")
+            assertJSONDecodeFails("{\"optionalDouble\":-\(ws)1}")
+            assertJSONDecodeFails("{\"optionalNestedEnum\":-\(ws)1}")
+            assertJSONDecodeFails("{\"repeatedInt32\":[1,-\(ws)2]}")
+
+            XCTAssertThrowsError(try Google_Protobuf_Value(jsonString: "-\(ws)1")) { error in
+                XCTAssertEqual((error as? SwiftProtobufError)?.code, .jsonDecodingError)
+            }
+            XCTAssertThrowsError(try Google_Protobuf_Struct(jsonString: "{\"a\":[-\(ws)1.5]}")) { error in
+                XCTAssertEqual((error as? SwiftProtobufError)?.code, .jsonDecodingError)
+            }
+
+            var options = JSONDecodingOptions()
+            options.ignoreUnknownFields = true
+            assertJSONDecodeFails("{\"unknownField\":-\(ws)1}", options: options)
+            assertJSONDecodeFails("{\"unknownField\":[-\(ws)1.5]}", options: options)
+            assertJSONDecodeFails("{\"unknownField\":{\"a\":-\(ws)1}}", options: options)
+        }
+
+        XCTAssertEqual(try Google_Protobuf_Value(jsonString: "-1").numberValue, -1)
+        var options = JSONDecodingOptions()
+        options.ignoreUnknownFields = true
+        assertJSONDecodeSucceeds("{\"unknownField\":[-1,-1.5,{\"a\":-2e3}]}", options: options) { _ in true }
+    }
 }
 
 final class Test_JSONPacked: XCTestCase, PBTestHelpers {

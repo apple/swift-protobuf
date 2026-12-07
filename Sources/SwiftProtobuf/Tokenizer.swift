@@ -109,6 +109,11 @@ package struct Tokenizer {
             guard !Tokenizer.isUnprintable(currentChar) && currentChar != 0 else {
                 throw makeError("Invalid control characters encountered in text")
             }
+            // JSON whitespace has already been consumed above, so any remaining TextFormat
+            // whitespace here is a vertical tab or form feed, which JSON does not allow.
+            guard mode == .textFormat || !Tokenizer.isWhitespace(currentChar) else {
+                throw makeError("Invalid control characters encountered in text")
+            }
 
             let tokenStartIndex = currentIndex
             let tokenStartLine = line
@@ -163,6 +168,13 @@ package struct Tokenizer {
                     type = Token.Kind(symbol: byte)
                     guard mode == .textFormat || Tokenizer.isJSONSymbol(byte) else {
                         throw makeError("Invalid symbol '\(UnicodeScalar(byte))' in JSON")
+                    }
+                    // The minus sign is a separate token for consistency with TextFormat, but JSON
+                    // does not allow anything (including whitespace) between it and the digits.
+                    if mode == .json && byte == UInt8(ascii: "-") {
+                        guard let nextChar = self.currentChar, Tokenizer.isDigit(nextChar) else {
+                            throw makeError("'-' must be immediately followed by a digit in JSON")
+                        }
                     }
                 }
             }
@@ -232,6 +244,13 @@ package struct Tokenizer {
     ///
     /// - Returns: `true` if any whitespace characters were consumed, `false` otherwise.
     mutating func tryConsumeWhitespace() -> Bool {
+        if mode == .json {
+            if tryConsumeOne(Tokenizer.isJSONWhitespace) {
+                consumeZeroOrMore(Tokenizer.isJSONWhitespace)
+                return true
+            }
+            return false
+        }
         if tryConsumeOne(Tokenizer.isWhitespace) {
             consumeZeroOrMore(Tokenizer.isWhitespace)
             return true
@@ -505,6 +524,13 @@ package struct Tokenizer {
     /// Returns `true` if the given byte is considered whitespace.
     package static func isWhitespace(_ c: UInt8) -> Bool {
         (characterTable[Int(c)] & 0x01) != 0
+    }
+
+    /// Returns `true` if the given byte is whitespace in JSON.
+    ///
+    /// JSON only allows space, horizontal tab, line feed, and carriage return as whitespace.
+    package static func isJSONWhitespace(_ c: UInt8) -> Bool {
+        c == UInt8(ascii: " ") || c == UInt8(ascii: "\t") || c == UInt8(ascii: "\n") || c == UInt8(ascii: "\r")
     }
 
     /// Returns `true` if the given byte is a decimal digit.

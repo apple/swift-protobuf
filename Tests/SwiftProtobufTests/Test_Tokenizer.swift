@@ -593,6 +593,14 @@ func expectThrowsError<T>(
         JsonErrorCase(input: "#", expectedError: "1:2: Invalid symbol '#' in JSON"),
         JsonErrorCase(input: "\"\\", expectedError: "1:3: Invalid escape sequence in string literal"),
         JsonErrorCase(input: "\"\\uXYZ\"", expectedError: "1:4: Expected four hex digits for '\\u' escape sequence"),
+        JsonErrorCase(input: "\u{0B}", expectedError: "1:1: Invalid control characters encountered in text"),
+        JsonErrorCase(input: "\u{0C}", expectedError: "1:1: Invalid control characters encountered in text"),
+        JsonErrorCase(input: "{ \u{0B}}", expectedError: "1:3: Invalid control characters encountered in text"),
+        JsonErrorCase(input: "- 1", expectedError: "1:2: '-' must be immediately followed by a digit in JSON"),
+        JsonErrorCase(input: "-\n1.5", expectedError: "1:2: '-' must be immediately followed by a digit in JSON"),
+        JsonErrorCase(input: "-", expectedError: "1:2: '-' must be immediately followed by a digit in JSON"),
+        JsonErrorCase(input: "-.5", expectedError: "1:2: '-' must be immediately followed by a digit in JSON"),
+        JsonErrorCase(input: "-Infinity", expectedError: "1:2: '-' must be immediately followed by a digit in JSON"),
     ])
     func jsonModeErrors(testCase: JsonErrorCase) throws {
         expectThrowsError(
@@ -601,6 +609,38 @@ func expectThrowsError<T>(
             },
             matching: testCase.expectedError
         )
+    }
+
+    @Test func jsonModeMinusFollowedByDigits() throws {
+        try withTokenizer(for: "-0 -1 -2.5 -3e-4", mode: .json) { tokenizer in
+            let expected: [(String, Token.Kind)] = [
+                ("-", .minus), ("0", .integer),
+                ("-", .minus), ("1", .integer),
+                ("-", .minus), ("2.5", .float),
+                ("-", .minus), ("3e-4", .float),
+            ]
+            for (text, kind) in expected {
+                try expectNext(&tokenizer)
+                #expect(tokenizer.current.exactString == text)
+                #expect(tokenizer.current.kind == kind)
+            }
+            try expectNoNext(&tokenizer)
+        }
+    }
+
+    @Test func textFormatAllowsVerticalTabFormFeedAndSpaceAfterMinus() throws {
+        try withTokenizer(for: "\u{0B}- 1\u{0C}-\n2", mode: .textFormat) { tokenizer in
+            let expected: [(String, Token.Kind)] = [
+                ("-", .minus), ("1", .integer),
+                ("-", .minus), ("2", .integer),
+            ]
+            for (text, kind) in expected {
+                try expectNext(&tokenizer)
+                #expect(tokenizer.current.exactString == text)
+                #expect(tokenizer.current.kind == kind)
+            }
+            try expectNoNext(&tokenizer)
+        }
     }
 
     @Test func unicodeBMPCodes() throws {
@@ -805,6 +845,11 @@ func expectThrowsError<T>(
             classifier: Tokenizer.isWhitespace,
             allowedCharacters: " \t\n\r",
             allowedControlChars: [11, 12]
+        ),
+        CharClassTestCase(
+            name: "isJSONWhitespace",
+            classifier: Tokenizer.isJSONWhitespace,
+            allowedCharacters: " \t\n\r"
         ),
         CharClassTestCase(
             name: "isDigit",
