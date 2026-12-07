@@ -1009,6 +1009,7 @@ package struct Token: Equatable {
 
     /// Indicates whether the token is a valid octal number.
     package var isOctalNumber: Bool {
-        text.count > 2 && text[0] == UInt8(ascii: "0") && (text[1] >= UInt8(ascii: "0") && text[1] <= UInt8(ascii: "7"))
+        text.count >= 2 && text[0] == UInt8(ascii: "0")
+            && (text[1] >= UInt8(ascii: "0") && text[1] <= UInt8(ascii: "7"))
     }
 }

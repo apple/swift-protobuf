@@ -667,6 +667,13 @@ func expectThrowsError<T>(
         TokenPropCase(input: "0x12", isHex: true, isOctal: false),
         TokenPropCase(input: "012", isHex: false, isOctal: true),
         TokenPropCase(input: "12", isHex: false, isOctal: false),
+        TokenPropCase(input: "0", isHex: false, isOctal: false),
+        TokenPropCase(input: "00", isHex: false, isOctal: true),
+        TokenPropCase(input: "01", isHex: false, isOctal: true),
+        TokenPropCase(input: "07", isHex: false, isOctal: true),
+        TokenPropCase(input: "010", isHex: false, isOctal: true),
+        TokenPropCase(input: "0x1", isHex: true, isOctal: false),
+        TokenPropCase(input: "0X1", isHex: true, isOctal: false),
     ])
     func tokenProperties(testCase: TokenPropCase) throws {
         try withTokenizer(for: testCase.input) { tokenizer in
