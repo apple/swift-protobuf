@@ -187,7 +187,6 @@ message GeneratedSwiftReservedMessages {
   message clientStreaming { int32 clientStreaming = 1; }
   message code { int32 code = 1; }
   message codePoint { int32 codePoint = 1; }
-  message codeUnits { int32 codeUnits = 1; }
   message Collection { int32 Collection = 1; }
   message collector { int32 collector = 1; }
   message comma { int32 comma = 1; }
@@ -719,6 +718,7 @@ message GeneratedSwiftReservedMessages {
   message numberValue { int32 numberValue = 1; }
   message objcClassPrefix { int32 objcClassPrefix = 1; }
   message of { int32 of = 1; }
+  message ok { int32 ok = 1; }
   message OneOf_Kind { int32 OneOf_Kind = 1; }
   message oneofDecl { int32 oneofDecl = 1; }
   message oneofIndex { int32 oneofIndex = 1; }
@@ -747,6 +747,7 @@ message GeneratedSwiftReservedMessages {
   message padding { int32 padding = 1; }
   message parent { int32 parent = 1; }
   message parse { int32 parse = 1; }
+  message parser { int32 parser = 1; }
   message partial { int32 partial = 1; }
   message path { int32 path = 1; }
   message PathDecoder { int32 PathDecoder = 1; }
@@ -884,7 +885,6 @@ message GeneratedSwiftReservedMessages {
   message source { int32 source = 1; }
   message sourceCodeInfo { int32 sourceCodeInfo = 1; }
   message sourceContext { int32 sourceContext = 1; }
-  message sourceEncoding { int32 sourceEncoding = 1; }
   message sourceFile { int32 sourceFile = 1; }
   message SourceLocation { int32 SourceLocation = 1; }
   message span { int32 span = 1; }
@@ -971,7 +971,6 @@ message GeneratedSwiftReservedMessages {
   message Unicode { int32 Unicode = 1; }
   message unicodeScalarLiteral { int32 unicodeScalarLiteral = 1; }
   message UnicodeScalarLiteralType { int32 UnicodeScalarLiteralType = 1; }
-  message unicodeScalars { int32 unicodeScalars = 1; }
   message UnicodeScalarView { int32 UnicodeScalarView = 1; }
   message uninterpretedOption { int32 uninterpretedOption = 1; }
   message union { int32 union = 1; }
