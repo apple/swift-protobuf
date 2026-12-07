@@ -1024,7 +1024,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .anyField(let m) = current {v = m}
+          if case .anyField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1037,7 +1037,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .apiField(let m) = current {v = m}
+          if case .apiField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1050,7 +1050,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .durationField(let m) = current {v = m}
+          if case .durationField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1063,7 +1063,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .emptyField(let m) = current {v = m}
+          if case .emptyField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1076,7 +1076,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .fieldMaskField(let m) = current {v = m}
+          if case .fieldMaskField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1089,7 +1089,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .sourceContextField(let m) = current {v = m}
+          if case .sourceContextField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1102,7 +1102,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .structField(let m) = current {v = m}
+          if case .structField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1115,7 +1115,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .timestampField(let m) = current {v = m}
+          if case .timestampField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1128,7 +1128,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .typeField(let m) = current {v = m}
+          if case .typeField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1141,7 +1141,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .doubleField(let m) = current {v = m}
+          if case .doubleField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1154,7 +1154,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .floatField(let m) = current {v = m}
+          if case .floatField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1167,7 +1167,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .int64Field(let m) = current {v = m}
+          if case .int64Field(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1180,7 +1180,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .uint64Field(let m) = current {v = m}
+          if case .uint64Field(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1193,7 +1193,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .int32Field(let m) = current {v = m}
+          if case .int32Field(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1206,7 +1206,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .uint32Field(let m) = current {v = m}
+          if case .uint32Field(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1219,7 +1219,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .boolField(let m) = current {v = m}
+          if case .boolField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1232,7 +1232,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .stringField(let m) = current {v = m}
+          if case .stringField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1245,7 +1245,7 @@ nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .bytesField(let m) = current {v = m}
+          if case .bytesField(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

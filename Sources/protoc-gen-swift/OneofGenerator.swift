@@ -354,7 +354,9 @@ class OneofGenerator {
             let hadValueTest: String
             if field.isGroupOrMessage {
                 // Messages need to fetch the current value so new fields are merged into the existing
-                // value
+                // value. The stored property is cleared so that `v` holds the only reference to the
+                // existing message while merging; otherwise each repeated occurrence of the field
+                // would copy it.
                 p.print(
                     "var v: \(field.swiftType)?",
                     "var hadOneofValue = false",
@@ -362,7 +364,7 @@ class OneofGenerator {
                 )
                 p.printIndented(
                     "hadOneofValue = true",
-                    "if case \(field.dottedSwiftName)(let m) = current {v = m}"
+                    "if case \(field.dottedSwiftName)(let m) = current {v = m; \(storedProperty) = nil}"
                 )
                 p.print("}")
                 hadValueTest = "hadOneofValue"

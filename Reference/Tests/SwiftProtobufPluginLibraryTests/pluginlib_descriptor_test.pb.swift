@@ -550,7 +550,7 @@ nonisolated extension SDTTopLevelMessage: SwiftProtobuf.Message, SwiftProtobuf._
           var hadOneofValue = false
           if let current = _storage._o {
             hadOneofValue = true
-            if case .field5(let m) = current {v = m}
+            if case .field5(let m) = current {v = m; _storage._o = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -563,7 +563,7 @@ nonisolated extension SDTTopLevelMessage: SwiftProtobuf.Message, SwiftProtobuf._
           var hadOneofValue = false
           if let current = _storage._o {
             hadOneofValue = true
-            if case .field6(let m) = current {v = m}
+            if case .field6(let m) = current {v = m; _storage._o = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -916,7 +916,7 @@ nonisolated extension SDTProto2MessageForPresence: SwiftProtobuf.Message, SwiftP
         var hadOneofValue = false
         if let current = self.o {
           hadOneofValue = true
-          if case .oneofMessageField(let m) = current {v = m}
+          if case .oneofMessageField(let m) = current {v = m; self.o = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

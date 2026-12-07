@@ -258,7 +258,7 @@ nonisolated extension SwiftDescriptorTest_Proto3MessageForPresence: SwiftProtobu
         var hadOneofValue = false
         if let current = self.o {
           hadOneofValue = true
-          if case .oneofMessageField(let m) = current {v = m}
+          if case .oneofMessageField(let m) = current {v = m; self.o = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
