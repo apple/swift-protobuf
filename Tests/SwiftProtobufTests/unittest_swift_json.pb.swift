@@ -55,6 +55,63 @@ nonisolated struct SwiftProtoTesting_SwiftJSONTest: @unchecked Swift.Sendable {
   mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
 }
 
+nonisolated struct SwiftProtoTesting_SwiftJSONOneofNullTest: @unchecked Swift.Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var o: SwiftProtoTesting_SwiftJSONOneofNullTest.OneOf_O? {
+    get {
+      let populatedField = _storage.populatedOneofMember(at: 4)
+      switch populatedField {
+      case 0: return nil
+      case 1: return .oneofInt32(oneofInt32)
+      case 2: return .oneofNullValue(oneofNullValue)
+      case 3: return .oneofValue(oneofValue)
+      default: preconditionFailure("Internal logic error; populated oneof field \(populatedField) is not a member of this oneof")
+      }
+    }
+    set {
+      switch newValue {
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case .oneofInt32(let value)?: self.oneofInt32 = value
+      case .oneofNullValue(let value)?: self.oneofNullValue = value
+      case .oneofValue(let value)?: self.oneofValue = value
+      }
+    }
+  }
+
+  var oneofInt32: Int32 {
+    get { return _storage.value(at: 16, oneofPresence: (4, 1)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (4, 1)) }
+  }
+
+  var oneofNullValue: SwiftProtobuf.Google_Protobuf_NullValue {
+    get { return _storage.value(at: 20, default: .nullValue, oneofPresence: (4, 2)) }
+    set { _uniqueStorage().updateValue(at: 20, to: newValue, oneofPresence: (4, 2)) }
+  }
+
+  var oneofValue: SwiftProtobuf.Google_Protobuf_Value {
+    get { return _storage.messageValue(atIndex: 0, oneofPresence: (4, 3)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 3)) }
+  }
+
+  nonisolated enum OneOf_O: Swift.Equatable, Swift.Sendable {
+    case oneofInt32(Int32)
+    case oneofNullValue(SwiftProtobuf.Google_Protobuf_NullValue)
+    case oneofValue(SwiftProtobuf.Google_Protobuf_Value)
+  }
+
+  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+
+  private var _storage: SwiftProtobuf.MessageStorage
+  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
+    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
+    return _storage
+  }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+}
+
 nonisolated struct SwiftProtoTesting_TestMessage: @unchecked Swift.Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
@@ -181,6 +238,24 @@ nonisolated extension SwiftProtoTesting_SwiftJSONTest: SwiftProtobuf.GeneratedMe
   private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {
     switch token.index {
     case 1: return .enum(SwiftProtobuf.Google_Protobuf_NullValue.enumSchema)
+    default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
+    }
+  }
+
+  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
+
+}
+
+nonisolated extension SwiftProtoTesting_SwiftJSONOneofNullTest: SwiftProtobuf.GeneratedMessage {
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0\0\u{3}\0\0\0\0\0\0\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{10}\0\0{\u{7f}\0\0\u{5}\u{2}\0\0\0\0\u{14}\0\0{\u{7f}\u{1}\0\u{e}\u{3}\0\0\0\0\0\00{\u{7f}\u{2}\0\u{b}*\0swift_proto_testing.SwiftJSONOneofNullTest"
+  private static let _protobuf_reflectionData: Swift.StaticString = "(\u{1}\0\0 ?)5\u{1d}Zs5&L\u{6}\u{10}al;tE#Cwg>w\u{f}~6\"\u{14}\u{18}6IB\u{10}E03a=XZ@oT\u{3}p2\u{7}@E\u{19}\u{f}g(zZtGOFgMD<\r\u{19}9v7C;\u{19}\u{12}.'F\u{16}_P\u{5}a=B[R\u{17}X\u{11}\\,{Zx\"\0\0"
+
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
+
+  private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {
+    switch token.index {
+    case 1: return .enum(SwiftProtobuf.Google_Protobuf_NullValue.enumSchema)
+    case 2: return .message(SwiftProtobuf.Google_Protobuf_Value.messageSchema)
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
