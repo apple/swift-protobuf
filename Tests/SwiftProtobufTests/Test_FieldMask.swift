@@ -2009,6 +2009,90 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         XCTAssertFalse(message.hasOptionalForeignMessage)
     }
 
+    // Deep dotted paths in `intersect` and `subtract` must run in linear time
+    // and memory without quadratic prefix allocation, while preserving exact
+    // dot-segment coverage including malformed dotted paths.
+    func testIntersectAndSubtractDeepPaths() {
+        let deepPath = String(repeating: "child.", count: 50_000) + "payload.optional_int32"
+        let deepMask = Google_Protobuf_FieldMask(protoPaths: [deepPath])
+        let rootMask = Google_Protobuf_FieldMask(protoPaths: ["child"])
+        let otherMask = Google_Protobuf_FieldMask(protoPaths: ["payload"])
+
+        XCTAssertEqual(deepMask.intersect(deepMask).paths, [deepPath])
+        XCTAssertEqual(deepMask.intersect(rootMask).paths, [deepPath])
+        XCTAssertEqual(rootMask.intersect(deepMask).paths, [deepPath])
+        XCTAssertEqual(deepMask.intersect(otherMask).paths, [])
+
+        XCTAssertEqual(deepMask.subtract(rootMask).paths, [])
+        XCTAssertEqual(deepMask.subtract(deepMask).paths, [])
+        XCTAssertEqual(deepMask.subtract(otherMask).paths, [deepPath])
+        XCTAssertEqual(rootMask.subtract(deepMask).paths, ["child"])
+
+        // Malformed dotted paths preserve exact segment-prefix coverage.
+        let doubleDot = Google_Protobuf_FieldMask(protoPaths: ["a..b"])
+        let parentA = Google_Protobuf_FieldMask(protoPaths: ["a"])
+        let trailingDot = Google_Protobuf_FieldMask(protoPaths: ["a."])
+        XCTAssertEqual(doubleDot.intersect(parentA).paths, ["a..b"])
+        XCTAssertEqual(parentA.intersect(doubleDot).paths, ["a..b"])
+        XCTAssertEqual(doubleDot.intersect(trailingDot).paths, ["a..b"])
+        XCTAssertEqual(doubleDot.subtract(trailingDot).paths, [])
+
+        let emptyPathMask = Google_Protobuf_FieldMask(protoPaths: [""])
+        let leadingDot = Google_Protobuf_FieldMask(protoPaths: [".a"])
+        XCTAssertEqual(leadingDot.intersect(emptyPathMask).paths, [".a"])
+        XCTAssertEqual(leadingDot.subtract(emptyPathMask).paths, [])
+
+        // Parent/child insertion ordering in both receiver and argument.
+        let childThenParent = Google_Protobuf_FieldMask(protoPaths: ["a.b", "a"])
+        let parentThenChild = Google_Protobuf_FieldMask(protoPaths: ["a", "a.b"])
+        let childOnly = Google_Protobuf_FieldMask(protoPaths: ["a.b.c"])
+        XCTAssertEqual(childThenParent.intersect(childOnly).paths, ["a.b.c"])
+        XCTAssertEqual(parentThenChild.intersect(childOnly).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.intersect(childThenParent).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.intersect(parentThenChild).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.subtract(childThenParent).paths, [])
+        XCTAssertEqual(childOnly.subtract(parentThenChild).paths, [])
+
+        // Trailing-dot, dot-only, and empty-mask subtraction edge cases.
+        XCTAssertEqual(trailingDot.subtract(parentA).paths, [])
+        XCTAssertEqual(parentA.subtract(trailingDot).paths, ["a"])
+        XCTAssertEqual(trailingDot.intersect(parentA).paths, ["a."])
+        let singleDot = Google_Protobuf_FieldMask(protoPaths: ["."])
+        let twoDots = Google_Protobuf_FieldMask(protoPaths: [".."])
+        XCTAssertEqual(singleDot.intersect(emptyPathMask).paths, ["."])
+        XCTAssertEqual(twoDots.intersect(singleDot).paths, [".."])
+        XCTAssertEqual(twoDots.subtract(singleDot).paths, [])
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["a", "b", "a"]).subtract(Google_Protobuf_FieldMask()).paths,
+            ["a", "b"]
+        )
+
+        // Canonicalization, contains, and PathPrefixSet with shared deep prefixes,
+        // combining marks after `.`, and NFC/NFD canonical equivalence.
+        let deeperPath = deepPath + ".extra"
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: [deeperPath, deepPath]).canonical.paths,
+            [deepPath]
+        )
+        XCTAssertTrue(deepMask.contains(deeperPath))
+        XCTAssertFalse(parentA.contains("a.\u{0301}"))
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["a", "a.\u{0301}"]).canonical.paths,
+            ["a", "a.\u{0301}"]
+        )
+        let combiningDotMask = Google_Protobuf_FieldMask(protoPaths: ["a.\u{0301}"])
+        let combiningChildMask = Google_Protobuf_FieldMask(protoPaths: ["a.\u{0301}.b"])
+        XCTAssertEqual(combiningDotMask.intersect(parentA).paths, [])
+        XCTAssertEqual(combiningDotMask.subtract(parentA).paths, ["a.\u{0301}"])
+        XCTAssertEqual(combiningChildMask.intersect(combiningDotMask).paths, ["a.\u{0301}.b"])
+        XCTAssertEqual(combiningChildMask.subtract(combiningDotMask).paths, [])
+
+        let nfcParent = Google_Protobuf_FieldMask(protoPaths: ["\u{00E9}"])
+        let nfdChild = Google_Protobuf_FieldMask(protoPaths: ["e\u{0301}.b"])
+        XCTAssertEqual(nfdChild.intersect(nfcParent).paths, ["e\u{0301}.b"])
+        XCTAssertEqual(nfdChild.subtract(nfcParent).paths, [])
+    }
+
     // Checks whether all field types could be merged.
     func testMergeAllFields() throws {
         var m1 = SwiftProtoTesting_Fuzz_Message()
