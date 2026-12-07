@@ -18,6 +18,14 @@ message SwiftJSONTest {
   repeated google.protobuf.NullValue repeated_null_value = 318;
 }
 
+message SwiftJSONOneofNullTest {
+  oneof o {
+    int32 oneof_int32 = 1;
+    google.protobuf.NullValue oneof_null_value = 2;
+    google.protobuf.Value oneof_value = 3;
+  }
+}
+
 message TestMessage {
   bool bool_value = 1;
   int32 int32_value = 2;
