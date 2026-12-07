@@ -18,7 +18,7 @@ import Foundation
 import SwiftProtobuf
 import SwiftProtobufPluginLibrary
 
-class FileGenerator {
+package class FileGenerator {
     private let fileDescriptor: FileDescriptor
     private let generatorOptions: GeneratorOptions
     private let namer: SwiftProtobufNamer
@@ -38,7 +38,7 @@ class FileGenerator {
         }
     }
 
-    init(
+    package init(
         fileDescriptor: FileDescriptor,
         generatorOptions: GeneratorOptions
     ) {
@@ -52,7 +52,14 @@ class FileGenerator {
 
     /// Generate, if `errorString` gets filled in, then report error instead of using
     /// what written into `printer`.
-    func generateOutputFile(printer p: inout CodePrinter, errorString: inout String?) {
+    package func generateOutputFile(printer p: inout CodePrinter, errorString: inout String?) {
+        // The file name is copied into comments in the generated source: the "Source:" line
+        // below and the "Extension support defined in" banner. A newline in it ends the
+        // comment it was written into, so whatever follows lands in the file as top level code.
+        guard !fileDescriptor.name.contains(where: \.isNewline) else {
+            errorString = "The file name has a newline in it, which can't be used in the generated source."
+            return
+        }
         guard
             fileDescriptor.options.swiftPrefix.isEmpty
                 || isValidSwiftIdentifier(
