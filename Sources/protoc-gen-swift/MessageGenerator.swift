@@ -194,18 +194,18 @@ class MessageGenerator {
             // generates the others doesn't seem to be documented.
             p.print(
                 "",
-                "\(visibility)init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }"
+                "\(visibility)init() { self._storage = \(namer.swiftProtobufModulePrefix)MessageStorage(schema: Self.messageSchema) }"
             )
             if descriptor.fullName == "swift_protobuf.ImplicitWeakMessage" {
                 p.print(
-                    "\(visibility)init(schema: SwiftProtobuf.MessageSchema) { self._storage = SwiftProtobuf.MessageStorage(schema: schema) }"
+                    "\(visibility)init(schema: \(namer.swiftProtobufModulePrefix)MessageSchema) { self._storage = \(namer.swiftProtobufModulePrefix)MessageStorage(schema: schema) }"
                 )
             }
 
             p.print(
                 "",
-                "private var _storage: SwiftProtobuf.MessageStorage",
-                "private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {"
+                "private var _storage: \(namer.swiftProtobufModulePrefix)MessageStorage",
+                "private mutating func _uniqueStorage() -> \(namer.swiftProtobufModulePrefix)MessageStorage {"
             )
             p.withIndentation { p in
                 p.print(
@@ -215,7 +215,7 @@ class MessageGenerator {
             }
             p.print("}")
             p.print(
-                "\(visibility)mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }"
+                "\(visibility)mutating func _protobuf_ensureUniqueStorage(accessToken: \(namer.swiftProtobufModulePrefix)MessageStorageToken) { _ = _uniqueStorage() }"
             )
         }
         p.print("}")
@@ -256,7 +256,7 @@ class MessageGenerator {
                 p.print(
                     "\(visibility)static let messageSchema = \(namer.swiftProtobufModulePrefix)MessageSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))",
                     "",
-                    "\(visibility)func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }",
+                    "\(visibility)func _protobuf_messageStorage(accessToken: \(namer.swiftProtobufModulePrefix)MessageStorageToken) -> Swift.AnyObject { _storage }",
                     ""
                 )
             }
@@ -282,7 +282,7 @@ class MessageGenerator {
                 generateMessageSchema(printer: &p)
                 p.print(
                     "",
-                    "\(visibility)func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }",
+                    "\(visibility)func _protobuf_messageStorage(accessToken: \(namer.swiftProtobufModulePrefix)MessageStorageToken) -> Swift.AnyObject { _storage }",
                     ""
                 )
             }
@@ -442,7 +442,7 @@ class MessageGenerator {
         let submessageOrEnumFields = messageSchemaCalculator.submessageOrEnumFields
         p.print()
         p.print(
-            "\(visibility)static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform",
+            "\(visibility)static let messageSchema = \(namer.swiftProtobufModulePrefix)MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(namer.swiftProtobufModulePrefix)MessageWitnesses<Self>.perform",
             newlines: false
         )
         if !submessageOrEnumFields.isEmpty {
@@ -453,7 +453,7 @@ class MessageGenerator {
         if !submessageOrEnumFields.isEmpty {
             p.print(
                 "",
-                "private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {"
+                "private static func _protobuf_resolveSubmessageOrEnum(for token: \(namer.swiftProtobufModulePrefix)SubmessageOrEnumToken) -> \(namer.swiftProtobufModulePrefix)SubmessageOrEnumSchema? {"
             )
             p.withIndentation { p in
                 p.print("switch token.index {")

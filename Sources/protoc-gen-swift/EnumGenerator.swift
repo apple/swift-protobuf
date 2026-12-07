@@ -165,7 +165,7 @@ class EnumGenerator {
                 p.print(
                     #"private static let _protobuf_enumSchemaString: Swift.StaticString = "\#(enumSchemaCalculator.schemaLiteral)""#,
                     #"private static let _protobuf_reflectionData: Swift.StaticString = "\#(compressedReflectionData)""#,
-                    "\(visibility)static let enumSchema = \(namer.swiftProtobufModulePrefix)EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)"
+                    "\(visibility)static let enumSchema = \(namer.swiftProtobufModulePrefix)EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(namer.swiftProtobufModulePrefix)EnumWitnesses<Self>.perform)"
                 )
             }
             p.print("}")
