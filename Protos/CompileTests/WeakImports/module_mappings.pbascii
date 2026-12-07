@@ -10,3 +10,11 @@ mapping {
   module_name: "ModuleA"
   proto_file_path: "Sources/ModuleA/a.proto"
 }
+mapping {
+  module_name: "ModuleD"
+  proto_file_path: "Sources/ModuleD/d.proto"
+}
+mapping {
+  module_name: "ModuleExt"
+  proto_file_path: "Sources/ModuleExt/ext.proto"
+}

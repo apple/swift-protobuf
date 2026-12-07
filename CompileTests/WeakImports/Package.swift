@@ -45,10 +45,27 @@ let package = Package(
             ],
             swiftSettings: swiftSettings
         ),
+        .target(
+            name: "ModuleD",
+            dependencies: [
+                .product(name: "SwiftProtobuf", package: "swift-protobuf")
+            ],
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "ModuleExt",
+            dependencies: [
+                .target(name: "ModuleA"),
+                .target(name: "ModuleD"),
+                .product(name: "SwiftProtobuf", package: "swift-protobuf"),
+            ],
+            swiftSettings: swiftSettings
+        ),
         .executableTarget(
             name: "Client",
             dependencies: [
-                .target(name: "ModuleA")
+                .target(name: "ModuleA"),
+                .target(name: "ModuleExt"),
             ],
             swiftSettings: swiftSettings,
             linkerSettings: linkerSettings
@@ -56,7 +73,8 @@ let package = Package(
         .executableTarget(
             name: "TextFormatClient",
             dependencies: [
-                .target(name: "ModuleA")
+                .target(name: "ModuleA"),
+                .target(name: "ModuleExt"),
             ],
             swiftSettings: swiftSettings,
             linkerSettings: linkerSettings
@@ -64,7 +82,8 @@ let package = Package(
         .executableTarget(
             name: "JSONClient",
             dependencies: [
-                .target(name: "ModuleA")
+                .target(name: "ModuleA"),
+                .target(name: "ModuleExt"),
             ],
             swiftSettings: swiftSettings,
             linkerSettings: linkerSettings

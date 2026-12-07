@@ -1,4 +1,5 @@
 import ModuleA
+import ModuleExt
 import SwiftProtobuf
 
 #if canImport(FoundationEssentials)
@@ -119,6 +120,49 @@ struct Main {
             expect((try? Test_MessageA(jsonString: "{\"nestedEnum\": 99}")) == nil)
         }
         #endif
+
+        #if canImport(Darwin)
+        do {
+            // Extensions declared in ModuleExt extend `MessageA` (defined in another
+            // file) with payload types from ModuleD, which is never referenced
+            // directly in Swift. ModuleD's schemas and reflection data are retained
+            // only through the `live_support` stub in `ext.pb.o`.
+            //
+            // HAS-SYMBOL [MachO only]: {{_?}}test_DMessageD_getMessageSchema
+            // HAS-SYMBOL [MachO only]: {{_?}}test_DMessageD_getReflection
+            // HAS-SYMBOL [MachO only]: {{_?}}test_DEnumD_getEnumSchema
+            // HAS-SYMBOL [MachO only]: {{_?}}test_DEnumD_getReflection
+            let jsonWithModuleD = """
+                {
+                  "title": "With Unlinked D",
+                  "[test.ext_message_d]": {"id": 5, "detail": "ext d"},
+                  "[test.ext_enum_d]": "ENUM_D_FIRST"
+                }
+                """
+            let fromJSON = try! Test_MessageA(jsonString: jsonWithModuleD, extensions: Test_Ext_Extensions)
+            expect(fromJSON.title == "With Unlinked D")
+            expect(fromJSON.hasTest_extMessageD)
+            expect(fromJSON.hasTest_extEnumD)
+
+            let bytes = try! fromJSON.serializedData()
+            let fromBytes = try! Test_MessageA(serializedBytes: bytes, extensions: Test_Ext_Extensions)
+            expect(fromBytes == fromJSON)
+
+            let roundTrippedJSON = try! fromBytes.jsonString()
+            expect(roundTrippedJSON.contains("\"[test.ext_message_d]\":{\"id\":5,\"detail\":\"ext d\"}"))
+            expect(roundTrippedJSON.contains("\"[test.ext_enum_d]\":\"ENUM_D_FIRST\""))
+        }
+        #endif
+
+        // Nominal type metadata, property accessors, and concrete witnesses from
+        // `d.pb.o` in ModuleD should all be stripped since ModuleD is never
+        // referenced in Swift code:
+        //
+        //   HAS-SYMBOL-NOT: {{(static )?ModuleD\.Test_.*}}
+        //   HAS-SYMBOL-NOT: {{.* in ModuleD}}
+        //   HAS-SYMBOL-NOT: {{.* for ModuleD\..*}}
+        //   HAS-SYMBOL-NOT: {{.* type ModuleD\..*}}
+        //   HAS-SYMBOL-NOT: {{_?test_D.*D_get(Message|Enum|Map)Witness}}
 
         // Nominal type metadata, property accessors, and concrete witnesses from
         // `b.pb.o` in ModuleB should all be stripped since ModuleB is never

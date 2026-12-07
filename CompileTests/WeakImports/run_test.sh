@@ -93,6 +93,18 @@ echo "==> Compiling ModuleC..."
 ar cr "${BUILD_DIR}/libModuleC.a" "${BUILD_DIR}/c.pb.o" "${BUILD_DIR}/c.pbschema.o"
 ranlib "${BUILD_DIR}/libModuleC.a"
 
+echo "==> Compiling ModuleD..."
+"${SWIFTC}" -O -parse-as-library \
+  -working-directory "${BUILD_DIR}" \
+  -module-name ModuleD \
+  -emit-module -emit-module-path "${BUILD_DIR}/ModuleD.swiftmodule" \
+  "${SWIFT_INCLUDES[@]}" \
+  "${SWIFT_FRONTEND_FLAGS[@]}" \
+  -c "${SCRIPT_DIR}/Sources/ModuleD/d.pb.swift" \
+     "${SCRIPT_DIR}/Sources/ModuleD/d.pbschema.swift"
+ar cr "${BUILD_DIR}/libModuleD.a" "${BUILD_DIR}/d.pb.o" "${BUILD_DIR}/d.pbschema.o"
+ranlib "${BUILD_DIR}/libModuleD.a"
+
 echo "==> Compiling ModuleA..."
 "${SWIFTC}" -O -parse-as-library \
   -working-directory "${BUILD_DIR}" \
@@ -105,6 +117,19 @@ echo "==> Compiling ModuleA..."
      "${SCRIPT_DIR}/Sources/ModuleA/a.pbschema.swift"
 ar cr "${BUILD_DIR}/libModuleA.a" "${BUILD_DIR}/a.pb.o" "${BUILD_DIR}/a.pbschema.o"
 ranlib "${BUILD_DIR}/libModuleA.a"
+
+echo "==> Compiling ModuleExt..."
+"${SWIFTC}" -O -parse-as-library \
+  -working-directory "${BUILD_DIR}" \
+  -module-name ModuleExt \
+  -emit-module -emit-module-path "${BUILD_DIR}/ModuleExt.swiftmodule" \
+  "${SWIFT_INCLUDES[@]}" \
+  -I "${BUILD_DIR}" \
+  "${SWIFT_FRONTEND_FLAGS[@]}" \
+  -c "${SCRIPT_DIR}/Sources/ModuleExt/ext.pb.swift" \
+     "${SCRIPT_DIR}/Sources/ModuleExt/ext.pbschema.swift"
+ar cr "${BUILD_DIR}/libModuleExt.a" "${BUILD_DIR}/ext.pb.o" "${BUILD_DIR}/ext.pbschema.o"
+ranlib "${BUILD_DIR}/libModuleExt.a"
 
 OS="$(uname -s)"
 LINK_FLAGS=()
@@ -147,9 +172,11 @@ if [ ! -f "${SWIFT_PROTOBUF_LIB}" ]; then
 fi
 
 LINK_LIBS=(
+  "${BUILD_DIR}/libModuleExt.a"
   "${BUILD_DIR}/libModuleA.a"
   "${BUILD_DIR}/libModuleB.a"
   "${BUILD_DIR}/libModuleC.a"
+  "${BUILD_DIR}/libModuleD.a"
   "${SWIFT_PROTOBUF_LIB}"
 )
 
