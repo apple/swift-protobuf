@@ -49,7 +49,8 @@ extension MessageStorage {
             return true
         }
 
-        // Compare all of the trivial values (including has-bits) in bitwise fashion up front.
+        // Compare all of the trivial values (including has-bits and oneof discriminators) in bitwise
+        // fashion up front.
         let firstNontrivialStorageOffset = schema.firstNontrivialOffset
         if firstNontrivialStorageOffset != 0
             && memcmp(buffer.baseAddress!, other.buffer.baseAddress!, firstNontrivialStorageOffset) != 0
