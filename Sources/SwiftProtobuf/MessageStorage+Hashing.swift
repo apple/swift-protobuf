@@ -26,7 +26,8 @@ extension MessageStorage {
     /// differently from one where that field is not present but has a default defined to be 100.
     @inline(never)
     func hash(into hasher: inout Hasher) {
-        // Hash all of the trivial values (including has-bits) as a single slice of bytes up front.
+        // Hash all of the trivial values (including has-bits and oneof discriminators) as a single
+        // slice of bytes up front.
         let firstNontrivialStorageOffset = schema.firstNontrivialOffset
         if firstNontrivialStorageOffset != 0 {
             hasher.combine(bytes: .init(rebasing: buffer[..<firstNontrivialStorageOffset]))

@@ -105,7 +105,7 @@ nonisolated struct SwiftProtoTesting_OneOfContainer: @unchecked Swift.Sendable {
 
   var option: SwiftProtoTesting_OneOfContainer.OneOf_Option? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 1: return .option1(option1)
@@ -117,7 +117,7 @@ nonisolated struct SwiftProtoTesting_OneOfContainer: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .option1(let value)?: self.option1 = value
       case .option2(let value)?: self.option2 = value
       case .option3(let value)?: self.option3 = value
@@ -127,23 +127,23 @@ nonisolated struct SwiftProtoTesting_OneOfContainer: @unchecked Swift.Sendable {
   }
 
   var option1: SwiftProtoTesting_OneOfOptionMessage1 {
-    get { return _storage.messageValue(atIndex: 0, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 1)) }
+    get { return _storage.messageValue(atIndex: 0, oneofPresence: (0, 1)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 1)) }
   }
 
   var option2: SwiftProtoTesting_OneOfOptionMessage2 {
-    get { return _storage.messageValue(atIndex: 1, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 2)) }
+    get { return _storage.messageValue(atIndex: 1, oneofPresence: (0, 2)) }
+    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 2)) }
   }
 
   var option3: SwiftProtoTesting_OneOfContainer.Option3 {
-    get { return _storage.messageValue(atIndex: 2, oneofPresence: (4, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 3)) }
+    get { return _storage.messageValue(atIndex: 2, oneofPresence: (0, 3)) }
+    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 3)) }
   }
 
   var option4: Int32 {
-    get { return _storage.value(at: 20, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, oneofPresence: (4, 6)) }
+    get { return _storage.value(at: 4, oneofPresence: (0, 6)) }
+    set { _uniqueStorage().updateValue(at: 4, to: newValue, oneofPresence: (0, 6)) }
   }
 
   nonisolated enum OneOf_Option: Swift.Equatable, Swift.Sendable {
@@ -219,7 +219,7 @@ nonisolated extension SwiftProtoTesting_OneOfOptionMessage2: SwiftProtobuf.Gener
 }
 
 nonisolated extension SwiftProtoTesting_OneOfContainer: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0\0\u{4}\0\0\0\0\0\0\0\0\u{4}\0\0\0\0\0\0\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00{\u{7f}\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00{\u{7f}\u{2}\0\u{b}\u{3}\0\0\0\0\u{2}\00{\u{7f}\u{3}\0\u{a}\u{6}\0\0\0\0\u{14}\0\0{\u{7f}\0\0\u{5}\"\0swift_proto_testing.OneOfContainer"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{4}\0\0\0\0\0\0\0\0\u{4}\0\0\0\0\0\0\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\u{7f}\u{7f}\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{7f}\u{7f}\u{2}\0\u{b}\u{3}\0\0\0\0\u{2}\00\u{7f}\u{7f}\u{3}\0\u{a}\u{6}\0\0\0\0\u{4}\0\0\u{7f}\u{7f}\0\0\u{5}\"\0swift_proto_testing.OneOfContainer"
   private static let _protobuf_reflectionData: Swift.StaticString = "\0\u{1}\0\0 \u{7f}\u{1}pEZC#D#`O/o\u{16}VS\ttwN=AK^|[c6\u{c}|+u6p\0h&V\r_(\u{2}6.Z|W\u{16}*_O\u{5}\u{15}u\t\u{12}\\WHCc!X!&m)(S\0$7C\u{13}}T\u{19}\u{3}"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

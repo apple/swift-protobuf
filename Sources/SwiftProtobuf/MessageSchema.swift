@@ -69,7 +69,8 @@ public final class MessageSchema: @unchecked Sendable {
     ///     (https://github.com/protocolbuffers/protobuf/commit/90824aaa69000452bff5ad8db3240215a3b9a595)
     ///     since larger messages would overflow various data structures.
     /// *   Bytes 7-9: The number of required fields defined by the message, as a base-128 integer.
-    /// *   Bytes 10-12: The number of fields that have explicit presence, as a base-128 integer.
+    /// *   Bytes 10-12: The number of fields that are not `oneof` members and have explicit
+    ///     presence, as a base-128 integer.
     ///     Note that this will always be greater than or equal to the required count, because
     ///     required fields also have explicit presence.
     /// *   Bytes 13-15: The largest field number `N` for which all fields in the range `1..<N` are
@@ -632,7 +633,8 @@ extension MessageSchema {
         fixed3ByteBase128(in: schema, atByteOffset: 7)
     }
 
-    /// The number of fields defined by the message that have explicit presence.
+    /// The number of fields defined by the message that are not `oneof` members and have explicit
+    /// presence.
     ///
     /// Fields with explicit presence have their has-bits arranged after the required has-bits but
     /// before those with implicit presence so that we can determine the nature of a field's

@@ -64,10 +64,15 @@ import Foundation
 /// `MessageSchema` that it is initialized with. While fields may be laid out at different offsets
 /// in different messages, all layouts share some common properties:
 ///
-/// *   The first subregion contains the has-bits for each field. Within this subregion, the
-///     has-bits for required fields are ordered first.
-/// *   Following the has-bits, there is a subregion for each size-group of fields: Boolean values,
-///     32-bit values, 64-bit values, pointer-sized values, and larger complex Swift values.
+/// *   The first subregion contains the has-bits for each field that is not a `oneof` member.
+///     Within this subregion, the has-bits for required fields are ordered first, followed by
+///     those for other fields with explicit presence, and then those with implicit presence.
+/// *   If the message defines any `oneof`s, the next subregion (aligned to 4 bytes) contains one
+///     `UInt32` per `oneof` that holds the field number of its populated member, or 0 if none is
+///     set.
+/// *   Following the presence data are the stable-size fields grouped by stride (Boolean, 32-bit,
+///     and 64-bit values), and then the runtime-sized buckets for non-trivial fields (repeated,
+///     map, singular message, string, and bytes).
 ///
 /// Even though has-bits are not strictly required for the implementation of certain fields (e.g.,
 /// repeated fields), we use them anyway because the extra space is negligible and it is more

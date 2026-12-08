@@ -74,121 +74,121 @@ nonisolated struct Proto2Unittest_TestAllTypesLite: @unchecked Swift.Sendable {
 
   /// Singular
   var optionalInt32: Int32 {
-    get { _storage.value(at: 40, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    get { _storage.value(at: 20, default: 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 1)) }
   }
   /// Returns true if `optionalInt32` has been explicitly set.
   var hasOptionalInt32: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `optionalInt32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalInt32() { _uniqueStorage().clearValue(at: 40, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearOptionalInt32() { _uniqueStorage().clearValue(at: 20, type: Int32.self, hasBit: (0, 1)) }
 
   var optionalInt64: Int64 {
-    get { _storage.value(at: 120, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 120, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    get { _storage.value(at: 104, default: 0, hasBit: (0, 2)) }
+    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: true, hasBit: (0, 2)) }
   }
   /// Returns true if `optionalInt64` has been explicitly set.
   var hasOptionalInt64: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `optionalInt64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalInt64() { _uniqueStorage().clearValue(at: 120, type: Int64.self, hasBit: (0, 2)) }
+  mutating func clearOptionalInt64() { _uniqueStorage().clearValue(at: 104, type: Int64.self, hasBit: (0, 2)) }
 
   var optionalUint32: UInt32 {
-    get { _storage.value(at: 44, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 44, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    get { _storage.value(at: 24, default: 0, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 4)) }
   }
   /// Returns true if `optionalUint32` has been explicitly set.
   var hasOptionalUint32: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `optionalUint32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalUint32() { _uniqueStorage().clearValue(at: 44, type: UInt32.self, hasBit: (0, 4)) }
+  mutating func clearOptionalUint32() { _uniqueStorage().clearValue(at: 24, type: UInt32.self, hasBit: (0, 4)) }
 
   var optionalUint64: UInt64 {
-    get { _storage.value(at: 128, default: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 128, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    get { _storage.value(at: 112, default: 0, hasBit: (0, 8)) }
+    set { _uniqueStorage().updateValue(at: 112, to: newValue, willBeSet: true, hasBit: (0, 8)) }
   }
   /// Returns true if `optionalUint64` has been explicitly set.
   var hasOptionalUint64: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `optionalUint64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalUint64() { _uniqueStorage().clearValue(at: 128, type: UInt64.self, hasBit: (0, 8)) }
+  mutating func clearOptionalUint64() { _uniqueStorage().clearValue(at: 112, type: UInt64.self, hasBit: (0, 8)) }
 
   var optionalSint32: Int32 {
-    get { _storage.value(at: 48, default: 0, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    get { _storage.value(at: 28, default: 0, hasBit: (0, 16)) }
+    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (0, 16)) }
   }
   /// Returns true if `optionalSint32` has been explicitly set.
   var hasOptionalSint32: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `optionalSint32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalSint32() { _uniqueStorage().clearValue(at: 48, type: Int32.self, hasBit: (0, 16)) }
+  mutating func clearOptionalSint32() { _uniqueStorage().clearValue(at: 28, type: Int32.self, hasBit: (0, 16)) }
 
   var optionalSint64: Int64 {
-    get { _storage.value(at: 136, default: 0, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 136, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    get { _storage.value(at: 120, default: 0, hasBit: (0, 32)) }
+    set { _uniqueStorage().updateValue(at: 120, to: newValue, willBeSet: true, hasBit: (0, 32)) }
   }
   /// Returns true if `optionalSint64` has been explicitly set.
   var hasOptionalSint64: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `optionalSint64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalSint64() { _uniqueStorage().clearValue(at: 136, type: Int64.self, hasBit: (0, 32)) }
+  mutating func clearOptionalSint64() { _uniqueStorage().clearValue(at: 120, type: Int64.self, hasBit: (0, 32)) }
 
   var optionalFixed32: UInt32 {
-    get { _storage.value(at: 52, default: 0, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 52, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    get { _storage.value(at: 32, default: 0, hasBit: (0, 64)) }
+    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 64)) }
   }
   /// Returns true if `optionalFixed32` has been explicitly set.
   var hasOptionalFixed32: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `optionalFixed32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalFixed32() { _uniqueStorage().clearValue(at: 52, type: UInt32.self, hasBit: (0, 64)) }
+  mutating func clearOptionalFixed32() { _uniqueStorage().clearValue(at: 32, type: UInt32.self, hasBit: (0, 64)) }
 
   var optionalFixed64: UInt64 {
-    get { _storage.value(at: 144, default: 0, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 144, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    get { _storage.value(at: 128, default: 0, hasBit: (0, 128)) }
+    set { _uniqueStorage().updateValue(at: 128, to: newValue, willBeSet: true, hasBit: (0, 128)) }
   }
   /// Returns true if `optionalFixed64` has been explicitly set.
   var hasOptionalFixed64: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `optionalFixed64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalFixed64() { _uniqueStorage().clearValue(at: 144, type: UInt64.self, hasBit: (0, 128)) }
+  mutating func clearOptionalFixed64() { _uniqueStorage().clearValue(at: 128, type: UInt64.self, hasBit: (0, 128)) }
 
   var optionalSfixed32: Int32 {
-    get { _storage.value(at: 56, default: 0, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    get { _storage.value(at: 36, default: 0, hasBit: (1, 1)) }
+    set { _uniqueStorage().updateValue(at: 36, to: newValue, willBeSet: true, hasBit: (1, 1)) }
   }
   /// Returns true if `optionalSfixed32` has been explicitly set.
   var hasOptionalSfixed32: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `optionalSfixed32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalSfixed32() { _uniqueStorage().clearValue(at: 56, type: Int32.self, hasBit: (1, 1)) }
+  mutating func clearOptionalSfixed32() { _uniqueStorage().clearValue(at: 36, type: Int32.self, hasBit: (1, 1)) }
 
   var optionalSfixed64: Int64 {
-    get { _storage.value(at: 152, default: 0, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(at: 152, to: newValue, willBeSet: true, hasBit: (1, 2)) }
+    get { _storage.value(at: 136, default: 0, hasBit: (1, 2)) }
+    set { _uniqueStorage().updateValue(at: 136, to: newValue, willBeSet: true, hasBit: (1, 2)) }
   }
   /// Returns true if `optionalSfixed64` has been explicitly set.
   var hasOptionalSfixed64: Swift.Bool { _storage.isPresent(hasBit: (1, 2)) }
   /// Clears the value of `optionalSfixed64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalSfixed64() { _uniqueStorage().clearValue(at: 152, type: Int64.self, hasBit: (1, 2)) }
+  mutating func clearOptionalSfixed64() { _uniqueStorage().clearValue(at: 136, type: Int64.self, hasBit: (1, 2)) }
 
   var optionalFloat: Float {
-    get { _storage.value(at: 60, default: 0, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(at: 60, to: newValue, willBeSet: true, hasBit: (1, 4)) }
+    get { _storage.value(at: 40, default: 0, hasBit: (1, 4)) }
+    set { _uniqueStorage().updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (1, 4)) }
   }
   /// Returns true if `optionalFloat` has been explicitly set.
   var hasOptionalFloat: Swift.Bool { _storage.isPresent(hasBit: (1, 4)) }
   /// Clears the value of `optionalFloat`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalFloat() { _uniqueStorage().clearValue(at: 60, type: Float.self, hasBit: (1, 4)) }
+  mutating func clearOptionalFloat() { _uniqueStorage().clearValue(at: 40, type: Float.self, hasBit: (1, 4)) }
 
   var optionalDouble: Double {
-    get { _storage.value(at: 160, default: 0, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(at: 160, to: newValue, willBeSet: true, hasBit: (1, 8)) }
+    get { _storage.value(at: 144, default: 0, hasBit: (1, 8)) }
+    set { _uniqueStorage().updateValue(at: 144, to: newValue, willBeSet: true, hasBit: (1, 8)) }
   }
   /// Returns true if `optionalDouble` has been explicitly set.
   var hasOptionalDouble: Swift.Bool { _storage.isPresent(hasBit: (1, 8)) }
   /// Clears the value of `optionalDouble`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalDouble() { _uniqueStorage().clearValue(at: 160, type: Double.self, hasBit: (1, 8)) }
+  mutating func clearOptionalDouble() { _uniqueStorage().clearValue(at: 144, type: Double.self, hasBit: (1, 8)) }
 
   var optionalBool: Bool {
-    get { _storage.value(at: 36, default: false, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(at: 36, to: newValue, willBeSet: true, hasBit: (1, 16)) }
+    get { _storage.value(at: 16, default: false, hasBit: (1, 16)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (1, 16)) }
   }
   /// Returns true if `optionalBool` has been explicitly set.
   var hasOptionalBool: Swift.Bool { _storage.isPresent(hasBit: (1, 16)) }
   /// Clears the value of `optionalBool`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalBool() { _uniqueStorage().clearValue(at: 36, type: Bool.self, hasBit: (1, 16)) }
+  mutating func clearOptionalBool() { _uniqueStorage().clearValue(at: 16, type: Bool.self, hasBit: (1, 16)) }
 
   var optionalString: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (1, 32)) }
@@ -245,31 +245,31 @@ nonisolated struct Proto2Unittest_TestAllTypesLite: @unchecked Swift.Sendable {
   mutating func clearOptionalImportMessage() { _uniqueStorage().clearValue(atIndex: 3, type: Proto2UnittestImport_ImportMessageLite.self, hasBit: (2, 4)) }
 
   var optionalNestedEnum: Proto2Unittest_TestAllTypesLite.NestedEnum {
-    get { _storage.value(at: 64, default: .foo, hasBit: (2, 8)) }
-    set { _uniqueStorage().updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (2, 8)) }
+    get { _storage.value(at: 44, default: .foo, hasBit: (2, 8)) }
+    set { _uniqueStorage().updateValue(at: 44, to: newValue, willBeSet: true, hasBit: (2, 8)) }
   }
   /// Returns true if `optionalNestedEnum` has been explicitly set.
   var hasOptionalNestedEnum: Swift.Bool { _storage.isPresent(hasBit: (2, 8)) }
   /// Clears the value of `optionalNestedEnum`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalNestedEnum() { _uniqueStorage().clearEnumValue(at: 64, hasBit: (2, 8)) }
+  mutating func clearOptionalNestedEnum() { _uniqueStorage().clearEnumValue(at: 44, hasBit: (2, 8)) }
 
   var optionalForeignEnum: Proto2Unittest_ForeignEnumLite {
-    get { _storage.value(at: 68, default: .foreignLiteFoo, hasBit: (2, 16)) }
-    set { _uniqueStorage().updateValue(at: 68, to: newValue, willBeSet: true, hasBit: (2, 16)) }
+    get { _storage.value(at: 48, default: .foreignLiteFoo, hasBit: (2, 16)) }
+    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (2, 16)) }
   }
   /// Returns true if `optionalForeignEnum` has been explicitly set.
   var hasOptionalForeignEnum: Swift.Bool { _storage.isPresent(hasBit: (2, 16)) }
   /// Clears the value of `optionalForeignEnum`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalForeignEnum() { _uniqueStorage().clearEnumValue(at: 68, hasBit: (2, 16)) }
+  mutating func clearOptionalForeignEnum() { _uniqueStorage().clearEnumValue(at: 48, hasBit: (2, 16)) }
 
   var optionalImportEnum: Proto2UnittestImport_ImportEnumLite {
-    get { _storage.value(at: 72, default: .importLiteFoo, hasBit: (2, 32)) }
-    set { _uniqueStorage().updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (2, 32)) }
+    get { _storage.value(at: 52, default: .importLiteFoo, hasBit: (2, 32)) }
+    set { _uniqueStorage().updateValue(at: 52, to: newValue, willBeSet: true, hasBit: (2, 32)) }
   }
   /// Returns true if `optionalImportEnum` has been explicitly set.
   var hasOptionalImportEnum: Swift.Bool { _storage.isPresent(hasBit: (2, 32)) }
   /// Clears the value of `optionalImportEnum`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalImportEnum() { _uniqueStorage().clearEnumValue(at: 72, hasBit: (2, 32)) }
+  mutating func clearOptionalImportEnum() { _uniqueStorage().clearEnumValue(at: 52, hasBit: (2, 32)) }
 
   var optionalStringPiece: String {
     get { _storage.value(atIndex: 1, default: String(), hasBit: (2, 64)) }
@@ -454,121 +454,121 @@ nonisolated struct Proto2Unittest_TestAllTypesLite: @unchecked Swift.Sendable {
 
   /// Singular with defaults
   var defaultInt32: Int32 {
-    get { _storage.value(at: 76, default: 41, hasBit: (3, 8)) }
-    set { _uniqueStorage().updateValue(at: 76, to: newValue, willBeSet: true, hasBit: (3, 8)) }
+    get { _storage.value(at: 56, default: 41, hasBit: (3, 8)) }
+    set { _uniqueStorage().updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (3, 8)) }
   }
   /// Returns true if `defaultInt32` has been explicitly set.
   var hasDefaultInt32: Swift.Bool { _storage.isPresent(hasBit: (3, 8)) }
   /// Clears the value of `defaultInt32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultInt32() { _uniqueStorage().clearValue(at: 76, type: Int32.self, hasBit: (3, 8)) }
+  mutating func clearDefaultInt32() { _uniqueStorage().clearValue(at: 56, type: Int32.self, hasBit: (3, 8)) }
 
   var defaultInt64: Int64 {
-    get { _storage.value(at: 168, default: 42, hasBit: (3, 16)) }
-    set { _uniqueStorage().updateValue(at: 168, to: newValue, willBeSet: true, hasBit: (3, 16)) }
+    get { _storage.value(at: 152, default: 42, hasBit: (3, 16)) }
+    set { _uniqueStorage().updateValue(at: 152, to: newValue, willBeSet: true, hasBit: (3, 16)) }
   }
   /// Returns true if `defaultInt64` has been explicitly set.
   var hasDefaultInt64: Swift.Bool { _storage.isPresent(hasBit: (3, 16)) }
   /// Clears the value of `defaultInt64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultInt64() { _uniqueStorage().clearValue(at: 168, type: Int64.self, hasBit: (3, 16)) }
+  mutating func clearDefaultInt64() { _uniqueStorage().clearValue(at: 152, type: Int64.self, hasBit: (3, 16)) }
 
   var defaultUint32: UInt32 {
-    get { _storage.value(at: 80, default: 43, hasBit: (3, 32)) }
-    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (3, 32)) }
+    get { _storage.value(at: 60, default: 43, hasBit: (3, 32)) }
+    set { _uniqueStorage().updateValue(at: 60, to: newValue, willBeSet: true, hasBit: (3, 32)) }
   }
   /// Returns true if `defaultUint32` has been explicitly set.
   var hasDefaultUint32: Swift.Bool { _storage.isPresent(hasBit: (3, 32)) }
   /// Clears the value of `defaultUint32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultUint32() { _uniqueStorage().clearValue(at: 80, type: UInt32.self, hasBit: (3, 32)) }
+  mutating func clearDefaultUint32() { _uniqueStorage().clearValue(at: 60, type: UInt32.self, hasBit: (3, 32)) }
 
   var defaultUint64: UInt64 {
-    get { _storage.value(at: 176, default: 44, hasBit: (3, 64)) }
-    set { _uniqueStorage().updateValue(at: 176, to: newValue, willBeSet: true, hasBit: (3, 64)) }
+    get { _storage.value(at: 160, default: 44, hasBit: (3, 64)) }
+    set { _uniqueStorage().updateValue(at: 160, to: newValue, willBeSet: true, hasBit: (3, 64)) }
   }
   /// Returns true if `defaultUint64` has been explicitly set.
   var hasDefaultUint64: Swift.Bool { _storage.isPresent(hasBit: (3, 64)) }
   /// Clears the value of `defaultUint64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultUint64() { _uniqueStorage().clearValue(at: 176, type: UInt64.self, hasBit: (3, 64)) }
+  mutating func clearDefaultUint64() { _uniqueStorage().clearValue(at: 160, type: UInt64.self, hasBit: (3, 64)) }
 
   var defaultSint32: Int32 {
-    get { _storage.value(at: 84, default: -45, hasBit: (3, 128)) }
-    set { _uniqueStorage().updateValue(at: 84, to: newValue, willBeSet: true, hasBit: (3, 128)) }
+    get { _storage.value(at: 64, default: -45, hasBit: (3, 128)) }
+    set { _uniqueStorage().updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (3, 128)) }
   }
   /// Returns true if `defaultSint32` has been explicitly set.
   var hasDefaultSint32: Swift.Bool { _storage.isPresent(hasBit: (3, 128)) }
   /// Clears the value of `defaultSint32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultSint32() { _uniqueStorage().clearValue(at: 84, type: Int32.self, hasBit: (3, 128)) }
+  mutating func clearDefaultSint32() { _uniqueStorage().clearValue(at: 64, type: Int32.self, hasBit: (3, 128)) }
 
   var defaultSint64: Int64 {
-    get { _storage.value(at: 184, default: 46, hasBit: (4, 1)) }
-    set { _uniqueStorage().updateValue(at: 184, to: newValue, willBeSet: true, hasBit: (4, 1)) }
+    get { _storage.value(at: 168, default: 46, hasBit: (4, 1)) }
+    set { _uniqueStorage().updateValue(at: 168, to: newValue, willBeSet: true, hasBit: (4, 1)) }
   }
   /// Returns true if `defaultSint64` has been explicitly set.
   var hasDefaultSint64: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `defaultSint64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultSint64() { _uniqueStorage().clearValue(at: 184, type: Int64.self, hasBit: (4, 1)) }
+  mutating func clearDefaultSint64() { _uniqueStorage().clearValue(at: 168, type: Int64.self, hasBit: (4, 1)) }
 
   var defaultFixed32: UInt32 {
-    get { _storage.value(at: 88, default: 47, hasBit: (4, 2)) }
-    set { _uniqueStorage().updateValue(at: 88, to: newValue, willBeSet: true, hasBit: (4, 2)) }
+    get { _storage.value(at: 68, default: 47, hasBit: (4, 2)) }
+    set { _uniqueStorage().updateValue(at: 68, to: newValue, willBeSet: true, hasBit: (4, 2)) }
   }
   /// Returns true if `defaultFixed32` has been explicitly set.
   var hasDefaultFixed32: Swift.Bool { _storage.isPresent(hasBit: (4, 2)) }
   /// Clears the value of `defaultFixed32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultFixed32() { _uniqueStorage().clearValue(at: 88, type: UInt32.self, hasBit: (4, 2)) }
+  mutating func clearDefaultFixed32() { _uniqueStorage().clearValue(at: 68, type: UInt32.self, hasBit: (4, 2)) }
 
   var defaultFixed64: UInt64 {
-    get { _storage.value(at: 192, default: 48, hasBit: (4, 4)) }
-    set { _uniqueStorage().updateValue(at: 192, to: newValue, willBeSet: true, hasBit: (4, 4)) }
+    get { _storage.value(at: 176, default: 48, hasBit: (4, 4)) }
+    set { _uniqueStorage().updateValue(at: 176, to: newValue, willBeSet: true, hasBit: (4, 4)) }
   }
   /// Returns true if `defaultFixed64` has been explicitly set.
   var hasDefaultFixed64: Swift.Bool { _storage.isPresent(hasBit: (4, 4)) }
   /// Clears the value of `defaultFixed64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultFixed64() { _uniqueStorage().clearValue(at: 192, type: UInt64.self, hasBit: (4, 4)) }
+  mutating func clearDefaultFixed64() { _uniqueStorage().clearValue(at: 176, type: UInt64.self, hasBit: (4, 4)) }
 
   var defaultSfixed32: Int32 {
-    get { _storage.value(at: 92, default: 49, hasBit: (4, 8)) }
-    set { _uniqueStorage().updateValue(at: 92, to: newValue, willBeSet: true, hasBit: (4, 8)) }
+    get { _storage.value(at: 72, default: 49, hasBit: (4, 8)) }
+    set { _uniqueStorage().updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (4, 8)) }
   }
   /// Returns true if `defaultSfixed32` has been explicitly set.
   var hasDefaultSfixed32: Swift.Bool { _storage.isPresent(hasBit: (4, 8)) }
   /// Clears the value of `defaultSfixed32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultSfixed32() { _uniqueStorage().clearValue(at: 92, type: Int32.self, hasBit: (4, 8)) }
+  mutating func clearDefaultSfixed32() { _uniqueStorage().clearValue(at: 72, type: Int32.self, hasBit: (4, 8)) }
 
   var defaultSfixed64: Int64 {
-    get { _storage.value(at: 200, default: -50, hasBit: (4, 16)) }
-    set { _uniqueStorage().updateValue(at: 200, to: newValue, willBeSet: true, hasBit: (4, 16)) }
+    get { _storage.value(at: 184, default: -50, hasBit: (4, 16)) }
+    set { _uniqueStorage().updateValue(at: 184, to: newValue, willBeSet: true, hasBit: (4, 16)) }
   }
   /// Returns true if `defaultSfixed64` has been explicitly set.
   var hasDefaultSfixed64: Swift.Bool { _storage.isPresent(hasBit: (4, 16)) }
   /// Clears the value of `defaultSfixed64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultSfixed64() { _uniqueStorage().clearValue(at: 200, type: Int64.self, hasBit: (4, 16)) }
+  mutating func clearDefaultSfixed64() { _uniqueStorage().clearValue(at: 184, type: Int64.self, hasBit: (4, 16)) }
 
   var defaultFloat: Float {
-    get { _storage.value(at: 96, default: 51.5, hasBit: (4, 32)) }
-    set { _uniqueStorage().updateValue(at: 96, to: newValue, willBeSet: true, hasBit: (4, 32)) }
+    get { _storage.value(at: 76, default: 51.5, hasBit: (4, 32)) }
+    set { _uniqueStorage().updateValue(at: 76, to: newValue, willBeSet: true, hasBit: (4, 32)) }
   }
   /// Returns true if `defaultFloat` has been explicitly set.
   var hasDefaultFloat: Swift.Bool { _storage.isPresent(hasBit: (4, 32)) }
   /// Clears the value of `defaultFloat`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultFloat() { _uniqueStorage().clearValue(at: 96, type: Float.self, hasBit: (4, 32)) }
+  mutating func clearDefaultFloat() { _uniqueStorage().clearValue(at: 76, type: Float.self, hasBit: (4, 32)) }
 
   var defaultDouble: Double {
-    get { _storage.value(at: 208, default: 52000, hasBit: (4, 64)) }
-    set { _uniqueStorage().updateValue(at: 208, to: newValue, willBeSet: true, hasBit: (4, 64)) }
+    get { _storage.value(at: 192, default: 52000, hasBit: (4, 64)) }
+    set { _uniqueStorage().updateValue(at: 192, to: newValue, willBeSet: true, hasBit: (4, 64)) }
   }
   /// Returns true if `defaultDouble` has been explicitly set.
   var hasDefaultDouble: Swift.Bool { _storage.isPresent(hasBit: (4, 64)) }
   /// Clears the value of `defaultDouble`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultDouble() { _uniqueStorage().clearValue(at: 208, type: Double.self, hasBit: (4, 64)) }
+  mutating func clearDefaultDouble() { _uniqueStorage().clearValue(at: 192, type: Double.self, hasBit: (4, 64)) }
 
   var defaultBool: Bool {
-    get { _storage.value(at: 37, default: true, hasBit: (4, 128)) }
-    set { _uniqueStorage().updateValue(at: 37, to: newValue, willBeSet: true, hasBit: (4, 128)) }
+    get { _storage.value(at: 17, default: true, hasBit: (4, 128)) }
+    set { _uniqueStorage().updateValue(at: 17, to: newValue, willBeSet: true, hasBit: (4, 128)) }
   }
   /// Returns true if `defaultBool` has been explicitly set.
   var hasDefaultBool: Swift.Bool { _storage.isPresent(hasBit: (4, 128)) }
   /// Clears the value of `defaultBool`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultBool() { _uniqueStorage().clearValue(at: 37, type: Bool.self, hasBit: (4, 128)) }
+  mutating func clearDefaultBool() { _uniqueStorage().clearValue(at: 17, type: Bool.self, hasBit: (4, 128)) }
 
   var defaultString: String {
     get { _storage.value(atIndex: 3, default: "hello", hasBit: (5, 1)) }
@@ -589,31 +589,31 @@ nonisolated struct Proto2Unittest_TestAllTypesLite: @unchecked Swift.Sendable {
   mutating func clearDefaultBytes() { _uniqueStorage().clearValue(atIndex: 1, type: Data.self, hasBit: (5, 2)) }
 
   var defaultNestedEnum: Proto2Unittest_TestAllTypesLite.NestedEnum {
-    get { _storage.value(at: 100, default: .bar, hasBit: (5, 4)) }
-    set { _uniqueStorage().updateValue(at: 100, to: newValue, willBeSet: true, hasBit: (5, 4)) }
+    get { _storage.value(at: 80, default: .bar, hasBit: (5, 4)) }
+    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (5, 4)) }
   }
   /// Returns true if `defaultNestedEnum` has been explicitly set.
   var hasDefaultNestedEnum: Swift.Bool { _storage.isPresent(hasBit: (5, 4)) }
   /// Clears the value of `defaultNestedEnum`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultNestedEnum() { _uniqueStorage().clearEnumValue(at: 100, hasBit: (5, 4)) }
+  mutating func clearDefaultNestedEnum() { _uniqueStorage().clearEnumValue(at: 80, hasBit: (5, 4)) }
 
   var defaultForeignEnum: Proto2Unittest_ForeignEnumLite {
-    get { _storage.value(at: 104, default: .foreignLiteBar, hasBit: (5, 8)) }
-    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: true, hasBit: (5, 8)) }
+    get { _storage.value(at: 84, default: .foreignLiteBar, hasBit: (5, 8)) }
+    set { _uniqueStorage().updateValue(at: 84, to: newValue, willBeSet: true, hasBit: (5, 8)) }
   }
   /// Returns true if `defaultForeignEnum` has been explicitly set.
   var hasDefaultForeignEnum: Swift.Bool { _storage.isPresent(hasBit: (5, 8)) }
   /// Clears the value of `defaultForeignEnum`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultForeignEnum() { _uniqueStorage().clearEnumValue(at: 104, hasBit: (5, 8)) }
+  mutating func clearDefaultForeignEnum() { _uniqueStorage().clearEnumValue(at: 84, hasBit: (5, 8)) }
 
   var defaultImportEnum: Proto2UnittestImport_ImportEnumLite {
-    get { _storage.value(at: 108, default: .importLiteBar, hasBit: (5, 16)) }
-    set { _uniqueStorage().updateValue(at: 108, to: newValue, willBeSet: true, hasBit: (5, 16)) }
+    get { _storage.value(at: 88, default: .importLiteBar, hasBit: (5, 16)) }
+    set { _uniqueStorage().updateValue(at: 88, to: newValue, willBeSet: true, hasBit: (5, 16)) }
   }
   /// Returns true if `defaultImportEnum` has been explicitly set.
   var hasDefaultImportEnum: Swift.Bool { _storage.isPresent(hasBit: (5, 16)) }
   /// Clears the value of `defaultImportEnum`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultImportEnum() { _uniqueStorage().clearEnumValue(at: 108, hasBit: (5, 16)) }
+  mutating func clearDefaultImportEnum() { _uniqueStorage().clearEnumValue(at: 88, hasBit: (5, 16)) }
 
   var defaultStringPiece: String {
     get { _storage.value(atIndex: 4, default: "abc", hasBit: (5, 32)) }
@@ -662,8 +662,8 @@ nonisolated struct Proto2Unittest_TestAllTypesLite: @unchecked Swift.Sendable {
   }
 
   var oneofUint32: UInt32 {
-    get { return _storage.value(at: 112, oneofPresence: (12, 111)) }
-    set { _uniqueStorage().updateValue(at: 112, to: newValue, oneofPresence: (12, 111)) }
+    get { return _storage.value(at: 92, oneofPresence: (12, 111)) }
+    set { _uniqueStorage().updateValue(at: 92, to: newValue, oneofPresence: (12, 111)) }
   }
 
   var oneofNestedMessage: Proto2Unittest_TestAllTypesLite.NestedMessage {
@@ -693,13 +693,13 @@ nonisolated struct Proto2Unittest_TestAllTypesLite: @unchecked Swift.Sendable {
 
   /// Tests toString for non-repeated fields with a list suffix
   var deceptivelyNamedList: Int32 {
-    get { _storage.value(at: 116, default: 0, hasBit: (6, 1)) }
-    set { _uniqueStorage().updateValue(at: 116, to: newValue, willBeSet: true, hasBit: (6, 1)) }
+    get { _storage.value(at: 96, default: 0, hasBit: (6, 1)) }
+    set { _uniqueStorage().updateValue(at: 96, to: newValue, willBeSet: true, hasBit: (6, 1)) }
   }
   /// Returns true if `deceptivelyNamedList` has been explicitly set.
   var hasDeceptivelyNamedList: Swift.Bool { _storage.isPresent(hasBit: (6, 1)) }
   /// Clears the value of `deceptivelyNamedList`. Subsequent reads from it will return its default value.
-  mutating func clearDeceptivelyNamedList() { _uniqueStorage().clearValue(at: 116, type: Int32.self, hasBit: (6, 1)) }
+  mutating func clearDeceptivelyNamedList() { _uniqueStorage().clearValue(at: 96, type: Int32.self, hasBit: (6, 1)) }
 
   /// For oneof test
   nonisolated enum OneOf_OneofField: Swift.Equatable, Swift.Sendable {
@@ -1431,22 +1431,22 @@ nonisolated struct Proto2Unittest_TestHugeFieldNumbersLite: @unchecked Swift.Sen
   // methods supported on all messages.
 
   var optionalInt32: Int32 {
-    get { _storage.value(at: 20, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
   }
   /// Returns true if `optionalInt32` has been explicitly set.
   var hasOptionalInt32: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `optionalInt32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalInt32() { _uniqueStorage().clearValue(at: 20, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearOptionalInt32() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 1)) }
 
   var fixed32: Int32 {
-    get { _storage.value(at: 24, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    get { _storage.value(at: 12, default: 0, hasBit: (0, 2)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 2)) }
   }
   /// Returns true if `fixed32` has been explicitly set.
   var hasFixed32: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `fixed32`. Subsequent reads from it will return its default value.
-  mutating func clearFixed32() { _uniqueStorage().clearValue(at: 24, type: Int32.self, hasBit: (0, 2)) }
+  mutating func clearFixed32() { _uniqueStorage().clearValue(at: 12, type: Int32.self, hasBit: (0, 2)) }
 
   var repeatedInt32: [Int32] {
     get { _storage.value(atIndex: 0, hasBit: (0, 128)) }
@@ -1459,13 +1459,13 @@ nonisolated struct Proto2Unittest_TestHugeFieldNumbersLite: @unchecked Swift.Sen
   }
 
   var optionalEnum: Proto2Unittest_ForeignEnumLite {
-    get { _storage.value(at: 28, default: .foreignLiteFoo, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    get { _storage.value(at: 16, default: .foreignLiteFoo, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4)) }
   }
   /// Returns true if `optionalEnum` has been explicitly set.
   var hasOptionalEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `optionalEnum`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalEnum() { _uniqueStorage().clearEnumValue(at: 28, hasBit: (0, 4)) }
+  mutating func clearOptionalEnum() { _uniqueStorage().clearEnumValue(at: 16, hasBit: (0, 4)) }
 
   var optionalString: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 8)) }
@@ -1532,8 +1532,8 @@ nonisolated struct Proto2Unittest_TestHugeFieldNumbersLite: @unchecked Swift.Sen
   }
 
   var oneofUint32: UInt32 {
-    get { return _storage.value(at: 32, oneofPresence: (4, 536870011)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, oneofPresence: (4, 536870011)) }
+    get { return _storage.value(at: 20, oneofPresence: (4, 536870011)) }
+    set { _uniqueStorage().updateValue(at: 20, to: newValue, oneofPresence: (4, 536870011)) }
   }
 
   var oneofTestAllTypes: Proto2Unittest_TestAllTypesLite {
@@ -1599,7 +1599,7 @@ nonisolated struct Proto2Unittest_TestOneofParsingLite: @unchecked Swift.Sendabl
 
   var oneofField: Proto2Unittest_TestOneofParsingLite.OneOf_OneofField? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 1: return .oneofInt32(oneofInt32)
@@ -1616,7 +1616,7 @@ nonisolated struct Proto2Unittest_TestOneofParsingLite: @unchecked Swift.Sendabl
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .oneofInt32(let value)?: self.oneofInt32 = value
       case .oneofSubmessage(let value)?: self.oneofSubmessage = value
       case .oneofString(let value)?: self.oneofString = value
@@ -1631,48 +1631,48 @@ nonisolated struct Proto2Unittest_TestOneofParsingLite: @unchecked Swift.Sendabl
   }
 
   var oneofInt32: Int32 {
-    get { return _storage.value(at: 40, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, oneofPresence: (4, 1)) }
+    get { return _storage.value(at: 4, oneofPresence: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 4, to: newValue, oneofPresence: (0, 1)) }
   }
 
   var oneofSubmessage: Proto2Unittest_TestAllTypesLite {
-    get { return _storage.messageValue(atIndex: 0, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 2)) }
+    get { return _storage.messageValue(atIndex: 0, oneofPresence: (0, 2)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 2)) }
   }
 
   var oneofString: String {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 3)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 3)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 3)) }
   }
 
   var oneofBytes: Data {
-    get { return _storage.value(atIndex: 0, default: Data([100, 101, 102, 97, 117, 108, 116, 32, 98, 121, 116, 101, 115]), oneofPresence: (4, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 4)) }
+    get { return _storage.value(atIndex: 0, default: Data([100, 101, 102, 97, 117, 108, 116, 32, 98, 121, 116, 101, 115]), oneofPresence: (0, 4)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 4)) }
   }
 
   var oneofStringCord: String {
-    get { return _storage.value(atIndex: 1, default: "default Cord", oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 5)) }
+    get { return _storage.value(atIndex: 1, default: "default Cord", oneofPresence: (0, 5)) }
+    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 5)) }
   }
 
   var oneofBytesCord: Data {
-    get { return _storage.value(atIndex: 1, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 6)) }
+    get { return _storage.value(atIndex: 1, oneofPresence: (0, 6)) }
+    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 6)) }
   }
 
   var oneofStringStringPiece: String {
-    get { return _storage.value(atIndex: 2, oneofPresence: (4, 7)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 7)) }
+    get { return _storage.value(atIndex: 2, oneofPresence: (0, 7)) }
+    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 7)) }
   }
 
   var oneofBytesStringPiece: Data {
-    get { return _storage.value(atIndex: 2, default: Data([100, 101, 102, 97, 117, 108, 116, 32, 83, 116, 114, 105, 110, 103, 80, 105, 101, 99, 101]), oneofPresence: (4, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 8)) }
+    get { return _storage.value(atIndex: 2, default: Data([100, 101, 102, 97, 117, 108, 116, 32, 83, 116, 114, 105, 110, 103, 80, 105, 101, 99, 101]), oneofPresence: (0, 8)) }
+    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 8)) }
   }
 
   var oneofEnum: Proto2Unittest_V2EnumLite {
-    get { return _storage.value(at: 44, default: .v2First, oneofPresence: (4, 9)) }
-    set { _uniqueStorage().updateValue(at: 44, to: newValue, oneofPresence: (4, 9)) }
+    get { return _storage.value(at: 8, default: .v2First, oneofPresence: (0, 9)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, oneofPresence: (0, 9)) }
   }
 
   nonisolated enum OneOf_OneofField: Swift.Equatable, Swift.Sendable {
@@ -3369,7 +3369,7 @@ nonisolated extension Proto2Unittest_V2EnumLite {
 }
 
 nonisolated extension Proto2Unittest_TestAllTypesLite: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0X\u{1}\0P\0\0\0\0\01\0\0\u{11}\0\0\u{19}\0\0\0\0\0\u{a}\0\0\u{7}\0\0\u{4}\0\0\u{1}\0\0\0\0(\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0x\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\0,\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0\0\u{1}\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\00\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0\u{8}\u{1}\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\04\0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0\u{10}\u{1}\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\08\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0\u{18}\u{1}\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0<\0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0 \u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0$\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0\0\00\u{f}\0\u{8}\0\u{a}\u{12}\0\0\0\0\u{1}\00\u{10}\0\u{5}\0\u{b}\u{13}\0\0\0\0\u{2}\00\u{11}\0\u{6}\0\u{b}\u{14}\0\0\0\0\u{3}\00\u{12}\0\u{7}\0\u{b}\u{15}\0\0\0\0@\0\0\u{13}\0\u{1}\0\u{e}\u{16}\0\0\0\0D\0\0\u{14}\0\u{2}\0\u{e}\u{17}\0\0\0\0H\0\0\u{15}\0\u{3}\0\u{e}\u{18}\0\0\0\0\u{1}\0@\u{16}\0\0\0\u{9}\u{19}\0\0\0\0\u{2}\0@\u{17}\0\0\0\u{9}\u{1a}\0\0\0\0\u{4}\00\u{18}\0\u{9}\0\u{b}\u{1b}\0\0\0\0\u{5}\00\u{19}\0\u{5}\0\u{b}\u{1c}\0\0\0\0\u{6}\00\u{1a}\0\u{5}\0\u{b}\u{1f}\0\0\0\u{2}\0\0\u{10}1\0\0\0\u{5} \0\0\0\u{2}\u{1}\0\u{10}2\0\0\0\u{3}!\0\0\0\u{2}\u{2}\0\u{10}3\0\0\0\u{d}\"\0\0\0\u{2}\u{3}\0\u{10}4\0\0\0\u{4}#\0\0\0\u{2}\u{4}\0\u{10}5\0\0\0\u{11}$\0\0\0\u{2}\u{5}\0\u{10}6\0\0\0\u{12}%\0\0\0\u{2}\u{6}\0\u{10}7\0\0\0\u{7}&\0\0\0\u{2}\u{7}\0\u{10}8\0\0\0\u{6}'\0\0\0\u{2}\u{8}\0\u{10}9\0\0\0\u{f}(\0\0\0\u{2}\u{9}\0\u{10}:\0\0\0\u{10})\0\0\0\u{2}\u{a}\0\u{10};\0\0\0\u{2}*\0\0\0\u{2}\u{b}\0\u{10}<\0\0\0\u{1}+\0\0\0\u{2}\u{c}\0\u{10}=\0\0\0\u{8},\0\0\0\u{2}\u{d}\0\u{10}>\0\0\0\u{9}-\0\0\0\u{2}\u{e}\0\u{10}?\0\0\0\u{c}.\0\0\0\u{2}\u{f}\0\u{10}@\0\u{4}\0\u{a}0\0\0\0\u{2}\u{10}\0\u{10}A\0\u{5}\0\u{b}1\0\0\0\u{2}\u{11}\0\u{10}B\0\u{6}\0\u{b}2\0\0\0\u{2}\u{12}\0\u{10}C\0\u{7}\0\u{b}3\0\0\0\u{2}\u{13}\0\u{10}D\0\u{1}\0\u{e}4\0\0\0\u{2}\u{14}\0\u{10}E\0\u{2}\0\u{e}5\0\0\0\u{2}\u{15}\0\u{10}F\0\u{3}\0\u{e}6\0\0\0\u{2}\u{16}\0\u{10}G\0\0\0\u{9}7\0\0\0\u{2}\u{17}\0\u{10}H\0\0\0\u{9}9\0\0\0\u{2}\u{18}\0\u{10}I\0\u{5}\0\u{b}=\0\0\0\0L\0\0\u{1b}\0\0\0\u{5}>\0\0\0\0(\u{1}\0\u{1c}\0\0\0\u{3}?\0\0\0\0P\0\0\u{1d}\0\0\0\u{d}@\0\0\0\00\u{1}\0\u{1e}\0\0\0\u{4}A\0\0\0\0T\0\0\u{1f}\0\0\0\u{11}B\0\0\0\08\u{1}\0 \0\0\0\u{12}C\0\0\0\0X\0\0!\0\0\0\u{7}D\0\0\0\0@\u{1}\0\"\0\0\0\u{6}E\0\0\0\0\\\0\0#\0\0\0\u{f}F\0\0\0\0H\u{1}\0$\0\0\0\u{10}G\0\0\0\0`\0\0%\0\0\0\u{2}H\0\0\0\0P\u{1}\0&\0\0\0\u{1}I\0\0\0\0%\0\0'\0\0\0\u{8}J\0\0\0\0\u{3}\0@(\0\0\0\u{9}K\0\0\0\0\u{1}\0P)\0\0\0\u{c}Q\0\0\0\0d\0\0*\0\u{1}\0\u{e}R\0\0\0\0h\0\0+\0\u{2}\0\u{e}S\0\0\0\0l\0\0,\0\u{3}\0\u{e}T\0\0\0\0\u{4}\0@-\0\0\0\u{9}U\0\0\0\0\u{5}\0@.\0\0\0\u{9}V\0\0\0\0\u{2}\0P/\0\0\0\u{c}o\0\0\0\0p\0\0s\u{7f}\0\0\u{d}p\0\0\0\0\u{7}\00s\u{7f}\u{5}\0\u{b}q\0\0\0\0\u{6}\0@s\u{7f}\0\0\u{9}r\0\0\0\0\u{3}\0Ps\u{7f}\0\0\u{c}s\0\0\0\0\u{8}\00s\u{7f}\u{5}\0\u{b}t\0\0\0\0t\0\00\0\0\0\u{5}u\0\0\0\0\u{9}\00s\u{7f}\u{a}\0\u{b} \0proto2_unittest.TestAllTypesLite"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0H\u{1}\0P\0\0\0\0\01\0\0\u{11}\0\0\u{19}\0\0\0\0\0\u{a}\0\0\u{7}\0\0\u{4}\0\0\u{1}\0\0\0\0\u{14}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0h\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\0\u{18}\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0p\0\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\0\u{1c}\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0x\0\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\0 \0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0\0\u{1}\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\0$\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0\u{8}\u{1}\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0(\0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0\u{10}\u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0\u{10}\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0\0\00\u{f}\0\u{8}\0\u{a}\u{12}\0\0\0\0\u{1}\00\u{10}\0\u{5}\0\u{b}\u{13}\0\0\0\0\u{2}\00\u{11}\0\u{6}\0\u{b}\u{14}\0\0\0\0\u{3}\00\u{12}\0\u{7}\0\u{b}\u{15}\0\0\0\0,\0\0\u{13}\0\u{1}\0\u{e}\u{16}\0\0\0\00\0\0\u{14}\0\u{2}\0\u{e}\u{17}\0\0\0\04\0\0\u{15}\0\u{3}\0\u{e}\u{18}\0\0\0\0\u{1}\0@\u{16}\0\0\0\u{9}\u{19}\0\0\0\0\u{2}\0@\u{17}\0\0\0\u{9}\u{1a}\0\0\0\0\u{4}\00\u{18}\0\u{9}\0\u{b}\u{1b}\0\0\0\0\u{5}\00\u{19}\0\u{5}\0\u{b}\u{1c}\0\0\0\0\u{6}\00\u{1a}\0\u{5}\0\u{b}\u{1f}\0\0\0\u{2}\0\0\u{10}1\0\0\0\u{5} \0\0\0\u{2}\u{1}\0\u{10}2\0\0\0\u{3}!\0\0\0\u{2}\u{2}\0\u{10}3\0\0\0\u{d}\"\0\0\0\u{2}\u{3}\0\u{10}4\0\0\0\u{4}#\0\0\0\u{2}\u{4}\0\u{10}5\0\0\0\u{11}$\0\0\0\u{2}\u{5}\0\u{10}6\0\0\0\u{12}%\0\0\0\u{2}\u{6}\0\u{10}7\0\0\0\u{7}&\0\0\0\u{2}\u{7}\0\u{10}8\0\0\0\u{6}'\0\0\0\u{2}\u{8}\0\u{10}9\0\0\0\u{f}(\0\0\0\u{2}\u{9}\0\u{10}:\0\0\0\u{10})\0\0\0\u{2}\u{a}\0\u{10};\0\0\0\u{2}*\0\0\0\u{2}\u{b}\0\u{10}<\0\0\0\u{1}+\0\0\0\u{2}\u{c}\0\u{10}=\0\0\0\u{8},\0\0\0\u{2}\u{d}\0\u{10}>\0\0\0\u{9}-\0\0\0\u{2}\u{e}\0\u{10}?\0\0\0\u{c}.\0\0\0\u{2}\u{f}\0\u{10}@\0\u{4}\0\u{a}0\0\0\0\u{2}\u{10}\0\u{10}A\0\u{5}\0\u{b}1\0\0\0\u{2}\u{11}\0\u{10}B\0\u{6}\0\u{b}2\0\0\0\u{2}\u{12}\0\u{10}C\0\u{7}\0\u{b}3\0\0\0\u{2}\u{13}\0\u{10}D\0\u{1}\0\u{e}4\0\0\0\u{2}\u{14}\0\u{10}E\0\u{2}\0\u{e}5\0\0\0\u{2}\u{15}\0\u{10}F\0\u{3}\0\u{e}6\0\0\0\u{2}\u{16}\0\u{10}G\0\0\0\u{9}7\0\0\0\u{2}\u{17}\0\u{10}H\0\0\0\u{9}9\0\0\0\u{2}\u{18}\0\u{10}I\0\u{5}\0\u{b}=\0\0\0\08\0\0\u{1b}\0\0\0\u{5}>\0\0\0\0\u{18}\u{1}\0\u{1c}\0\0\0\u{3}?\0\0\0\0<\0\0\u{1d}\0\0\0\u{d}@\0\0\0\0 \u{1}\0\u{1e}\0\0\0\u{4}A\0\0\0\0@\0\0\u{1f}\0\0\0\u{11}B\0\0\0\0(\u{1}\0 \0\0\0\u{12}C\0\0\0\0D\0\0!\0\0\0\u{7}D\0\0\0\00\u{1}\0\"\0\0\0\u{6}E\0\0\0\0H\0\0#\0\0\0\u{f}F\0\0\0\08\u{1}\0$\0\0\0\u{10}G\0\0\0\0L\0\0%\0\0\0\u{2}H\0\0\0\0@\u{1}\0&\0\0\0\u{1}I\0\0\0\0\u{11}\0\0'\0\0\0\u{8}J\0\0\0\0\u{3}\0@(\0\0\0\u{9}K\0\0\0\0\u{1}\0P)\0\0\0\u{c}Q\0\0\0\0P\0\0*\0\u{1}\0\u{e}R\0\0\0\0T\0\0+\0\u{2}\0\u{e}S\0\0\0\0X\0\0,\0\u{3}\0\u{e}T\0\0\0\0\u{4}\0@-\0\0\0\u{9}U\0\0\0\0\u{5}\0@.\0\0\0\u{9}V\0\0\0\0\u{2}\0P/\0\0\0\u{c}o\0\0\0\0\\\0\0s\u{7f}\0\0\u{d}p\0\0\0\0\u{7}\00s\u{7f}\u{5}\0\u{b}q\0\0\0\0\u{6}\0@s\u{7f}\0\0\u{9}r\0\0\0\0\u{3}\0Ps\u{7f}\0\0\u{c}s\0\0\0\0\u{8}\00s\u{7f}\u{5}\0\u{b}t\0\0\0\0`\0\00\0\0\0\u{5}u\0\0\0\0\u{9}\00s\u{7f}\u{a}\0\u{b} \0proto2_unittest.TestAllTypesLite"
   private static let _protobuf_reflectionData: Swift.StaticString = "T$\0\0\u{10}5\u{f}\r8e+&|#8`s&\u{17}\u{11}>^)\u{e}MYHIl\n\u{f}$\u{1f}\u{7}<\u{1a}F/}\u{7}H}E$#+\n=lSF\u{1e}=\u{13}SL/\u{1e}J\u{1d}\u{c}\0z\u{6}2,\u{1}\"j\u{5}95n7\u{3}\u{7}1OD\u{19},360XwG\u{2}J\u{1b}\0:n`\u{1c}z[Ljm\\p'\u{14}\u{1b}nrB*o\u{14}\t\"h\u{1a}\u{7f}\u{4}\u{8}n`\\M}|Vw-]?\u{1b}<~F\u{11}q4`A#\u{1a}~&\u{1d}*-S^]eB2\r?\u{12}9,\u{1e}IG\u{1f}E0nhaxnb;%\u{2}\u{b}~Z\tFfj|o?\u{7f}\u{1c}\u{19}:*#B`lg\u{c}6\u{8}\08}\u{b}{_\u{14}&\u{1f}\u{6}*\u{18}\u{10}R&S|/6)(d\u{12}\u{1c}]\u{1a}AJR*4\u{1e}T2\u{1a}pWV9\u{6}I}#:\u{f}=WoH[\nHgR\u{8}2!\u{3}{\u{10},\u{2}0\u{1c}@'yD8EFEJq],\tu\\\u{1f}%o59\u{c}Bp\u{19}Mx\u{12}Tvt\u{2}7U>Q;\u{16}h/_*5>\n4I\u{7f}\u{1c}g^yvq/8@}sX9h$\u{12}~\u{e}g\u{13}4d5?WP\u{17}uwkU \u{1}X\t}jF\u{1}^Y8*Py(\u{6},\u{1a}M\u{3}X\rT\u{8}\u{c}\u{4}3$;!v,\u{f}nL9b>Hs,1\"\u{c}u#bKBw.\u{1c}P\u{1d}q\u{5}\u{1f}J{$zr\u{1e}}Bka[\u{7})>$\u{4} Be\u{7f}DDy%\u{1b}>Y\"kh$k\u{11})G\u{b}\u{f}dTQ\u{1c}\u{1b}\u{12}X\u{b}caLu\0Z/o[RwG:XdHt2\u{11} *4#)\u{4}y\u{5}\u{14}w\u{1f}Y93y x<hqy\u{1c}\u{e}Vuv\u{1}WB\nTG_-ce\u{19}\"Iu[R<(\u{8}E\0f\u{3}qw\u{12}\u{4}l9O\t\u{12}T/\u{7f}j\u{17}?Lb[P\u{19}\u{1f}f-9v3r\u{4}t\u{16}\u{1d}#1\u{1e}Kw[JU=0D\u{b}m:\u{b})0@2\u{1c})4v\u{18}\\ioN\u{2}lBXK]Bw \u{1d}P\u{17}\u{c}(ImirGTqN\u{3}E\u{17}ws]ix\u{16}xF\u{13}ZQ\u{f}<L\u{8}Z[pl\u{1d}\u{5}2G\u{3}tX{^ip<CK\t\\gE9-x:Y(a(PE;\u{3}5 )\u{13}ZW5H\u{b}\u{11}\u{11}\r`F\u{c}9U[+\u{1f}\0?\u{1a})\u{18}\u{16}y0~Ig\u{14}\u{17}\u{12},,\u{c}Z4\u{10}\u{1e}w\u{5}<t\u{18}q9;6IO6.~%o@\u{12}]>\01TtW\u{b}\u{b}{^K\u{6}y\u{f}F\u{7}JU\r.+IJ2W\u{12}\u{18}\u{1c}*\u{1e}{|=!ue}wLN\t\u{7}9e:%\0\u{1f}\u{18}2 \u{15}m\u{11}\\M67v}\u{1}LWCV5[\u{12}0IJ\u{5}!\"a\u{8}Jq{>\u{1e}(\u{8}{B~'wRpN\u{1e}\u{4}HU|\u{14}nXyGD~Wq\u{17}i1ur\u{5}=Y6\u{f}\u{7f}mt-M+e\u{e}LZF:6\n`@\u{6}3O+^A|\rE\u{f}P&r[*7:H\"\u{15}V\u{1}W\u{e}}/Vay\u{12}:\u{16}\"\u{16}b[oBg/d\u{19}\u{7f}1G6YTwm\u{e}@Pv6;lqPZQ/C\r}W\0;\u{1e}$<\u{1e}knR\u{17}M/h=\u{17}g'~ZXH.\u{8}vZC *\u{12}\u{1e}\u{5}-AmCL&\u{b}\u{1a}'C\u{16}8(M!Kr]I<\u{b}|++V\u{5})[qc\u{7f}j>AOA4|hC\u{7f}g\u{11}\u{e}\u{5}<\r\r,Y,|;n\u{13}%EC?\u{18}\u{b}:v\u{19}\u{19}}Nb\u{1f}\u{1e}*H\u{3}i0{|;w5u\u{16}\t\u{1c}o\u{19}fQf\0<UqY}\u{18}y\u{7}?$\u{b}/I6GHo}s1!Iu\u{6}Fx\u{1}}%m\\\u{e}Tt{+\u{1d}8XV2Xa`\u{2}\u{3}*\u{1}\u{6}\u{1c} c\u{11}.\u{1}/@%Z)y'(N;\u{19}]s'J?\u{3}z\u{1f}L\">1\u{13}'<\u{12}A&%(\u{7}'=cneui>50\u{5}\u{15}gk&Rc\nCf0\u{6}X=x[g\u{1e} yR\u{1a}\t9q]:\u{b}\u{1a}bT\u{e}7\u{15}\u{7f}\u{6}+z\u{11}<~P~K2\t+c]RJ\u{3}\u{11}9> \u{1e}\u{15}2\0nC,<5R0wz/Y%Vd\u{11}MA\u{11}L\u{11}r{\u{19}\u{19};d6\u{12}\nJ\u{c}Et'TCMZ\to\u{5}E\u{4}?\u{2}n/=*`b>W8\u{16}\"zmPW\u{4}j#?q\u{11}un.]08'\u{3}\u{f}ZQ]\tz+L\u{11}\u{7f}CL\u{e}C\u{1c}\u{5}\u{1e}/Ne\0n\u{1c}u\u{1f}\\c8@-4q\u{10}\u{18}(IQM\u{15}\\\u{1a}y6SK\u{15}wG\tm\0\u{3} \u{11}K\u{14}}F\u{8}1?iT\u{7f}\u{16}QC\u{1c}s\u{5}S\u{2}3$XS:ni):'\u{18}<U\"\u{8}\u{c}w\u{f}\u{1f}1,(i*=syZ\u{2}\u{4}\u{f}\u{6}ybM\u{15}\u{13}'\u{1a}C\u{18}2ET~<7\u{1}J\u{18}e<T~X1{\u{18}g3;+/<&^LXaMF<=IL]Gjb\u{1e}K\u{12}~\u{2}c-^x\u{f}\u{f}WV\u{11}q\u{7}5\u{19}\u{13}$@h\u{1e}\u{1b}\u{13}\\\u{5}N^C5;gj\u{b}P}&gF]!ciT\u{e}x\u{1b} g,u:Xhz<.\u{c}WX\u{7f},\u{11}Bg:n&c8-4C\u{1c}Kb{yTR03<47yvi\u{18}K\u{10}<pJ\u{6}%ET'\u{1e}h\u{e}'\u{1}Ao\u{11} BsB\u{5}y\u{b}c&?25-0V&\u{17}\u{7}#0Z\u{1b}T`><\u{f}y\u{18}RXq^s\tE'W\u{12}P7\u{12}$e[1`Yfm\u{1f}\np-4\u{b}JEQ\u{1a}{\u{1a}{\u{13}\u{14}abeQ/Jv2'\u{17}K\\o'`r0*'GS\u{3}4/\"0d\u{3}\03LJg\u{14}KB#FZl\u{3}\u{1f}\u{2}_\u{13}\u{19}J1'8f9@;:{*&.DX\n\u{1d}\u{10}v\n\u{12}e\u{c}/OCtzf\u{1c}\u{18}_8\u{e}UO:\u{12}t$\n$\r[Fphtz-z1\u{c}Fq\u{4}\u{12}u\u{1}0+A|YJ%\u{8}\"\u{14}Y\u{1b}\u{2}xEQD\rpf`(5)3s\u{8})W\u{11}Qr`#Arc\"${(kK\u{8}MBU$\u{c}mZ>\u{1}\u{12}\u{f}a+n\u{10}%\u{1c}.Xh>y={:J:[i!?\u{1}+\u{4}pg\u{1a}M+q\u{1f}]BS\u{2},B.<px$& =Ap\u{c}\u{12}d\u{7f}#p:\u{6}4\u{b}k3G/\\_\u{1d}\u{7}K7\u{3}:#a<\u{7}1\u{1d}KS{\u{19}]\u{1e}\tF\u{1d}jzGT\u{19}$yr \\\u{6}W83\u{1e}\u{5}WKYr,i\u{15}Q$N\u{17}\nNIU\u{1b}7c 4UwNIb\u{2}\u{1}o\u{16}b=]j,\u{1f}]+/r\u{c}KTl\u{19}PbOS\u{7f}\u{1f}\\\rfj\u{f}TV\u{4}I\u{1d}[V\u{3}9$\0e\u{b})QK!Dz\0-3Pf/T\u{19}$<Fs\u{4}vC*\u{c}~C1ZKFZ]>:\u{2}a)w\u{2}[O8P\u{1a}K\u{11})*\u{13}\u{14}0$\u{10}-\u{1f}\u{12}p\u{14}{IR\u{2}TG\u{e}5a~.kfL~s6Ts\u{6}B{\u{17}byK\u{19}\u{3}V;\u{2}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -3712,7 +3712,7 @@ nonisolated extension Proto2Unittest_V2MessageLite: SwiftProtobuf.GeneratedMessa
 }
 
 nonisolated extension Proto2Unittest_TestHugeFieldNumbersLite: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0 \u{e}\0\0\0\0\0\u{7}\0\0\u{1}\0\0\u{2}\0\0\u{1}\0\0\u{3}\0\0\u{2}\0\0\u{2}\0\0px\u{7f}\u{7f}\u{1}\u{14}\0\0\0\0\0\0\u{5}qx\u{7f}\u{7f}\u{1}\u{18}\0\0\u{1}\0\0\0\u{5}rx\u{7f}\u{7f}\u{3}\0\0\u{10}\u{7}\0\0\0\u{5}sx\u{7f}\u{7f}\u{b}\u{1}\0\u{10}\u{8}\0\0\0\u{5}tx\u{7f}\u{7f}\u{1}\u{1c}\0\0\u{2}\0\u{1}\0\u{e}ux\u{7f}\u{7f}\u{1}\0\0@\u{3}\0\0\0\u{9}vx\u{7f}\u{7f}\u{1}\0\0P\u{4}\0\0\0\u{c}wx\u{7f}\u{7f}\u{1}\0\00\u{5}\0\u{3}\0\u{b}xx\u{7f}\u{7f}\u{1}\u{1}\00\u{6}\0\u{4}\0\u{a}zx\u{7f}\u{7f}\u{5}\0\0 \u{9}\0\u{2}\0\u{b}{x\u{7f}\u{7f}\u{1} \0\0{\u{7f}\0\0\u{d}|x\u{7f}\u{7f}\u{1}\u{2}\00{\u{7f}\u{5}\0\u{b}}x\u{7f}\u{7f}\u{1}\u{1}\0@{\u{7f}\0\0\u{9}~x\u{7f}\u{7f}\u{1}\u{1}\0P{\u{7f}\0\0\u{c}(\0proto2_unittest.TestHugeFieldNumbersLite"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0 \u{e}\0\0\0\0\0\u{7}\0\0\u{1}\0\0\u{2}\0\0\u{1}\0\0\u{3}\0\0\u{2}\0\0\u{2}\0\0px\u{7f}\u{7f}\u{1}\u{8}\0\0\0\0\0\0\u{5}qx\u{7f}\u{7f}\u{1}\u{c}\0\0\u{1}\0\0\0\u{5}rx\u{7f}\u{7f}\u{3}\0\0\u{10}\u{7}\0\0\0\u{5}sx\u{7f}\u{7f}\u{b}\u{1}\0\u{10}\u{8}\0\0\0\u{5}tx\u{7f}\u{7f}\u{1}\u{10}\0\0\u{2}\0\u{1}\0\u{e}ux\u{7f}\u{7f}\u{1}\0\0@\u{3}\0\0\0\u{9}vx\u{7f}\u{7f}\u{1}\0\0P\u{4}\0\0\0\u{c}wx\u{7f}\u{7f}\u{1}\0\00\u{5}\0\u{3}\0\u{b}xx\u{7f}\u{7f}\u{1}\u{1}\00\u{6}\0\u{4}\0\u{a}zx\u{7f}\u{7f}\u{5}\0\0 \u{9}\0\u{2}\0\u{b}{x\u{7f}\u{7f}\u{1}\u{14}\0\0{\u{7f}\0\0\u{d}|x\u{7f}\u{7f}\u{1}\u{2}\00{\u{7f}\u{5}\0\u{b}}x\u{7f}\u{7f}\u{1}\u{1}\0@{\u{7f}\0\0\u{9}~x\u{7f}\u{7f}\u{1}\u{1}\0P{\u{7f}\0\0\u{c}(\0proto2_unittest.TestHugeFieldNumbersLite"
   private static let _protobuf_reflectionData: Swift.StaticString = "l\u{5}\0\00\u{1f}m~|8m\u{11}@jg\u{7f}zjRH\u{e}\u{7f}nqN\u{7f}+Bo}04\nn\u{e}%~n\u{e}\u{16}\tgG\u{8}T\u{2}\u{1f}\u{f}z\u{1d}\r+,\\0\u{2}\u{19},-S\u{6}+^d42[\u{17}^\u{5}wg;=>rR'fDGpR)\u{14}\u{16}W\u{b}G?\u{10}}]\u{1a}W\u{e}1/+\u{c}\u{10}PQWY\u{1b}6m\\{=c;8$~\u{8}'\u{1f}u\rf/#DqTj,`~t\u{19}Ka\u{16} S\u{1d}\u{1a}\u{2})Q\u{c},14ibBL\u{7f}^\u{19}M]f\u{12}P:\u{8}Gx|1C}`QKx_Al=\u{18}!YE\u{1f}/@w[9F\u{11}NNb\"5Q;W\0Fd@Z;\u{12}]xOT\u{18}6\u{2}SM\u{19}%Q\u{12}3l`#&\u{3}:6x\u{1f}(n\"/08n\u{10}\\EpRMX{\u{5}CkuH\u{1c}\u{c}gSkD e\u{1d} 8\u{8}5#aq0'n\u{16}/9G=8r+p*ykv\n\u{1c}ol<\u{f}\u{e}F44\t|=\u{14}\u{15}L,\u{18}bj\u{15}rOh#c,{\u{1c}Wk\u{1}\u{4}y2bO>\u{b}3g \u{5}\u{8}sOi\\`\u{11}g?T[3a4DbU\u{15}|D\u{2}WEuF&9,O/&;\u{5}^po 1\u{2}#4!7lfw\u{15}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -3745,7 +3745,7 @@ nonisolated extension Proto2Unittest_TestHugeFieldNumbersLite.OptionalGroup: Swi
 }
 
 nonisolated extension Proto2Unittest_TestOneofParsingLite: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\00\0\0\u{9}\0\0\0\0\0\0\0\0\u{a}\0\0\0\0\0\0\0\0\u{1}\0\0\u{3}\0\0\u{3}\0\0\u{1}\0\0\0\0(\0\0{\u{7f}\0\0\u{5}\u{2}\0\0\0\0\0\00{\u{7f}\u{2}\0\u{b}\u{3}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}\u{4}\0\0\0\0\0\0P{\u{7f}\0\0\u{c}\u{5}\0\0\0\0\u{1}\0@{\u{7f}\0\0\u{9}\u{6}\0\0\0\0\u{1}\0P{\u{7f}\0\0\u{c}\u{7}\0\0\0\0\u{2}\0@{\u{7f}\0\0\u{9}\u{8}\0\0\0\0\u{2}\0P{\u{7f}\0\0\u{c}\u{9}\0\0\0\0,\0\0{\u{7f}\u{1}\0\u{e}$\0proto2_unittest.TestOneofParsingLite"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{9}\0\0\0\0\0\0\0\0\u{a}\0\0\0\0\0\0\0\0\u{1}\0\0\u{3}\0\0\u{3}\0\0\u{1}\0\0\0\0\u{4}\0\0\u{7f}\u{7f}\0\0\u{5}\u{2}\0\0\0\0\0\00\u{7f}\u{7f}\u{2}\0\u{b}\u{3}\0\0\0\0\0\0@\u{7f}\u{7f}\0\0\u{9}\u{4}\0\0\0\0\0\0P\u{7f}\u{7f}\0\0\u{c}\u{5}\0\0\0\0\u{1}\0@\u{7f}\u{7f}\0\0\u{9}\u{6}\0\0\0\0\u{1}\0P\u{7f}\u{7f}\0\0\u{c}\u{7}\0\0\0\0\u{2}\0@\u{7f}\u{7f}\0\0\u{9}\u{8}\0\0\0\0\u{2}\0P\u{7f}\u{7f}\0\0\u{c}\u{9}\0\0\0\0\u{8}\0\0\u{7f}\u{7f}\u{1}\0\u{e}$\0proto2_unittest.TestOneofParsingLite"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{4}\0\0\0\u{7f}L\u{2}`89s&\u{1}Zj\u{16}.j}\u{1a});I\u{4}pf`vT\0\u{f}\u{8}\u{7f}`C\u{f}B\u{13}v\u{1b}.qT:?B3\u{18}@\u{8}q~6n\u{3}\u{1b}'>\ng5\r\u{1};V6;\nCZz^\u{11}O\u{4}-AEM{*yx\u{b}O\u{4}&\"q:uv5OTs\u{3}D\u{2}V{8SRA7\u{15}$F\u{e} {sR:_\u{4}+.\t\u{3},t\u{b}d\u{2}kT%\u{15}fzq&@\u{c}[, as\u{16}\u{3}o\u{e}I#g\"@i\u{1e}S\u{17}\"\u{1a}s,2oj83W#N\u{f}eg%\u{1b}\\M`I7\u{18}1}@>\u{10}I^Z\u{11}\u{1d}vc\u{1}cwl^\"zX.P:1Z>\u{15};2i7nRm_dc]C~9ugG\u{1}Qu\u{13}$P^><%.\u{c} \u{1f}\u{4}\u{1c}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

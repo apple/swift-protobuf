@@ -47,13 +47,13 @@ nonisolated struct SwiftDescriptorTest_Proto3MessageForPresence: @unchecked Swif
   }
 
   var int32Field: Int32 {
-    get { _storage.value(at: 20, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: newValue != 0, hasBit: (0, 64)) }
+    get { _storage.value(at: 8, hasBit: (0, 64)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 64)) }
   }
 
   var enumField: SwiftDescriptorTest_Proto3MessageForPresence.SubEnum {
-    get { _storage.value(at: 24, default: .subValue0, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: newValue != .subValue0, hasBit: (0, 128)) }
+    get { _storage.value(at: 12, default: .subValue0, hasBit: (0, 128)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: newValue != .subValue0, hasBit: (0, 128)) }
   }
 
   var messageField: SwiftDescriptorTest_OtherMessage {
@@ -75,22 +75,22 @@ nonisolated struct SwiftDescriptorTest_Proto3MessageForPresence: @unchecked Swif
   mutating func clearOptStrField() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 2)) }
 
   var optInt32Field: Int32 {
-    get { _storage.value(at: 28, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    get { _storage.value(at: 16, default: 0, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4)) }
   }
   /// Returns true if `optInt32Field` has been explicitly set.
   var hasOptInt32Field: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `optInt32Field`. Subsequent reads from it will return its default value.
-  mutating func clearOptInt32Field() { _uniqueStorage().clearValue(at: 28, type: Int32.self, hasBit: (0, 4)) }
+  mutating func clearOptInt32Field() { _uniqueStorage().clearValue(at: 16, type: Int32.self, hasBit: (0, 4)) }
 
   var optEnumField: SwiftDescriptorTest_Proto3MessageForPresence.SubEnum {
-    get { _storage.value(at: 32, default: .subValue0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    get { _storage.value(at: 20, default: .subValue0, hasBit: (0, 8)) }
+    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 8)) }
   }
   /// Returns true if `optEnumField` has been explicitly set.
   var hasOptEnumField: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `optEnumField`. Subsequent reads from it will return its default value.
-  mutating func clearOptEnumField() { _uniqueStorage().clearEnumValue(at: 32, hasBit: (0, 8)) }
+  mutating func clearOptEnumField() { _uniqueStorage().clearEnumValue(at: 20, hasBit: (0, 8)) }
 
   var optMessageField: SwiftDescriptorTest_OtherMessage {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 16)) }
@@ -150,13 +150,13 @@ nonisolated struct SwiftDescriptorTest_Proto3MessageForPresence: @unchecked Swif
   }
 
   var oneofInt32Field: Int32 {
-    get { return _storage.value(at: 36, oneofPresence: (4, 32)) }
-    set { _uniqueStorage().updateValue(at: 36, to: newValue, oneofPresence: (4, 32)) }
+    get { return _storage.value(at: 24, oneofPresence: (4, 32)) }
+    set { _uniqueStorage().updateValue(at: 24, to: newValue, oneofPresence: (4, 32)) }
   }
 
   var oneofEnumField: SwiftDescriptorTest_Proto3MessageForPresence.SubEnum {
-    get { return _storage.value(at: 40, default: .subValue0, oneofPresence: (4, 33)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, oneofPresence: (4, 33)) }
+    get { return _storage.value(at: 28, default: .subValue0, oneofPresence: (4, 33)) }
+    set { _uniqueStorage().updateValue(at: 28, to: newValue, oneofPresence: (4, 33)) }
   }
 
   var oneofMessageField: SwiftDescriptorTest_OtherMessage {
@@ -242,7 +242,7 @@ nonisolated struct SwiftDescriptorTest_OtherMessage: @unchecked Swift.Sendable {
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftDescriptorTest_Proto3MessageForPresence: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0,\0\0\u{10}\0\0\0\0\0\u{5}\0\0\u{5}\0\0\u{4}\0\0\0\0\0\u{3}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{5}\0\0\0\u{9}\u{2}\0\0\0\0\u{14}\0\0\u{6}\0\0\0\u{5}\u{3}\0\0\0\0\u{18}\0\0\u{7}\0\u{1}\0\u{e}\u{4}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{b}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{c}\0\0\0\0\u{1c}\0\0\u{2}\0\0\0\u{5}\u{d}\0\0\0\0 \0\0\u{3}\0\u{1}\0\u{e}\u{e}\0\0\0\0\u{1}\00\u{4}\0\u{2}\0\u{b}\u{15}\0\0\0\u{2}\0\0\u{10}\u{8}\0\0\0\u{9}\u{16}\0\0\0\u{a}\u{1}\0\u{10}\u{9}\0\0\0\u{5}\u{17}\0\0\0\u{a}\u{2}\0\u{10}\u{a}\0\u{1}\0\u{e}\u{18}\0\0\0\u{2}\u{3}\0\u{10}\u{b}\0\u{2}\0\u{b}\u{1f}\0\0\0\0\u{2}\0@{\u{7f}\0\0\u{9} \0\0\0\0$\0\0{\u{7f}\0\0\u{5}!\0\0\0\0(\0\0{\u{7f}\u{1}\0\u{e}\"\0\0\0\0\u{2}\00{\u{7f}\u{2}\0\u{b}.\0swift_descriptor_test.Proto3MessageForPresence"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0 \0\0\u{10}\0\0\0\0\0\u{5}\0\0\u{5}\0\0\u{4}\0\0\0\0\0\u{3}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{5}\0\0\0\u{9}\u{2}\0\0\0\0\u{8}\0\0\u{6}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{7}\0\u{1}\0\u{e}\u{4}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{b}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{c}\0\0\0\0\u{10}\0\0\u{2}\0\0\0\u{5}\u{d}\0\0\0\0\u{14}\0\0\u{3}\0\u{1}\0\u{e}\u{e}\0\0\0\0\u{1}\00\u{4}\0\u{2}\0\u{b}\u{15}\0\0\0\u{2}\0\0\u{10}\u{8}\0\0\0\u{9}\u{16}\0\0\0\u{a}\u{1}\0\u{10}\u{9}\0\0\0\u{5}\u{17}\0\0\0\u{a}\u{2}\0\u{10}\u{a}\0\u{1}\0\u{e}\u{18}\0\0\0\u{2}\u{3}\0\u{10}\u{b}\0\u{2}\0\u{b}\u{1f}\0\0\0\0\u{2}\0@{\u{7f}\0\0\u{9} \0\0\0\0\u{18}\0\0{\u{7f}\0\0\u{5}!\0\0\0\0\u{1c}\0\0{\u{7f}\u{1}\0\u{e}\"\0\0\0\0\u{2}\00{\u{7f}\u{2}\0\u{b}.\0swift_descriptor_test.Proto3MessageForPresence"
   private static let _protobuf_reflectionData: Swift.StaticString = "t\u{6}\0\0 (ugEhgY)\tA%1\u{6}\u{19}9Hhp\u{2}\t$\u{f}N7\u{12}YA:\u{f}+I%\u{3})P_!\u{18}lnq]C6\u{1b}\u{13}aw]\u{1a}3B+yC\u{1b}\u{8}yQ\u{6}C\u{17}L<\u{13}\u{1b}zca%6JYfV26a\n2~k~\u{1a}-$\u{3}:f\u{13}gyFOLa\u{18}6~}>\u{7}\u{7}\"\u{1d}SA[26yCKA@l0~d\u{5}\u{f}\u{17}\u{5}\u{7f}b\nq!u\u{1}O(%%i/Vt5\u{7f}rR\u{1f}1rw\n68KTO6\u{14}\u{7}M<j?1\u{1c}\u{2}V\u{3}OyBV4`\u{1a}\u{16}zj.T/p\u{16}geZ_56kc\u{1}{t$e\"e\u{c}M\u{6} `^/bI?Ay&PrO<,z\u{13}m\u{1d}j!:\u{1c}a>Ix^-v\u{5}x@Oj7Sw\\p:\u{7}:p\n7\u{15}\u{13}D1L\u{7f}l\u{c}\u{1e}v:m~R6_\u{f}X\u{12}\0$\u{1c}f>;\u{1b}\u{19}Op\u{12}L\u{11}2<S1\u{1}sJzU\u{b}zE\u{1f}p\u{10}D;\u{3}S\u{11}{UY\u{18}OGt\u{1}\u{1d}>CAuW\u{5}1\u{17}\u{15}WxYJ\u{e}\u{3}Z\u{f}zi\nn\nPCF\0\r=\"\u{1c}K.\u{11}w:n:G4+W7GZ\u{16}K\u{1b}\u{1c}\u{b}H\u{1}^^\u{5}zNj[Xt\u{1e}dCRy@ E ` w\u{18}3\u{1f}[\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

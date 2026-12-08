@@ -44,13 +44,13 @@ nonisolated struct Proto2PreserveUnknownEnumUnittest_MyMessage: @unchecked Swift
   // methods supported on all messages.
 
   var e: Proto2PreserveUnknownEnumUnittest_MyEnum {
-    get { _storage.value(at: 12, default: .foo, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    get { _storage.value(at: 8, default: .foo, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
   }
   /// Returns true if `e` has been explicitly set.
   var hasE: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `e`. Subsequent reads from it will return its default value.
-  mutating func clearE() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 1)) }
+  mutating func clearE() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 1)) }
 
   var repeatedE: [Proto2PreserveUnknownEnumUnittest_MyEnum] {
     get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
@@ -88,13 +88,13 @@ nonisolated struct Proto2PreserveUnknownEnumUnittest_MyMessage: @unchecked Swift
   }
 
   var oneofE1: Proto2PreserveUnknownEnumUnittest_MyEnum {
-    get { return _storage.value(at: 16, default: .foo, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (4, 5)) }
+    get { return _storage.value(at: 12, default: .foo, oneofPresence: (4, 5)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, oneofPresence: (4, 5)) }
   }
 
   var oneofE2: Proto2PreserveUnknownEnumUnittest_MyEnum {
-    get { return _storage.value(at: 20, default: .foo, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, oneofPresence: (4, 6)) }
+    get { return _storage.value(at: 16, default: .foo, oneofPresence: (4, 6)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (4, 6)) }
   }
 
   nonisolated enum OneOf_O: Swift.Equatable, Swift.Sendable {
@@ -121,7 +121,7 @@ nonisolated extension Proto2PreserveUnknownEnumUnittest_MyEnum {
 }
 
 nonisolated extension Proto2PreserveUnknownEnumUnittest_MyMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0\0\u{6}\0\0\0\0\0\u{1}\0\0\u{7}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{c}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\u{2}\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\u{a}\u{1}\0\u{10}\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\u{2}\u{2}\0\u{10}\u{3}\0\u{1}\0\u{e}\u{5}\0\0\0\0\u{10}\0\0{\u{7f}\u{1}\0\u{e}\u{6}\0\0\0\0\u{14}\0\0{\u{7f}\u{1}\0\u{e}/\0proto2_preserve_unknown_enum_unittest.MyMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\u{1}\0\0\u{7}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\u{2}\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\u{a}\u{1}\0\u{10}\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\u{2}\u{2}\0\u{10}\u{3}\0\u{1}\0\u{e}\u{5}\0\0\0\0\u{c}\0\0{\u{7f}\u{1}\0\u{e}\u{6}\0\0\0\0\u{10}\0\0{\u{7f}\u{1}\0\u{e}/\0proto2_preserve_unknown_enum_unittest.MyMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = ",\u{2}\0\0\0\u{1f}0g\u{1d}ZOr::B6\u{11}\u{14}#\u{2}\u{1}\u{14}G(\u{1})K1\0?V\u{1c}Lt;4b!0\u{1c}U1l\u{4}`a\u{1d}P\0`1.\u{1f}<cYd>$0<l\n_.40b\u{4}4xw H\"c;$RM=\u{8}=9\u{19}\u{1}.Q\u{4}\u{7f}\u{7}sgo=U\u{15}\u{e}\\V0j?\u{1b}fN\u{18} F0H4FF\u{1e}\u{7f}lF5\0\0\u{b}ZYxp;0\u{8}+\u{1d}qQ\u{8}208y}2{$+\u{7f}I{RV\u{7}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

@@ -39,13 +39,13 @@ nonisolated struct Proto2Unittest_TestOptimizedForSize: @unchecked Swift.Sendabl
   // methods supported on all messages.
 
   var i: Int32 {
-    get { _storage.value(at: 12, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
   }
   /// Returns true if `i` has been explicitly set.
   var hasI: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `i`. Subsequent reads from it will return its default value.
-  mutating func clearI() { _uniqueStorage().clearValue(at: 12, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearI() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 1)) }
 
   var msg: Proto2Unittest_ForeignMessage {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
@@ -76,8 +76,8 @@ nonisolated struct Proto2Unittest_TestOptimizedForSize: @unchecked Swift.Sendabl
   }
 
   var integerField: Int32 {
-    get { return _storage.value(at: 16, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (4, 2)) }
+    get { return _storage.value(at: 12, oneofPresence: (4, 2)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, oneofPresence: (4, 2)) }
   }
 
   var stringField: String {
@@ -215,7 +215,7 @@ nonisolated extension Proto2Unittest_TestOptimizedForSize {
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Proto2Unittest_TestOptimizedForSize: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0 \u{4}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\u{c}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{10}\0\0{\u{7f}\0\0\u{5}\u{3}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}\u{13}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}$\0proto2_unittest.TestOptimizedForSize"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0 \u{4}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{c}\0\0{\u{7f}\0\0\u{5}\u{3}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}\u{13}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}$\0proto2_unittest.TestOptimizedForSize"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{1c}\u{1}\0\0 _]\u{13})Z[,E#`Oz$+q\0 X{a[\u{18}D\u{3}\u{14}9\u{5}0e&\u{e}\u{2}^9 `t[YUP\u{10}[&W(.D\u{7}\\g\u{5}{#\\Qmp{wp{\r[\u{13}\u{13}\n\r:\u{e}488`\u{10}A\u{1c}/n[\u{13}\t8X$\u{1f}{YTwX0\u{4}\u{1}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

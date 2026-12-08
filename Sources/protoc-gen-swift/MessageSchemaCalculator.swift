@@ -122,12 +122,13 @@ package struct MessageSchemaCalculator {
             "internal error: requiredCount should not be higher than explicitPresenceCount"
         )
         assert(
-            explicitPresenceCount <= fieldsSortedByNumber.count,
-            "internal error: explicitPresenceCount should not be higher than field count"
+            explicitPresenceCount <= nonOneofFieldCount,
+            "internal error: explicitPresenceCount should not be higher than the number of fields outside of a oneof"
         )
 
-        // Compute the byte offset following the has-bits.
-        var byteOffset = fieldCount / 8 + (fieldCount % 8 != 0 ? 1 : 0)
+        // Compute the byte offset following the has-bits. Only fields outside of a oneof have
+        // has-bits.
+        var byteOffset = (nonOneofFieldCount + 7) / 8
 
         // If any oneofs are present in the message, allocate a `UInt32` for each one that will be
         // used to record the field number of the currently set member field. These are placed
@@ -137,14 +138,21 @@ package struct MessageSchemaCalculator {
             if misalignment != 0 {
                 byteOffset += MemoryLayout<UInt32>.alignment - misalignment
             }
+            var maxOneofIndex = -1
             for field in deferredOneofMembers {
-                let oneofOffset = byteOffset + field.oneofIndex! * MemoryLayout<UInt32>.stride
-                guard oneofOffset <= maxPresenceValue else {
+                let oneofIndex = field.oneofIndex!
+                precondition(oneofIndex >= 0, "internal error: oneof index should not be negative")
+                let (scaledOneofIndex, overflowedMultiply) = oneofIndex.multipliedReportingOverflow(
+                    by: MemoryLayout<UInt32>.stride
+                )
+                let (oneofOffset, overflowedAdd) = byteOffset.addingReportingOverflow(scaledOneofIndex)
+                guard !overflowedMultiply, !overflowedAdd, oneofOffset <= maxPresenceValue else {
                     throw layoutError("the storage offset for a oneof exceeds \(maxPresenceValue) bytes.")
                 }
                 field.presence = .oneofMember(UInt16(oneofOffset))
+                maxOneofIndex = max(maxOneofIndex, oneofIndex)
             }
-            byteOffset += deferredOneofMembers.count * MemoryLayout<UInt32>.stride
+            byteOffset += (maxOneofIndex + 1) * MemoryLayout<UInt32>.stride
         }
 
         // Group fields into their respective storage buckets.

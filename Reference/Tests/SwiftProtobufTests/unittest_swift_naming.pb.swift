@@ -9979,31 +9979,31 @@ nonisolated struct SwiftProtoTesting_Names_ValidIdentifiers: @unchecked Swift.Se
   // methods supported on all messages.
 
   var _1Field: Int32 {
-    get { _storage.value(at: 12, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
   }
   /// Returns true if `_1Field` has been explicitly set.
   var has_1Field: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `_1Field`. Subsequent reads from it will return its default value.
-  mutating func clear_1Field() { _uniqueStorage().clearValue(at: 12, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clear_1Field() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 1)) }
 
   var field: Int32 {
-    get { _storage.value(at: 16, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    get { _storage.value(at: 12, default: 0, hasBit: (0, 2)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 2)) }
   }
   /// Returns true if `field` has been explicitly set.
   var hasField: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `field`. Subsequent reads from it will return its default value.
-  mutating func clearField() { _uniqueStorage().clearValue(at: 16, type: Int32.self, hasBit: (0, 2)) }
+  mutating func clearField() { _uniqueStorage().clearValue(at: 12, type: Int32.self, hasBit: (0, 2)) }
 
   var _3Field3: Int32 {
-    get { _storage.value(at: 20, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    get { _storage.value(at: 16, default: 0, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4)) }
   }
   /// Returns true if `_3Field3` has been explicitly set.
   var has_3Field3: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `_3Field3`. Subsequent reads from it will return its default value.
-  mutating func clear_3Field3() { _uniqueStorage().clearValue(at: 20, type: Int32.self, hasBit: (0, 4)) }
+  mutating func clear_3Field3() { _uniqueStorage().clearValue(at: 16, type: Int32.self, hasBit: (0, 4)) }
 
   var _2Of: SwiftProtoTesting_Names_ValidIdentifiers.OneOf__2Of? {
     get {
@@ -10025,23 +10025,23 @@ nonisolated struct SwiftProtoTesting_Names_ValidIdentifiers: @unchecked Swift.Se
   }
 
   var _4: Int32 {
-    get { return _storage.value(at: 24, oneofPresence: (4, 4)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, oneofPresence: (4, 4)) }
+    get { return _storage.value(at: 20, oneofPresence: (4, 4)) }
+    set { _uniqueStorage().updateValue(at: 20, to: newValue, oneofPresence: (4, 4)) }
   }
 
   var _5Field: Int32 {
-    get { return _storage.value(at: 28, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, oneofPresence: (4, 5)) }
+    get { return _storage.value(at: 24, oneofPresence: (4, 5)) }
+    set { _uniqueStorage().updateValue(at: 24, to: newValue, oneofPresence: (4, 5)) }
   }
 
   var enumField: SwiftProtoTesting_Names_ValidIdentifiers.TestEnum {
-    get { _storage.value(at: 32, default: .testEnum0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    get { _storage.value(at: 28, default: .testEnum0, hasBit: (0, 8)) }
+    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (0, 8)) }
   }
   /// Returns true if `enumField` has been explicitly set.
   var hasEnumField: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `enumField`. Subsequent reads from it will return its default value.
-  mutating func clearEnumField() { _uniqueStorage().clearEnumValue(at: 32, hasBit: (0, 8)) }
+  mutating func clearEnumField() { _uniqueStorage().clearEnumValue(at: 28, hasBit: (0, 8)) }
 
   nonisolated enum OneOf__2Of: Swift.Equatable, Swift.Sendable {
     case _4(Int32)
@@ -10088,7 +10088,7 @@ nonisolated struct SwiftProtoTesting_Names_SpecialNames1: @unchecked Swift.Senda
 
   var newValue: SwiftProtoTesting_Names_SpecialNames1.OneOf_NewValue? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 1: return .str(str)
@@ -10097,15 +10097,15 @@ nonisolated struct SwiftProtoTesting_Names_SpecialNames1: @unchecked Swift.Senda
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .str(let value)?: self.str = value
       }
     }
   }
 
   var str: String {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 1)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 1)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 1)) }
   }
 
   nonisolated enum OneOf_NewValue: Swift.Equatable, Swift.Sendable {
@@ -15598,7 +15598,7 @@ nonisolated extension SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase: S
 }
 
 nonisolated extension SwiftProtoTesting_Names_ValidIdentifiers: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{6}\0\0\0\0\0\u{4}\0\0\u{7}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{c}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{14}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{18}\0\0{\u{7f}\0\0\u{5}\u{5}\0\0\0\0\u{1c}\0\0{\u{7f}\0\0\u{5}\u{6}\0\0\0\0 \0\0\u{3}\0\u{1}\0\u{e}*\0swift_proto_testing.names.ValidIdentifiers"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0 \0\0\u{6}\0\0\0\0\0\u{4}\0\0\u{7}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{c}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{10}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{14}\0\0{\u{7f}\0\0\u{5}\u{5}\0\0\0\0\u{18}\0\0{\u{7f}\0\0\u{5}\u{6}\0\0\0\0\u{1c}\0\0\u{3}\0\u{1}\0\u{e}*\0swift_proto_testing.names.ValidIdentifiers"
   private static let _protobuf_reflectionData: Swift.StaticString = "x\u{1}\0\00\u{1f}x>M]7\u{19}-l\u{5}dS&\t\u{16}}COH{JZd\u{16}\u{1e}\u{e}r\u{10} \u{c}\u{11}~Wg\u{10}b\u{17}7\u{10}d\u{b}8L*~g\\Ag\nK~\u{5}X A4\\L;snFi%d3\u{1c}r\r\u{b}\u{11} \u{2}m]\u{1d}\u{18}\u{1c}U^7y\u{e}h\u{1b}V&8b\u{1}\u{1d}\u{7}\u{17}\u{10}\0cqc\u{c}C\u{13}E2Lp\u{4}S\u{8}\u{5}\u{7f}*P/:w/&(*`~<wD*rP@\t9\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -15621,7 +15621,7 @@ nonisolated extension SwiftProtoTesting_Names_ValidIdentifiers.TestEnum {
 }
 
 nonisolated extension SwiftProtoTesting_Names_SpecialNames1: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}'\0swift_proto_testing.names.SpecialNames1"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{7f}\u{7f}\0\0\u{9}'\0swift_proto_testing.names.SpecialNames1"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}Wpo\\x\0J(dH)\"\u{7}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

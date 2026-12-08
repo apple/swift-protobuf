@@ -116,7 +116,7 @@ public nonisolated struct Google_Protobuf_Value: @unchecked Swift.Sendable {
   /// The kind of value.
   public var kind: Google_Protobuf_Value.OneOf_Kind? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 1: return .nullValue(nullValue)
@@ -130,7 +130,7 @@ public nonisolated struct Google_Protobuf_Value: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .nullValue(let value)?: self.nullValue = value
       case .numberValue(let value)?: self.numberValue = value
       case .stringValue(let value)?: self.stringValue = value
@@ -143,8 +143,8 @@ public nonisolated struct Google_Protobuf_Value: @unchecked Swift.Sendable {
 
   /// Represents a JSON `null`.
   public var nullValue: Google_Protobuf_NullValue {
-    get { return _storage.value(at: 32, default: .nullValue, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, oneofPresence: (4, 1)) }
+    get { return _storage.value(at: 8, default: .nullValue, oneofPresence: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, oneofPresence: (0, 1)) }
   }
 
   /// Represents a JSON number. Must not be `NaN`, `Infinity` or
@@ -152,32 +152,32 @@ public nonisolated struct Google_Protobuf_Value: @unchecked Swift.Sendable {
   /// represent large Int64 values, since JSON format generally does not
   /// support them in its number type.
   public var numberValue: Double {
-    get { return _storage.value(at: 40, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, oneofPresence: (4, 2)) }
+    get { return _storage.value(at: 16, oneofPresence: (0, 2)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (0, 2)) }
   }
 
   /// Represents a JSON string.
   public var stringValue: String {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 3)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 3)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 3)) }
   }
 
   /// Represents a JSON boolean (`true` or `false` literal in JSON).
   public var boolValue: Bool {
-    get { return _storage.value(at: 28, oneofPresence: (4, 4)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, oneofPresence: (4, 4)) }
+    get { return _storage.value(at: 4, oneofPresence: (0, 4)) }
+    set { _uniqueStorage().updateValue(at: 4, to: newValue, oneofPresence: (0, 4)) }
   }
 
   /// Represents a JSON object.
   public var structValue: Google_Protobuf_Struct {
-    get { return _storage.messageValue(atIndex: 0, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 5)) }
+    get { return _storage.messageValue(atIndex: 0, oneofPresence: (0, 5)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 5)) }
   }
 
   /// Represents a JSON array.
   public var listValue: Google_Protobuf_ListValue {
-    get { return _storage.messageValue(atIndex: 1, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 6)) }
+    get { return _storage.messageValue(atIndex: 1, oneofPresence: (0, 6)) }
+    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 6)) }
   }
 
   /// The kind of value.
@@ -259,7 +259,7 @@ nonisolated extension Google_Protobuf_Struct: GeneratedMessage {
 }
 
 nonisolated extension Google_Protobuf_Value: GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\00\0\0\u{6}\0\0\0\0\0\0\0\0\u{7}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0 \0\0{\u{7f}\u{1}\0\u{e}\u{2}\0\0\0\0(\0\0{\u{7f}\0\0\u{1}\u{3}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}\u{4}\0\0\0\0\u{1c}\0\0{\u{7f}\0\0\u{8}\u{5}\0\0\0\0\0\00{\u{7f}\u{2}\0\u{b}\u{6}\0\0\0\0\u{1}\00{\u{7f}\u{3}\0\u{b}\u{15}\0google.protobuf.Value"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0\0\u{6}\0\0\0\0\0\0\0\0\u{7}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\u{7f}\u{7f}\u{1}\0\u{e}\u{2}\0\0\0\0\u{10}\0\0\u{7f}\u{7f}\0\0\u{1}\u{3}\0\0\0\0\0\0@\u{7f}\u{7f}\0\0\u{9}\u{4}\0\0\0\0\u{4}\0\0\u{7f}\u{7f}\0\0\u{8}\u{5}\0\0\0\0\0\00\u{7f}\u{7f}\u{2}\0\u{b}\u{6}\0\0\0\0\u{1}\00\u{7f}\u{7f}\u{3}\0\u{b}\u{15}\0google.protobuf.Value"
   private static let _protobuf_reflectionData: Swift.StaticString = ",\u{2}\0\0\0\u{1f}0g\u{1d}ZO2\r&@LKM\u{19}r)?@\u{1b}=m\u{5}>)\u{e}n=g@\u{17}Jfh)+S>a\u{1}F\u{3}3\u{19}\u{2}^\tNp.[=0\u{10}\u{17}N#*=J\u{15}[0h\u{10}\u{7f}~X~-\u{11}VL]\u{1f}BlY\u{19}hL\u{e}A\u{b}\u{2}\u{11}'xcc}#>\u{1a}2\u{c}w5\u{13}C/{.-=H\0]A_9p5\u{7}wM\u{1f}\u{7f}\u{3}S=a\u{15}?\u{1b}Pb\"\u{7}cb\u{6}\"7p[xw\u{15}i.TnI$0x:_:Y\u{5}\0\0"
 
   public static let messageSchema = MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
