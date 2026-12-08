@@ -563,6 +563,88 @@ final class Test_Any: XCTestCase {
         XCTAssertEqual(encoded.count, 214)
     }
 
+    func test_Any_deeplyNestedTranscode() throws {
+        // Deeply nested Anys, whether directly inside each other or inside a
+        // message field of the packed message, must decode from JSON and
+        // TextFormat and re-encode to the same binary bytes as Anys built
+        // directly from serialized values.
+        Google_Protobuf_Any.register(messageType: SwiftProtoTesting_TestAny.self)
+        let depth = 20
+        let int32URL = "type.googleapis.com/google.protobuf.Int32Value"
+        let anyURL = "type.googleapis.com/google.protobuf.Any"
+        let testAnyURL = "type.googleapis.com/swift_proto_testing.TestAny"
+
+        // Expected encodings, built from Anys that already hold bytes.
+        var anyChain = Google_Protobuf_Any()
+        anyChain.typeURL = int32URL
+        anyChain.value = try Google_Protobuf_Int32Value(1).serializedData()
+        var testAnyChain = anyChain
+        for _ in 0..<depth {
+            var outer = Google_Protobuf_Any()
+            outer.typeURL = anyURL
+            outer.value = try anyChain.serializedData()
+            anyChain = outer
+
+            var msg = SwiftProtoTesting_TestAny()
+            msg.int32Value = 7
+            msg.anyValue = testAnyChain
+            var outerTestAny = Google_Protobuf_Any()
+            outerTestAny.typeURL = testAnyURL
+            outerTestAny.value = try msg.serializedData()
+            testAnyChain = outerTestAny
+        }
+        let expectedAnyChain: [UInt8] = try anyChain.serializedBytes()
+        let expectedTestAnyChain: [UInt8] = try testAnyChain.serializedBytes()
+
+        // Any directly inside Any, decoded from JSON and from TextFormat.
+        var json = "{\"@type\":\"\(int32URL)\",\"value\":1}"
+        var text = "[\(int32URL)] {value: 1}"
+        for _ in 0..<depth {
+            json = "{\"@type\":\"\(anyURL)\",\"value\":\(json)}"
+            text = "[\(anyURL)] {\(text)}"
+        }
+        let fromJSON = try Google_Protobuf_Any(jsonString: json)
+        XCTAssertEqual(try fromJSON.serializedBytes() as [UInt8], expectedAnyChain)
+        XCTAssertEqual(fromJSON.value, anyChain.value)
+        let fromText = try Google_Protobuf_Any(textFormatString: text)
+        XCTAssertEqual(try fromText.serializedBytes() as [UInt8], expectedAnyChain)
+
+        // Any inside a message field inside Any, built with init(packing:) and
+        // round-tripped through JSON.
+        var fromMessage = try Google_Protobuf_Any(packing: Google_Protobuf_Int32Value(1))
+        for _ in 0..<depth {
+            var msg = SwiftProtoTesting_TestAny()
+            msg.int32Value = 7
+            msg.anyValue = fromMessage
+            fromMessage = try Google_Protobuf_Any(packing: msg)
+        }
+        XCTAssertEqual(try fromMessage.serializedBytes() as [UInt8], expectedTestAnyChain)
+        let fieldsFromJSON = try Google_Protobuf_Any(jsonString: fromMessage.jsonString())
+        XCTAssertEqual(try fieldsFromJSON.serializedBytes() as [UInt8], expectedTestAnyChain)
+        XCTAssertEqual(fieldsFromJSON.value, testAnyChain.value)
+    }
+
+    func test_Any_nestedUnknownTypeURL_JSON() throws {
+        // An unregistered type URL on an Any nested inside another Any fails
+        // when the JSON is decoded, not later when it is serialized.
+        let json =
+            "{\"@type\":\"type.googleapis.com/google.protobuf.Any\","
+            + "\"value\":{\"@type\":\"type.googleapis.com/UNKNOWN\",\"optionalInt32\":7}}"
+        XCTAssertThrowsError(try Google_Protobuf_Any(jsonString: json)) { error in
+            guard let swiftError = error as? SwiftProtobufError else {
+                XCTFail("Expected SwiftProtobufError, got \(error)")
+                return
+            }
+            XCTAssertTrue(
+                self.isSwiftProtobufErrorEqual(
+                    swiftError,
+                    .JSONDecoding.unknownAnyTypeURL(type_url: "type.googleapis.com/UNKNOWN")
+                ),
+                "Expected unknownAnyTypeURL, got \(swiftError)"
+            )
+        }
+    }
+
     func test_Any_Duration_JSON_roundtrip() throws {
         let start =
             "{\"optionalAny\":{\"@type\":\"type.googleapis.com/google.protobuf.Duration\",\"value\":\"99.001s\"}}"
