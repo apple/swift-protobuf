@@ -690,6 +690,54 @@ final class Test_TextFormatDecodingOptions: XCTestCase {
         }
     }
 
+    func testFieldNumbersMustBeDecimal() {
+        // Field numbers are always decimal; hex and octal spellings must not be
+        // reinterpreted as some other (possibly real) field.
+        let badInputs: [String] = [
+            "0x1: 42",
+            "0X1: 42",
+            "01: 42",
+            "07: 42",
+            "010: 99",
+            "00: 1",
+        ]
+        for ignoreUnknown in [false, true] {
+            var options = TextFormatDecodingOptions()
+            options.ignoreUnknownFields = ignoreUnknown
+            for text in badInputs {
+                XCTAssertThrowsError(
+                    try SwiftProtoTesting_TestAllTypes(textFormatString: text, options: options),
+                    "input: \(text), ignoreUnknownFields: \(ignoreUnknown)"
+                )
+            }
+        }
+
+        // Decimal field numbers and hex/octal field values still work.
+        do {
+            let msg = try SwiftProtoTesting_TestAllTypes(textFormatString: "1: 42")
+            XCTAssertEqual(msg.optionalInt32, 42)
+            let hexValue = try SwiftProtoTesting_TestAllTypes(textFormatString: "optional_int32: 0x10")
+            XCTAssertEqual(hexValue.optionalInt32, 16)
+            let octalValue = try SwiftProtoTesting_TestAllTypes(textFormatString: "optional_int32: 010")
+            XCTAssertEqual(octalValue.optionalInt32, 8)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
+    }
+
+    func testFloatingPointRejectsShortOctal() {
+        for text in ["optional_double: 01", "optional_float: 07", "optional_double: 00"] {
+            XCTAssertThrowsError(try SwiftProtoTesting_TestAllTypes(textFormatString: text), "input: \(text)")
+        }
+        do {
+            let msg = try SwiftProtoTesting_TestAllTypes(textFormatString: "optional_double: 0 optional_float: 7")
+            XCTAssertEqual(msg.optionalDouble, 0)
+            XCTAssertEqual(msg.optionalFloat, 7)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
+    }
+
     func testIgnoreUnknown_FailListWithinList() {
         // The C++ TextFormat parse doesn't directly block this, but it calculates
         // recusion depth differently (it counts each field as a +1/-1 while parsing

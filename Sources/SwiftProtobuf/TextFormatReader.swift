@@ -248,7 +248,12 @@ struct TextFormatReader: TextualParser {
         }
 
         if at(.integer) {
-            // Look up the regular field or extension field by number.
+            // Look up the regular field or extension field by number. Field
+            // numbers are always decimal; hex and octal spellings are rejected
+            // rather than being reinterpreted as a different field.
+            guard !tokenizer.current.isHexNumber && !tokenizer.current.isOctalNumber else {
+                throw parsingError(expected: "a decimal field number")
+            }
             let fieldNumber = UInt32(try consumeUnsignedInteger(upperBound: maximumFieldNumber))
             if let ext = extensions?[fieldNumber: fieldNumber, in: messageSchema] {
                 return .extension(ext)
