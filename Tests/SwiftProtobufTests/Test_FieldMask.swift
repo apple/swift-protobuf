@@ -926,22 +926,60 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
     }
 
     // Checks `isPathValid` func
-    // 1. Valid primitive path.
-    // 2, 3. Valid nested path. (for message and group)
-    // 4. Invalid primitive path.
-    // 5, 6. Invalid nested path.
-    // 7, 8. Invalid path after map and repeated.
-    // 9. Invalid path after group.
     func testIsPathValid() {
+        // Valid leaf and nested paths (for message and group).
         XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("optional_int32"))
         XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message.bb"))
+        XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("OptionalGroup.a"))
         XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid("SingularGroup.group_field"))
+        XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid("singular_message.singular_message.singular_int32"))
+
+        // Repeated and map fields are valid as leaves.
+        XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("repeated_int32"))
+        XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("repeated_nested_message"))
+        XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("RepeatedGroup"))
+        XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid("map_bool_int32"))
+        XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid("map_int32_Message"))
+
+        // Unknown field names.
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_int"))
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message.bc"))
-        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message.bb.a"))
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("repeatedInt32.a"))
-        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("map_bool_int32.a"))
         XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("SingularGroup.a"))
+
+        // Sub-paths of scalar fields.
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message.bb.a"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_int32.a"))
+
+        // Sub-paths of repeated fields.
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("repeated_int32.a"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("repeated_nested_message.bb"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("RepeatedGroup.a"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("repeated_message.singular_int32"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("RepeatedGroup.group_field"))
+
+        // Sub-paths of map fields.
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("map_bool_int32.a"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("map_bool_int32.key"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("map_bool_int32.value"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("map_int32_Message.value"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("map_int32_Message.value.singular_int32"))
+
+        // Empty paths and empty components.
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid(""))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("."))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid(".."))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid(".optional_int32"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_int32."))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message."))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message..bb"))
+
+        // Field names must match exactly; lowercased or mixed-case group names are not accepted.
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("singulargroup"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("singulargroup.group_field"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("sInGuLaRgRoUp.group_field"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optionalgroup.a"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("Optional_Int32"))
     }
 
     // Checks `isValid` func of FieldMask.
