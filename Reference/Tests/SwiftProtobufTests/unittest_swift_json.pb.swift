@@ -227,6 +227,66 @@ nonisolated struct SwiftProtoTesting_TestEvilJson: @unchecked Swift.Sendable {
   mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
 }
 
+/// protoc only checks a json_name against the other fields' json_names and
+/// against their default (lowerCamelCase) names, so a json_name is allowed to
+/// be the proto name of a different field in the same message.
+nonisolated struct SwiftProtoTesting_TestJSONNameCollision: @unchecked Swift.Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var a: Int32 {
+    get { _storage.value(at: 4, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1)) }
+  }
+
+  var b: Int32 {
+    get { _storage.value(at: 8, hasBit: (0, 2)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2)) }
+  }
+
+  var cD: Int32 {
+    get { _storage.value(at: 12, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: newValue != 0, hasBit: (0, 4)) }
+  }
+
+  var e: Int32 {
+    get { _storage.value(at: 16, hasBit: (0, 8)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: newValue != 0, hasBit: (0, 8)) }
+  }
+
+  var f: Int32 {
+    get { _storage.value(at: 20, hasBit: (0, 16)) }
+    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: newValue != 0, hasBit: (0, 16)) }
+  }
+
+  var g: Int32 {
+    get { _storage.value(at: 24, hasBit: (0, 32)) }
+    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (0, 32)) }
+  }
+
+  /// x_y has no json_name of its own, so "x_y" is only its proto name while
+  /// also being z's json_name.
+  var xY: Int32 {
+    get { _storage.value(at: 28, hasBit: (0, 64)) }
+    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: newValue != 0, hasBit: (0, 64)) }
+  }
+
+  var z: Int32 {
+    get { _storage.value(at: 32, hasBit: (0, 128)) }
+    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: newValue != 0, hasBit: (0, 128)) }
+  }
+
+  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+
+  private var _storage: SwiftProtobuf.MessageStorage
+  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
+    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
+    return _storage
+  }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+}
+
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_SwiftJSONTest: SwiftProtobuf.GeneratedMessage {
@@ -277,6 +337,16 @@ nonisolated extension SwiftProtoTesting_TestMessage: SwiftProtobuf.GeneratedMess
 nonisolated extension SwiftProtoTesting_TestEvilJson: SwiftProtobuf.GeneratedMessage {
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{8}\0\0\0\0\0\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{1c}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0 \0\0\u{7}\0\0\0\u{5} \0swift_proto_testing.TestEvilJson"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{3}\0\0 \u{7f}\n\u{12}A[S\n2w`LN1,V\"^UB6eep\u{14}\u{8}t\u{1c}>\u{2}5\u{18}a['\0DOZO\u{19}(5%\\z\u{2}\u{13}<\u{1e}\u{5}\u{8}QahF\u{11}6R/F8]s|7p\u{12}Xg\u{4}Y\u{18}L8E0\u{11}\"5so\u{1a}\u{e}9G@\\50\u{f}q\t\u{1f}pe6\u{1}\"\nJ)W\u{17}ui56wV2\u{4}b&d\u{13}\u{1}&8\u{4}\\WZDu1B(\u{15}\u{18}\u{10}&j\u{7}0)+L\u{e}n\u{2}(\u{13}A{E\u{13}L$-}\u{7f}\u{1c}\u{15}\tMk8PMvk\u{1}\\?l(\u{e}QR\u{f}TD!\u{1a}24JFCI6P_UD,= \n1\u{6}Y\u{1a}g\u{c}RVk_u?N(H*\u{1d}^xE`\u{7}<JjZ\u{1f}\n\u{17}it3a&qs?\u{1d}q\u{10}m\u{2}At[\u{1e}\u{1d}\u{4}Rv\nU\u{14}jz\u{15}pH\u{1d}d\u{1a}\n\u{1f}>acB\u{19}\0\0"
+
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
+
+  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
+
+}
+
+nonisolated extension SwiftProtoTesting_TestJSONNameCollision: SwiftProtobuf.GeneratedMessage {
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{8}\0\0\0\0\0\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{1c}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0 \0\0\u{7}\0\0\0\u{5})\0swift_proto_testing.TestJSONNameCollision"
+  private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{2}\0\0\0\u{7f}L\u{2}AZS:\u{14}\u{10}QLN1,V2\u{7f}w+}0bW\u{6}\n\u{19}n\u{8}oI%J*e\u{15}pk_,\u{1f}p:>!@\u{1}c\u{b}OPCxmz*\nzTL\u{19}\u{f}[)%\u{7}\u{1f})(d\u{3}oErsRDm\u{4}g\u{12}}\u{1a}yvb\u{1c}\u{19}yV9\\e:YuN_\u{1b},0\u{16}BwHrlD>\u{2}{VV *\u{1a} Ly~\u{b}-N4*\u{14}Pch\u{11}b1puV>h6 *.\u{11}\\usw@yb0eRTH\u{2}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
 
