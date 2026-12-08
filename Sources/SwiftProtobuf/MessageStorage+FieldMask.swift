@@ -20,25 +20,62 @@ import FoundationEssentials
 import Foundation
 #endif
 
-/// A prefix trie of field-mask paths used by `MessageStorage.merge`.
+/// A schema-indexed prefix trie of field-mask paths used by `MessageStorage.merge` and `MessageStorage.trim`.
 ///
-/// Building the trie once per `merge` call groups paths that share a prefix so each submessage is
-/// traversed at most once, collapses duplicates and descendants covered by an ancestor leaf
-/// (matching C++ `FieldMaskTree`), short-circuits unknown or invalid prefixes without allocating
-/// nodes for trailing components, and validates every reachable non-leaf segment iteratively
-/// before any destination storage is mutated.
-internal struct FieldMaskMergeTrie {
+/// Building the trie once per operation groups paths that share a prefix so each submessage is traversed at most once,
+/// collapses duplicates and descendants covered by an ancestor leaf (matching C++ `FieldMaskTree`), avoids per-node
+/// heap allocations on linear chains, and validates every segment iteratively before any destination storage is
+/// mutated.
+internal struct FieldMaskTrie {
     internal struct Child {
         internal let field: MessageSchema.Field
         internal let nodeIndex: Int
     }
 
+    internal enum Children {
+        case empty
+        case single(Child)
+        case multiple([Child], [UInt32: Int]?)
+
+        internal func child(at index: Int) -> Child? {
+            switch self {
+            case .empty:
+                return nil
+            case .single(let child):
+                return index == 0 ? child : nil
+            case .multiple(let children, _):
+                return index < children.count ? children[index] : nil
+            }
+        }
+
+        internal func childNodeIndex(for fieldNumber: UInt32) -> Int? {
+            switch self {
+            case .empty:
+                return nil
+            case .single(let child):
+                return child.field.fieldNumber == fieldNumber ? child.nodeIndex : nil
+            case .multiple(let children, let indexByFieldNumber):
+                if let indexByFieldNumber {
+                    guard let pos = indexByFieldNumber[fieldNumber] else { return nil }
+                    return children[pos].nodeIndex
+                }
+                for child in children {
+                    if child.field.fieldNumber == fieldNumber {
+                        return child.nodeIndex
+                    }
+                }
+                return nil
+            }
+        }
+    }
+
     internal struct Node {
+        // Place `children` before the three `Bool` flags so the struct packs into
+        // 32 bytes (28-byte size) instead of 40 bytes on 64-bit platforms.
+        internal var children: Children = .empty
         internal var isLeaf: Bool = false
         internal var hasInvalidSubpath: Bool = false
         internal var hasResolvedLeaf: Bool = false
-        internal var children: [Child] = []
-        internal var childIndexByFieldNumber: [UInt32: Int]?
     }
 
     internal var nodes: [Node] = [Node()]
@@ -47,114 +84,200 @@ internal struct FieldMaskMergeTrie {
         nodes[0].hasResolvedLeaf
     }
 
-    internal init(paths: [String], rootSchema: MessageSchema) throws {
+    /// Builds a validated trie for `merge(from:fieldMask:mergeOption:)`.
+    ///
+    /// Unknown field names and empty components are ignored (matching C++ `FieldMaskTree`); non-singular-message
+    /// sub-paths throw `FieldMaskError.invalidPath` unless subsumed by an ancestor leaf.
+    internal init(mergePaths paths: [String], rootSchema: MessageSchema) throws {
+        let rootTable = rootSchema.reflectionTable
         for path in paths where !path.isEmpty {
-            try insert(path, rootSchema: rootSchema)
+            try insertForMerge(path, rootSchema: rootSchema, rootTable: rootTable)
         }
         try validateAndFinalize()
     }
 
-    private mutating func insert(_ path: String, rootSchema: MessageSchema) throws {
-        let utf8 = path.utf8
-        var cursor = utf8.startIndex
-        var current = 0
-        var schema = rootSchema
-
-        while true {
-            if current != 0 && nodes[current].isLeaf {
-                // An ancestor path is already a leaf and covers this descendant path.
-                return
+    /// Builds a strictly validated trie for `trim(keeping:)`, returning `nil` if `paths` is empty or any path fails
+    /// `MessageSchema.isPathValid(_:)` validation.
+    internal init?(trimPaths paths: [String], rootSchema: MessageSchema) {
+        guard !paths.isEmpty else { return nil }
+        let rootTable = rootSchema.reflectionTable
+        for path in paths {
+            guard insertStrict(path, rootSchema: rootSchema, rootTable: rootTable) else {
+                return nil
             }
+        }
+    }
 
-            let dotIndex = utf8[cursor...].firstIndex(of: UInt8(ascii: "."))
-            let endIndex = dotIndex ?? utf8.endIndex
-            guard cursor < endIndex else {
-                // Empty component (leading, trailing, or consecutive dot): unknown field name.
-                return
-            }
+    private mutating func insertForMerge(
+        _ path: String,
+        rootSchema: MessageSchema,
+        rootTable: ReflectionTable
+    ) throws {
+        var pathCopy = path
+        try pathCopy.withUTF8 { utf8 in
+            var cursor = 0
+            let count = utf8.count
+            var current = 0
+            var schema = rootSchema
+            var table = rootTable
 
-            let component = String(decoding: utf8[cursor..<endIndex], as: UTF8.self)
-            // `fieldNumber(forTextName:)` has a fallback that allows lowercased group names.
-            // Field masks require exact proto field names, so double-check the name.
-            guard
-                let fieldNumber = schema.fieldNumber(forTextName: component),
-                let textName = schema.textName(forFieldNumber: fieldNumber),
-                textName.utf8CodeUnitsEqual(component)
-            else {
-                // Unknown field name: skip without allocating nodes for trailing segments.
-                return
-            }
-
-            guard let field = schema[fieldNumber: fieldNumber] else {
-                throw FieldMaskError.invalidPath
-            }
-
-            let childNodeIndex = childNode(for: field, in: current)
-
-            if let dotIndex {
-                if nodes[childNodeIndex].isLeaf {
-                    // An ancestor leaf already covers this descendant path.
+            while true {
+                var end = cursor
+                while end < count && utf8[end] != UInt8(ascii: ".") {
+                    end &+= 1
+                }
+                guard cursor < end else {
+                    // Empty component (leading, trailing, or consecutive dot): unknown field name.
                     return
                 }
+
+                let component = UTF8Name(UnsafeBufferPointer(rebasing: utf8[cursor..<end]))
+                guard let fieldNumber = table.fieldNumber(forTextName: component) else {
+                    // Unknown field name: skip without allocating nodes for trailing segments.
+                    return
+                }
+
+                guard let field = schema[fieldNumber: fieldNumber] else {
+                    throw FieldMaskError.invalidPath
+                }
+
+                let childNodeIndex = childNode(for: field, in: current)
+
+                if end < count {
+                    if nodes[childNodeIndex].isLeaf {
+                        // An ancestor leaf already covers this descendant path.
+                        return
+                    }
+                    guard
+                        field.fieldMode.cardinality == .scalar
+                            && (field.rawFieldType == .message || field.rawFieldType == .group)
+                    else {
+                        // Defer throwing until finalization in case a later path in the mask names this
+                        // ancestor field directly and subsumes this invalid sub-path.
+                        nodes[childNodeIndex].hasInvalidSubpath = true
+                        return
+                    }
+                    current = childNodeIndex
+                    let nextSchema = schema.messageSchema(for: field)
+                    if nextSchema !== schema {
+                        schema = nextSchema
+                        table = nextSchema.reflectionTable
+                    }
+                    cursor = end &+ 1
+                } else {
+                    // Mark this node as a leaf and prune any previously inserted descendant paths.
+                    nodes[childNodeIndex].isLeaf = true
+                    nodes[childNodeIndex].hasInvalidSubpath = false
+                    nodes[childNodeIndex].children = .empty
+                    return
+                }
+            }
+        }
+    }
+
+    private mutating func insertStrict(
+        _ path: String,
+        rootSchema: MessageSchema,
+        rootTable: ReflectionTable
+    ) -> Bool {
+        var pathCopy = path
+        return pathCopy.withUTF8 { utf8 in
+            var cursor = 0
+            let count = utf8.count
+            var current = 0
+            var schema = rootSchema
+            var table = rootTable
+            var alreadyCovered = false
+
+            while true {
+                var end = cursor
+                while end < count && utf8[end] != UInt8(ascii: ".") {
+                    end &+= 1
+                }
+                guard cursor < end else {
+                    return false
+                }
+
+                let component = UTF8Name(UnsafeBufferPointer(rebasing: utf8[cursor..<end]))
                 guard
-                    field.fieldMode.cardinality == .scalar
-                        && (field.rawFieldType == .message || field.rawFieldType == .group)
+                    let fieldNumber = table.fieldNumber(forTextName: component),
+                    let field = schema[fieldNumber: fieldNumber]
                 else {
-                    // Defer throwing until finalization in case a later path in the mask names this
-                    // ancestor field directly and subsumes this invalid sub-path.
-                    nodes[childNodeIndex].hasInvalidSubpath = true
-                    return
+                    return false
                 }
-                current = childNodeIndex
-                schema = schema.messageSchema(for: field)
-                cursor = utf8.index(after: dotIndex)
-            } else {
-                // Mark this node as a leaf and prune any previously inserted descendant paths.
-                nodes[childNodeIndex].isLeaf = true
-                nodes[childNodeIndex].hasInvalidSubpath = false
-                nodes[childNodeIndex].children.removeAll()
-                nodes[childNodeIndex].childIndexByFieldNumber = nil
-                return
+
+                var childNodeIndex = 0
+                if !alreadyCovered {
+                    childNodeIndex = childNode(for: field, in: current)
+                }
+
+                if end < count {
+                    guard
+                        field.fieldMode.cardinality == .scalar
+                            && (field.rawFieldType == .message || field.rawFieldType == .group)
+                    else {
+                        return false
+                    }
+                    if !alreadyCovered {
+                        if nodes[childNodeIndex].isLeaf {
+                            // An ancestor leaf already covers this path; continue walking only
+                            // to validate the remaining segments without allocating trie nodes.
+                            alreadyCovered = true
+                        } else {
+                            current = childNodeIndex
+                        }
+                    }
+                    let nextSchema = schema.messageSchema(for: field)
+                    if nextSchema !== schema {
+                        schema = nextSchema
+                        table = nextSchema.reflectionTable
+                    }
+                    cursor = end &+ 1
+                } else {
+                    if !alreadyCovered {
+                        nodes[childNodeIndex].isLeaf = true
+                        nodes[childNodeIndex].children = .empty
+                    }
+                    return true
+                }
             }
         }
     }
 
     private mutating func childNode(for field: MessageSchema.Field, in parentIndex: Int) -> Int {
         let fieldNumber = field.fieldNumber
-        if let existingPos = findChildIndex(for: fieldNumber, in: parentIndex) {
-            return nodes[parentIndex].children[existingPos].nodeIndex
+        if let existingNodeIndex = nodes[parentIndex].children.childNodeIndex(for: fieldNumber) {
+            return existingNodeIndex
         }
         let nextIndex = nodes.count
         nodes.append(Node())
-        let childPos = nodes[parentIndex].children.count
-        nodes[parentIndex].children.append(Child(field: field, nodeIndex: nextIndex))
-        if nodes[parentIndex].childIndexByFieldNumber != nil {
-            nodes[parentIndex].childIndexByFieldNumber![fieldNumber] = childPos
-        } else if nodes[parentIndex].children.count > 8 {
-            var index = [UInt32: Int](minimumCapacity: nodes[parentIndex].children.count)
-            for (i, child) in nodes[parentIndex].children.enumerated() {
-                index[child.field.fieldNumber] = i
+        let newChild = Child(field: field, nodeIndex: nextIndex)
+        var children = Children.empty
+        swap(&children, &nodes[parentIndex].children)
+        switch consume children {
+        case .empty:
+            nodes[parentIndex].children = .single(newChild)
+        case .single(let first):
+            nodes[parentIndex].children = .multiple([first, newChild], nil)
+        case .multiple(var list, var indexByFieldNumber):
+            let childPos = list.count
+            list.append(newChild)
+            if indexByFieldNumber != nil {
+                indexByFieldNumber![fieldNumber] = childPos
+            } else if list.count > 8 {
+                var index = [UInt32: Int](minimumCapacity: list.count)
+                for (i, child) in list.enumerated() {
+                    index[child.field.fieldNumber] = i
+                }
+                indexByFieldNumber = index
             }
-            nodes[parentIndex].childIndexByFieldNumber = index
+            nodes[parentIndex].children = .multiple(list, indexByFieldNumber)
         }
         return nextIndex
     }
 
-    private func findChildIndex(for fieldNumber: UInt32, in nodeIndex: Int) -> Int? {
-        if let index = nodes[nodeIndex].childIndexByFieldNumber {
-            return index[fieldNumber]
-        }
-        for i in nodes[nodeIndex].children.indices {
-            if nodes[nodeIndex].children[i].field.fieldNumber == fieldNumber {
-                return i
-            }
-        }
-        return nil
-    }
-
-    /// Validates that no reachable non-leaf node carries an invalid sub-path and propagates
-    /// `hasResolvedLeaf` bottom-up so unknown-only sub-paths never allocate empty submessages or
-    /// trigger unnecessary CoW copies.
+    /// Validates that no reachable non-leaf node carries an invalid sub-path and propagates `hasResolvedLeaf` bottom-up
+    /// so unknown-only sub-paths never allocate empty submessages or trigger unnecessary CoW copies.
     private mutating func validateAndFinalize() throws {
         var stack: [Int] = [0]
         var visitedOrder: [Int] = []
@@ -166,8 +289,15 @@ internal struct FieldMaskMergeTrie {
             if nodes[nodeIndex].hasInvalidSubpath {
                 throw FieldMaskError.invalidPath
             }
-            for child in nodes[nodeIndex].children {
+            switch nodes[nodeIndex].children {
+            case .empty:
+                break
+            case .single(let child):
                 stack.append(child.nodeIndex)
+            case .multiple(let children, _):
+                for child in children {
+                    stack.append(child.nodeIndex)
+                }
             }
         }
 
@@ -177,10 +307,17 @@ internal struct FieldMaskMergeTrie {
                 continue
             }
             var resolved = false
-            for child in nodes[nodeIndex].children {
-                if nodes[child.nodeIndex].hasResolvedLeaf {
-                    resolved = true
-                    break
+            switch nodes[nodeIndex].children {
+            case .empty:
+                break
+            case .single(let child):
+                resolved = nodes[child.nodeIndex].hasResolvedLeaf
+            case .multiple(let children, _):
+                for child in children {
+                    if nodes[child.nodeIndex].hasResolvedLeaf {
+                        resolved = true
+                        break
+                    }
                 }
             }
             nodes[nodeIndex].hasResolvedLeaf = resolved
@@ -189,7 +326,7 @@ internal struct FieldMaskMergeTrie {
 }
 
 extension MessageStorage {
-    /// Merges fields specified by a validated `FieldMaskMergeTrie` from another message storage
+    /// Merges fields specified by a validated `FieldMaskTrie` from another message storage
     /// into this one.
     ///
     /// - Parameters:
@@ -198,7 +335,7 @@ extension MessageStorage {
     ///   - mergeOptions: Options for merging the fields.
     internal func merge(
         from source: MessageStorage,
-        trie: FieldMaskMergeTrie,
+        trie: FieldMaskTrie,
         mergeOptions: Google_Protobuf_FieldMask.MergeOptions
     ) {
         struct Frame {
@@ -215,15 +352,13 @@ extension MessageStorage {
             let frameIndex = stack.count - 1
             let nodeIndex = stack[frameIndex].nodeIndex
             let childIndex = stack[frameIndex].nextChildIndex
-            let children = trie.nodes[nodeIndex].children
 
-            guard childIndex < children.count else {
+            guard let child = trie.nodes[nodeIndex].children.child(at: childIndex) else {
                 stack.removeLast()
                 continue
             }
             stack[frameIndex].nextChildIndex = childIndex + 1
 
-            let child = children[childIndex]
             let field = child.field
 
             let dest = stack[frameIndex].dest
@@ -293,37 +428,88 @@ extension MessageStorage {
         }
     }
 
-    /// Removes from this storage any field that is not represented in the given field mask.
-    @discardableResult
-    func trim(keeping fieldMask: Google_Protobuf_FieldMask, prefix: String = "") -> Bool {
+    /// Iteratively removes any field not represented in `trie`, lazily uniquing storage only along paths where a field
+    /// is actually cleared.
+    internal static func trim(
+        root: () -> MessageStorage,
+        ensureUniqueRoot: () -> MessageStorage,
+        keeping trie: FieldMaskTrie
+    ) -> Bool {
+        struct Frame {
+            var storage: MessageStorage?
+            let fieldInParent: MessageSchema.Field?
+            let nodeIndex: Int
+            var fieldIterator: MessageSchema.FieldIterator
+        }
+
+        var stack: [Frame] = []
+        do {
+            let rootStorage = root()
+            stack.append(
+                Frame(
+                    storage: rootStorage,
+                    fieldInParent: nil,
+                    nodeIndex: 0,
+                    fieldIterator: rootStorage.schema.makeFieldIterator()
+                )
+            )
+        }
+        var uniqueDepth = -1
         var changed = false
 
-        for field in schema.fields {
-            guard let name = schema.textName(forFieldNumber: field.fieldNumber) else {
-                continue
-            }
-            let subPath = String(protobufUTF8Name: name)
-            let fullPath = prefix.isEmpty ? subPath : "\(prefix).\(subPath)"
-            if fieldMask.contains(fullPath) {
+        while !stack.isEmpty {
+            let frameIndex = stack.count - 1
+            guard let field = stack[frameIndex].fieldIterator.next() else {
+                stack.removeLast()
+                if uniqueDepth >= stack.count {
+                    uniqueDepth = stack.count - 1
+                }
                 continue
             }
 
-            // Check if the current field is a prefix of any path in the mask.
-            let isPrefix = fieldMask.paths.contains { $0.hasPrefix("\(fullPath).") }
-            if isPrefix {
-                if field.fieldMode.cardinality == .scalar
-                    && (field.rawFieldType == .message || field.rawFieldType == .group)
-                {
-                    if isPresent(field) {
-                        let subStorage = uniqueMessageStorage(forSingularMessageField: field)
-                        if subStorage.trim(keeping: fieldMask, prefix: fullPath) {
-                            changed = true
+            guard stack[frameIndex].storage!.isPresent(field) else {
+                continue
+            }
+
+            let nodeIndex = stack[frameIndex].nodeIndex
+            if let childNodeIndex = trie.nodes[nodeIndex].children.childNodeIndex(for: field.fieldNumber) {
+                if trie.nodes[childNodeIndex].isLeaf {
+                    // Entire field is covered by the mask; keep it untouched.
+                    continue
+                }
+                // Non-leaf node: already validated as a singular message or group field.
+                // Descend read-only first; only unique along the active path if a descendant
+                // actually clears a field.
+                let subStorage = stack[frameIndex].storage!.messageStorage(
+                    forAssumedPresentSingularMessageField: field
+                )
+                stack.append(
+                    Frame(
+                        storage: subStorage,
+                        fieldInParent: field,
+                        nodeIndex: childNodeIndex,
+                        fieldIterator: subStorage.schema.makeFieldIterator()
+                    )
+                )
+            } else {
+                // Ensure unique ownership along any un-uniqued suffix of the active stack.
+                // Release each frame's reference first so this stack does not add a retain count
+                // that would trigger an unnecessary CoW copy on uniquely owned messages.
+                if uniqueDepth < frameIndex {
+                    for d in (uniqueDepth + 1)...frameIndex {
+                        stack[d].storage = nil
+                        if d == 0 {
+                            stack[0].storage = ensureUniqueRoot()
+                        } else {
+                            let parentField = stack[d].fieldInParent!
+                            stack[d].storage = stack[d - 1].storage!.uniqueMessageStorage(
+                                forSingularMessageField: parentField
+                            )
                         }
                     }
+                    uniqueDepth = frameIndex
                 }
-            } else {
-                // It's not in the mask nor is it a prefix of any that are in the mask, so clear it.
-                if clearValue(of: field) {
+                if stack[frameIndex].storage!.clearValue(of: field) {
                     changed = true
                 }
             }
@@ -659,9 +845,24 @@ extension ExtensionStorage {
                 case .double:
                     appendExtensionArray(ext, from: srcValue, type: [Double].self)
                 case .enum:
-                    let count = source.elementCount(forAssumedPresentRepeatedEnumField: ext)
+                    let count = srcValue.elementCountOfRepeatedEnumField
                     guard count > 0 else { return }
-                    if !index(forFieldNumber: fieldNumber).found {
+                    let appended: Bool =
+                        withStoredValue(forFieldNumber: fieldNumber) { destValue in
+                            guard Self.schemasAreCompatible(destValue.schema, ext) else {
+                                return false
+                            }
+                            for i in 0..<count {
+                                ext.enumSchema.invokeWitness(
+                                    .arrayAppendRawValue(
+                                        pointer: destValue.unsafeMutableRawPointer,
+                                        rawValue: srcValue.rawValue(atRepeatedEnumFieldIndex: i)
+                                    )
+                                )
+                            }
+                            return true
+                        } ?? false
+                    if !appended {
                         let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
                         ext.enumSchema.invokeWitness(
                             .arrayCopyInitialize(
@@ -670,16 +871,32 @@ extension ExtensionStorage {
                             )
                         )
                         setStoredValue(destValue)
-                    } else {
-                        source.forEachRawValue(inAssumedPresentRepeatedEnumField: ext) { rawValue in
-                            self.appendEnumValue(withRawValue: rawValue, toRepeatedEnumField: ext)
-                            return .continue
-                        }
                     }
                 case .group, .message:
-                    let count = source.elementCount(forAssumedPresentRepeatedMessageField: ext)
+                    let count = srcValue.elementCountOfRepeatedMessageField
                     guard count > 0 else { return }
-                    if !index(forFieldNumber: fieldNumber).found {
+                    let appended: Bool =
+                        withStoredValue(forFieldNumber: fieldNumber) { destValue in
+                            guard Self.schemasAreCompatible(destValue.schema, ext) else {
+                                return false
+                            }
+                            for i in 0..<count {
+                                var submessageStorage: Unmanaged<MessageStorage>? = nil
+                                withUnsafeMutablePointer(to: &submessageStorage) { submessageStoragePointer in
+                                    ext.messageSchema.invokeWitness(
+                                        .arrayAppendNew(
+                                            pointer: destValue.unsafeMutableRawPointer,
+                                            result: submessageStoragePointer
+                                        )
+                                    )
+                                }
+                                let destStorage = submessageStorage!.takeUnretainedValue()
+                                let srcStorage = srcValue.messageStorage(atRepeatedMessageFieldIndex: i)
+                                pendingSubmessages.append((dest: destStorage, source: srcStorage))
+                            }
+                            return true
+                        } ?? false
+                    if !appended {
                         let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
                         ext.messageSchema.invokeWitness(
                             .arrayCopyInitialize(
@@ -688,13 +905,6 @@ extension ExtensionStorage {
                             )
                         )
                         setStoredValue(destValue)
-                    } else {
-                        source.forEachMessage(inAssumedPresentRepeatedMessageField: ext) { srcStorage in
-                            let destStorage =
-                                self.messageStorage(forNewlyAppendedElementOfRepeatedMessageField: ext)
-                            pendingSubmessages.append((dest: destStorage, source: srcStorage))
-                            return .continue
-                        }
                     }
                 case .fixed32, .uint32:
                     appendExtensionArray(ext, from: srcValue, type: [UInt32].self)
@@ -718,11 +928,26 @@ extension ExtensionStorage {
                     updateValue(of: ext, to: srcValue.value(as: Data.self))
 
                 case .group, .message:
-                    if index(forFieldNumber: fieldNumber).found {
-                        let srcStorage = source.messageStorage(forAssumedPresentSingularMessageField: ext)
-                        let destStorage = self.uniqueMessageStorage(forSingularMessageField: ext)
-                        pendingSubmessages.append((dest: destStorage, source: srcStorage))
-                    } else {
+                    let merged: Bool =
+                        withStoredValue(forFieldNumber: fieldNumber) { destValue in
+                            guard Self.schemasAreCompatible(destValue.schema, ext) else {
+                                return false
+                            }
+                            var destStorageRef: Unmanaged<MessageStorage>? = nil
+                            withUnsafeMutablePointer(to: &destStorageRef) { destStoragePointer in
+                                ext.messageSchema.invokeWitness(
+                                    .messageGetUniqueStorage(
+                                        pointer: destValue.unsafeMutableRawPointer,
+                                        result: destStoragePointer
+                                    )
+                                )
+                            }
+                            let destStorage = destStorageRef!.takeUnretainedValue()
+                            let srcStorage = srcValue.messageStorageOfSingularMessageField
+                            pendingSubmessages.append((dest: destStorage, source: srcStorage))
+                            return true
+                        } ?? false
+                    if !merged {
                         let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
                         ext.messageSchema.invokeWitness(
                             .messageCopyInitialize(
@@ -748,6 +973,30 @@ extension ExtensionStorage {
         }
     }
 
+    /// Returns true if two extension schemas describe the same in-memory storage layout and witness types, so merging
+    /// values in place cannot confuse types or message schemas.
+    private static func schemasAreCompatible(_ lhs: ExtensionSchema, _ rhs: ExtensionSchema) -> Bool {
+        if lhs === rhs {
+            return true
+        }
+        let lhsField = lhs.field
+        let rhsField = rhs.field
+        guard
+            lhsField.fieldMode.cardinality == rhsField.fieldMode.cardinality,
+            lhsField.rawFieldType == rhsField.rawFieldType
+        else {
+            return false
+        }
+        switch lhsField.rawFieldType {
+        case .group, .message:
+            return lhs.messageSchema === rhs.messageSchema
+        case .enum:
+            return lhs.enumSchema === rhs.enumSchema
+        default:
+            return true
+        }
+    }
+
     private func appendExtensionArray<T>(
         _ ext: ExtensionSchema,
         from srcValue: borrowing ExtensionValueStorage,
@@ -755,10 +1004,15 @@ extension ExtensionStorage {
     ) {
         let srcArray = srcValue.value(as: [T].self)
         guard !srcArray.isEmpty else { return }
-        let found: Void? = withStoredValue(forFieldNumber: ext.field.fieldNumber) {
-            $0.unsafeMutablePointerToValue(as: [T].self).pointee.append(contentsOf: srcArray)
-        }
-        if found == nil {
+        let appended: Bool =
+            withStoredValue(forFieldNumber: ext.field.fieldNumber) { existing in
+                guard Self.schemasAreCompatible(existing.schema, ext) else {
+                    return false
+                }
+                existing.unsafeMutablePointerToValue(as: [T].self).pointee.append(contentsOf: srcArray)
+                return true
+            } ?? false
+        if !appended {
             setStoredValue(ExtensionValueStorage(schema: ext, value: srcArray))
         }
     }

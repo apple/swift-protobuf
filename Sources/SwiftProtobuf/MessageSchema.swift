@@ -732,6 +732,11 @@ extension MessageSchema {
         return try body(table)
     }
 
+    /// Returns the decompressed reflection table for this schema.
+    var reflectionTable: ReflectionTable {
+        withReflectionTable { $0 }
+    }
+
     /// Returns the text name for the given field number.
     func textName(forFieldNumber number: UInt32) -> UTF8Name? {
         withReflectionTable { $0.textName(forFieldNumber: number) }
@@ -808,13 +813,18 @@ extension MessageSchema {
         }
     }
 
+    /// Returns a field iterator over the schemas of the fields in the message, in field number order.
+    func makeFieldIterator() -> FieldIterator {
+        let endOffset = messageSchemaHeaderSize + fieldCount * fieldSchemaSize
+        return FieldIterator(fields: self.schema[messageSchemaHeaderSize..<endOffset])
+    }
+
     /// Returns a sequence that represents the schemas of the fields in the message, in field number
     /// order.
     package var fields: some Sequence<Field> {
         // For ease of iteration, we strip off the message schema header at the beginning and the
         // message name at the end, leaving only the slice containing the fixed-size field schemas.
-        let endOffset = messageSchemaHeaderSize + fieldCount * fieldSchemaSize
-        return IteratorSequence(FieldIterator(fields: self.schema[messageSchemaHeaderSize..<endOffset]))
+        IteratorSequence(makeFieldIterator())
     }
 
     /// Returns the schema for the field with the given number in the message, or nil if the field
