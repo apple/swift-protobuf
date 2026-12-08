@@ -353,9 +353,9 @@ class ExtensionSetGenerator {
 
             // MARK: - File's ExtensionMap: \(filePrefix)\(filenameAsIdentifier)_Extensions
 
-            /// A `SwiftProtobuf.SimpleExtensionMap` that includes all of the extensions defined by
+            /// A `\(namer.swiftProtobufModulePrefix)SimpleExtensionMap` that includes all of the extensions defined by
             /// this .proto file. It can be used in parsing, or it can be combined with other
-            /// `SwiftProtobuf.SimpleExtensionMap`s to create a larger `SwiftProtobuf.SimpleExtensionMap`.
+            /// `\(namer.swiftProtobufModulePrefix)SimpleExtensionMap`s to create a larger `\(namer.swiftProtobufModulePrefix)SimpleExtensionMap`.
             \(generatorOptions.visibilitySourceSnippet)nonisolated let \(filePrefix)\(filenameAsIdentifier)_Extensions: \(namer.swiftProtobufModulePrefix)SimpleExtensionMap = [
             """
         )

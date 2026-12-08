@@ -150,7 +150,7 @@ nonisolated extension JsonEnumvalCustomString_Knight: SwiftProtobuf.GeneratedMes
     }
   }
   private static let _protobuf_mapEntrySchema_ArmorMapEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}/\0json_enumval_custom_string.Knight.ArmorMapEntry"
-  private static let _protobuf_mapEntrySchema_ArmorMapEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_ArmorMapEntry_string, forMapEntryWithKeyType: ProtobufMapStringField.self, valueType: ProtobufMapEnumField<JsonEnumvalCustomString_Armor>.self)
+  private static let _protobuf_mapEntrySchema_ArmorMapEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_ArmorMapEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapEnumField<JsonEnumvalCustomString_Armor>.self)
 
   func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
 

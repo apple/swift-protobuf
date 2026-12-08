@@ -143,13 +143,9 @@ class MapEntryGenerator {
             }
         }
 
-        let modulePrefix = isTopLevel ? namer.swiftProtobufModulePrefix : "SwiftProtobuf."
-        let qualifiedKeyType =
-            isTopLevel ? "\(namer.swiftProtobufModulePrefix)\(keyParticipantType)" : keyParticipantType
-        let qualifiedValueType =
-            isTopLevel ? "\(namer.swiftProtobufModulePrefix)\(valueParticipantType)" : valueParticipantType
+        let modulePrefix = namer.swiftProtobufModulePrefix
         printer.print(
-            "\(declKeyword) \(fullSchemaName) = \(modulePrefix)MessageSchema(schema: \(fullSchemaName)_string, forMapEntryWithKeyType: \(qualifiedKeyType).self, valueType: \(qualifiedValueType).self)"
+            "\(declKeyword) \(fullSchemaName) = \(modulePrefix)MessageSchema(schema: \(fullSchemaName)_string, forMapEntryWithKeyType: \(modulePrefix)\(keyParticipantType).self, valueType: \(modulePrefix)\(valueParticipantType).self)"
         )
     }
 }

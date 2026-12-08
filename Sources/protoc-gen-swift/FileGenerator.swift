@@ -256,7 +256,7 @@ package class FileGenerator {
         }
     }
 
-    func generateOutputSchemaFile(printer p: inout CodePrinter) throws {
+    package func generateOutputSchemaFile(printer p: inout CodePrinter) throws {
         // IMPORTANT: This file must only contain top-level constants and functions. It must
         // never declare any nominal types or protocol conformances (including
         // `_GeneratedWithProtocGenSwiftVersion`), nor reference the generated Swift types in
