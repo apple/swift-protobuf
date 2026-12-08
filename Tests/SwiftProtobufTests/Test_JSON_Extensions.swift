@@ -25,12 +25,106 @@ final class Test_JSON_Extensions: XCTestCase, PBTestHelpers {
         extensions = SwiftProtoTesting_Unittest_Extensions
         // Append another file's worth:
         extensions.formUnion(SwiftProtoTesting_Extend_UnittestSwiftExtension_Extensions)
+        extensions.formUnion(SwiftProtoTesting_UnittestSwiftJsonExtensions_Extensions)
         // Append an array of extensions
         extensions.insert(contentsOf: [
             SwiftProtoTesting_Extensions_RepeatedExtensionGroup,
             SwiftProtoTesting_Extensions_ExtensionGroup,
         ]
         )
+    }
+
+    func test_singularValueExtension_null() throws {
+        assertJSONEncode(
+            "{\"[swift_proto_testing.json_value_extension]\":null}",
+            extensions: extensions
+        ) {
+            (o: inout MessageTestType) in
+            // A `nil` literal creates a `Value` whose kind is `nullValue`.
+            o.SwiftProtoTesting_jsonValueExtension = nil
+        }
+
+        assertJSONDecodeSucceeds(
+            "{\"[swift_proto_testing.json_value_extension]\":null}",
+            extensions: extensions
+        ) {
+            $0.hasSwiftProtoTesting_jsonValueExtension
+                && $0.SwiftProtoTesting_jsonValueExtension.kind == .nullValue(.nullValue)
+        }
+
+        // Decoding `null` into a `Value` creates a submessage, so it counts toward the depth limit.
+        var options = JSONDecodingOptions()
+        options.messageDepthLimit = 1
+        assertJSONDecodeFails(
+            "{\"[swift_proto_testing.json_value_extension]\":null}",
+            extensions: extensions,
+            options: options
+        )
+        options.messageDepthLimit = 2
+        assertJSONDecodeSucceeds(
+            "{\"[swift_proto_testing.json_value_extension]\":null}",
+            options: options,
+            extensions: extensions
+        ) {
+            $0.SwiftProtoTesting_jsonValueExtension.kind == .nullValue(.nullValue)
+        }
+    }
+
+    func test_singularNullValueExtension_null() throws {
+        assertJSONEncode(
+            "{\"[swift_proto_testing.json_null_value_extension]\":null}",
+            extensions: extensions
+        ) {
+            (o: inout MessageTestType) in
+            o.SwiftProtoTesting_jsonNullValueExtension = .nullValue
+        }
+
+        assertJSONDecodeSucceeds(
+            "{\"[swift_proto_testing.json_null_value_extension]\":null}",
+            extensions: extensions
+        ) {
+            $0.hasSwiftProtoTesting_jsonNullValueExtension
+                && $0.SwiftProtoTesting_jsonNullValueExtension == .nullValue
+        }
+    }
+
+    func test_repeatedValueAndNullValueExtensions_null() throws {
+        assertJSONDecodeSucceeds(
+            "{\"[swift_proto_testing.json_repeated_value_extension]\":[null]}",
+            extensions: extensions
+        ) {
+            $0.SwiftProtoTesting_jsonRepeatedValueExtension == [nil]
+        }
+
+        assertJSONDecodeSucceeds(
+            "{\"[swift_proto_testing.json_repeated_null_value_extension]\":[null]}",
+            extensions: extensions
+        ) {
+            $0.SwiftProtoTesting_jsonRepeatedNullValueExtension == [.nullValue]
+        }
+    }
+
+    func test_singularNonWKTExtensions_nullClears() throws {
+        assertJSONDecodeSucceeds(
+            "{\"[swift_proto_testing.optional_int32_extension]\":null}",
+            extensions: extensions
+        ) {
+            !$0.hasSwiftProtoTesting_optionalInt32Extension
+        }
+
+        assertJSONDecodeSucceeds(
+            "{\"[swift_proto_testing.optional_nested_message_extension]\":null}",
+            extensions: extensions
+        ) {
+            !$0.hasSwiftProtoTesting_optionalNestedMessageExtension
+        }
+
+        assertJSONDecodeSucceeds(
+            "{\"[swift_proto_testing.optional_nested_enum_extension]\":null}",
+            extensions: extensions
+        ) {
+            !$0.hasSwiftProtoTesting_optionalNestedEnumExtension
+        }
     }
 
     func test_optionalInt32Extension() throws {
