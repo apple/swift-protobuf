@@ -1761,7 +1761,7 @@ nonisolated extension Proto3_TestOneof: SwiftProtobuf.Message, SwiftProtobuf._Me
         var hadOneofValue = false
         if let current = self.oneofValue {
           hadOneofValue = true
-          if case .oneofMessageValue(let m) = current {v = m}
+          if case .oneofMessageValue(let m) = current {v = m; self.oneofValue = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

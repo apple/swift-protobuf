@@ -57,18 +57,6 @@ When doing a Swift Protobuf library release:
 
    *Important* Ensure that the `Set as the latest release` is checked.
 
-1. Publish the `SwiftProtobuf.podspec`
-
-      _Note:_ You must be an _owner_ of the pod to do this, see `pod trunk info SwiftProtobuf`
-      for who are owners.
-
-      ```
-      pod trunk push SwiftProtobuf.podspec
-      ```
-
-      _Note:_ This uses that local copy of `SwiftProtobuf.podspec`, but checks
-      against the sources on github.
-
 ## Updating Protobuf and Abseil Submodules
 
 The swift-protobuf repository uses git submodules for protobuf and abseil-cpp dependencies.

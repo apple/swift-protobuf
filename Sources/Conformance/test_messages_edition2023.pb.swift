@@ -1424,7 +1424,7 @@ nonisolated extension ProtobufTestMessages_Editions_TestAllTypesEdition2023: Swi
           var hadOneofValue = false
           if let current = _storage._oneofField {
             hadOneofValue = true
-            if case .oneofNestedMessage(let m) = current {v = m}
+            if case .oneofNestedMessage(let m) = current {v = m; _storage._oneofField = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {

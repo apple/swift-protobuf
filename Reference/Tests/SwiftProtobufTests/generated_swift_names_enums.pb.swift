@@ -5521,36 +5521,6 @@ nonisolated struct SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums: Send
 
   }
 
-  nonisolated enum codeUnits: SwiftProtobuf.Enum, Swift.CaseIterable {
-    typealias RawValue = Int
-    case noneCodeUnits // = 0
-    case UNRECOGNIZED(Int)
-
-    init() {
-      self = .noneCodeUnits
-    }
-
-    init?(rawValue: Int) {
-      switch rawValue {
-      case 0: self = .noneCodeUnits
-      default: self = .UNRECOGNIZED(rawValue)
-      }
-    }
-
-    var rawValue: Int {
-      switch self {
-      case .noneCodeUnits: return 0
-      case .UNRECOGNIZED(let i): return i
-      }
-    }
-
-    // The compiler won't synthesize support with the UNRECOGNIZED case.
-    static let allCases: [SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.codeUnits] = [
-      .noneCodeUnits,
-    ]
-
-  }
-
   nonisolated enum Collection: SwiftProtobuf.Enum, Swift.CaseIterable {
     typealias RawValue = Int
     case noneCollection // = 0
@@ -21481,6 +21451,36 @@ nonisolated struct SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums: Send
 
   }
 
+  nonisolated enum ok: SwiftProtobuf.Enum, Swift.CaseIterable {
+    typealias RawValue = Int
+    case noneOk // = 0
+    case UNRECOGNIZED(Int)
+
+    init() {
+      self = .noneOk
+    }
+
+    init?(rawValue: Int) {
+      switch rawValue {
+      case 0: self = .noneOk
+      default: self = .UNRECOGNIZED(rawValue)
+      }
+    }
+
+    var rawValue: Int {
+      switch self {
+      case .noneOk: return 0
+      case .UNRECOGNIZED(let i): return i
+      }
+    }
+
+    // The compiler won't synthesize support with the UNRECOGNIZED case.
+    static let allCases: [SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.ok] = [
+      .noneOk,
+    ]
+
+  }
+
   nonisolated enum OneOf_Kind: SwiftProtobuf.Enum, Swift.CaseIterable {
     typealias RawValue = Int
     case noneOneOfKind // = 0
@@ -22317,6 +22317,36 @@ nonisolated struct SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums: Send
     // The compiler won't synthesize support with the UNRECOGNIZED case.
     static let allCases: [SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.parse] = [
       .noneParse,
+    ]
+
+  }
+
+  nonisolated enum parser: SwiftProtobuf.Enum, Swift.CaseIterable {
+    typealias RawValue = Int
+    case noneParser // = 0
+    case UNRECOGNIZED(Int)
+
+    init() {
+      self = .noneParser
+    }
+
+    init?(rawValue: Int) {
+      switch rawValue {
+      case 0: self = .noneParser
+      default: self = .UNRECOGNIZED(rawValue)
+      }
+    }
+
+    var rawValue: Int {
+      switch self {
+      case .noneParser: return 0
+      case .UNRECOGNIZED(let i): return i
+      }
+    }
+
+    // The compiler won't synthesize support with the UNRECOGNIZED case.
+    static let allCases: [SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.parser] = [
+      .noneParser,
     ]
 
   }
@@ -26431,36 +26461,6 @@ nonisolated struct SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums: Send
 
   }
 
-  nonisolated enum sourceEncoding: SwiftProtobuf.Enum, Swift.CaseIterable {
-    typealias RawValue = Int
-    case noneSourceEncoding // = 0
-    case UNRECOGNIZED(Int)
-
-    init() {
-      self = .noneSourceEncoding
-    }
-
-    init?(rawValue: Int) {
-      switch rawValue {
-      case 0: self = .noneSourceEncoding
-      default: self = .UNRECOGNIZED(rawValue)
-      }
-    }
-
-    var rawValue: Int {
-      switch self {
-      case .noneSourceEncoding: return 0
-      case .UNRECOGNIZED(let i): return i
-      }
-    }
-
-    // The compiler won't synthesize support with the UNRECOGNIZED case.
-    static let allCases: [SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.sourceEncoding] = [
-      .noneSourceEncoding,
-    ]
-
-  }
-
   nonisolated enum sourceFile: SwiftProtobuf.Enum, Swift.CaseIterable {
     typealias RawValue = Int
     case noneSourceFile // = 0
@@ -29037,36 +29037,6 @@ nonisolated struct SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums: Send
     // The compiler won't synthesize support with the UNRECOGNIZED case.
     static let allCases: [SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.UnicodeScalarLiteralType] = [
       .noneUnicodeScalarLiteralType,
-    ]
-
-  }
-
-  nonisolated enum unicodeScalars: SwiftProtobuf.Enum, Swift.CaseIterable {
-    typealias RawValue = Int
-    case noneUnicodeScalars // = 0
-    case UNRECOGNIZED(Int)
-
-    init() {
-      self = .noneUnicodeScalars
-    }
-
-    init?(rawValue: Int) {
-      switch rawValue {
-      case 0: self = .noneUnicodeScalars
-      default: self = .UNRECOGNIZED(rawValue)
-      }
-    }
-
-    var rawValue: Int {
-      switch self {
-      case .noneUnicodeScalars: return 0
-      case .UNRECOGNIZED(let i): return i
-      }
-    }
-
-    // The compiler won't synthesize support with the UNRECOGNIZED case.
-    static let allCases: [SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.unicodeScalars] = [
-      .noneUnicodeScalars,
     ]
 
   }
@@ -33129,10 +33099,6 @@ nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.co
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_codePoint\0")
 }
 
-nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.codeUnits: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_codeUnits\0")
-}
-
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.Collection: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_Collection\0")
 }
@@ -35257,6 +35223,10 @@ nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.of
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_of\0")
 }
 
+nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.ok: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_ok\0")
+}
+
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.OneOf_Kind: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_OneOf_Kind\0")
 }
@@ -35367,6 +35337,10 @@ nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.pa
 
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.parse: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_parse\0")
+}
+
+nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.parser: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_parser\0")
 }
 
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.partial: SwiftProtobuf._ProtoNameProviding {
@@ -35917,10 +35891,6 @@ nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.so
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_sourceContext\0")
 }
 
-nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.sourceEncoding: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_sourceEncoding\0")
-}
-
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.sourceFile: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_sourceFile\0")
 }
@@ -36263,10 +36233,6 @@ nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.un
 
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.UnicodeScalarLiteralType: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_UnicodeScalarLiteralType\0")
-}
-
-nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.unicodeScalars: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0NONE_unicodeScalars\0")
 }
 
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.UnicodeScalarView: SwiftProtobuf._ProtoNameProviding {

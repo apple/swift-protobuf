@@ -206,19 +206,6 @@ If you are using Xcode, then you should:
 * Add this SwiftPM package as dependency of your xcode project:
   [Apple Docs](https://developer.apple.com/documentation/swift_packages/adding_package_dependencies_to_your_app)
 
-### ...using CocoaPods
-
-If you're using CocoaPods, add this to your `Podfile` adjusting the `:tag` to
-match the `[tag_name]` you used to build the plugin above:
-
-```ruby
-pod 'SwiftProtobuf', '~> 1.0'
-```
-
-And run `pod install`.
-
-NOTE: CocoaPods 1.7 or newer is required.
-
 # Quick Start
 
 Once you have installed the code generator, used it to

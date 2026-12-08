@@ -298,7 +298,7 @@ nonisolated extension SwiftProtoTesting_OneOfContainer: SwiftProtobuf.Message, S
         var hadOneofValue = false
         if let current = self.option {
           hadOneofValue = true
-          if case .option1(let m) = current {v = m}
+          if case .option1(let m) = current {v = m; self.option = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -311,7 +311,7 @@ nonisolated extension SwiftProtoTesting_OneOfContainer: SwiftProtobuf.Message, S
         var hadOneofValue = false
         if let current = self.option {
           hadOneofValue = true
-          if case .option2(let m) = current {v = m}
+          if case .option2(let m) = current {v = m; self.option = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -324,7 +324,7 @@ nonisolated extension SwiftProtoTesting_OneOfContainer: SwiftProtobuf.Message, S
         var hadOneofValue = false
         if let current = self.option {
           hadOneofValue = true
-          if case .option3(let m) = current {v = m}
+          if case .option3(let m) = current {v = m; self.option = nil}
         }
         try decoder.decodeSingularGroupField(value: &v)
         if let v = v {

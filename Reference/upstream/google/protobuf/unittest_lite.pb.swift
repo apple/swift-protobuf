@@ -3609,7 +3609,7 @@ nonisolated extension Proto2Unittest_TestAllTypesLite: SwiftProtobuf.Message, Sw
           var hadOneofValue = false
           if let current = _storage._oneofField {
             hadOneofValue = true
-            if case .oneofNestedMessage(let m) = current {v = m}
+            if case .oneofNestedMessage(let m) = current {v = m; _storage._oneofField = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -3638,7 +3638,7 @@ nonisolated extension Proto2Unittest_TestAllTypesLite: SwiftProtobuf.Message, Sw
           var hadOneofValue = false
           if let current = _storage._oneofField {
             hadOneofValue = true
-            if case .oneofLazyNestedMessage(let m) = current {v = m}
+            if case .oneofLazyNestedMessage(let m) = current {v = m; _storage._oneofField = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -3652,7 +3652,7 @@ nonisolated extension Proto2Unittest_TestAllTypesLite: SwiftProtobuf.Message, Sw
           var hadOneofValue = false
           if let current = _storage._oneofField {
             hadOneofValue = true
-            if case .oneofNestedMessage2(let m) = current {v = m}
+            if case .oneofNestedMessage2(let m) = current {v = m; _storage._oneofField = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -5009,7 +5009,7 @@ nonisolated extension Proto2Unittest_TestHugeFieldNumbersLite: SwiftProtobuf.Mes
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .oneofTestAllTypes(let m) = current {v = m}
+          if case .oneofTestAllTypes(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -5173,7 +5173,7 @@ nonisolated extension Proto2Unittest_TestOneofParsingLite: SwiftProtobuf.Message
         var hadOneofValue = false
         if let current = self.oneofField {
           hadOneofValue = true
-          if case .oneofSubmessage(let m) = current {v = m}
+          if case .oneofSubmessage(let m) = current {v = m; self.oneofField = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

@@ -3853,7 +3853,7 @@ nonisolated extension SwiftProtoTesting_TestAllTypes: SwiftProtobuf.Message, Swi
           var hadOneofValue = false
           if let current = _storage._oneofField {
             hadOneofValue = true
-            if case .oneofNestedMessage(let m) = current {v = m}
+            if case .oneofNestedMessage(let m) = current {v = m; _storage._oneofField = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -5438,7 +5438,7 @@ nonisolated extension SwiftProtoTesting_TestOneof: SwiftProtobuf.Message, SwiftP
         var hadOneofValue = false
         if let current = self.foo {
           hadOneofValue = true
-          if case .fooMessage(let m) = current {v = m}
+          if case .fooMessage(let m) = current {v = m; self.foo = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -5451,7 +5451,7 @@ nonisolated extension SwiftProtoTesting_TestOneof: SwiftProtobuf.Message, SwiftP
         var hadOneofValue = false
         if let current = self.foo {
           hadOneofValue = true
-          if case .fooGroup(let m) = current {v = m}
+          if case .fooGroup(let m) = current {v = m; self.foo = nil}
         }
         try decoder.decodeSingularGroupField(value: &v)
         if let v = v {
@@ -5573,7 +5573,7 @@ nonisolated extension SwiftProtoTesting_TestRequiredOneof: SwiftProtobuf.Message
         var hadOneofValue = false
         if let current = self.foo {
           hadOneofValue = true
-          if case .fooMessage(let m) = current {v = m}
+          if case .fooMessage(let m) = current {v = m; self.foo = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

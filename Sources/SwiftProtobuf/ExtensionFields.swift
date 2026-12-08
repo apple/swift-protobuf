@@ -453,11 +453,16 @@ public struct OptionalMessageExtensionField<M: Message & Equatable>:
     }
 
     public mutating func decodeExtensionField<D: Decoder>(decoder: inout D) throws {
+        // Move the current value out so `v` is the only reference to it while
+        // merging; otherwise every repeated occurrence would copy it.
         var v: ValueType? = value
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-            self.value = v
+        value = ValueType()
+        defer {
+            if let v = v {
+                self.value = v
+            }
         }
+        try decoder.decodeSingularMessageField(value: &v)
     }
 
     public init?<D: Decoder>(protobufExtension: any AnyMessageExtension, decoder: inout D) throws {
@@ -589,11 +594,16 @@ public struct OptionalGroupExtensionField<G: Message & Hashable>:
     }
 
     public mutating func decodeExtensionField<D: Decoder>(decoder: inout D) throws {
+        // Move the current value out so `v` is the only reference to it while
+        // merging; otherwise every repeated occurrence would copy it.
         var v: ValueType? = value
-        try decoder.decodeSingularGroupField(value: &v)
-        if let v = v {
-            value = v
+        value = ValueType()
+        defer {
+            if let v = v {
+                self.value = v
+            }
         }
+        try decoder.decodeSingularGroupField(value: &v)
     }
 
     public init?<D: Decoder>(protobufExtension: any AnyMessageExtension, decoder: inout D) throws {

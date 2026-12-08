@@ -368,7 +368,7 @@ internal struct BinaryEncodingSizeVisitor: Visitor {
             fieldNumber: fieldNumber,
             wireFormat: .lengthDelimited
         ).encodedSize
-        let messageSize = try value.serializedDataSize()
+        let messageSize = try BinaryEncodingSizeVisitor.serializedSize(of: value)
         serializedSize +=
             tagSize + Varint.encodedSize(of: UInt64(messageSize)) + messageSize
     }
@@ -384,7 +384,7 @@ internal struct BinaryEncodingSizeVisitor: Visitor {
         ).encodedSize
         serializedSize += value.count * tagSize
         let dataSize = try value.reduce(0) {
-            let messageSize = try $1.serializedDataSize()
+            let messageSize = try BinaryEncodingSizeVisitor.serializedSize(of: $1)
             return $0 + Varint.encodedSize(of: UInt64(messageSize)) + messageSize
         }
         serializedSize += dataSize
@@ -481,6 +481,30 @@ internal struct BinaryEncodingSizeVisitor: Visitor {
         var sizer = BinaryEncodingMessageSetSizeVisitor()
         try fields.traverse(visitor: &sizer, start: start, end: end)
         serializedSize += sizer.serializedSize
+    }
+
+    /// Returns the binary-encoded size of `message`, matching what
+    /// `BinaryEncodingVisitor.encode(message:)` writes.
+    ///
+    /// A `Google_Protobuf_Any` holding a message (rather than bytes) is sized
+    /// from that message directly instead of building its `value` bytes, so
+    /// nested Anys don't get reserialized by every enclosing pass.
+    static func serializedSize<M: Message>(of message: M) throws -> Int {
+        if M.self == Google_Protobuf_Any.self {
+            let any = message as! Google_Protobuf_Any
+            var sizer = BinaryEncodingSizeVisitor()
+            if try any._storage.traverseForBinaryEncoding(
+                visitor: &sizer,
+                unknownFields: any.unknownFields,
+                visitValue: { sizer, _, valueSize in
+                    let tagSize = FieldTag(fieldNumber: 2, wireFormat: .lengthDelimited).encodedSize
+                    sizer.serializedSize += tagSize + Varint.encodedSize(of: UInt64(valueSize)) + valueSize
+                }
+            ) {
+                return sizer.serializedSize
+            }
+        }
+        return try message.serializedDataSize()
     }
 }
 
