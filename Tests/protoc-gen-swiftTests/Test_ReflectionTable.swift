@@ -388,3 +388,249 @@ private func makeEnumReflectionTable(
     #expect(table.enumCase(forTextName: "\u{00E9}") == nil)
     #expect(table.enumCase(forTextName: "e\u{0301}") == nil)
 }
+
+/// Returns the distinct JSON name and distinct text name counts from the header of the given
+/// uncompressed reflection data.
+private func distinctNameCounts(_ data: [UInt8]) -> (json: UInt16, text: UInt16) {
+    (UInt16(data[4]) | (UInt16(data[5]) << 8), UInt16(data[10]) | (UInt16(data[11]) << 8))
+}
+
+/// Returns the uncompressed reflection data and table for the given message fields.
+private func makeMessageReflectionTable(
+    fields: [DummyFieldGenerator],
+    reservedNames: [String] = [],
+    suppressNames: Bool = false
+) -> (data: [UInt8], table: ReflectionTable) {
+    let calculator = ReflectionTableCalculator(
+        fields: fields,
+        reservedRanges: [],
+        reservedNames: reservedNames,
+        suppressNames: suppressNames
+    )
+    let data = calculator.uncompressedData()
+    return (data, ReflectionTable(fieldCount: fields.count, data: data))
+}
+
+@Test func messageWithoutGroupsHasNoDistinctTextNames() throws {
+    let (data, table) = makeMessageReflectionTable(fields: [
+        DummyFieldGenerator(number: 1, name: "foo_bar", jsonName: "fooBar"),
+        DummyFieldGenerator(number: 2, name: "baz", jsonName: "baz"),
+    ])
+    // The returned names point into `table`'s storage, so keep it alive until the end.
+    defer { withExtendedLifetime(table) {} }
+
+    let counts = distinctNameCounts(data)
+    #expect(counts.json == 1)
+    #expect(counts.text == 0)
+    #expect(table.protoName(forFieldNumber: 1)?.utf8CodeUnitsEqual("foo_bar") == true)
+    #expect(table.textName(forFieldNumber: 1)?.utf8CodeUnitsEqual("foo_bar") == true)
+    #expect(table.jsonName(forFieldNumber: 1)?.utf8CodeUnitsEqual("fooBar") == true)
+    #expect(table.fieldNumber(forProtoName: "foo_bar") == 1)
+    #expect(table.fieldNumber(forProtoName: "fooBar") == nil)
+    #expect(table.fieldNumber(forTextName: "fooBar") == nil)
+    #expect(table.fieldNumber(forJSONName: "fooBar") == 1)
+    #expect(table.fieldNumber(forJSONName: "foo_bar") == 1)
+}
+
+@Test func standardGroup() throws {
+    let (data, table) = makeMessageReflectionTable(fields: [
+        DummyFieldGenerator(number: 1, name: "a", jsonName: "a"),
+        DummyFieldGenerator(number: 16, name: "optionalgroup", jsonName: "optionalgroup", textName: "OptionalGroup"),
+    ])
+    // The returned names point into `table`'s storage, so keep it alive until the end.
+    defer { withExtendedLifetime(table) {} }
+
+    // The group's JSON name is the same as its proto name, so only its text name is distinct.
+    let counts = distinctNameCounts(data)
+    #expect(counts.json == 0)
+    #expect(counts.text == 1)
+
+    #expect(table.protoName(forFieldNumber: 16)?.utf8CodeUnitsEqual("optionalgroup") == true)
+    #expect(table.jsonName(forFieldNumber: 16)?.utf8CodeUnitsEqual("optionalgroup") == true)
+    #expect(table.textName(forFieldNumber: 16)?.utf8CodeUnitsEqual("OptionalGroup") == true)
+    #expect(table.textName(forFieldNumber: 1)?.utf8CodeUnitsEqual("a") == true)
+
+    #expect(table.fieldNumber(forProtoName: "optionalgroup") == 16)
+    #expect(table.fieldNumber(forProtoName: "OptionalGroup") == nil)
+    #expect(table.fieldNumber(forTextName: "OptionalGroup") == 16)
+    #expect(table.fieldNumber(forTextName: "optionalgroup") == 16)
+    #expect(table.fieldNumber(forTextName: "OPTIONALgroup") == nil)
+    #expect(table.fieldNumber(forTextName: "optionalGroup") == nil)
+    #expect(table.fieldNumber(forJSONName: "optionalgroup") == 16)
+    #expect(table.fieldNumber(forJSONName: "OptionalGroup") == nil)
+    #expect(table.fieldNumber(forTextName: "a") == 1)
+}
+
+@Test func groupsWithDistinctNames() throws {
+    let (data, table) = makeMessageReflectionTable(fields: [
+        DummyFieldGenerator(number: 1, name: "my_group", jsonName: "myGroup", textName: "My_Group"),
+        DummyFieldGenerator(number: 2, name: "optgroup", jsonName: "customGroup", textName: "OptGroup"),
+        DummyFieldGenerator(number: 3, name: "emptyjsongroup", jsonName: "", textName: "EmptyJsonGroup"),
+    ])
+    // The returned names point into `table`'s storage, so keep it alive until the end.
+    defer { withExtendedLifetime(table) {} }
+
+    let counts = distinctNameCounts(data)
+    #expect(counts.json == 3)
+    #expect(counts.text == 3)
+
+    #expect(table.protoName(forFieldNumber: 1)?.utf8CodeUnitsEqual("my_group") == true)
+    #expect(table.jsonName(forFieldNumber: 1)?.utf8CodeUnitsEqual("myGroup") == true)
+    #expect(table.textName(forFieldNumber: 1)?.utf8CodeUnitsEqual("My_Group") == true)
+    #expect(table.protoName(forFieldNumber: 2)?.utf8CodeUnitsEqual("optgroup") == true)
+    #expect(table.jsonName(forFieldNumber: 2)?.utf8CodeUnitsEqual("customGroup") == true)
+    #expect(table.textName(forFieldNumber: 2)?.utf8CodeUnitsEqual("OptGroup") == true)
+    // An empty JSON name is stored as an empty string between the proto and text names.
+    #expect(table.protoName(forFieldNumber: 3)?.utf8CodeUnitsEqual("emptyjsongroup") == true)
+    #expect(table.jsonName(forFieldNumber: 3)?.utf8CodeUnitsEqual("") == true)
+    #expect(table.textName(forFieldNumber: 3)?.utf8CodeUnitsEqual("EmptyJsonGroup") == true)
+
+    #expect(table.fieldNumber(forJSONName: "myGroup") == 1)
+    #expect(table.fieldNumber(forJSONName: "my_group") == 1)
+    #expect(table.fieldNumber(forJSONName: "My_Group") == nil)
+    #expect(table.fieldNumber(forJSONName: "customGroup") == 2)
+    #expect(table.fieldNumber(forJSONName: "optgroup") == 2)
+    #expect(table.fieldNumber(forJSONName: "OptGroup") == nil)
+    #expect(table.fieldNumber(forJSONName: "") == 3)
+    #expect(table.fieldNumber(forJSONName: "emptyjsongroup") == 3)
+    #expect(table.fieldNumber(forJSONName: "EmptyJsonGroup") == nil)
+
+    #expect(table.fieldNumber(forTextName: "My_Group") == 1)
+    #expect(table.fieldNumber(forTextName: "my_group") == 1)
+    #expect(table.fieldNumber(forTextName: "myGroup") == nil)
+    #expect(table.fieldNumber(forTextName: "MY_GROUP") == nil)
+    #expect(table.fieldNumber(forTextName: "OptGroup") == 2)
+    #expect(table.fieldNumber(forTextName: "optgroup") == 2)
+    #expect(table.fieldNumber(forTextName: "customGroup") == nil)
+    #expect(table.fieldNumber(forTextName: "EmptyJsonGroup") == 3)
+    #expect(table.fieldNumber(forTextName: "") == nil)
+}
+
+@Test func groupJSONNameCollisions() throws {
+    let (_, table) = makeMessageReflectionTable(fields: [
+        DummyFieldGenerator(number: 1, name: "optionalgroup", jsonName: "optionalgroup", textName: "OptionalGroup"),
+        DummyFieldGenerator(number: 2, name: "my_group", jsonName: "myGroup", textName: "My_Group"),
+        DummyFieldGenerator(number: 3, name: "other", jsonName: "OptionalGroup"),
+        DummyFieldGenerator(number: 4, name: "other2", jsonName: "my_group"),
+    ])
+
+    // JSON names win over proto names in JSON, and are never used for text format.
+    #expect(table.fieldNumber(forJSONName: "OptionalGroup") == 3)
+    #expect(table.fieldNumber(forJSONName: "optionalgroup") == 1)
+    #expect(table.fieldNumber(forJSONName: "my_group") == 4)
+    #expect(table.fieldNumber(forJSONName: "myGroup") == 2)
+    #expect(table.fieldNumber(forJSONName: "other") == 3)
+    #expect(table.fieldNumber(forJSONName: "other2") == 4)
+
+    #expect(table.fieldNumber(forTextName: "OptionalGroup") == 1)
+    #expect(table.fieldNumber(forTextName: "optionalgroup") == 1)
+    #expect(table.fieldNumber(forTextName: "My_Group") == 2)
+    #expect(table.fieldNumber(forTextName: "my_group") == 2)
+    #expect(table.fieldNumber(forTextName: "other") == 3)
+    #expect(table.fieldNumber(forTextName: "other2") == 4)
+
+    #expect(table.fieldNumber(forProtoName: "my_group") == 2)
+    #expect(table.fieldNumber(forProtoName: "OptionalGroup") == nil)
+}
+
+@Test func reservedGroupTextName() throws {
+    let (_, table) = makeMessageReflectionTable(
+        fields: [
+            DummyFieldGenerator(number: 1, name: "optionalgroup", jsonName: "optionalgroup", textName: "OptionalGroup")
+        ],
+        reservedNames: ["OptionalGroup"]
+    )
+
+    #expect(table.isNameReserved("OptionalGroup") == true)
+    #expect(table.isNameReserved("optionalgroup") == false)
+    #expect(table.fieldNumber(forTextName: "OptionalGroup") == 1)
+    #expect(table.fieldNumber(forTextName: "optionalgroup") == 1)
+    #expect(table.fieldNumber(forProtoName: "OptionalGroup") == nil)
+    #expect(table.fieldNumber(forJSONName: "OptionalGroup") == nil)
+    #expect(table.fieldNumber(forJSONName: "optionalgroup") == 1)
+}
+
+@Test func reservedNameMatchingJSONName() throws {
+    let (_, table) = makeMessageReflectionTable(
+        fields: [DummyFieldGenerator(number: 2, name: "bar", jsonName: "foo")],
+        reservedNames: ["foo"]
+    )
+
+    #expect(table.isNameReserved("foo") == true)
+    #expect(table.fieldNumber(forJSONName: "foo") == 2)
+    #expect(table.fieldNumber(forJSONName: "bar") == 2)
+    #expect(table.fieldNumber(forTextName: "foo") == nil)
+    #expect(table.fieldNumber(forProtoName: "foo") == nil)
+}
+
+@Test func messageFieldNonNFCJSONName() throws {
+    // U+212A KELVIN SIGN is canonically equivalent to ASCII "K" in Swift `String.==`, but has
+    // different UTF-8 bytes and must not be deduplicated.
+    let (data, table) = makeMessageReflectionTable(fields: [
+        DummyFieldGenerator(number: 1, name: "K", jsonName: "\u{212A}")
+    ])
+    // The returned names point into `table`'s storage, so keep it alive until the end.
+    defer { withExtendedLifetime(table) {} }
+
+    #expect(distinctNameCounts(data).json == 1)
+    #expect(table.jsonName(forFieldNumber: 1)?.utf8CodeUnitsEqual("\u{212A}") == true)
+    #expect(table.fieldNumber(forJSONName: "\u{212A}") == 1)
+    #expect(table.fieldNumber(forJSONName: "K") == 1)
+    #expect(table.fieldNumber(forTextName: "K") == 1)
+    #expect(table.fieldNumber(forTextName: "\u{212A}") == nil)
+}
+
+@Test func suppressedNamesWithGroups() throws {
+    let (data, table) = makeMessageReflectionTable(
+        fields: [
+            DummyFieldGenerator(number: 1, name: "my_group", jsonName: "myGroup", textName: "My_Group")
+        ],
+        reservedNames: ["reserved1"],
+        suppressNames: true
+    )
+
+    let counts = distinctNameCounts(data)
+    #expect(counts.json == 0)
+    #expect(counts.text == 0)
+    #expect(table.protoName(forFieldNumber: 1) == nil)
+    #expect(table.textName(forFieldNumber: 1) == nil)
+    #expect(table.jsonName(forFieldNumber: 1) == nil)
+    #expect(table.fieldNumber(forTextName: "My_Group") == nil)
+    #expect(table.fieldNumber(forTextName: "my_group") == nil)
+    #expect(table.fieldNumber(forJSONName: "myGroup") == nil)
+    #expect(table.isNameReserved("reserved1") == false)
+}
+
+@Test func noFieldsWithReservedNames() throws {
+    let (_, table) = makeMessageReflectionTable(fields: [], reservedNames: ["foo"])
+
+    #expect(table.isNameReserved("foo") == true)
+    #expect(table.isNameReserved("bar") == false)
+    #expect(table.fieldNumber(forTextName: "foo") == nil)
+    #expect(table.fieldNumber(forJSONName: "foo") == nil)
+    #expect(table.protoName(forFieldNumber: 1) == nil)
+    #expect(table.textName(forFieldNumber: 1) == nil)
+    #expect(table.jsonName(forFieldNumber: 1) == nil)
+}
+
+@Test func enumCustomJSONCollisions() throws {
+    // A custom JSON name that matches another value's name resolves to the value that declares
+    // it, including when either value is 0.
+    let (table, distinctJSONNameCount) = try makeEnumReflectionTable(values: [
+        ("A", 0, .string("B")),
+        ("B", 1, .omitted),
+        ("C", 2, .string("A")),
+    ])
+    // The returned names point into `table`'s storage, so keep it alive until the end.
+    defer { withExtendedLifetime(table) {} }
+
+    #expect(distinctJSONNameCount == 2)
+    #expect(table.enumCase(forJSONName: "B") == 0)
+    #expect(table.enumCase(forJSONName: "A") == 2)
+    #expect(table.enumCase(forJSONName: "C") == 2)
+    #expect(table.enumCase(forTextName: "A") == 0)
+    #expect(table.enumCase(forTextName: "B") == 1)
+    #expect(table.enumCase(forTextName: "C") == 2)
+    #expect(table.textName(forEnumCase: 0)?.utf8CodeUnitsEqual("A") == true)
+    #expect(table.jsonName(forEnumCase: 0)?.utf8CodeUnitsEqual("B") == true)
+}

@@ -97,4 +97,111 @@ final class Test_TextFormat_proto2: XCTestCase, PBTestHelpers {
             return o.repeatedGroup == [group17, group18]
         }
     }
+
+    func test_group_mixedCaseNamesRejected() {
+        // Only the proto name and the exact message type name are accepted for a group.
+        assertTextFormatDecodeFails("OPTIONALgroup {a: 17}")
+        assertTextFormatDecodeFails("oPtIoNaLgRoUp {a: 17}")
+        assertTextFormatDecodeFails("OPTIONALGROUP {a: 17}")
+        assertTextFormatDecodeFails("optionalGroup {a: 17}")
+        assertTextFormatDecodeFails("REPEATEDGROUP {a: 17}")
+        assertTextFormatDecodeFails("repeatedGroup {a: 17}")
+    }
+
+    func test_group_distinctNames() throws {
+        typealias M = SwiftProtoTesting_GroupNamesMessage
+        let msg = M.with {
+            $0.myGroup.a = 1
+            $0.optGroup.a = 2
+            $0.emptyJsonGroup.a = 3
+        }
+        let text = msg.textFormatString()
+        XCTAssertEqual(text, "My_Group {\n  a: 1\n}\nOptGroup {\n  a: 2\n}\nEmptyJsonGroup {\n  a: 3\n}\n")
+        XCTAssertEqual(try M(textFormatString: text), msg)
+        XCTAssertEqual(try M(textFormatString: "my_group {a: 1} optgroup {a: 2} emptyjsongroup {a: 3}"), msg)
+
+        for text in [
+            "MY_GROUP {a: 1}",
+            "My_group {a: 1}",
+            "myGroup {a: 1}",
+            "OPTGROUP {a: 1}",
+            "optGroup {a: 1}",
+            "customGroup {a: 1}",
+            "EMPTYJSONGROUP {a: 1}",
+        ] {
+            XCTAssertThrowsError(try M(textFormatString: text), text)
+        }
+    }
+
+    func test_group_jsonNameCollisions() throws {
+        // JSON names play no part in text format, even when they match a group's names.
+        typealias M = SwiftProtoTesting_GroupJSONNameCollisions
+        XCTAssertEqual(try M(textFormatString: "OptionalGroup {a: 1}"), M.with { $0.optionalGroup.a = 1 })
+        XCTAssertEqual(try M(textFormatString: "optionalgroup {a: 1}"), M.with { $0.optionalGroup.a = 1 })
+        XCTAssertEqual(try M(textFormatString: "My_Group {a: 1}"), M.with { $0.myGroup.a = 1 })
+        XCTAssertEqual(try M(textFormatString: "my_group {a: 1}"), M.with { $0.myGroup.a = 1 })
+        XCTAssertEqual(try M(textFormatString: "other: 7"), M.with { $0.other = 7 })
+        XCTAssertEqual(try M(textFormatString: "other2: 7"), M.with { $0.other2 = 7 })
+
+        let msg = M.with {
+            $0.optionalGroup.a = 1
+            $0.myGroup.a = 2
+            $0.other = 3
+            $0.other2 = 4
+        }
+        let text = msg.textFormatString()
+        XCTAssertEqual(text, "OptionalGroup {\n  a: 1\n}\nMy_Group {\n  a: 2\n}\nother: 3\nother2: 4\n")
+        XCTAssertEqual(try M(textFormatString: text), msg)
+    }
+
+    func test_group_reservedTextName() throws {
+        // The message type name of the group is reserved, but the group still decodes with it.
+        typealias M = SwiftProtoTesting_GroupReservedTextName
+        let msg = M.with { $0.optionalGroup.a = 5 }
+        XCTAssertEqual(msg.textFormatString(), "OptionalGroup {\n  a: 5\n}\n")
+        XCTAssertEqual(try M(textFormatString: "OptionalGroup {a: 5}"), msg)
+        XCTAssertEqual(try M(textFormatString: "optionalgroup {a: 5}"), msg)
+        XCTAssertThrowsError(try M(textFormatString: "OPTIONALGROUP {a: 5}"))
+    }
+
+    func test_delimited_names() throws {
+        typealias M = SwiftProtoTesting_Delimited_DelimitedNamesMessage
+        let msg = M.with {
+            $0.groupLike.a = 1
+            $0.delimitedField.a = 2
+            $0.notgrouplike.a = 3
+            $0.delimitedGroup.a = 4
+            $0.customJson.a = 5
+        }
+        let text = msg.textFormatString()
+        XCTAssertEqual(
+            text,
+            "GroupLike {\n  a: 1\n}\ndelimited_field {\n  a: 2\n}\nnotgrouplike {\n  a: 3\n}\n"
+                + "Delimited_Group {\n  a: 4\n}\nCustomJson {\n  a: 5\n}\n"
+        )
+        XCTAssertEqual(try M(textFormatString: text), msg)
+        XCTAssertEqual(
+            try M(
+                textFormatString: "grouplike {a: 1} delimited_field {a: 2} notgrouplike {a: 3} "
+                    + "delimited_group {a: 4} customjson {a: 5}"
+            ),
+            msg
+        )
+
+        // Only group-like fields accept the message type name, and only with its exact spelling.
+        for text in [
+            "groupLike {a: 1}",
+            "GROUPLIKE {a: 1}",
+            "DELIMITED_FIELD {a: 2}",
+            "delimitedField {a: 2}",
+            "GroupLikeType {a: 2}",
+            "notGroupLike {a: 3}",
+            "NotGroupLike {a: 3}",
+            "DELIMITED_GROUP {a: 4}",
+            "delimitedGroup {a: 4}",
+            "renamed {a: 5}",
+        ] {
+            XCTAssertThrowsError(try M(textFormatString: text), text)
+        }
+    }
 }

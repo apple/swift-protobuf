@@ -1,0 +1,53 @@
+// Protos/Tests/SwiftProtobufTests/unittest_swift_delimited.proto - test proto
+//
+// Copyright (c) 2014 - 2026 Apple Inc. and the project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.txt for license information:
+// https://github.com/apple/swift-protobuf/blob/main/LICENSE.txt
+//
+// -----------------------------------------------------------------------------
+///
+/// Test the names of delimited message fields, which use the name of the message
+/// type in text format only when they are group-like.
+///
+// -----------------------------------------------------------------------------
+
+edition = "2023";
+
+package swift_proto_testing.delimited;
+
+message DelimitedNamesMessage {
+  message GroupLike {
+    int32 a = 1;
+  }
+
+  // Group-like: the field name is the lowercased name of a message type
+  // declared in the same scope.
+  GroupLike grouplike = 1 [features.message_encoding = DELIMITED];
+
+  message GroupLikeType {
+    int32 a = 1;
+  }
+
+  // Not group-like because the field name doesn't match the message type name.
+  GroupLikeType delimited_field = 2 [features.message_encoding = DELIMITED];
+
+  // Not group-like because the field name doesn't match the message type name.
+  GroupLike notgrouplike = 3 [features.message_encoding = DELIMITED];
+
+  message Delimited_Group {
+    int32 a = 1;
+  }
+
+  // Group-like with an underscore in its name.
+  Delimited_Group delimited_group = 4 [features.message_encoding = DELIMITED];
+
+  message CustomJson {
+    int32 a = 1;
+  }
+
+  // Group-like with a custom JSON name.
+  CustomJson customjson = 5
+      [features.message_encoding = DELIMITED, json_name = "renamed"];
+}
