@@ -154,8 +154,9 @@ extension MessageStorage {
             if case .oneOfMember(let oneOfOffset) = field.presence {
                 if populatedOneofMember(at: oneOfOffset) != 0 {
                     // JSON only allows multiple keys from a `oneof` to be set if at most one is
-                    // not `null`.
-                    if try reader.consumeNullIfPresent() {
+                    // not `null`. For `NullValue` and `Value` fields, `null` is a real value, so it
+                    // still conflicts with the member that is already set.
+                    if !hasNonEmptyNullRepresentation(field), try reader.consumeNullIfPresent() {
                         break
                     }
                     throw reader.parsingError(reason: "Conflicting oneof values")
@@ -169,6 +170,19 @@ extension MessageStorage {
             try allocatedExtensionStorage().decodeNextExtension(ext, from: &reader)
         case .unknown:
             try reader.skipField(wereNameAndColonAlreadyConsumed: true)
+        }
+    }
+
+    /// Returns true if JSON `null` sets the given field to a value instead of meaning that the
+    /// field is absent.
+    private func hasNonEmptyNullRepresentation(_ field: MessageSchema.Field) -> Bool {
+        switch field.rawFieldType {
+        case .enum:
+            return CustomJSONWKTClassification(enumSchema: enumSchema(for: field)).hasNonEmptyNullRepresentation
+        case .message:
+            return CustomJSONWKTClassification(messageSchema: messageSchema(for: field)).hasNonEmptyNullRepresentation
+        default:
+            return false
         }
     }
 

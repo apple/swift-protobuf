@@ -206,6 +206,44 @@ final class Test_JSON_Conformance: XCTestCase {
         }
     }
 
+    func testNullSupport_oneofNullConflicts() {
+        // `null` is a real value for `NullValue` and `Value` fields, so it conflicts with any other
+        // member of the same oneof.
+        typealias M = SwiftProtoTesting_SwiftJSONOneofNullTest
+        for json in [
+            "{\"oneofInt32\": 1, \"oneofNullValue\": null}",
+            "{\"oneofNullValue\": null, \"oneofInt32\": 1}",
+            "{\"oneofInt32\": 1, \"oneofValue\": null}",
+            "{\"oneofValue\": null, \"oneofInt32\": 1}",
+            "{\"oneofNullValue\": null, \"oneofValue\": null}",
+            "{\"oneofValue\": null, \"oneofNullValue\": null}",
+        ] {
+            XCTAssertThrowsError(try M(jsonString: json), json) { error in
+                XCTAssertEqual((error as? SwiftProtobufError)?.code, .jsonDecodingError, "\(json): \(error)")
+            }
+        }
+    }
+
+    func testNullSupport_oneofNullWithOtherNullMember() throws {
+        // A `null` for an ordinary member just means that member is absent, so it doesn't conflict
+        // with a `NullValue` or `Value` member set to `null`.
+        typealias M = SwiftProtoTesting_SwiftJSONOneofNullTest
+        for json in [
+            "{\"oneofNullValue\": null, \"oneofInt32\": null}",
+            "{\"oneofInt32\": null, \"oneofNullValue\": null}",
+        ] {
+            let decoded = try M(jsonString: json)
+            XCTAssertEqual(decoded.o, .oneofNullValue(.nullValue), json)
+        }
+        for json in [
+            "{\"oneofValue\": null, \"oneofInt32\": null}",
+            "{\"oneofInt32\": null, \"oneofValue\": null}",
+        ] {
+            let decoded = try M(jsonString: json)
+            XCTAssertEqual(decoded.o, .oneofValue(nil), json)
+        }
+    }
+
     func testNullSupport_repeatedNullValue() throws {
         let valueNull = "{\"repeatedNullValue\": [0, \"NULL_VALUE\", null]}"
         let decoded: SwiftProtoTesting_SwiftJSONTest
