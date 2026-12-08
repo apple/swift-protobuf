@@ -220,7 +220,7 @@ nonisolated extension SwiftProtoTesting_OneOfOptionMessage2: SwiftProtobuf.Gener
 
 nonisolated extension SwiftProtoTesting_OneOfContainer: SwiftProtobuf.GeneratedMessage {
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{4}\0\0\0\0\0\0\0\0\u{4}\0\0\0\0\0\0\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\u{7f}\u{7f}\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{7f}\u{7f}\u{2}\0\u{b}\u{3}\0\0\0\0\u{2}\00\u{7f}\u{7f}\u{3}\0\u{a}\u{6}\0\0\0\0\u{4}\0\0\u{7f}\u{7f}\0\0\u{5}\"\0swift_proto_testing.OneOfContainer"
-  private static let _protobuf_reflectionData: Swift.StaticString = "\0\u{1}\0\0 \u{7f}\u{1}pEZC#D#`O/o\u{16}VS\ttwN=AK^|[c6\u{c}|+u6p\0h&V\r_(\u{2}6.Z|W\u{16}*_O\u{5}\u{15}u\t\u{12}\\WHCc!X!&m)(S\0$7C\u{13}}T\u{19}\u{3}"
+  private static let _protobuf_reflectionData: Swift.StaticString = "\0\u{1}\0\0 \u{7f}AwM\u{6}*pD{z'jz\u{16}[%\tz)|4wZF5)Y\u{6}d2hMg,m[\u{6}\u{8}\u{4}D\u{1f}\\`Q\u{f}`Opj\u{1e}b\nti&.\u{18};\u{1a}Rq1\u{13}\u{1f}E,R\u{1d}\u{1a}\u{13}J\u{4}F\r\u{13}D\u{1}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 

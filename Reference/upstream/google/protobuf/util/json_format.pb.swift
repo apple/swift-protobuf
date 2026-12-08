@@ -742,7 +742,7 @@ nonisolated extension Proto2Unittest_EnumValue {
 
 nonisolated extension Proto2Unittest_TestFlagsAndStrings: SwiftProtobuf.GeneratedMessage {
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\u{1}\0\0\u{1}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{8}\0\0\u{10}\u{1}\0\u{1}\0\u{a}#\0proto2_unittest.TestFlagsAndStrings"
-  private static let _protobuf_reflectionData: Swift.StaticString = "X\0\0\0PvJ+\nMI\u{1a}\u{3}\u{14}MX$R\u{4}$\u{1f}|:e\u{1}YY0iVA\u{6}`]G\u{c}jMO5Kr\u{1a}`J\"w\u{11}@$2&\\%_1wws\u{2}"
+  private static let _protobuf_reflectionData: Swift.StaticString = "X\0\0\0PVN/\rJ\0\t0\u{1b}oi|E,2\u{17}e gJ\u{c}PPK.X\na\u{14}3\u{15}^6q\u{c}l@Ew\u{15}|XL\0\u{1b}uN\u{6}z*Kxt\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 

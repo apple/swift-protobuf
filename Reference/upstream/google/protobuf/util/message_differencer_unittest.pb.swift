@@ -306,7 +306,7 @@ nonisolated extension Proto2Unittest_TestField: SwiftProtobuf.GeneratedMessage {
 
 nonisolated extension Proto2Unittest_TestDiffMessage: SwiftProtobuf.GeneratedMessage {
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0 \u{8}\0\0\0\0\0\u{3}\0\0\u{2}\0\0\u{5}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\u{3}\0\u{1}\0\u{a}\u{a}\0\0\0\u{8}\u{1}\0\u{10}\u{4}\0\0\0\u{9}\u{b}\0\0\0\u{8}\u{2}\0\u{10}\u{5}\0\0\0\u{5}\u{c}\0\0\0\u{8}\u{3}\0\u{10}\u{6}\0\u{2}\0\u{b}\u{d}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{e}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{f}\0\0\0\0\0\00\u{2}\0\u{2}\0\u{b}\u{10}\0\0\0\u{8}\u{4}\0\u{10}\u{7}\0\u{3}\0\u{b}\u{1f}\0proto2_unittest.TestDiffMessage"
-  private static let _protobuf_reflectionData: Swift.StaticString = "8\u{1}\0\0 \u{1f}97\rZC#D\u{3}!EGo\u{12}v'\u{5}D/%:\0I\u{1d}\u{1a}Li\u{3}$\"\u{13}\u{1b}ltG5$\u{19}QL*W\u{7f}m\u{c}\u{13}\u{7f}P\u{8}b&e\u{3}JMrKe+s!{ 1kzN=I\u{e}mlrA:]\u{7}\u{1d}I\u{b}0\r$P\u{e}ye\\|*\u{1d}L=O\u{8}\u{12}\u{b}1>AEF\u{15}\nsj6\u{3} \u{1}\0"
+  private static let _protobuf_reflectionData: Swift.StaticString = "8\u{1}\0\0 \u{1f}y>\u{15}\u{6}.H\u{2}xi'jz\u{16})*U\u{14}zdjm\u{13}<:8#wb\u{1}\u{14}\t|-\u{1b},ZDaCJ\u{2}\u{16}#]zF{R\u{b}ZIgpyXCVNgj`u\u{11}K\u{13}M}-q8ACG\u{7f}\u{1c}c=*X\u{5}<<I\u{c}>a\u{1a}oa\\$RdP)3A\u{12}\u{16}V\u{11}`Ug3\u{7}-\u{1}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 

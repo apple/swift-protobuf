@@ -419,7 +419,7 @@ nonisolated extension EditionsUnittest_GroupLikeFileScope: SwiftProtobuf.Generat
 
 nonisolated extension EditionsUnittest_TestDelimited: SwiftProtobuf.GeneratedMessage {
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0 \u{6}\0\0\0\0\0\u{6}\0\0\u{7}\0\0\0\0\0\0\0\0\u{6}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{2}\0\u{a}\u{3}\0\0\0\0\u{2}\00\u{2}\0\u{3}\0\u{a}\u{4}\0\0\0\0\u{3}\00\u{3}\0\u{3}\0\u{a}\u{5}\0\0\0\0\u{4}\00\u{4}\0\u{4}\0\u{a}\u{6}\0\0\0\0\u{5}\00\u{5}\0\u{5}\0\u{a}\u{1f}\0editions_unittest.TestDelimited"
-  private static let _protobuf_reflectionData: Swift.StaticString = "P\u{1}\0\00_Pyu[\u{7}c\0\u{4}\t\\J\u{1c}\u{18}5vDC\u{3}\u{e} \u{1}*Ccol(\u{1c}Z\u{1d}\u{14}%B(k\"W\u{18}u\u{b}*a_-)\u{2}UM>VIT*Du\\0X\rl\0p5cD\u{12},IoJYk?YY\\)b;|\u{1}K\u{1c}d\u{12}]j46{\u{1f}Z\u{2}wS2Q/7m81Vi2\"9N*znM&\u{1d} SPh\u{5}\rk\u{6}BGu}\u{c}\0"
+  private static let _protobuf_reflectionData: Swift.StaticString = "P\u{1}\0\00\u{7f}\u{10}\u{1}}1\t^6\u{11}\n\u{7f}\u{6}<(ER\u{1d}U\u{1f}\u{11}?/\u{5}br\u{2}\"F_jA,B#E)F\u{5}Q\u{13}}M\u{11}j3V\u{2}^Yp&l]\u{c}+WB0\u{12}tk\u{13}\u{16}BS\u{e}\u{4}\u{6}bpP\u{1e}#]Vlc\u{15}\u{1a}C=,J2#Dy\u{6}\u{19}\u{17}7]Siok\u{1a}\u{16}Z\u{1b}\u{1}M@\n\rbi\u{7f}^bGQpf`3jYw_i>/\u{1}\r\u{15}'\u{1f}\u{1e}\u{12}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 

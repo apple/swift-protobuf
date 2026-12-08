@@ -431,6 +431,7 @@ message GeneratedSwiftReservedEnums {
   enum forMessageName { NONE_forMessageName = 0; }
   enum formUnion { NONE_formUnion = 0; }
   enum forNewlyAppendedElementOfRepeatedMessageField { NONE_forNewlyAppendedElementOfRepeatedMessageField = 0; }
+  enum forProtoName { NONE_forProtoName = 0; }
   enum forSingularMessageField { NONE_forSingularMessageField = 0; }
   enum forTextName { NONE_forTextName = 0; }
   enum forTypeURL { NONE_forTypeURL = 0; }
@@ -955,6 +956,7 @@ message GeneratedSwiftReservedEnums {
   enum protocol { NONE_protocol = 0; }
   enum ProtoLimitsFeature { NONE_ProtoLimitsFeature = 0; }
   enum protoMessageName { NONE_protoMessageName = 0; }
+  enum protoName { NONE_protoName = 0; }
   enum protoPaths { NONE_protoPaths = 0; }
   enum pthread_mutexattr_t { NONE_pthread_mutexattr_t = 0; }
   enum public { NONE_public = 0; }
