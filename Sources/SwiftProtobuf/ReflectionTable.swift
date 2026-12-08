@@ -216,7 +216,7 @@ extension ReflectionTable {
     ///
     /// Text format accepts the proto name of any field, as well as the name of the message type for
     /// group-like fields.
-    package func fieldNumber(forTextName name: UTF8Name) -> UInt32? {
+    private func fieldNumber(forTextName name: UTF8Name) -> UInt32? {
         // A reserved name has a number of 0. Group text names are checked even in that case, since
         // a reserved name may match the message type name of a group-like field (but never its
         // proto name).

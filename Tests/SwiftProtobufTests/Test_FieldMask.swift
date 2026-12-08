@@ -559,7 +559,7 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         }
         try nestedGroupDst.merge(
             from: emptyFuzz,
-            fieldMask: .init(protoPaths: "singular_message.OneofGroup"),
+            fieldMask: .init(protoPaths: "singular_message.oneofgroup"),
             mergeOption: replaceOptions
         )
         XCTAssertEqual(nestedGroupDst.singularMessage.singularInt32, 6)
@@ -930,14 +930,14 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         // Valid leaf and nested paths (for message and group).
         XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("optional_int32"))
         XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message.bb"))
-        XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("OptionalGroup.a"))
-        XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid("SingularGroup.group_field"))
+        XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("optionalgroup.a"))
+        XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid("singulargroup.group_field"))
         XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid("singular_message.singular_message.singular_int32"))
 
         // Repeated and map fields are valid as leaves.
         XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("repeated_int32"))
         XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("repeated_nested_message"))
-        XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("RepeatedGroup"))
+        XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("repeatedgroup"))
         XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid("map_bool_int32"))
         XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid("map_int32_Message"))
 
@@ -945,7 +945,7 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_int"))
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message.bc"))
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("repeatedInt32.a"))
-        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("SingularGroup.a"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("singulargroup.a"))
 
         // Sub-paths of scalar fields.
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message.bb.a"))
@@ -954,9 +954,9 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         // Sub-paths of repeated fields.
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("repeated_int32.a"))
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("repeated_nested_message.bb"))
-        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("RepeatedGroup.a"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("repeatedgroup.a"))
         XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("repeated_message.singular_int32"))
-        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("RepeatedGroup.group_field"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("repeatedgroup.group_field"))
 
         // Sub-paths of map fields.
         XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("map_bool_int32.a"))
@@ -974,11 +974,12 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message."))
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optional_nested_message..bb"))
 
-        // Field names must match exactly; lowercased or mixed-case group names are not accepted.
-        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("singulargroup"))
-        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("singulargroup.group_field"))
+        // Field names must match the proto names exactly; group type names and mixed-case names are not accepted.
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("SingularGroup"))
+        XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("SingularGroup.group_field"))
         XCTAssertFalse(SwiftProtoTesting_Fuzz_Message.isPathValid("sInGuLaRgRoUp.group_field"))
-        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("optionalgroup.a"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("OptionalGroup.a"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("OptionalGroup"))
         XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("Optional_Int32"))
     }
 
@@ -1097,9 +1098,9 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
     func testFieldMaskAllPathsWithUniqueName() {
         let mask = Google_Protobuf_FieldMask(allFieldsOf: SwiftProtoTesting_Fuzz_Message.self)
         // proto name is included
-        XCTAssertTrue(mask.paths.contains("SingularGroup"))
+        XCTAssertTrue(mask.paths.contains("singular_int32"))
         // json name is not included
-        XCTAssertFalse(mask.paths.contains("singulargroup"))
+        XCTAssertFalse(mask.paths.contains("singularInt32"))
     }
 
     // Checks `union` func of fieldMask.
@@ -1755,7 +1756,7 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
                 _m.groupField = 1
             }
         }
-        try m1.merge(from: m2, fieldMask: .init(protoPaths: ["SingularGroup.group_field"]))
+        try m1.merge(from: m2, fieldMask: .init(protoPaths: ["singulargroup.group_field"]))
         XCTAssertEqual(m1.singularGroup.groupField, m2.singularGroup.groupField)
     }
 
@@ -1763,17 +1764,53 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
     func testMergeFieldWithJSONName() throws {
         var m1 = SwiftProtoTesting_Fuzz_Message()
         let m2 = SwiftProtoTesting_Fuzz_Message.with { m in
-            m.singularGroup = .with { $0.groupField = 1 }
+            m.singularInt32 = 1
         }
         // should do nothing with json path (should not merge)
-        try m1.merge(from: m2, fieldMask: .with({ $0.paths = ["singulargroup"] }))
-        XCTAssertNotEqual(m1.singularGroup, m2.singularGroup)
+        try m1.merge(from: m2, fieldMask: .with({ $0.paths = ["singularInt32"] }))
+        XCTAssertNotEqual(m1.singularInt32, m2.singularInt32)
         // should merge with proto path
-        try m1.merge(from: m2, fieldMask: .with({ $0.paths = ["SingularGroup"] }))
-        XCTAssertEqual(m1.singularGroup, m2.singularGroup)
+        try m1.merge(from: m2, fieldMask: .with({ $0.paths = ["singular_int32"] }))
+        XCTAssertEqual(m1.singularInt32, m2.singularInt32)
         // should do nothing with json path (do not clear field)
-        try m1.merge(from: m2, fieldMask: .with({ $0.paths = ["singulargroup"] }))
-        XCTAssertEqual(m1.singularGroup, m2.singularGroup)
+        try m1.merge(from: m2, fieldMask: .with({ $0.paths = ["singularInt32"] }))
+        XCTAssertEqual(m1.singularInt32, m2.singularInt32)
+    }
+
+    // Group paths use the proto names of group fields (the lowercased group names), like other
+    // protobuf implementations, so they can also be converted to JSON.
+    func testFieldMaskGroupPathsUseProtoNames() throws {
+        let mask = Google_Protobuf_FieldMask(allFieldsOf: SwiftProtoTesting_TestAllTypes.self)
+        XCTAssertTrue(mask.paths.contains("optionalgroup"))
+        XCTAssertTrue(mask.paths.contains("repeatedgroup"))
+        XCTAssertFalse(mask.paths.contains("OptionalGroup"))
+        XCTAssertFalse(mask.paths.contains("RepeatedGroup"))
+        XCTAssertNoThrow(try mask.jsonString())
+
+        let numbered = try Google_Protobuf_FieldMask(fieldNumbers: [16, 46], of: SwiftProtoTesting_TestAllTypes.self)
+        XCTAssertEqual(numbered.paths, ["optionalgroup", "repeatedgroup"])
+        XCTAssertEqual(try numbered.jsonString(), "\"optionalgroup,repeatedgroup\"")
+
+        XCTAssertTrue(SwiftProtoTesting_TestAllTypes.isPathValid("optionalgroup"))
+        XCTAssertFalse(SwiftProtoTesting_TestAllTypes.isPathValid("OptionalGroup"))
+
+        var kept = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalInt32 = 1
+            $0.optionalGroup.a = 2
+        }
+        XCTAssertTrue(kept.trim(keeping: .init(protoPaths: "optionalgroup")))
+        XCTAssertFalse(kept.hasOptionalInt32)
+        XCTAssertEqual(kept.optionalGroup.a, 2)
+
+        // The group's message type name is not a valid path, so trimming with it is rejected and
+        // leaves the message unchanged.
+        var unchanged = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalInt32 = 1
+            $0.optionalGroup.a = 2
+        }
+        XCTAssertFalse(unchanged.trim(keeping: .init(protoPaths: "OptionalGroup")))
+        XCTAssertTrue(unchanged.hasOptionalInt32)
+        XCTAssertTrue(unchanged.hasOptionalGroup)
     }
 
     // Empty source repeated and map fields must leave destination intact when
@@ -1899,7 +1936,7 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         let mask = Google_Protobuf_FieldMask(protoPaths: [
             "repeated_message",
             "repeated_enum",
-            "RepeatedGroup",
+            "repeatedgroup",
         ])
 
         try dest.merge(from: source, fieldMask: mask)
@@ -2146,11 +2183,11 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         var msgWithGroup = SwiftProtoTesting_Fuzz_Message.with {
             $0.o = .oneofGroup(.with { $0.groupField = 7 })
         }
-        try msgWithGroup.merge(from: empty, fieldMask: .init(protoPaths: ["OneofGroup"]))
+        try msgWithGroup.merge(from: empty, fieldMask: .init(protoPaths: ["oneofgroup"]))
         XCTAssertEqual(msgWithGroup.o, .oneofGroup(.with { $0.groupField = 7 }))
         try msgWithGroup.merge(
             from: empty,
-            fieldMask: .init(protoPaths: ["OneofGroup"]),
+            fieldMask: .init(protoPaths: ["oneofgroup"]),
             mergeOption: replaceMsg
         )
         XCTAssertNil(msgWithGroup.o)
@@ -2635,11 +2672,11 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         }
         let maskOrderA = Google_Protobuf_FieldMask(protoPaths: [
             "oneof_message.singular_int32",
-            "OneofGroup.group_field",
+            "oneofgroup.group_field",
             "oneof_message.singular_int64",
         ])
         let maskOrderB = Google_Protobuf_FieldMask(protoPaths: [
-            "OneofGroup.group_field",
+            "oneofgroup.group_field",
             "oneof_message.singular_int32",
             "oneof_message.singular_int64",
         ])

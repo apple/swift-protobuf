@@ -78,7 +78,7 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
         let uniqueGroupBefore = storageID(unique.singularGroup)
 
         let uniqueChanged = unique.trim(
-            keeping: .init(protoPaths: ["singular_message.singular_int32", "SingularGroup"])
+            keeping: .init(protoPaths: ["singular_message.singular_int32", "singulargroup"])
         )
         #expect(uniqueChanged)
         #expect(!unique.hasSingularInt32)
@@ -125,7 +125,7 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
         let partialGroupBefore = storageID(sharedPartial.singularGroup)
 
         let partialChanged = sharedPartial.trim(
-            keeping: .init(protoPaths: ["singular_message.singular_int32", "SingularGroup.group_field"])
+            keeping: .init(protoPaths: ["singular_message.singular_int32", "singulargroup.group_field"])
         )
         #expect(partialChanged)
         #expect(storageID(sharedPartial) != partialRootBefore)
