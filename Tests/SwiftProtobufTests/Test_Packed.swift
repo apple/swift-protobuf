@@ -491,4 +491,39 @@ final class Test_Packed: XCTestCase, PBTestHelpers {
         assertDecodeFails([191, 6])
         assertDecodeFails([191, 6, 0])
     }
+
+    func testDecoding_emptyPackedSlicesDoNotSetPresence() throws {
+        // Zero-length packed frames for varint (int32, enum) and fixed-width (fixed32, double) fields.
+        let emptyFrames: [UInt8] = [210, 5, 0, 130, 6, 0, 170, 6, 0, 186, 6, 0]
+        let decoded = try MessageTestType(serializedBytes: emptyFrames)
+        let empty = MessageTestType()
+        XCTAssertEqual(decoded, empty)
+        XCTAssertEqual(decoded.hashValue, empty.hashValue)
+        XCTAssertEqual(try decoded.serializedBytes() as [UInt8], [])
+
+        // Proto3 repeated scalars are packed by default.
+        let decoded3 = try SwiftProtoTesting_Proto3_TestAllTypes(serializedBytes: [250, 1, 0])
+        let empty3 = SwiftProtoTesting_Proto3_TestAllTypes()
+        XCTAssertEqual(decoded3, empty3)
+        XCTAssertEqual(decoded3.hashValue, empty3.hashValue)
+        XCTAssertEqual(try decoded3.serializedBytes() as [UInt8], [])
+    }
+
+    func testDecoding_emptyPackedSlicesPreserveElements() throws {
+        // A non-empty slice followed by an empty slice keeps the earlier elements.
+        let decoded1 = try MessageTestType(serializedBytes: [210, 5, 1, 7, 210, 5, 0, 130, 6, 4, 1, 0, 0, 0, 130, 6, 0])
+        XCTAssertEqual(decoded1.packedInt32, [7])
+        XCTAssertEqual(decoded1.packedFixed32, [1])
+        XCTAssertEqual(try decoded1.serializedBytes() as [UInt8], [210, 5, 1, 7, 130, 6, 4, 1, 0, 0, 0])
+
+        // An empty slice followed by a non-empty slice decodes the later elements.
+        let decoded2 = try MessageTestType(serializedBytes: [210, 5, 0, 210, 5, 2, 7, 8, 170, 6, 0])
+        XCTAssertEqual(decoded2.packedInt32, [7, 8])
+        XCTAssertEqual(decoded2.packedDouble, [])
+
+        // Merging an empty slice into a message that already has elements leaves them unchanged.
+        var merged = MessageTestType.with { $0.packedInt32 = [1, 2] }
+        try merged.merge(serializedBytes: [210, 5, 0] as [UInt8])
+        XCTAssertEqual(merged.packedInt32, [1, 2])
+    }
 }

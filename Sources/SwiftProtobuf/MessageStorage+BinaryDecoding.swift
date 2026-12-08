@@ -684,8 +684,8 @@ extension MessageStorage {
     }
 
     /// Reads the next length-delimited slice from the reader and calls the given function to
-    /// decode and append the elements, having already initialized the array (if not present) and
-    /// reserved capacity for the expected number of new elements.
+    /// decode and append the elements, having already initialized the array (if not present and the
+    /// slice is non-empty) and reserved capacity for the expected number of new elements.
     ///
     /// - Parameters:
     ///   - reader: The reader from which the next length-delimited slice of values should be read.
@@ -700,6 +700,12 @@ extension MessageStorage {
         hasVarints: Bool,
         decodeElement: (inout WireFormatReader) throws -> T
     ) throws {
+        // An empty packed slice contributes no elements, so it must not mark the field as present.
+        let elementsBuffer = try reader.nextLengthDelimitedSlice()
+        guard let elementsPointer = elementsBuffer.baseAddress, elementsBuffer.count > 0 else {
+            return
+        }
+
         // If the field isn't already present, we need to initialize a new array first.
         let pointer = typedPointer(for: field, as: [T].self)
         if !isPresent(field) {
@@ -710,11 +716,6 @@ extension MessageStorage {
             case .oneOfMember(let oneofOffset):
                 _ = updatePopulatedOneofMember((oneofOffset, field.fieldNumber))
             }
-        }
-
-        let elementsBuffer = try reader.nextLengthDelimitedSlice()
-        guard let elementsPointer = elementsBuffer.baseAddress, elementsBuffer.count > 0 else {
-            return
         }
 
         // For the first chunk, reserve exactly enough capacity for the values in the buffer. In the
