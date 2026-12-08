@@ -381,11 +381,22 @@ struct BinaryEncoderVarintTests: ~Copyable {
         }
 
         #if canImport(ObjectiveC)
-        // Exercise the non-contiguous String.UTF8View fallback path on Apple platforms.
+        // Exercise the non-contiguous String.UTF8View fallback path on Apple platforms. When bridging, the standard
+        // library's `_bridgeCocoaString` (stdlib/public/core/StringBridge.swift) calls `CFStringCreateCopy`, which just
+        // retains an immutable `NSString`. A non-ASCII UTF-16 string has no fast ASCII or UTF-8 pointer, so the bridged
+        // `String` has no contiguous UTF-8 storage. An `NSMutableString` has to be copied instead, and that copy can
+        // provide contiguous UTF-8 storage. The standard library's own tests (test/stdlib/StringIndex.swift) also use
+        // `NSString(characters:length:) as String` to get bridged UTF-16 strings. The empty string bridges to
+        // contiguous storage, so it is only used for the round trip.
         for base in ["", multiByteUTF8, boundaryUTF8] {
-            let mutable = NSMutableString(string: base)
-            let bridged = mutable as String
-            #expect(bridged.utf8.withContiguousStorageIfAvailable { _ in true } == nil)
+            let utf16 = Array(base.utf16)
+            let bridged = NSString(characters: utf16, length: utf16.count) as String
+            if !base.isEmpty {
+                #expect(
+                    bridged.utf8.withContiguousStorageIfAvailable { _ in true } == nil,
+                    "\(base.utf8.count)-byte input"
+                )
+            }
             var msg = SwiftProtoTesting_TestAllTypes()
             msg.optionalString = bridged
             msg.repeatedString = [bridged]
