@@ -1,0 +1,15 @@
+syntax = "proto2";
+
+package test;
+
+import "Sources/ModuleA/a.proto";
+import "Sources/ModuleD/d.proto";
+
+// This file only declares extensions of a message defined in another file,
+// using payload types from yet another file.
+extend MessageA {
+    optional MessageD ext_message_d = 200;
+    optional EnumD ext_enum_d = 201;
+    repeated MessageD ext_repeated_message_d = 202;
+    repeated EnumD ext_repeated_enum_d = 203;
+}

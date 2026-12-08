@@ -1,0 +1,16 @@
+syntax = "proto2";
+
+package test;
+
+// Types in this file are only used as the payloads of extensions declared in
+// `ext.proto` and are never referenced directly by Swift clients.
+
+enum EnumD {
+    ENUM_D_UNSPECIFIED = 0;
+    ENUM_D_FIRST = 1;
+}
+
+message MessageD {
+    optional int32 id = 1;
+    optional string detail = 2;
+}

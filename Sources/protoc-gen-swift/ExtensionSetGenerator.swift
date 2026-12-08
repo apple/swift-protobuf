@@ -285,6 +285,84 @@ class ExtensionSetGenerator {
         return result
     }
 
+    /// Generates a Darwin-only `live_support` stub that keeps the reflection and schema symbols of submessage and enum
+    /// types used by extensions in this file that extend messages defined in other files.
+    ///
+    /// Extensions of messages defined in this file are already covered by the extended message's own stub in
+    /// `.pbschema.swift`. For extensions of messages from other files, nothing else references the payload type's
+    /// schema object, so `-dead_strip` would drop it even when reflection-based formats (JSON, TextFormat) are used.
+    /// The stub is emitted into `.pb.swift` alongside the extension objects so that it is loaded from a static archive
+    /// whenever any extension in this file is used, while it is still stripped (along with the payload schemas) when
+    /// reflection is never used.
+    func generateCrossFileExtensionLiveSupport(printer p: inout CodePrinter) {
+        guard generatorOptions.experimentalWeakImports else { return }
+
+        var firstExtensionFullName: String?
+        var referencedTypes = [(protoFullName: String, isDefinedInFile: Bool)]()
+        var seenProtoFullNames = Set<String>()
+        for e in extensions where e.fieldDescriptor.containingType.file !== fileDescriptor {
+            let protoFullName: String
+            let typeFile: FileDescriptor
+            switch e.submessageOrEnumReference {
+            case .message(_, let name):
+                protoFullName = name
+                typeFile = e.fieldDescriptor.messageType!.file
+            case .enum(_, let name):
+                protoFullName = name
+                typeFile = e.fieldDescriptor.enumType!.file
+            case .map, nil:
+                continue
+            }
+            if firstExtensionFullName == nil {
+                firstExtensionFullName = e.fieldDescriptor.fullName
+            }
+            if seenProtoFullNames.insert(protoFullName).inserted {
+                referencedTypes.append((protoFullName, typeFile === fileDescriptor))
+            }
+        }
+        guard let firstExtensionFullName else { return }
+
+        let visibility = generatorOptions.visibilitySourceSnippet
+        let spiSnippet =
+            !visibility.isEmpty && generatorOptions.visibility == .public ? "@_spi(ForGeneratedCodeOnly)\n" : ""
+        let liveSupportSymbol = namer.dynamicSymbolName(
+            forProtoFullName: firstExtensionFullName,
+            suffix: "_liveSupport"
+        )
+        let modulePrefix = namer.swiftProtobufModulePrefix
+
+        p.print(
+            "",
+            "#if canImport(Darwin)"
+        )
+        for (protoFullName, isDefinedInFile) in referencedTypes where !isDefinedInFile {
+            let targetSym = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getReflection")
+            p.print(
+                "@_silgen_name(\"\(targetSym)\")",
+                "@Sendable private func __extern_\(targetSym)(_ out: UnsafeMutableRawPointer)",
+                ""
+            )
+        }
+        p.print(
+            "\(spiSnippet)@section(\"__TEXT,__pb_refl,regular,pure_instructions+live_support\")",
+            "\(visibility)func __\(liveSupportSymbol)(_ out: UnsafeMutableRawPointer) {",
+            "    out.storeBytes(",
+            "        of: \(modulePrefix)_protobuf_resolveReflection(named:),",
+            "        as: (@convention(thin) @Sendable (Swift.StaticString) -> Swift.StaticString?).self",
+            "    )",
+            "    let p = out.assumingMemoryBound(to: \(modulePrefix)MessageSchema.DynamicLookupThunk.self)"
+        )
+        for (idx, (protoFullName, isDefinedInFile)) in referencedTypes.enumerated() {
+            let targetSym = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getReflection")
+            let thunk = isDefinedInFile ? "__\(targetSym)" : "__extern_\(targetSym)"
+            p.print("    p[\(idx + 1)] = \(thunk)")
+        }
+        p.print(
+            "}",
+            "#endif"
+        )
+    }
+
     func generateMessageSwiftExtensions(printer p: inout CodePrinter) {
         guard !extensions.isEmpty else { return }
 

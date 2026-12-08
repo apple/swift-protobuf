@@ -1,4 +1,5 @@
 import ModuleA
+import ModuleExt
 
 #if canImport(FoundationEssentials)
 import FoundationEssentials
@@ -258,6 +259,44 @@ struct Main {
             ])
             expect(copyBytes == expectedCopyBytes)
         }
+
+        do {
+            // This test ensures that extensions declared in a different file
+            // (ModuleExt) than the message they extend, whose payload types come
+            // from yet another module (ModuleD) that is never referenced directly,
+            // round-trip correctly in binary without linking any of ModuleD.
+            //
+            // Field 1 (title): "Hello" (tag 0x0A, len 5, "Hello")
+            // Field 200 (ext_message_d): tag [0xC2, 0x0C], len 2, payload [0x08, 0x05] (id: 5)
+            // Field 201 (ext_enum_d): tag [0xC8, 0x0C], varint 1 (ENUM_D_FIRST)
+            // Field 202 (ext_repeated_message_d): tag [0xD2, 0x0C], len 2, payload [0x08, 0x06] (id: 6)
+            // Field 203 (ext_repeated_enum_d): tag [0xD8, 0x0C], varint 1
+            let rawBytes = Data([
+                0x0A, 0x05, 0x48, 0x65, 0x6C, 0x6C, 0x6F,
+                0xC2, 0x0C, 0x02, 0x08, 0x05,
+                0xC8, 0x0C, 0x01,
+                0xD2, 0x0C, 0x02, 0x08, 0x06,
+                0xD8, 0x0C, 0x01,
+            ])
+            let decoded = try! Test_MessageA(serializedBytes: rawBytes, extensions: Test_Ext_Extensions)
+            expect(decoded.title == "Hello")
+            // NOTE: We must ONLY use the hazzers here. Accessing the extension
+            // values directly would pull ModuleD into the linkage.
+            expect(decoded.hasTest_extMessageD)
+            expect(decoded.hasTest_extEnumD)
+
+            let reserialized = try! decoded.serializedData()
+            expect(reserialized == rawBytes)
+        }
+
+        // ModuleD symbols (and its schemas, which are only referenced by the
+        // reflection `live_support` stub in ModuleExt) should all be stripped:
+        //
+        //   HAS-SYMBOL-NOT: {{(static )?ModuleD\..*}}
+        //   HAS-SYMBOL-NOT: {{.* in ModuleD}}
+        //   HAS-SYMBOL-NOT: {{.* for ModuleD\..*}}
+        //   HAS-SYMBOL-NOT: {{.* type ModuleD\..*}}
+        //   HAS-SYMBOL-NOT: {{_?test_D.*D_.*}}
 
         // ModuleB symbols should all be stripped since they're never referenced
         // by this source file:

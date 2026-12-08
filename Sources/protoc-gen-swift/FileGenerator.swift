@@ -240,6 +240,10 @@ package class FileGenerator {
             // these symbols is if they are manually building their own ExtensionMap;
             // so the others are assumed more interesting.
             try extensionSet.generateProtobufExtensionDeclarations(printer: &p)
+
+            // Keep the schemas of types used by extensions of messages from other files alive
+            // when reflection is used (weak imports only).
+            extensionSet.generateCrossFileExtensionLiveSupport(printer: &p)
         }
 
         if !enums.isEmpty || !messages.isEmpty {
