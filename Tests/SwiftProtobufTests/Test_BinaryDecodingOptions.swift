@@ -338,6 +338,34 @@ final class Test_BinaryDecodingOptions: XCTestCase {
             )
             XCTAssertTrue(msg2.unknownFields.data.isEmpty)
         }
+
+        // A map entry whose value is an unknown value of a closed enum. The whole
+        // entry goes to unknown fields, so ensure that is honoring the option and
+        // that valid entries alongside it are still decoded.
+        // Test data:
+        //   known_map_field { key: 1 value: PROTO2_MAP_ENUM_BAR }
+        //   known_map_field { key: 2 value: 999 }
+        let inputValidMapEntry: [UInt8] = [
+            // Field 101, length delimited, key 1, value 1
+            170, 6, 4, 8, 1, 16, 1,
+        ]
+        let inputUnknownEnumMapEntry: [UInt8] = [
+            // Field 101, length delimited, key 2, value 999
+            170, 6, 5, 8, 2, 16, 231, 7,
+        ]
+        let inputUnknownEnumMap = inputValidMapEntry + inputUnknownEnumMapEntry
+        do {
+            let msg1 = try SwiftProtoTesting_TestEnumMap(serializedBytes: inputUnknownEnumMap)
+            XCTAssertEqual(msg1.knownMapField, [1: .bar])
+            XCTAssertEqual(Array(msg1.unknownFields.data), inputUnknownEnumMapEntry)
+
+            let msg2 = try SwiftProtoTesting_TestEnumMap(
+                serializedBytes: inputUnknownEnumMap,
+                options: discardOptions
+            )
+            XCTAssertEqual(msg2.knownMapField, [1: .bar])
+            XCTAssertTrue(msg2.unknownFields.data.isEmpty)
+        }
     }
 
     func testDiscardingUnknownClosedEnumExtensionValues() throws {
