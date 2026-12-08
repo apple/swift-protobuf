@@ -101,6 +101,37 @@ nonisolated struct SwiftProtoTesting_TestEvilJson: Sendable {
   init() {}
 }
 
+/// protoc only checks a json_name against the other fields' json_names and
+/// against their default (lowerCamelCase) names, so a json_name is allowed to
+/// be the proto name of a different field in the same message.
+nonisolated struct SwiftProtoTesting_TestJSONNameCollision: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var a: Int32 = 0
+
+  var b: Int32 = 0
+
+  var cD: Int32 = 0
+
+  var e: Int32 = 0
+
+  var f: Int32 = 0
+
+  var g: Int32 = 0
+
+  /// x_y has no json_name of its own, so "x_y" is only its proto name while
+  /// also being z's json_name.
+  var xY: Int32 = 0
+
+  var z: Int32 = 0
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 fileprivate nonisolated let _protobuf_package = "swift_proto_testing"
@@ -265,6 +296,71 @@ nonisolated extension SwiftProtoTesting_TestEvilJson: SwiftProtobuf.Message, Swi
     if lhs.backslash != rhs.backslash {return false}
     if lhs.lowCodepoint != rhs.lowCodepoint {return false}
     if lhs.nonAscii != rhs.nonAscii {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension SwiftProtoTesting_TestJSONNameCollision: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".TestJSONNameCollision"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{5}a\0first\0\u{5}b\0a\0\u{5}c_d\0second\0\u{5}e\0c_d\0\u{5}f\0g\0\u{5}g\0third\0\u{3}x_y\0\u{5}z\0x_y\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularInt32Field(value: &self.a) }()
+      case 2: try { try decoder.decodeSingularInt32Field(value: &self.b) }()
+      case 3: try { try decoder.decodeSingularInt32Field(value: &self.cD) }()
+      case 4: try { try decoder.decodeSingularInt32Field(value: &self.e) }()
+      case 5: try { try decoder.decodeSingularInt32Field(value: &self.f) }()
+      case 6: try { try decoder.decodeSingularInt32Field(value: &self.g) }()
+      case 7: try { try decoder.decodeSingularInt32Field(value: &self.xY) }()
+      case 8: try { try decoder.decodeSingularInt32Field(value: &self.z) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.a != 0 {
+      try visitor.visitSingularInt32Field(value: self.a, fieldNumber: 1)
+    }
+    if self.b != 0 {
+      try visitor.visitSingularInt32Field(value: self.b, fieldNumber: 2)
+    }
+    if self.cD != 0 {
+      try visitor.visitSingularInt32Field(value: self.cD, fieldNumber: 3)
+    }
+    if self.e != 0 {
+      try visitor.visitSingularInt32Field(value: self.e, fieldNumber: 4)
+    }
+    if self.f != 0 {
+      try visitor.visitSingularInt32Field(value: self.f, fieldNumber: 5)
+    }
+    if self.g != 0 {
+      try visitor.visitSingularInt32Field(value: self.g, fieldNumber: 6)
+    }
+    if self.xY != 0 {
+      try visitor.visitSingularInt32Field(value: self.xY, fieldNumber: 7)
+    }
+    if self.z != 0 {
+      try visitor.visitSingularInt32Field(value: self.z, fieldNumber: 8)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: SwiftProtoTesting_TestJSONNameCollision, rhs: SwiftProtoTesting_TestJSONNameCollision) -> Bool {
+    if lhs.a != rhs.a {return false}
+    if lhs.b != rhs.b {return false}
+    if lhs.cD != rhs.cD {return false}
+    if lhs.e != rhs.e {return false}
+    if lhs.f != rhs.f {return false}
+    if lhs.g != rhs.g {return false}
+    if lhs.xY != rhs.xY {return false}
+    if lhs.z != rhs.z {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

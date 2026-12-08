@@ -52,4 +52,8 @@ message TestJSONNameCollision {
   int32 e = 4 [json_name = "c_d"];
   int32 f = 5 [json_name = "g"];
   int32 g = 6 [json_name = "third"];
+  // x_y has no json_name of its own, so "x_y" is only its proto name while
+  // also being z's json_name.
+  int32 x_y = 7;
+  int32 z = 8 [json_name = "x_y"];
 }
