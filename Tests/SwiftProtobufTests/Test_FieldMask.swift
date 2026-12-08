@@ -1025,6 +1025,17 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         XCTAssertEqual(m3.canonical.paths, ["a.b", "c"])
         let m4 = Google_Protobuf_FieldMask(protoPaths: ["a.c", "a", "a.b"])
         XCTAssertEqual(m4.canonical.paths, ["a"])
+        XCTAssertEqual(Google_Protobuf_FieldMask().canonical.paths, [])
+        XCTAssertEqual(Google_Protobuf_FieldMask(protoPaths: ["a"]).canonical.paths, ["a"])
+
+        // Covered sub-paths must still be removed when a sibling containing characters
+        // that sort before `.` (such as `(` or `-`) sorts between the parent and child.
+        let m5 = Google_Protobuf_FieldMask(protoPaths: ["x.a", "x.a(b)", "x.a.c"])
+        XCTAssertEqual(m5.canonical.paths, ["x.a", "x.a(b)"])
+        XCTAssertEqual(m5.canonical, m5.intersect(m5))
+        let m6 = Google_Protobuf_FieldMask(protoPaths: ["a", "a-b", "a.c"])
+        XCTAssertEqual(m6.canonical.paths, ["a", "a-b"])
+        XCTAssertEqual(m6.canonical, m6.intersect(m6))
     }
 
     // Checks `addPath` func of fieldMask with:
@@ -1068,6 +1079,18 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         let m2 = try Google_Protobuf_FieldMask(fieldNumbers: [1, 2], of: SwiftProtoTesting_TestAny.self)
         XCTAssertEqual(m2.paths.sorted(), ["any_value", "int32_value"])
         XCTAssertThrowsError(try Google_Protobuf_FieldMask(fieldNumbers: [10], of: SwiftProtoTesting_TestAny.self))
+        var invalidNumbers = [0, -1, Int.min, Int.max]
+        if let maxUInt32 = Int(exactly: UInt32.max) {
+            invalidNumbers.append(maxUInt32)
+            invalidNumbers.append(maxUInt32 + 1)
+        }
+        for invalidNumber in invalidNumbers {
+            XCTAssertThrowsError(
+                try Google_Protobuf_FieldMask(fieldNumbers: [invalidNumber], of: SwiftProtoTesting_TestAny.self)
+            ) { error in
+                XCTAssertEqual(error as? FieldMaskError, .invalidFieldNumber)
+            }
+        }
     }
 
     // Checks that json names of paths should not be contained in mask field with allFieldsOf init.
@@ -1220,6 +1243,132 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         try message.merge(from: source, fieldMask: allowed)
         XCTAssertEqual(message.optionalInt32, 1)
         XCTAssertFalse(message.hasOptionalForeignMessage)
+    }
+
+    func testIntersectAndSubtractDeepPaths() {
+        let deepPath = String(repeating: "a.", count: 50_000) + "a"
+        let deepMask = Google_Protobuf_FieldMask(protoPaths: [deepPath])
+        let parentA = Google_Protobuf_FieldMask(protoPaths: ["a"])
+        let otherB = Google_Protobuf_FieldMask(protoPaths: ["b"])
+
+        XCTAssertEqual(deepMask.intersect(parentA).paths, [deepPath])
+        XCTAssertEqual(parentA.intersect(deepMask).paths, [deepPath])
+        XCTAssertEqual(deepMask.intersect(deepMask).paths, [deepPath])
+        XCTAssertEqual(deepMask.intersect(otherB).paths, [])
+        XCTAssertEqual(deepMask.subtract(parentA).paths, [])
+        XCTAssertEqual(deepMask.subtract(otherB).paths, [deepPath])
+
+        // Consecutive/empty dot-segment coverage matches `contains(_:)`.
+        let doubleDot = Google_Protobuf_FieldMask(protoPaths: ["a..b"])
+        let trailingDot = Google_Protobuf_FieldMask(protoPaths: ["a."])
+        XCTAssertEqual(doubleDot.intersect(parentA).paths, ["a..b"])
+        XCTAssertEqual(doubleDot.intersect(trailingDot).paths, ["a..b"])
+        XCTAssertEqual(doubleDot.subtract(trailingDot).paths, [])
+
+        let emptyPathMask = Google_Protobuf_FieldMask(protoPaths: [""])
+        let leadingDot = Google_Protobuf_FieldMask(protoPaths: [".a"])
+        XCTAssertEqual(leadingDot.intersect(emptyPathMask).paths, [".a"])
+        XCTAssertEqual(leadingDot.subtract(emptyPathMask).paths, [])
+
+        // Parent/child insertion ordering in both receiver and argument.
+        let childThenParent = Google_Protobuf_FieldMask(protoPaths: ["a.b", "a"])
+        let parentThenChild = Google_Protobuf_FieldMask(protoPaths: ["a", "a.b"])
+        let childOnly = Google_Protobuf_FieldMask(protoPaths: ["a.b.c"])
+        XCTAssertEqual(childThenParent.intersect(childOnly).paths, ["a.b.c"])
+        XCTAssertEqual(parentThenChild.intersect(childOnly).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.intersect(childThenParent).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.intersect(parentThenChild).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.subtract(childThenParent).paths, [])
+        XCTAssertEqual(childOnly.subtract(parentThenChild).paths, [])
+
+        // Trailing-dot, dot-only, and empty-mask subtraction edge cases.
+        XCTAssertEqual(trailingDot.subtract(parentA).paths, [])
+        XCTAssertEqual(parentA.subtract(trailingDot).paths, ["a"])
+        XCTAssertEqual(trailingDot.intersect(parentA).paths, ["a."])
+        let singleDot = Google_Protobuf_FieldMask(protoPaths: ["."])
+        let twoDots = Google_Protobuf_FieldMask(protoPaths: [".."])
+        XCTAssertEqual(singleDot.intersect(emptyPathMask).paths, ["."])
+        XCTAssertEqual(twoDots.intersect(singleDot).paths, [".."])
+        XCTAssertEqual(twoDots.subtract(singleDot).paths, [])
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["a", "b", "a"]).subtract(Google_Protobuf_FieldMask()).paths,
+            ["a", "b"]
+        )
+
+        // Canonicalization, contains, and FieldMaskPathTrie with shared deep prefixes,
+        // combining marks after `.`, and NFC/NFD canonical equivalence.
+        let deeperPath = deepPath + ".extra"
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: [deeperPath, deepPath]).canonical.paths,
+            [deepPath]
+        )
+        XCTAssertTrue(deepMask.contains(deeperPath))
+        XCTAssertFalse(parentA.contains("a.\u{0301}"))
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["a", "a.\u{0301}"]).canonical.paths,
+            ["a", "a.\u{0301}"]
+        )
+        let combiningDotMask = Google_Protobuf_FieldMask(protoPaths: ["a.\u{0301}"])
+        let combiningChildMask = Google_Protobuf_FieldMask(protoPaths: ["a.\u{0301}.b"])
+        XCTAssertEqual(combiningDotMask.intersect(parentA).paths, [])
+        XCTAssertEqual(combiningDotMask.subtract(parentA).paths, ["a.\u{0301}"])
+        XCTAssertEqual(combiningChildMask.intersect(combiningDotMask).paths, ["a.\u{0301}.b"])
+        XCTAssertEqual(combiningChildMask.subtract(combiningDotMask).paths, [])
+
+        let nfcParent = Google_Protobuf_FieldMask(protoPaths: ["\u{00E9}"])
+        let nfdChild = Google_Protobuf_FieldMask(protoPaths: ["e\u{0301}.b"])
+        XCTAssertEqual(nfdChild.intersect(nfcParent).paths, ["e\u{0301}.b"])
+        XCTAssertEqual(nfdChild.subtract(nfcParent).paths, [])
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["\u{00E9}", "e\u{0301}.b"]).canonical.paths,
+            ["\u{00E9}"]
+        )
+        XCTAssertTrue(parentA.contains("a.\u{00E9}"))
+        XCTAssertTrue(nfcParent.contains("e\u{0301}.b"))
+
+        // Multi-word (>8B / >16B) ASCII and mixed-Unicode prefixes exercise word-wide
+        // comparison boundaries in `contains(_:)`.
+        let longMask = Google_Protobuf_FieldMask(protoPaths: [
+            "abcdefgh",
+            "zzzzzzzz.ijklmnop",
+            "abcdefgh\u{00E9}",
+        ])
+        XCTAssertTrue(longMask.contains("abcdefgh.x"))
+        XCTAssertFalse(longMask.contains("abcdefgh_x"))
+        XCTAssertTrue(longMask.contains("zzzzzzzz.ijklmnop.q"))
+        XCTAssertFalse(longMask.contains("zzzzzzzz.ijklmnop_q"))
+        XCTAssertFalse(longMask.contains("zzzzzzzz.ijklmnox.q"))
+        XCTAssertTrue(longMask.contains("abcdefghe\u{0301}.x"))
+        XCTAssertFalse(longMask.contains("abcdefghe\u{0301}_x"))
+
+        // Unicode `Prepend` scalars (such as U+0600) absorb a following `.` into one
+        // grapheme cluster, so `contains`, `canonical`, `intersect`, and `subtract`
+        // must agree that `"\u{0600}"` does not cover `"\u{0600}.a"` or `"\u{0600}.\u{00E9}"`.
+        let prependMask = Google_Protobuf_FieldMask(protoPaths: ["\u{0600}"])
+        XCTAssertFalse(prependMask.contains("\u{0600}.a"))
+        XCTAssertFalse(prependMask.contains("\u{0600}.\u{00E9}"))
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["\u{0600}", "\u{0600}.a"]).canonical.paths,
+            ["\u{0600}", "\u{0600}.a"]
+        )
+        XCTAssertEqual(Google_Protobuf_FieldMask(protoPaths: ["\u{0600}.a"]).intersect(prependMask).paths, [])
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["\u{0600}.a"]).subtract(prependMask).paths,
+            ["\u{0600}.a"]
+        )
+        let prependChild = Google_Protobuf_FieldMask(protoPaths: ["\u{0600}.a.b"])
+        let prependParent = Google_Protobuf_FieldMask(protoPaths: ["\u{0600}.a"])
+        XCTAssertTrue(prependParent.contains("\u{0600}.a.b"))
+        XCTAssertEqual(prependChild.intersect(prependParent).paths, ["\u{0600}.a.b"])
+        XCTAssertEqual(prependChild.subtract(prependParent).paths, [])
+
+        // Wide masks with many sibling paths exercise `.multiple` trie growth linearly.
+        let wideCount = 5_000
+        let wideA = Google_Protobuf_FieldMask(protoPaths: (0..<wideCount).map { "f\($0)" })
+        let wideB = Google_Protobuf_FieldMask(protoPaths: (0..<(wideCount / 2)).map { "f\($0).sub" })
+        XCTAssertEqual(wideA.canonical.paths.count, wideCount)
+        XCTAssertEqual(wideA.intersect(wideB).paths.count, wideCount / 2)
+        XCTAssertEqual(wideB.subtract(wideA).paths, [])
     }
 
     // Checks whether all field types could be merged.

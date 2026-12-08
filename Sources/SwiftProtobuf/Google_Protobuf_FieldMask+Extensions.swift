@@ -72,9 +72,12 @@ extension Google_Protobuf_FieldMask {
         self.init()
         let schema = M.messageSchema
         var paths: [String] = []
-        for field in schema.fields {
-            if let name = schema.textName(forFieldNumber: field.fieldNumber) {
-                paths.append(String(decoding: name.buffer, as: UTF8.self))
+        paths.reserveCapacity(schema.fieldCount)
+        schema.withReflectionTable { reflectionTable in
+            for field in schema.fields {
+                if let name = reflectionTable.textName(forFieldNumber: field.fieldNumber) {
+                    paths.append(String(decoding: name.buffer, as: UTF8.self))
+                }
             }
         }
         self.paths = paths
@@ -93,25 +96,127 @@ extension Google_Protobuf_FieldMask {
         of messageType: M.Type
     ) throws {
         self.init()
+        guard !fieldNumbers.isEmpty else { return }
         let schema = M.messageSchema
         var paths: [String] = []
-        for number in fieldNumbers {
-            guard let name = schema.textName(forFieldNumber: UInt32(number)) else {
-                throw FieldMaskError.invalidFieldNumber
+        paths.reserveCapacity(fieldNumbers.count)
+        try schema.withReflectionTable { reflectionTable in
+            for number in fieldNumbers {
+                guard
+                    let fieldNumber = UInt32(exactly: number),
+                    let name = reflectionTable.textName(forFieldNumber: fieldNumber)
+                else {
+                    throw FieldMaskError.invalidFieldNumber
+                }
+                paths.append(String(decoding: name.buffer, as: UTF8.self))
             }
-            paths.append(String(decoding: name.buffer, as: UTF8.self))
         }
         self.paths = paths
     }
 }
 
-/// Compact flat-array prefix trie over dot-separated `FieldMask` path
-/// components, providing linear-time sub-path coverage checks and canonical
-/// intersection without recursion or per-segment `String` allocations.
+/// Returns true iff `path` is strictly under `prefix` on a standalone `"."`
+/// `Character` boundary (matching `FieldMaskPathTrie.covers`), without
+/// allocating a temporary `"\(prefix)."` string.
+private func isPath(_ path: String, strictlyUnder prefix: String) -> Bool {
+    // Fast path for native contiguous UTF-8 strings: compare raw bytes directly
+    // and return immediately whenever the compared prefix is pure ASCII (which
+    // rules out canonical equivalence and `Prepend` scalars like U+0600 before `.`).
+    let fastResult: Bool? =
+        path.utf8.withContiguousStorageIfAvailable { pathBytes -> Bool? in
+            prefix.utf8.withContiguousStorageIfAvailable { prefixBytes -> Bool? in
+                let pathCount = pathBytes.count
+                let prefixCount = prefixBytes.count
+                let limit = pathCount < prefixCount ? pathCount : prefixCount
+                var i = 0
+                var nonASCII: UInt = 0
+                if limit > 0 {
+                    let pathRaw = UnsafeRawPointer(pathBytes.baseAddress!)
+                    let prefixRaw = UnsafeRawPointer(prefixBytes.baseAddress!)
+                    let wordSize = MemoryLayout<UInt>.size
+                    let highBitMask: UInt = (~UInt(0) / 255) &* 0x80
+                    while limit &- i >= wordSize {
+                        let pw = pathRaw.loadUnaligned(fromByteOffset: i, as: UInt.self)
+                        let prew = prefixRaw.loadUnaligned(fromByteOffset: i, as: UInt.self)
+                        nonASCII |= (pw | prew) & highBitMask
+                        if pw != prew {
+                            return nonASCII != 0 ? nil : false
+                        }
+                        i &+= wordSize
+                    }
+                    while i < limit {
+                        let pb = pathBytes[i]
+                        let preb = prefixBytes[i]
+                        nonASCII |= UInt(pb | preb) & 0x80
+                        if pb != preb {
+                            return nonASCII != 0 ? nil : false
+                        }
+                        i &+= 1
+                    }
+                }
+                if nonASCII != 0 {
+                    return nil
+                }
+                guard pathCount > prefixCount else {
+                    return false
+                }
+                guard pathBytes[prefixCount] == UInt8(ascii: ".") else {
+                    return false
+                }
+                let nextIdx = prefixCount &+ 1
+                if nextIdx == pathCount || pathBytes[nextIdx] < 0x80 {
+                    return true
+                }
+                return nil
+            } ?? nil
+        } ?? nil
+    if let fastResult {
+        return fastResult
+    }
+    // General Unicode fallback (non-contiguous storage, non-ASCII prefix such as
+    // NFC/NFD or `Prepend` scalars, or non-ASCII scalar immediately after `.`),
+    // still without allocating `"\(prefix)."`.
+    var pathIdx = path.startIndex
+    var preIdx = prefix.startIndex
+    while preIdx < prefix.endIndex {
+        guard pathIdx < path.endIndex, path[pathIdx] == prefix[preIdx] else {
+            return false
+        }
+        path.formIndex(after: &pathIdx)
+        prefix.formIndex(after: &preIdx)
+    }
+    return pathIdx < path.endIndex && path[pathIdx] == "."
+}
+
+/// Compact flat-array prefix trie over dot-separated `FieldMask` path components, providing linear-time sub-path
+/// coverage checks and canonical deduplication without recursion or per-segment `String` allocations.
 private struct FieldMaskPathTrie {
+    private enum DotSplit {
+        case found(Int)
+        case noDot
+        case fallback
+    }
+
+    private enum Children {
+        case empty
+        case single(Substring, Int)
+        case multiple([Substring: Int])
+
+        fileprivate subscript(_ key: Substring) -> Int? {
+            switch self {
+            case .empty:
+                return nil
+            case .single(let existingKey, let index):
+                return existingKey == key ? index : nil
+            case .multiple(let dict):
+                return dict[key]
+            }
+        }
+    }
+
     private struct Node {
         fileprivate var terminalPath: String? = nil
-        fileprivate var children: [Substring: Int] = [:]
+        fileprivate var children: Children = .empty
     }
 
     private var nodes: [Node] = [Node()]
@@ -119,6 +224,44 @@ private struct FieldMaskPathTrie {
     init(_ paths: [String]) {
         for path in paths {
             insert(path)
+        }
+    }
+
+    /// Splits `remaining` at the first standalone `"."` `Character` boundary,
+    /// using a fast UTF-8 scan for ASCII segments and falling back to grapheme
+    /// search only when a non-ASCII byte is adjacent to `"."`.
+    private static func nextComponent(
+        in remaining: Substring
+    ) -> (component: Substring, nextStart: String.Index?) {
+        let utf8 = remaining.utf8
+        let split: DotSplit =
+            utf8.withContiguousStorageIfAvailable { bytes in
+                let count = bytes.count
+                var i = 0
+                while i < count {
+                    if bytes[i] == UInt8(ascii: ".") {
+                        let prevIsASCII = i == 0 || bytes[i &- 1] < 0x80
+                        let nextIsASCII = i &+ 1 == count || bytes[i &+ 1] < 0x80
+                        if prevIsASCII && nextIsASCII {
+                            return .found(i)
+                        }
+                        return .fallback
+                    }
+                    i &+= 1
+                }
+                return .noDot
+            } ?? .fallback
+        switch split {
+        case .found(let offset):
+            let dotIdx = utf8.index(utf8.startIndex, offsetBy: offset)
+            return (remaining[..<dotIdx], utf8.index(after: dotIdx))
+        case .noDot:
+            return (remaining, nil)
+        case .fallback:
+            if let dot = remaining.firstIndex(of: ".") {
+                return (remaining[..<dot], remaining.index(after: dot))
+            }
+            return (remaining, nil)
         }
     }
 
@@ -130,21 +273,23 @@ private struct FieldMaskPathTrie {
                 // Already covered by an ancestor path.
                 return
             }
-            let component: Substring
-            let nextStart: String.Index?
-            if let dot = remaining.firstIndex(of: ".") {
-                component = remaining[..<dot]
-                nextStart = remaining.index(after: dot)
-            } else {
-                component = remaining
-                nextStart = nil
-            }
+            let (component, nextStart) = Self.nextComponent(in: remaining)
             if let nextIndex = nodes[nodeIndex].children[component] {
                 nodeIndex = nextIndex
             } else {
                 let newIndex = nodes.count
                 nodes.append(Node())
-                nodes[nodeIndex].children[component] = newIndex
+                var children = Children.empty
+                swap(&children, &nodes[nodeIndex].children)
+                switch consume children {
+                case .empty:
+                    nodes[nodeIndex].children = .single(component, newIndex)
+                case .single(let existingKey, let existingIndex):
+                    nodes[nodeIndex].children = .multiple([existingKey: existingIndex, component: newIndex])
+                case .multiple(var dict):
+                    dict[component] = newIndex
+                    nodes[nodeIndex].children = .multiple(dict)
+                }
                 nodeIndex = newIndex
             }
             if let nextStart {
@@ -154,7 +299,7 @@ private struct FieldMaskPathTrie {
             }
         }
         nodes[nodeIndex].terminalPath = path
-        nodes[nodeIndex].children.removeAll()
+        nodes[nodeIndex].children = .empty
     }
 
     /// Returns true if `path` or one of its parent paths ("foo" for "foo.bar")
@@ -166,15 +311,7 @@ private struct FieldMaskPathTrie {
             if nodes[nodeIndex].terminalPath != nil {
                 return true
             }
-            let component: Substring
-            let nextStart: String.Index?
-            if let dot = remaining.firstIndex(of: ".") {
-                component = remaining[..<dot]
-                nextStart = remaining.index(after: dot)
-            } else {
-                component = remaining
-                nextStart = nil
-            }
+            let (component, nextStart) = Self.nextComponent(in: remaining)
             guard let nextIndex = nodes[nodeIndex].children[component] else {
                 return false
             }
@@ -187,41 +324,21 @@ private struct FieldMaskPathTrie {
         }
     }
 
-    private func collectTerminals(from startIndex: Int, into output: inout [String]) {
-        var stack = [startIndex]
+    /// Returns the sorted canonical set of terminal paths in this trie.
+    fileprivate func canonicalPaths() -> [String] {
+        var output: [String] = []
+        var stack = [0]
         while let nodeIndex = stack.popLast() {
             if let path = nodes[nodeIndex].terminalPath {
                 output.append(path)
             } else {
-                stack.append(contentsOf: nodes[nodeIndex].children.values)
-            }
-        }
-    }
-
-    /// Returns the sorted canonical intersection of the paths in `self` and `other`.
-    fileprivate func intersect(with other: FieldMaskPathTrie) -> [String] {
-        var output: [String] = []
-        var stack: [(Int, Int)] = [(0, 0)]
-        while let (lhsIndex, rhsIndex) = stack.popLast() {
-            if nodes[lhsIndex].terminalPath != nil {
-                other.collectTerminals(from: rhsIndex, into: &output)
-            } else if other.nodes[rhsIndex].terminalPath != nil {
-                collectTerminals(from: lhsIndex, into: &output)
-            } else {
-                let lhsChildren = nodes[lhsIndex].children
-                let rhsChildren = other.nodes[rhsIndex].children
-                if lhsChildren.count <= rhsChildren.count {
-                    for (component, lhsChild) in lhsChildren {
-                        if let rhsChild = rhsChildren[component] {
-                            stack.append((lhsChild, rhsChild))
-                        }
-                    }
-                } else {
-                    for (component, rhsChild) in rhsChildren {
-                        if let lhsChild = lhsChildren[component] {
-                            stack.append((lhsChild, rhsChild))
-                        }
-                    }
+                switch nodes[nodeIndex].children {
+                case .empty:
+                    break
+                case .single(_, let childIndex):
+                    stack.append(childIndex)
+                case .multiple(let dict):
+                    stack.append(contentsOf: dict.values)
                 }
             }
         }
@@ -254,18 +371,10 @@ extension Google_Protobuf_FieldMask {
     ///      is also in the FieldMask.
     ///   2. Sort all paths in alphabetical order.
     public var canonical: Google_Protobuf_FieldMask {
-        var mask = Google_Protobuf_FieldMask()
-        let sortedPaths = self.paths.sorted()
-        for path in sortedPaths {
-            if let lastPath = mask.paths.last {
-                if path != lastPath, !path.hasPrefix("\(lastPath).") {
-                    mask.paths.append(path)
-                }
-            } else {
-                mask.paths.append(path)
-            }
+        guard paths.count > 1 else {
+            return Google_Protobuf_FieldMask(protoPaths: paths)
         }
-        return mask
+        return Google_Protobuf_FieldMask(protoPaths: FieldMaskPathTrie(paths).canonicalPaths())
     }
 
     /// Creates an union of two FieldMasks.
@@ -275,16 +384,16 @@ extension Google_Protobuf_FieldMask {
     public func union(
         _ mask: Google_Protobuf_FieldMask
     ) -> Google_Protobuf_FieldMask {
-        var buffer: Set<String> = .init()
+        var buffer = Set<String>()
         var paths: [String] = []
-        let allPaths = self.paths + mask.paths
-        for path in allPaths where !buffer.contains(path) {
-            buffer.insert(path)
+        paths.reserveCapacity(self.paths.count)
+        for path in self.paths where buffer.insert(path).inserted {
             paths.append(path)
         }
-        return .with { mask in
-            mask.paths = paths
+        for path in mask.paths where buffer.insert(path).inserted {
+            paths.append(path)
         }
+        return Google_Protobuf_FieldMask(protoPaths: paths)
     }
 
     /// Creates an intersection of two FieldMasks.
@@ -301,9 +410,24 @@ extension Google_Protobuf_FieldMask {
         guard !self.paths.isEmpty && !mask.paths.isEmpty else {
             return Google_Protobuf_FieldMask()
         }
-        let selfTrie = FieldMaskPathTrie(self.paths)
-        let otherTrie = FieldMaskPathTrie(mask.paths)
-        return Google_Protobuf_FieldMask(protoPaths: selfTrie.intersect(with: otherTrie))
+        var matched: [String] = []
+        var seen = Set<String>()
+        do {
+            let otherTrie = FieldMaskPathTrie(mask.paths)
+            for path in self.paths where otherTrie.covers(path) && seen.insert(path).inserted {
+                matched.append(path)
+            }
+        }
+        do {
+            let selfTrie = FieldMaskPathTrie(self.paths)
+            for path in mask.paths where selfTrie.covers(path) && seen.insert(path).inserted {
+                matched.append(path)
+            }
+        }
+        guard matched.count > 1 else {
+            return Google_Protobuf_FieldMask(protoPaths: matched)
+        }
+        return Google_Protobuf_FieldMask(protoPaths: FieldMaskPathTrie(matched).canonicalPaths())
     }
 
     /// Creates a FieldMasks with paths of the original FieldMask
@@ -347,7 +471,7 @@ extension Google_Protobuf_FieldMask {
     /// - Returns: Boolean determines is path covered.
     public func contains(_ path: String) -> Bool {
         for fieldMaskPath in paths {
-            if path.hasPrefix("\(fieldMaskPath).") || fieldMaskPath == path {
+            if fieldMaskPath == path || isPath(path, strictlyUnder: fieldMaskPath) {
                 return true
             }
         }
@@ -364,8 +488,11 @@ extension Google_Protobuf_FieldMask {
     public func isValid<M: GeneratedMessage>(
         for messageType: M.Type
     ) -> Bool {
-        paths.allSatisfy { path in
-            M.messageSchema.isPathValid(path)
+        guard !paths.isEmpty else { return true }
+        let schema = M.messageSchema
+        let rootTable = schema.reflectionTable
+        return paths.allSatisfy { path in
+            schema.isPathValid(path, rootReflectionTable: rootTable)
         }
     }
 }
