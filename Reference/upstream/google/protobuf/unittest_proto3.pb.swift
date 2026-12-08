@@ -89,68 +89,68 @@ nonisolated struct Proto3Unittest_TestAllTypes: @unchecked Swift.Sendable {
 
   /// Singular
   var optionalInt32: Int32 {
-    get { _storage.value(at: 28, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: newValue != 0, hasBit: (0, 128)) }
+    get { _storage.value(at: 16, hasBit: (0, 128)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: newValue != 0, hasBit: (0, 128)) }
   }
 
   var optionalInt64: Int64 {
-    get { _storage.value(at: 64, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 64, to: newValue, willBeSet: newValue != 0, hasBit: (1, 1)) }
+    get { _storage.value(at: 56, hasBit: (1, 1)) }
+    set { _uniqueStorage().updateValue(at: 56, to: newValue, willBeSet: newValue != 0, hasBit: (1, 1)) }
   }
 
   var optionalUint32: UInt32 {
-    get { _storage.value(at: 32, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: newValue != 0, hasBit: (1, 2)) }
+    get { _storage.value(at: 20, hasBit: (1, 2)) }
+    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: newValue != 0, hasBit: (1, 2)) }
   }
 
   var optionalUint64: UInt64 {
-    get { _storage.value(at: 72, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(at: 72, to: newValue, willBeSet: newValue != 0, hasBit: (1, 4)) }
+    get { _storage.value(at: 64, hasBit: (1, 4)) }
+    set { _uniqueStorage().updateValue(at: 64, to: newValue, willBeSet: newValue != 0, hasBit: (1, 4)) }
   }
 
   var optionalSint32: Int32 {
-    get { _storage.value(at: 36, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(at: 36, to: newValue, willBeSet: newValue != 0, hasBit: (1, 8)) }
+    get { _storage.value(at: 24, hasBit: (1, 8)) }
+    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (1, 8)) }
   }
 
   var optionalSint64: Int64 {
-    get { _storage.value(at: 80, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: newValue != 0, hasBit: (1, 16)) }
+    get { _storage.value(at: 72, hasBit: (1, 16)) }
+    set { _uniqueStorage().updateValue(at: 72, to: newValue, willBeSet: newValue != 0, hasBit: (1, 16)) }
   }
 
   var optionalFixed32: UInt32 {
-    get { _storage.value(at: 40, hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, willBeSet: newValue != 0, hasBit: (1, 32)) }
+    get { _storage.value(at: 28, hasBit: (1, 32)) }
+    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: newValue != 0, hasBit: (1, 32)) }
   }
 
   var optionalFixed64: UInt64 {
-    get { _storage.value(at: 88, hasBit: (1, 64)) }
-    set { _uniqueStorage().updateValue(at: 88, to: newValue, willBeSet: newValue != 0, hasBit: (1, 64)) }
+    get { _storage.value(at: 80, hasBit: (1, 64)) }
+    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: newValue != 0, hasBit: (1, 64)) }
   }
 
   var optionalSfixed32: Int32 {
-    get { _storage.value(at: 44, hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(at: 44, to: newValue, willBeSet: newValue != 0, hasBit: (1, 128)) }
+    get { _storage.value(at: 32, hasBit: (1, 128)) }
+    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: newValue != 0, hasBit: (1, 128)) }
   }
 
   var optionalSfixed64: Int64 {
-    get { _storage.value(at: 96, hasBit: (2, 1)) }
-    set { _uniqueStorage().updateValue(at: 96, to: newValue, willBeSet: newValue != 0, hasBit: (2, 1)) }
+    get { _storage.value(at: 88, hasBit: (2, 1)) }
+    set { _uniqueStorage().updateValue(at: 88, to: newValue, willBeSet: newValue != 0, hasBit: (2, 1)) }
   }
 
   var optionalFloat: Float {
-    get { _storage.value(at: 48, hasBit: (2, 2)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (2, 2)) }
+    get { _storage.value(at: 36, hasBit: (2, 2)) }
+    set { _uniqueStorage().updateValue(at: 36, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (2, 2)) }
   }
 
   var optionalDouble: Double {
-    get { _storage.value(at: 104, hasBit: (2, 4)) }
-    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (2, 4)) }
+    get { _storage.value(at: 96, hasBit: (2, 4)) }
+    set { _uniqueStorage().updateValue(at: 96, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (2, 4)) }
   }
 
   var optionalBool: Bool {
-    get { _storage.value(at: 24, hasBit: (2, 8)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: newValue != false, hasBit: (2, 8)) }
+    get { _storage.value(at: 12, hasBit: (2, 8)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: newValue != false, hasBit: (2, 8)) }
   }
 
   var optionalString: String {
@@ -191,13 +191,13 @@ nonisolated struct Proto3Unittest_TestAllTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalImportMessage() { _uniqueStorage().clearValue(atIndex: 2, type: Proto2UnittestImport_ImportMessage.self, hasBit: (0, 4)) }
 
   var optionalNestedEnum: Proto3Unittest_TestAllTypes.NestedEnum {
-    get { _storage.value(at: 52, default: .zero, hasBit: (2, 64)) }
-    set { _uniqueStorage().updateValue(at: 52, to: newValue, willBeSet: newValue != .zero, hasBit: (2, 64)) }
+    get { _storage.value(at: 40, default: .zero, hasBit: (2, 64)) }
+    set { _uniqueStorage().updateValue(at: 40, to: newValue, willBeSet: newValue != .zero, hasBit: (2, 64)) }
   }
 
   var optionalForeignEnum: Proto3Unittest_ForeignEnum {
-    get { _storage.value(at: 56, default: .foreignZero, hasBit: (2, 128)) }
-    set { _uniqueStorage().updateValue(at: 56, to: newValue, willBeSet: newValue != .foreignZero, hasBit: (2, 128)) }
+    get { _storage.value(at: 44, default: .foreignZero, hasBit: (2, 128)) }
+    set { _uniqueStorage().updateValue(at: 44, to: newValue, willBeSet: newValue != .foreignZero, hasBit: (2, 128)) }
   }
 
   var optionalStringPiece: String {
@@ -387,8 +387,8 @@ nonisolated struct Proto3Unittest_TestAllTypes: @unchecked Swift.Sendable {
   }
 
   var oneofUint32: UInt32 {
-    get { return _storage.value(at: 60, oneofPresence: (8, 111)) }
-    set { _uniqueStorage().updateValue(at: 60, to: newValue, oneofPresence: (8, 111)) }
+    get { return _storage.value(at: 48, oneofPresence: (8, 111)) }
+    set { _uniqueStorage().updateValue(at: 48, to: newValue, oneofPresence: (8, 111)) }
   }
 
   var oneofNestedMessage: Proto3Unittest_TestAllTypes.NestedMessage {
@@ -769,7 +769,7 @@ nonisolated struct Proto3Unittest_TestOneof2: @unchecked Swift.Sendable {
 
   var foo: Proto3Unittest_TestOneof2.OneOf_Foo? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 6: return .fooEnum(fooEnum)
@@ -778,15 +778,15 @@ nonisolated struct Proto3Unittest_TestOneof2: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .fooEnum(let value)?: self.fooEnum = value
       }
     }
   }
 
   var fooEnum: Proto3Unittest_TestOneof2.NestedEnum {
-    get { return _storage.value(at: 8, default: .unknown, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, oneofPresence: (4, 6)) }
+    get { return _storage.value(at: 4, default: .unknown, oneofPresence: (0, 6)) }
+    set { _uniqueStorage().updateValue(at: 4, to: newValue, oneofPresence: (0, 6)) }
   }
 
   nonisolated enum OneOf_Foo: Swift.Equatable, Swift.Sendable {
@@ -1226,7 +1226,7 @@ nonisolated extension Proto3Unittest_ForeignEnum {
 }
 
 nonisolated extension Proto3Unittest_TestAllTypes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0p\0\05\0\0\0\0\0\u{7}\0\0\u{10}\0\0\u{17}\0\0\0\0\0\u{8}\0\0\u{4}\0\0\u{2}\0\0\u{1}\0\0\0\0\u{1c}\0\0\u{7}\0\0\0\u{5}\u{2}\0\0\0\0@\0\0\u{8}\0\0\0\u{3}\u{3}\0\0\0\0 \0\0\u{9}\0\0\0\u{d}\u{4}\0\0\0\0H\0\0\u{a}\0\0\0\u{4}\u{5}\0\0\0\0$\0\0\u{b}\0\0\0\u{11}\u{6}\0\0\0\0P\0\0\u{c}\0\0\0\u{12}\u{7}\0\0\0\0(\0\0\u{d}\0\0\0\u{7}\u{8}\0\0\0\0X\0\0\u{e}\0\0\0\u{6}\u{9}\0\0\0\0,\0\0\u{f}\0\0\0\u{f}\u{a}\0\0\0\0`\0\0\u{10}\0\0\0\u{10}\u{b}\0\0\0\00\0\0\u{11}\0\0\0\u{2}\u{c}\0\0\0\0h\0\0\u{12}\0\0\0\u{1}\u{d}\0\0\0\0\u{18}\0\0\u{13}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{14}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{15}\0\0\0\u{c}\u{12}\0\0\0\0\0\00\0\0\u{3}\0\u{b}\u{13}\0\0\0\0\u{1}\00\u{1}\0\u{4}\0\u{b}\u{14}\0\0\0\0\u{2}\00\u{2}\0\u{5}\0\u{b}\u{15}\0\0\0\04\0\0\u{16}\0\u{1}\0\u{e}\u{16}\0\0\0\08\0\0\u{17}\0\u{2}\0\u{e}\u{18}\0\0\0\0\u{1}\0@\u{18}\0\0\0\u{9}\u{19}\0\0\0\0\u{2}\0@\u{19}\0\0\0\u{9}\u{1a}\0\0\0\0\u{3}\00\u{3}\0\u{6}\0\u{b}\u{1b}\0\0\0\0\u{4}\00\u{4}\0\u{3}\0\u{b}\u{1c}\0\0\0\0\u{5}\00\u{5}\0\u{3}\0\u{b}\u{1f}\0\0\0\u{a}\0\0\u{10}\u{1a}\0\0\0\u{5} \0\0\0\u{a}\u{1}\0\u{10}\u{1b}\0\0\0\u{3}!\0\0\0\u{a}\u{2}\0\u{10}\u{1c}\0\0\0\u{d}\"\0\0\0\u{a}\u{3}\0\u{10}\u{1d}\0\0\0\u{4}#\0\0\0\u{a}\u{4}\0\u{10}\u{1e}\0\0\0\u{11}$\0\0\0\u{a}\u{5}\0\u{10}\u{1f}\0\0\0\u{12}%\0\0\0\u{a}\u{6}\0\u{10} \0\0\0\u{7}&\0\0\0\u{a}\u{7}\0\u{10}!\0\0\0\u{6}'\0\0\0\u{a}\u{8}\0\u{10}\"\0\0\0\u{f}(\0\0\0\u{a}\u{9}\0\u{10}#\0\0\0\u{10})\0\0\0\u{a}\u{a}\0\u{10}$\0\0\0\u{2}*\0\0\0\u{a}\u{b}\0\u{10}%\0\0\0\u{1}+\0\0\0\u{a}\u{c}\0\u{10}&\0\0\0\u{8},\0\0\0\u{2}\u{d}\0\u{10}'\0\0\0\u{9}-\0\0\0\u{2}\u{e}\0\u{10}(\0\0\0\u{c}0\0\0\0\u{2}\u{f}\0\u{10})\0\u{3}\0\u{b}1\0\0\0\u{2}\u{10}\0\u{10}*\0\u{4}\0\u{b}2\0\0\0\u{2}\u{11}\0\u{10}+\0\u{5}\0\u{b}3\0\0\0\u{a}\u{12}\0\u{10},\0\u{1}\0\u{e}4\0\0\0\u{a}\u{13}\0\u{10}-\0\u{2}\0\u{e}6\0\0\0\u{2}\u{14}\0\u{10}.\0\0\0\u{9}7\0\0\0\u{2}\u{15}\0\u{10}/\0\0\0\u{9}9\0\0\0\u{2}\u{16}\0\u{10}0\0\u{3}\0\u{b}o\0\0\0\0<\0\0w\u{7f}\0\0\u{d}p\0\0\0\0\u{6}\00w\u{7f}\u{3}\0\u{b}q\0\0\0\0\u{3}\0@w\u{7f}\0\0\u{9}r\0\0\0\0\u{1}\0Pw\u{7f}\0\0\u{c}s\0\0\0\0\u{7}\00\u{6}\0\u{5}\0\u{b}\u{1c}\0proto3_unittest.TestAllTypes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0h\0\05\0\0\0\0\0\u{7}\0\0\u{10}\0\0\u{17}\0\0\0\0\0\u{8}\0\0\u{4}\0\0\u{2}\0\0\u{1}\0\0\0\0\u{10}\0\0\u{7}\0\0\0\u{5}\u{2}\0\0\0\08\0\0\u{8}\0\0\0\u{3}\u{3}\0\0\0\0\u{14}\0\0\u{9}\0\0\0\u{d}\u{4}\0\0\0\0@\0\0\u{a}\0\0\0\u{4}\u{5}\0\0\0\0\u{18}\0\0\u{b}\0\0\0\u{11}\u{6}\0\0\0\0H\0\0\u{c}\0\0\0\u{12}\u{7}\0\0\0\0\u{1c}\0\0\u{d}\0\0\0\u{7}\u{8}\0\0\0\0P\0\0\u{e}\0\0\0\u{6}\u{9}\0\0\0\0 \0\0\u{f}\0\0\0\u{f}\u{a}\0\0\0\0X\0\0\u{10}\0\0\0\u{10}\u{b}\0\0\0\0$\0\0\u{11}\0\0\0\u{2}\u{c}\0\0\0\0`\0\0\u{12}\0\0\0\u{1}\u{d}\0\0\0\0\u{c}\0\0\u{13}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{14}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{15}\0\0\0\u{c}\u{12}\0\0\0\0\0\00\0\0\u{3}\0\u{b}\u{13}\0\0\0\0\u{1}\00\u{1}\0\u{4}\0\u{b}\u{14}\0\0\0\0\u{2}\00\u{2}\0\u{5}\0\u{b}\u{15}\0\0\0\0(\0\0\u{16}\0\u{1}\0\u{e}\u{16}\0\0\0\0,\0\0\u{17}\0\u{2}\0\u{e}\u{18}\0\0\0\0\u{1}\0@\u{18}\0\0\0\u{9}\u{19}\0\0\0\0\u{2}\0@\u{19}\0\0\0\u{9}\u{1a}\0\0\0\0\u{3}\00\u{3}\0\u{6}\0\u{b}\u{1b}\0\0\0\0\u{4}\00\u{4}\0\u{3}\0\u{b}\u{1c}\0\0\0\0\u{5}\00\u{5}\0\u{3}\0\u{b}\u{1f}\0\0\0\u{a}\0\0\u{10}\u{1a}\0\0\0\u{5} \0\0\0\u{a}\u{1}\0\u{10}\u{1b}\0\0\0\u{3}!\0\0\0\u{a}\u{2}\0\u{10}\u{1c}\0\0\0\u{d}\"\0\0\0\u{a}\u{3}\0\u{10}\u{1d}\0\0\0\u{4}#\0\0\0\u{a}\u{4}\0\u{10}\u{1e}\0\0\0\u{11}$\0\0\0\u{a}\u{5}\0\u{10}\u{1f}\0\0\0\u{12}%\0\0\0\u{a}\u{6}\0\u{10} \0\0\0\u{7}&\0\0\0\u{a}\u{7}\0\u{10}!\0\0\0\u{6}'\0\0\0\u{a}\u{8}\0\u{10}\"\0\0\0\u{f}(\0\0\0\u{a}\u{9}\0\u{10}#\0\0\0\u{10})\0\0\0\u{a}\u{a}\0\u{10}$\0\0\0\u{2}*\0\0\0\u{a}\u{b}\0\u{10}%\0\0\0\u{1}+\0\0\0\u{a}\u{c}\0\u{10}&\0\0\0\u{8},\0\0\0\u{2}\u{d}\0\u{10}'\0\0\0\u{9}-\0\0\0\u{2}\u{e}\0\u{10}(\0\0\0\u{c}0\0\0\0\u{2}\u{f}\0\u{10})\0\u{3}\0\u{b}1\0\0\0\u{2}\u{10}\0\u{10}*\0\u{4}\0\u{b}2\0\0\0\u{2}\u{11}\0\u{10}+\0\u{5}\0\u{b}3\0\0\0\u{a}\u{12}\0\u{10},\0\u{1}\0\u{e}4\0\0\0\u{a}\u{13}\0\u{10}-\0\u{2}\0\u{e}6\0\0\0\u{2}\u{14}\0\u{10}.\0\0\0\u{9}7\0\0\0\u{2}\u{15}\0\u{10}/\0\0\0\u{9}9\0\0\0\u{2}\u{16}\0\u{10}0\0\u{3}\0\u{b}o\0\0\0\00\0\0w\u{7f}\0\0\u{d}p\0\0\0\0\u{6}\00w\u{7f}\u{3}\0\u{b}q\0\0\0\0\u{3}\0@w\u{7f}\0\0\u{9}r\0\0\0\0\u{1}\0Pw\u{7f}\0\0\u{c}s\0\0\0\0\u{7}\00\u{6}\0\u{5}\0\u{b}\u{1c}\0proto3_unittest.TestAllTypes"
   private static let _protobuf_reflectionData: Swift.StaticString = "h\u{18}\0\00b$2\u{1e}\u{f}3I`}\u{1}$:v\u{e}Y-\u{1f}./6x\0 -q\0{\u{10}\u{c}~e\u{b}r$`\u{e}nleCW\u{1e}PZW@1frBz\t x+S\u{e}7w?SF\u{8}x\u{6}\u{c}s\u{1b}\\\u{1f}fb,}SLPTXPuPK\u{6}pi\\=\u{1a}\u{1a},)*gO*\u{1a}gdu!-\u{1}\u{13}wCN|`\u{1b}<v\u{f}OJN\u{17}\u{11}Z\u{1a}me>\u{8}Et/$\u{18}\u{10}\u{1d}+\0\u{b}]J\u{1f}|\u{12}\u{4}V\"4\u{e}f$[ HS5\twD`W]\u{c}uoTg5m\u{6}QRV't8mHlrz\u{1a}2&+\u{1f}U:'KU~9SAsk-<XO\u{17}\u{7}<\u{7};z\u{19}[\u{1c}C\u{4}\u{16}:\u{1}\n\u{14}\u{1b}r|OhU\u{13}o=Oh3Y\u{7f}|(EUyG\r;/%\u{1c}eI+6?\u{1f}S\u{6}\u{5}Lf#\u{19}IjpJ2`l\u{6}\u{1}gag\u{e}\u{10}=3!|O%w,\u{13}n@+5J~=pm#\u{1b}P\u{f}$C`JFL.O(\u{6}'7ud\tAa '\u{1d}<P\t@\u{1c}bu] \u{18}\u{10}I*\"iP:R28`s\u{19}\tlTN&x\u{1e}hp}HX\u{4}e\u{c}gG\u{1b}9v#\u{7}\u{4}\\\nQa\u{3}\u{15}\u{3}3V->\u{1c}#<.[Oz\\Jv\u{c}U;\0\u{4}kEPdoi^\u{13}5\u{19}8\u{2}r\u{18}NQ6.\u{12}:dc|\\!\u{7}44:wUF.\ra~dkK\n,2.G\u{7f}%9Ck\u{18}6OKw\u{19}sTGydoO\u{11}\u{1}\\<V>uTJ\u{1d}[Jhf9\"\u{7f}FH%\0kSP\u{19}\n>\u{8}x;)XpF\u{11}\0\u{16}_V:>U%1}\u{7}\nH\u{1a}jW\u{12}J[\r\t\u{1}ro\u{7f}\u{1d}Fw\u{1b}\u{1f}\u{1e})\"[^\nI'1\t\u{3}|WVGm\u{13}]T`\u{16}h\tu\u{14}Q\"/7<nB)2\u{1f}W&$m|>\u{1f}'E`s +O\u{7f}iwSEHi\u{1}\t\u{12}0\u{17}\u{7}\u{2}1\u{15}-\u{e}>o\t0 =y')9\n\u{b}|X\u{14}\n\u{1d}Wgj6r`2_C\u{12}l\\Pcm4Z|BH\\plI\u{1e}/\0\u{1d}\u{4}jt:_#\u{15}.#Eo7c`|\u{11}4\u{e}3C8$+\u{4}\u{17}mF:\u{1d}\u{4}GT\u{1a}RB-/l9W\u{1}{nQ\u{7f}\u{13}\u{b})\u{15}\u{15}C&\u{17}|O\u{11}\"Vw[\u{1f}A\u{1b}\u{5}r\u{1a}w:\u{1a}\u{6}k\u{17}n\u{1f})L\u{1b}Dm\u{5}RU\u{1e}#;\u{15}.,QjT\u{19}+07F0\u{11}4\u{16}o\u{1f}\u{1}\u{18}?1Z9fh\u{17}u^\u{1a}Ql\u{e}y\u{7f}k:G~-\u{4}| 78OMD8/$yk!v\u{16}h3\u{1c}!$S6Fqq3\u{11}Rix&\u{7f}\u{7}w\u{f}2\u{10}-R:-PJo\u{16}mIg\t\0.i;\u{11}Zy~E|!tkC\u{13}j|M4B\u{3}]\u{19}\u{7}K\rLFyy2&yv$'\u{17}.\u{13}\u{5}s\u{c}5\u{1e}6,7\u{1b}\u{5}\u{1e}^MOJF#sR\u{3}[\u{4}\u{f}[M^vF\u{7}h\0}|k+F\u{18}A\0(\u{e}%'i@m _]_K\u{13}$jD\u{6}\u{c}4UZ!\u{8}\th8uv`\u{1c} 'J>\u{7f}Eq\u{17}sP2[AV\u{f}uU\u{f}9)N6_']!\u{1c}\u{1f}\u{14}}Hg[X\u{7f}sT\u{5}\0uz]&}iMLT\u{12}E/\u{1}I\u{11}<\u{18}zG\0iz#\u{18}iU.\u{14}PW[/g\n\r\u{19}[x\u{4}\u{b}\u{8}`]l(\nhA(;dqj\r\u{7f}a(gN9\u{15}S\u{5}%!RI95Ggw]RU\u{f}\u{1a}|\u{f}:/|0\u{f}iT\u{6}T\tRO0\u{1f}[c\u{8}be',nSTF5/\u{f})4\u{10}O\u{1a}R\u{10}0!\u{f}h\u{10}xg/cL\u{1f}d_Bq#\u{16}=\u{3}(\u{12}\0+1E-^ensFo2E7]\u{1c}\u{12}\u{e}H;z\u{11}bp\u{14}\u{e}\u{1f}CE4\u{7f}\u{4}9\u{2}( sQ];NHd\u{18}ojXKitv;}\u{1}BJ\u{8}r6U\r\u{1}_\u{2}\n\u{11}/}l+\u{13}@_m?$)K\u{1}45V%(v\"8cv\u{5}\\\u{1c}o\u{8}OFj9I\u{11}wL\u{19}8-I\u{e}\u{16}ni5d!h6f4xrc\u{e}Om$w9\u{2}B\u{13}{W9-QF|X\"iJ\u{17}`e\rz/\u{14}Sg\u{c}\u{1a}_\u{19}{\0\u{1b}z\u{10}bg\u{13}\u{1e}@20he\0\0*p\u{16}(@`m'\u{7f}<.\u{3}\u{1a}4\\cjr7\u{6}\\\u{1a}o\u{14}\u{17}r5[K\u{16}pD\u{1c}\u{2}\u{b}\u{1b}\u{1}\u{17}\u{1d}x\u{17}kg9}XT[i;yt#{\u{17}\u{18}ud!2q\u{13}\u{7f}M0(IXLj'\u{b}5Uq\u{11}{N\u{11}#y\u{14}xS\"0VY\u{e}E>X%\u{e}V\u{1}-c\u{10}T-\u{17}OvA+i\u{7f}JgZ</m\0\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -1346,7 +1346,7 @@ nonisolated extension Proto3Unittest_TestMessageWithDummy: SwiftProtobuf.Generat
 }
 
 nonisolated extension Proto3Unittest_TestOneof2: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{6}\0\0\0\0\u{8}\0\0{\u{7f}\u{1}\0\u{e}\u{1a}\0proto3_unittest.TestOneof2"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{6}\0\0\0\0\u{4}\0\0\u{7f}\u{7f}\u{1}\0\u{e}\u{1a}\0proto3_unittest.TestOneof2"
   private static let _protobuf_reflectionData: Swift.StaticString = "<\0\0\0@~K#:MI2%2A\r\u{16}!\tr1\u{14}5q!\u{14}[fo\u{7}/\u{16}4Xg&m4]\u{e}9l&\u{2}`6\u{1e}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

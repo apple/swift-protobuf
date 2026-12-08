@@ -354,7 +354,7 @@ nonisolated struct SwiftProtoTesting_OneofWellKnownTypes: @unchecked Swift.Senda
 
   var oneofField: SwiftProtoTesting_OneofWellKnownTypes.OneOf_OneofField? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 1: return .anyField(anyField)
@@ -380,7 +380,7 @@ nonisolated struct SwiftProtoTesting_OneofWellKnownTypes: @unchecked Swift.Senda
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .anyField(let value)?: self.anyField = value
       case .apiField(let value)?: self.apiField = value
       case .durationField(let value)?: self.durationField = value
@@ -404,93 +404,93 @@ nonisolated struct SwiftProtoTesting_OneofWellKnownTypes: @unchecked Swift.Senda
   }
 
   var anyField: SwiftProtobuf.Google_Protobuf_Any {
-    get { return _storage.messageValue(atIndex: 0, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 1)) }
+    get { return _storage.messageValue(atIndex: 0, oneofPresence: (0, 1)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 1)) }
   }
 
   var apiField: SwiftProtobuf.Google_Protobuf_Api {
-    get { return _storage.messageValue(atIndex: 1, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 2)) }
+    get { return _storage.messageValue(atIndex: 1, oneofPresence: (0, 2)) }
+    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 2)) }
   }
 
   var durationField: SwiftProtobuf.Google_Protobuf_Duration {
-    get { return _storage.messageValue(atIndex: 2, oneofPresence: (4, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 3)) }
+    get { return _storage.messageValue(atIndex: 2, oneofPresence: (0, 3)) }
+    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 3)) }
   }
 
   var emptyField: SwiftProtobuf.Google_Protobuf_Empty {
-    get { return _storage.messageValue(atIndex: 3, oneofPresence: (4, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, oneofPresence: (4, 4)) }
+    get { return _storage.messageValue(atIndex: 3, oneofPresence: (0, 4)) }
+    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, oneofPresence: (0, 4)) }
   }
 
   var fieldMaskField: SwiftProtobuf.Google_Protobuf_FieldMask {
-    get { return _storage.messageValue(atIndex: 4, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, oneofPresence: (4, 5)) }
+    get { return _storage.messageValue(atIndex: 4, oneofPresence: (0, 5)) }
+    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, oneofPresence: (0, 5)) }
   }
 
   var sourceContextField: SwiftProtobuf.Google_Protobuf_SourceContext {
-    get { return _storage.messageValue(atIndex: 5, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, oneofPresence: (4, 6)) }
+    get { return _storage.messageValue(atIndex: 5, oneofPresence: (0, 6)) }
+    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, oneofPresence: (0, 6)) }
   }
 
   var structField: SwiftProtobuf.Google_Protobuf_Struct {
-    get { return _storage.messageValue(atIndex: 6, oneofPresence: (4, 7)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, oneofPresence: (4, 7)) }
+    get { return _storage.messageValue(atIndex: 6, oneofPresence: (0, 7)) }
+    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, oneofPresence: (0, 7)) }
   }
 
   var timestampField: SwiftProtobuf.Google_Protobuf_Timestamp {
-    get { return _storage.messageValue(atIndex: 7, oneofPresence: (4, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, oneofPresence: (4, 8)) }
+    get { return _storage.messageValue(atIndex: 7, oneofPresence: (0, 8)) }
+    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, oneofPresence: (0, 8)) }
   }
 
   var typeField: SwiftProtobuf.Google_Protobuf_Type {
-    get { return _storage.messageValue(atIndex: 8, oneofPresence: (4, 9)) }
-    set { _uniqueStorage().updateValue(atIndex: 8, to: newValue, oneofPresence: (4, 9)) }
+    get { return _storage.messageValue(atIndex: 8, oneofPresence: (0, 9)) }
+    set { _uniqueStorage().updateValue(atIndex: 8, to: newValue, oneofPresence: (0, 9)) }
   }
 
   var doubleField: SwiftProtobuf.Google_Protobuf_DoubleValue {
-    get { return _storage.messageValue(atIndex: 9, oneofPresence: (4, 10)) }
-    set { _uniqueStorage().updateValue(atIndex: 9, to: newValue, oneofPresence: (4, 10)) }
+    get { return _storage.messageValue(atIndex: 9, oneofPresence: (0, 10)) }
+    set { _uniqueStorage().updateValue(atIndex: 9, to: newValue, oneofPresence: (0, 10)) }
   }
 
   var floatField: SwiftProtobuf.Google_Protobuf_FloatValue {
-    get { return _storage.messageValue(atIndex: 10, oneofPresence: (4, 11)) }
-    set { _uniqueStorage().updateValue(atIndex: 10, to: newValue, oneofPresence: (4, 11)) }
+    get { return _storage.messageValue(atIndex: 10, oneofPresence: (0, 11)) }
+    set { _uniqueStorage().updateValue(atIndex: 10, to: newValue, oneofPresence: (0, 11)) }
   }
 
   var int64Field: SwiftProtobuf.Google_Protobuf_Int64Value {
-    get { return _storage.messageValue(atIndex: 11, oneofPresence: (4, 12)) }
-    set { _uniqueStorage().updateValue(atIndex: 11, to: newValue, oneofPresence: (4, 12)) }
+    get { return _storage.messageValue(atIndex: 11, oneofPresence: (0, 12)) }
+    set { _uniqueStorage().updateValue(atIndex: 11, to: newValue, oneofPresence: (0, 12)) }
   }
 
   var uint64Field: SwiftProtobuf.Google_Protobuf_UInt64Value {
-    get { return _storage.messageValue(atIndex: 12, oneofPresence: (4, 13)) }
-    set { _uniqueStorage().updateValue(atIndex: 12, to: newValue, oneofPresence: (4, 13)) }
+    get { return _storage.messageValue(atIndex: 12, oneofPresence: (0, 13)) }
+    set { _uniqueStorage().updateValue(atIndex: 12, to: newValue, oneofPresence: (0, 13)) }
   }
 
   var int32Field: SwiftProtobuf.Google_Protobuf_Int32Value {
-    get { return _storage.messageValue(atIndex: 13, oneofPresence: (4, 14)) }
-    set { _uniqueStorage().updateValue(atIndex: 13, to: newValue, oneofPresence: (4, 14)) }
+    get { return _storage.messageValue(atIndex: 13, oneofPresence: (0, 14)) }
+    set { _uniqueStorage().updateValue(atIndex: 13, to: newValue, oneofPresence: (0, 14)) }
   }
 
   var uint32Field: SwiftProtobuf.Google_Protobuf_UInt32Value {
-    get { return _storage.messageValue(atIndex: 14, oneofPresence: (4, 15)) }
-    set { _uniqueStorage().updateValue(atIndex: 14, to: newValue, oneofPresence: (4, 15)) }
+    get { return _storage.messageValue(atIndex: 14, oneofPresence: (0, 15)) }
+    set { _uniqueStorage().updateValue(atIndex: 14, to: newValue, oneofPresence: (0, 15)) }
   }
 
   var boolField: SwiftProtobuf.Google_Protobuf_BoolValue {
-    get { return _storage.messageValue(atIndex: 15, oneofPresence: (4, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 15, to: newValue, oneofPresence: (4, 16)) }
+    get { return _storage.messageValue(atIndex: 15, oneofPresence: (0, 16)) }
+    set { _uniqueStorage().updateValue(atIndex: 15, to: newValue, oneofPresence: (0, 16)) }
   }
 
   var stringField: SwiftProtobuf.Google_Protobuf_StringValue {
-    get { return _storage.messageValue(atIndex: 16, oneofPresence: (4, 17)) }
-    set { _uniqueStorage().updateValue(atIndex: 16, to: newValue, oneofPresence: (4, 17)) }
+    get { return _storage.messageValue(atIndex: 16, oneofPresence: (0, 17)) }
+    set { _uniqueStorage().updateValue(atIndex: 16, to: newValue, oneofPresence: (0, 17)) }
   }
 
   var bytesField: SwiftProtobuf.Google_Protobuf_BytesValue {
-    get { return _storage.messageValue(atIndex: 17, oneofPresence: (4, 18)) }
-    set { _uniqueStorage().updateValue(atIndex: 17, to: newValue, oneofPresence: (4, 18)) }
+    get { return _storage.messageValue(atIndex: 17, oneofPresence: (0, 18)) }
+    set { _uniqueStorage().updateValue(atIndex: 17, to: newValue, oneofPresence: (0, 18)) }
   }
 
   nonisolated enum OneOf_OneofField: Swift.Equatable, Swift.Sendable {
@@ -704,7 +704,7 @@ nonisolated extension SwiftProtoTesting_RepeatedWellKnownTypes: SwiftProtobuf.Ge
 }
 
 nonisolated extension SwiftProtoTesting_OneofWellKnownTypes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0L\0\0\u{12}\0\0\0\0\0\0\0\0\u{13}\0\0\0\0\0\0\0\0\u{12}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00{\u{7f}\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00{\u{7f}\u{2}\0\u{b}\u{3}\0\0\0\0\u{2}\00{\u{7f}\u{3}\0\u{b}\u{4}\0\0\0\0\u{3}\00{\u{7f}\u{4}\0\u{b}\u{5}\0\0\0\0\u{4}\00{\u{7f}\u{5}\0\u{b}\u{6}\0\0\0\0\u{5}\00{\u{7f}\u{6}\0\u{b}\u{7}\0\0\0\0\u{6}\00{\u{7f}\u{7}\0\u{b}\u{8}\0\0\0\0\u{7}\00{\u{7f}\u{8}\0\u{b}\u{9}\0\0\0\0\u{8}\00{\u{7f}\u{9}\0\u{b}\u{a}\0\0\0\0\u{9}\00{\u{7f}\u{a}\0\u{b}\u{b}\0\0\0\0\u{a}\00{\u{7f}\u{b}\0\u{b}\u{c}\0\0\0\0\u{b}\00{\u{7f}\u{c}\0\u{b}\u{d}\0\0\0\0\u{c}\00{\u{7f}\u{d}\0\u{b}\u{e}\0\0\0\0\u{d}\00{\u{7f}\u{e}\0\u{b}\u{f}\0\0\0\0\u{e}\00{\u{7f}\u{f}\0\u{b}\u{10}\0\0\0\0\u{f}\00{\u{7f}\u{10}\0\u{b}\u{11}\0\0\0\0\u{10}\00{\u{7f}\u{11}\0\u{b}\u{12}\0\0\0\0\u{11}\00{\u{7f}\u{12}\0\u{b}'\0swift_proto_testing.OneofWellKnownTypes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0\u{12}\0\0\0\0\0\0\0\0\u{13}\0\0\0\0\0\0\0\0\u{12}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\u{7f}\u{7f}\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{7f}\u{7f}\u{2}\0\u{b}\u{3}\0\0\0\0\u{2}\00\u{7f}\u{7f}\u{3}\0\u{b}\u{4}\0\0\0\0\u{3}\00\u{7f}\u{7f}\u{4}\0\u{b}\u{5}\0\0\0\0\u{4}\00\u{7f}\u{7f}\u{5}\0\u{b}\u{6}\0\0\0\0\u{5}\00\u{7f}\u{7f}\u{6}\0\u{b}\u{7}\0\0\0\0\u{6}\00\u{7f}\u{7f}\u{7}\0\u{b}\u{8}\0\0\0\0\u{7}\00\u{7f}\u{7f}\u{8}\0\u{b}\u{9}\0\0\0\0\u{8}\00\u{7f}\u{7f}\u{9}\0\u{b}\u{a}\0\0\0\0\u{9}\00\u{7f}\u{7f}\u{a}\0\u{b}\u{b}\0\0\0\0\u{a}\00\u{7f}\u{7f}\u{b}\0\u{b}\u{c}\0\0\0\0\u{b}\00\u{7f}\u{7f}\u{c}\0\u{b}\u{d}\0\0\0\0\u{c}\00\u{7f}\u{7f}\u{d}\0\u{b}\u{e}\0\0\0\0\u{d}\00\u{7f}\u{7f}\u{e}\0\u{b}\u{f}\0\0\0\0\u{e}\00\u{7f}\u{7f}\u{f}\0\u{b}\u{10}\0\0\0\0\u{f}\00\u{7f}\u{7f}\u{10}\0\u{b}\u{11}\0\0\0\0\u{10}\00\u{7f}\u{7f}\u{11}\0\u{b}\u{12}\0\0\0\0\u{11}\00\u{7f}\u{7f}\u{12}\0\u{b}'\0swift_proto_testing.OneofWellKnownTypes"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{4}\u{7}\0\0 \u{7f}\u{6}2\u{2}\u{16}'\\Y.CG\u{10}&hh+~B\u{3}8\n\"\u{3}W#~V3\t\u{1d}_C\u{14}\0=h\u{14}j\0\u{c}\u{16}a\u{1e}\u{4}NnVx- ($\u{e}\n\u{16}I'~C\u{1b}\u{1}^T\u{7f}G\u{b}\u{15}u:9C9)\u{11},\u{1c}\u{c}v2\u{4}$o\u{17}*LKm~U\u{12},lp\\F\u{8}.fX.,\u{c}\u{12}du\u{1a}^a]\u{4}o\u{15}2ic\u{1a}c'S^-2Sn~r:kG\u{19}p\u{6}lnr\0#M\tko\n\u{16}#q47\u{17}k)?\u{3}\n& fpe\u{e}\"iN#\u{2}UdQ\u{14}zw4@.6\u{12}\u{1}A|_==DK_/3nz?~UY\u{17}3\tl\u{6}ac\\\u{b}\u{12}!_Q\u{1b}d.\\Z'\"\u{5}\u{3}\u{11}Yf^T\u{7}0\u{6}\u{c}O@7LD\u{18}\u{17}vx\u{7f}r*jzJ|^\u{8}\u{1d}\u{11}\u{6}csaT^cmoxb;kuq&3\u{1a}\u{1f}\u{19}.>;7 ;N,5\u{1f}iEfrO\u{6})MF\u{17}n:?s9 ac+ \u{c}4zw\u{6}}W\u{6}-3\u{1}62fQ;:53bC|^:}s`\u{18}\u{10}s41\u{7}\u{10}\t'(;2'1Xq8X\0\u{15}\u{16}.6Rr\0~\u{7}a!\r\u{b}dC.|}b\rX\"fe@(\u{18}<6t\u{b}Z)=bS~{\u{c}9ND*K\u{13}k\\\u{8}C<,\u{14}\u{e}\u{b}lW{,{[^6\u{7}\u{1f}iR\rR\u{2}*;Od&;\u{12}2\u{1d}x/@2Hxo-A\u{4}$\u{18}I-\u{13}R\"o\u{1f}%\n\0\u{13}V\u{1}4M\u{1}fH]o6\u{19}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

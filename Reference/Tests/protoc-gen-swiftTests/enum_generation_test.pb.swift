@@ -90,7 +90,7 @@ nonisolated struct EnumGenerationTestMessage: @unchecked Swift.Sendable {
 
   var payload: EnumGenerationTestMessage.OneOf_Payload? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 2: return .text(text)
@@ -100,7 +100,7 @@ nonisolated struct EnumGenerationTestMessage: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .text(let value)?: self.text = value
       case .data(let value)?: self.data = value
       }
@@ -108,13 +108,13 @@ nonisolated struct EnumGenerationTestMessage: @unchecked Swift.Sendable {
   }
 
   var text: String {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 2)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 2)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 2)) }
   }
 
   var data: Data {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 3)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 3)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 3)) }
   }
 
   nonisolated enum OneOf_Payload: Swift.Equatable, Swift.Sendable {
@@ -141,7 +141,7 @@ nonisolated extension OpenEnum {
 }
 
 nonisolated extension EnumGenerationTestMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}\u{3}\0\0\0\0\0\0P{\u{7f}\0\0\u{c}\u{19}\0EnumGenerationTestMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0@\u{7f}\u{7f}\0\0\u{9}\u{3}\0\0\0\0\0\0P\u{7f}\u{7f}\0\0\u{c}\u{19}\0EnumGenerationTestMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "<\0\0\0@^O'=Jl1\u{1f}\u{11}\r1h\u{18}(\u{b}|\"\u{1e}\u{17}$[9;Pxa|VKQ/wO7\u{10}\u{13}\u{f}\u{3}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

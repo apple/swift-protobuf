@@ -365,7 +365,7 @@ nonisolated struct Proto3_TestOneof: @unchecked Swift.Sendable {
   ///      same time in the input.
   var oneofValue: Proto3_TestOneof.OneOf_OneofValue? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 1: return .oneofInt32Value(oneofInt32Value)
@@ -379,7 +379,7 @@ nonisolated struct Proto3_TestOneof: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .oneofInt32Value(let value)?: self.oneofInt32Value = value
       case .oneofStringValue(let value)?: self.oneofStringValue = value
       case .oneofBytesValue(let value)?: self.oneofBytesValue = value
@@ -391,33 +391,33 @@ nonisolated struct Proto3_TestOneof: @unchecked Swift.Sendable {
   }
 
   var oneofInt32Value: Int32 {
-    get { return _storage.value(at: 28, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, oneofPresence: (4, 1)) }
+    get { return _storage.value(at: 4, oneofPresence: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 4, to: newValue, oneofPresence: (0, 1)) }
   }
 
   var oneofStringValue: String {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 2)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 2)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 2)) }
   }
 
   var oneofBytesValue: Data {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 3)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 3)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 3)) }
   }
 
   var oneofEnumValue: Proto3_EnumType {
-    get { return _storage.value(at: 32, default: .foo, oneofPresence: (4, 4)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, oneofPresence: (4, 4)) }
+    get { return _storage.value(at: 8, default: .foo, oneofPresence: (0, 4)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, oneofPresence: (0, 4)) }
   }
 
   var oneofMessageValue: Proto3_MessageType {
-    get { return _storage.messageValue(atIndex: 0, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 5)) }
+    get { return _storage.messageValue(atIndex: 0, oneofPresence: (0, 5)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 5)) }
   }
 
   var oneofNullValue: SwiftProtobuf.Google_Protobuf_NullValue {
-    get { return _storage.value(at: 36, default: .nullValue, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(at: 36, to: newValue, oneofPresence: (4, 6)) }
+    get { return _storage.value(at: 12, default: .nullValue, oneofPresence: (0, 6)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, oneofPresence: (0, 6)) }
   }
 
   /// In JSON format oneof fields behave mostly the same as optional
@@ -1770,7 +1770,7 @@ nonisolated extension Proto3_TestMessage: SwiftProtobuf.GeneratedMessage {
 }
 
 nonisolated extension Proto3_TestOneof: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{6}\0\0\0\0\0\0\0\0\u{7}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0\0\0\u{1c}\0\0{\u{7f}\0\0\u{5}\u{2}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}\u{3}\0\0\0\0\0\0P{\u{7f}\0\0\u{c}\u{4}\0\0\0\0 \0\0{\u{7f}\u{1}\0\u{e}\u{5}\0\0\0\0\0\00{\u{7f}\u{3}\0\u{b}\u{6}\0\0\0\0$\0\0{\u{7f}\u{2}\0\u{e}\u{10}\0proto3.TestOneof"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{6}\0\0\0\0\0\0\0\0\u{7}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0\0\0\u{4}\0\0\u{7f}\u{7f}\0\0\u{5}\u{2}\0\0\0\0\0\0@\u{7f}\u{7f}\0\0\u{9}\u{3}\0\0\0\0\0\0P\u{7f}\u{7f}\0\0\u{c}\u{4}\0\0\0\0\u{8}\0\0\u{7f}\u{7f}\u{1}\0\u{e}\u{5}\0\0\0\0\0\00\u{7f}\u{7f}\u{3}\0\u{b}\u{6}\0\0\0\0\u{c}\0\0\u{7f}\u{7f}\u{2}\0\u{e}\u{10}\0proto3.TestOneof"
   private static let _protobuf_reflectionData: Swift.StaticString = "p\u{2}\0\00\u{6}\u{5}Z,Siu[,s\u{19}K\u{1a}\u{7}\u{7f}4l8A/8L\u{7f}\n\u{e}_^tx@zT@\u{2}B\u{e}Vr\u{19}C\u{17}d&)\u{8}F\u{14}C\u{16}C\u{1c}'Mb.\u{11})$\u{19}8 p\0\u{19}\u{1b}@?\u{5}I\u{13}y8\u{6}C#\u{e}Q\u{6}\u{4}~\\J,_\u{1b}aUdEQC^[.jrfL3!z\u{1c}XG?C\u{1c}X\tp|Z6!<z|\u{1b}4\u{e}\u{c}@\u{b}'w2d]dY\u{3}\u{1c}\u{1c}&Ps:|^Q\rn2\u{7}nPvfh}1q_7-T[K\u{6}n_~!E\u{7f}C>V[\u{5}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

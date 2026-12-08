@@ -263,8 +263,8 @@ nonisolated struct Conformance_ConformanceRequest: @unchecked Swift.Sendable {
 
   /// Which format should the testee serialize its message to?
   var requestedOutputFormat: Conformance_WireFormat {
-    get { _storage.value(at: 24, default: .unspecified, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: newValue != .unspecified, hasBit: (0, 2)) }
+    get { _storage.value(at: 12, default: .unspecified, hasBit: (0, 2)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: newValue != .unspecified, hasBit: (0, 2)) }
   }
 
   /// The full name for the test message to use; for the moment, either:
@@ -283,8 +283,8 @@ nonisolated struct Conformance_ConformanceRequest: @unchecked Swift.Sendable {
   /// specific support in testee programs. Refer to the definition of
   /// TestCategory for more information.
   var testCategory: Conformance_TestCategory {
-    get { _storage.value(at: 28, default: .unspecifiedTest, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: newValue != .unspecifiedTest, hasBit: (0, 8)) }
+    get { _storage.value(at: 16, default: .unspecifiedTest, hasBit: (0, 8)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: newValue != .unspecifiedTest, hasBit: (0, 8)) }
   }
 
   /// Specify details for how to encode jspb.
@@ -300,8 +300,8 @@ nonisolated struct Conformance_ConformanceRequest: @unchecked Swift.Sendable {
   /// This can be used in json and text format. If true, testee should print
   /// unknown fields instead of ignore. This feature is optional.
   var printUnknownFields: Bool {
-    get { _storage.value(at: 20, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: newValue != false, hasBit: (0, 16)) }
+    get { _storage.value(at: 8, hasBit: (0, 16)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: newValue != false, hasBit: (0, 16)) }
   }
 
   /// The payload (whether protobuf of JSON) is always for a
@@ -333,7 +333,7 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
 
   var result: Conformance_ConformanceResponse.OneOf_Result? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 1: return .parseError(parseError)
@@ -350,7 +350,7 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .parseError(let value)?: self.parseError = value
       case .serializeError(let value)?: self.serializeError = value
       case .timeoutError(let value)?: self.timeoutError = value
@@ -370,68 +370,68 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
   /// Setting this string does not necessarily mean the testee failed the
   /// test.  Some of the test cases are intentionally invalid input.
   var parseError: String {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 1)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 1)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 1)) }
   }
 
   /// If the input was successfully parsed but errors occurred when
   /// serializing it to the requested output format, set the error message in
   /// this field.
   var serializeError: String {
-    get { return _storage.value(atIndex: 4, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, oneofPresence: (4, 6)) }
+    get { return _storage.value(atIndex: 4, oneofPresence: (0, 6)) }
+    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, oneofPresence: (0, 6)) }
   }
 
   /// This should be set if the test program timed out.  The string should
   /// provide more information about what the child process was doing when it
   /// was killed.
   var timeoutError: String {
-    get { return _storage.value(atIndex: 7, oneofPresence: (4, 9)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, oneofPresence: (4, 9)) }
+    get { return _storage.value(atIndex: 7, oneofPresence: (0, 9)) }
+    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, oneofPresence: (0, 9)) }
   }
 
   /// This should be set if some other error occurred.  This will always
   /// indicate that the test failed.  The string can provide more information
   /// about the failure.
   var runtimeError: String {
-    get { return _storage.value(atIndex: 1, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 2)) }
+    get { return _storage.value(atIndex: 1, oneofPresence: (0, 2)) }
+    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 2)) }
   }
 
   /// If the input was successfully parsed and the requested output was
   /// protobuf, serialize it to protobuf and set it in this field.
   var protobufPayload: Data {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 3)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 3)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 3)) }
   }
 
   /// If the input was successfully parsed and the requested output was JSON,
   /// serialize to JSON and set it in this field.
   var jsonPayload: String {
-    get { return _storage.value(atIndex: 2, oneofPresence: (4, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 4)) }
+    get { return _storage.value(atIndex: 2, oneofPresence: (0, 4)) }
+    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 4)) }
   }
 
   /// For when the testee skipped the test, likely because a certain feature
   /// wasn't supported, like JSON input/output.
   var skipped: String {
-    get { return _storage.value(atIndex: 3, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, oneofPresence: (4, 5)) }
+    get { return _storage.value(atIndex: 3, oneofPresence: (0, 5)) }
+    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, oneofPresence: (0, 5)) }
   }
 
   /// If the input was successfully parsed and the requested output was JSPB,
   /// serialize to JSPB and set it in this field. JSPB is only used inside
   /// Google. Opensource testees can just skip it.
   var jspbPayload: String {
-    get { return _storage.value(atIndex: 5, oneofPresence: (4, 7)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, oneofPresence: (4, 7)) }
+    get { return _storage.value(atIndex: 5, oneofPresence: (0, 7)) }
+    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, oneofPresence: (0, 7)) }
   }
 
   /// If the input was successfully parsed and the requested output was
   /// TEXT_FORMAT, serialize to TEXT_FORMAT and set it in this field.
   var textPayload: String {
-    get { return _storage.value(atIndex: 6, oneofPresence: (4, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, oneofPresence: (4, 8)) }
+    get { return _storage.value(atIndex: 6, oneofPresence: (0, 8)) }
+    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, oneofPresence: (0, 8)) }
   }
 
   nonisolated enum OneOf_Result: Swift.Equatable, Swift.Sendable {
@@ -545,7 +545,7 @@ nonisolated extension Conformance_FailureSet: SwiftProtobuf.GeneratedMessage {
 }
 
 nonisolated extension Conformance_ConformanceRequest: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0 \0\0\u{9}\0\0\0\0\0\u{1}\0\0\u{a}\0\0\0\0\0\0\0\0\u{1}\0\0\u{4}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0P{\u{7f}\0\0\u{c}\u{2}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}\u{3}\0\0\0\0\u{18}\0\0\u{1}\0\u{1}\0\u{e}\u{4}\0\0\0\0\u{1}\0@\u{2}\0\0\0\u{9}\u{5}\0\0\0\0\u{1c}\0\0\u{3}\0\u{2}\0\u{e}\u{6}\0\0\0\0\0\00\0\0\u{3}\0\u{b}\u{7}\0\0\0\0\u{2}\0@{\u{7f}\0\0\u{9}\u{8}\0\0\0\0\u{3}\0@{\u{7f}\0\0\u{9}\u{9}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{8}\u{1e}\0conformance.ConformanceRequest"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{9}\0\0\0\0\0\u{1}\0\0\u{a}\0\0\0\0\0\0\0\0\u{1}\0\0\u{4}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0P{\u{7f}\0\0\u{c}\u{2}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}\u{3}\0\0\0\0\u{c}\0\0\u{1}\0\u{1}\0\u{e}\u{4}\0\0\0\0\u{1}\0@\u{2}\0\0\0\u{9}\u{5}\0\0\0\0\u{10}\0\0\u{3}\0\u{2}\0\u{e}\u{6}\0\0\0\0\0\00\0\0\u{3}\0\u{b}\u{7}\0\0\0\0\u{2}\0@{\u{7f}\0\0\u{9}\u{8}\0\0\0\0\u{3}\0@{\u{7f}\0\0\u{9}\u{9}\0\0\0\0\u{8}\0\0\u{4}\0\0\0\u{8}\u{1e}\0conformance.ConformanceRequest"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{4}\0\0\0\u{7f}L\u{2}`89s&\u{1}Zj\u{16}.j}\u{1a});I\u{4}p\u{6}T\u{1d}I\0\u{f}\na\u{12}\u{1a}\u{e}\u{11}xIrLttVOI^\u{1a}\rW[sw\u{1d}\u{e}X\nQZU\u{18}\u{17}s\u{16}YU|\u{19}'\u{10}ha~o\u{e}`yn`\u{1a},R\u{4}\u{4}Z(\u{1a}F>.nf=CK/e\u{1c}\u{b}3-;|~\tb\u{16}RYkI\u{16}\u{10}l1+\u{1b}._X\u{f}7*4'w\u{18}\n`[.\u{8}\u{12}W`D9&\u{1d};<\u{6}vm\u{1a}\u{15}DTiF\\)Vr>htk>QN,\u{6}\u{f}gAgWV-9\\\u{e}\u{11}E\u{1e}9g!5|hoMtM\u{4}\u{1c}2\u{1f}K\u{11}~<:V\u{1d}\u{1d}8F\"*`\u{6}5\n\u{7}^,<\u{5}xT2a[F0y8$_7ISpLbf\0U>}}Aj\u{14}aV4\0=.v\\Qm\u{c}k\u{7f}_x\u{13}\u{1}\u{7f}9^_\u{19}s[r_-IJqo??v3kqE\u{2}O0CmBx\u{e}W4\0t\u{15}9g\u{6}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -564,7 +564,7 @@ nonisolated extension Conformance_ConformanceRequest: SwiftProtobuf.GeneratedMes
 }
 
 nonisolated extension Conformance_ConformanceResponse: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{9}\0\0\0\0\0\0\0\0\u{a}\0\0\0\0\0\0\0\0\0\0\0\u{8}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0@{\u{7f}\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@{\u{7f}\0\0\u{9}\u{3}\0\0\0\0\0\0P{\u{7f}\0\0\u{c}\u{4}\0\0\0\0\u{2}\0@{\u{7f}\0\0\u{9}\u{5}\0\0\0\0\u{3}\0@{\u{7f}\0\0\u{9}\u{6}\0\0\0\0\u{4}\0@{\u{7f}\0\0\u{9}\u{7}\0\0\0\0\u{5}\0@{\u{7f}\0\0\u{9}\u{8}\0\0\0\0\u{6}\0@{\u{7f}\0\0\u{9}\u{9}\0\0\0\0\u{7}\0@{\u{7f}\0\0\u{9}\u{1f}\0conformance.ConformanceResponse"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0\u{9}\0\0\0\0\0\0\0\0\u{a}\0\0\0\0\0\0\0\0\0\0\0\u{8}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0@\u{7f}\u{7f}\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{7f}\u{7f}\0\0\u{9}\u{3}\0\0\0\0\0\0P\u{7f}\u{7f}\0\0\u{c}\u{4}\0\0\0\0\u{2}\0@\u{7f}\u{7f}\0\0\u{9}\u{5}\0\0\0\0\u{3}\0@\u{7f}\u{7f}\0\0\u{9}\u{6}\0\0\0\0\u{4}\0@\u{7f}\u{7f}\0\0\u{9}\u{7}\0\0\0\0\u{5}\0@\u{7f}\u{7f}\0\0\u{9}\u{8}\0\0\0\0\u{6}\0@\u{7f}\u{7f}\0\0\u{9}\u{9}\0\0\0\0\u{7}\0@\u{7f}\u{7f}\0\0\u{9}\u{1f}\0conformance.ConformanceResponse"
   private static let _protobuf_reflectionData: Swift.StaticString = "@\u{3}\0\00\u{7f}\u{1}Y\t[S\u{2}B\u{4}\u{13}X\u{2}7!\u{2}\u{1}t\u{2}^\u{4}\u{5}{{P>\u{b}w4\u{16}W\u{1c}\"'42~VyLibpw\u{1a}&O1h\u{1e}UK\u{1c}\tk\u{1e}Ae\n+\u{1c}D\0r,j%N\u{16}iMm\u{4}\u{e}\\/{8##z\u{17}\\_\u{1b}8&S[sY?y\u{17}\u{1}\u{1c}\u{13}\u{10}b\u{8}do\u{2};\u{2}TDUB[\u{14}$U\u{1d}<\u{12}\u{5}LJ\u{11}fO\u{1}\u{c}0(\u{b}u2w\u{18}>x+,]:\u{15}\u{7}B\u{5}P7\u{19}Q_CJ\u{5}\n;SBIP,Si*\u{18}\u{e}#<*\u{6}$\u{3}NL#}p\0Rxp\u{f}p\u{11}L]#a!\u{16}<'<Rs\u{14}&%=M\u{2}*3\u{11}}3%\u{2}MHV\u{5}d>m! G'.VF\u{18}\u{b}:YH!T\n\u{1b}p<\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

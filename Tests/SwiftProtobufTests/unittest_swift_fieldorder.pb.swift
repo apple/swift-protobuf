@@ -51,22 +51,22 @@ nonisolated struct SwiftProtoTesting_Order_TestFieldOrderings: @unchecked Swift.
   mutating func clearMyString() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 2)) }
 
   var myInt: Int64 {
-    get { _storage.value(at: 32, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    get { _storage.value(at: 24, default: 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 1)) }
   }
   /// Returns true if `myInt` has been explicitly set.
   var hasMyInt: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `myInt`. Subsequent reads from it will return its default value.
-  mutating func clearMyInt() { _uniqueStorage().clearValue(at: 32, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearMyInt() { _uniqueStorage().clearValue(at: 24, type: Int64.self, hasBit: (0, 1)) }
 
   var myFloat: Float {
-    get { _storage.value(at: 28, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    get { _storage.value(at: 16, default: 0, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4)) }
   }
   /// Returns true if `myFloat` has been explicitly set.
   var hasMyFloat: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `myFloat`. Subsequent reads from it will return its default value.
-  mutating func clearMyFloat() { _uniqueStorage().clearValue(at: 28, type: Float.self, hasBit: (0, 4)) }
+  mutating func clearMyFloat() { _uniqueStorage().clearValue(at: 16, type: Float.self, hasBit: (0, 4)) }
 
   var options: SwiftProtoTesting_Order_TestFieldOrderings.OneOf_Options? {
     get {
@@ -92,13 +92,13 @@ nonisolated struct SwiftProtoTesting_Order_TestFieldOrderings: @unchecked Swift.
   }
 
   var oneofInt64: Int64 {
-    get { return _storage.value(at: 40, oneofPresence: (4, 60)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, oneofPresence: (4, 60)) }
+    get { return _storage.value(at: 32, oneofPresence: (4, 60)) }
+    set { _uniqueStorage().updateValue(at: 32, to: newValue, oneofPresence: (4, 60)) }
   }
 
   var oneofBool: Bool {
-    get { return _storage.value(at: 20, oneofPresence: (4, 9)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, oneofPresence: (4, 9)) }
+    get { return _storage.value(at: 8, oneofPresence: (4, 9)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, oneofPresence: (4, 9)) }
   }
 
   var oneofString: String {
@@ -107,8 +107,8 @@ nonisolated struct SwiftProtoTesting_Order_TestFieldOrderings: @unchecked Swift.
   }
 
   var oneofInt32: Int32 {
-    get { return _storage.value(at: 24, oneofPresence: (4, 10)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, oneofPresence: (4, 10)) }
+    get { return _storage.value(at: 12, oneofPresence: (4, 10)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, oneofPresence: (4, 10)) }
   }
 
   var optionalNestedMessage: SwiftProtoTesting_Order_TestFieldOrderings.NestedMessage {
@@ -198,13 +198,13 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   }
 
   var a: Int32 {
-    get { return _storage.value(at: 36, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(at: 36, to: newValue, oneofPresence: (4, 1)) }
+    get { return _storage.value(at: 20, oneofPresence: (4, 1)) }
+    set { _uniqueStorage().updateValue(at: 20, to: newValue, oneofPresence: (4, 1)) }
   }
 
   var b: Int32 {
-    get { return _storage.value(at: 40, oneofPresence: (4, 26)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, oneofPresence: (4, 26)) }
+    get { return _storage.value(at: 24, oneofPresence: (4, 26)) }
+    set { _uniqueStorage().updateValue(at: 24, to: newValue, oneofPresence: (4, 26)) }
   }
 
   /// Gaps with a field in the middle of the range.
@@ -228,24 +228,24 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   }
 
   var a2: Int32 {
-    get { return _storage.value(at: 44, oneofPresence: (8, 101)) }
-    set { _uniqueStorage().updateValue(at: 44, to: newValue, oneofPresence: (8, 101)) }
+    get { return _storage.value(at: 28, oneofPresence: (8, 101)) }
+    set { _uniqueStorage().updateValue(at: 28, to: newValue, oneofPresence: (8, 101)) }
   }
 
   var b2: Int32 {
-    get { return _storage.value(at: 52, oneofPresence: (8, 126)) }
-    set { _uniqueStorage().updateValue(at: 52, to: newValue, oneofPresence: (8, 126)) }
+    get { return _storage.value(at: 36, oneofPresence: (8, 126)) }
+    set { _uniqueStorage().updateValue(at: 36, to: newValue, oneofPresence: (8, 126)) }
   }
 
   /// In the middle of previous oneof field ranges.
   var m: Int32 {
-    get { _storage.value(at: 48, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    get { _storage.value(at: 32, default: 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 1)) }
   }
   /// Returns true if `m` has been explicitly set.
   var hasM: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `m`. Subsequent reads from it will return its default value.
-  mutating func clearM() { _uniqueStorage().clearValue(at: 48, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearM() { _uniqueStorage().clearValue(at: 32, type: Int32.self, hasBit: (0, 1)) }
 
   /// Gaps with an extension range in the middle of the range.
   var oConflictExtensionsStart: SwiftProtoTesting_Order_OneofTraversalGeneration.OneOf_OConflictExtensionsStart? {
@@ -268,13 +268,13 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   }
 
   var a3: Int32 {
-    get { return _storage.value(at: 56, oneofPresence: (12, 201)) }
-    set { _uniqueStorage().updateValue(at: 56, to: newValue, oneofPresence: (12, 201)) }
+    get { return _storage.value(at: 40, oneofPresence: (12, 201)) }
+    set { _uniqueStorage().updateValue(at: 40, to: newValue, oneofPresence: (12, 201)) }
   }
 
   var b3: Int32 {
-    get { return _storage.value(at: 60, oneofPresence: (12, 226)) }
-    set { _uniqueStorage().updateValue(at: 60, to: newValue, oneofPresence: (12, 226)) }
+    get { return _storage.value(at: 44, oneofPresence: (12, 226)) }
+    set { _uniqueStorage().updateValue(at: 44, to: newValue, oneofPresence: (12, 226)) }
   }
 
   /// Gaps with an extension range in the middle of the range.
@@ -298,13 +298,13 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   }
 
   var a4: Int32 {
-    get { return _storage.value(at: 64, oneofPresence: (16, 301)) }
-    set { _uniqueStorage().updateValue(at: 64, to: newValue, oneofPresence: (16, 301)) }
+    get { return _storage.value(at: 48, oneofPresence: (16, 301)) }
+    set { _uniqueStorage().updateValue(at: 48, to: newValue, oneofPresence: (16, 301)) }
   }
 
   var b4: Int32 {
-    get { return _storage.value(at: 68, oneofPresence: (16, 326)) }
-    set { _uniqueStorage().updateValue(at: 68, to: newValue, oneofPresence: (16, 326)) }
+    get { return _storage.value(at: 52, oneofPresence: (16, 326)) }
+    set { _uniqueStorage().updateValue(at: 52, to: newValue, oneofPresence: (16, 326)) }
   }
 
   /// Gaps, not no issues, no start:end: on traverse().
@@ -403,7 +403,7 @@ nonisolated let SwiftProtoTesting_Order_Extensions_my_extension_int = SwiftProto
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_Order_TestFieldOrderings: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\00\0 \u{8}\0\0\0\0\0\u{4}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0 \0\0\0\0\0\0\u{3}\u{9}\0\0\0\0\u{14}\0\0{\u{7f}\0\0\u{8}\u{a}\0\0\0\0\u{18}\0\0{\u{7f}\0\0\u{5}\u{b}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}<\0\0\0\0(\0\0{\u{7f}\0\0\u{3}e\0\0\0\0\u{1c}\0\0\u{2}\0\0\0\u{2}\u{16}\u{1}\0\0\0\u{1}\0@{\u{7f}\0\0\u{9}H\u{1}\0\0\0\0\00\u{3}\0\u{1}\0\u{b},\0swift_proto_testing.order.TestFieldOrderings"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0 \u{8}\0\0\0\0\0\u{4}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\u{18}\0\0\0\0\0\0\u{3}\u{9}\0\0\0\0\u{8}\0\0{\u{7f}\0\0\u{8}\u{a}\0\0\0\0\u{c}\0\0{\u{7f}\0\0\u{5}\u{b}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}<\0\0\0\0 \0\0{\u{7f}\0\0\u{3}e\0\0\0\0\u{10}\0\0\u{2}\0\0\0\u{2}\u{16}\u{1}\0\0\0\u{1}\0@{\u{7f}\0\0\u{9}H\u{1}\0\0\0\0\00\u{3}\0\u{1}\0\u{b},\0swift_proto_testing.order.TestFieldOrderings"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{c}\u{3}\0\0 _Nr=[ky!Vj@4\u{19}Hs\t>\u{1f}8ujI-1\u{14}\nd,^[\u{b}QAQiA\u{1e}\u{c}s\u{8}U1\u{4}@9gNrKe\u{f}-_GTz\u{1e}wfYixc'J\u{14}x^v? ~:1\u{13}6_2\u{1c}\u{f}jw`\0-zHoF;? B.?+?9woGC\u{7f}\u{10}QN[/0v)EPXY\u{1d}x[JDQ\u{5}uC|t\u{7}3\u{1a}:,\u{7f}gWv\u{8}yD{\u{13}QiGUokx\nB\u{8}mRJD\u{c}dcsIQ9o\u{3}V#)\u{1b}x\u{2}\0s)@B\u{19}09S\u{2}@<3h^G$,SEhV\u{3}D`Ah=*9\t\u{6}R\u{10}X|vH5_\u{16}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -430,7 +430,7 @@ nonisolated extension SwiftProtoTesting_Order_TestFieldOrderings.NestedMessage: 
 }
 
 nonisolated extension SwiftProtoTesting_Order_OneofTraversalGeneration: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0H\0 \u{9}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0$\0\0{\u{7f}\0\0\u{5}\u{1a}\0\0\0\0(\0\0{\u{7f}\0\0\u{5}e\0\0\0\0,\0\0w\u{7f}\0\0\u{5}q\0\0\0\00\0\0\0\0\0\0\u{5}~\0\0\0\04\0\0w\u{7f}\0\0\u{5}I\u{1}\0\0\08\0\0s\u{7f}\0\0\u{5}b\u{1}\0\0\0<\0\0s\u{7f}\0\0\u{5}-\u{2}\0\0\0@\0\0o\u{7f}\0\0\u{5}F\u{2}\0\0\0D\0\0o\u{7f}\0\0\u{5}2\0swift_proto_testing.order.OneofTraversalGeneration"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\08\0 \u{9}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{14}\0\0{\u{7f}\0\0\u{5}\u{1a}\0\0\0\0\u{18}\0\0{\u{7f}\0\0\u{5}e\0\0\0\0\u{1c}\0\0w\u{7f}\0\0\u{5}q\0\0\0\0 \0\0\0\0\0\0\u{5}~\0\0\0\0$\0\0w\u{7f}\0\0\u{5}I\u{1}\0\0\0(\0\0s\u{7f}\0\0\u{5}b\u{1}\0\0\0,\0\0s\u{7f}\0\0\u{5}-\u{2}\0\0\00\0\0o\u{7f}\0\0\u{5}F\u{2}\0\0\04\0\0o\u{7f}\0\0\u{5}2\0swift_proto_testing.order.OneofTraversalGeneration"
   private static let _protobuf_reflectionData: Swift.StaticString = "8\u{1}\0\0 \u{1f}y>\u{15}\u{6}. \tF\u{2}\u{11}tt)%\t7[\"j\u{4}\0{ZsB^\u{1e}\u{8}\u{16}wdiD)\u{4}\u{13}'O&7\u{1b}E!B\u{1d}>,R\"k\u{17}{u?\u{15}\u{3}\u{8}>2\rCt\"~OyUa?i\u{c}\u{4}\u{1e}'sC0\u{e}J<5MU\u{1c}$!iTPE\u{5}`8Bhwkp^UCL8ps\u{6}#\u{1}\u{19}\u{1}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

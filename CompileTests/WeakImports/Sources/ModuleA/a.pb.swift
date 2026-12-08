@@ -48,13 +48,13 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
   public mutating func clearNestedB() { _uniqueStorage().clearMessageValue(atIndex: 0, fieldNumber: 2, hasBit: (0, 2)) }
 
   public var nestedEnum: ModuleB.Test_EnumB {
-    get { _storage.enumValue(at: 20, fieldNumber: 3, default: .unspecified, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateEnumValue(at: 20, fieldNumber: 3, to: newValue, hasBit: (0, 4)) }
+    get { _storage.enumValue(at: 12, fieldNumber: 3, default: .unspecified, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateEnumValue(at: 12, fieldNumber: 3, to: newValue, hasBit: (0, 4)) }
   }
   /// Returns true if `nestedEnum` has been explicitly set.
   public var hasNestedEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `nestedEnum`. Subsequent reads from it will return its default value.
-  public mutating func clearNestedEnum() { _uniqueStorage().clearEnumValue(at: 20, hasBit: (0, 4)) }
+  public mutating func clearNestedEnum() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 4)) }
 
   public var mapB: [String: ModuleB.Test_MessageB] {
     get { _storage.mapValue(atIndex: 0, fieldNumber: 4, hasBit: (0, 32)) }
@@ -96,8 +96,8 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
   }
 
   public var oneofEnumB: ModuleB.Test_EnumB {
-    get { return _storage.enumValue(at: 24, fieldNumber: 8, default: .unspecified, oneofPresence: (4, 8)) }
-    set { _uniqueStorage().updateEnumValue(at: 24, fieldNumber: 8, to: newValue, oneofPresence: (4, 8)) }
+    get { return _storage.enumValue(at: 16, fieldNumber: 8, default: .unspecified, oneofPresence: (4, 8)) }
+    set { _uniqueStorage().updateEnumValue(at: 16, fieldNumber: 8, to: newValue, oneofPresence: (4, 8)) }
   }
 
   /// Fields for ModuleC
@@ -111,13 +111,13 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
   public mutating func clearNestedC() { _uniqueStorage().clearMessageValue(atIndex: 2, fieldNumber: 10, hasBit: (0, 8)) }
 
   public var nestedEnumC: ModuleC.Test_EnumC {
-    get { _storage.enumValue(at: 28, fieldNumber: 11, default: .unspecified, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateEnumValue(at: 28, fieldNumber: 11, to: newValue, hasBit: (0, 16)) }
+    get { _storage.enumValue(at: 20, fieldNumber: 11, default: .unspecified, hasBit: (0, 16)) }
+    set { _uniqueStorage().updateEnumValue(at: 20, fieldNumber: 11, to: newValue, hasBit: (0, 16)) }
   }
   /// Returns true if `nestedEnumC` has been explicitly set.
   public var hasNestedEnumC: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `nestedEnumC`. Subsequent reads from it will return its default value.
-  public mutating func clearNestedEnumC() { _uniqueStorage().clearEnumValue(at: 28, hasBit: (0, 16)) }
+  public mutating func clearNestedEnumC() { _uniqueStorage().clearEnumValue(at: 20, hasBit: (0, 16)) }
 
   public var mapC: [String: ModuleC.Test_MessageC] {
     get { _storage.mapValue(atIndex: 1, fieldNumber: 12, hasBit: (1, 1)) }
@@ -159,8 +159,8 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
   }
 
   public var oneofEnumC: ModuleC.Test_EnumC {
-    get { return _storage.enumValue(at: 32, fieldNumber: 16, default: .unspecified, oneofPresence: (8, 16)) }
-    set { _uniqueStorage().updateEnumValue(at: 32, fieldNumber: 16, to: newValue, oneofPresence: (8, 16)) }
+    get { return _storage.enumValue(at: 24, fieldNumber: 16, default: .unspecified, oneofPresence: (8, 16)) }
+    set { _uniqueStorage().updateEnumValue(at: 24, fieldNumber: 16, to: newValue, oneofPresence: (8, 16)) }
   }
 
   public nonisolated enum OneOf_OneofB: Swift.Equatable, Swift.Sendable {

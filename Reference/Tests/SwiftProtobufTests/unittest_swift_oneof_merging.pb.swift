@@ -50,7 +50,7 @@ nonisolated struct SwiftProtoTesting_Merging_TestMessage: @unchecked Swift.Senda
 
   var oneofField: SwiftProtoTesting_Merging_TestMessage.OneOf_OneofField? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 111: return .oneofUint32(oneofUint32)
@@ -62,7 +62,7 @@ nonisolated struct SwiftProtoTesting_Merging_TestMessage: @unchecked Swift.Senda
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
       case .oneofUint32(let value)?: self.oneofUint32 = value
       case .oneofNestedMessage(let value)?: self.oneofNestedMessage = value
       case .oneofString(let value)?: self.oneofString = value
@@ -72,23 +72,23 @@ nonisolated struct SwiftProtoTesting_Merging_TestMessage: @unchecked Swift.Senda
   }
 
   var oneofUint32: UInt32 {
-    get { return _storage.value(at: 20, oneofPresence: (4, 111)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, oneofPresence: (4, 111)) }
+    get { return _storage.value(at: 4, oneofPresence: (0, 111)) }
+    set { _uniqueStorage().updateValue(at: 4, to: newValue, oneofPresence: (0, 111)) }
   }
 
   var oneofNestedMessage: SwiftProtoTesting_Merging_TestMessage.NestedMessage {
-    get { return _storage.messageValue(atIndex: 0, oneofPresence: (4, 112)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 112)) }
+    get { return _storage.messageValue(atIndex: 0, oneofPresence: (0, 112)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 112)) }
   }
 
   var oneofString: String {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 113)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 113)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 113)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 113)) }
   }
 
   var oneofBytes: Data {
-    get { return _storage.value(atIndex: 0, oneofPresence: (4, 114)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 114)) }
+    get { return _storage.value(atIndex: 0, oneofPresence: (0, 114)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 114)) }
   }
 
   nonisolated enum OneOf_OneofField: Swift.Equatable, Swift.Sendable {
@@ -207,7 +207,7 @@ nonisolated struct SwiftProtoTesting_Merging_TestParsingMerge: @unchecked Swift.
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_Merging_TestMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0o\0\0\0\0\u{14}\0\0{\u{7f}\0\0\u{d}p\0\0\0\0\0\00{\u{7f}\u{1}\0\u{b}q\0\0\0\0\0\0@{\u{7f}\0\0\u{9}r\0\0\0\0\0\0P{\u{7f}\0\0\u{c}'\0swift_proto_testing.merging.TestMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0o\0\0\0\0\u{4}\0\0\u{7f}\u{7f}\0\0\u{d}p\0\0\0\0\0\00\u{7f}\u{7f}\u{1}\0\u{b}q\0\0\0\0\0\0@\u{7f}\u{7f}\0\0\u{9}r\0\0\0\0\0\0P\u{7f}\u{7f}\0\0\u{c}'\0swift_proto_testing.merging.TestMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\u{1}\0\00?$\\a[\u{7}\u{f}kj#W\u{1a}eyA4\u{c}\u{7}AF?+{\u{6})\u{e}s{\u{1c}#9\u{1b}YJxls\u{1d}'F\t\u{1e}\rqNZk\u{1c}m\u{1f}k\u{11}/psG1\u{15}D45?ExTum\u{1c}/\u{1}TW5TkoUe\u{11}%\u{b}y'Ye\u{12}~\u{7}M;Ys\u{17}5\u{b}WkesW%v\u{7}3\u{12}'5H\u{13}w@\u{4}d\u{7}\u{17}Np\u{7f}\u{12}f\\\u{1f}9\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
