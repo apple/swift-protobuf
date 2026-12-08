@@ -814,6 +814,593 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         XCTAssertFalse(dst.hasOptionalInt32)
     }
 
+    // Deeply nested FieldMask paths through recursive message fields must run
+    // iteratively without stack overflow across validation, merge, and trim.
+    func testDeepRecursiveFieldMaskPaths() throws {
+        let depth = 50_000
+        let nestedPrefix = String(repeating: "child.", count: depth)
+        let validNestedPath = nestedPrefix + "payload.optional_int32"
+        let invalidNestedTail = nestedPrefix + "nonexistent"
+        let invalidNestedPastScalar = validNestedPath + ".extra"
+
+        XCTAssertTrue(SwiftProtoTesting_NestedTestAllTypes.isPathValid(validNestedPath))
+        XCTAssertFalse(SwiftProtoTesting_NestedTestAllTypes.isPathValid(invalidNestedTail))
+        XCTAssertFalse(SwiftProtoTesting_NestedTestAllTypes.isPathValid(invalidNestedPastScalar))
+
+        let validNestedMask = Google_Protobuf_FieldMask(protoPaths: [validNestedPath])
+        let invalidNestedMask = Google_Protobuf_FieldMask(protoPaths: [invalidNestedTail])
+        XCTAssertTrue(validNestedMask.isValid(for: SwiftProtoTesting_NestedTestAllTypes.self))
+        XCTAssertFalse(invalidNestedMask.isValid(for: SwiftProtoTesting_NestedTestAllTypes.self))
+
+        var addedMask = Google_Protobuf_FieldMask()
+        try addedMask.addPath(validNestedPath, of: SwiftProtoTesting_NestedTestAllTypes.self)
+        XCTAssertEqual(addedMask.paths, [validNestedPath])
+        XCTAssertThrowsError(
+            try addedMask.addPath(invalidNestedTail, of: SwiftProtoTesting_NestedTestAllTypes.self)
+        ) { error in
+            XCTAssertEqual(error as? FieldMaskError, .invalidPath)
+        }
+
+        // Empty source & destination: merge and trim do not recurse or allocate
+        // empty intermediate chains.
+        let emptyNestedSrc = SwiftProtoTesting_NestedTestAllTypes()
+        var emptyNestedDst = SwiftProtoTesting_NestedTestAllTypes()
+        try emptyNestedDst.merge(from: emptyNestedSrc, fieldMask: validNestedMask)
+        XCTAssertFalse(emptyNestedDst.hasChild)
+        try emptyNestedDst.merge(from: emptyNestedSrc, fieldMask: invalidNestedMask)
+        XCTAssertFalse(emptyNestedDst.hasChild)
+        XCTAssertFalse(emptyNestedDst.trim(keeping: validNestedMask))
+        XCTAssertFalse(emptyNestedDst.hasChild)
+
+        // Shallow destination with empty source preserves untouched shallow
+        // fields and stops once intermediate submessages are absent.
+        var shallowDst = SwiftProtoTesting_NestedTestAllTypes.with {
+            $0.child.payload.optionalInt32 = 99
+        }
+        try shallowDst.merge(from: emptyNestedSrc, fieldMask: validNestedMask)
+        XCTAssertEqual(shallowDst.child.payload.optionalInt32, 99)
+        XCTAssertFalse(shallowDst.child.hasChild)
+
+        // Trimming a shallow message with a deep mask strips non-matching
+        // sibling fields while preserving the present intermediate container.
+        XCTAssertTrue(shallowDst.trim(keeping: validNestedMask))
+        XCTAssertTrue(shallowDst.hasChild)
+        XCTAssertFalse(shallowDst.child.hasPayload)
+        XCTAssertFalse(shallowDst.child.hasChild)
+
+        // Shallow present empty source submessage materializes only up to the
+        // source depth for valid paths and stays absent for invalid tails.
+        let shallowEmptySrc = SwiftProtoTesting_NestedTestAllTypes.with {
+            $0.child = SwiftProtoTesting_NestedTestAllTypes()
+        }
+        var validTailDst = SwiftProtoTesting_NestedTestAllTypes()
+        try validTailDst.merge(from: shallowEmptySrc, fieldMask: validNestedMask)
+        XCTAssertTrue(validTailDst.hasChild)
+        XCTAssertFalse(validTailDst.child.hasChild)
+
+        var invalidTailDst = SwiftProtoTesting_NestedTestAllTypes()
+        try invalidTailDst.merge(from: shallowEmptySrc, fieldMask: invalidNestedMask)
+        XCTAssertFalse(invalidTailDst.hasChild)
+
+        // Self-recursive singular and oneof message paths.
+        let fuzzPath = String(repeating: "singular_message.", count: depth) + "singular_int32"
+        let fuzzOneofPath = String(repeating: "oneof_message.", count: depth) + "singular_int32"
+        XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid(fuzzPath))
+        XCTAssertTrue(SwiftProtoTesting_Fuzz_Message.isPathValid(fuzzOneofPath))
+        var fuzzDst = SwiftProtoTesting_Fuzz_Message()
+        try fuzzDst.merge(
+            from: SwiftProtoTesting_Fuzz_Message(),
+            fieldMask: .init(protoPaths: [fuzzPath, fuzzOneofPath])
+        )
+        XCTAssertFalse(fuzzDst.hasSingularMessage)
+        XCTAssertNil(fuzzDst.o)
+
+        // Mutually recursive proto3 message paths.
+        let proto3Path = String(repeating: "optional_nested_message.corecursive.", count: depth / 2) + "optional_int32"
+        let proto3Invalid = String(repeating: "optional_nested_message.corecursive.", count: depth / 2) + "nonexistent"
+        XCTAssertTrue(SwiftProtoTesting_Test3_TestAllTypesProto3.isPathValid(proto3Path))
+        XCTAssertFalse(SwiftProtoTesting_Test3_TestAllTypesProto3.isPathValid(proto3Invalid))
+        var proto3Dst = SwiftProtoTesting_Test3_TestAllTypesProto3()
+        try proto3Dst.merge(
+            from: SwiftProtoTesting_Test3_TestAllTypesProto3(),
+            fieldMask: .init(protoPaths: [proto3Path])
+        )
+        XCTAssertFalse(proto3Dst.hasOptionalNestedMessage)
+
+        // Populated multi-level recursive messages exercise iterative
+        // PathVisitor, zipper writeback, and leaf mergeMessage (including
+        // overlapping singular message extensions).
+        let populatedDepth = 150
+        var deepSrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularInt32 = 42
+            $0.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt32 = 7
+        }
+        var deepDst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularInt64 = 100
+            $0.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt64 = 9
+        }
+        for _ in 0..<populatedDepth {
+            let nextSrc = deepSrc
+            deepSrc = SwiftProtoTesting_Fuzz_Message.with { $0.singularMessage = nextSrc }
+            let nextDst = deepDst
+            deepDst = SwiftProtoTesting_Fuzz_Message.with { $0.singularMessage = nextDst }
+        }
+        let populatedLeafPath = String(repeating: "singular_message.", count: populatedDepth) + "singular_int32"
+        var subPathMerged = deepDst
+        try subPathMerged.merge(from: deepSrc, fieldMask: .init(protoPaths: [populatedLeafPath]))
+        var leafCursor = subPathMerged
+        for _ in 0..<populatedDepth {
+            leafCursor = leafCursor.singularMessage
+        }
+        XCTAssertEqual(leafCursor.singularInt32, 42)
+        XCTAssertEqual(leafCursor.singularInt64, 100)
+
+        var fullLeafMerged = deepDst
+        try fullLeafMerged.merge(from: deepSrc, fieldMask: .init(protoPaths: ["singular_message"]))
+        var fullCursor = fullLeafMerged
+        for _ in 0..<populatedDepth {
+            fullCursor = fullCursor.singularMessage
+        }
+        XCTAssertEqual(fullCursor.singularInt32, 42)
+        XCTAssertEqual(fullCursor.singularInt64, 100)
+        XCTAssertEqual(fullCursor.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt32, 7)
+        XCTAssertEqual(fullCursor.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt64, 9)
+    }
+
+    // Absent intermediate submessages in both source and destination are not
+    // materialized during merge or trim, and invalid sub-paths never create
+    // intermediate containers.
+    func testAbsentIntermediateSubmessagesNotMaterialized() throws {
+        var dst = SwiftProtoTesting_TestAllTypes()
+        try dst.merge(
+            from: SwiftProtoTesting_TestAllTypes(),
+            fieldMask: .init(protoPaths: "optional_nested_message.bb")
+        )
+        XCTAssertFalse(dst.hasOptionalNestedMessage)
+
+        // An absent oneof message intermediate must not overwrite an active
+        // unrelated oneof branch on destination.
+        var oneofDst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.o = .oneofInt32(77)
+        }
+        try oneofDst.merge(
+            from: SwiftProtoTesting_Fuzz_Message(),
+            fieldMask: .init(protoPaths: "oneof_message.singular_int32")
+        )
+        XCTAssertEqual(oneofDst.o, .oneofInt32(77))
+
+        // Present empty source intermediate materializes only for valid paths.
+        let presentEmptySrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = SwiftProtoTesting_Fuzz_Message()
+        }
+        var invalidSubDst = SwiftProtoTesting_Fuzz_Message()
+        try invalidSubDst.merge(
+            from: presentEmptySrc,
+            fieldMask: .init(protoPaths: "singular_message.nonexistent")
+        )
+        XCTAssertFalse(invalidSubDst.hasSingularMessage)
+
+        var validSubDst = SwiftProtoTesting_Fuzz_Message()
+        try validSubDst.merge(
+            from: presentEmptySrc,
+            fieldMask: .init(protoPaths: "singular_message.singular_int32")
+        )
+        XCTAssertTrue(validSubDst.hasSingularMessage)
+
+        // Invalid nested sub-path under a present Any does not materialize Any.
+        let presentAnySrc = SwiftProtoTesting_Test3_TestAllTypesProto3.with {
+            $0.optionalAny = Google_Protobuf_Any()
+        }
+        var invalidAnyDst = SwiftProtoTesting_Test3_TestAllTypesProto3()
+        try invalidAnyDst.merge(
+            from: presentAnySrc,
+            fieldMask: .init(protoPaths: "optional_any.type_url.extra")
+        )
+        XCTAssertFalse(invalidAnyDst.hasOptionalAny)
+
+        // Trimming an empty message creates no submessages and reports false
+        // (matching C++ FieldMaskUtilTest.TrimMessage).
+        var emptyMsg = SwiftProtoTesting_TestAllTypes()
+        XCTAssertFalse(
+            emptyMsg.trim(
+                keeping: .init(protoPaths: ["optional_int32", "optional_bytes", "optional_nested_message.bb"])
+            )
+        )
+        XCTAssertFalse(emptyMsg.hasOptionalInt32)
+        XCTAssertFalse(emptyMsg.hasOptionalBytes)
+        XCTAssertFalse(emptyMsg.hasOptionalNestedMessage)
+
+        // Trimming preserves an active oneof branch even when another oneof
+        // message branch's sub-path is also in the mask.
+        var oneofTrimMsg = SwiftProtoTesting_TestAllTypes.with {
+            $0.oneofUint32 = 11
+        }
+        XCTAssertFalse(
+            oneofTrimMsg.trim(
+                keeping: .init(protoPaths: ["oneof_uint32", "oneof_nested_message.bb"])
+            )
+        )
+        XCTAssertEqual(oneofTrimMsg.oneofUint32, 11)
+    }
+
+    func testIterativeMergeAndTrimEdgeCases() throws {
+        // 1. Interleaved multi-case oneof masks are order-independent.
+        let oneofMsgSrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.oneofMessage = .with {
+                $0.singularInt32 = 11
+                $0.singularInt64 = 22
+            }
+        }
+        let oneofGroupSrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.oneofGroup = .with { $0.groupField = 7 }
+        }
+        let maskOrderA = Google_Protobuf_FieldMask(protoPaths: [
+            "oneof_message.singular_int32",
+            "OneofGroup.group_field",
+            "oneof_message.singular_int64",
+        ])
+        let maskOrderB = Google_Protobuf_FieldMask(protoPaths: [
+            "OneofGroup.group_field",
+            "oneof_message.singular_int32",
+            "oneof_message.singular_int64",
+        ])
+        for mask in [maskOrderA, maskOrderB] {
+            var dstFromGroup = oneofGroupSrc
+            try dstFromGroup.merge(from: oneofMsgSrc, fieldMask: mask)
+            XCTAssertEqual(dstFromGroup.o, .oneofMessage(oneofMsgSrc.oneofMessage))
+
+            var dstFromMsg = oneofMsgSrc
+            try dstFromMsg.merge(from: oneofGroupSrc, fieldMask: mask)
+            XCTAssertEqual(dstFromMsg.o, .oneofGroup(oneofGroupSrc.oneofGroup))
+        }
+
+        // 2. Multiple overlapping regular, message/group/Any, nested, and
+        // MessageSet extensions on the same parent message.
+        let anyExt = MessageExtension<
+            OptionalMessageExtensionField<Google_Protobuf_Any>,
+            SwiftProtoTesting_Fuzz_Message
+        >(_protobuf_fieldNumber: 1999, fieldName: "any_ext")
+        let unknownBytes = Data([0xF8, 0x06, 0x01])  // field 111, varint 1
+
+        let extSrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = .with {
+                $0.singularMessage = .with { $0.singularInt32 = 20 }
+                $0.SwiftProtoTesting_Fuzz_repeatedInt32Ext = [3, 4]
+                $0.SwiftProtoTesting_Fuzz_singularMessageExt = .with {
+                    $0.singularInt32 = 200
+                    $0.SwiftProtoTesting_Fuzz_singularMessageExt = .with {
+                        $0.singularInt32 = 2000
+                    }
+                }
+                $0.SwiftProtoTesting_Fuzz_singularGroupExt = .with {
+                    $0.groupField = 33
+                }
+                $0.setExtensionValue(
+                    ext: anyExt,
+                    value: Google_Protobuf_Any.with {
+                        $0.typeURL = "type.googleapis.com/src"
+                    }
+                )
+                $0.singularMessageSet = .with {
+                    $0.SwiftProtoTesting_Fuzz_AMessageSetMessageExtension1_messageSetExtension = .with {
+                        $0.aString = "merged"
+                    }
+                    $0.SwiftProtoTesting_Fuzz_AMessageSetMessageExtension2_messageSetExtension =
+                        SwiftProtoTesting_Fuzz_AMessageSetMessageExtension2()
+                }
+            }
+        }
+        var extDst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = .with {
+                $0.singularMessage = .with { $0.singularInt64 = 10 }
+                $0.SwiftProtoTesting_Fuzz_repeatedInt32Ext = [1, 2]
+                $0.SwiftProtoTesting_Fuzz_singularMessageExt = .with {
+                    $0.singularInt64 = 100
+                    $0.SwiftProtoTesting_Fuzz_singularMessageExt = .with {
+                        $0.singularInt64 = 1000
+                    }
+                }
+                $0.SwiftProtoTesting_Fuzz_singularGroupExt = .with {
+                    $0.unknownFields.append(protobufData: unknownBytes)
+                }
+                $0.setExtensionValue(
+                    ext: anyExt,
+                    value: Google_Protobuf_Any.with {
+                        $0.typeURL = "type.googleapis.com/dst"
+                        $0.value = Data([1, 2])
+                    }
+                )
+                $0.singularMessageSet = .with {
+                    $0.SwiftProtoTesting_Fuzz_AMessageSetMessageExtension1_messageSetExtension = .with {
+                        $0.unknownFields.append(protobufData: unknownBytes)
+                    }
+                    $0.SwiftProtoTesting_Fuzz_AMessageSetMessageExtension2_messageSetExtension = .with {
+                        $0.anInt32 = 55
+                    }
+                }
+            }
+        }
+        try extDst.merge(from: extSrc, fieldMask: .init(protoPaths: "singular_message"))
+        let mergedExtParent = extDst.singularMessage
+        XCTAssertEqual(mergedExtParent.singularMessage.singularInt32, 20)
+        XCTAssertEqual(mergedExtParent.singularMessage.singularInt64, 10)
+        XCTAssertEqual(mergedExtParent.SwiftProtoTesting_Fuzz_repeatedInt32Ext, [1, 2, 3, 4])
+        XCTAssertEqual(mergedExtParent.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt32, 200)
+        XCTAssertEqual(mergedExtParent.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt64, 100)
+        XCTAssertEqual(
+            mergedExtParent.SwiftProtoTesting_Fuzz_singularMessageExt.SwiftProtoTesting_Fuzz_singularMessageExt
+                .singularInt32,
+            2000
+        )
+        XCTAssertEqual(
+            mergedExtParent.SwiftProtoTesting_Fuzz_singularMessageExt.SwiftProtoTesting_Fuzz_singularMessageExt
+                .singularInt64,
+            1000
+        )
+        XCTAssertEqual(mergedExtParent.SwiftProtoTesting_Fuzz_singularGroupExt.groupField, 33)
+        XCTAssertEqual(mergedExtParent.SwiftProtoTesting_Fuzz_singularGroupExt.unknownFields.data, unknownBytes)
+        let mergedAnyExt = mergedExtParent.getExtensionValue(ext: anyExt)
+        XCTAssertEqual(mergedAnyExt?.typeURL, "type.googleapis.com/src")
+        XCTAssertEqual(mergedAnyExt?.value, Data([1, 2]))
+        XCTAssertEqual(
+            mergedExtParent.singularMessageSet.SwiftProtoTesting_Fuzz_AMessageSetMessageExtension1_messageSetExtension
+                .aString,
+            "merged"
+        )
+        XCTAssertEqual(
+            mergedExtParent.singularMessageSet.SwiftProtoTesting_Fuzz_AMessageSetMessageExtension1_messageSetExtension
+                .unknownFields.data,
+            unknownBytes
+        )
+        XCTAssertEqual(
+            mergedExtParent.singularMessageSet.SwiftProtoTesting_Fuzz_AMessageSetMessageExtension2_messageSetExtension
+                .anInt32,
+            55
+        )
+
+        // 3. Mixed valid and invalid subtrees under a created ancestor, and
+        // clearing a deep leaf when dst is populated and src is empty.
+        let mixedSrc = SwiftProtoTesting_NestedTestAllTypes.with {
+            $0.child.child = SwiftProtoTesting_NestedTestAllTypes()
+        }
+        var mixedDst = SwiftProtoTesting_NestedTestAllTypes()
+        try mixedDst.merge(
+            from: mixedSrc,
+            fieldMask: .init(protoPaths: ["child.child.nonexistent", "child.payload.optional_int32"])
+        )
+        XCTAssertTrue(mixedDst.hasChild)
+        XCTAssertFalse(mixedDst.child.hasChild)
+        XCTAssertFalse(mixedDst.child.hasPayload)
+
+        var deepClearDst = SwiftProtoTesting_NestedTestAllTypes.with {
+            $0.child.child.payload.optionalInt32 = 99
+            $0.child.child.payload.optionalInt64 = 88
+        }
+        try deepClearDst.merge(
+            from: SwiftProtoTesting_NestedTestAllTypes(),
+            fieldMask: .init(protoPaths: ["child.child.payload.optional_int32"])
+        )
+        XCTAssertFalse(deepClearDst.child.child.payload.hasOptionalInt32)
+        XCTAssertEqual(deepClearDst.child.child.payload.optionalInt64, 88)
+
+        // 4. Root Google_Protobuf_Any.trim and absent vs. present-empty intermediate Any.
+        var rootAny = Google_Protobuf_Any.with {
+            $0.typeURL = "type.googleapis.com/foo"
+            $0.value = Data([1, 2, 3])
+        }
+        XCTAssertTrue(rootAny.trim(keeping: .init(protoPaths: ["type_url"])))
+        XCTAssertEqual(rootAny.typeURL, "type.googleapis.com/foo")
+        XCTAssertEqual(rootAny.value, Data())
+        XCTAssertFalse(rootAny.trim(keeping: .init(protoPaths: ["type_url"])))
+
+        var absentAnyDst = SwiftProtoTesting_Test3_TestAllTypesProto3()
+        try absentAnyDst.merge(
+            from: SwiftProtoTesting_Test3_TestAllTypesProto3(),
+            fieldMask: .init(protoPaths: "optional_any.type_url")
+        )
+        XCTAssertFalse(absentAnyDst.hasOptionalAny)
+
+        var presentEmptyAnyDst = SwiftProtoTesting_Test3_TestAllTypesProto3()
+        try presentEmptyAnyDst.merge(
+            from: SwiftProtoTesting_Test3_TestAllTypesProto3.with { $0.optionalAny = Google_Protobuf_Any() },
+            fieldMask: .init(protoPaths: "optional_any.type_url")
+        )
+        XCTAssertTrue(presentEmptyAnyDst.hasOptionalAny)
+
+        // 5. Self-merge with nested messages, repeated fields, extensions,
+        // unknown fields, and Google_Protobuf_Any.
+        var selfMsg = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = .with {
+                $0.singularInt32 = 5
+                $0.repeatedInt32 = [1, 2]
+                $0.SwiftProtoTesting_Fuzz_repeatedInt32Ext = [10]
+                $0.SwiftProtoTesting_Fuzz_singularMessageExt = .with {
+                    $0.singularInt32 = 7
+                    $0.repeatedInt32 = [20]
+                }
+                $0.unknownFields.append(protobufData: unknownBytes)
+            }
+        }
+        try selfMsg.merge(from: selfMsg, fieldMask: .init(protoPaths: ["singular_message"]))
+        XCTAssertEqual(selfMsg.singularMessage.singularInt32, 5)
+        XCTAssertEqual(selfMsg.singularMessage.repeatedInt32, [1, 2, 1, 2])
+        XCTAssertEqual(selfMsg.singularMessage.SwiftProtoTesting_Fuzz_repeatedInt32Ext, [10, 10])
+        XCTAssertEqual(selfMsg.singularMessage.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt32, 7)
+        XCTAssertEqual(selfMsg.singularMessage.SwiftProtoTesting_Fuzz_singularMessageExt.repeatedInt32, [20, 20])
+        XCTAssertEqual(selfMsg.singularMessage.unknownFields.data, unknownBytes + unknownBytes)
+
+        var selfAny = Google_Protobuf_Any.with {
+            $0.typeURL = "type.googleapis.com/self"
+            $0.value = Data([9, 8])
+        }
+        try selfAny.merge(from: selfAny, fieldMask: .init(protoPaths: ["type_url", "value"]))
+        XCTAssertEqual(selfAny.typeURL, "type.googleapis.com/self")
+        XCTAssertEqual(selfAny.value, Data([9, 8]))
+
+        // 6. Flat multi-field validation and large invalid fan-out under a valid prefix.
+        let flatMask = Google_Protobuf_FieldMask(protoPaths: [
+            "optional_int32", "optional_int64", "optional_uint32", "optional_string",
+            "optional_bytes", "optional_nested_message", "repeated_int32",
+        ])
+        XCTAssertTrue(flatMask.isValid(for: SwiftProtoTesting_TestAllTypes.self))
+        let invalidFanout = (0..<1_000).map { "child.nonexistent_\($0)" }
+        var fanoutDst = SwiftProtoTesting_NestedTestAllTypes()
+        try fanoutDst.merge(
+            from: SwiftProtoTesting_NestedTestAllTypes.with { $0.child = SwiftProtoTesting_NestedTestAllTypes() },
+            fieldMask: .init(protoPaths: invalidFanout)
+        )
+        XCTAssertFalse(fanoutDst.hasChild)
+
+        // 7. One-sided extensions (src-only and dst-only) and atomic typeMismatch rollback.
+        let oneSidedSrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = .with {
+                $0.SwiftProtoTesting_Fuzz_singularInt64Ext = 44
+                $0.SwiftProtoTesting_Fuzz_singularMessageExt = .with { $0.singularInt32 = 88 }
+            }
+        }
+        var oneSidedDst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = .with {
+                $0.SwiftProtoTesting_Fuzz_singularInt32Ext = 11
+            }
+        }
+        try oneSidedDst.merge(from: oneSidedSrc, fieldMask: .init(protoPaths: ["singular_message"]))
+        XCTAssertEqual(oneSidedDst.singularMessage.SwiftProtoTesting_Fuzz_singularInt32Ext, 11)
+        XCTAssertEqual(oneSidedDst.singularMessage.SwiftProtoTesting_Fuzz_singularInt64Ext, 44)
+        XCTAssertEqual(oneSidedDst.singularMessage.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt32, 88)
+
+        let intConflictExt = MessageExtension<
+            OptionalExtensionField<ProtobufInt32>,
+            SwiftProtoTesting_Fuzz_Message
+        >(_protobuf_fieldNumber: 1998, fieldName: "int_conflict_ext")
+        let stringConflictExt = MessageExtension<
+            OptionalExtensionField<ProtobufString>,
+            SwiftProtoTesting_Fuzz_Message
+        >(_protobuf_fieldNumber: 1998, fieldName: "string_conflict_ext")
+        let conflictSrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularInt32 = 2
+            $0.singularMessage = .with {
+                $0.setExtensionValue(ext: stringConflictExt, value: "mismatch")
+            }
+        }
+        var conflictDst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularInt32 = 1
+            $0.singularMessage = .with {
+                $0.setExtensionValue(ext: intConflictExt, value: 99)
+            }
+        }
+        let originalConflictDst = conflictDst
+        XCTAssertThrowsError(
+            try conflictDst.merge(
+                from: conflictSrc,
+                fieldMask: .init(protoPaths: ["singular_int32", "singular_message"])
+            )
+        ) { error in
+            XCTAssertEqual(error as? PathDecodingError, .typeMismatch)
+        }
+        XCTAssertEqual(conflictDst, originalConflictDst)
+
+        // 8. Multi-level createdAncestorCount >= 2 invalid vs. valid deep tail pruning.
+        let twoLevelEmptySrc = SwiftProtoTesting_NestedTestAllTypes.with {
+            $0.child.child = SwiftProtoTesting_NestedTestAllTypes()
+        }
+        var twoLevelInvalidDst = SwiftProtoTesting_NestedTestAllTypes()
+        try twoLevelInvalidDst.merge(
+            from: twoLevelEmptySrc,
+            fieldMask: .init(protoPaths: ["child.child.child.nonexistent"])
+        )
+        XCTAssertFalse(twoLevelInvalidDst.hasChild)
+
+        var twoLevelValidDst = SwiftProtoTesting_NestedTestAllTypes()
+        try twoLevelValidDst.merge(
+            from: twoLevelEmptySrc,
+            fieldMask: .init(protoPaths: ["child.child.child.payload.optional_int32"])
+        )
+        XCTAssertTrue(twoLevelValidDst.hasChild)
+        XCTAssertTrue(twoLevelValidDst.child.hasChild)
+        XCTAssertFalse(twoLevelValidDst.child.child.hasChild)
+
+        // 9. Exact UTF-8 field name matching: U+212A (KELVIN SIGN) must never
+        // collide with ASCII "K" in FieldMaskPathTree or PathStepKey caches.
+        XCTAssertTrue(KelvinFieldMaskTestMessage.isPathValid("K.K.foo"))
+        XCTAssertFalse(KelvinFieldMaskTestMessage.isPathValid("K.\u{212A}.foo"))
+        XCTAssertFalse(KelvinFieldMaskTestMessage.isPathValid("\u{212A}.foo"))
+
+        let kelvinAfterValid = Google_Protobuf_FieldMask(protoPaths: ["K.foo", "\u{212A}.foo"])
+        let kelvinBeforeValid = Google_Protobuf_FieldMask(protoPaths: ["\u{212A}.foo", "K.foo"])
+        XCTAssertFalse(kelvinAfterValid.isValid(for: KelvinFieldMaskTestMessage.self))
+        XCTAssertFalse(kelvinBeforeValid.isValid(for: KelvinFieldMaskTestMessage.self))
+
+        var kelvinTrim = KelvinFieldMaskTestMessage.with {
+            $0.k.foo = 1
+            $0.k.bar = 2
+        }
+        XCTAssertFalse(kelvinTrim.trim(keeping: kelvinAfterValid))
+        XCTAssertEqual(kelvinTrim.k.bar, 2)
+
+        let kelvinSrc = KelvinFieldMaskTestMessage.with {
+            $0.k.k.foo = 10
+            $0.k.k.bar = 20
+            $0.k.other = 30
+        }
+        // Invalid "K.\u{212A}" must not promote "K.K.foo" to a full "K.K" merge.
+        var noEscalationDst = KelvinFieldMaskTestMessage()
+        try noEscalationDst.merge(
+            from: kelvinSrc,
+            fieldMask: .init(protoPaths: ["K.K.foo", "K.\u{212A}"])
+        )
+        XCTAssertEqual(noEscalationDst.k.k.foo, 10)
+        XCTAssertEqual(noEscalationDst.k.k.bar, 0)
+
+        // Invalid "K.\u{212A}" before valid "K.K.foo" or "K.K" must not drop the valid path.
+        var noDropSubDst = KelvinFieldMaskTestMessage()
+        try noDropSubDst.merge(
+            from: kelvinSrc,
+            fieldMask: .init(protoPaths: ["K.\u{212A}", "K.K.foo"])
+        )
+        XCTAssertEqual(noDropSubDst.k.k.foo, 10)
+        XCTAssertEqual(noDropSubDst.k.k.bar, 0)
+
+        var noDropFullDst = KelvinFieldMaskTestMessage()
+        try noDropFullDst.merge(
+            from: kelvinSrc,
+            fieldMask: .init(protoPaths: ["K.\u{212A}", "K.K"])
+        )
+        XCTAssertEqual(noDropFullDst.k.k.foo, 10)
+        XCTAssertEqual(noDropFullDst.k.k.bar, 20)
+
+        // `.multiple` child dictionary must keep "K.\u{212A}" distinct from "K.K" / "K.K.foo"
+        // alongside sibling "K.other" (neither dropping "K.K" nor escalating "K.K.foo").
+        var multiKelvinDropDst = KelvinFieldMaskTestMessage()
+        try multiKelvinDropDst.merge(
+            from: kelvinSrc,
+            fieldMask: .init(protoPaths: ["K.\u{212A}", "K.other", "K.K"])
+        )
+        XCTAssertEqual(multiKelvinDropDst.k.other, 30)
+        XCTAssertEqual(multiKelvinDropDst.k.k.foo, 10)
+        XCTAssertEqual(multiKelvinDropDst.k.k.bar, 20)
+
+        var multiKelvinEscalateDst = KelvinFieldMaskTestMessage()
+        try multiKelvinEscalateDst.merge(
+            from: kelvinSrc,
+            fieldMask: .init(protoPaths: ["K.other", "K.K.foo", "K.\u{212A}"])
+        )
+        XCTAssertEqual(multiKelvinEscalateDst.k.other, 30)
+        XCTAssertEqual(multiKelvinEscalateDst.k.k.foo, 10)
+        XCTAssertEqual(multiKelvinEscalateDst.k.k.bar, 0)
+
+        // `hasAnyValidPath` must not materialize an ancestor when a deeper invalid
+        // U+212A segment follows a valid "K" segment that populated `validationCache`.
+        let kelvinEmptyChildSrc = KelvinFieldMaskTestMessage.with {
+            $0.k = KelvinFieldMaskTestMessage()
+        }
+        var kelvinAbsentDst = KelvinFieldMaskTestMessage()
+        try kelvinAbsentDst.merge(
+            from: kelvinEmptyChildSrc,
+            fieldMask: .init(protoPaths: ["K.K.K.\u{212A}.foo"])
+        )
+        XCTAssertFalse(kelvinAbsentDst.hasK)
+    }
+
     // Sub-path merges on Google_Protobuf_Any ("type_url" and "value", nested or
     // top-level) must keep AnyMessageStorage invariants intact and preserve
     // decoded binary depth budgets.
@@ -1422,6 +2009,90 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         XCTAssertFalse(message.hasOptionalForeignMessage)
     }
 
+    // Deep dotted paths in `intersect` and `subtract` must run in linear time
+    // and memory without quadratic prefix allocation, while preserving exact
+    // dot-segment coverage including malformed dotted paths.
+    func testIntersectAndSubtractDeepPaths() {
+        let deepPath = String(repeating: "child.", count: 50_000) + "payload.optional_int32"
+        let deepMask = Google_Protobuf_FieldMask(protoPaths: [deepPath])
+        let rootMask = Google_Protobuf_FieldMask(protoPaths: ["child"])
+        let otherMask = Google_Protobuf_FieldMask(protoPaths: ["payload"])
+
+        XCTAssertEqual(deepMask.intersect(deepMask).paths, [deepPath])
+        XCTAssertEqual(deepMask.intersect(rootMask).paths, [deepPath])
+        XCTAssertEqual(rootMask.intersect(deepMask).paths, [deepPath])
+        XCTAssertEqual(deepMask.intersect(otherMask).paths, [])
+
+        XCTAssertEqual(deepMask.subtract(rootMask).paths, [])
+        XCTAssertEqual(deepMask.subtract(deepMask).paths, [])
+        XCTAssertEqual(deepMask.subtract(otherMask).paths, [deepPath])
+        XCTAssertEqual(rootMask.subtract(deepMask).paths, ["child"])
+
+        // Malformed dotted paths preserve exact segment-prefix coverage.
+        let doubleDot = Google_Protobuf_FieldMask(protoPaths: ["a..b"])
+        let parentA = Google_Protobuf_FieldMask(protoPaths: ["a"])
+        let trailingDot = Google_Protobuf_FieldMask(protoPaths: ["a."])
+        XCTAssertEqual(doubleDot.intersect(parentA).paths, ["a..b"])
+        XCTAssertEqual(parentA.intersect(doubleDot).paths, ["a..b"])
+        XCTAssertEqual(doubleDot.intersect(trailingDot).paths, ["a..b"])
+        XCTAssertEqual(doubleDot.subtract(trailingDot).paths, [])
+
+        let emptyPathMask = Google_Protobuf_FieldMask(protoPaths: [""])
+        let leadingDot = Google_Protobuf_FieldMask(protoPaths: [".a"])
+        XCTAssertEqual(leadingDot.intersect(emptyPathMask).paths, [".a"])
+        XCTAssertEqual(leadingDot.subtract(emptyPathMask).paths, [])
+
+        // Parent/child insertion ordering in both receiver and argument.
+        let childThenParent = Google_Protobuf_FieldMask(protoPaths: ["a.b", "a"])
+        let parentThenChild = Google_Protobuf_FieldMask(protoPaths: ["a", "a.b"])
+        let childOnly = Google_Protobuf_FieldMask(protoPaths: ["a.b.c"])
+        XCTAssertEqual(childThenParent.intersect(childOnly).paths, ["a.b.c"])
+        XCTAssertEqual(parentThenChild.intersect(childOnly).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.intersect(childThenParent).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.intersect(parentThenChild).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.subtract(childThenParent).paths, [])
+        XCTAssertEqual(childOnly.subtract(parentThenChild).paths, [])
+
+        // Trailing-dot, dot-only, and empty-mask subtraction edge cases.
+        XCTAssertEqual(trailingDot.subtract(parentA).paths, [])
+        XCTAssertEqual(parentA.subtract(trailingDot).paths, ["a"])
+        XCTAssertEqual(trailingDot.intersect(parentA).paths, ["a."])
+        let singleDot = Google_Protobuf_FieldMask(protoPaths: ["."])
+        let twoDots = Google_Protobuf_FieldMask(protoPaths: [".."])
+        XCTAssertEqual(singleDot.intersect(emptyPathMask).paths, ["."])
+        XCTAssertEqual(twoDots.intersect(singleDot).paths, [".."])
+        XCTAssertEqual(twoDots.subtract(singleDot).paths, [])
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["a", "b", "a"]).subtract(Google_Protobuf_FieldMask()).paths,
+            ["a", "b"]
+        )
+
+        // Canonicalization, contains, and PathPrefixSet with shared deep prefixes,
+        // combining marks after `.`, and NFC/NFD canonical equivalence.
+        let deeperPath = deepPath + ".extra"
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: [deeperPath, deepPath]).canonical.paths,
+            [deepPath]
+        )
+        XCTAssertTrue(deepMask.contains(deeperPath))
+        XCTAssertFalse(parentA.contains("a.\u{0301}"))
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["a", "a.\u{0301}"]).canonical.paths,
+            ["a", "a.\u{0301}"]
+        )
+        let combiningDotMask = Google_Protobuf_FieldMask(protoPaths: ["a.\u{0301}"])
+        let combiningChildMask = Google_Protobuf_FieldMask(protoPaths: ["a.\u{0301}.b"])
+        XCTAssertEqual(combiningDotMask.intersect(parentA).paths, [])
+        XCTAssertEqual(combiningDotMask.subtract(parentA).paths, ["a.\u{0301}"])
+        XCTAssertEqual(combiningChildMask.intersect(combiningDotMask).paths, ["a.\u{0301}.b"])
+        XCTAssertEqual(combiningChildMask.subtract(combiningDotMask).paths, [])
+
+        let nfcParent = Google_Protobuf_FieldMask(protoPaths: ["\u{00E9}"])
+        let nfdChild = Google_Protobuf_FieldMask(protoPaths: ["e\u{0301}.b"])
+        XCTAssertEqual(nfdChild.intersect(nfcParent).paths, ["e\u{0301}.b"])
+        XCTAssertEqual(nfdChild.subtract(nfcParent).paths, [])
+    }
+
     // Checks whether all field types could be merged.
     func testMergeAllFields() throws {
         var m1 = SwiftProtoTesting_Fuzz_Message()
@@ -1825,6 +2496,117 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         // should do nothing with json path (do not clear field)
         try m1.merge(from: m2, fieldMask: .with({ $0.paths = ["singulargroup"] }))
         XCTAssertEqual(m1.singularGroup, m2.singularGroup)
+    }
+
+    private struct KelvinFieldMaskTestMessage: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase,
+        SwiftProtobuf._ProtoNameProviding, @unchecked Sendable
+    {
+        static let protoMessageName: String = "KelvinFieldMaskTestMessage"
+        static let _protobuf_nameMap = SwiftProtobuf._NameMap(
+            bytecode: "\0\u{1}K\0\u{1}foo\0\u{1}bar\0\u{1}other\0"
+        )
+
+        var unknownFields = SwiftProtobuf.UnknownStorage()
+
+        private final class _StorageClass {
+            var _k: KelvinFieldMaskTestMessage?
+            var _foo: Int32 = 0
+            var _bar: Int32 = 0
+            var _other: Int32 = 0
+
+            init() {}
+
+            init(copying source: _StorageClass) {
+                _k = source._k
+                _foo = source._foo
+                _bar = source._bar
+                _other = source._other
+            }
+        }
+
+        private var _storage = _StorageClass()
+
+        private mutating func _uniqueStorage() -> _StorageClass {
+            if !isKnownUniquelyReferenced(&_storage) {
+                _storage = _StorageClass(copying: _storage)
+            }
+            return _storage
+        }
+
+        var k: KelvinFieldMaskTestMessage {
+            get { _storage._k ?? KelvinFieldMaskTestMessage() }
+            set { _uniqueStorage()._k = newValue }
+        }
+        var hasK: Bool { _storage._k != nil }
+
+        var foo: Int32 {
+            get { _storage._foo }
+            set { _uniqueStorage()._foo = newValue }
+        }
+
+        var bar: Int32 {
+            get { _storage._bar }
+            set { _uniqueStorage()._bar = newValue }
+        }
+
+        var other: Int32 {
+            get { _storage._other }
+            set { _uniqueStorage()._other = newValue }
+        }
+
+        init() {}
+
+        mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+            _ = _uniqueStorage()
+            try withExtendedLifetime(_storage) { (_storage: _StorageClass) in
+                while let fieldNumber = try decoder.nextFieldNumber() {
+                    switch fieldNumber {
+                    case 1: try decoder.decodeSingularMessageField(value: &_storage._k)
+                    case 2: try decoder.decodeSingularInt32Field(value: &_storage._foo)
+                    case 3: try decoder.decodeSingularInt32Field(value: &_storage._bar)
+                    case 4: try decoder.decodeSingularInt32Field(value: &_storage._other)
+                    default: break
+                    }
+                }
+            }
+        }
+
+        func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+            try withExtendedLifetime(_storage) { (_storage: _StorageClass) in
+                if let v = _storage._k {
+                    try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+                }
+                if _storage._foo != 0 {
+                    try visitor.visitSingularInt32Field(value: _storage._foo, fieldNumber: 2)
+                }
+                if _storage._bar != 0 {
+                    try visitor.visitSingularInt32Field(value: _storage._bar, fieldNumber: 3)
+                }
+                if _storage._other != 0 {
+                    try visitor.visitSingularInt32Field(value: _storage._other, fieldNumber: 4)
+                }
+            }
+            try unknownFields.traverse(visitor: &visitor)
+        }
+
+        static func == (lhs: KelvinFieldMaskTestMessage, rhs: KelvinFieldMaskTestMessage) -> Bool {
+            if lhs._storage !== rhs._storage {
+                let storagesAreEqual: Bool = withExtendedLifetime((lhs._storage, rhs._storage)) {
+                    (_args: (_StorageClass, _StorageClass)) in
+                    let _storage = _args.0
+                    let rhs_storage = _args.1
+                    if _storage._k != rhs_storage._k { return false }
+                    if _storage._foo != rhs_storage._foo { return false }
+                    if _storage._bar != rhs_storage._bar { return false }
+                    if _storage._other != rhs_storage._other { return false }
+                    return true
+                }
+                if !storagesAreEqual {
+                    return false
+                }
+            }
+            return lhs.unknownFields == rhs.unknownFields
+        }
     }
 
     #endif
