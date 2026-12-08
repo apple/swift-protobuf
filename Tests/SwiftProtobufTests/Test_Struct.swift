@@ -344,6 +344,32 @@ final class Test_JSON_ListValue: XCTestCase, PBTestHelpers {
         XCTAssertNotEqual(a1literal.hashValue, a2decoded.hashValue)
         XCTAssertNotEqual(a1literal, a2decoded)
     }
+
+    func test_JSON_nullArrayElements() throws {
+        // `null` is not a valid `ListValue`, so it must be rejected as an array element rather than
+        // decoded as an empty list.
+        assertJSONArrayDecodeFails("[null]")
+        assertJSONArrayDecodeFails("[[1],null]")
+        assertJSONArrayDecodeSucceeds("[[1],[]]") { $0 == [[1], []] }
+        XCTAssertEqual(try Google_Protobuf_ListValue.array(fromJSONString: "null"), [])
+
+        for json in [#"{"repeatedListValue":[null]}"#, #"{"repeatedListValue":[[1],null]}"#] {
+            XCTAssertThrowsError(try SwiftProtoTesting_Test3_TestAllTypesProto3(jsonString: json), json)
+        }
+        let unset = try SwiftProtoTesting_Test3_TestAllTypesProto3(jsonString: #"{"repeatedListValue":null}"#)
+        XCTAssertEqual(unset.repeatedListValue, [])
+
+        // `null` inside a list is still a null `Value`.
+        assertJSONDecodeSucceeds("[null]") { $0.values == [nil] }
+        let nested = try SwiftProtoTesting_Test3_TestAllTypesProto3(jsonString: #"{"optionalValue":[null]}"#)
+        XCTAssertEqual(nested.optionalValue.listValue.values, [nil])
+
+        // A `ListValue` packed in an `Any` can still be `null`.
+        let any = try Google_Protobuf_Any(
+            jsonString: #"{"@type":"type.googleapis.com/google.protobuf.ListValue","value":null}"#
+        )
+        XCTAssertEqual(try Google_Protobuf_ListValue(unpackingAny: any), Google_Protobuf_ListValue())
+    }
 }
 
 final class Test_Value: XCTestCase, PBTestHelpers {
@@ -377,6 +403,14 @@ final class Test_JSON_Value: XCTestCase, PBTestHelpers {
         } catch {
             XCTFail("Encoding should have thrown .missingValue, but instead it threw: \(error)")
         }
+    }
+
+    func testValue_nullArrayElements() throws {
+        // `null` is a valid `Value`, so it is accepted as an array element.
+        assertJSONArrayDecodeSucceeds("[null]") { $0 == [nil] }
+        assertJSONArrayDecodeSucceeds("[1,null]") { $0 == [1, nil] }
+        let m = try SwiftProtoTesting_Test3_TestAllTypesProto3(jsonString: #"{"repeatedValue":[null,1]}"#)
+        XCTAssertEqual(m.repeatedValue, [nil, 1])
     }
 
     func testValue_null() throws {

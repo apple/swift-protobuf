@@ -507,6 +507,15 @@ extension MessageStorage {
     ///   - field: The ``MessageSchema.Field`` of the field being scanned.
     ///   - reader: The ``JSONReader`` from which to scan the value.
     private func scanRepeatedMessageField(_ field: MessageSchema.Field, from reader: inout JSONReader) throws {
+        // `null` is only a valid array element for types whose JSON form can itself be `null` (like
+        // `google.protobuf.Value`). Reject it before appending so other types (like `ListValue`, which
+        // treats `null` as empty) don't silently gain an empty element.
+        if reader.at(.identifier),
+            !CustomJSONWKTClassification(messageSchema: messageSchema(for: field)).hasNonEmptyNullRepresentation,
+            try reader.consumeNullIfPresent()
+        {
+            throw reader.parsingError(reason: "null is not allowed here")
+        }
         let submessageStorage = messageStorage(forNewlyAppendedElementOfRepeatedMessageField: field)
         try reader.withReaderForNextObject(expectedSchema: submessageStorage.schema) { subReader in
             try submessageStorage.merge(byParsingJSONFrom: &subReader)

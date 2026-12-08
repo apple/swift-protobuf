@@ -123,15 +123,23 @@ extension Message {
                 // TODO: It's a little awkward that we need to create a dummy instance to get the
                 // schema to pass into the reader. Revisit this if we look at a bigger refactor of
                 // the readers/writers or when we look at reflection.
+                let messageSchema = Self().messageSchema
+                // `null` is only a valid element for types whose JSON form can itself be `null` (like
+                // `google.protobuf.Value`).
+                let allowsNullElements = CustomJSONWKTClassification(messageSchema: messageSchema)
+                    .hasNonEmptyNullRepresentation
                 try body.withMemoryRebound(to: UInt8.self) { buffer in
                     var reader = try JSONReader(
                         buffer: buffer,
-                        messageSchema: Self().messageSchema,
+                        messageSchema: messageSchema,
                         options: options,
                         extensions: extensions
                     )
 
                     try reader.consumeArray { reader in
+                        if !allowsNullElements, try reader.consumeNullIfPresent() {
+                            throw reader.parsingError(reason: "null is not allowed here")
+                        }
                         let message = Self()
                         try reader.withReaderForNextObject(expectedSchema: message.messageSchema) { subReader in
                             try message.storageForRuntime.merge(byParsingJSONFrom: &subReader)
