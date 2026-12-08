@@ -1,0 +1,33 @@
+// Messages used by the binary size benchmarks in Benchmarks/BinarySize.
+//
+// Keep this schema small and stable: changing it changes every benchmark
+// result, which makes comparisons across revisions meaningless.
+
+syntax = "proto3";
+
+package size_benchmark;
+
+message SmallMessage {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_FIRST = 1;
+    KIND_SECOND = 2;
+  }
+
+  message Nested {
+    int32 id = 1;
+    string label = 2;
+  }
+
+  int32 id = 1;
+  int64 timestamp = 2;
+  bool enabled = 3;
+  double score = 4;
+  string name = 5;
+  bytes payload = 6;
+  Kind kind = 7;
+  Nested nested = 8;
+  repeated int32 values = 9;
+  map<string, int32> counts = 10;
+  optional string note = 11;
+}
