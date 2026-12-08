@@ -20,21 +20,17 @@
 /// key observation is that we still store maps as Swift `Dictionary`s in memory; the message
 /// representation is only used when encoding/decoding.
 ///
-/// To minimize unnecessary allocations, the encode/decode loop for a message creates an instance
-/// of this type to maintain a cache of `MessageStorage` objects that it uses as temporary
-/// workspace before/after transferring the key and value into/out of the dictionary. This allows
-/// map entry serialization to be implemented in essentially the same fashion as other types.
+/// The encode/decode loop for a message creates an instance of this type to get the
+/// `MessageStorage` objects that it uses as temporary workspace before/after transferring the key
+/// and value into/out of the dictionary. This allows map entry serialization to be implemented in
+/// essentially the same fashion as other types.
 struct MapEntryWorkingSpace {
     /// The schema of the message that contains the map field being encoded/decoded.
     private let ownerSchema: MessageSchema
 
-    /// The cache of `MessageStorage` objects used for the map entries in this message.
-    private var entryStorage: [Int: MessageStorage]
-
     /// Creates a new map entry working space for the message with the given schema.
     init(ownerSchema: MessageSchema) {
         self.ownerSchema = ownerSchema
-        self.entryStorage = [:]
     }
 
     /// Returns the `MessageStorage` used to encode/decode map entries with the given submessage/enum
