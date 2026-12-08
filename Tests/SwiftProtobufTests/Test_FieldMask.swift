@@ -1025,6 +1025,17 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         XCTAssertEqual(m3.canonical.paths, ["a.b", "c"])
         let m4 = Google_Protobuf_FieldMask(protoPaths: ["a.c", "a", "a.b"])
         XCTAssertEqual(m4.canonical.paths, ["a"])
+        XCTAssertEqual(Google_Protobuf_FieldMask().canonical.paths, [])
+        XCTAssertEqual(Google_Protobuf_FieldMask(protoPaths: ["a"]).canonical.paths, ["a"])
+
+        // Covered sub-paths must still be removed when a sibling containing characters
+        // that sort before `.` (such as `(` or `-`) sorts between the parent and child.
+        let m5 = Google_Protobuf_FieldMask(protoPaths: ["x.a", "x.a(b)", "x.a.c"])
+        XCTAssertEqual(m5.canonical.paths, ["x.a", "x.a(b)"])
+        XCTAssertEqual(m5.canonical, m5.intersect(m5))
+        let m6 = Google_Protobuf_FieldMask(protoPaths: ["a", "a-b", "a.c"])
+        XCTAssertEqual(m6.canonical.paths, ["a", "a-b"])
+        XCTAssertEqual(m6.canonical, m6.intersect(m6))
     }
 
     // Checks `addPath` func of fieldMask with:
@@ -1068,6 +1079,18 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         let m2 = try Google_Protobuf_FieldMask(fieldNumbers: [1, 2], of: SwiftProtoTesting_TestAny.self)
         XCTAssertEqual(m2.paths.sorted(), ["any_value", "int32_value"])
         XCTAssertThrowsError(try Google_Protobuf_FieldMask(fieldNumbers: [10], of: SwiftProtoTesting_TestAny.self))
+        var invalidNumbers = [0, -1, Int.min, Int.max]
+        if let maxUInt32 = Int(exactly: UInt32.max) {
+            invalidNumbers.append(maxUInt32)
+            invalidNumbers.append(maxUInt32 + 1)
+        }
+        for invalidNumber in invalidNumbers {
+            XCTAssertThrowsError(
+                try Google_Protobuf_FieldMask(fieldNumbers: [invalidNumber], of: SwiftProtoTesting_TestAny.self)
+            ) { error in
+                XCTAssertEqual(error as? FieldMaskError, .invalidFieldNumber)
+            }
+        }
     }
 
     // Checks that json names of paths should not be contained in mask field with allFieldsOf init.
@@ -1220,6 +1243,132 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         try message.merge(from: source, fieldMask: allowed)
         XCTAssertEqual(message.optionalInt32, 1)
         XCTAssertFalse(message.hasOptionalForeignMessage)
+    }
+
+    func testIntersectAndSubtractDeepPaths() {
+        let deepPath = String(repeating: "a.", count: 50_000) + "a"
+        let deepMask = Google_Protobuf_FieldMask(protoPaths: [deepPath])
+        let parentA = Google_Protobuf_FieldMask(protoPaths: ["a"])
+        let otherB = Google_Protobuf_FieldMask(protoPaths: ["b"])
+
+        XCTAssertEqual(deepMask.intersect(parentA).paths, [deepPath])
+        XCTAssertEqual(parentA.intersect(deepMask).paths, [deepPath])
+        XCTAssertEqual(deepMask.intersect(deepMask).paths, [deepPath])
+        XCTAssertEqual(deepMask.intersect(otherB).paths, [])
+        XCTAssertEqual(deepMask.subtract(parentA).paths, [])
+        XCTAssertEqual(deepMask.subtract(otherB).paths, [deepPath])
+
+        // Consecutive/empty dot-segment coverage matches `contains(_:)`.
+        let doubleDot = Google_Protobuf_FieldMask(protoPaths: ["a..b"])
+        let trailingDot = Google_Protobuf_FieldMask(protoPaths: ["a."])
+        XCTAssertEqual(doubleDot.intersect(parentA).paths, ["a..b"])
+        XCTAssertEqual(doubleDot.intersect(trailingDot).paths, ["a..b"])
+        XCTAssertEqual(doubleDot.subtract(trailingDot).paths, [])
+
+        let emptyPathMask = Google_Protobuf_FieldMask(protoPaths: [""])
+        let leadingDot = Google_Protobuf_FieldMask(protoPaths: [".a"])
+        XCTAssertEqual(leadingDot.intersect(emptyPathMask).paths, [".a"])
+        XCTAssertEqual(leadingDot.subtract(emptyPathMask).paths, [])
+
+        // Parent/child insertion ordering in both receiver and argument.
+        let childThenParent = Google_Protobuf_FieldMask(protoPaths: ["a.b", "a"])
+        let parentThenChild = Google_Protobuf_FieldMask(protoPaths: ["a", "a.b"])
+        let childOnly = Google_Protobuf_FieldMask(protoPaths: ["a.b.c"])
+        XCTAssertEqual(childThenParent.intersect(childOnly).paths, ["a.b.c"])
+        XCTAssertEqual(parentThenChild.intersect(childOnly).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.intersect(childThenParent).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.intersect(parentThenChild).paths, ["a.b.c"])
+        XCTAssertEqual(childOnly.subtract(childThenParent).paths, [])
+        XCTAssertEqual(childOnly.subtract(parentThenChild).paths, [])
+
+        // Trailing-dot, dot-only, and empty-mask subtraction edge cases.
+        XCTAssertEqual(trailingDot.subtract(parentA).paths, [])
+        XCTAssertEqual(parentA.subtract(trailingDot).paths, ["a"])
+        XCTAssertEqual(trailingDot.intersect(parentA).paths, ["a."])
+        let singleDot = Google_Protobuf_FieldMask(protoPaths: ["."])
+        let twoDots = Google_Protobuf_FieldMask(protoPaths: [".."])
+        XCTAssertEqual(singleDot.intersect(emptyPathMask).paths, ["."])
+        XCTAssertEqual(twoDots.intersect(singleDot).paths, [".."])
+        XCTAssertEqual(twoDots.subtract(singleDot).paths, [])
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["a", "b", "a"]).subtract(Google_Protobuf_FieldMask()).paths,
+            ["a", "b"]
+        )
+
+        // Canonicalization, contains, and FieldMaskPathTrie with shared deep prefixes,
+        // combining marks after `.`, and NFC/NFD canonical equivalence.
+        let deeperPath = deepPath + ".extra"
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: [deeperPath, deepPath]).canonical.paths,
+            [deepPath]
+        )
+        XCTAssertTrue(deepMask.contains(deeperPath))
+        XCTAssertFalse(parentA.contains("a.\u{0301}"))
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["a", "a.\u{0301}"]).canonical.paths,
+            ["a", "a.\u{0301}"]
+        )
+        let combiningDotMask = Google_Protobuf_FieldMask(protoPaths: ["a.\u{0301}"])
+        let combiningChildMask = Google_Protobuf_FieldMask(protoPaths: ["a.\u{0301}.b"])
+        XCTAssertEqual(combiningDotMask.intersect(parentA).paths, [])
+        XCTAssertEqual(combiningDotMask.subtract(parentA).paths, ["a.\u{0301}"])
+        XCTAssertEqual(combiningChildMask.intersect(combiningDotMask).paths, ["a.\u{0301}.b"])
+        XCTAssertEqual(combiningChildMask.subtract(combiningDotMask).paths, [])
+
+        let nfcParent = Google_Protobuf_FieldMask(protoPaths: ["\u{00E9}"])
+        let nfdChild = Google_Protobuf_FieldMask(protoPaths: ["e\u{0301}.b"])
+        XCTAssertEqual(nfdChild.intersect(nfcParent).paths, ["e\u{0301}.b"])
+        XCTAssertEqual(nfdChild.subtract(nfcParent).paths, [])
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["\u{00E9}", "e\u{0301}.b"]).canonical.paths,
+            ["\u{00E9}"]
+        )
+        XCTAssertTrue(parentA.contains("a.\u{00E9}"))
+        XCTAssertTrue(nfcParent.contains("e\u{0301}.b"))
+
+        // Multi-word (>8B / >16B) ASCII and mixed-Unicode prefixes exercise word-wide
+        // comparison boundaries in `contains(_:)`.
+        let longMask = Google_Protobuf_FieldMask(protoPaths: [
+            "abcdefgh",
+            "zzzzzzzz.ijklmnop",
+            "abcdefgh\u{00E9}",
+        ])
+        XCTAssertTrue(longMask.contains("abcdefgh.x"))
+        XCTAssertFalse(longMask.contains("abcdefgh_x"))
+        XCTAssertTrue(longMask.contains("zzzzzzzz.ijklmnop.q"))
+        XCTAssertFalse(longMask.contains("zzzzzzzz.ijklmnop_q"))
+        XCTAssertFalse(longMask.contains("zzzzzzzz.ijklmnox.q"))
+        XCTAssertTrue(longMask.contains("abcdefghe\u{0301}.x"))
+        XCTAssertFalse(longMask.contains("abcdefghe\u{0301}_x"))
+
+        // Unicode `Prepend` scalars (such as U+0600) absorb a following `.` into one
+        // grapheme cluster, so `contains`, `canonical`, `intersect`, and `subtract`
+        // must agree that `"\u{0600}"` does not cover `"\u{0600}.a"` or `"\u{0600}.\u{00E9}"`.
+        let prependMask = Google_Protobuf_FieldMask(protoPaths: ["\u{0600}"])
+        XCTAssertFalse(prependMask.contains("\u{0600}.a"))
+        XCTAssertFalse(prependMask.contains("\u{0600}.\u{00E9}"))
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["\u{0600}", "\u{0600}.a"]).canonical.paths,
+            ["\u{0600}", "\u{0600}.a"]
+        )
+        XCTAssertEqual(Google_Protobuf_FieldMask(protoPaths: ["\u{0600}.a"]).intersect(prependMask).paths, [])
+        XCTAssertEqual(
+            Google_Protobuf_FieldMask(protoPaths: ["\u{0600}.a"]).subtract(prependMask).paths,
+            ["\u{0600}.a"]
+        )
+        let prependChild = Google_Protobuf_FieldMask(protoPaths: ["\u{0600}.a.b"])
+        let prependParent = Google_Protobuf_FieldMask(protoPaths: ["\u{0600}.a"])
+        XCTAssertTrue(prependParent.contains("\u{0600}.a.b"))
+        XCTAssertEqual(prependChild.intersect(prependParent).paths, ["\u{0600}.a.b"])
+        XCTAssertEqual(prependChild.subtract(prependParent).paths, [])
+
+        // Wide masks with many sibling paths exercise `.multiple` trie growth linearly.
+        let wideCount = 5_000
+        let wideA = Google_Protobuf_FieldMask(protoPaths: (0..<wideCount).map { "f\($0)" })
+        let wideB = Google_Protobuf_FieldMask(protoPaths: (0..<(wideCount / 2)).map { "f\($0).sub" })
+        XCTAssertEqual(wideA.canonical.paths.count, wideCount)
+        XCTAssertEqual(wideA.intersect(wideB).paths.count, wideCount / 2)
+        XCTAssertEqual(wideB.subtract(wideA).paths, [])
     }
 
     // Checks whether all field types could be merged.
@@ -2269,6 +2418,265 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         try nestedDst.merge(from: nestedSrc, fieldMask: .init(protoPaths: ["optional_nested_message"]))
         XCTAssertEqual(nestedDst.optionalNestedMessage.corecursive, empty)
         XCTAssertEqual(nestedDst.optionalNestedMessage.corecursive.hashValue, empty.hashValue)
+    }
+
+    // Deeply nested FieldMask paths through recursive message fields must run
+    // iteratively without stack overflow across validation, merge, and trim.
+    func testDeepRecursiveFieldMaskPaths() throws {
+        let depth = 50_000
+        let nestedPrefix = String(repeating: "child.", count: depth)
+        let validNestedPath = nestedPrefix + "payload.optional_int32"
+        let invalidNestedTail = nestedPrefix + "nonexistent"
+        let invalidNestedPastScalar = validNestedPath + ".extra"
+
+        XCTAssertTrue(SwiftProtoTesting_NestedTestAllTypes.isPathValid(validNestedPath))
+        XCTAssertFalse(SwiftProtoTesting_NestedTestAllTypes.isPathValid(invalidNestedTail))
+        XCTAssertFalse(SwiftProtoTesting_NestedTestAllTypes.isPathValid(invalidNestedPastScalar))
+
+        let validNestedMask = Google_Protobuf_FieldMask(protoPaths: [validNestedPath])
+        let invalidNestedMask = Google_Protobuf_FieldMask(protoPaths: [invalidNestedTail])
+        XCTAssertTrue(validNestedMask.isValid(for: SwiftProtoTesting_NestedTestAllTypes.self))
+        XCTAssertFalse(invalidNestedMask.isValid(for: SwiftProtoTesting_NestedTestAllTypes.self))
+
+        var addedMask = Google_Protobuf_FieldMask()
+        try addedMask.addPath(validNestedPath, of: SwiftProtoTesting_NestedTestAllTypes.self)
+        XCTAssertEqual(addedMask.paths, [validNestedPath])
+        XCTAssertThrowsError(
+            try addedMask.addPath(invalidNestedTail, of: SwiftProtoTesting_NestedTestAllTypes.self)
+        ) { error in
+            XCTAssertEqual(error as? FieldMaskError, .invalidPath)
+        }
+
+        // Empty source & destination: merge and trim do not recurse or allocate
+        // empty intermediate chains.
+        let emptyNestedSrc = SwiftProtoTesting_NestedTestAllTypes()
+        var emptyNestedDst = SwiftProtoTesting_NestedTestAllTypes()
+        try emptyNestedDst.merge(from: emptyNestedSrc, fieldMask: validNestedMask)
+        XCTAssertFalse(emptyNestedDst.hasChild)
+        try emptyNestedDst.merge(from: emptyNestedSrc, fieldMask: invalidNestedMask)
+        XCTAssertFalse(emptyNestedDst.hasChild)
+        XCTAssertFalse(emptyNestedDst.trim(keeping: validNestedMask))
+        XCTAssertFalse(emptyNestedDst.hasChild)
+
+        // Shallow destination with empty source preserves untouched shallow
+        // fields and stops once intermediate submessages are absent.
+        var shallowDst = SwiftProtoTesting_NestedTestAllTypes.with {
+            $0.child.payload.optionalInt32 = 99
+        }
+        try shallowDst.merge(from: emptyNestedSrc, fieldMask: validNestedMask)
+        XCTAssertEqual(shallowDst.child.payload.optionalInt32, 99)
+        XCTAssertFalse(shallowDst.child.hasChild)
+
+        // Trimming a shallow message with a deep mask strips non-matching
+        // sibling fields while preserving the present intermediate container.
+        XCTAssertTrue(shallowDst.trim(keeping: validNestedMask))
+        XCTAssertTrue(shallowDst.hasChild)
+        XCTAssertFalse(shallowDst.child.hasPayload)
+        XCTAssertFalse(shallowDst.child.hasChild)
+        XCTAssertFalse(shallowDst.trim(keeping: validNestedMask))
+
+        // Deeply populated message chain trimmed iteratively (would overflow a
+        // recursive trim on the native stack) and torn down iteratively.
+        let populatedDepth = 10_000
+        var deepPopulated = SwiftProtoTesting_NestedTestAllTypes.with {
+            $0.payload.optionalInt32 = 7
+            $0.payload.optionalString = "strip"
+        }
+        for i in 0..<populatedDepth {
+            var parent = SwiftProtoTesting_NestedTestAllTypes()
+            if i == populatedDepth - 1 {
+                parent.payload.optionalString = "strip-root"
+            }
+            parent.child = deepPopulated
+            deepPopulated = parent
+        }
+        defer {
+            // Unlink iteratively so teardown does not recurse in `MessageStorage.deinit`.
+            while deepPopulated.hasChild {
+                let next = deepPopulated.child
+                deepPopulated.clearChild()
+                deepPopulated = next
+            }
+        }
+        let populatedMask = Google_Protobuf_FieldMask(
+            protoPaths: [String(repeating: "child.", count: populatedDepth) + "payload.optional_int32"]
+        )
+        XCTAssertTrue(deepPopulated.trim(keeping: populatedMask))
+        XCTAssertFalse(deepPopulated.hasPayload)
+        XCTAssertFalse(deepPopulated.trim(keeping: populatedMask))
+
+        // Walk iteratively to the leaf to confirm `optional_int32` was kept and
+        // `optional_string` was trimmed at depth 10,000.
+        var cursor = deepPopulated
+        for _ in 0..<populatedDepth {
+            XCTAssertTrue(cursor.hasChild)
+            cursor = cursor.child
+        }
+        XCTAssertEqual(cursor.payload.optionalInt32, 7)
+        XCTAssertFalse(cursor.payload.hasOptionalString)
+    }
+
+    // Sub-paths whose intermediate singular message is absent from both source
+    // and destination must not materialize empty submessages during merge or trim.
+    func testAbsentIntermediateSubmessagesNotMaterialized() throws {
+        let emptySrc = SwiftProtoTesting_TestAllTypes()
+        var emptyDst = SwiftProtoTesting_TestAllTypes()
+        try emptyDst.merge(
+            from: emptySrc,
+            fieldMask: .init(protoPaths: ["optional_nested_message.bb", "oneof_nested_message.bb"])
+        )
+        XCTAssertFalse(emptyDst.hasOptionalNestedMessage)
+        XCTAssertNil(emptyDst.oneofField)
+
+        // When oneof holds a different active branch, merging an absent
+        // sub-path for another oneof message branch must not clobber it.
+        var activeOneofDst = SwiftProtoTesting_TestAllTypes.with {
+            $0.oneofUint32 = 77
+        }
+        try activeOneofDst.merge(
+            from: emptySrc,
+            fieldMask: .init(protoPaths: ["oneof_nested_message.bb"])
+        )
+        XCTAssertEqual(activeOneofDst.oneofUint32, 77)
+
+        // Trimming an empty message creates no submessages and reports false.
+        var emptyMsg = SwiftProtoTesting_TestAllTypes()
+        XCTAssertFalse(
+            emptyMsg.trim(
+                keeping: .init(protoPaths: ["optional_int32", "optional_bytes", "optional_nested_message.bb"])
+            )
+        )
+        XCTAssertFalse(emptyMsg.hasOptionalInt32)
+        XCTAssertFalse(emptyMsg.hasOptionalBytes)
+        XCTAssertFalse(emptyMsg.hasOptionalNestedMessage)
+
+        // Trimming preserves an active oneof branch even when another oneof
+        // message branch's sub-path is also in the mask.
+        var oneofTrimMsg = SwiftProtoTesting_TestAllTypes.with {
+            $0.oneofUint32 = 11
+        }
+        XCTAssertFalse(
+            oneofTrimMsg.trim(
+                keeping: .init(protoPaths: ["oneof_uint32", "oneof_nested_message.bb"])
+            )
+        )
+        XCTAssertEqual(oneofTrimMsg.oneofUint32, 11)
+    }
+
+    // Trim must validate every path strictly (including descendants behind an
+    // ancestor leaf), handle overlapping ancestor/descendant valid paths in
+    // either order, and reject non-exact Unicode lookalikes like U+212A.
+    func testTrimStrictValidationAndEdgeCases() throws {
+        let base = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalInt32 = 1
+            $0.optionalString = "keep-or-drop"
+            $0.optionalNestedMessage.bb = 2
+            $0.optionalForeignMessage.c = 3
+        }
+
+        // Mixed valid + invalid paths (including an invalid sub-path behind a
+        // valid ancestor leaf) must return false without mutating the message.
+        for badPaths in [
+            ["optional_nested_message", "optional_nested_message.nonexistent"],
+            ["optional_nested_message.nonexistent", "optional_nested_message"],
+            ["optional_int32", "optional_int32.foo"],
+            ["optional_int32.foo", "optional_int32"],
+            ["optional_int32", ""],
+            ["optional_nested_message..bb"],
+            ["optional_nested_message."],
+            [".optional_int32"],
+            ["repeated_nested_message.bb"],
+        ] {
+            var msg = base
+            XCTAssertFalse(msg.trim(keeping: .init(protoPaths: badPaths)), "Expected false for \(badPaths)")
+            XCTAssertEqual(msg, base, "Message should be unmodified for \(badPaths)")
+        }
+
+        // Overlapping valid ancestor and descendant keep the whole ancestor
+        // (including unmasked sibling fields inside it) in both orders.
+        let multiFieldBase = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularInt32 = 1
+            $0.singularMessage = .with {
+                $0.singularInt32 = 2
+                $0.singularInt64 = 3
+            }
+        }
+        for validOverlap in [
+            ["singular_message", "singular_message.singular_int32"],
+            ["singular_message.singular_int32", "singular_message"],
+        ] {
+            var msg = multiFieldBase
+            XCTAssertTrue(msg.trim(keeping: .init(protoPaths: validOverlap)))
+            XCTAssertFalse(msg.hasSingularInt32)
+            XCTAssertTrue(msg.hasSingularMessage)
+            XCTAssertEqual(msg.singularMessage.singularInt32, 2)
+            XCTAssertEqual(msg.singularMessage.singularInt64, 3)
+        }
+
+        // Present empty submessage kept by a child path reports false when nothing is cleared.
+        var emptySub = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalNestedMessage = SwiftProtoTesting_TestAllTypes.NestedMessage()
+        }
+        XCTAssertFalse(emptySub.trim(keeping: .init(protoPaths: ["optional_nested_message.bb"])))
+        XCTAssertTrue(emptySub.hasOptionalNestedMessage)
+    }
+
+    // Interleaved multi-case oneof masks, mixed valid/unknown subtrees, and
+    // repeated extension self-merge must behave consistently.
+    func testIterativeMergeEdgeCases() throws {
+        let oneofMsgSrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.oneofMessage = .with {
+                $0.singularInt32 = 11
+                $0.singularInt64 = 22
+            }
+        }
+        let oneofGroupSrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.oneofGroup = .with { $0.groupField = 7 }
+        }
+        let maskOrderA = Google_Protobuf_FieldMask(protoPaths: [
+            "oneof_message.singular_int32",
+            "OneofGroup.group_field",
+            "oneof_message.singular_int64",
+        ])
+        let maskOrderB = Google_Protobuf_FieldMask(protoPaths: [
+            "OneofGroup.group_field",
+            "oneof_message.singular_int32",
+            "oneof_message.singular_int64",
+        ])
+        for mask in [maskOrderA, maskOrderB] {
+            var dstFromGroup = oneofGroupSrc
+            try dstFromGroup.merge(from: oneofMsgSrc, fieldMask: mask)
+            XCTAssertEqual(dstFromGroup.o, .oneofMessage(oneofMsgSrc.oneofMessage))
+
+            var dstFromMsg = oneofMsgSrc
+            try dstFromMsg.merge(from: oneofGroupSrc, fieldMask: mask)
+            XCTAssertEqual(dstFromMsg.o, .oneofGroup(oneofGroupSrc.oneofGroup))
+        }
+
+        // Mixed valid and unknown subtrees under a created ancestor must not
+        // materialize the unknown-only sibling branch.
+        let mixedSrc = SwiftProtoTesting_NestedTestAllTypes.with {
+            $0.child.child = SwiftProtoTesting_NestedTestAllTypes()
+        }
+        var mixedDst = SwiftProtoTesting_NestedTestAllTypes()
+        try mixedDst.merge(
+            from: mixedSrc,
+            fieldMask: .init(protoPaths: ["child.child.nonexistent", "child.payload.optional_int32"])
+        )
+        XCTAssertTrue(mixedDst.hasChild)
+        XCTAssertFalse(mixedDst.child.hasChild)
+        XCTAssertFalse(mixedDst.child.hasPayload)
+
+        // Repeated message and scalar extension self-merge duplicates entries cleanly.
+        var extSelf = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = .with {
+                $0.SwiftProtoTesting_Fuzz_repeatedInt32Ext = [1, 2]
+                $0.SwiftProtoTesting_Fuzz_repeatedMessageExt = [.with { $0.singularInt32 = 9 }]
+            }
+        }
+        try extSelf.merge(from: extSelf, fieldMask: .init(protoPaths: ["singular_message"]))
+        XCTAssertEqual(extSelf.singularMessage.SwiftProtoTesting_Fuzz_repeatedInt32Ext, [1, 2, 1, 2])
+        XCTAssertEqual(extSelf.singularMessage.SwiftProtoTesting_Fuzz_repeatedMessageExt.map(\.singularInt32), [9, 9])
     }
 
     #endif

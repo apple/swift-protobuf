@@ -17,48 +17,56 @@
 extension MessageSchema {
     /// Checks if a dot-separated path is valid for this message schema.
     ///
-    /// Every component must exactly match a field's proto name, and every component except the last
-    /// must name a singular message or group field.
+    /// Every component must exactly match a field's proto name, and every component except the last must name a
+    /// singular message or group field.
     func isPathValid(_ path: String) -> Bool {
-        let utf8 = path.utf8
-        var cursor = utf8.startIndex
-        var currentSchema = self
+        isPathValid(path, rootReflectionTable: reflectionTable)
+    }
 
-        while true {
-            let dotIndex = utf8[cursor...].firstIndex(of: UInt8(ascii: "."))
-            let endIndex = dotIndex ?? utf8.endIndex
-            guard cursor < endIndex else {
-                // Empty path or empty component (leading, trailing, or consecutive dot).
-                return false
-            }
+    func isPathValid(_ path: String, rootReflectionTable: ReflectionTable) -> Bool {
+        var pathCopy = path
+        return pathCopy.withUTF8 { utf8 in
+            var cursor = 0
+            let count = utf8.count
+            var currentSchema = self
+            var currentTable = rootReflectionTable
 
-            let component = String(decoding: utf8[cursor..<endIndex], as: UTF8.self)
-            // `fieldNumber(forTextName:)` has a fallback that allows lowercased group names.
-            // Field masks require exact proto field names, so double-check the name.
-            guard
-                let fieldNumber = currentSchema.fieldNumber(forTextName: component),
-                let textName = currentSchema.textName(forFieldNumber: fieldNumber),
-                textName.utf8CodeUnitsEqual(component)
-            else {
-                return false
-            }
+            while true {
+                var end = cursor
+                while end < count && utf8[end] != UInt8(ascii: ".") {
+                    end &+= 1
+                }
+                guard cursor < end else {
+                    // Empty path or empty component (leading, trailing, or consecutive dot).
+                    return false
+                }
 
-            guard let dotIndex else {
-                // This was the last component and it was found.
-                return true
-            }
+                let component = UTF8Name(UnsafeBufferPointer(rebasing: utf8[cursor..<end]))
+                guard let fieldNumber = currentTable.fieldNumber(forTextName: component) else {
+                    return false
+                }
 
-            // Only singular message and group fields can have sub-paths; repeated fields and maps
-            // cannot be traversed.
-            guard
-                let field = currentSchema[fieldNumber: fieldNumber],
-                field.fieldMode.cardinality == .scalar,
-                field.rawFieldType == .message || field.rawFieldType == .group
-            else {
-                return false
+                guard end < count else {
+                    // This was the last component and it was found.
+                    return true
+                }
+
+                // Only singular message and group fields can have sub-paths; repeated fields and maps
+                // cannot be traversed.
+                guard
+                    let field = currentSchema[fieldNumber: fieldNumber],
+                    field.fieldMode.cardinality == .scalar,
+                    field.rawFieldType == .message || field.rawFieldType == .group
+                else {
+                    return false
+                }
+                let nextSchema = currentSchema.messageSchema(for: field)
+                if nextSchema !== currentSchema {
+                    currentSchema = nextSchema
+                    currentTable = nextSchema.reflectionTable
+                }
+                cursor = end &+ 1
             }
-            currentSchema = currentSchema.messageSchema(for: field)
-            cursor = utf8.index(after: dotIndex)
         }
     }
 }

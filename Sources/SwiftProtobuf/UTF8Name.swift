@@ -64,6 +64,29 @@ extension UTF8Name: Hashable {
 }
 
 extension UTF8Name {
+    /// Compares the UTF-8 code units of the receiver lexicographically against `other`, returning a negative value if
+    /// `self < other`, `0` if equal, or a positive value if `self > other`.
+    @inline(__always)
+    package func compareUTF8CodeUnits(to other: UTF8Name) -> Int {
+        let lhsCount = buffer.count
+        let rhsCount = other.buffer.count
+        let minCount = lhsCount < rhsCount ? lhsCount : rhsCount
+        if minCount > 0 {
+            let lhsBase = buffer.baseAddress!
+            let rhsBase = other.buffer.baseAddress!
+            var i = 0
+            while i < minCount {
+                let l = lhsBase[i]
+                let r = rhsBase[i]
+                if l != r {
+                    return Int(l) &- Int(r)
+                }
+                i &+= 1
+            }
+        }
+        return lhsCount &- rhsCount
+    }
+
     /// Returns true if the code units in the receiver are equal to the UTF-8 code units of the
     /// given string.
     ///

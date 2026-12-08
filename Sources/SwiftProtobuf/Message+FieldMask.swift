@@ -41,22 +41,13 @@ extension Google_Protobuf_FieldMask {
 
 #if FieldMaskUtilities
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
-#endif
-
 extension GeneratedMessage {
     /// Checks whether the given path is valid for this message type.
     public static func isPathValid(_ path: String) -> Bool {
         messageSchema.isPathValid(path)
     }
 }
+
 extension Message {
     /// Merges fields specified in a FieldMask into another message.
     ///
@@ -70,7 +61,7 @@ extension Message {
         mergeOption: Google_Protobuf_FieldMask.MergeOptions = .init()
     ) throws {
         guard !fieldMask.paths.isEmpty else { return }
-        let trie = try FieldMaskMergeTrie(paths: fieldMask.paths, rootSchema: storageForRuntime.schema)
+        let trie = try FieldMaskTrie(mergePaths: fieldMask.paths, rootSchema: storageForRuntime.schema)
         guard trie.hasResolvedLeaf else { return }
         _protobuf_ensureUniqueStorage(accessToken: .init())
         storageForRuntime.merge(from: source.storageForRuntime, trie: trie, mergeOptions: mergeOption)
@@ -83,12 +74,17 @@ extension Message {
     /// - Returns: Boolean determines if the message is modified
     @discardableResult
     public mutating func trim(keeping fieldMask: Google_Protobuf_FieldMask) -> Bool {
-        let allPathsAreValid = fieldMask.paths.allSatisfy { messageSchema.isPathValid($0) }
-        guard allPathsAreValid, !fieldMask.paths.isEmpty else {
+        guard let trie = FieldMaskTrie(trimPaths: fieldMask.paths, rootSchema: storageForRuntime.schema) else {
             return false
         }
-        _protobuf_ensureUniqueStorage(accessToken: .init())
-        return storageForRuntime.trim(keeping: fieldMask)
+        return MessageStorage.trim(
+            root: { self.storageForRuntime },
+            ensureUniqueRoot: {
+                self._protobuf_ensureUniqueStorage(accessToken: .init())
+                return self.storageForRuntime
+            },
+            keeping: trie
+        )
     }
 }
 

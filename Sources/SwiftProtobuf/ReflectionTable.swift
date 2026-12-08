@@ -162,6 +162,13 @@ extension ReflectionTable {
         jsonName(forFieldNumber: UInt32(bitPattern: enumCase))
     }
 
+    /// Returns the field number with the given exact UTF-8 text name.
+    package func fieldNumber(forTextName name: UTF8Name) -> UInt32? {
+        let num = rawNumber(forTextName: name)
+        // We might hit a reserved name with a number of 0, so convert that to nil.
+        return num == 0 ? nil : num
+    }
+
     /// Returns the field number with the given text name.
     package func fieldNumber(forTextName name: String) -> UInt32? {
         let num = rawNumber(forTextName: name)
@@ -306,6 +313,16 @@ extension ReflectionTable {
             &+ 2 &* distinctJSONNameCount &* MemoryLayout<UInt32>.size
     }
 
+    /// Returns the field or enum case number associated with the given exact UTF-8 text name.
+    private func rawNumber(forTextName name: UTF8Name) -> UInt32? {
+        let fieldTableSize = fieldCount &* 2 &* MemoryLayout<UInt32>.size
+        return number(
+            for: name,
+            inTableStartingAt: 3 &* MemoryLayout<UInt32>.size &+ fieldTableSize,
+            count: textNameTableCount
+        )
+    }
+
     /// Returns the field or enum case number associated with the given text name.
     private func rawNumber(forTextName name: String) -> UInt32? {
         let fieldTableSize = fieldCount &* 2 &* MemoryLayout<UInt32>.size
@@ -358,6 +375,13 @@ extension ReflectionTable {
 
     /// Returns the field number for a name, looking in the given table.
     private func number(for name: String, inTableStartingAt tableStart: Int, count: Int) -> UInt32? {
+        UTF8Name.withTemporary(viewing: name) {
+            number(for: $0, inTableStartingAt: tableStart, count: count)
+        }
+    }
+
+    /// Returns the field number for an exact UTF-8 name, looking in the given table.
+    private func number(for name: UTF8Name, inTableStartingAt tableStart: Int, count: Int) -> UInt32? {
         guard count > 0 else { return nil }
         return data.withUnsafeBytes { bytes in
             var low = 0
@@ -369,10 +393,10 @@ extension ReflectionTable {
                 let stringOffset = loadUInt32(from: bytes, at: entryOffset)
 
                 let currentName = self.name(at: stringOffset)
-
-                if currentName.utf8CodeUnitsEqual(name) {
+                let order = currentName.compareUTF8CodeUnits(to: name)
+                if order == 0 {
                     return loadUInt32(from: bytes, at: entryOffset &+ MemoryLayout<UInt32>.size)
-                } else if currentName.lexicographicallyPrecedes(name) {
+                } else if order < 0 {
                     low = mid &+ 1
                 } else {
                     high = mid &- 1
