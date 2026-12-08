@@ -5,12 +5,15 @@ import protoc_gen_swift
 
 class DummyFieldGenerator: FieldGenerator {
     var number: Int
-    var name: String
+    var protoName: String
+    var textName: String
     var jsonName: String
 
-    init(number: Int, name: String, jsonName: String) {
+    /// Creates a dummy field with the given names; `textName` defaults to the proto name `name`.
+    init(number: Int, name: String, jsonName: String, textName: String? = nil) {
         self.number = number
-        self.name = name
+        self.protoName = name
+        self.textName = textName ?? name
         self.jsonName = jsonName
     }
 

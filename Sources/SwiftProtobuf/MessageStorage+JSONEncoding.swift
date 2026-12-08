@@ -263,7 +263,7 @@ extension MessageStorage {
     ) throws {
         let name: UTF8Name?
         if options.preserveProtoFieldNames {
-            name = schema.textName(forFieldNumber: fieldNumber)
+            name = schema.protoName(forFieldNumber: fieldNumber)
         } else {
             name = schema.jsonName(forFieldNumber: fieldNumber)
         }
