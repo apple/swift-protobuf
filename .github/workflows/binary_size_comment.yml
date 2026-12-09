@@ -1,0 +1,139 @@
+name: Binary Size Comment
+
+# Posts the binary size comparison from the `Binary Size` workflow as a comment
+# on the pull request it ran for, and updates that comment on later pushes.
+#
+# `Binary Size` runs on `pull_request`, which can't write to pull requests when
+# they come from forks, so it uploads its report as an artifact and this
+# workflow comments instead. `workflow_run` workflows only run from the default
+# branch, which is why this lives here even though `Binary Size` runs on other
+# branches.
+#
+# Everything in the artifact comes from the pull request (which can also change
+# the `Binary Size` workflow itself), so this workflow never checks out or runs
+# any code, only reads the report as text, and only comments on the pull request
+# whose head commit the GitHub API says the run was for.
+
+permissions:
+  actions: read
+  pull-requests: write
+
+on:
+  workflow_run:
+    workflows: [ "Binary Size" ]
+    types: [ completed ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+
+jobs:
+  comment:
+    name: Comment
+    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - name: Download report
+      uses: actions/download-artifact@v4
+      with:
+        name: binary-size-report
+        path: ${{ runner.temp }}/binary-size-report
+        run-id: ${{ github.event.workflow_run.id }}
+        github-token: ${{ github.token }}
+    - name: Comment on pull request
+      uses: actions/github-script@v7
+      env:
+        REPORT_DIR: ${{ runner.temp }}/binary-size-report
+      with:
+        script: |
+          const fs = require('fs');
+          const path = require('path');
+
+          const marker = '<!-- binary-size-report -->';
+          // GitHub rejects comments longer than this.
+          const maxCommentLength = 65536;
+          const run = context.payload.workflow_run;
+          const { owner, repo } = context.repo;
+
+          // Reads a regular file from the artifact, refusing anything large.
+          function readReportFile(name, maxBytes) {
+            const file = path.join(process.env.REPORT_DIR, name);
+            const stat = fs.lstatSync(file);
+            if (!stat.isFile()) {
+              throw new Error(`${name} is not a regular file`);
+            }
+            if (stat.size > maxBytes) {
+              throw new Error(`${name} is ${stat.size} bytes, more than ${maxBytes}`);
+            }
+            return fs.readFileSync(file, 'utf8');
+          }
+
+          // Runs from before `Binary Size` recorded the pull request don't
+          // have it.
+          if (!fs.existsSync(path.join(process.env.REPORT_DIR, 'pr.json'))) {
+            core.notice('The report has no pr.json; not commenting.');
+            return;
+          }
+          const info = JSON.parse(readReportFile('pr.json', 1024));
+          const number = info.number;
+          if (!Number.isSafeInteger(number) || number <= 0) {
+            throw new Error('pr.json does not contain a valid pull request number');
+          }
+
+          // The artifact can say anything, so only trust the number if that pull
+          // request's head is the commit this run was for.
+          const { data: pull } = await github.rest.pulls.get({
+            owner,
+            repo,
+            pull_number: number,
+          });
+          const headRepo = run.head_repository?.full_name;
+          if (!headRepo
+              || pull.head.sha !== run.head_sha
+              || pull.head.repo?.full_name !== headRepo) {
+            core.warning(`#${number} is not at ${run.head_sha}; not commenting.`);
+            return;
+          }
+          if (pull.state !== 'open') {
+            core.info(`#${number} is ${pull.state}; not commenting.`);
+            return;
+          }
+
+          // Break up @-mentions so the report can't notify anyone.
+          const report = readReportFile('comparison.md', 1024 * 1024)
+            .replace(/@/g, '@\u2060');
+          const header = `${marker}\n`;
+          const footer = `\n\n---\nFrom [Binary Size run ${run.id}](${run.html_url}) for ${run.head_sha}.\n`;
+          const truncated = '\n\n_The report was truncated; see the workflow run for all of it._';
+          let body = header + report + footer;
+          if (body.length > maxCommentLength) {
+            const room = maxCommentLength - header.length - footer.length - truncated.length;
+            body = header + report.slice(0, room) + truncated + footer;
+          }
+
+          const comments = await github.paginate(github.rest.issues.listComments, {
+            owner,
+            repo,
+            issue_number: number,
+            per_page: 100,
+          });
+          const existing = comments.find((comment) =>
+            comment.user?.login === 'github-actions[bot]'
+            && comment.body?.startsWith(marker));
+          if (existing) {
+            await github.rest.issues.updateComment({
+              owner,
+              repo,
+              comment_id: existing.id,
+              body,
+            });
+            core.info(`Updated ${existing.html_url}`);
+          } else {
+            const { data: created } = await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: number,
+              body,
+            });
+            core.info(`Created ${created.html_url}`);
+          }
