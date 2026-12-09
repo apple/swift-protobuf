@@ -11494,254 +11494,254 @@ nonisolated let SwiftProtoTesting_Names_UnittestSwiftNaming_Extensions: SwiftPro
 // accessors for the extension fields on the messages directly.
 
 nonisolated let SwiftProtoTesting_Names_Extensions_http = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{1}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1e}\0swift_proto_testing.names.http",
+  schema: "\0\u{1}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1e}\0swift_proto_testing.names.http",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_http_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.http_request",
+  schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.http_request",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_http_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{3}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.the_http_request",
+  schema: "\0\u{3}\0\0\0@\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.the_http_request",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_http = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{4}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.the_http",
+  schema: "\0\u{4}\0\0\0@\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.the_http",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_https = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{b}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1f}\0swift_proto_testing.names.https",
+  schema: "\0\u{b}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1f}\0swift_proto_testing.names.https",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_https_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{c}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.https_request",
+  schema: "\0\u{c}\0\0\0@\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.https_request",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_https_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{d}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.the_https_request",
+  schema: "\0\u{d}\0\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.the_https_request",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_https = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{e}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.the_https",
+  schema: "\0\u{e}\0\0\0@\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.the_https",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_url = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{15}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1d}\0swift_proto_testing.names.url",
+  schema: "\0\u{15}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1d}\0swift_proto_testing.names.url",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_url_value = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{16}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.url_value",
+  schema: "\0\u{16}\0\0\0@\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.url_value",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_url_value = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{17}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.the_url_value",
+  schema: "\0\u{17}\0\0\0@\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.the_url_value",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_url = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{18}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}!\0swift_proto_testing.names.the_url",
+  schema: "\0\u{18}\0\0\0@\0\0\0\0\0\0\0\u{5}!\0swift_proto_testing.names.the_url",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_a_b_c = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0\u{1f}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1f}\0swift_proto_testing.names.a_b_c",
+  schema: "\0\u{1f}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1f}\0swift_proto_testing.names.a_b_c",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_id = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0)\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1c}\0swift_proto_testing.names.id",
+  schema: "\0)\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1c}\0swift_proto_testing.names.id",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_id_number = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0*\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.id_number",
+  schema: "\0*\0\0\0@\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.id_number",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_id_number = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0+\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.the_id_number",
+  schema: "\0+\0\0\0@\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.the_id_number",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_request_id = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsLowers>(
-  schema: "\0,\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}$\0swift_proto_testing.names.request_id",
+  schema: "\0,\0\0\0@\0\0\0\0\0\0\0\u{5}$\0swift_proto_testing.names.request_id",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsLowers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_HTTP = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{1}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1e}\0swift_proto_testing.names.HTTP",
+  schema: "\0\u{1}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1e}\0swift_proto_testing.names.HTTP",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_HTTP_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.HTTP_request",
+  schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.HTTP_request",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_HTTP_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{3}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.the_HTTP_request",
+  schema: "\0\u{3}\0\0\0@\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.the_HTTP_request",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_HTTP = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{4}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.the_HTTP",
+  schema: "\0\u{4}\0\0\0@\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.the_HTTP",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_HTTPS = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{b}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1f}\0swift_proto_testing.names.HTTPS",
+  schema: "\0\u{b}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1f}\0swift_proto_testing.names.HTTPS",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_HTTPS_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{c}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.HTTPS_request",
+  schema: "\0\u{c}\0\0\0@\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.HTTPS_request",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_HTTPS_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{d}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.the_HTTPS_request",
+  schema: "\0\u{d}\0\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.the_HTTPS_request",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_HTTPS = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{e}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.the_HTTPS",
+  schema: "\0\u{e}\0\0\0@\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.the_HTTPS",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_URL = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{15}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1d}\0swift_proto_testing.names.URL",
+  schema: "\0\u{15}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1d}\0swift_proto_testing.names.URL",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_URL_value = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{16}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.URL_value",
+  schema: "\0\u{16}\0\0\0@\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.URL_value",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_URL_value = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{17}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.the_URL_value",
+  schema: "\0\u{17}\0\0\0@\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.the_URL_value",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_URL = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0\u{18}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}!\0swift_proto_testing.names.the_URL",
+  schema: "\0\u{18}\0\0\0@\0\0\0\0\0\0\0\u{5}!\0swift_proto_testing.names.the_URL",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_ID = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0)\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1c}\0swift_proto_testing.names.ID",
+  schema: "\0)\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1c}\0swift_proto_testing.names.ID",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_ID_number = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0*\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.ID_number",
+  schema: "\0*\0\0\0@\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.ID_number",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_the_ID_number = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0+\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.the_ID_number",
+  schema: "\0+\0\0\0@\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.the_ID_number",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_request_ID = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsUppers>(
-  schema: "\0,\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}$\0swift_proto_testing.names.request_ID",
+  schema: "\0,\0\0\0@\0\0\0\0\0\0\0\u{5}$\0swift_proto_testing.names.request_ID",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsUppers.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_Http = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{1}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1e}\0swift_proto_testing.names.Http",
+  schema: "\0\u{1}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1e}\0swift_proto_testing.names.Http",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_HttpRequest = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.HttpRequest",
+  schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.HttpRequest",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_TheHttpRequest = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{3}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}(\0swift_proto_testing.names.TheHttpRequest",
+  schema: "\0\u{3}\0\0\0@\0\0\0\0\0\0\0\u{5}(\0swift_proto_testing.names.TheHttpRequest",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_TheHttp = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{4}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}!\0swift_proto_testing.names.TheHttp",
+  schema: "\0\u{4}\0\0\0@\0\0\0\0\0\0\0\u{5}!\0swift_proto_testing.names.TheHttp",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_Https = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{b}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1f}\0swift_proto_testing.names.Https",
+  schema: "\0\u{b}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1f}\0swift_proto_testing.names.Https",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_HttpsRequest = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{c}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.HttpsRequest",
+  schema: "\0\u{c}\0\0\0@\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.HttpsRequest",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_TheHttpsRequest = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{d}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.TheHttpsRequest",
+  schema: "\0\u{d}\0\0\0@\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.TheHttpsRequest",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_TheHttps = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{e}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.TheHttps",
+  schema: "\0\u{e}\0\0\0@\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.TheHttps",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_Url = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{15}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1d}\0swift_proto_testing.names.Url",
+  schema: "\0\u{15}\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1d}\0swift_proto_testing.names.Url",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_UrlValue = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{16}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.UrlValue",
+  schema: "\0\u{16}\0\0\0@\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.UrlValue",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_TheUrlValue = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{17}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.TheUrlValue",
+  schema: "\0\u{17}\0\0\0@\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.TheUrlValue",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_TheUrl = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0\u{18}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5} \0swift_proto_testing.names.TheUrl",
+  schema: "\0\u{18}\0\0\0@\0\0\0\0\0\0\0\u{5} \0swift_proto_testing.names.TheUrl",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_Id = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0)\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1c}\0swift_proto_testing.names.Id",
+  schema: "\0)\0\0\0@\0\0\0\0\0\0\0\u{5}\u{1c}\0swift_proto_testing.names.Id",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_IdNumber = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0*\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.IdNumber",
+  schema: "\0*\0\0\0@\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.names.IdNumber",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_TheIdNumber = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0+\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.TheIdNumber",
+  schema: "\0+\0\0\0@\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.TheIdNumber",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated let SwiftProtoTesting_Names_Extensions_RequestId = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase>(
-  schema: "\0,\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.RequestId",
+  schema: "\0,\0\0\0@\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.RequestId",
   extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitialsWordCase.messageSchema }
 )
 
 nonisolated extension SwiftProtoTesting_Names_FieldNames {
   enum Extensions {
     static let foo1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_Foo>(
-      schema: "\0\u{1}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.FieldNames.foo1",
+      schema: "\0\u{1}\0\0\0@\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.FieldNames.foo1",
       extendedMessageResolver: { SwiftProtoTesting_Names_Foo.messageSchema }
     )
   }
@@ -11750,12 +11750,12 @@ nonisolated extension SwiftProtoTesting_Names_FieldNames {
 nonisolated extension SwiftProtoTesting_Names_MessageNames {
   enum Extensions {
     static let foo2 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_Foo>(
-      schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.MessageNames.foo2",
+      schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.MessageNames.foo2",
       extendedMessageResolver: { SwiftProtoTesting_Names_Foo.messageSchema }
     )
 
     static let foo4 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_Foo>(
-      schema: "\0\u{4}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.MessageNames.foo4",
+      schema: "\0\u{4}\0\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.MessageNames.foo4",
       extendedMessageResolver: { SwiftProtoTesting_Names_Foo.messageSchema }
     )
   }
@@ -11764,7 +11764,7 @@ nonisolated extension SwiftProtoTesting_Names_MessageNames {
 nonisolated extension SwiftProtoTesting_Names_MessageNames.StringMessage {
   enum Extensions {
     static let foo3 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_Foo>(
-      schema: "\0\u{3}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.names.MessageNames.String.foo3",
+      schema: "\0\u{3}\0\0\0@\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.names.MessageNames.String.foo3",
       extendedMessageResolver: { SwiftProtoTesting_Names_Foo.messageSchema }
     )
   }
@@ -11773,87 +11773,87 @@ nonisolated extension SwiftProtoTesting_Names_MessageNames.StringMessage {
 nonisolated extension SwiftProtoTesting_Names_Lowers {
   enum Extensions {
     static let http = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{1}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.Lowers.http",
+      schema: "\0\u{1}\0\0\0@\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.Lowers.http",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let http_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}-\0swift_proto_testing.names.Lowers.http_request",
+      schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{5}-\0swift_proto_testing.names.Lowers.http_request",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_http_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{3}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}1\0swift_proto_testing.names.Lowers.the_http_request",
+      schema: "\0\u{3}\0\0\0@\0\0\0\0\0\0\0\u{5}1\0swift_proto_testing.names.Lowers.the_http_request",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_http = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{4}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.Lowers.the_http",
+      schema: "\0\u{4}\0\0\0@\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.Lowers.the_http",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let https = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{b}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.Lowers.https",
+      schema: "\0\u{b}\0\0\0@\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.Lowers.https",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let https_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{c}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Lowers.https_request",
+      schema: "\0\u{c}\0\0\0@\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Lowers.https_request",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_https_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{d}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.names.Lowers.the_https_request",
+      schema: "\0\u{d}\0\0\0@\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.names.Lowers.the_https_request",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_https = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{e}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Lowers.the_https",
+      schema: "\0\u{e}\0\0\0@\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Lowers.the_https",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let url = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{15}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}$\0swift_proto_testing.names.Lowers.url",
+      schema: "\0\u{15}\0\0\0@\0\0\0\0\0\0\0\u{5}$\0swift_proto_testing.names.Lowers.url",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let url_value = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{16}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Lowers.url_value",
+      schema: "\0\u{16}\0\0\0@\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Lowers.url_value",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_url_value = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{17}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Lowers.the_url_value",
+      schema: "\0\u{17}\0\0\0@\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Lowers.the_url_value",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_url = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{18}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}(\0swift_proto_testing.names.Lowers.the_url",
+      schema: "\0\u{18}\0\0\0@\0\0\0\0\0\0\0\u{5}(\0swift_proto_testing.names.Lowers.the_url",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let a_b_c = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{1f}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.Lowers.a_b_c",
+      schema: "\0\u{1f}\0\0\0@\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.Lowers.a_b_c",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let id = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0)\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.Lowers.id",
+      schema: "\0)\0\0\0@\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.Lowers.id",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let id_number = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0*\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Lowers.id_number",
+      schema: "\0*\0\0\0@\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Lowers.id_number",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_id_number = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0+\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Lowers.the_id_number",
+      schema: "\0+\0\0\0@\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Lowers.the_id_number",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let request_id = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0,\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.Lowers.request_id",
+      schema: "\0,\0\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.Lowers.request_id",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
   }
@@ -11862,82 +11862,82 @@ nonisolated extension SwiftProtoTesting_Names_Lowers {
 nonisolated extension SwiftProtoTesting_Names_Uppers {
   enum Extensions {
     static let HTTP = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0e\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.Uppers.HTTP",
+      schema: "\0e\0\0\0@\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.Uppers.HTTP",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let HTTP_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0f\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}-\0swift_proto_testing.names.Uppers.HTTP_request",
+      schema: "\0f\0\0\0@\0\0\0\0\0\0\0\u{5}-\0swift_proto_testing.names.Uppers.HTTP_request",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_HTTP_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0g\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}1\0swift_proto_testing.names.Uppers.the_HTTP_request",
+      schema: "\0g\0\0\0@\0\0\0\0\0\0\0\u{5}1\0swift_proto_testing.names.Uppers.the_HTTP_request",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_HTTP = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0h\0\0\0\u{10}\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.Uppers.the_HTTP",
+      schema: "\0h\0\0\0@\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.Uppers.the_HTTP",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let HTTPS = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0o\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.Uppers.HTTPS",
+      schema: "\0o\0\0\0@\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.Uppers.HTTPS",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let HTTPS_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0p\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Uppers.HTTPS_request",
+      schema: "\0p\0\0\0@\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Uppers.HTTPS_request",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_HTTPS_request = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0q\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.names.Uppers.the_HTTPS_request",
+      schema: "\0q\0\0\0@\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.names.Uppers.the_HTTPS_request",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_HTTPS = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0r\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Uppers.the_HTTPS",
+      schema: "\0r\0\0\0@\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Uppers.the_HTTPS",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let URL = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0y\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}$\0swift_proto_testing.names.Uppers.URL",
+      schema: "\0y\0\0\0@\0\0\0\0\0\0\0\u{5}$\0swift_proto_testing.names.Uppers.URL",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let URL_value = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0z\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Uppers.URL_value",
+      schema: "\0z\0\0\0@\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Uppers.URL_value",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_URL_value = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0{\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Uppers.the_URL_value",
+      schema: "\0{\0\0\0@\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Uppers.the_URL_value",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_URL = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0|\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}(\0swift_proto_testing.names.Uppers.the_URL",
+      schema: "\0|\0\0\0@\0\0\0\0\0\0\0\u{5}(\0swift_proto_testing.names.Uppers.the_URL",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let ID = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{d}\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.Uppers.ID",
+      schema: "\0\u{d}\u{1}\0\0@\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.names.Uppers.ID",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let ID_number = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{e}\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Uppers.ID_number",
+      schema: "\0\u{e}\u{1}\0\0@\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.Uppers.ID_number",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let the_ID_number = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{f}\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Uppers.the_ID_number",
+      schema: "\0\u{f}\u{1}\0\0@\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.Uppers.the_ID_number",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let request_ID = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0\u{10}\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.Uppers.request_ID",
+      schema: "\0\u{10}\u{1}\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.Uppers.request_ID",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
   }
@@ -11946,82 +11946,82 @@ nonisolated extension SwiftProtoTesting_Names_Uppers {
 nonisolated extension SwiftProtoTesting_Names_WordCase {
   enum Extensions {
     static let Http = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0I\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.WordCase.Http",
+      schema: "\0I\u{1}\0\0@\0\0\0\0\0\0\0\u{5}'\0swift_proto_testing.names.WordCase.Http",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let HttpRequest = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0J\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.WordCase.HttpRequest",
+      schema: "\0J\u{1}\0\0@\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.WordCase.HttpRequest",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let TheHttpRequest = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0K\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}1\0swift_proto_testing.names.WordCase.TheHttpRequest",
+      schema: "\0K\u{1}\0\0@\0\0\0\0\0\0\0\u{5}1\0swift_proto_testing.names.WordCase.TheHttpRequest",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let TheHttp = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0L\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.WordCase.TheHttp",
+      schema: "\0L\u{1}\0\0@\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.names.WordCase.TheHttp",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let Https = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0S\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}(\0swift_proto_testing.names.WordCase.Https",
+      schema: "\0S\u{1}\0\0@\0\0\0\0\0\0\0\u{5}(\0swift_proto_testing.names.WordCase.Https",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let HttpsRequest = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0T\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}/\0swift_proto_testing.names.WordCase.HttpsRequest",
+      schema: "\0T\u{1}\0\0@\0\0\0\0\0\0\0\u{5}/\0swift_proto_testing.names.WordCase.HttpsRequest",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let TheHttpsRequest = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0U\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.names.WordCase.TheHttpsRequest",
+      schema: "\0U\u{1}\0\0@\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.names.WordCase.TheHttpsRequest",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let TheHttps = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0V\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.WordCase.TheHttps",
+      schema: "\0V\u{1}\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.WordCase.TheHttps",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let Url = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0]\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.WordCase.Url",
+      schema: "\0]\u{1}\0\0@\0\0\0\0\0\0\0\u{5}&\0swift_proto_testing.names.WordCase.Url",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let UrlValue = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0^\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.WordCase.UrlValue",
+      schema: "\0^\u{1}\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.WordCase.UrlValue",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let TheUrlValue = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0_\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.WordCase.TheUrlValue",
+      schema: "\0_\u{1}\0\0@\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.WordCase.TheUrlValue",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let TheUrl = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0`\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.WordCase.TheUrl",
+      schema: "\0`\u{1}\0\0@\0\0\0\0\0\0\0\u{5})\0swift_proto_testing.names.WordCase.TheUrl",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let Id = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0q\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.WordCase.Id",
+      schema: "\0q\u{1}\0\0@\0\0\0\0\0\0\0\u{5}%\0swift_proto_testing.names.WordCase.Id",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let IdNumber = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0r\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.WordCase.IdNumber",
+      schema: "\0r\u{1}\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.names.WordCase.IdNumber",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let TheIdNumber = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0s\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.WordCase.TheIdNumber",
+      schema: "\0s\u{1}\0\0@\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.names.WordCase.TheIdNumber",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
 
     static let RequestId = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Names_ExtensionNamingInitials>(
-      schema: "\0t\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5},\0swift_proto_testing.names.WordCase.RequestId",
+      schema: "\0t\u{1}\0\0@\0\0\0\0\0\0\0\u{5},\0swift_proto_testing.names.WordCase.RequestId",
       extendedMessageResolver: { SwiftProtoTesting_Names_ExtensionNamingInitials.messageSchema }
     )
   }

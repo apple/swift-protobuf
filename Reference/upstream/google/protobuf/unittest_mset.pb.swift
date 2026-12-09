@@ -364,7 +364,7 @@ nonisolated let Proto2Unittest_UnittestMset_Extensions: SwiftProtobuf.SimpleExte
 nonisolated extension Proto2Unittest_TestMessageSetExtension1 {
   enum Extensions {
     static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestMessageSetExtension1>, Proto2WireformatUnittest_TestMessageSet>(
-      schema: "\00&^\0\u{10}\0\0\0\0\0\u{1}\0\u{b}(\0proto2_unittest.TestMessageSetExtension1",
+      schema: "\00&^\0@\0\0\0\0\0\u{1}\0\u{b}(\0proto2_unittest.TestMessageSetExtension1",
       extendedMessageResolver: { Proto2WireformatUnittest_TestMessageSet.messageSchema },
       submessageOrEnumResolver: { .message(Proto2Unittest_TestMessageSetExtension1.messageSchema) }
     )
@@ -374,7 +374,7 @@ nonisolated extension Proto2Unittest_TestMessageSetExtension1 {
 nonisolated extension Proto2Unittest_TestMessageSetExtension2 {
   enum Extensions {
     static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestMessageSetExtension2>, Proto2WireformatUnittest_TestMessageSet>(
-      schema: "\0y;^\0\u{10}\0\0\0\0\0\u{1}\0\u{b}(\0proto2_unittest.TestMessageSetExtension2",
+      schema: "\0y;^\0@\0\0\0\0\0\u{1}\0\u{b}(\0proto2_unittest.TestMessageSetExtension2",
       extendedMessageResolver: { Proto2WireformatUnittest_TestMessageSet.messageSchema },
       submessageOrEnumResolver: { .message(Proto2Unittest_TestMessageSetExtension2.messageSchema) }
     )
@@ -384,7 +384,7 @@ nonisolated extension Proto2Unittest_TestMessageSetExtension2 {
 nonisolated extension Proto2Unittest_TestMessageSetExtension3 {
   enum Extensions {
     static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestMessageSetExtension3>, Proto2WireformatUnittest_TestMessageSet>(
-      schema: "\0)C\u{e}]\u{10}\0\0\0\0\0\u{1}\0\u{b}(\0proto2_unittest.TestMessageSetExtension3",
+      schema: "\0)C\u{e}]@\0\0\0\0\0\u{1}\0\u{b}(\0proto2_unittest.TestMessageSetExtension3",
       extendedMessageResolver: { Proto2WireformatUnittest_TestMessageSet.messageSchema },
       submessageOrEnumResolver: { .message(Proto2Unittest_TestMessageSetExtension3.messageSchema) }
     )
@@ -490,7 +490,7 @@ nonisolated extension Proto2Unittest_TestMessageSetExtension3: SwiftProtobuf.Gen
 }
 
 nonisolated extension Proto2Unittest_RawMessageSet: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\u{1}\0\u{a}\u{1d}\0proto2_unittest.RawMessageSet"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{a}\u{1d}\0proto2_unittest.RawMessageSet"
   private static let _protobuf_reflectionData: Swift.StaticString = "4\0\0\0@:k'\"MIJww:\u{16}+|8_XZsy\\K~q\r5 \nu\u{4}O\u{16}D\u{3}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

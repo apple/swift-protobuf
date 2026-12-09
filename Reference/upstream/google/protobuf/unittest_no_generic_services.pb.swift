@@ -100,7 +100,7 @@ nonisolated let Proto2Unittest_NoGenericServicesTest_UnittestNoGenericServices_E
 // accessors for the extension fields on the messages directly.
 
 nonisolated let Proto2Unittest_NoGenericServicesTest_Extensions_test_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, Proto2Unittest_NoGenericServicesTest_TestMessage>(
-  schema: "\0h\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{5}7\0proto2_unittest.no_generic_services_test.test_extension",
+  schema: "\0h\u{7}\0\0@\0\0\0\0\0\0\0\u{5}7\0proto2_unittest.no_generic_services_test.test_extension",
   extendedMessageResolver: { Proto2Unittest_NoGenericServicesTest_TestMessage.messageSchema }
 )
 

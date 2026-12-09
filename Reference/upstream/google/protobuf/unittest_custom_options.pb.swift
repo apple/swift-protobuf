@@ -1616,263 +1616,263 @@ nonisolated let Proto2Unittest_UnittestCustomOptions_Extensions: SwiftProtobuf.S
 // accessors for the extension fields on the messages directly.
 
 nonisolated let Proto2Unittest_Extensions_file_opt1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt64>, SwiftProtobuf.Google_Protobuf_FileOptions>(
-  schema: "\0\u{e}\u{1d}X\u{3}\u{10}\0\0\0\0\0\0\0\u{4}\u{19}\0proto2_unittest.file_opt1",
+  schema: "\0\u{e}\u{1d}X\u{3}@\0\0\0\0\0\0\0\u{4}\u{19}\0proto2_unittest.file_opt1",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FileOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_message_opt1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0\u{1c}-X\u{3}\u{10}\0\0\0\0\0\0\0\u{5}\u{1c}\0proto2_unittest.message_opt1",
+  schema: "\0\u{1c}-X\u{3}@\0\0\0\0\0\0\0\u{5}\u{1c}\0proto2_unittest.message_opt1",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_field_opt1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed64>, SwiftProtobuf.Google_Protobuf_FieldOptions>(
-  schema: "\0\u{8}<X\u{3}\u{10}\0\0\0\0\0\0\0\u{6}\u{1a}\0proto2_unittest.field_opt1",
+  schema: "\0\u{8}<X\u{3}@\0\0\0\0\0\0\0\u{6}\u{1a}\0proto2_unittest.field_opt1",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FieldOptions.messageSchema }
 )
 
 /// This is useful for testing that we correctly register default values for
 /// extension options.
 nonisolated let Proto2Unittest_Extensions_field_opt2 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtobuf.Google_Protobuf_FieldOptions>(
-  schema: "\09!Y\u{3}\u{10}\0\0\0\0\0\0\0\u{5}\u{1a}\0proto2_unittest.field_opt2",
+  schema: "\09!Y\u{3}@\0\0\0\0\0\0\0\u{5}\u{1a}\0proto2_unittest.field_opt2",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FieldOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_oneof_opt1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtobuf.Google_Protobuf_OneofOptions>(
-  schema: "\0O5X\u{3}\u{10}\0\0\0\0\0\0\0\u{5}\u{1a}\0proto2_unittest.oneof_opt1",
+  schema: "\0O5X\u{3}@\0\0\0\0\0\0\0\u{5}\u{1a}\0proto2_unittest.oneof_opt1",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_OneofOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_enum_opt1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed32>, SwiftProtobuf.Google_Protobuf_EnumOptions>(
-  schema: "\0h\u{1e}Y\u{3}\u{10}\0\0\0\0\0\0\0\u{f}\u{19}\0proto2_unittest.enum_opt1",
+  schema: "\0h\u{1e}Y\u{3}@\0\0\0\0\0\0\0\u{f}\u{19}\0proto2_unittest.enum_opt1",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_EnumOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_enum_value_opt1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtobuf.Google_Protobuf_EnumValueOptions>(
-  schema: "\0f _\0\u{10}\0\0\0\0\0\0\0\u{5}\u{1f}\0proto2_unittest.enum_value_opt1",
+  schema: "\0f _\0@\0\0\0\0\0\0\0\u{5}\u{1f}\0proto2_unittest.enum_value_opt1",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_EnumValueOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_service_opt1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt64>, SwiftProtobuf.Google_Protobuf_ServiceOptions>(
-  schema: "\0\"6a\u{3}\u{10}\0\0\0\0\0\0\0\u{12}\u{1c}\0proto2_unittest.service_opt1",
+  schema: "\0\"6a\u{3}@\0\0\0\0\0\0\0\u{12}\u{1c}\0proto2_unittest.service_opt1",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_ServiceOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_method_opt1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2Unittest_MethodOpt1>, SwiftProtobuf.Google_Protobuf_MethodOptions>(
-  schema: "\0,Oa\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{e}\u{1b}\0proto2_unittest.method_opt1",
+  schema: "\0,Oa\u{3}@\0\0\0\0\0\u{1}\0\u{e}\u{1b}\0proto2_unittest.method_opt1",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MethodOptions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_MethodOpt1.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_removed_option = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0\"~W\u{3}\u{10}\0\0\0\0\0\0\0\u{8}\u{1e}\0proto2_unittest.removed_option",
+  schema: "\0\"~W\u{3}@\0\0\0\0\0\0\0\u{8}\u{1e}\0proto2_unittest.removed_option",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_deprecated_option = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0L\u{1d}X\u{3}\u{10}\0\0\0\0\0\0\0\u{8}!\0proto2_unittest.deprecated_option",
+  schema: "\0L\u{1d}X\u{3}@\0\0\0\0\0\0\0\u{8}!\0proto2_unittest.deprecated_option",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_custom_option_lifetimes_message = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_CustomOptionLifetimesMessage>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0B\u{1d}X\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{b}/\0proto2_unittest.custom_option_lifetimes_message",
+  schema: "\0B\u{1d}X\u{3}@\0\0\0\0\0\u{1}\0\u{b}/\0proto2_unittest.custom_option_lifetimes_message",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_CustomOptionLifetimesMessage.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_custom_option_lifetimes_enum = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2Unittest_CustomOptionLifetimesEnum>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0>\u{1d}X\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{e},\0proto2_unittest.custom_option_lifetimes_enum",
+  schema: "\0>\u{1d}X\u{3}@\0\0\0\0\0\u{1}\0\u{e},\0proto2_unittest.custom_option_lifetimes_enum",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_CustomOptionLifetimesEnum.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_custom_option_lifetimes_message = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<Proto2Unittest_CustomOptionLifetimesMessage>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0=\u{1d}X\u{3}\u{12}\0\0\0\0\0\u{1}\0\u{b}8\0proto2_unittest.repeated_custom_option_lifetimes_message",
+  schema: "\0=\u{1d}X\u{3}H\0\0\0\0\0\u{1}\0\u{b}8\0proto2_unittest.repeated_custom_option_lifetimes_message",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_CustomOptionLifetimesMessage.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_custom_nested_option = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_CustomOptionLifetimesMessage>(
-  schema: "\0e\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}$\0proto2_unittest.custom_nested_option",
+  schema: "\0e\0\0\0@\0\0\0\0\0\0\0\u{9}$\0proto2_unittest.custom_nested_option",
   extendedMessageResolver: { Proto2Unittest_CustomOptionLifetimesMessage.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_bool_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0j+V\u{3}\u{10}\0\0\0\0\0\0\0\u{8}\u{18}\0proto2_unittest.bool_opt",
+  schema: "\0j+V\u{3}@\0\0\0\0\0\0\0\u{8}\u{18}\0proto2_unittest.bool_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_int32_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0m(V\u{3}\u{10}\0\0\0\0\0\0\0\u{5}\u{19}\0proto2_unittest.int32_opt",
+  schema: "\0m(V\u{3}@\0\0\0\0\0\0\0\u{5}\u{19}\0proto2_unittest.int32_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_int64_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt64>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0F'V\u{3}\u{10}\0\0\0\0\0\0\0\u{3}\u{19}\0proto2_unittest.int64_opt",
+  schema: "\0F'V\u{3}@\0\0\0\0\0\0\0\u{3}\u{19}\0proto2_unittest.int64_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_uint32_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\00\"V\u{3}\u{10}\0\0\0\0\0\0\0\u{d}\u{1a}\0proto2_unittest.uint32_opt",
+  schema: "\00\"V\u{3}@\0\0\0\0\0\0\0\u{d}\u{1a}\0proto2_unittest.uint32_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_uint64_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt64>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0_\u{e}V\u{3}\u{10}\0\0\0\0\0\0\0\u{4}\u{1a}\0proto2_unittest.uint64_opt",
+  schema: "\0_\u{e}V\u{3}@\0\0\0\0\0\0\0\u{4}\u{1a}\0proto2_unittest.uint64_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_sint32_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt32>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0@\u{8}V\u{3}\u{10}\0\0\0\0\0\0\0\u{11}\u{1a}\0proto2_unittest.sint32_opt",
+  schema: "\0@\u{8}V\u{3}@\0\0\0\0\0\0\0\u{11}\u{1a}\0proto2_unittest.sint32_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_sint64_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt64>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0\u{7f}\u{2}V\u{3}\u{10}\0\0\0\0\0\0\0\u{12}\u{1a}\0proto2_unittest.sint64_opt",
+  schema: "\0\u{7f}\u{2}V\u{3}@\0\0\0\0\0\0\0\u{12}\u{1a}\0proto2_unittest.sint64_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_fixed32_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed32>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0S~U\u{3}\u{10}\0\0\0\0\0\0\0\u{7}\u{1b}\0proto2_unittest.fixed32_opt",
+  schema: "\0S~U\u{3}@\0\0\0\0\0\0\0\u{7}\u{1b}\0proto2_unittest.fixed32_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_fixed64_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed64>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0b}U\u{3}\u{10}\0\0\0\0\0\0\0\u{6}\u{1b}\0proto2_unittest.fixed64_opt",
+  schema: "\0b}U\u{3}@\0\0\0\0\0\0\0\u{6}\u{1b}\0proto2_unittest.fixed64_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_sfixed32_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed32>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0UqU\u{3}\u{10}\0\0\0\0\0\0\0\u{f}\u{1c}\0proto2_unittest.sfixed32_opt",
+  schema: "\0UqU\u{3}@\0\0\0\0\0\0\0\u{f}\u{1c}\0proto2_unittest.sfixed32_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_sfixed64_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed64>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0c\u{a}U\u{3}\u{10}\0\0\0\0\0\0\0\u{10}\u{1c}\0proto2_unittest.sfixed64_opt",
+  schema: "\0c\u{a}U\u{3}@\0\0\0\0\0\0\0\u{10}\u{1c}\0proto2_unittest.sfixed64_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_float_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFloat>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0~;T\u{3}\u{10}\0\0\0\0\0\0\0\u{2}\u{19}\0proto2_unittest.float_opt",
+  schema: "\0~;T\u{3}@\0\0\0\0\0\0\0\u{2}\u{19}\0proto2_unittest.float_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_double_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufDouble>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0M+T\u{3}\u{10}\0\0\0\0\0\0\0\u{1}\u{1a}\0proto2_unittest.double_opt",
+  schema: "\0M+T\u{3}@\0\0\0\0\0\0\0\u{1}\u{1a}\0proto2_unittest.double_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_string_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0E+T\u{3}\u{10}\0\0\0\0\0\0\0\u{9}\u{1a}\0proto2_unittest.string_opt",
+  schema: "\0E+T\u{3}@\0\0\0\0\0\0\0\u{9}\u{1a}\0proto2_unittest.string_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_bytes_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0\u{16}+T\u{3}\u{10}\0\0\0\0\0\0\0\u{c}\u{19}\0proto2_unittest.bytes_opt",
+  schema: "\0\u{16}+T\u{3}@\0\0\0\0\0\0\0\u{c}\u{19}\0proto2_unittest.bytes_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_enum_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2Unittest_DummyMessageContainingEnum.TestEnumType>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0\u{11}+T\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{e}\u{18}\0proto2_unittest.enum_opt",
+  schema: "\0\u{11}+T\u{3}@\0\0\0\0\0\u{1}\0\u{e}\u{18}\0proto2_unittest.enum_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_DummyMessageContainingEnum.TestEnumType.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_message_type_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_DummyMessageInvalidAsOptionType>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0/rS\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{b} \0proto2_unittest.message_type_opt",
+  schema: "\0/rS\u{3}@\0\0\0\0\0\u{1}\0\u{b} \0proto2_unittest.message_type_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_DummyMessageInvalidAsOptionType.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_mooo = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, Proto2Unittest_ComplexOptionType1>(
-  schema: "\0[`S\u{3}\u{10}\0\0\0\0\0\0\0\u{5}\u{14}\0proto2_unittest.mooo",
+  schema: "\0[`S\u{3}@\0\0\0\0\0\0\0\u{5}\u{14}\0proto2_unittest.mooo",
   extendedMessageResolver: { Proto2Unittest_ComplexOptionType1.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_corge = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_ComplexOptionType3>, Proto2Unittest_ComplexOptionType1>(
-  schema: "\0R^S\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{15}\0proto2_unittest.corge",
+  schema: "\0R^S\u{3}@\0\0\0\0\0\u{1}\0\u{b}\u{15}\0proto2_unittest.corge",
   extendedMessageResolver: { Proto2Unittest_ComplexOptionType1.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_ComplexOptionType3.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_grault = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, Proto2Unittest_ComplexOptionType2>(
-  schema: "\0o|R\u{3}\u{10}\0\0\0\0\0\0\0\u{5}\u{16}\0proto2_unittest.grault",
+  schema: "\0o|R\u{3}@\0\0\0\0\0\0\0\u{5}\u{16}\0proto2_unittest.grault",
   extendedMessageResolver: { Proto2Unittest_ComplexOptionType2.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_garply = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_ComplexOptionType1>, Proto2Unittest_ComplexOptionType2>(
-  schema: "\0HuR\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{16}\0proto2_unittest.garply",
+  schema: "\0HuR\u{3}@\0\0\0\0\0\u{1}\0\u{b}\u{16}\0proto2_unittest.garply",
   extendedMessageResolver: { Proto2Unittest_ComplexOptionType2.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_ComplexOptionType1.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_complex_opt1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_ComplexOptionType1>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0$\\R\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0proto2_unittest.complex_opt1",
+  schema: "\0$\\R\u{3}@\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0proto2_unittest.complex_opt1",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_ComplexOptionType1.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_complex_opt2 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_ComplexOptionType2>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0U\u{f}R\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0proto2_unittest.complex_opt2",
+  schema: "\0U\u{f}R\u{3}@\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0proto2_unittest.complex_opt2",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_ComplexOptionType2.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_complex_opt3 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_ComplexOptionType3>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0o\u{b}R\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0proto2_unittest.complex_opt3",
+  schema: "\0o\u{b}R\u{3}@\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0proto2_unittest.complex_opt3",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_ComplexOptionType3.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_ComplexOpt6 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalGroupExtensionField<Proto2Unittest_ComplexOpt6>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0LKO\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{a}\u{1b}\0proto2_unittest.complexopt6",
+  schema: "\0LKO\u{3}@\0\0\0\0\0\u{1}\0\u{a}\u{1b}\0proto2_unittest.complexopt6",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_ComplexOpt6.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_fileopt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_Aggregate>, SwiftProtobuf.Google_Protobuf_FileOptions>(
-  schema: "\0O]0\u{7}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{17}\0proto2_unittest.fileopt",
+  schema: "\0O]0\u{7}@\0\0\0\0\0\u{1}\0\u{b}\u{17}\0proto2_unittest.fileopt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FileOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_Aggregate.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_msgopt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_Aggregate>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0\u{18}j0\u{7}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{16}\0proto2_unittest.msgopt",
+  schema: "\0\u{18}j0\u{7}@\0\0\0\0\0\u{1}\0\u{b}\u{16}\0proto2_unittest.msgopt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_Aggregate.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_fieldopt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_Aggregate>, SwiftProtobuf.Google_Protobuf_FieldOptions>(
-  schema: "\0\u{1e}t0\u{7}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{18}\0proto2_unittest.fieldopt",
+  schema: "\0\u{1e}t0\u{7}@\0\0\0\0\0\u{1}\0\u{b}\u{18}\0proto2_unittest.fieldopt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FieldOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_Aggregate.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_enumopt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_Aggregate>, SwiftProtobuf.Google_Protobuf_EnumOptions>(
-  schema: "\0R\u{2}1\u{7}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{17}\0proto2_unittest.enumopt",
+  schema: "\0R\u{2}1\u{7}@\0\0\0\0\0\u{1}\0\u{b}\u{17}\0proto2_unittest.enumopt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_EnumOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_Aggregate.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_enumvalopt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_Aggregate>, SwiftProtobuf.Google_Protobuf_EnumValueOptions>(
-  schema: "\0I\u{1f}1\u{7}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{1a}\0proto2_unittest.enumvalopt",
+  schema: "\0I\u{1f}1\u{7}@\0\0\0\0\0\u{1}\0\u{b}\u{1a}\0proto2_unittest.enumvalopt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_EnumValueOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_Aggregate.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_serviceopt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_Aggregate>, SwiftProtobuf.Google_Protobuf_ServiceOptions>(
-  schema: "\09o1\u{7}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{1a}\0proto2_unittest.serviceopt",
+  schema: "\09o1\u{7}@\0\0\0\0\0\u{1}\0\u{b}\u{1a}\0proto2_unittest.serviceopt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_ServiceOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_Aggregate.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_methodopt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_Aggregate>, SwiftProtobuf.Google_Protobuf_MethodOptions>(
-  schema: "\0\u{9}i2\u{7}\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{19}\0proto2_unittest.methodopt",
+  schema: "\0\u{9}i2\u{7}@\0\0\0\0\0\u{1}\0\u{b}\u{19}\0proto2_unittest.methodopt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MethodOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_Aggregate.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_required_enum_opt = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_OldOptionType>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\0\u{f}MO2\u{10}\0\0\0\0\0\u{1}\0\u{b}!\0proto2_unittest.required_enum_opt",
+  schema: "\0\u{f}MO2@\0\0\0\0\0\u{1}\0\u{b}!\0proto2_unittest.required_enum_opt",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_OldOptionType.messageSchema) }
 )
@@ -1880,7 +1880,7 @@ nonisolated let Proto2Unittest_Extensions_required_enum_opt = SwiftProtobuf.Mess
 nonisolated extension Proto2Unittest_ComplexOptionType2.ComplexOptionType4 {
   enum Extensions {
     static let complex_opt4 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_ComplexOptionType2.ComplexOptionType4>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-      schema: "\0\u{a}uQ\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{b}B\0proto2_unittest.ComplexOptionType2.ComplexOptionType4.complex_opt4",
+      schema: "\0\u{a}uQ\u{3}@\0\0\0\0\0\u{1}\0\u{b}B\0proto2_unittest.ComplexOptionType2.ComplexOptionType4.complex_opt4",
       extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
       submessageOrEnumResolver: { .message(Proto2Unittest_ComplexOptionType2.ComplexOptionType4.messageSchema) }
     )
@@ -1890,7 +1890,7 @@ nonisolated extension Proto2Unittest_ComplexOptionType2.ComplexOptionType4 {
 nonisolated extension Proto2Unittest_AggregateMessageSetElement {
   enum Extensions {
     static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_AggregateMessageSetElement>, Proto2Unittest_AggregateMessageSet>(
-      schema: "\0vk.\u{7}\u{10}\0\0\0\0\0\u{1}\0\u{b}*\0proto2_unittest.AggregateMessageSetElement",
+      schema: "\0vk.\u{7}@\0\0\0\0\0\u{1}\0\u{b}*\0proto2_unittest.AggregateMessageSetElement",
       extendedMessageResolver: { Proto2Unittest_AggregateMessageSet.messageSchema },
       submessageOrEnumResolver: { .message(Proto2Unittest_AggregateMessageSetElement.messageSchema) }
     )
@@ -1900,7 +1900,7 @@ nonisolated extension Proto2Unittest_AggregateMessageSetElement {
 nonisolated extension Proto2Unittest_Aggregate {
   enum Extensions {
     static let nested = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_Aggregate>, SwiftProtobuf.Google_Protobuf_FileOptions>(
-      schema: "\0'Q0\u{7}\u{10}\0\0\0\0\0\u{1}\0\u{b} \0proto2_unittest.Aggregate.nested",
+      schema: "\0'Q0\u{7}@\0\0\0\0\0\u{1}\0\u{b} \0proto2_unittest.Aggregate.nested",
       extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FileOptions.messageSchema },
       submessageOrEnumResolver: { .message(Proto2Unittest_Aggregate.messageSchema) }
     )
@@ -1910,7 +1910,7 @@ nonisolated extension Proto2Unittest_Aggregate {
 nonisolated extension Proto2Unittest_NestedOptionType {
   enum Extensions {
     static let nested_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtobuf.Google_Protobuf_FileOptions>(
-      schema: "\0}xb\u{3}\u{10}\0\0\0\0\0\0\0\u{5}1\0proto2_unittest.NestedOptionType.nested_extension",
+      schema: "\0}xb\u{3}@\0\0\0\0\0\0\0\u{5}1\0proto2_unittest.NestedOptionType.nested_extension",
       extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FileOptions.messageSchema }
     )
   }
@@ -1937,7 +1937,7 @@ nonisolated extension Proto2Unittest_AggregateEnum {
 }
 
 nonisolated extension Proto2Unittest_CustomOptionLifetimesMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0 \u{4}\0\0\0\0\0\u{3}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{4}\0\0\0\u{2}\0\0\u{10}\u{3}\0\u{1}\0\u{e}\u{5}\0\0\0\0\0\00\u{2}\0\u{2}\0\u{b},\0proto2_unittest.CustomOptionLifetimesMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0 \u{4}\0\0\0\0\0\u{3}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{4}\0\0\0\u{8}\0\0\u{10}\u{3}\0\u{1}\0\u{e}\u{5}\0\0\0\0\0\00\u{2}\0\u{2}\0\u{b},\0proto2_unittest.CustomOptionLifetimesMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "D\u{2}\0\0\u{10}\u{7f}\u{7}*\u{5}ZORHt_LN1,V2\u{7f}7+3oEN!j?%{%c\u{8}v6jTQd{Ew1\u{1a}yCunkjNR`e\u{1b}lsibpF\u{14}q@E@9BH*CS3HM]h|Us$}\u{1}\u{1e}C!\u{14}\\8\"}bc[&\u{b}wMohjw-B ,J2/\\l}{CEJ4\tcK8lu\n\u{7f}\u{1e}w@S!\u{1e}:\u{15}rt^y.fE\u{11}^4!xC^\u{10},7\u{1a}hLTA\u{10}V\u{13}\u{1}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -1965,7 +1965,7 @@ nonisolated extension Proto2Unittest_NestedCustomOptionLifetimesMessage: SwiftPr
 }
 
 nonisolated extension Proto2Unittest_TestMessageWithCustomOptions: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\u{4}\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{8}\0\0{\u{7f}\0\0\u{5}\u{3}\0\0\0\u{4}\0\0 \u{1}\0\u{1}\0\u{b},\0proto2_unittest.TestMessageWithCustomOptions"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\u{4}\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{8}\0\0{\u{7f}\0\0\u{5}\u{3}\0\0\0\u{10}\0\0 \u{1}\0\u{1}\0\u{b},\0proto2_unittest.TestMessageWithCustomOptions"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{4}\u{1}\0\0 \u{7f}EPAZ[,E\u{3} r4S/sd7j'/{+Q[)M\u{1}Y\u{5})XeBj >@{\u{12}DhjOv/@`\u{1f}e\u{f}\00=1?G:\u{5}\u{1f}\u{2}T@O0\u{15} G> >f0-z\u{18}lY\u{1a}-ge-\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -2146,7 +2146,7 @@ nonisolated extension Proto2Unittest_SettingRealsFromNegativeNan: SwiftProtobuf.
 }
 
 nonisolated extension Proto2Unittest_ComplexOptionType1: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0 \u{5}\0\0\0\0\0\u{3}\0\0\u{6}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\u{2}\0\0\u{10}\u{3}\0\0\0\u{5}\u{5}\0\0\0\u{4}\0\0 \u{4}\0\u{1}\0\u{b}\"\0proto2_unittest.ComplexOptionType1"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0 \u{5}\0\0\0\0\0\u{3}\0\0\u{6}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\u{8}\0\0\u{10}\u{3}\0\0\0\u{5}\u{5}\0\0\0\u{10}\0\0 \u{4}\0\u{1}\0\u{b}\"\0proto2_unittest.ComplexOptionType1"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{1}\0\0 \u{7f}\t1=ZC#DC -un\u{16}VS\ttw=\u{b}tO\u{e}z/4\u{e}LV1+8Zp@\\\u{1f}h\u{19}Obqq\u{f}4\u{2}\u{1f}\u{b}lDFu[0`POTIm7J|8\u{7f} [?6n|0FMPt<{^:\u{1c}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -2165,7 +2165,7 @@ nonisolated extension Proto2Unittest_ComplexOptionType1: SwiftProtobuf.Generated
 }
 
 nonisolated extension Proto2Unittest_ComplexOptionType2: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0 \u{4}\0\0\0\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{1}\00\u{2}\0\u{1}\0\u{b}\u{4}\0\0\0\u{2}\0\0\u{10}\u{3}\0\u{1}\0\u{b}\"\0proto2_unittest.ComplexOptionType2"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0 \u{4}\0\0\0\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{1}\00\u{2}\0\u{1}\0\u{b}\u{4}\0\0\0\u{8}\0\0\u{10}\u{3}\0\u{1}\0\u{b}\"\0proto2_unittest.ComplexOptionType2"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\0\0\0\u{10}?&Ti\u{6}*\u{10}8r\u{17}\u{11}|xa\u{15}\u{8}\t1V|hIx=\u{19}b5A\u{7f}(EC\u{12}3?w<+n=hj\t+ic(>$9<\u{1f}\0B\"[)!pN\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

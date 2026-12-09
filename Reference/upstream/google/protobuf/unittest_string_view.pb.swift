@@ -151,29 +151,29 @@ nonisolated let Proto2Unittest_UnittestStringView_Extensions: SwiftProtobuf.Simp
 // accessors for the extension fields on the messages directly.
 
 nonisolated let Proto2Unittest_Extensions_singular_string_view_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestStringViewExtension>(
-  schema: "\0\u{1}\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}.\0proto2_unittest.singular_string_view_extension",
+  schema: "\0\u{1}\0\0\0@\0\0\0\0\0\0\0\u{9}.\0proto2_unittest.singular_string_view_extension",
   extendedMessageResolver: { Proto2Unittest_TestStringViewExtension.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_singular_bytes_view_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, Proto2Unittest_TestStringViewExtension>(
-  schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}-\0proto2_unittest.singular_bytes_view_extension",
+  schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{c}-\0proto2_unittest.singular_bytes_view_extension",
   extendedMessageResolver: { Proto2Unittest_TestStringViewExtension.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_string_view_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestStringViewExtension>(
-  schema: "\0\u{3}\0\0\0\u{12}\0\0\0\0\0\0\0\u{9}.\0proto2_unittest.repeated_string_view_extension",
+  schema: "\0\u{3}\0\0\0H\0\0\0\0\0\0\0\u{9}.\0proto2_unittest.repeated_string_view_extension",
   extendedMessageResolver: { Proto2Unittest_TestStringViewExtension.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_bytes_view_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufBytes>, Proto2Unittest_TestStringViewExtension>(
-  schema: "\0\u{4}\0\0\0\u{12}\0\0\0\0\0\0\0\u{c}-\0proto2_unittest.repeated_bytes_view_extension",
+  schema: "\0\u{4}\0\0\0H\0\0\0\0\0\0\0\u{c}-\0proto2_unittest.repeated_bytes_view_extension",
   extendedMessageResolver: { Proto2Unittest_TestStringViewExtension.messageSchema }
 )
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Proto2Unittest_TestStringView: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{5}\0\0\0\0\0\u{2}\0\0\u{6}\0\0\u{2}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\0\0P\u{1}\0\0\0\u{c}\u{3}\0\0\0\u{2}\0\0\u{10}\u{2}\0\0\0\u{9}\u{4}\0\0\0\u{2}\u{1}\0\u{10}\u{3}\0\0\0\u{c}\u{5}\0\0\0\0\u{1}\0@\u{4}\0\0\0\u{9}\u{1e}\0proto2_unittest.TestStringView"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{5}\0\0\0\0\0\u{2}\0\0\u{6}\0\0\u{2}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\0\0P\u{1}\0\0\0\u{c}\u{3}\0\0\0\u{8}\0\0\u{10}\u{2}\0\0\0\u{9}\u{4}\0\0\0\u{8}\u{1}\0\u{10}\u{3}\0\0\0\u{c}\u{5}\0\0\0\0\u{1}\0@\u{4}\0\0\0\u{9}\u{1e}\0proto2_unittest.TestStringView"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\u{2}\0\0\0?(&%ZO\u{2}+\rPLN1,V2\u{7f}7+3qQH\u{7f}\u{14}t(E~0nn{'~\t\u{16} :S*NS\u{1f}y\u{14}-K~?-\t{uB&X.%\u{2}w#\u{1f}n7h^n$W|zy#b8*mY\u{17}e%\u{b}I\\uhzZQ4_y\u{12}\u{1a} v>e)\u{1f}S{ au\u{6}\u{1d}{fKP\tfs\u{1c};'\u{e}s#NybT]h:/8;'\u{1b}!+(\u{16}D\u{10}\u{7}A1:xiH\u{1a}%\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

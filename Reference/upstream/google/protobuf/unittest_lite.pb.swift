@@ -2829,147 +2829,147 @@ nonisolated let Proto2Unittest_UnittestLite_Extensions: SwiftProtobuf.SimpleExte
 
 /// Singular
 nonisolated let Proto2Unittest_Extensions_optional_int32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{1}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}-\0proto2_unittest.optional_int32_extension_lite",
+  schema: "\0\u{1}\0\0\0@\0\0\0\0\0\0\0\u{5}-\0proto2_unittest.optional_int32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_int64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{3}-\0proto2_unittest.optional_int64_extension_lite",
+  schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{3}-\0proto2_unittest.optional_int64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_uint32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{3}\0\0\0\u{10}\0\0\0\0\0\0\0\u{d}.\0proto2_unittest.optional_uint32_extension_lite",
+  schema: "\0\u{3}\0\0\0@\0\0\0\0\0\0\0\u{d}.\0proto2_unittest.optional_uint32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_uint64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{4}\0\0\0\u{10}\0\0\0\0\0\0\0\u{4}.\0proto2_unittest.optional_uint64_extension_lite",
+  schema: "\0\u{4}\0\0\0@\0\0\0\0\0\0\0\u{4}.\0proto2_unittest.optional_uint64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_sint32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{5}\0\0\0\u{10}\0\0\0\0\0\0\0\u{11}.\0proto2_unittest.optional_sint32_extension_lite",
+  schema: "\0\u{5}\0\0\0@\0\0\0\0\0\0\0\u{11}.\0proto2_unittest.optional_sint32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_sint64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{6}\0\0\0\u{10}\0\0\0\0\0\0\0\u{12}.\0proto2_unittest.optional_sint64_extension_lite",
+  schema: "\0\u{6}\0\0\0@\0\0\0\0\0\0\0\u{12}.\0proto2_unittest.optional_sint64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_fixed32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{7}\0\0\0\u{10}\0\0\0\0\0\0\0\u{7}/\0proto2_unittest.optional_fixed32_extension_lite",
+  schema: "\0\u{7}\0\0\0@\0\0\0\0\0\0\0\u{7}/\0proto2_unittest.optional_fixed32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_fixed64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{8}\0\0\0\u{10}\0\0\0\0\0\0\0\u{6}/\0proto2_unittest.optional_fixed64_extension_lite",
+  schema: "\0\u{8}\0\0\0@\0\0\0\0\0\0\0\u{6}/\0proto2_unittest.optional_fixed64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_sfixed32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{9}\0\0\0\u{10}\0\0\0\0\0\0\0\u{f}0\0proto2_unittest.optional_sfixed32_extension_lite",
+  schema: "\0\u{9}\0\0\0@\0\0\0\0\0\0\0\u{f}0\0proto2_unittest.optional_sfixed32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_sfixed64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{a}\0\0\0\u{10}\0\0\0\0\0\0\0\u{10}0\0proto2_unittest.optional_sfixed64_extension_lite",
+  schema: "\0\u{a}\0\0\0@\0\0\0\0\0\0\0\u{10}0\0proto2_unittest.optional_sfixed64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_float_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFloat>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{b}\0\0\0\u{10}\0\0\0\0\0\0\0\u{2}-\0proto2_unittest.optional_float_extension_lite",
+  schema: "\0\u{b}\0\0\0@\0\0\0\0\0\0\0\u{2}-\0proto2_unittest.optional_float_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_double_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufDouble>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{c}\0\0\0\u{10}\0\0\0\0\0\0\0\u{1}.\0proto2_unittest.optional_double_extension_lite",
+  schema: "\0\u{c}\0\0\0@\0\0\0\0\0\0\0\u{1}.\0proto2_unittest.optional_double_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_bool_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{d}\0\0\0\u{10}\0\0\0\0\0\0\0\u{8},\0proto2_unittest.optional_bool_extension_lite",
+  schema: "\0\u{d}\0\0\0@\0\0\0\0\0\0\0\u{8},\0proto2_unittest.optional_bool_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_string_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{e}\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}.\0proto2_unittest.optional_string_extension_lite",
+  schema: "\0\u{e}\0\0\0@\0\0\0\0\0\0\0\u{9}.\0proto2_unittest.optional_string_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_bytes_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{f}\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}-\0proto2_unittest.optional_bytes_extension_lite",
+  schema: "\0\u{f}\0\0\0@\0\0\0\0\0\0\0\u{c}-\0proto2_unittest.optional_bytes_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_OptionalGroup_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalGroupExtensionField<Proto2Unittest_OptionalGroup_extension_lite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{10}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{a},\0proto2_unittest.optionalgroup_extension_lite",
+  schema: "\0\u{10}\0\0\0@\0\0\0\0\0\u{1}\0\u{a},\0proto2_unittest.optionalgroup_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_OptionalGroup_extension_lite.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_nested_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestAllTypesLite.NestedMessage>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{12}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}6\0proto2_unittest.optional_nested_message_extension_lite",
+  schema: "\0\u{12}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}6\0proto2_unittest.optional_nested_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_TestAllTypesLite.NestedMessage.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_foreign_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_ForeignMessageLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{13}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}7\0proto2_unittest.optional_foreign_message_extension_lite",
+  schema: "\0\u{13}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}7\0proto2_unittest.optional_foreign_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_ForeignMessageLite.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_import_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2UnittestImport_ImportMessageLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{14}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}6\0proto2_unittest.optional_import_message_extension_lite",
+  schema: "\0\u{14}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}6\0proto2_unittest.optional_import_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2UnittestImport_ImportMessageLite.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_nested_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2Unittest_TestAllTypesLite.NestedEnum>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{15}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.optional_nested_enum_extension_lite",
+  schema: "\0\u{15}\0\0\0@\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.optional_nested_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_TestAllTypesLite.NestedEnum.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_foreign_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2Unittest_ForeignEnumLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{16}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}4\0proto2_unittest.optional_foreign_enum_extension_lite",
+  schema: "\0\u{16}\0\0\0@\0\0\0\0\0\u{1}\0\u{e}4\0proto2_unittest.optional_foreign_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_ForeignEnumLite.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_import_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2UnittestImport_ImportEnumLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{17}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.optional_import_enum_extension_lite",
+  schema: "\0\u{17}\0\0\0@\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.optional_import_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2UnittestImport_ImportEnumLite.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_string_piece_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{18}\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}4\0proto2_unittest.optional_string_piece_extension_lite",
+  schema: "\0\u{18}\0\0\0@\0\0\0\0\0\0\0\u{9}4\0proto2_unittest.optional_string_piece_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 /// TODO: ctype=CORD is not supported for extension. Add
 /// ctype=CORD option back after it is supported.
 nonisolated let Proto2Unittest_Extensions_optional_cord_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{19}\0\0\0\u{10}\0\0\0\0\0\0\0\u{9},\0proto2_unittest.optional_cord_extension_lite",
+  schema: "\0\u{19}\0\0\0@\0\0\0\0\0\0\0\u{9},\0proto2_unittest.optional_cord_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_bytes_cord_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0V\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}2\0proto2_unittest.optional_bytes_cord_extension_lite",
+  schema: "\0V\0\0\0@\0\0\0\0\0\0\0\u{c}2\0proto2_unittest.optional_bytes_cord_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_public_import_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2UnittestImport_PublicImportMessageLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{1a}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}=\0proto2_unittest.optional_public_import_message_extension_lite",
+  schema: "\0\u{1a}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}=\0proto2_unittest.optional_public_import_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2UnittestImport_PublicImportMessageLite.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_optional_lazy_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestAllTypesLite.NestedMessage>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{1b}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}4\0proto2_unittest.optional_lazy_message_extension_lite",
+  schema: "\0\u{1b}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}4\0proto2_unittest.optional_lazy_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_TestAllTypesLite.NestedMessage.messageSchema) }
 )
@@ -2977,348 +2977,348 @@ nonisolated let Proto2Unittest_Extensions_optional_lazy_message_extension_lite =
 /// "unverified_lazy" is copied from the counterpart field in TestAllTypes.
 /// An extension can't be labeled as "unverified_lazy".
 nonisolated let Proto2Unittest_Extensions_optional_unverified_lazy_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestAllTypesLite.NestedMessage>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{1c}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}?\0proto2_unittest.optional_unverified_lazy_message_extension_lite",
+  schema: "\0\u{1c}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}?\0proto2_unittest.optional_unverified_lazy_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_TestAllTypesLite.NestedMessage.messageSchema) }
 )
 
 /// Repeated
 nonisolated let Proto2Unittest_Extensions_repeated_int32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\u{1f}\0\0\0\u{12}\0\0\0\0\0\0\0\u{5}-\0proto2_unittest.repeated_int32_extension_lite",
+  schema: "\0\u{1f}\0\0\0H\0\0\0\0\0\0\0\u{5}-\0proto2_unittest.repeated_int32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_int64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufInt64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0 \0\0\0\u{12}\0\0\0\0\0\0\0\u{3}-\0proto2_unittest.repeated_int64_extension_lite",
+  schema: "\0 \0\0\0H\0\0\0\0\0\0\0\u{3}-\0proto2_unittest.repeated_int64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_uint32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufUInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0!\0\0\0\u{12}\0\0\0\0\0\0\0\u{d}.\0proto2_unittest.repeated_uint32_extension_lite",
+  schema: "\0!\0\0\0H\0\0\0\0\0\0\0\u{d}.\0proto2_unittest.repeated_uint32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_uint64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufUInt64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0\"\0\0\0\u{12}\0\0\0\0\0\0\0\u{4}.\0proto2_unittest.repeated_uint64_extension_lite",
+  schema: "\0\"\0\0\0H\0\0\0\0\0\0\0\u{4}.\0proto2_unittest.repeated_uint64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_sint32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0#\0\0\0\u{12}\0\0\0\0\0\0\0\u{11}.\0proto2_unittest.repeated_sint32_extension_lite",
+  schema: "\0#\0\0\0H\0\0\0\0\0\0\0\u{11}.\0proto2_unittest.repeated_sint32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_sint64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSInt64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0$\0\0\0\u{12}\0\0\0\0\0\0\0\u{12}.\0proto2_unittest.repeated_sint64_extension_lite",
+  schema: "\0$\0\0\0H\0\0\0\0\0\0\0\u{12}.\0proto2_unittest.repeated_sint64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_fixed32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0%\0\0\0\u{12}\0\0\0\0\0\0\0\u{7}/\0proto2_unittest.repeated_fixed32_extension_lite",
+  schema: "\0%\0\0\0H\0\0\0\0\0\0\0\u{7}/\0proto2_unittest.repeated_fixed32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_fixed64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0&\0\0\0\u{12}\0\0\0\0\0\0\0\u{6}/\0proto2_unittest.repeated_fixed64_extension_lite",
+  schema: "\0&\0\0\0H\0\0\0\0\0\0\0\u{6}/\0proto2_unittest.repeated_fixed64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_sfixed32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSFixed32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0'\0\0\0\u{12}\0\0\0\0\0\0\0\u{f}0\0proto2_unittest.repeated_sfixed32_extension_lite",
+  schema: "\0'\0\0\0H\0\0\0\0\0\0\0\u{f}0\0proto2_unittest.repeated_sfixed32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_sfixed64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSFixed64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0(\0\0\0\u{12}\0\0\0\0\0\0\0\u{10}0\0proto2_unittest.repeated_sfixed64_extension_lite",
+  schema: "\0(\0\0\0H\0\0\0\0\0\0\0\u{10}0\0proto2_unittest.repeated_sfixed64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_float_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFloat>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0)\0\0\0\u{12}\0\0\0\0\0\0\0\u{2}-\0proto2_unittest.repeated_float_extension_lite",
+  schema: "\0)\0\0\0H\0\0\0\0\0\0\0\u{2}-\0proto2_unittest.repeated_float_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_double_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufDouble>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0*\0\0\0\u{12}\0\0\0\0\0\0\0\u{1}.\0proto2_unittest.repeated_double_extension_lite",
+  schema: "\0*\0\0\0H\0\0\0\0\0\0\0\u{1}.\0proto2_unittest.repeated_double_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_bool_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufBool>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0+\0\0\0\u{12}\0\0\0\0\0\0\0\u{8},\0proto2_unittest.repeated_bool_extension_lite",
+  schema: "\0+\0\0\0H\0\0\0\0\0\0\0\u{8},\0proto2_unittest.repeated_bool_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_string_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0,\0\0\0\u{12}\0\0\0\0\0\0\0\u{9}.\0proto2_unittest.repeated_string_extension_lite",
+  schema: "\0,\0\0\0H\0\0\0\0\0\0\0\u{9}.\0proto2_unittest.repeated_string_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_bytes_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufBytes>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0-\0\0\0\u{12}\0\0\0\0\0\0\0\u{c}-\0proto2_unittest.repeated_bytes_extension_lite",
+  schema: "\0-\0\0\0H\0\0\0\0\0\0\0\u{c}-\0proto2_unittest.repeated_bytes_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_RepeatedGroup_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedGroupExtensionField<Proto2Unittest_RepeatedGroup_extension_lite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0.\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{a},\0proto2_unittest.repeatedgroup_extension_lite",
+  schema: "\0.\0\0\0H\0\0\0\0\0\u{1}\0\u{a},\0proto2_unittest.repeatedgroup_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_RepeatedGroup_extension_lite.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_nested_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<Proto2Unittest_TestAllTypesLite.NestedMessage>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\00\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}6\0proto2_unittest.repeated_nested_message_extension_lite",
+  schema: "\00\0\0\0H\0\0\0\0\0\u{1}\0\u{b}6\0proto2_unittest.repeated_nested_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_TestAllTypesLite.NestedMessage.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_foreign_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<Proto2Unittest_ForeignMessageLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\01\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}7\0proto2_unittest.repeated_foreign_message_extension_lite",
+  schema: "\01\0\0\0H\0\0\0\0\0\u{1}\0\u{b}7\0proto2_unittest.repeated_foreign_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_ForeignMessageLite.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_import_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<Proto2UnittestImport_ImportMessageLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\02\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}6\0proto2_unittest.repeated_import_message_extension_lite",
+  schema: "\02\0\0\0H\0\0\0\0\0\u{1}\0\u{b}6\0proto2_unittest.repeated_import_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2UnittestImport_ImportMessageLite.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_nested_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<Proto2Unittest_TestAllTypesLite.NestedEnum>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\03\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.repeated_nested_enum_extension_lite",
+  schema: "\03\0\0\0H\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.repeated_nested_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_TestAllTypesLite.NestedEnum.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_foreign_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<Proto2Unittest_ForeignEnumLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\04\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e}4\0proto2_unittest.repeated_foreign_enum_extension_lite",
+  schema: "\04\0\0\0H\0\0\0\0\0\u{1}\0\u{e}4\0proto2_unittest.repeated_foreign_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_ForeignEnumLite.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_import_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<Proto2UnittestImport_ImportEnumLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\05\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.repeated_import_enum_extension_lite",
+  schema: "\05\0\0\0H\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.repeated_import_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2UnittestImport_ImportEnumLite.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_string_piece_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\06\0\0\0\u{12}\0\0\0\0\0\0\0\u{9}4\0proto2_unittest.repeated_string_piece_extension_lite",
+  schema: "\06\0\0\0H\0\0\0\0\0\0\0\u{9}4\0proto2_unittest.repeated_string_piece_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 /// TODO: ctype=CORD is not supported for extension. Add
 /// ctype=CORD option back after it is supported.
 nonisolated let Proto2Unittest_Extensions_repeated_cord_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\07\0\0\0\u{12}\0\0\0\0\0\0\0\u{9},\0proto2_unittest.repeated_cord_extension_lite",
+  schema: "\07\0\0\0H\0\0\0\0\0\0\0\u{9},\0proto2_unittest.repeated_cord_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_lazy_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<Proto2Unittest_TestAllTypesLite.NestedMessage>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\09\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}4\0proto2_unittest.repeated_lazy_message_extension_lite",
+  schema: "\09\0\0\0H\0\0\0\0\0\u{1}\0\u{b}4\0proto2_unittest.repeated_lazy_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_TestAllTypesLite.NestedMessage.messageSchema) }
 )
 
 /// Singular with defaults
 nonisolated let Proto2Unittest_Extensions_default_int32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0=\0\0\0\u{10}\0\0\0\0\0\0\0\u{5},\0proto2_unittest.default_int32_extension_lite",
+  schema: "\0=\0\0\0@\0\0\0\0\0\0\0\u{5},\0proto2_unittest.default_int32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_int64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0>\0\0\0\u{10}\0\0\0\0\0\0\0\u{3},\0proto2_unittest.default_int64_extension_lite",
+  schema: "\0>\0\0\0@\0\0\0\0\0\0\0\u{3},\0proto2_unittest.default_int64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_uint32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0?\0\0\0\u{10}\0\0\0\0\0\0\0\u{d}-\0proto2_unittest.default_uint32_extension_lite",
+  schema: "\0?\0\0\0@\0\0\0\0\0\0\0\u{d}-\0proto2_unittest.default_uint32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_uint64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0@\0\0\0\u{10}\0\0\0\0\0\0\0\u{4}-\0proto2_unittest.default_uint64_extension_lite",
+  schema: "\0@\0\0\0@\0\0\0\0\0\0\0\u{4}-\0proto2_unittest.default_uint64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_sint32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0A\0\0\0\u{10}\0\0\0\0\0\0\0\u{11}-\0proto2_unittest.default_sint32_extension_lite",
+  schema: "\0A\0\0\0@\0\0\0\0\0\0\0\u{11}-\0proto2_unittest.default_sint32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_sint64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0B\0\0\0\u{10}\0\0\0\0\0\0\0\u{12}-\0proto2_unittest.default_sint64_extension_lite",
+  schema: "\0B\0\0\0@\0\0\0\0\0\0\0\u{12}-\0proto2_unittest.default_sint64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_fixed32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0C\0\0\0\u{10}\0\0\0\0\0\0\0\u{7}.\0proto2_unittest.default_fixed32_extension_lite",
+  schema: "\0C\0\0\0@\0\0\0\0\0\0\0\u{7}.\0proto2_unittest.default_fixed32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_fixed64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0D\0\0\0\u{10}\0\0\0\0\0\0\0\u{6}.\0proto2_unittest.default_fixed64_extension_lite",
+  schema: "\0D\0\0\0@\0\0\0\0\0\0\0\u{6}.\0proto2_unittest.default_fixed64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_sfixed32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0E\0\0\0\u{10}\0\0\0\0\0\0\0\u{f}/\0proto2_unittest.default_sfixed32_extension_lite",
+  schema: "\0E\0\0\0@\0\0\0\0\0\0\0\u{f}/\0proto2_unittest.default_sfixed32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_sfixed64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed64>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0F\0\0\0\u{10}\0\0\0\0\0\0\0\u{10}/\0proto2_unittest.default_sfixed64_extension_lite",
+  schema: "\0F\0\0\0@\0\0\0\0\0\0\0\u{10}/\0proto2_unittest.default_sfixed64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_float_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFloat>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0G\0\0\0\u{10}\0\0\0\0\0\0\0\u{2},\0proto2_unittest.default_float_extension_lite",
+  schema: "\0G\0\0\0@\0\0\0\0\0\0\0\u{2},\0proto2_unittest.default_float_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_double_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufDouble>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0H\0\0\0\u{10}\0\0\0\0\0\0\0\u{1}-\0proto2_unittest.default_double_extension_lite",
+  schema: "\0H\0\0\0@\0\0\0\0\0\0\0\u{1}-\0proto2_unittest.default_double_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_bool_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0I\0\0\0\u{10}\0\0\0\0\0\0\0\u{8}+\0proto2_unittest.default_bool_extension_lite",
+  schema: "\0I\0\0\0@\0\0\0\0\0\0\0\u{8}+\0proto2_unittest.default_bool_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_string_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0J\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}-\0proto2_unittest.default_string_extension_lite",
+  schema: "\0J\0\0\0@\0\0\0\0\0\0\0\u{9}-\0proto2_unittest.default_string_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_bytes_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0K\0\0\0\u{10}\0\0\0\0\0\0\0\u{c},\0proto2_unittest.default_bytes_extension_lite",
+  schema: "\0K\0\0\0@\0\0\0\0\0\0\0\u{c},\0proto2_unittest.default_bytes_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_nested_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2Unittest_TestAllTypesLite.NestedEnum>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0Q\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}2\0proto2_unittest.default_nested_enum_extension_lite",
+  schema: "\0Q\0\0\0@\0\0\0\0\0\u{1}\0\u{e}2\0proto2_unittest.default_nested_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_TestAllTypesLite.NestedEnum.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_foreign_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2Unittest_ForeignEnumLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0R\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.default_foreign_enum_extension_lite",
+  schema: "\0R\0\0\0@\0\0\0\0\0\u{1}\0\u{e}3\0proto2_unittest.default_foreign_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_ForeignEnumLite.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_import_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2UnittestImport_ImportEnumLite>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0S\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}2\0proto2_unittest.default_import_enum_extension_lite",
+  schema: "\0S\0\0\0@\0\0\0\0\0\u{1}\0\u{e}2\0proto2_unittest.default_import_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2UnittestImport_ImportEnumLite.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_default_string_piece_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0T\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}3\0proto2_unittest.default_string_piece_extension_lite",
+  schema: "\0T\0\0\0@\0\0\0\0\0\0\0\u{9}3\0proto2_unittest.default_string_piece_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 /// TODO: ctype=CORD is not supported for extension. Add
 /// ctype=CORD option back after it is supported.
 nonisolated let Proto2Unittest_Extensions_default_cord_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0U\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}+\0proto2_unittest.default_cord_extension_lite",
+  schema: "\0U\0\0\0@\0\0\0\0\0\0\0\u{9}+\0proto2_unittest.default_cord_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 /// For oneof test
 nonisolated let Proto2Unittest_Extensions_oneof_uint32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0o\0\0\0\u{10}\0\0\0\0\0\0\0\u{d}+\0proto2_unittest.oneof_uint32_extension_lite",
+  schema: "\0o\0\0\0@\0\0\0\0\0\0\0\u{d}+\0proto2_unittest.oneof_uint32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_oneof_nested_message_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestAllTypesLite.NestedMessage>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0p\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}3\0proto2_unittest.oneof_nested_message_extension_lite",
+  schema: "\0p\0\0\0@\0\0\0\0\0\u{1}\0\u{b}3\0proto2_unittest.oneof_nested_message_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_TestAllTypesLite.NestedMessage.messageSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_oneof_string_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0q\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}+\0proto2_unittest.oneof_string_extension_lite",
+  schema: "\0q\0\0\0@\0\0\0\0\0\0\0\u{9}+\0proto2_unittest.oneof_string_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_oneof_bytes_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, Proto2Unittest_TestAllExtensionsLite>(
-  schema: "\0r\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}*\0proto2_unittest.oneof_bytes_extension_lite",
+  schema: "\0r\0\0\0@\0\0\0\0\0\0\0\u{c}*\0proto2_unittest.oneof_bytes_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_int32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt32>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0Z\0\0\0\u{1a}\0\0\0\0\0\0\0\u{5}+\0proto2_unittest.packed_int32_extension_lite",
+  schema: "\0Z\0\0\0h\0\0\0\0\0\0\0\u{5}+\0proto2_unittest.packed_int32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_int64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt64>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0[\0\0\0\u{1a}\0\0\0\0\0\0\0\u{3}+\0proto2_unittest.packed_int64_extension_lite",
+  schema: "\0[\0\0\0h\0\0\0\0\0\0\0\u{3}+\0proto2_unittest.packed_int64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_uint32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufUInt32>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0\\\0\0\0\u{1a}\0\0\0\0\0\0\0\u{d},\0proto2_unittest.packed_uint32_extension_lite",
+  schema: "\0\\\0\0\0h\0\0\0\0\0\0\0\u{d},\0proto2_unittest.packed_uint32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_uint64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufUInt64>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0]\0\0\0\u{1a}\0\0\0\0\0\0\0\u{4},\0proto2_unittest.packed_uint64_extension_lite",
+  schema: "\0]\0\0\0h\0\0\0\0\0\0\0\u{4},\0proto2_unittest.packed_uint64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_sint32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSInt32>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0^\0\0\0\u{1a}\0\0\0\0\0\0\0\u{11},\0proto2_unittest.packed_sint32_extension_lite",
+  schema: "\0^\0\0\0h\0\0\0\0\0\0\0\u{11},\0proto2_unittest.packed_sint32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_sint64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSInt64>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0_\0\0\0\u{1a}\0\0\0\0\0\0\0\u{12},\0proto2_unittest.packed_sint64_extension_lite",
+  schema: "\0_\0\0\0h\0\0\0\0\0\0\0\u{12},\0proto2_unittest.packed_sint64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_fixed32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFixed32>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0`\0\0\0\u{1a}\0\0\0\0\0\0\0\u{7}-\0proto2_unittest.packed_fixed32_extension_lite",
+  schema: "\0`\0\0\0h\0\0\0\0\0\0\0\u{7}-\0proto2_unittest.packed_fixed32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_fixed64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFixed64>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0a\0\0\0\u{1a}\0\0\0\0\0\0\0\u{6}-\0proto2_unittest.packed_fixed64_extension_lite",
+  schema: "\0a\0\0\0h\0\0\0\0\0\0\0\u{6}-\0proto2_unittest.packed_fixed64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_sfixed32_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSFixed32>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0b\0\0\0\u{1a}\0\0\0\0\0\0\0\u{f}.\0proto2_unittest.packed_sfixed32_extension_lite",
+  schema: "\0b\0\0\0h\0\0\0\0\0\0\0\u{f}.\0proto2_unittest.packed_sfixed32_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_sfixed64_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSFixed64>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0c\0\0\0\u{1a}\0\0\0\0\0\0\0\u{10}.\0proto2_unittest.packed_sfixed64_extension_lite",
+  schema: "\0c\0\0\0h\0\0\0\0\0\0\0\u{10}.\0proto2_unittest.packed_sfixed64_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_float_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFloat>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0d\0\0\0\u{1a}\0\0\0\0\0\0\0\u{2}+\0proto2_unittest.packed_float_extension_lite",
+  schema: "\0d\0\0\0h\0\0\0\0\0\0\0\u{2}+\0proto2_unittest.packed_float_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_double_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufDouble>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0e\0\0\0\u{1a}\0\0\0\0\0\0\0\u{1},\0proto2_unittest.packed_double_extension_lite",
+  schema: "\0e\0\0\0h\0\0\0\0\0\0\0\u{1},\0proto2_unittest.packed_double_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_bool_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufBool>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0f\0\0\0\u{1a}\0\0\0\0\0\0\0\u{8}*\0proto2_unittest.packed_bool_extension_lite",
+  schema: "\0f\0\0\0h\0\0\0\0\0\0\0\u{8}*\0proto2_unittest.packed_bool_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema }
 )
 
 nonisolated let Proto2Unittest_Extensions_packed_enum_extension_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<Proto2Unittest_ForeignEnumLite>, Proto2Unittest_TestPackedExtensionsLite>(
-  schema: "\0g\0\0\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}*\0proto2_unittest.packed_enum_extension_lite",
+  schema: "\0g\0\0\0h\0\0\0\0\0\u{1}\0\u{e}*\0proto2_unittest.packed_enum_extension_lite",
   extendedMessageResolver: { Proto2Unittest_TestPackedExtensionsLite.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_ForeignEnumLite.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_test_all_types_lite = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestAllTypesLite>, Proto2Unittest_TestHugeFieldNumbersLite>(
-  schema: "\0`*\u{7f}\u{7f}\u{11}\0\0\0\0\0\u{1}\0\u{b}#\0proto2_unittest.test_all_types_lite",
+  schema: "\0`*\u{7f}\u{7f}A\0\0\0\0\0\u{1}\0\u{b}#\0proto2_unittest.test_all_types_lite",
   extendedMessageResolver: { Proto2Unittest_TestHugeFieldNumbersLite.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_TestAllTypesLite.messageSchema) }
 )
@@ -3326,7 +3326,7 @@ nonisolated let Proto2Unittest_Extensions_test_all_types_lite = SwiftProtobuf.Me
 nonisolated extension Proto2Unittest_TestNestedExtensionLite {
   enum Extensions {
     static let nested_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, Proto2Unittest_TestAllExtensionsLite>(
-      schema: "\09`\0\0\u{10}\0\0\0\0\0\0\0\u{5}8\0proto2_unittest.TestNestedExtensionLite.nested_extension",
+      schema: "\09`\0\0@\0\0\0\0\0\0\0\u{5}8\0proto2_unittest.TestNestedExtensionLite.nested_extension",
       extendedMessageResolver: { Proto2Unittest_TestAllExtensionsLite.messageSchema }
     )
   }
@@ -3335,13 +3335,13 @@ nonisolated extension Proto2Unittest_TestNestedExtensionLite {
 nonisolated extension Proto2Unittest_TestParsingMergeLite {
   enum Extensions {
     static let optional_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestAllTypesLite>, Proto2Unittest_TestParsingMergeLite>(
-      schema: "\0h\u{7}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}1\0proto2_unittest.TestParsingMergeLite.optional_ext",
+      schema: "\0h\u{7}\0\0@\0\0\0\0\0\u{1}\0\u{b}1\0proto2_unittest.TestParsingMergeLite.optional_ext",
       extendedMessageResolver: { Proto2Unittest_TestParsingMergeLite.messageSchema },
       submessageOrEnumResolver: { .message(Proto2Unittest_TestAllTypesLite.messageSchema) }
     )
 
     static let repeated_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<Proto2Unittest_TestAllTypesLite>, Proto2Unittest_TestParsingMergeLite>(
-      schema: "\0i\u{7}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}1\0proto2_unittest.TestParsingMergeLite.repeated_ext",
+      schema: "\0i\u{7}\0\0H\0\0\0\0\0\u{1}\0\u{b}1\0proto2_unittest.TestParsingMergeLite.repeated_ext",
       extendedMessageResolver: { Proto2Unittest_TestParsingMergeLite.messageSchema },
       submessageOrEnumResolver: { .message(Proto2Unittest_TestAllTypesLite.messageSchema) }
     )
@@ -3369,7 +3369,7 @@ nonisolated extension Proto2Unittest_V2EnumLite {
 }
 
 nonisolated extension Proto2Unittest_TestAllTypesLite: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0H\u{1}\0P\0\0\0\0\01\0\0\u{11}\0\0\u{19}\0\0\0\0\0\u{a}\0\0\u{7}\0\0\u{4}\0\0\u{1}\0\0\0\0\u{14}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0h\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\0\u{18}\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0p\0\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\0\u{1c}\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0x\0\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\0 \0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0\0\u{1}\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\0$\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0\u{8}\u{1}\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0(\0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0\u{10}\u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0\u{10}\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0\0\00\u{f}\0\u{8}\0\u{a}\u{12}\0\0\0\0\u{1}\00\u{10}\0\u{5}\0\u{b}\u{13}\0\0\0\0\u{2}\00\u{11}\0\u{6}\0\u{b}\u{14}\0\0\0\0\u{3}\00\u{12}\0\u{7}\0\u{b}\u{15}\0\0\0\0,\0\0\u{13}\0\u{1}\0\u{e}\u{16}\0\0\0\00\0\0\u{14}\0\u{2}\0\u{e}\u{17}\0\0\0\04\0\0\u{15}\0\u{3}\0\u{e}\u{18}\0\0\0\0\u{1}\0@\u{16}\0\0\0\u{9}\u{19}\0\0\0\0\u{2}\0@\u{17}\0\0\0\u{9}\u{1a}\0\0\0\0\u{4}\00\u{18}\0\u{9}\0\u{b}\u{1b}\0\0\0\0\u{5}\00\u{19}\0\u{5}\0\u{b}\u{1c}\0\0\0\0\u{6}\00\u{1a}\0\u{5}\0\u{b}\u{1f}\0\0\0\u{2}\0\0\u{10}1\0\0\0\u{5} \0\0\0\u{2}\u{1}\0\u{10}2\0\0\0\u{3}!\0\0\0\u{2}\u{2}\0\u{10}3\0\0\0\u{d}\"\0\0\0\u{2}\u{3}\0\u{10}4\0\0\0\u{4}#\0\0\0\u{2}\u{4}\0\u{10}5\0\0\0\u{11}$\0\0\0\u{2}\u{5}\0\u{10}6\0\0\0\u{12}%\0\0\0\u{2}\u{6}\0\u{10}7\0\0\0\u{7}&\0\0\0\u{2}\u{7}\0\u{10}8\0\0\0\u{6}'\0\0\0\u{2}\u{8}\0\u{10}9\0\0\0\u{f}(\0\0\0\u{2}\u{9}\0\u{10}:\0\0\0\u{10})\0\0\0\u{2}\u{a}\0\u{10};\0\0\0\u{2}*\0\0\0\u{2}\u{b}\0\u{10}<\0\0\0\u{1}+\0\0\0\u{2}\u{c}\0\u{10}=\0\0\0\u{8},\0\0\0\u{2}\u{d}\0\u{10}>\0\0\0\u{9}-\0\0\0\u{2}\u{e}\0\u{10}?\0\0\0\u{c}.\0\0\0\u{2}\u{f}\0\u{10}@\0\u{4}\0\u{a}0\0\0\0\u{2}\u{10}\0\u{10}A\0\u{5}\0\u{b}1\0\0\0\u{2}\u{11}\0\u{10}B\0\u{6}\0\u{b}2\0\0\0\u{2}\u{12}\0\u{10}C\0\u{7}\0\u{b}3\0\0\0\u{2}\u{13}\0\u{10}D\0\u{1}\0\u{e}4\0\0\0\u{2}\u{14}\0\u{10}E\0\u{2}\0\u{e}5\0\0\0\u{2}\u{15}\0\u{10}F\0\u{3}\0\u{e}6\0\0\0\u{2}\u{16}\0\u{10}G\0\0\0\u{9}7\0\0\0\u{2}\u{17}\0\u{10}H\0\0\0\u{9}9\0\0\0\u{2}\u{18}\0\u{10}I\0\u{5}\0\u{b}=\0\0\0\08\0\0\u{1b}\0\0\0\u{5}>\0\0\0\0\u{18}\u{1}\0\u{1c}\0\0\0\u{3}?\0\0\0\0<\0\0\u{1d}\0\0\0\u{d}@\0\0\0\0 \u{1}\0\u{1e}\0\0\0\u{4}A\0\0\0\0@\0\0\u{1f}\0\0\0\u{11}B\0\0\0\0(\u{1}\0 \0\0\0\u{12}C\0\0\0\0D\0\0!\0\0\0\u{7}D\0\0\0\00\u{1}\0\"\0\0\0\u{6}E\0\0\0\0H\0\0#\0\0\0\u{f}F\0\0\0\08\u{1}\0$\0\0\0\u{10}G\0\0\0\0L\0\0%\0\0\0\u{2}H\0\0\0\0@\u{1}\0&\0\0\0\u{1}I\0\0\0\0\u{11}\0\0'\0\0\0\u{8}J\0\0\0\0\u{3}\0@(\0\0\0\u{9}K\0\0\0\0\u{1}\0P)\0\0\0\u{c}Q\0\0\0\0P\0\0*\0\u{1}\0\u{e}R\0\0\0\0T\0\0+\0\u{2}\0\u{e}S\0\0\0\0X\0\0,\0\u{3}\0\u{e}T\0\0\0\0\u{4}\0@-\0\0\0\u{9}U\0\0\0\0\u{5}\0@.\0\0\0\u{9}V\0\0\0\0\u{2}\0P/\0\0\0\u{c}o\0\0\0\0\\\0\0s\u{7f}\0\0\u{d}p\0\0\0\0\u{7}\00s\u{7f}\u{5}\0\u{b}q\0\0\0\0\u{6}\0@s\u{7f}\0\0\u{9}r\0\0\0\0\u{3}\0Ps\u{7f}\0\0\u{c}s\0\0\0\0\u{8}\00s\u{7f}\u{5}\0\u{b}t\0\0\0\0`\0\00\0\0\0\u{5}u\0\0\0\0\u{9}\00s\u{7f}\u{a}\0\u{b} \0proto2_unittest.TestAllTypesLite"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0H\u{1}\0P\0\0\0\0\01\0\0\u{11}\0\0\u{19}\0\0\0\0\0\u{a}\0\0\u{7}\0\0\u{4}\0\0\u{1}\0\0\0\0\u{14}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0h\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\0\u{18}\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0p\0\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\0\u{1c}\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0x\0\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\0 \0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0\0\u{1}\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\0$\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0\u{8}\u{1}\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0(\0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0\u{10}\u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0\u{10}\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0\0\00\u{f}\0\u{8}\0\u{a}\u{12}\0\0\0\0\u{1}\00\u{10}\0\u{5}\0\u{b}\u{13}\0\0\0\0\u{2}\00\u{11}\0\u{6}\0\u{b}\u{14}\0\0\0\0\u{3}\00\u{12}\0\u{7}\0\u{b}\u{15}\0\0\0\0,\0\0\u{13}\0\u{1}\0\u{e}\u{16}\0\0\0\00\0\0\u{14}\0\u{2}\0\u{e}\u{17}\0\0\0\04\0\0\u{15}\0\u{3}\0\u{e}\u{18}\0\0\0\0\u{1}\0@\u{16}\0\0\0\u{9}\u{19}\0\0\0\0\u{2}\0@\u{17}\0\0\0\u{9}\u{1a}\0\0\0\0\u{4}\00\u{18}\0\u{9}\0\u{b}\u{1b}\0\0\0\0\u{5}\00\u{19}\0\u{5}\0\u{b}\u{1c}\0\0\0\0\u{6}\00\u{1a}\0\u{5}\0\u{b}\u{1f}\0\0\0\u{8}\0\0\u{10}1\0\0\0\u{5} \0\0\0\u{8}\u{1}\0\u{10}2\0\0\0\u{3}!\0\0\0\u{8}\u{2}\0\u{10}3\0\0\0\u{d}\"\0\0\0\u{8}\u{3}\0\u{10}4\0\0\0\u{4}#\0\0\0\u{8}\u{4}\0\u{10}5\0\0\0\u{11}$\0\0\0\u{8}\u{5}\0\u{10}6\0\0\0\u{12}%\0\0\0\u{8}\u{6}\0\u{10}7\0\0\0\u{7}&\0\0\0\u{8}\u{7}\0\u{10}8\0\0\0\u{6}'\0\0\0\u{8}\u{8}\0\u{10}9\0\0\0\u{f}(\0\0\0\u{8}\u{9}\0\u{10}:\0\0\0\u{10})\0\0\0\u{8}\u{a}\0\u{10};\0\0\0\u{2}*\0\0\0\u{8}\u{b}\0\u{10}<\0\0\0\u{1}+\0\0\0\u{8}\u{c}\0\u{10}=\0\0\0\u{8},\0\0\0\u{8}\u{d}\0\u{10}>\0\0\0\u{9}-\0\0\0\u{8}\u{e}\0\u{10}?\0\0\0\u{c}.\0\0\0\u{8}\u{f}\0\u{10}@\0\u{4}\0\u{a}0\0\0\0\u{8}\u{10}\0\u{10}A\0\u{5}\0\u{b}1\0\0\0\u{8}\u{11}\0\u{10}B\0\u{6}\0\u{b}2\0\0\0\u{8}\u{12}\0\u{10}C\0\u{7}\0\u{b}3\0\0\0\u{8}\u{13}\0\u{10}D\0\u{1}\0\u{e}4\0\0\0\u{8}\u{14}\0\u{10}E\0\u{2}\0\u{e}5\0\0\0\u{8}\u{15}\0\u{10}F\0\u{3}\0\u{e}6\0\0\0\u{8}\u{16}\0\u{10}G\0\0\0\u{9}7\0\0\0\u{8}\u{17}\0\u{10}H\0\0\0\u{9}9\0\0\0\u{8}\u{18}\0\u{10}I\0\u{5}\0\u{b}=\0\0\0\08\0\0\u{1b}\0\0\0\u{5}>\0\0\0\0\u{18}\u{1}\0\u{1c}\0\0\0\u{3}?\0\0\0\0<\0\0\u{1d}\0\0\0\u{d}@\0\0\0\0 \u{1}\0\u{1e}\0\0\0\u{4}A\0\0\0\0@\0\0\u{1f}\0\0\0\u{11}B\0\0\0\0(\u{1}\0 \0\0\0\u{12}C\0\0\0\0D\0\0!\0\0\0\u{7}D\0\0\0\00\u{1}\0\"\0\0\0\u{6}E\0\0\0\0H\0\0#\0\0\0\u{f}F\0\0\0\08\u{1}\0$\0\0\0\u{10}G\0\0\0\0L\0\0%\0\0\0\u{2}H\0\0\0\0@\u{1}\0&\0\0\0\u{1}I\0\0\0\0\u{11}\0\0'\0\0\0\u{8}J\0\0\0\0\u{3}\0@(\0\0\0\u{9}K\0\0\0\0\u{1}\0P)\0\0\0\u{c}Q\0\0\0\0P\0\0*\0\u{1}\0\u{e}R\0\0\0\0T\0\0+\0\u{2}\0\u{e}S\0\0\0\0X\0\0,\0\u{3}\0\u{e}T\0\0\0\0\u{4}\0@-\0\0\0\u{9}U\0\0\0\0\u{5}\0@.\0\0\0\u{9}V\0\0\0\0\u{2}\0P/\0\0\0\u{c}o\0\0\0\0\\\0\0s\u{7f}\0\0\u{d}p\0\0\0\0\u{7}\00s\u{7f}\u{5}\0\u{b}q\0\0\0\0\u{6}\0@s\u{7f}\0\0\u{9}r\0\0\0\0\u{3}\0Ps\u{7f}\0\0\u{c}s\0\0\0\0\u{8}\00s\u{7f}\u{5}\0\u{b}t\0\0\0\0`\0\00\0\0\0\u{5}u\0\0\0\0\u{9}\00s\u{7f}\u{a}\0\u{b} \0proto2_unittest.TestAllTypesLite"
   private static let _protobuf_reflectionData: Swift.StaticString = "T$\0\0\u{10}5\u{f}\r8e+&|#8`s&\u{17}\u{11}>^)\u{e}MYHIl\n\u{f}$\u{1f}\u{7}<\u{1a}F/}\u{7}H}E$#+\n=lSF\u{1e}=\u{13}SL/\u{1e}J\u{1d}\u{c}\0z\u{6}2,\u{1}\"j\u{5}95n7\u{3}\u{7}1OD\u{19},360XwG\u{2}J\u{1b}\0:n`\u{1c}z[Ljm\\p'\u{14}\u{1b}nrB*o\u{14}\t\"h\u{1a}\u{7f}\u{4}\u{8}n`\\M}|Vw-]?\u{1b}<~F\u{11}q4`A#\u{1a}~&\u{1d}*-S^]eB2\r?\u{12}9,\u{1e}IG\u{1f}E0nhaxnb;%\u{2}\u{b}~Z\tFfj|o?\u{7f}\u{1c}\u{19}:*#B`lg\u{c}6\u{8}\08}\u{b}{_\u{14}&\u{1f}\u{6}*\u{18}\u{10}R&S|/6)(d\u{12}\u{1c}]\u{1a}AJR*4\u{1e}T2\u{1a}pWV9\u{6}I}#:\u{f}=WoH[\nHgR\u{8}2!\u{3}{\u{10},\u{2}0\u{1c}@'yD8EFEJq],\tu\\\u{1f}%o59\u{c}Bp\u{19}Mx\u{12}Tvt\u{2}7U>Q;\u{16}h/_*5>\n4I\u{7f}\u{1c}g^yvq/8@}sX9h$\u{12}~\u{e}g\u{13}4d5?WP\u{17}uwkU \u{1}X\t}jF\u{1}^Y8*Py(\u{6},\u{1a}M\u{3}X\rT\u{8}\u{c}\u{4}3$;!v,\u{f}nL9b>Hs,1\"\u{c}u#bKBw.\u{1c}P\u{1d}q\u{5}\u{1f}J{$zr\u{1e}}Bka[\u{7})>$\u{4} Be\u{7f}DDy%\u{1b}>Y\"kh$k\u{11})G\u{b}\u{f}dTQ\u{1c}\u{1b}\u{12}X\u{b}caLu\0Z/o[RwG:XdHt2\u{11} *4#)\u{4}y\u{5}\u{14}w\u{1f}Y93y x<hqy\u{1c}\u{e}Vuv\u{1}WB\nTG_-ce\u{19}\"Iu[R<(\u{8}E\0f\u{3}qw\u{12}\u{4}l9O\t\u{12}T/\u{7f}j\u{17}?Lb[P\u{19}\u{1f}f-9v3r\u{4}t\u{16}\u{1d}#1\u{1e}Kw[JU=0D\u{b}m:\u{b})0@2\u{1c})4v\u{18}\\ioN\u{2}lBXK]Bw \u{1d}P\u{17}\u{c}(ImirGTqN\u{3}E\u{17}ws]ix\u{16}xF\u{13}ZQ\u{f}<L\u{8}Z[pl\u{1d}\u{5}2G\u{3}tX{^ip<CK\t\\gE9-x:Y(a(PE;\u{3}5 )\u{13}ZW5H\u{b}\u{11}\u{11}\r`F\u{c}9U[+\u{1f}\0?\u{1a})\u{18}\u{16}y0~Ig\u{14}\u{17}\u{12},,\u{c}Z4\u{10}\u{1e}w\u{5}<t\u{18}q9;6IO6.~%o@\u{12}]>\01TtW\u{b}\u{b}{^K\u{6}y\u{f}F\u{7}JU\r.+IJ2W\u{12}\u{18}\u{1c}*\u{1e}{|=!ue}wLN\t\u{7}9e:%\0\u{1f}\u{18}2 \u{15}m\u{11}\\M67v}\u{1}LWCV5[\u{12}0IJ\u{5}!\"a\u{8}Jq{>\u{1e}(\u{8}{B~'wRpN\u{1e}\u{4}HU|\u{14}nXyGD~Wq\u{17}i1ur\u{5}=Y6\u{f}\u{7f}mt-M+e\u{e}LZF:6\n`@\u{6}3O+^A|\rE\u{f}P&r[*7:H\"\u{15}V\u{1}W\u{e}}/Vay\u{12}:\u{16}\"\u{16}b[oBg/d\u{19}\u{7f}1G6YTwm\u{e}@Pv6;lqPZQ/C\r}W\0;\u{1e}$<\u{1e}knR\u{17}M/h=\u{17}g'~ZXH.\u{8}vZC *\u{12}\u{1e}\u{5}-AmCL&\u{b}\u{1a}'C\u{16}8(M!Kr]I<\u{b}|++V\u{5})[qc\u{7f}j>AOA4|hC\u{7f}g\u{11}\u{e}\u{5}<\r\r,Y,|;n\u{13}%EC?\u{18}\u{b}:v\u{19}\u{19}}Nb\u{1f}\u{1e}*H\u{3}i0{|;w5u\u{16}\t\u{1c}o\u{19}fQf\0<UqY}\u{18}y\u{7}?$\u{b}/I6GHo}s1!Iu\u{6}Fx\u{1}}%m\\\u{e}Tt{+\u{1d}8XV2Xa`\u{2}\u{3}*\u{1}\u{6}\u{1c} c\u{11}.\u{1}/@%Z)y'(N;\u{19}]s'J?\u{3}z\u{1f}L\">1\u{13}'<\u{12}A&%(\u{7}'=cneui>50\u{5}\u{15}gk&Rc\nCf0\u{6}X=x[g\u{1e} yR\u{1a}\t9q]:\u{b}\u{1a}bT\u{e}7\u{15}\u{7f}\u{6}+z\u{11}<~P~K2\t+c]RJ\u{3}\u{11}9> \u{1e}\u{15}2\0nC,<5R0wz/Y%Vd\u{11}MA\u{11}L\u{11}r{\u{19}\u{19};d6\u{12}\nJ\u{c}Et'TCMZ\to\u{5}E\u{4}?\u{2}n/=*`b>W8\u{16}\"zmPW\u{4}j#?q\u{11}un.]08'\u{3}\u{f}ZQ]\tz+L\u{11}\u{7f}CL\u{e}C\u{1c}\u{5}\u{1e}/Ne\0n\u{1c}u\u{1f}\\c8@-4q\u{10}\u{18}(IQM\u{15}\\\u{1a}y6SK\u{15}wG\tm\0\u{3} \u{11}K\u{14}}F\u{8}1?iT\u{7f}\u{16}QC\u{1c}s\u{5}S\u{2}3$XS:ni):'\u{18}<U\"\u{8}\u{c}w\u{f}\u{1f}1,(i*=syZ\u{2}\u{4}\u{f}\u{6}ybM\u{15}\u{13}'\u{1a}C\u{18}2ET~<7\u{1}J\u{18}e<T~X1{\u{18}g3;+/<&^LXaMF<=IL]Gjb\u{1e}K\u{12}~\u{2}c-^x\u{f}\u{f}WV\u{11}q\u{7}5\u{19}\u{13}$@h\u{1e}\u{1b}\u{13}\\\u{5}N^C5;gj\u{b}P}&gF]!ciT\u{e}x\u{1b} g,u:Xhz<.\u{c}WX\u{7f},\u{11}Bg:n&c8-4C\u{1c}Kb{yTR03<47yvi\u{18}K\u{10}<pJ\u{6}%ET'\u{1e}h\u{e}'\u{1}Ao\u{11} BsB\u{5}y\u{b}c&?25-0V&\u{17}\u{7}#0Z\u{1b}T`><\u{f}y\u{18}RXq^s\tE'W\u{12}P7\u{12}$e[1`Yfm\u{1f}\np-4\u{b}JEQ\u{1a}{\u{1a}{\u{13}\u{14}abeQ/Jv2'\u{17}K\\o'`r0*'GS\u{3}4/\"0d\u{3}\03LJg\u{14}KB#FZl\u{3}\u{1f}\u{2}_\u{13}\u{19}J1'8f9@;:{*&.DX\n\u{1d}\u{10}v\n\u{12}e\u{c}/OCtzf\u{1c}\u{18}_8\u{e}UO:\u{12}t$\n$\r[Fphtz-z1\u{c}Fq\u{4}\u{12}u\u{1}0+A|YJ%\u{8}\"\u{14}Y\u{1b}\u{2}xEQD\rpf`(5)3s\u{8})W\u{11}Qr`#Arc\"${(kK\u{8}MBU$\u{c}mZ>\u{1}\u{12}\u{f}a+n\u{10}%\u{1c}.Xh>y={:J:[i!?\u{1}+\u{4}pg\u{1a}M+q\u{1f}]BS\u{2},B.<px$& =Ap\u{c}\u{12}d\u{7f}#p:\u{6}4\u{b}k3G/\\_\u{1d}\u{7}K7\u{3}:#a<\u{7}1\u{1d}KS{\u{19}]\u{1e}\tF\u{1d}jzGT\u{19}$yr \\\u{6}W83\u{1e}\u{5}WKYr,i\u{15}Q$N\u{17}\nNIU\u{1b}7c 4UwNIb\u{2}\u{1}o\u{16}b=]j,\u{1f}]+/r\u{c}KTl\u{19}PbOS\u{7f}\u{1f}\\\rfj\u{f}TV\u{4}I\u{1d}[V\u{3}9$\0e\u{b})QK!Dz\0-3Pf/T\u{19}$<Fs\u{4}vC*\u{c}~C1ZKFZ]>:\u{2}a)w\u{2}[O8P\u{1a}K\u{11})*\u{13}\u{14}0$\u{10}-\u{1f}\u{12}p\u{14}{IR\u{2}TG\u{e}5a~.kfL~s6Ts\u{6}B{\u{17}byK\u{19}\u{3}V;\u{2}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -3401,7 +3401,7 @@ nonisolated extension Proto2Unittest_TestAllTypesLite.NestedEnum {
 }
 
 nonisolated extension Proto2Unittest_TestAllTypesLite.NestedMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\u{a}\0\0\u{10}\u{2}\0\0\0\u{5}.\0proto2_unittest.TestAllTypesLite.NestedMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0(\0\0\u{10}\u{2}\0\0\0\u{5}.\0proto2_unittest.TestAllTypesLite.NestedMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "L\0\0\0Pp=5iKTZV{n GMw9:Q=e\u{7f}HH\u{6}#\u{11}\u{5}^\u{12}\u{7f}8)\u{1c}\u{1f}(!\u{3}=5\u{16}-\u{7f}\u{1b}\u{3}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -3451,7 +3451,7 @@ nonisolated extension Proto2Unittest_ForeignMessageLite: SwiftProtobuf.Generated
 }
 
 nonisolated extension Proto2Unittest_TestPackedTypesLite: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{e}\0\0\0\0\0\0\0\0\u{1}\0\0\u{e}\0\0\0\0\0\0\0\0\0\0\0\0\0\0Z\0\0\0\u{a}\0\0\u{10}\0\0\0\0\u{5}[\0\0\0\u{a}\u{1}\0\u{10}\u{1}\0\0\0\u{3}\\\0\0\0\u{a}\u{2}\0\u{10}\u{2}\0\0\0\u{d}]\0\0\0\u{a}\u{3}\0\u{10}\u{3}\0\0\0\u{4}^\0\0\0\u{a}\u{4}\0\u{10}\u{4}\0\0\0\u{11}_\0\0\0\u{a}\u{5}\0\u{10}\u{5}\0\0\0\u{12}`\0\0\0\u{a}\u{6}\0\u{10}\u{6}\0\0\0\u{7}a\0\0\0\u{a}\u{7}\0\u{10}\u{7}\0\0\0\u{6}b\0\0\0\u{a}\u{8}\0\u{10}\u{8}\0\0\0\u{f}c\0\0\0\u{a}\u{9}\0\u{10}\u{9}\0\0\0\u{10}d\0\0\0\u{a}\u{a}\0\u{10}\u{a}\0\0\0\u{2}e\0\0\0\u{a}\u{b}\0\u{10}\u{b}\0\0\0\u{1}f\0\0\0\u{a}\u{c}\0\u{10}\u{c}\0\0\0\u{8}g\0\0\0\u{a}\u{d}\0\u{10}\u{d}\0\u{1}\0\u{e}#\0proto2_unittest.TestPackedTypesLite"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{e}\0\0\0\0\0\0\0\0\u{1}\0\0\u{e}\0\0\0\0\0\0\0\0\0\0\0\0\0\0Z\0\0\0(\0\0\u{10}\0\0\0\0\u{5}[\0\0\0(\u{1}\0\u{10}\u{1}\0\0\0\u{3}\\\0\0\0(\u{2}\0\u{10}\u{2}\0\0\0\u{d}]\0\0\0(\u{3}\0\u{10}\u{3}\0\0\0\u{4}^\0\0\0(\u{4}\0\u{10}\u{4}\0\0\0\u{11}_\0\0\0(\u{5}\0\u{10}\u{5}\0\0\0\u{12}`\0\0\0(\u{6}\0\u{10}\u{6}\0\0\0\u{7}a\0\0\0(\u{7}\0\u{10}\u{7}\0\0\0\u{6}b\0\0\0(\u{8}\0\u{10}\u{8}\0\0\0\u{f}c\0\0\0(\u{9}\0\u{10}\u{9}\0\0\0\u{10}d\0\0\0(\u{a}\0\u{10}\u{a}\0\0\0\u{2}e\0\0\0(\u{b}\0\u{10}\u{b}\0\0\0\u{1}f\0\0\0(\u{c}\0\u{10}\u{c}\0\0\0\u{8}g\0\0\0(\u{d}\0\u{10}\u{d}\0\u{1}\0\u{e}#\0proto2_unittest.TestPackedTypesLite"
   private static let _protobuf_reflectionData: Swift.StaticString = "X\u{5}\0\00_\u{19}\u{1c}\u{10}9=+\u{10}\u{4}$]\u{7f}\u{b}jbU3\u{1f} C7[\u{15}x\u{18}Lgs\u{17}#\u{1a}gR.\u{2}g?]\u{7}iFIfPpQ\u{5}\u{1}>>nnY\u{13}?}r\u{10}^\u{3}SH7\r/OXx\u{b}\u{16}\u{11}\u{b}=;,\u{6}Z\u{19}{VMK!\u{5}!d\u{10}S@\u{5}~*JZ\u{7f}p\u{f}~0V/uA\u{7}iuQ\0k$XT%\t`(z'8\u{1f}v</dtd\n\u{12}0V<^G w\u{f},\"~N/K\u{18}[l\u{1f}is\u{17}\u{16}~,Zb\u{c}mp\u{1d}\u{f}l\u{13}]d\u{16}5(zVH{G/\u{8}5@E8\u{10}\u{2}Y<5\n\u{12}Jw8_x\u{11}R\u{13}*\u{5}.]Y'w\u{7f}\u{10}!*\u{4}PS,$\u{5}M\"\u{f}\u{8}W2$\u{4}i{Z(fdwr{=%ey>H=6.\u{1b}<c7;e\nN|\n\u{1e}\u{1}x#x#eadI#\u{15}k\u{f}!<#\"s\u{19}B\u{1}S}W.=Cb0)W\u{11}BzXAA\ruOk2\u{3}\u{7f}#LnTK]4^[\u{7f}O0]J)=Z\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -3535,7 +3535,7 @@ nonisolated extension Proto2Unittest_TestDeprecatedLite: SwiftProtobuf.Generated
 }
 
 nonisolated extension Proto2Unittest_TestParsingMergeLite: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0 \u{5}\0\0\u{1}\0\0\u{3}\0\0\u{4}\0\0\u{2}\0\0\0\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{1}\0\u{b}\u{3}\0\0\0\u{2}\0\0\u{10}\u{3}\0\u{1}\0\u{b}\u{a}\0\0\0\0\u{2}\00\u{2}\0\u{3}\0\u{a}\u{14}\0\0\0\u{2}\u{1}\0\u{10}\u{4}\0\u{2}\0\u{a}$\0proto2_unittest.TestParsingMergeLite"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0 \u{5}\0\0\u{1}\0\0\u{3}\0\0\u{4}\0\0\u{2}\0\0\0\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{1}\0\u{b}\u{3}\0\0\0\u{8}\0\0\u{10}\u{3}\0\u{1}\0\u{b}\u{a}\0\0\0\0\u{2}\00\u{2}\0\u{3}\0\u{a}\u{14}\0\0\0\u{8}\u{1}\0\u{10}\u{4}\0\u{2}\0\u{a}$\0proto2_unittest.TestParsingMergeLite"
   private static let _protobuf_reflectionData: Swift.StaticString = ",\u{2}\0\0\0\u{1f}0g\u{1d}ZO\u{2}+\rPLN1,V2\u{7f}7+3qyU\n\u{1b}.H\r\u{8}\"\u{3}e\u{1a}\u{3}O\\:\u{e}\u{e},3\u{1c}\u{4}z{dHC\u{15}@\u{1d}.\u{16}m6\u{1}i.Y\u{15}\u{1c}x\nt5\u{c}D\u{1c}\\P%\u{17}\u{1c}\u{c}MTW{qH)!V9;My\u{7f}JLAkd#kv-k\"\u{1e}S+8D\u{1b}Hb1B\u{2}Ou6\u{f}>\u{15}U0Vk\0\u{7f}\rH\u{3}\u{18}l!69oBc+bK\u{5}\u{2}[S/\u{4}FYC\u{1e}C(O\u{12}\u{1}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -3554,7 +3554,7 @@ nonisolated extension Proto2Unittest_TestParsingMergeLite: SwiftProtobuf.Generat
 }
 
 nonisolated extension Proto2Unittest_TestParsingMergeLite.RepeatedFieldsGenerator: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{7}\0\0\0\0\0\0\0\0\u{4}\0\0\u{7}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\u{1}\0\u{b}\u{2}\0\0\0\u{2}\u{1}\0\u{10}\u{1}\0\u{1}\0\u{b}\u{3}\0\0\0\u{2}\u{2}\0\u{10}\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\u{3}\0\u{10}\u{3}\0\u{2}\0\u{a}\u{14}\0\0\0\u{2}\u{4}\0\u{10}\u{4}\0\u{3}\0\u{a}h\u{7}\0\0\u{2}\u{5}\0\u{10}\u{5}\0\u{1}\0\u{b}i\u{7}\0\0\u{2}\u{6}\0\u{10}\u{6}\0\u{1}\0\u{b}<\0proto2_unittest.TestParsingMergeLite.RepeatedFieldsGenerator"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{7}\0\0\0\0\0\0\0\0\u{4}\0\0\u{7}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{b}\u{2}\0\0\0\u{8}\u{1}\0\u{10}\u{1}\0\u{1}\0\u{b}\u{3}\0\0\0\u{8}\u{2}\0\u{10}\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\u{3}\0\u{10}\u{3}\0\u{2}\0\u{a}\u{14}\0\0\0\u{8}\u{4}\0\u{10}\u{4}\0\u{3}\0\u{a}h\u{7}\0\0\u{8}\u{5}\0\u{10}\u{5}\0\u{1}\0\u{b}i\u{7}\0\0\u{8}\u{6}\0\u{10}\u{6}\0\u{1}\0\u{b}<\0proto2_unittest.TestParsingMergeLite.RepeatedFieldsGenerator"
   private static let _protobuf_reflectionData: Swift.StaticString = "L\u{1}\0\00\u{7f}\u{c}\u{19}y[W|H#`Q5sZ\u{1f}+\u{13}\u{19}<[{|%4'Ek\u{16}\u{f}\u{15}t\u{7}jfGDN}y\u{11}\u{e}C\02ic8['\u{4}'\u{13}\u{1f}\u{17}Gy \u{5}^?`h+^7\u{4}ym\u{5}\u{1f}Q\u{15}:rM\u{f}d/\u{13}D\rA',w$;Dm\u{2}^z$H#\rI\u{3}]\u{12}e[]\u{14}!s4;8.\u{6}U]~\u{18};K<\u{10})\u{18}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -3712,7 +3712,7 @@ nonisolated extension Proto2Unittest_V2MessageLite: SwiftProtobuf.GeneratedMessa
 }
 
 nonisolated extension Proto2Unittest_TestHugeFieldNumbersLite: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0 \u{e}\0\0\0\0\0\u{7}\0\0\u{1}\0\0\u{2}\0\0\u{1}\0\0\u{3}\0\0\u{2}\0\0\u{2}\0\0px\u{7f}\u{7f}\u{1}\u{8}\0\0\0\0\0\0\u{5}qx\u{7f}\u{7f}\u{1}\u{c}\0\0\u{1}\0\0\0\u{5}rx\u{7f}\u{7f}\u{3}\0\0\u{10}\u{7}\0\0\0\u{5}sx\u{7f}\u{7f}\u{b}\u{1}\0\u{10}\u{8}\0\0\0\u{5}tx\u{7f}\u{7f}\u{1}\u{10}\0\0\u{2}\0\u{1}\0\u{e}ux\u{7f}\u{7f}\u{1}\0\0@\u{3}\0\0\0\u{9}vx\u{7f}\u{7f}\u{1}\0\0P\u{4}\0\0\0\u{c}wx\u{7f}\u{7f}\u{1}\0\00\u{5}\0\u{3}\0\u{b}xx\u{7f}\u{7f}\u{1}\u{1}\00\u{6}\0\u{4}\0\u{a}zx\u{7f}\u{7f}\u{5}\0\0 \u{9}\0\u{2}\0\u{b}{x\u{7f}\u{7f}\u{1}\u{14}\0\0{\u{7f}\0\0\u{d}|x\u{7f}\u{7f}\u{1}\u{2}\00{\u{7f}\u{5}\0\u{b}}x\u{7f}\u{7f}\u{1}\u{1}\0@{\u{7f}\0\0\u{9}~x\u{7f}\u{7f}\u{1}\u{1}\0P{\u{7f}\0\0\u{c}(\0proto2_unittest.TestHugeFieldNumbersLite"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0 \u{e}\0\0\0\0\0\u{7}\0\0\u{1}\0\0\u{2}\0\0\u{1}\0\0\u{3}\0\0\u{2}\0\0\u{2}\0\0px\u{7f}\u{7f}\u{1}\u{8}\0\0\0\0\0\0\u{5}qx\u{7f}\u{7f}\u{1}\u{c}\0\0\u{1}\0\0\0\u{5}rx\u{7f}\u{7f}\u{9}\0\0\u{10}\u{7}\0\0\0\u{5}sx\u{7f}\u{7f})\u{1}\0\u{10}\u{8}\0\0\0\u{5}tx\u{7f}\u{7f}\u{1}\u{10}\0\0\u{2}\0\u{1}\0\u{e}ux\u{7f}\u{7f}\u{1}\0\0@\u{3}\0\0\0\u{9}vx\u{7f}\u{7f}\u{1}\0\0P\u{4}\0\0\0\u{c}wx\u{7f}\u{7f}\u{1}\0\00\u{5}\0\u{3}\0\u{b}xx\u{7f}\u{7f}\u{1}\u{1}\00\u{6}\0\u{4}\0\u{a}zx\u{7f}\u{7f}\u{11}\0\0 \u{9}\0\u{2}\0\u{b}{x\u{7f}\u{7f}\u{1}\u{14}\0\0{\u{7f}\0\0\u{d}|x\u{7f}\u{7f}\u{1}\u{2}\00{\u{7f}\u{5}\0\u{b}}x\u{7f}\u{7f}\u{1}\u{1}\0@{\u{7f}\0\0\u{9}~x\u{7f}\u{7f}\u{1}\u{1}\0P{\u{7f}\0\0\u{c}(\0proto2_unittest.TestHugeFieldNumbersLite"
   private static let _protobuf_reflectionData: Swift.StaticString = "l\u{5}\0\00\u{1f}m~|8m\u{11}@jg\u{7f}zjRH\u{e}\u{7f}nqN\u{7f}+Bo}04\nn\u{e}%~n\u{e}\u{16}\tgG\u{8}T\u{2}\u{1f}\u{f}z\u{1d}\r+,\\0\u{2}\u{19},-S\u{6}+^d42[\u{17}^\u{5}wg;=>rR'fDGpR)\u{14}\u{16}W\u{b}G?\u{10}}]\u{1a}W\u{e}1/+\u{c}\u{10}PQWY\u{1b}6m\\{=c;8$~\u{8}'\u{1f}u\rf/#DqTj,`~t\u{19}Ka\u{16} S\u{1d}\u{1a}\u{2})Q\u{c},14ibBL\u{7f}^\u{19}M]f\u{12}P:\u{8}Gx|1C}`QKx_Al=\u{18}!YE\u{1f}/@w[9F\u{11}NNb\"5Q;W\0Fd@Z;\u{12}]xOT\u{18}6\u{2}SM\u{19}%Q\u{12}3l`#&\u{3}:6x\u{1f}(n\"/08n\u{10}\\EpRMX{\u{5}CkuH\u{1c}\u{c}gSkD e\u{1d} 8\u{8}5#aq0'n\u{16}/9G=8r+p*ykv\n\u{1c}ol<\u{f}\u{e}F44\t|=\u{14}\u{15}L,\u{18}bj\u{15}rOh#c,{\u{1c}Wk\u{1}\u{4}y2bO>\u{b}3g \u{5}\u{8}sOi\\`\u{11}g?T[3a4DbU\u{15}|D\u{2}WEuF&9,O/&;\u{5}^po 1\u{2}#4!7lfw\u{15}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -3773,7 +3773,7 @@ nonisolated extension Proto2Unittest_TestMessageSetLite: SwiftProtobuf.Generated
 }
 
 nonisolated extension Proto2Unittest_PackedInt32: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{10}\0\0\u{a}\0\0\u{10}\0\0\0\0\u{5}\u{1b}\0proto2_unittest.PackedInt32"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{10}\0\0(\0\0\u{10}\0\0\0\0\u{5}\u{1b}\0proto2_unittest.PackedInt32"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\0\0\0`nI3ZLIr\u{4}Y=$t&ZMDKcN\u{6}R\u{1e}T\u{e}qY~JSq\u{19}ov\u{18}DnD8lna\tu41jV\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -3783,7 +3783,7 @@ nonisolated extension Proto2Unittest_PackedInt32: SwiftProtobuf.GeneratedMessage
 }
 
 nonisolated extension Proto2Unittest_NonPackedInt32: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{10}\0\0\u{2}\0\0\u{10}\0\0\0\0\u{5}\u{1e}\0proto2_unittest.NonPackedInt32"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{10}\0\0\u{8}\0\0\u{10}\0\0\0\0\u{5}\u{1e}\0proto2_unittest.NonPackedInt32"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\0\0\0`nI3ZLIr\u{4}Y=$t&ZMDKcN\u{6}R\u{1e}T\u{e}qY~JSq\u{19}ov\u{18}DnD8lna\tu41jV\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -3793,7 +3793,7 @@ nonisolated extension Proto2Unittest_NonPackedInt32: SwiftProtobuf.GeneratedMess
 }
 
 nonisolated extension Proto2Unittest_PackedFixed32: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{10}\0\0\u{a}\0\0\u{10}\0\0\0\0\u{7}\u{1d}\0proto2_unittest.PackedFixed32"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{10}\0\0(\0\0\u{10}\0\0\0\0\u{7}\u{1d}\0proto2_unittest.PackedFixed32"
   private static let _protobuf_reflectionData: Swift.StaticString = "L\0\0\0P\u{10}z1fLIr\u{4}Y=$t&ZMDKcN\u{6}l3S\u{c}qY~JSqY\u{e}\"#[yg\u{13}P)\u{1}^:4l\u{c}2\u{7}\u{17}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -3803,7 +3803,7 @@ nonisolated extension Proto2Unittest_PackedFixed32: SwiftProtobuf.GeneratedMessa
 }
 
 nonisolated extension Proto2Unittest_NonPackedFixed32: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{10}\0\0\u{2}\0\0\u{10}\0\0\0\0\u{7} \0proto2_unittest.NonPackedFixed32"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{10}\0\0\u{8}\0\0\u{10}\0\0\0\0\u{7} \0proto2_unittest.NonPackedFixed32"
   private static let _protobuf_reflectionData: Swift.StaticString = "L\0\0\0P\u{10}z1fLIr\u{4}Y=$t&ZMDKcN\u{6}l3S\u{c}qY~JSqY\u{e}\"#[yg\u{13}P)\u{1}^:4l\u{c}2\u{7}\u{17}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

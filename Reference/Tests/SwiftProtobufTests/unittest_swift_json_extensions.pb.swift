@@ -99,25 +99,25 @@ nonisolated let SwiftProtoTesting_UnittestSwiftJsonExtensions_Extensions: SwiftP
 // accessors for the extension fields on the messages directly.
 
 nonisolated let SwiftProtoTesting_Extensions_json_value_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtobuf.Google_Protobuf_Value>, SwiftProtoTesting_TestAllExtensions>(
-  schema: "\0P\u{f}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}(\0swift_proto_testing.json_value_extension",
+  schema: "\0P\u{f}\0\0@\0\0\0\0\0\u{1}\0\u{b}(\0swift_proto_testing.json_value_extension",
   extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(SwiftProtobuf.Google_Protobuf_Value.messageSchema) }
 )
 
 nonisolated let SwiftProtoTesting_Extensions_json_null_value_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<SwiftProtobuf.Google_Protobuf_NullValue>, SwiftProtoTesting_TestAllExtensions>(
-  schema: "\0Q\u{f}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}-\0swift_proto_testing.json_null_value_extension",
+  schema: "\0Q\u{f}\0\0@\0\0\0\0\0\u{1}\0\u{e}-\0swift_proto_testing.json_null_value_extension",
   extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(SwiftProtobuf.Google_Protobuf_NullValue.enumSchema) }
 )
 
 nonisolated let SwiftProtoTesting_Extensions_json_repeated_value_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<SwiftProtobuf.Google_Protobuf_Value>, SwiftProtoTesting_TestAllExtensions>(
-  schema: "\0R\u{f}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}1\0swift_proto_testing.json_repeated_value_extension",
+  schema: "\0R\u{f}\0\0H\0\0\0\0\0\u{1}\0\u{b}1\0swift_proto_testing.json_repeated_value_extension",
   extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(SwiftProtobuf.Google_Protobuf_Value.messageSchema) }
 )
 
 nonisolated let SwiftProtoTesting_Extensions_json_repeated_null_value_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<SwiftProtobuf.Google_Protobuf_NullValue>, SwiftProtoTesting_TestAllExtensions>(
-  schema: "\0S\u{f}\0\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}6\0swift_proto_testing.json_repeated_null_value_extension",
+  schema: "\0S\u{f}\0\0h\0\0\0\0\0\u{1}\0\u{e}6\0swift_proto_testing.json_repeated_null_value_extension",
   extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(SwiftProtobuf.Google_Protobuf_NullValue.enumSchema) }
 )
