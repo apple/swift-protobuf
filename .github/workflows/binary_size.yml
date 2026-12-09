@@ -1,0 +1,92 @@
+name: Binary Size
+
+# Runs the binary size benchmarks in Benchmarks/BinarySize against the commit
+# being tested and against its first parent (for a pull request, the PR merged
+# into the latest base branch and that base branch), and writes the comparison
+# to the job summary (the run's "Summary" page). The full reports and linker
+# maps are uploaded as the `binary-size-report` artifact.
+#
+# This only uses `pull_request` with a read-only token, so it is safe to run on
+# pull requests from forks: the PR's code runs, but it can't write to the
+# repository. Posting the report as a PR comment would need a token that can
+# write to pull requests, which fork PRs don't get; that would have to be a
+# separate `workflow_run` workflow on the default branch.
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ table-driven-branch ]
+  pull_request:
+    branches: [ table-driven-branch ]
+
+concurrency:
+  # Only the latest push to a pull request is worth measuring, but every push to
+  # the branch itself is measured (its tip against its first parent).
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      # The base and head are measured in the same job with the same toolchain,
+      # so the comparison doesn't depend on which release this is.
+      image: swift:latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v6
+      with:
+        # The benchmarks are compared against the first parent of HEAD.
+        fetch-depth: 2
+        persist-credentials: false
+    - name: Mark the workspace as safe
+      # https://github.com/actions/checkout/issues/766
+      run: git config --global --add safe.directory "${GITHUB_WORKSPACE}"
+    - name: Update and install dependencies
+      # `g++` is needed for building protoc (since it is built by SwiftPM), `make`
+      # for our own `Makefile`, and `python3` for the size reports.
+      run: apt-get update && apt-get install -y make g++ python3
+    - name: Measure binary size
+      run: |
+        set -eu
+        # For pull requests, HEAD is the PR merged into its base branch, so the
+        # first parent is the base branch. For pushes, it is the previous commit.
+        baseline="$(git rev-parse --verify 'HEAD^1^{commit}')"
+        make size-benchmarks SIZE_BENCHMARKS_BASELINE="${baseline}"
+    - name: Write job summary
+      run: |
+        set -eu
+        build_dir=Benchmarks/BinarySize/.build
+        summary="${RUNNER_TEMP}/binary-size-summary.md"
+        {
+          cat "${build_dir}/comparison.md"
+          echo
+          cat "${build_dir}/current/report.md"
+        } > "${summary}"
+        cat "${summary}"
+        # Each step's summary is limited to 1 MiB.
+        limit=1000000
+        if [ "$(wc -c < "${summary}")" -gt "${limit}" ]; then
+          head -c "${limit}" "${summary}" >> "${GITHUB_STEP_SUMMARY}"
+          printf '\n\nTruncated, see the binary-size-report artifact for the full report.\n' >> "${GITHUB_STEP_SUMMARY}"
+        else
+          cat "${summary}" >> "${GITHUB_STEP_SUMMARY}"
+        fi
+    - name: Upload reports
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: binary-size-report
+        path: |
+          Benchmarks/BinarySize/.build/comparison.md
+          Benchmarks/BinarySize/.build/baseline/report.*
+          Benchmarks/BinarySize/.build/current/report.*
+          Benchmarks/BinarySize/.build/baseline/scenarios/*.map
+          Benchmarks/BinarySize/.build/current/scenarios/*.map
+        # Everything is under `.build`, which is skipped by default.
+        include-hidden-files: true
+        if-no-files-found: warn
