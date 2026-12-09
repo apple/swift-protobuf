@@ -8,9 +8,9 @@ name: Binary Size
 #
 # This only uses `pull_request` with a read-only token, so it is safe to run on
 # pull requests from forks: the PR's code runs, but it can't write to the
-# repository. Posting the report as a PR comment would need a token that can
-# write to pull requests, which fork PRs don't get; that would have to be a
-# separate `workflow_run` workflow on the default branch.
+# repository. For pull requests, it also records the pull request in the
+# artifact so that the `Binary Size Comment` workflow on the default branch,
+# which can write to pull requests, can post the report as a comment.
 
 permissions:
   contents: read
@@ -76,6 +76,19 @@ jobs:
         else
           cat "${summary}" >> "${GITHUB_STEP_SUMMARY}"
         fi
+    - name: Record the pull request
+      # The `Binary Size Comment` workflow on the default branch uses this to
+      # find the pull request to comment on. It checks it against the GitHub
+      # API before using it, since the pull request can change this workflow.
+      if: ${{ github.event_name == 'pull_request' }}
+      env:
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -eu
+        printf '{"number": %d, "head_sha": "%s"}\n' "${PR_NUMBER}" "${PR_HEAD_SHA}" \
+          > Benchmarks/BinarySize/.build/pr.json
+        cat Benchmarks/BinarySize/.build/pr.json
     - name: Upload reports
       if: ${{ !cancelled() }}
       uses: actions/upload-artifact@v4
@@ -83,6 +96,7 @@ jobs:
         name: binary-size-report
         path: |
           Benchmarks/BinarySize/.build/comparison.md
+          Benchmarks/BinarySize/.build/pr.json
           Benchmarks/BinarySize/.build/baseline/report.*
           Benchmarks/BinarySize/.build/current/report.*
           Benchmarks/BinarySize/.build/baseline/scenarios/*.map

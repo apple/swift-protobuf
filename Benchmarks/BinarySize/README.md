@@ -72,6 +72,13 @@ The comparison and the report are shown on the workflow run's summary page,
 and the JSON reports and linker maps are uploaded as the `binary-size-report`
 artifact. The workflow only reports sizes; it doesn't fail when they grow.
 
+For pull requests, the artifact also has a `pr.json` with the pull request's
+number and head commit. The `Binary Size Comment` workflow on the default
+branch uses it to post the comparison as a comment on the pull request,
+updating the same comment on each push. That workflow runs separately with
+permission to comment, because this one can't when the pull request comes from
+a fork.
+
 ## Adding a scenario
 
 Add a file to `Scenarios/` with an `@main` type and add its name to `SCENARIOS`
