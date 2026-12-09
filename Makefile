@@ -190,6 +190,7 @@ PROTOS_DIRS=Sources/SwiftProtobuf Sources/SwiftProtobufPluginLibrary Sources/pro
 	regenerate-library-protos \
 	regenerate-plugin-protos \
 	regenerate-test-protos \
+	size-benchmarks \
 	test \
 	test-all \
 	test-everything \
@@ -365,6 +366,15 @@ compile-tests-weakimports:
 		SWIFT="${SWIFT}" SWIFTC="${SWIFT}c" ./CompileTests/WeakImports/run_test.sh; \
 	fi
 
+
+# Build the binary size benchmarks and report how much of each benchmark
+# executable comes from generated code, the runtime, and everything else. Set
+# SIZE_BENCHMARKS_BASELINE to a git ref (for example,
+# `make size-benchmarks SIZE_BENCHMARKS_BASELINE=origin/table-driven-branch`)
+# to also measure that ref and compare the results.
+size-benchmarks:
+	SWIFT="${SWIFT}" SWIFTC="${SWIFT}c" ./Benchmarks/BinarySize/run_benchmarks.sh \
+		$(if ${SIZE_BENCHMARKS_BASELINE},--baseline "${SIZE_BENCHMARKS_BASELINE}")
 
 # Ensure all the the different traits compile correct.
 # NOTE: Not currently part of the regular "check" target.
