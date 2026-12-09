@@ -54,6 +54,31 @@ bucket, so that unrelated changes don't show up as renamed symbols.
 `size_report_test.py` has unit tests for the map parsers and the report
 formatting; `run_benchmarks.sh` runs them first.
 
+## Continuous integration
+
+The `Binary Size` workflow (`.github/workflows/binary_size.yml`) runs the
+benchmarks on Linux for every pull request and every push to the branch. For a
+pull request, it measures the pull request merged into the latest base branch
+and compares it against that base branch, which is about the same as running
+this on the pull request's branch:
+
+```sh
+make size-benchmarks SIZE_BENCHMARKS_BASELINE=origin/table-driven-branch
+```
+
+For a push, it compares the pushed commit against its first parent.
+
+The comparison and the report are shown on the workflow run's summary page,
+and the JSON reports and linker maps are uploaded as the `binary-size-report`
+artifact. The workflow only reports sizes; it doesn't fail when they grow.
+
+For pull requests, the artifact also has a `pr.json` with the pull request's
+number and head commit. The `Binary Size Comment` workflow on the default
+branch uses it to post the comparison as a comment on the pull request,
+updating the same comment on each push. That workflow runs separately with
+permission to comment, because this one can't when the pull request comes from
+a fork.
+
 ## Adding a scenario
 
 Add a file to `Scenarios/` with an `@main` type and add its name to `SCENARIOS`
