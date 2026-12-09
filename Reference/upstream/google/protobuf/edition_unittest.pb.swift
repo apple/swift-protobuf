@@ -9472,147 +9472,147 @@ nonisolated let EditionUnittest_EditionUnittest_Extensions: SwiftProtobuf.Simple
 
 /// Singular
 nonisolated let EditionUnittest_Extensions_optional_int32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{1}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5})\0edition_unittest.optional_int32_extension",
+  schema: "\0\u{1}\0\0\0@\0\0\0\0\0\0\0\u{5})\0edition_unittest.optional_int32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_int64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{3})\0edition_unittest.optional_int64_extension",
+  schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{3})\0edition_unittest.optional_int64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_uint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{3}\0\0\0\u{10}\0\0\0\0\0\0\0\u{d}*\0edition_unittest.optional_uint32_extension",
+  schema: "\0\u{3}\0\0\0@\0\0\0\0\0\0\0\u{d}*\0edition_unittest.optional_uint32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_uint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{4}\0\0\0\u{10}\0\0\0\0\0\0\0\u{4}*\0edition_unittest.optional_uint64_extension",
+  schema: "\0\u{4}\0\0\0@\0\0\0\0\0\0\0\u{4}*\0edition_unittest.optional_uint64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_sint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{5}\0\0\0\u{10}\0\0\0\0\0\0\0\u{11}*\0edition_unittest.optional_sint32_extension",
+  schema: "\0\u{5}\0\0\0@\0\0\0\0\0\0\0\u{11}*\0edition_unittest.optional_sint32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_sint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{6}\0\0\0\u{10}\0\0\0\0\0\0\0\u{12}*\0edition_unittest.optional_sint64_extension",
+  schema: "\0\u{6}\0\0\0@\0\0\0\0\0\0\0\u{12}*\0edition_unittest.optional_sint64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_fixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{7}\0\0\0\u{10}\0\0\0\0\0\0\0\u{7}+\0edition_unittest.optional_fixed32_extension",
+  schema: "\0\u{7}\0\0\0@\0\0\0\0\0\0\0\u{7}+\0edition_unittest.optional_fixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_fixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{8}\0\0\0\u{10}\0\0\0\0\0\0\0\u{6}+\0edition_unittest.optional_fixed64_extension",
+  schema: "\0\u{8}\0\0\0@\0\0\0\0\0\0\0\u{6}+\0edition_unittest.optional_fixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_sfixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{9}\0\0\0\u{10}\0\0\0\0\0\0\0\u{f},\0edition_unittest.optional_sfixed32_extension",
+  schema: "\0\u{9}\0\0\0@\0\0\0\0\0\0\0\u{f},\0edition_unittest.optional_sfixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_sfixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{a}\0\0\0\u{10}\0\0\0\0\0\0\0\u{10},\0edition_unittest.optional_sfixed64_extension",
+  schema: "\0\u{a}\0\0\0@\0\0\0\0\0\0\0\u{10},\0edition_unittest.optional_sfixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_float_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFloat>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{b}\0\0\0\u{10}\0\0\0\0\0\0\0\u{2})\0edition_unittest.optional_float_extension",
+  schema: "\0\u{b}\0\0\0@\0\0\0\0\0\0\0\u{2})\0edition_unittest.optional_float_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_double_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufDouble>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{c}\0\0\0\u{10}\0\0\0\0\0\0\0\u{1}*\0edition_unittest.optional_double_extension",
+  schema: "\0\u{c}\0\0\0@\0\0\0\0\0\0\0\u{1}*\0edition_unittest.optional_double_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_bool_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{d}\0\0\0\u{10}\0\0\0\0\0\0\0\u{8}(\0edition_unittest.optional_bool_extension",
+  schema: "\0\u{d}\0\0\0@\0\0\0\0\0\0\0\u{8}(\0edition_unittest.optional_bool_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{e}\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}*\0edition_unittest.optional_string_extension",
+  schema: "\0\u{e}\0\0\0@\0\0\0\0\0\0\0\u{9}*\0edition_unittest.optional_string_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_bytes_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{f}\0\0\0\u{10}\0\0\0\0\0\0\0\u{c})\0edition_unittest.optional_bytes_extension",
+  schema: "\0\u{f}\0\0\0@\0\0\0\0\0\0\0\u{c})\0edition_unittest.optional_bytes_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_OptionalGroup_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalGroupExtensionField<EditionUnittest_OptionalGroup_extension>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{10}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{a}(\0edition_unittest.optionalgroup_extension",
+  schema: "\0\u{10}\0\0\0@\0\0\0\0\0\u{1}\0\u{a}(\0edition_unittest.optionalgroup_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_OptionalGroup_extension.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_nested_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestAllTypes.NestedMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{12}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}2\0edition_unittest.optional_nested_message_extension",
+  schema: "\0\u{12}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}2\0edition_unittest.optional_nested_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_TestAllTypes.NestedMessage.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_foreign_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_ForeignMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{13}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}3\0edition_unittest.optional_foreign_message_extension",
+  schema: "\0\u{13}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}3\0edition_unittest.optional_foreign_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_ForeignMessage.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_import_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2UnittestImport_ImportMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{14}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}2\0edition_unittest.optional_import_message_extension",
+  schema: "\0\u{14}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}2\0edition_unittest.optional_import_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2UnittestImport_ImportMessage.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_nested_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<EditionUnittest_TestAllTypes.NestedEnum>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{15}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.optional_nested_enum_extension",
+  schema: "\0\u{15}\0\0\0@\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.optional_nested_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(EditionUnittest_TestAllTypes.NestedEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_foreign_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<EditionUnittest_ForeignEnum>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{16}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}0\0edition_unittest.optional_foreign_enum_extension",
+  schema: "\0\u{16}\0\0\0@\0\0\0\0\0\u{1}\0\u{e}0\0edition_unittest.optional_foreign_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(EditionUnittest_ForeignEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_import_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2UnittestImport_ImportEnum>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{17}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.optional_import_enum_extension",
+  schema: "\0\u{17}\0\0\0@\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.optional_import_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2UnittestImport_ImportEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_string_piece_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{18}\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}0\0edition_unittest.optional_string_piece_extension",
+  schema: "\0\u{18}\0\0\0@\0\0\0\0\0\0\0\u{9}0\0edition_unittest.optional_string_piece_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 /// TODO: ctype=CORD is not supported for extension. Add
 /// ctype=CORD option back after it is supported.
 nonisolated let EditionUnittest_Extensions_optional_cord_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{19}\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}(\0edition_unittest.optional_cord_extension",
+  schema: "\0\u{19}\0\0\0@\0\0\0\0\0\0\0\u{9}(\0edition_unittest.optional_cord_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_bytes_cord_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, EditionUnittest_TestAllExtensions>(
-  schema: "\0V\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}.\0edition_unittest.optional_bytes_cord_extension",
+  schema: "\0V\0\0\0@\0\0\0\0\0\0\0\u{c}.\0edition_unittest.optional_bytes_cord_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_public_import_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2UnittestImport_PublicImportMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{1a}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}9\0edition_unittest.optional_public_import_message_extension",
+  schema: "\0\u{1a}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}9\0edition_unittest.optional_public_import_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2UnittestImport_PublicImportMessage.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_optional_lazy_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestAllTypes.NestedMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{1b}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}0\0edition_unittest.optional_lazy_message_extension",
+  schema: "\0\u{1b}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}0\0edition_unittest.optional_lazy_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_TestAllTypes.NestedMessage.messageSchema) }
 )
@@ -9620,440 +9620,440 @@ nonisolated let EditionUnittest_Extensions_optional_lazy_message_extension = Swi
 /// "unverified_lazy" is copied from the counterpart field in TestAllTypes.
 /// An extension can't be labeled as "unverified_lazy".
 nonisolated let EditionUnittest_Extensions_optional_unverified_lazy_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestAllTypes.NestedMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{1c}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b};\0edition_unittest.optional_unverified_lazy_message_extension",
+  schema: "\0\u{1c}\0\0\0@\0\0\0\0\0\u{1}\0\u{b};\0edition_unittest.optional_unverified_lazy_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_TestAllTypes.NestedMessage.messageSchema) }
 )
 
 /// Repeated
 nonisolated let EditionUnittest_Extensions_repeated_int32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\u{1f}\0\0\0\u{1a}\0\0\0\0\0\0\0\u{5})\0edition_unittest.repeated_int32_extension",
+  schema: "\0\u{1f}\0\0\0h\0\0\0\0\0\0\0\u{5})\0edition_unittest.repeated_int32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_int64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0 \0\0\0\u{1a}\0\0\0\0\0\0\0\u{3})\0edition_unittest.repeated_int64_extension",
+  schema: "\0 \0\0\0h\0\0\0\0\0\0\0\u{3})\0edition_unittest.repeated_int64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_uint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufUInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0!\0\0\0\u{1a}\0\0\0\0\0\0\0\u{d}*\0edition_unittest.repeated_uint32_extension",
+  schema: "\0!\0\0\0h\0\0\0\0\0\0\0\u{d}*\0edition_unittest.repeated_uint32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_uint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufUInt64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0\"\0\0\0\u{1a}\0\0\0\0\0\0\0\u{4}*\0edition_unittest.repeated_uint64_extension",
+  schema: "\0\"\0\0\0h\0\0\0\0\0\0\0\u{4}*\0edition_unittest.repeated_uint64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_sint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0#\0\0\0\u{1a}\0\0\0\0\0\0\0\u{11}*\0edition_unittest.repeated_sint32_extension",
+  schema: "\0#\0\0\0h\0\0\0\0\0\0\0\u{11}*\0edition_unittest.repeated_sint32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_sint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSInt64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0$\0\0\0\u{1a}\0\0\0\0\0\0\0\u{12}*\0edition_unittest.repeated_sint64_extension",
+  schema: "\0$\0\0\0h\0\0\0\0\0\0\0\u{12}*\0edition_unittest.repeated_sint64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_fixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFixed32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0%\0\0\0\u{1a}\0\0\0\0\0\0\0\u{7}+\0edition_unittest.repeated_fixed32_extension",
+  schema: "\0%\0\0\0h\0\0\0\0\0\0\0\u{7}+\0edition_unittest.repeated_fixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_fixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFixed64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0&\0\0\0\u{1a}\0\0\0\0\0\0\0\u{6}+\0edition_unittest.repeated_fixed64_extension",
+  schema: "\0&\0\0\0h\0\0\0\0\0\0\0\u{6}+\0edition_unittest.repeated_fixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_sfixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSFixed32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0'\0\0\0\u{1a}\0\0\0\0\0\0\0\u{f},\0edition_unittest.repeated_sfixed32_extension",
+  schema: "\0'\0\0\0h\0\0\0\0\0\0\0\u{f},\0edition_unittest.repeated_sfixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_sfixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSFixed64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0(\0\0\0\u{1a}\0\0\0\0\0\0\0\u{10},\0edition_unittest.repeated_sfixed64_extension",
+  schema: "\0(\0\0\0h\0\0\0\0\0\0\0\u{10},\0edition_unittest.repeated_sfixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_float_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFloat>, EditionUnittest_TestAllExtensions>(
-  schema: "\0)\0\0\0\u{1a}\0\0\0\0\0\0\0\u{2})\0edition_unittest.repeated_float_extension",
+  schema: "\0)\0\0\0h\0\0\0\0\0\0\0\u{2})\0edition_unittest.repeated_float_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_double_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufDouble>, EditionUnittest_TestAllExtensions>(
-  schema: "\0*\0\0\0\u{1a}\0\0\0\0\0\0\0\u{1}*\0edition_unittest.repeated_double_extension",
+  schema: "\0*\0\0\0h\0\0\0\0\0\0\0\u{1}*\0edition_unittest.repeated_double_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_bool_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufBool>, EditionUnittest_TestAllExtensions>(
-  schema: "\0+\0\0\0\u{1a}\0\0\0\0\0\0\0\u{8}(\0edition_unittest.repeated_bool_extension",
+  schema: "\0+\0\0\0h\0\0\0\0\0\0\0\u{8}(\0edition_unittest.repeated_bool_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\0,\0\0\0\u{12}\0\0\0\0\0\0\0\u{9}*\0edition_unittest.repeated_string_extension",
+  schema: "\0,\0\0\0H\0\0\0\0\0\0\0\u{9}*\0edition_unittest.repeated_string_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_bytes_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufBytes>, EditionUnittest_TestAllExtensions>(
-  schema: "\0-\0\0\0\u{12}\0\0\0\0\0\0\0\u{c})\0edition_unittest.repeated_bytes_extension",
+  schema: "\0-\0\0\0H\0\0\0\0\0\0\0\u{c})\0edition_unittest.repeated_bytes_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_RepeatedGroup_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedGroupExtensionField<EditionUnittest_RepeatedGroup_extension>, EditionUnittest_TestAllExtensions>(
-  schema: "\0.\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{a}(\0edition_unittest.repeatedgroup_extension",
+  schema: "\0.\0\0\0H\0\0\0\0\0\u{1}\0\u{a}(\0edition_unittest.repeatedgroup_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_RepeatedGroup_extension.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_nested_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<EditionUnittest_TestAllTypes.NestedMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\00\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}2\0edition_unittest.repeated_nested_message_extension",
+  schema: "\00\0\0\0H\0\0\0\0\0\u{1}\0\u{b}2\0edition_unittest.repeated_nested_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_TestAllTypes.NestedMessage.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_foreign_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<EditionUnittest_ForeignMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\01\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}3\0edition_unittest.repeated_foreign_message_extension",
+  schema: "\01\0\0\0H\0\0\0\0\0\u{1}\0\u{b}3\0edition_unittest.repeated_foreign_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_ForeignMessage.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_import_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<Proto2UnittestImport_ImportMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\02\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}2\0edition_unittest.repeated_import_message_extension",
+  schema: "\02\0\0\0H\0\0\0\0\0\u{1}\0\u{b}2\0edition_unittest.repeated_import_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2UnittestImport_ImportMessage.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_nested_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<EditionUnittest_TestAllTypes.NestedEnum>, EditionUnittest_TestAllExtensions>(
-  schema: "\03\0\0\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.repeated_nested_enum_extension",
+  schema: "\03\0\0\0h\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.repeated_nested_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(EditionUnittest_TestAllTypes.NestedEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_foreign_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<EditionUnittest_ForeignEnum>, EditionUnittest_TestAllExtensions>(
-  schema: "\04\0\0\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}0\0edition_unittest.repeated_foreign_enum_extension",
+  schema: "\04\0\0\0h\0\0\0\0\0\u{1}\0\u{e}0\0edition_unittest.repeated_foreign_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(EditionUnittest_ForeignEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_import_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<Proto2UnittestImport_ImportEnum>, EditionUnittest_TestAllExtensions>(
-  schema: "\05\0\0\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.repeated_import_enum_extension",
+  schema: "\05\0\0\0h\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.repeated_import_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2UnittestImport_ImportEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_string_piece_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\06\0\0\0\u{12}\0\0\0\0\0\0\0\u{9}0\0edition_unittest.repeated_string_piece_extension",
+  schema: "\06\0\0\0H\0\0\0\0\0\0\0\u{9}0\0edition_unittest.repeated_string_piece_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 /// TODO: ctype=CORD is not supported for extension. Add
 /// ctype=CORD option back after it is supported.
 nonisolated let EditionUnittest_Extensions_repeated_cord_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\07\0\0\0\u{12}\0\0\0\0\0\0\0\u{9}(\0edition_unittest.repeated_cord_extension",
+  schema: "\07\0\0\0H\0\0\0\0\0\0\0\u{9}(\0edition_unittest.repeated_cord_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_repeated_lazy_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<EditionUnittest_TestAllTypes.NestedMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\09\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}0\0edition_unittest.repeated_lazy_message_extension",
+  schema: "\09\0\0\0H\0\0\0\0\0\u{1}\0\u{b}0\0edition_unittest.repeated_lazy_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_TestAllTypes.NestedMessage.messageSchema) }
 )
 
 /// Singular with defaults
 nonisolated let EditionUnittest_Extensions_default_int32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0=\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}(\0edition_unittest.default_int32_extension",
+  schema: "\0=\0\0\0@\0\0\0\0\0\0\0\u{5}(\0edition_unittest.default_int32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_int64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0>\0\0\0\u{10}\0\0\0\0\0\0\0\u{3}(\0edition_unittest.default_int64_extension",
+  schema: "\0>\0\0\0@\0\0\0\0\0\0\0\u{3}(\0edition_unittest.default_int64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_uint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0?\0\0\0\u{10}\0\0\0\0\0\0\0\u{d})\0edition_unittest.default_uint32_extension",
+  schema: "\0?\0\0\0@\0\0\0\0\0\0\0\u{d})\0edition_unittest.default_uint32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_uint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0@\0\0\0\u{10}\0\0\0\0\0\0\0\u{4})\0edition_unittest.default_uint64_extension",
+  schema: "\0@\0\0\0@\0\0\0\0\0\0\0\u{4})\0edition_unittest.default_uint64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_sint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0A\0\0\0\u{10}\0\0\0\0\0\0\0\u{11})\0edition_unittest.default_sint32_extension",
+  schema: "\0A\0\0\0@\0\0\0\0\0\0\0\u{11})\0edition_unittest.default_sint32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_sint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0B\0\0\0\u{10}\0\0\0\0\0\0\0\u{12})\0edition_unittest.default_sint64_extension",
+  schema: "\0B\0\0\0@\0\0\0\0\0\0\0\u{12})\0edition_unittest.default_sint64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_fixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0C\0\0\0\u{10}\0\0\0\0\0\0\0\u{7}*\0edition_unittest.default_fixed32_extension",
+  schema: "\0C\0\0\0@\0\0\0\0\0\0\0\u{7}*\0edition_unittest.default_fixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_fixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0D\0\0\0\u{10}\0\0\0\0\0\0\0\u{6}*\0edition_unittest.default_fixed64_extension",
+  schema: "\0D\0\0\0@\0\0\0\0\0\0\0\u{6}*\0edition_unittest.default_fixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_sfixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0E\0\0\0\u{10}\0\0\0\0\0\0\0\u{f}+\0edition_unittest.default_sfixed32_extension",
+  schema: "\0E\0\0\0@\0\0\0\0\0\0\0\u{f}+\0edition_unittest.default_sfixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_sfixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed64>, EditionUnittest_TestAllExtensions>(
-  schema: "\0F\0\0\0\u{10}\0\0\0\0\0\0\0\u{10}+\0edition_unittest.default_sfixed64_extension",
+  schema: "\0F\0\0\0@\0\0\0\0\0\0\0\u{10}+\0edition_unittest.default_sfixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_float_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFloat>, EditionUnittest_TestAllExtensions>(
-  schema: "\0G\0\0\0\u{10}\0\0\0\0\0\0\0\u{2}(\0edition_unittest.default_float_extension",
+  schema: "\0G\0\0\0@\0\0\0\0\0\0\0\u{2}(\0edition_unittest.default_float_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_double_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufDouble>, EditionUnittest_TestAllExtensions>(
-  schema: "\0H\0\0\0\u{10}\0\0\0\0\0\0\0\u{1})\0edition_unittest.default_double_extension",
+  schema: "\0H\0\0\0@\0\0\0\0\0\0\0\u{1})\0edition_unittest.default_double_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_bool_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, EditionUnittest_TestAllExtensions>(
-  schema: "\0I\0\0\0\u{10}\0\0\0\0\0\0\0\u{8}'\0edition_unittest.default_bool_extension",
+  schema: "\0I\0\0\0@\0\0\0\0\0\0\0\u{8}'\0edition_unittest.default_bool_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\0J\0\0\0\u{10}\0\0\0\0\0\0\0\u{9})\0edition_unittest.default_string_extension",
+  schema: "\0J\0\0\0@\0\0\0\0\0\0\0\u{9})\0edition_unittest.default_string_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_bytes_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, EditionUnittest_TestAllExtensions>(
-  schema: "\0K\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}(\0edition_unittest.default_bytes_extension",
+  schema: "\0K\0\0\0@\0\0\0\0\0\0\0\u{c}(\0edition_unittest.default_bytes_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_default_nested_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<EditionUnittest_TestAllTypes.NestedEnum>, EditionUnittest_TestAllExtensions>(
-  schema: "\0Q\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}.\0edition_unittest.default_nested_enum_extension",
+  schema: "\0Q\0\0\0@\0\0\0\0\0\u{1}\0\u{e}.\0edition_unittest.default_nested_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(EditionUnittest_TestAllTypes.NestedEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_default_foreign_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<EditionUnittest_ForeignEnum>, EditionUnittest_TestAllExtensions>(
-  schema: "\0R\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.default_foreign_enum_extension",
+  schema: "\0R\0\0\0@\0\0\0\0\0\u{1}\0\u{e}/\0edition_unittest.default_foreign_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(EditionUnittest_ForeignEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_default_import_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2UnittestImport_ImportEnum>, EditionUnittest_TestAllExtensions>(
-  schema: "\0S\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}.\0edition_unittest.default_import_enum_extension",
+  schema: "\0S\0\0\0@\0\0\0\0\0\u{1}\0\u{e}.\0edition_unittest.default_import_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2UnittestImport_ImportEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_default_string_piece_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\0T\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}/\0edition_unittest.default_string_piece_extension",
+  schema: "\0T\0\0\0@\0\0\0\0\0\0\0\u{9}/\0edition_unittest.default_string_piece_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 /// TODO: ctype=CORD is not supported for extension. Add
 /// ctype=CORD option back after it is supported.
 nonisolated let EditionUnittest_Extensions_default_cord_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\0U\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}'\0edition_unittest.default_cord_extension",
+  schema: "\0U\0\0\0@\0\0\0\0\0\0\0\u{9}'\0edition_unittest.default_cord_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 /// For oneof test
 nonisolated let EditionUnittest_Extensions_oneof_uint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, EditionUnittest_TestAllExtensions>(
-  schema: "\0o\0\0\0\u{10}\0\0\0\0\0\0\0\u{d}'\0edition_unittest.oneof_uint32_extension",
+  schema: "\0o\0\0\0@\0\0\0\0\0\0\0\u{d}'\0edition_unittest.oneof_uint32_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_oneof_nested_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestAllTypes.NestedMessage>, EditionUnittest_TestAllExtensions>(
-  schema: "\0p\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}/\0edition_unittest.oneof_nested_message_extension",
+  schema: "\0p\0\0\0@\0\0\0\0\0\u{1}\0\u{b}/\0edition_unittest.oneof_nested_message_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_TestAllTypes.NestedMessage.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_oneof_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-  schema: "\0q\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}'\0edition_unittest.oneof_string_extension",
+  schema: "\0q\0\0\0@\0\0\0\0\0\0\0\u{9}'\0edition_unittest.oneof_string_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_oneof_bytes_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, EditionUnittest_TestAllExtensions>(
-  schema: "\0r\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}&\0edition_unittest.oneof_bytes_extension",
+  schema: "\0r\0\0\0@\0\0\0\0\0\0\0\u{c}&\0edition_unittest.oneof_bytes_extension",
   extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_my_extension_string = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestFieldOrderings>(
-  schema: "\02\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}$\0edition_unittest.my_extension_string",
+  schema: "\02\0\0\0@\0\0\0\0\0\0\0\u{9}$\0edition_unittest.my_extension_string",
   extendedMessageResolver: { EditionUnittest_TestFieldOrderings.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_my_extension_int = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestFieldOrderings>(
-  schema: "\0\u{5}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}!\0edition_unittest.my_extension_int",
+  schema: "\0\u{5}\0\0\0@\0\0\0\0\0\0\0\u{5}!\0edition_unittest.my_extension_int",
   extendedMessageResolver: { EditionUnittest_TestFieldOrderings.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_int32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0Z\0\0\0\u{1a}\0\0\0\0\0\0\0\u{5}'\0edition_unittest.packed_int32_extension",
+  schema: "\0Z\0\0\0h\0\0\0\0\0\0\0\u{5}'\0edition_unittest.packed_int32_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_int64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt64>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0[\0\0\0\u{1a}\0\0\0\0\0\0\0\u{3}'\0edition_unittest.packed_int64_extension",
+  schema: "\0[\0\0\0h\0\0\0\0\0\0\0\u{3}'\0edition_unittest.packed_int64_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_uint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufUInt32>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0\\\0\0\0\u{1a}\0\0\0\0\0\0\0\u{d}(\0edition_unittest.packed_uint32_extension",
+  schema: "\0\\\0\0\0h\0\0\0\0\0\0\0\u{d}(\0edition_unittest.packed_uint32_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_uint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufUInt64>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0]\0\0\0\u{1a}\0\0\0\0\0\0\0\u{4}(\0edition_unittest.packed_uint64_extension",
+  schema: "\0]\0\0\0h\0\0\0\0\0\0\0\u{4}(\0edition_unittest.packed_uint64_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_sint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSInt32>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0^\0\0\0\u{1a}\0\0\0\0\0\0\0\u{11}(\0edition_unittest.packed_sint32_extension",
+  schema: "\0^\0\0\0h\0\0\0\0\0\0\0\u{11}(\0edition_unittest.packed_sint32_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_sint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSInt64>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0_\0\0\0\u{1a}\0\0\0\0\0\0\0\u{12}(\0edition_unittest.packed_sint64_extension",
+  schema: "\0_\0\0\0h\0\0\0\0\0\0\0\u{12}(\0edition_unittest.packed_sint64_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_fixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFixed32>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0`\0\0\0\u{1a}\0\0\0\0\0\0\0\u{7})\0edition_unittest.packed_fixed32_extension",
+  schema: "\0`\0\0\0h\0\0\0\0\0\0\0\u{7})\0edition_unittest.packed_fixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_fixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFixed64>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0a\0\0\0\u{1a}\0\0\0\0\0\0\0\u{6})\0edition_unittest.packed_fixed64_extension",
+  schema: "\0a\0\0\0h\0\0\0\0\0\0\0\u{6})\0edition_unittest.packed_fixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_sfixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSFixed32>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0b\0\0\0\u{1a}\0\0\0\0\0\0\0\u{f}*\0edition_unittest.packed_sfixed32_extension",
+  schema: "\0b\0\0\0h\0\0\0\0\0\0\0\u{f}*\0edition_unittest.packed_sfixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_sfixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSFixed64>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0c\0\0\0\u{1a}\0\0\0\0\0\0\0\u{10}*\0edition_unittest.packed_sfixed64_extension",
+  schema: "\0c\0\0\0h\0\0\0\0\0\0\0\u{10}*\0edition_unittest.packed_sfixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_float_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFloat>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0d\0\0\0\u{1a}\0\0\0\0\0\0\0\u{2}'\0edition_unittest.packed_float_extension",
+  schema: "\0d\0\0\0h\0\0\0\0\0\0\0\u{2}'\0edition_unittest.packed_float_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_double_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufDouble>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0e\0\0\0\u{1a}\0\0\0\0\0\0\0\u{1}(\0edition_unittest.packed_double_extension",
+  schema: "\0e\0\0\0h\0\0\0\0\0\0\0\u{1}(\0edition_unittest.packed_double_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_bool_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufBool>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0f\0\0\0\u{1a}\0\0\0\0\0\0\0\u{8}&\0edition_unittest.packed_bool_extension",
+  schema: "\0f\0\0\0h\0\0\0\0\0\0\0\u{8}&\0edition_unittest.packed_bool_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_packed_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<EditionUnittest_ForeignEnum>, EditionUnittest_TestPackedExtensions>(
-  schema: "\0g\0\0\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}&\0edition_unittest.packed_enum_extension",
+  schema: "\0g\0\0\0h\0\0\0\0\0\u{1}\0\u{e}&\0edition_unittest.packed_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestPackedExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(EditionUnittest_ForeignEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_int32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0Z\0\0\0\u{12}\0\0\0\0\0\0\0\u{5})\0edition_unittest.unpacked_int32_extension",
+  schema: "\0Z\0\0\0H\0\0\0\0\0\0\0\u{5})\0edition_unittest.unpacked_int32_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_int64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufInt64>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0[\0\0\0\u{12}\0\0\0\0\0\0\0\u{3})\0edition_unittest.unpacked_int64_extension",
+  schema: "\0[\0\0\0H\0\0\0\0\0\0\0\u{3})\0edition_unittest.unpacked_int64_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_uint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufUInt32>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0\\\0\0\0\u{12}\0\0\0\0\0\0\0\u{d}*\0edition_unittest.unpacked_uint32_extension",
+  schema: "\0\\\0\0\0H\0\0\0\0\0\0\0\u{d}*\0edition_unittest.unpacked_uint32_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_uint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufUInt64>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0]\0\0\0\u{12}\0\0\0\0\0\0\0\u{4}*\0edition_unittest.unpacked_uint64_extension",
+  schema: "\0]\0\0\0H\0\0\0\0\0\0\0\u{4}*\0edition_unittest.unpacked_uint64_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_sint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSInt32>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0^\0\0\0\u{12}\0\0\0\0\0\0\0\u{11}*\0edition_unittest.unpacked_sint32_extension",
+  schema: "\0^\0\0\0H\0\0\0\0\0\0\0\u{11}*\0edition_unittest.unpacked_sint32_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_sint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSInt64>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0_\0\0\0\u{12}\0\0\0\0\0\0\0\u{12}*\0edition_unittest.unpacked_sint64_extension",
+  schema: "\0_\0\0\0H\0\0\0\0\0\0\0\u{12}*\0edition_unittest.unpacked_sint64_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_fixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed32>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0`\0\0\0\u{12}\0\0\0\0\0\0\0\u{7}+\0edition_unittest.unpacked_fixed32_extension",
+  schema: "\0`\0\0\0H\0\0\0\0\0\0\0\u{7}+\0edition_unittest.unpacked_fixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_fixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed64>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0a\0\0\0\u{12}\0\0\0\0\0\0\0\u{6}+\0edition_unittest.unpacked_fixed64_extension",
+  schema: "\0a\0\0\0H\0\0\0\0\0\0\0\u{6}+\0edition_unittest.unpacked_fixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_sfixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSFixed32>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0b\0\0\0\u{12}\0\0\0\0\0\0\0\u{f},\0edition_unittest.unpacked_sfixed32_extension",
+  schema: "\0b\0\0\0H\0\0\0\0\0\0\0\u{f},\0edition_unittest.unpacked_sfixed32_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_sfixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSFixed64>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0c\0\0\0\u{12}\0\0\0\0\0\0\0\u{10},\0edition_unittest.unpacked_sfixed64_extension",
+  schema: "\0c\0\0\0H\0\0\0\0\0\0\0\u{10},\0edition_unittest.unpacked_sfixed64_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_float_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFloat>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0d\0\0\0\u{12}\0\0\0\0\0\0\0\u{2})\0edition_unittest.unpacked_float_extension",
+  schema: "\0d\0\0\0H\0\0\0\0\0\0\0\u{2})\0edition_unittest.unpacked_float_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_double_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufDouble>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0e\0\0\0\u{12}\0\0\0\0\0\0\0\u{1}*\0edition_unittest.unpacked_double_extension",
+  schema: "\0e\0\0\0H\0\0\0\0\0\0\0\u{1}*\0edition_unittest.unpacked_double_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_bool_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufBool>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0f\0\0\0\u{12}\0\0\0\0\0\0\0\u{8}(\0edition_unittest.unpacked_bool_extension",
+  schema: "\0f\0\0\0H\0\0\0\0\0\0\0\u{8}(\0edition_unittest.unpacked_bool_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_unpacked_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<EditionUnittest_ForeignEnum>, EditionUnittest_TestUnpackedExtensions>(
-  schema: "\0g\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e}(\0edition_unittest.unpacked_enum_extension",
+  schema: "\0g\0\0\0H\0\0\0\0\0\u{1}\0\u{e}(\0edition_unittest.unpacked_enum_extension",
   extendedMessageResolver: { EditionUnittest_TestUnpackedExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(EditionUnittest_ForeignEnum.enumSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_test_all_types = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestAllTypes>, EditionUnittest_TestHugeFieldNumbers>(
-  schema: "\0`*\u{7f}\u{7f}\u{11}\0\0\0\0\0\u{1}\0\u{b}\u{1f}\0edition_unittest.test_all_types",
+  schema: "\0`*\u{7f}\u{7f}A\0\0\0\0\0\u{1}\0\u{b}\u{1f}\0edition_unittest.test_all_types",
   extendedMessageResolver: { EditionUnittest_TestHugeFieldNumbers.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_TestAllTypes.messageSchema) }
 )
 
 nonisolated let EditionUnittest_Extensions_test_extension_inside_table_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestExtensionInsideTable>(
-  schema: "\0\u{5}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}6\0edition_unittest.test_extension_inside_table_extension",
+  schema: "\0\u{5}\0\0\0@\0\0\0\0\0\0\0\u{5}6\0edition_unittest.test_extension_inside_table_extension",
   extendedMessageResolver: { EditionUnittest_TestExtensionInsideTable.messageSchema }
 )
 
 nonisolated let EditionUnittest_Extensions_inner = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestNestedGroupExtensionInnerExtension>, EditionUnittest_TestNestedGroupExtensionOuter.Layer1OptionalGroup.Layer2RepeatedGroup>(
-  schema: "\0\u{3}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{16}\0edition_unittest.inner",
+  schema: "\0\u{3}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}\u{16}\0edition_unittest.inner",
   extendedMessageResolver: { EditionUnittest_TestNestedGroupExtensionOuter.Layer1OptionalGroup.Layer2RepeatedGroup.messageSchema },
   submessageOrEnumResolver: { .message(EditionUnittest_TestNestedGroupExtensionInnerExtension.messageSchema) }
 )
@@ -10061,12 +10061,12 @@ nonisolated let EditionUnittest_Extensions_inner = SwiftProtobuf.MessageExtensio
 nonisolated extension EditionUnittest_TestMixedFieldsAndExtensions {
   enum Extensions {
     static let c = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestMixedFieldsAndExtensions>(
-      schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}/\0edition_unittest.TestMixedFieldsAndExtensions.c",
+      schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{5}/\0edition_unittest.TestMixedFieldsAndExtensions.c",
       extendedMessageResolver: { EditionUnittest_TestMixedFieldsAndExtensions.messageSchema }
     )
 
     static let d = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFixed32>, EditionUnittest_TestMixedFieldsAndExtensions>(
-      schema: "\0\u{4}\0\0\0\u{1a}\0\0\0\0\0\0\0\u{7}/\0edition_unittest.TestMixedFieldsAndExtensions.d",
+      schema: "\0\u{4}\0\0\0h\0\0\0\0\0\0\0\u{7}/\0edition_unittest.TestMixedFieldsAndExtensions.d",
       extendedMessageResolver: { EditionUnittest_TestMixedFieldsAndExtensions.messageSchema }
     )
   }
@@ -10077,25 +10077,25 @@ nonisolated extension EditionUnittest_TestNestedExtension {
     /// Check for bug where string extensions declared in tested scope did not
     /// compile.
     static let test = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-      schema: "\0j\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{9})\0edition_unittest.TestNestedExtension.test",
+      schema: "\0j\u{7}\0\0@\0\0\0\0\0\0\0\u{9})\0edition_unittest.TestNestedExtension.test",
       extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
     )
 
     /// Used to test if generated extension name is correct when there are
     /// underscores.
     static let nested_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_TestAllExtensions>(
-      schema: "\0k\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{9}<\0edition_unittest.TestNestedExtension.nested_string_extension",
+      schema: "\0k\u{7}\0\0@\0\0\0\0\0\0\0\u{9}<\0edition_unittest.TestNestedExtension.nested_string_extension",
       extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema }
     )
 
     static let OptionalGroup_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalGroupExtensionField<EditionUnittest_TestNestedExtension.OptionalGroup_extension>, EditionUnittest_TestGroupExtension>(
-      schema: "\0\u{10}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{a}<\0edition_unittest.TestNestedExtension.optionalgroup_extension",
+      schema: "\0\u{10}\0\0\0@\0\0\0\0\0\u{1}\0\u{a}<\0edition_unittest.TestNestedExtension.optionalgroup_extension",
       extendedMessageResolver: { EditionUnittest_TestGroupExtension.messageSchema },
       submessageOrEnumResolver: { .message(EditionUnittest_TestNestedExtension.OptionalGroup_extension.messageSchema) }
     )
 
     static let optional_foreign_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<EditionUnittest_ForeignEnum>, EditionUnittest_TestGroupExtension>(
-      schema: "\0\u{16}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}D\0edition_unittest.TestNestedExtension.optional_foreign_enum_extension",
+      schema: "\0\u{16}\0\0\0@\0\0\0\0\0\u{1}\0\u{e}D\0edition_unittest.TestNestedExtension.optional_foreign_enum_extension",
       extendedMessageResolver: { EditionUnittest_TestGroupExtension.messageSchema },
       submessageOrEnumResolver: { .enum(EditionUnittest_ForeignEnum.enumSchema) }
     )
@@ -10105,13 +10105,13 @@ nonisolated extension EditionUnittest_TestNestedExtension {
 nonisolated extension EditionUnittest_TestRequired {
   enum Extensions {
     static let single = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestRequired>, EditionUnittest_TestAllExtensions>(
-      schema: "\0h\u{7}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}$\0edition_unittest.TestRequired.single",
+      schema: "\0h\u{7}\0\0@\0\0\0\0\0\u{1}\0\u{b}$\0edition_unittest.TestRequired.single",
       extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
       submessageOrEnumResolver: { .message(EditionUnittest_TestRequired.messageSchema) }
     )
 
     static let multi = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<EditionUnittest_TestRequired>, EditionUnittest_TestAllExtensions>(
-      schema: "\0i\u{7}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}#\0edition_unittest.TestRequired.multi",
+      schema: "\0i\u{7}\0\0H\0\0\0\0\0\u{1}\0\u{b}#\0edition_unittest.TestRequired.multi",
       extendedMessageResolver: { EditionUnittest_TestAllExtensions.messageSchema },
       submessageOrEnumResolver: { .message(EditionUnittest_TestRequired.messageSchema) }
     )
@@ -10121,7 +10121,7 @@ nonisolated extension EditionUnittest_TestRequired {
 nonisolated extension EditionUnittest_TestExtensionOrderings1 {
   enum Extensions {
     static let test_ext_orderings1 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestExtensionOrderings1>, EditionUnittest_TestFieldOrderings>(
-      schema: "\0\u{d}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}<\0edition_unittest.TestExtensionOrderings1.test_ext_orderings1",
+      schema: "\0\u{d}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}<\0edition_unittest.TestExtensionOrderings1.test_ext_orderings1",
       extendedMessageResolver: { EditionUnittest_TestFieldOrderings.messageSchema },
       submessageOrEnumResolver: { .message(EditionUnittest_TestExtensionOrderings1.messageSchema) }
     )
@@ -10131,7 +10131,7 @@ nonisolated extension EditionUnittest_TestExtensionOrderings1 {
 nonisolated extension EditionUnittest_TestExtensionOrderings2 {
   enum Extensions {
     static let test_ext_orderings2 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestExtensionOrderings2>, EditionUnittest_TestFieldOrderings>(
-      schema: "\0\u{c}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}<\0edition_unittest.TestExtensionOrderings2.test_ext_orderings2",
+      schema: "\0\u{c}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}<\0edition_unittest.TestExtensionOrderings2.test_ext_orderings2",
       extendedMessageResolver: { EditionUnittest_TestFieldOrderings.messageSchema },
       submessageOrEnumResolver: { .message(EditionUnittest_TestExtensionOrderings2.messageSchema) }
     )
@@ -10141,7 +10141,7 @@ nonisolated extension EditionUnittest_TestExtensionOrderings2 {
 nonisolated extension EditionUnittest_TestExtensionOrderings2.TestExtensionOrderings3 {
   enum Extensions {
     static let test_ext_orderings3 = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestExtensionOrderings2.TestExtensionOrderings3>, EditionUnittest_TestFieldOrderings>(
-      schema: "\0\u{e}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}T\0edition_unittest.TestExtensionOrderings2.TestExtensionOrderings3.test_ext_orderings3",
+      schema: "\0\u{e}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}T\0edition_unittest.TestExtensionOrderings2.TestExtensionOrderings3.test_ext_orderings3",
       extendedMessageResolver: { EditionUnittest_TestFieldOrderings.messageSchema },
       submessageOrEnumResolver: { .message(EditionUnittest_TestExtensionOrderings2.TestExtensionOrderings3.messageSchema) }
     )
@@ -10151,13 +10151,13 @@ nonisolated extension EditionUnittest_TestExtensionOrderings2.TestExtensionOrder
 nonisolated extension EditionUnittest_TestParsingMerge {
   enum Extensions {
     static let optional_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<EditionUnittest_TestAllTypes>, EditionUnittest_TestParsingMerge>(
-      schema: "\0h\u{7}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}.\0edition_unittest.TestParsingMerge.optional_ext",
+      schema: "\0h\u{7}\0\0@\0\0\0\0\0\u{1}\0\u{b}.\0edition_unittest.TestParsingMerge.optional_ext",
       extendedMessageResolver: { EditionUnittest_TestParsingMerge.messageSchema },
       submessageOrEnumResolver: { .message(EditionUnittest_TestAllTypes.messageSchema) }
     )
 
     static let repeated_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<EditionUnittest_TestAllTypes>, EditionUnittest_TestParsingMerge>(
-      schema: "\0i\u{7}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}.\0edition_unittest.TestParsingMerge.repeated_ext",
+      schema: "\0i\u{7}\0\0H\0\0\0\0\0\u{1}\0\u{b}.\0edition_unittest.TestParsingMerge.repeated_ext",
       extendedMessageResolver: { EditionUnittest_TestParsingMerge.messageSchema },
       submessageOrEnumResolver: { .message(EditionUnittest_TestAllTypes.messageSchema) }
     )
@@ -10167,27 +10167,27 @@ nonisolated extension EditionUnittest_TestParsingMerge {
 nonisolated extension EditionUnittest_TestExtensionRangeSerialize {
   enum Extensions {
     static let bar_one = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestExtensionRangeSerialize>(
-      schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}4\0edition_unittest.TestExtensionRangeSerialize.bar_one",
+      schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{5}4\0edition_unittest.TestExtensionRangeSerialize.bar_one",
       extendedMessageResolver: { EditionUnittest_TestExtensionRangeSerialize.messageSchema }
     )
 
     static let bar_two = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestExtensionRangeSerialize>(
-      schema: "\0\u{4}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}4\0edition_unittest.TestExtensionRangeSerialize.bar_two",
+      schema: "\0\u{4}\0\0\0@\0\0\0\0\0\0\0\u{5}4\0edition_unittest.TestExtensionRangeSerialize.bar_two",
       extendedMessageResolver: { EditionUnittest_TestExtensionRangeSerialize.messageSchema }
     )
 
     static let bar_three = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestExtensionRangeSerialize>(
-      schema: "\0\u{a}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}6\0edition_unittest.TestExtensionRangeSerialize.bar_three",
+      schema: "\0\u{a}\0\0\0@\0\0\0\0\0\0\0\u{5}6\0edition_unittest.TestExtensionRangeSerialize.bar_three",
       extendedMessageResolver: { EditionUnittest_TestExtensionRangeSerialize.messageSchema }
     )
 
     static let bar_four = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestExtensionRangeSerialize>(
-      schema: "\0\u{f}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}5\0edition_unittest.TestExtensionRangeSerialize.bar_four",
+      schema: "\0\u{f}\0\0\0@\0\0\0\0\0\0\0\u{5}5\0edition_unittest.TestExtensionRangeSerialize.bar_four",
       extendedMessageResolver: { EditionUnittest_TestExtensionRangeSerialize.messageSchema }
     )
 
     static let bar_five = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_TestExtensionRangeSerialize>(
-      schema: "\0\u{13}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}5\0edition_unittest.TestExtensionRangeSerialize.bar_five",
+      schema: "\0\u{13}\0\0\0@\0\0\0\0\0\0\0\u{5}5\0edition_unittest.TestExtensionRangeSerialize.bar_five",
       extendedMessageResolver: { EditionUnittest_TestExtensionRangeSerialize.messageSchema }
     )
   }
@@ -10196,19 +10196,19 @@ nonisolated extension EditionUnittest_TestExtensionRangeSerialize {
 nonisolated extension EditionUnittest_EnumParseTester {
   enum Extensions {
     static let optional_arbitrary_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<EditionUnittest_EnumParseTester.Arbitrary>, EditionUnittest_EnumParseTester>(
-      schema: "\0\0\u{9}z\0\u{10}\0\0\0\0\0\u{1}\0\u{e}7\0edition_unittest.EnumParseTester.optional_arbitrary_ext",
+      schema: "\0\0\u{9}z\0@\0\0\0\0\0\u{1}\0\u{e}7\0edition_unittest.EnumParseTester.optional_arbitrary_ext",
       extendedMessageResolver: { EditionUnittest_EnumParseTester.messageSchema },
       submessageOrEnumResolver: { .enum(EditionUnittest_EnumParseTester.Arbitrary.enumSchema) }
     )
 
     static let repeated_arbitrary_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<EditionUnittest_EnumParseTester.Arbitrary>, EditionUnittest_EnumParseTester>(
-      schema: "\0\u{1}\u{9}z\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}7\0edition_unittest.EnumParseTester.repeated_arbitrary_ext",
+      schema: "\0\u{1}\u{9}z\0h\0\0\0\0\0\u{1}\0\u{e}7\0edition_unittest.EnumParseTester.repeated_arbitrary_ext",
       extendedMessageResolver: { EditionUnittest_EnumParseTester.messageSchema },
       submessageOrEnumResolver: { .enum(EditionUnittest_EnumParseTester.Arbitrary.enumSchema) }
     )
 
     static let packed_arbitrary_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<EditionUnittest_EnumParseTester.Arbitrary>, EditionUnittest_EnumParseTester>(
-      schema: "\0\u{2}\u{9}z\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}5\0edition_unittest.EnumParseTester.packed_arbitrary_ext",
+      schema: "\0\u{2}\u{9}z\0h\0\0\0\0\0\u{1}\0\u{e}5\0edition_unittest.EnumParseTester.packed_arbitrary_ext",
       extendedMessageResolver: { EditionUnittest_EnumParseTester.messageSchema },
       submessageOrEnumResolver: { .enum(EditionUnittest_EnumParseTester.Arbitrary.enumSchema) }
     )
@@ -10218,17 +10218,17 @@ nonisolated extension EditionUnittest_EnumParseTester {
 nonisolated extension EditionUnittest_BoolParseTester {
   enum Extensions {
     static let optional_bool_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, EditionUnittest_BoolParseTester>(
-      schema: "\0\0\u{9}z\0\u{10}\0\0\0\0\0\0\0\u{8}2\0edition_unittest.BoolParseTester.optional_bool_ext",
+      schema: "\0\0\u{9}z\0@\0\0\0\0\0\0\0\u{8}2\0edition_unittest.BoolParseTester.optional_bool_ext",
       extendedMessageResolver: { EditionUnittest_BoolParseTester.messageSchema }
     )
 
     static let repeated_bool_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufBool>, EditionUnittest_BoolParseTester>(
-      schema: "\0\u{1}\u{9}z\0\u{1a}\0\0\0\0\0\0\0\u{8}2\0edition_unittest.BoolParseTester.repeated_bool_ext",
+      schema: "\0\u{1}\u{9}z\0h\0\0\0\0\0\0\0\u{8}2\0edition_unittest.BoolParseTester.repeated_bool_ext",
       extendedMessageResolver: { EditionUnittest_BoolParseTester.messageSchema }
     )
 
     static let packed_bool_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufBool>, EditionUnittest_BoolParseTester>(
-      schema: "\0\u{2}\u{9}z\0\u{1a}\0\0\0\0\0\0\0\u{8}0\0edition_unittest.BoolParseTester.packed_bool_ext",
+      schema: "\0\u{2}\u{9}z\0h\0\0\0\0\0\0\0\u{8}0\0edition_unittest.BoolParseTester.packed_bool_ext",
       extendedMessageResolver: { EditionUnittest_BoolParseTester.messageSchema }
     )
   }
@@ -10237,17 +10237,17 @@ nonisolated extension EditionUnittest_BoolParseTester {
 nonisolated extension EditionUnittest_Int32ParseTester {
   enum Extensions {
     static let optional_int32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_Int32ParseTester>(
-      schema: "\0\0\u{9}z\0\u{10}\0\0\0\0\0\0\0\u{5}4\0edition_unittest.Int32ParseTester.optional_int32_ext",
+      schema: "\0\0\u{9}z\0@\0\0\0\0\0\0\0\u{5}4\0edition_unittest.Int32ParseTester.optional_int32_ext",
       extendedMessageResolver: { EditionUnittest_Int32ParseTester.messageSchema }
     )
 
     static let repeated_int32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_Int32ParseTester>(
-      schema: "\0\u{1}\u{9}z\0\u{1a}\0\0\0\0\0\0\0\u{5}4\0edition_unittest.Int32ParseTester.repeated_int32_ext",
+      schema: "\0\u{1}\u{9}z\0h\0\0\0\0\0\0\0\u{5}4\0edition_unittest.Int32ParseTester.repeated_int32_ext",
       extendedMessageResolver: { EditionUnittest_Int32ParseTester.messageSchema }
     )
 
     static let packed_int32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt32>, EditionUnittest_Int32ParseTester>(
-      schema: "\0\u{2}\u{9}z\0\u{1a}\0\0\0\0\0\0\0\u{5}2\0edition_unittest.Int32ParseTester.packed_int32_ext",
+      schema: "\0\u{2}\u{9}z\0h\0\0\0\0\0\0\0\u{5}2\0edition_unittest.Int32ParseTester.packed_int32_ext",
       extendedMessageResolver: { EditionUnittest_Int32ParseTester.messageSchema }
     )
   }
@@ -10256,17 +10256,17 @@ nonisolated extension EditionUnittest_Int32ParseTester {
 nonisolated extension EditionUnittest_Int64ParseTester {
   enum Extensions {
     static let optional_int64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt64>, EditionUnittest_Int64ParseTester>(
-      schema: "\0\0\u{9}z\0\u{10}\0\0\0\0\0\0\0\u{3}4\0edition_unittest.Int64ParseTester.optional_int64_ext",
+      schema: "\0\0\u{9}z\0@\0\0\0\0\0\0\0\u{3}4\0edition_unittest.Int64ParseTester.optional_int64_ext",
       extendedMessageResolver: { EditionUnittest_Int64ParseTester.messageSchema }
     )
 
     static let repeated_int64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt64>, EditionUnittest_Int64ParseTester>(
-      schema: "\0\u{1}\u{9}z\0\u{1a}\0\0\0\0\0\0\0\u{3}4\0edition_unittest.Int64ParseTester.repeated_int64_ext",
+      schema: "\0\u{1}\u{9}z\0h\0\0\0\0\0\0\0\u{3}4\0edition_unittest.Int64ParseTester.repeated_int64_ext",
       extendedMessageResolver: { EditionUnittest_Int64ParseTester.messageSchema }
     )
 
     static let packed_int64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt64>, EditionUnittest_Int64ParseTester>(
-      schema: "\0\u{2}\u{9}z\0\u{1a}\0\0\0\0\0\0\0\u{3}2\0edition_unittest.Int64ParseTester.packed_int64_ext",
+      schema: "\0\u{2}\u{9}z\0h\0\0\0\0\0\0\0\u{3}2\0edition_unittest.Int64ParseTester.packed_int64_ext",
       extendedMessageResolver: { EditionUnittest_Int64ParseTester.messageSchema }
     )
   }
@@ -10275,12 +10275,12 @@ nonisolated extension EditionUnittest_Int64ParseTester {
 nonisolated extension EditionUnittest_StringParseTester {
   enum Extensions {
     static let optional_string_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_StringParseTester>(
-      schema: "\0\0\u{9}z\0\u{10}\0\0\0\0\0\0\0\u{9}6\0edition_unittest.StringParseTester.optional_string_ext",
+      schema: "\0\0\u{9}z\0@\0\0\0\0\0\0\0\u{9}6\0edition_unittest.StringParseTester.optional_string_ext",
       extendedMessageResolver: { EditionUnittest_StringParseTester.messageSchema }
     )
 
     static let repeated_string_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, EditionUnittest_StringParseTester>(
-      schema: "\0\u{1}\u{9}z\0\u{12}\0\0\0\0\0\0\0\u{9}6\0edition_unittest.StringParseTester.repeated_string_ext",
+      schema: "\0\u{1}\u{9}z\0H\0\0\0\0\0\0\0\u{9}6\0edition_unittest.StringParseTester.repeated_string_ext",
       extendedMessageResolver: { EditionUnittest_StringParseTester.messageSchema }
     )
   }
@@ -10319,7 +10319,7 @@ nonisolated extension EditionUnittest_VeryLargeEnum {
 }
 
 nonisolated extension EditionUnittest_TestAllTypes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0@\u{1}\0P\0\0\0\0\00\0\0\u{11}\0\0\u{19}\0\0\0\0\0\u{9}\0\0\u{9}\0\0\u{4}\0\0\u{1}\0\0\0\0\u{14}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0`\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\0\u{18}\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0h\0\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\0\u{1c}\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0p\0\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\0 \0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0x\0\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\0$\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0\0\u{1}\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0(\0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0\u{8}\u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0\u{10}\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0\0\00\u{f}\0\u{8}\0\u{a}\u{12}\0\0\0\0\u{1}\00\u{10}\0\u{5}\0\u{b}\u{13}\0\0\0\0\u{2}\00\u{11}\0\u{6}\0\u{b}\u{14}\0\0\0\0\u{3}\00\u{12}\0\u{7}\0\u{b}\u{15}\0\0\0\0,\0\0\u{13}\0\u{1}\0\u{e}\u{16}\0\0\0\00\0\0\u{14}\0\u{2}\0\u{e}\u{17}\0\0\0\04\0\0\u{15}\0\u{3}\0\u{e}\u{18}\0\0\0\0\u{1}\0@\u{16}\0\0\0\u{9}\u{19}\0\0\0\0\u{2}\0@\u{17}\0\0\0\u{9}\u{1a}\0\0\0\0\u{4}\00\u{18}\0\u{9}\0\u{b}\u{1b}\0\0\0\0\u{5}\00\u{19}\0\u{5}\0\u{b}\u{1c}\0\0\0\0\u{6}\00\u{1a}\0\u{5}\0\u{b}\u{1f}\0\0\0\u{a}\0\0\u{10}0\0\0\0\u{5} \0\0\0\u{a}\u{1}\0\u{10}1\0\0\0\u{3}!\0\0\0\u{a}\u{2}\0\u{10}2\0\0\0\u{d}\"\0\0\0\u{a}\u{3}\0\u{10}3\0\0\0\u{4}#\0\0\0\u{a}\u{4}\0\u{10}4\0\0\0\u{11}$\0\0\0\u{a}\u{5}\0\u{10}5\0\0\0\u{12}%\0\0\0\u{a}\u{6}\0\u{10}6\0\0\0\u{7}&\0\0\0\u{a}\u{7}\0\u{10}7\0\0\0\u{6}'\0\0\0\u{a}\u{8}\0\u{10}8\0\0\0\u{f}(\0\0\0\u{a}\u{9}\0\u{10}9\0\0\0\u{10})\0\0\0\u{a}\u{a}\0\u{10}:\0\0\0\u{2}*\0\0\0\u{a}\u{b}\0\u{10};\0\0\0\u{1}+\0\0\0\u{a}\u{c}\0\u{10}<\0\0\0\u{8},\0\0\0\u{2}\u{d}\0\u{10}=\0\0\0\u{9}-\0\0\0\u{2}\u{e}\0\u{10}>\0\0\0\u{c}.\0\0\0\u{2}\u{f}\0\u{10}?\0\u{4}\0\u{a}0\0\0\0\u{2}\u{10}\0\u{10}@\0\u{5}\0\u{b}1\0\0\0\u{2}\u{11}\0\u{10}A\0\u{6}\0\u{b}2\0\0\0\u{2}\u{12}\0\u{10}B\0\u{7}\0\u{b}3\0\0\0\u{a}\u{13}\0\u{10}C\0\u{1}\0\u{e}4\0\0\0\u{a}\u{14}\0\u{10}D\0\u{2}\0\u{e}5\0\0\0\u{a}\u{15}\0\u{10}E\0\u{3}\0\u{e}6\0\0\0\u{2}\u{16}\0\u{10}F\0\0\0\u{9}7\0\0\0\u{2}\u{17}\0\u{10}G\0\0\0\u{9}9\0\0\0\u{2}\u{18}\0\u{10}H\0\u{5}\0\u{b}=\0\0\0\08\0\0\u{1b}\0\0\0\u{5}>\0\0\0\0\u{10}\u{1}\0\u{1c}\0\0\0\u{3}?\0\0\0\0<\0\0\u{1d}\0\0\0\u{d}@\0\0\0\0\u{18}\u{1}\0\u{1e}\0\0\0\u{4}A\0\0\0\0@\0\0\u{1f}\0\0\0\u{11}B\0\0\0\0 \u{1}\0 \0\0\0\u{12}C\0\0\0\0D\0\0!\0\0\0\u{7}D\0\0\0\0(\u{1}\0\"\0\0\0\u{6}E\0\0\0\0H\0\0#\0\0\0\u{f}F\0\0\0\00\u{1}\0$\0\0\0\u{10}G\0\0\0\0L\0\0%\0\0\0\u{2}H\0\0\0\08\u{1}\0&\0\0\0\u{1}I\0\0\0\0\u{11}\0\0'\0\0\0\u{8}J\0\0\0\0\u{3}\0@(\0\0\0\u{9}K\0\0\0\0\u{1}\0P)\0\0\0\u{c}Q\0\0\0\0P\0\0*\0\u{1}\0\u{e}R\0\0\0\0T\0\0+\0\u{2}\0\u{e}S\0\0\0\0X\0\0,\0\u{3}\0\u{e}T\0\0\0\0\u{4}\0@-\0\0\0\u{9}U\0\0\0\0\u{5}\0@.\0\0\0\u{9}V\0\0\0\0\u{2}\0P/\0\0\0\u{c}o\0\0\0\0\\\0\0s\u{7f}\0\0\u{d}p\0\0\0\0\u{7}\00s\u{7f}\u{5}\0\u{b}q\0\0\0\0\u{6}\0@s\u{7f}\0\0\u{9}r\0\0\0\0\u{3}\0Ps\u{7f}\0\0\u{c}s\0\0\0\0\u{7}\0@s\u{7f}\0\0\u{9}t\0\0\0\0\u{8}\0@s\u{7f}\0\0\u{9}u\0\0\0\0\u{8}\00s\u{7f}\u{5}\0\u{b}\u{1d}\0edition_unittest.TestAllTypes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0@\u{1}\0P\0\0\0\0\00\0\0\u{11}\0\0\u{19}\0\0\0\0\0\u{9}\0\0\u{9}\0\0\u{4}\0\0\u{1}\0\0\0\0\u{14}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0`\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\0\u{18}\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0h\0\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\0\u{1c}\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0p\0\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\0 \0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0x\0\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\0$\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0\0\u{1}\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0(\0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0\u{8}\u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0\u{10}\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0\0\00\u{f}\0\u{8}\0\u{a}\u{12}\0\0\0\0\u{1}\00\u{10}\0\u{5}\0\u{b}\u{13}\0\0\0\0\u{2}\00\u{11}\0\u{6}\0\u{b}\u{14}\0\0\0\0\u{3}\00\u{12}\0\u{7}\0\u{b}\u{15}\0\0\0\0,\0\0\u{13}\0\u{1}\0\u{e}\u{16}\0\0\0\00\0\0\u{14}\0\u{2}\0\u{e}\u{17}\0\0\0\04\0\0\u{15}\0\u{3}\0\u{e}\u{18}\0\0\0\0\u{1}\0@\u{16}\0\0\0\u{9}\u{19}\0\0\0\0\u{2}\0@\u{17}\0\0\0\u{9}\u{1a}\0\0\0\0\u{4}\00\u{18}\0\u{9}\0\u{b}\u{1b}\0\0\0\0\u{5}\00\u{19}\0\u{5}\0\u{b}\u{1c}\0\0\0\0\u{6}\00\u{1a}\0\u{5}\0\u{b}\u{1f}\0\0\0(\0\0\u{10}0\0\0\0\u{5} \0\0\0(\u{1}\0\u{10}1\0\0\0\u{3}!\0\0\0(\u{2}\0\u{10}2\0\0\0\u{d}\"\0\0\0(\u{3}\0\u{10}3\0\0\0\u{4}#\0\0\0(\u{4}\0\u{10}4\0\0\0\u{11}$\0\0\0(\u{5}\0\u{10}5\0\0\0\u{12}%\0\0\0(\u{6}\0\u{10}6\0\0\0\u{7}&\0\0\0(\u{7}\0\u{10}7\0\0\0\u{6}'\0\0\0(\u{8}\0\u{10}8\0\0\0\u{f}(\0\0\0(\u{9}\0\u{10}9\0\0\0\u{10})\0\0\0(\u{a}\0\u{10}:\0\0\0\u{2}*\0\0\0(\u{b}\0\u{10};\0\0\0\u{1}+\0\0\0(\u{c}\0\u{10}<\0\0\0\u{8},\0\0\0\u{8}\u{d}\0\u{10}=\0\0\0\u{9}-\0\0\0\u{8}\u{e}\0\u{10}>\0\0\0\u{c}.\0\0\0\u{8}\u{f}\0\u{10}?\0\u{4}\0\u{a}0\0\0\0\u{8}\u{10}\0\u{10}@\0\u{5}\0\u{b}1\0\0\0\u{8}\u{11}\0\u{10}A\0\u{6}\0\u{b}2\0\0\0\u{8}\u{12}\0\u{10}B\0\u{7}\0\u{b}3\0\0\0(\u{13}\0\u{10}C\0\u{1}\0\u{e}4\0\0\0(\u{14}\0\u{10}D\0\u{2}\0\u{e}5\0\0\0(\u{15}\0\u{10}E\0\u{3}\0\u{e}6\0\0\0\u{8}\u{16}\0\u{10}F\0\0\0\u{9}7\0\0\0\u{8}\u{17}\0\u{10}G\0\0\0\u{9}9\0\0\0\u{8}\u{18}\0\u{10}H\0\u{5}\0\u{b}=\0\0\0\08\0\0\u{1b}\0\0\0\u{5}>\0\0\0\0\u{10}\u{1}\0\u{1c}\0\0\0\u{3}?\0\0\0\0<\0\0\u{1d}\0\0\0\u{d}@\0\0\0\0\u{18}\u{1}\0\u{1e}\0\0\0\u{4}A\0\0\0\0@\0\0\u{1f}\0\0\0\u{11}B\0\0\0\0 \u{1}\0 \0\0\0\u{12}C\0\0\0\0D\0\0!\0\0\0\u{7}D\0\0\0\0(\u{1}\0\"\0\0\0\u{6}E\0\0\0\0H\0\0#\0\0\0\u{f}F\0\0\0\00\u{1}\0$\0\0\0\u{10}G\0\0\0\0L\0\0%\0\0\0\u{2}H\0\0\0\08\u{1}\0&\0\0\0\u{1}I\0\0\0\0\u{11}\0\0'\0\0\0\u{8}J\0\0\0\0\u{3}\0@(\0\0\0\u{9}K\0\0\0\0\u{1}\0P)\0\0\0\u{c}Q\0\0\0\0P\0\0*\0\u{1}\0\u{e}R\0\0\0\0T\0\0+\0\u{2}\0\u{e}S\0\0\0\0X\0\0,\0\u{3}\0\u{e}T\0\0\0\0\u{4}\0@-\0\0\0\u{9}U\0\0\0\0\u{5}\0@.\0\0\0\u{9}V\0\0\0\0\u{2}\0P/\0\0\0\u{c}o\0\0\0\0\\\0\0s\u{7f}\0\0\u{d}p\0\0\0\0\u{7}\00s\u{7f}\u{5}\0\u{b}q\0\0\0\0\u{6}\0@s\u{7f}\0\0\u{9}r\0\0\0\0\u{3}\0Ps\u{7f}\0\0\u{c}s\0\0\0\0\u{7}\0@s\u{7f}\0\0\u{9}t\0\0\0\0\u{8}\0@s\u{7f}\0\0\u{9}u\0\0\0\0\u{8}\00s\u{7f}\u{5}\0\u{b}\u{1d}\0edition_unittest.TestAllTypes"
   private static let _protobuf_reflectionData: Swift.StaticString = "8$\0\0\0=\u{10}\u{5}he\u{13}\\\u{1f}\u{1b}O\u{4}\u{14}|{\u{7f}k>i-N\tF-fk\u{1c}HqC|%\u{1a}t8kz\u{7f}6i\r\u{8}\u{5}`\u{15}CP{aySz\u{4}AaMO5,iHWj|}pRy z\u{1a}#KY(S\t\u{5}\u{1e}nl\u{19}+\u{f}R9\u{7f}\u{f}.W\u{4}'$:\r\u{5};\u{f}G$q^M_KY~ %R`u#\u{b}\u{6}\u{1b}\u{c}\"2SIbL@OrcRd9`\rv$\u{11}#\u{b}\u{f}I%\u{19}\u{18}{\u{1}X\0L\u{2}![CZ\u{1a}lEI7\u{13}u\u{c}7\u{7f}~ rJ\u{1b}\u{3}\u{1f}OvKTJN\u{2}XdgeaZ7\u{f}\u{13}hh}t%/\u{1}?BdoAnb\u{7}\u{1}9gl>0\u{12}O&\u{18}J,)y&;e\u{e}\u{13}K_c^8[\u{1d}*7L\u{17}\u{1b}5sx\u{13}?~T(#W,\u{14}Z8v,n,\u{1f}\n]kg%1*\u{1c}T,d}|Q{<\u{1f}<hYD N^q&F\u{14}\u{11}'5\u{7f}i\u{1c}vq\u{4}\u{16}\u{4}fc/HdJS\u{18}) \u{2}\rx'\0@\n\u{1a}\0\u{18}3\\_w\u{14}xQ\u{b}:cVA3w\u{18}mv\u{e}P\u{1b}\u{14}$\u{10}\u{7}\u{12}b;L[z'w':2\u{18}l\u{2}Vs,D'`mH\u{1}g\u{10}g 10~V%hH\"z_\u{7f}av(\0k@\u{10}vvV\tS),mb\u{6}W{-\u{14}K]4^%o9`\u{11} \u{b}]#t|J\u{17}\u{14}l+[t/C\u{1b} 40\n;/~rhe_ZHl#,b\n\u{8}\\T<wbv+\n_P\u{5}s)/GOJJU\u{15}\u{1b}CD:@WP.Z2\u{1e}Pm0\u{7}{%\"$q3wHFWzp/\u{2}y\rR\u{12}+#~\u{4}1\u{1c}/C)6d,.\u{10}93y]cD;_pyi4O'+]\u{18}\u{e}\u{10}N:{\u{1e}g\nz?\u{7f}}{\u{17}\u{1a}#ep\u{14}\u{3}xW\u{19}X\".%+2^\u{5}@\u{3}\u{b}\u{8}Wv\u{2}Xl\u{c}%f'<{N{o\u{11}v[\u{b}]\u{4}?(w\u{8}4-!C\r.B0a@ge\u{18}\u{1d}I8-\t.\u{17}]\u{e}J/\u{15}O_\u{12}\u{1e}<\"+k-w8\n\u{1a}]\u{10}b`\u{3}GcD\u{1a}\u{16}x1C]g<'3.<d\u{6}SB\u{1}\u{c}\u{18}\u{1b}PBI,F4bja*n*W</\u{1f}\u{1e}17S\u{7f}8\u{e}cbyf#a L\u{8}\u{1c}\u{14}xqa(=u4~\u{1}=\u{13}:RMX\u{8}i\u{e}:R\u{2}9J!G\u{18}jpLZK(R4(q9H\u{6}XgV+p6\u{1a}YDK\u{b}W!v!X\0\u{1d}%6W#bTcK7\u{17}X\u{1}\n-\0\u{6}'0\u{e}N^\u{1f}]Md\0\u{1f}WLn\0E O_1\u{c}mQ`\010(\n[\u{15}M`oQXrpX9\u{c}:K:_kP\u{6}wd?_5iINn\u{7f}\u{19}\u{1f}O2dk(-\u{6}oo\u{1c}\u{1e}E\u{7f} \u{1f}\u{1f}~ L`GI%WueiJ\u{e}B?^yp\u{19}\u{12}>\u{10}2UdB*Nv}\u{14}jySs'\u{10}\u{7}QZ\t]b2mv4(\u{1b}\u{16}K\u{7}s~8F~f+.EHw<6'\u{b}P{\u{1d}6f[\u{e}fovg\u{3}!B\u{12}0N0Q\u{17}L>\rzu\u{14}ig0+m\u{14}G\u{f}L\u{c}kJ\u{10}a\" cai|\u{1b}\u{11}\u{6}OFf8d\u{1f}E\\f-v\u{8}\u{3}\r\u{19}\u{1f}\u{16}\"UiYpa8\u{1d}\u{1a}72\u{10}\\h\u{11}+\u{18}\u{1}\u{1c}*X>W\"pO<!#\u{e}\u{8}/<tjc y1\u{c}c~2\r\\<XG\u{6}#\u{f}~aX*YRq^^\u{11}M\u{3}d%\u{1b}t.\u{13}\u{13}GT\u{8}>#l\u{e}.7\u{7}(NT\0Uf\u{c}\u{1d}\u{1a}iZ%vr\u{15}Sj\u{e}k\u{18}N-&*\u{e})\u{1f}S\u{4}{K,Iq@/\u{4}\u{6},nE\u{f},\u{3}\\}+U</\u{11}A\"\t&:)9h_Px\u{10}\u{16}-\u{1f}\u{c}\u{13}l_\u{7}<B\u{7}\u{e}A\u{1f}eZiCLV\u{7f}\u{7f}@\u{4}\u{12}83K\u{1f}>\n\u{18}>Ph\0\u{15}P!*^o\u{1e}c\u{1a}\u{12}<mjQ\u{13}OZ2Z\u{7}\"\\\u{1a}7+!aTnXnr\u{1}sCf\u{1f}1B(\u{17}4P\u{17}\u{f}zvw=\u{7f}D\u{2}\u{7f}\u{f}\t8vB6d\u{1d}9\u{1c}v'VW-b/(&+AN\0y\u{4}a, B:U=H*\u{8}8/^\n\u{10}CF$\u{1e}'q@?'\u{7f}+eM0\u{7f}&0\">O\u{19}6\u{e}\u{12}@)r\u{c}\u{13}G\u{11}J\u{6}\\V\u{16}\n\u{18}LG%{*6\"r6|\u{15}\u{1a}ys\u{6}V\u{b}Z\u{1e}'&Ap\u{11}2D18B-(h\u{1b}LQn\u{1e}-bsA>\u{1}Ab^6k]WGB%\u{15}\u{5}7]<\u{17}Mb\u{8}p$\rw_f\u{4}V\u{10}\u{14}UVYV<:\u{4}F7nTtF4\nS(s\u{16}SaNeD,)S\nA(\u{10}le|\u{1a}#Fy\u{6}-coW5p0zD3Jg\t!a``B\ri\rt:\u{1b}OF\u{2}->*\u{1a}\u{b}8YQ-\u{5}\u{5}\u{5}K\u{15}y3qn*\u{19}13RQ[\u{14}$a\u{c}x\u{1a}\u{7f}TX\u{1d}\u{12}4JpMT?ur?\u{b}\u{5}'\u{4}%.o\u{7f}/y\u{4}\u{7}\u{1c}F*\u{12}@\u{1}Bl\u{11}4\u{8}\u{6}XO\u{7}\u{17}\u{13}1u\u{10}J{I$`\u{13}-\u{e}r\u{f}5E\u{18}o*t23\u{1f}}GA<%zB?nu\u{3}>\u{10}.=\u{4}\u{4}<\u{19}$??5\u{7f}ux\u{2})hW!m_nDcV\u{1e}W\u{13}z\u{3}\u{5}l\u{12}2\u{6}\u{16}SX+//4?\u{15}-\u{1f}kS%\u{1b}]\u{7}O.`d\u{b}G\tz\u{1f}X{IDJw|\"L\u{3}9P7\u{1c}K6*\u{3}~.g`R\u{18}\\?t\u{e}v\u{5}2%0\u{13} BK%\u{17}\u{f}\\DE#te6#aa\u{c}\u{19}r\u{19}\u{b}e\u{1d}M4:g\u{16}m\u{16}\u{1c}68\\3O}jW!GZ\u{4}N%x1\u{1}X=6\u{10}E\u{1f}\u{7}_\u{1}7\tS\u{10}dqO\u{c}+\u{11}K}<;G~\u{1e}\u{10}\u{c}ub|\u{10}1K\r4= \u{f}H\u{7f}8N=\0dC3\u{10};\u{16}=t,M8\u{4}%_s\\G\0\u{c}l\u{1b}`y]\u{f}j#\t%=C?k\u{16}\u{5}\u{e}'_~[X8$\u{b}\t\u{14};,}k\u{1c}t\u{11}GE%Bu\u{15}w\u{f}#Ueyg\u{1a}\u{14}e\u{1f}Rc<tU\u{2}\u{5}\\YE?}\u{17}\u{17}\u{14}TP\u{1b}*]=#e\u{f}t aT\u{2}\u{3}z\u{1d}1;gX)n\u{1c}\"h+r:wv%F:\u{13}V\r\u{5}c.(-q\u{b}|\u{1d}4\u{15}U\u{c}M\u{14}}wp\"C\u{1f}\u{1c}\u{16}*+:>s:GX)}\t\u{13}#!n\nAT=d\u{16}8Pa?M\u{17}0'M?\u{16}[r\u{11}A\u{4}Cm]K\u{10}\u{10}\u{19}FLjP'A\u{1c}qn\0w\u{e}P@\u{4}w\u{7f}JS }0\u{2}1\u{7}%37sI\n\rg3&f[;\u{1a}\u{5}X\u{f}h\u{3}`r*}1\u{15}R\u{5}@<\u{19}%<\u{f}}LE>\r]s\u{7f}#\u{14}.\u{7}Xf\u{b}\u{19}\u{7f}Gk\u{16}\n;Qad\u{6}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -10380,7 +10380,7 @@ nonisolated extension EditionUnittest_TestAllTypes.RepeatedGroup: SwiftProtobuf.
 }
 
 nonisolated extension EditionUnittest_NestedTestAllTypes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{5}\0\0\0\0\0\u{4}\0\0\u{6}\0\0\u{1}\0\0\0\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{2}\0\u{b}\u{3}\0\0\0\u{2}\0\0\u{10}\u{4}\0\u{1}\0\u{b}\u{4}\0\0\0\0\u{2}\00\u{2}\0\u{1}\0\u{b}\u{5}\0\0\0\0\u{3}\00\u{3}\0\u{2}\0\u{b}#\0edition_unittest.NestedTestAllTypes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{5}\0\0\0\0\0\u{4}\0\0\u{6}\0\0\u{1}\0\0\0\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{2}\0\u{b}\u{3}\0\0\0\u{8}\0\0\u{10}\u{4}\0\u{1}\0\u{b}\u{4}\0\0\0\0\u{2}\00\u{2}\0\u{1}\0\u{b}\u{5}\0\0\0\0\u{3}\00\u{3}\0\u{2}\0\u{b}#\0edition_unittest.NestedTestAllTypes"
   private static let _protobuf_reflectionData: Swift.StaticString = "P\u{1}\0\00_Pyu[7e\u{2}dH~S\u{2};\u{1e}a\t^C[jf_+JuE%\u{f}\u{15}+m\r$\u{16}!\u{1b}\u{e}[C=\u{1d}e[\u{18}L\u{1f}=u\u{10}.s=$e\u{15}+HhVV%:3\u{4}\u{f}/\u{7f}s*bTbvr/xyc\u{1c}\u{11},<3Jd(|G\u{18}\u{19}\u{3}C\u{1}\u{16}o\u{6}by\u{18}P+E\u{5}j\u{1b}%\u{1f}ZCU$(? 6iE>\u{7}\u{6}"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -10398,7 +10398,7 @@ nonisolated extension EditionUnittest_NestedTestAllTypes: SwiftProtobuf.Generate
 }
 
 nonisolated extension EditionUnittest_TestDeprecatedFields: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{5}\0\0\0\0\0\u{3}\0\0\u{6}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{c}\0\0{\u{7f}\0\0\u{5}\u{3}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}\u{4}\0\0\0\u{2}\0\0\u{10}\u{3}\0\0\0\u{9}\u{5}\0\0\0\0\u{1}\00\u{2}\0\u{2}\0\u{b}%\0edition_unittest.TestDeprecatedFields"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{5}\0\0\0\0\0\u{3}\0\0\u{6}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{c}\0\0{\u{7f}\0\0\u{5}\u{3}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}\u{4}\0\0\0\u{8}\0\0\u{10}\u{3}\0\0\0\u{9}\u{5}\0\0\0\0\u{1}\00\u{2}\0\u{2}\0\u{b}%\0edition_unittest.TestDeprecatedFields"
   private static let _protobuf_reflectionData: Swift.StaticString = "4\u{2}\0\0\0{_\u{5}*R\u{1}%\r7~\u{4}\u{17}W;W!i\u{6}3H@xA!'\u{8}>\u{10}q\u{3}~ gR\u{1b}r>\u{f}\u{16}PJ=8h\u{5}kqR\u{11}c%\u{12}4\u{17}~](?1Y\u{f}\u{5}\r\"t{b}?M(AUj]+]a7C\0DG\u{16}O\u{7}fOx<ij2$Yt$'v8,]\u{7}:\u{17}j1\u{8}\u{7f}U;LvA\u{15}Hg\u{3}S\u{7}n\u{e}c,SM/=y )m\u{4}Rr\u{7f}I\u{c}\u{1b}\u{4}\u{1e}\u{11}{Q&!\u{1}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -10476,7 +10476,7 @@ nonisolated extension EditionUnittest_RepeatedGroup_extension: SwiftProtobuf.Gen
 }
 
 nonisolated extension EditionUnittest_TestMixedFieldsAndExtensions: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0 \u{2}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{3}\0\0\0\u{a}\0\0\u{10}\u{1}\0\0\0\u{7}-\0edition_unittest.TestMixedFieldsAndExtensions"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0 \u{2}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{3}\0\0\0(\0\0\u{10}\u{1}\0\0\0\u{7}-\0edition_unittest.TestMixedFieldsAndExtensions"
   private static let _protobuf_reflectionData: Swift.StaticString = "4\0\0\0@\u{1a}o+%Jl1\u{1f}\u{2}d\u{b}\u{1d}*7X\u{6}\u{1a}iSB%\u{7}AVw\u{18}[xivc\u{e}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -10744,7 +10744,7 @@ nonisolated extension EditionUnittest_TestRequired: SwiftProtobuf.GeneratedMessa
 }
 
 nonisolated extension EditionUnittest_TestRequiredForeign: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{4}\0\0\0\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\u{2}\0\0\u{10}\u{3}\0\u{1}\0\u{b}\u{3}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{4}\0\0\0\0\u{1}\00\u{2}\0\u{2}\0\u{b}$\0edition_unittest.TestRequiredForeign"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{4}\0\0\0\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\u{8}\0\0\u{10}\u{3}\0\u{1}\0\u{b}\u{3}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{4}\0\0\0\0\u{1}\00\u{2}\0\u{2}\0\u{b}$\0edition_unittest.TestRequiredForeign"
   private static let _protobuf_reflectionData: Swift.StaticString = "\\\u{1}\0\00_\u{1c}\u{1b}i[o\u{5}Jc_9frZ\u{1f}+3\u{18}z\u{e}-[k1!D\u{18}_WD:3cq\u{8}cX]<-z\u{7f}Kv!nqHNdK,<\u{6}e4`\u{1a}/2\u{f}*\u{4}\u{1d}O\u{14}\u{14}y\0d#[ek \u{18}MVMXE\u{12}\u{5}a^I1i\u{8}\t@\u{7}\r\u{8}Ky\u{17}[D[\u{19}oSZJ\u{1c}RgGE\u{3}1M\u{14}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -10762,7 +10762,7 @@ nonisolated extension EditionUnittest_TestRequiredForeign: SwiftProtobuf.Generat
 }
 
 nonisolated extension EditionUnittest_TestRequiredMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\u{1}\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}\u{2}\0\0\0\u{2}\0\0\u{10}\u{2}\0\u{1}\0\u{b}\u{3}\0\0\0\0\u{1}\00\0\0\u{1}\0\u{b}$\0edition_unittest.TestRequiredMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\u{1}\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}\u{2}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{b}\u{3}\0\0\0\0\u{1}\00\0\0\u{1}\0\u{b}$\0edition_unittest.TestRequiredMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "<\u{1}\0\0 \u{1f}}\u{17}\tZs5&L\u{6}\u{10}al;tE#CwgNKo\u{10}9s!($d\u{8}\0^d\u{17}WZ]\u{16}YP+t9{\n7\u{1f}\n>so\u{b}\u{13}^j,V@C9;e%P\n1?X\u{b}\u{19}~igeJjM\u{f}Z~e\\H\nY)\r~p\u{2}lj16\t\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -10905,7 +10905,7 @@ nonisolated extension EditionUnittest_TestRecursiveMessage: SwiftProtobuf.Genera
 }
 
 nonisolated extension EditionUnittest_TestMutualRecursionA: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{3}\0\u{a}\u{5}\0\0\0\u{2}\0\0\u{10}\u{2}\0\u{1}\0\u{a}%\0edition_unittest.TestMutualRecursionA"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{3}\0\u{a}\u{5}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{a}%\0edition_unittest.TestMutualRecursionA"
   private static let _protobuf_reflectionData: Swift.StaticString = "|\0\0\0`+avHp\u{11}}\u{1d}\u{15}L\u{7}]hF\"@;1\\Ra)\u{b}}g5=j\u{1e},-c\rji\u{5}\u{4}t6.1Ar7\t\t\u{c}H^6f\u{1d}\u{1a}\\F>\u{c}{G\u{1a}\u{1b}U}(\u{8}[z5~3\u{17}.\tZf\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11109,7 +11109,7 @@ nonisolated extension EditionUnittest_TestLazyMessage: SwiftProtobuf.GeneratedMe
 }
 
 nonisolated extension EditionUnittest_TestLazyMessageRepeated: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\u{1}\0\u{b}(\0edition_unittest.TestLazyMessageRepeated"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{b}(\0edition_unittest.TestLazyMessageRepeated"
   private static let _protobuf_reflectionData: Swift.StaticString = "L\0\0\0P\u{10}z1fLIJww:\u{16}+|8_h\u{1a}\u{8}\u{1d}~h(=,1\u{7f}Jj8\u{7}?\t\u{1d}-\u{3}{\u{b}E3|F\u{11}P6<\u{3}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11178,7 +11178,7 @@ nonisolated extension EditionUnittest_TestNestedMessageHasBits: SwiftProtobuf.Ge
 }
 
 nonisolated extension EditionUnittest_TestNestedMessageHasBits.NestedMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\u{3}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{a}\0\0\u{10}\0\0\0\0\u{5}\u{2}\0\0\0\u{2}\u{1}\0\u{10}\u{1}\0\u{1}\0\u{b}7\0edition_unittest.TestNestedMessageHasBits.NestedMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\u{3}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0(\0\0\u{10}\0\0\0\0\u{5}\u{2}\0\0\0\u{8}\u{1}\0\u{10}\u{1}\0\u{1}\0\u{b}7\0edition_unittest.TestNestedMessageHasBits.NestedMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "D\u{1}\0\00\u{7f}DX\u{1}Z\u{1f}+\u{1a}\rE;p\u{13}r.o?\\m\u{5}F\u{4}p\u{1f}jg[l-mrY2zL,\u{c}\u{b}0\u{15}v\u{19}o\"\u{19}.FFanUW\0\u{1a}\0o~\u{19}h\u{12}H\\%\u{2}4]\u{f}DhL\u{8}2&-]%,{a\u{11}1F\u{14}\u{3}\u{e})D\\\u{1e}\u{17}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11195,7 +11195,7 @@ nonisolated extension EditionUnittest_TestNestedMessageHasBits.NestedMessage: Sw
 }
 
 nonisolated extension EditionUnittest_TestCamelCaseFieldNames: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{c}\0\0\0\0\0\u{6}\0\0\u{d}\0\0\u{6}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\0\0\00\u{3}\0\u{2}\0\u{b}\u{5}\0\0\0\0\u{1}\0@\u{4}\0\0\0\u{9}\u{6}\0\0\0\0\u{2}\0@\u{5}\0\0\0\u{9}\u{7}\0\0\0\u{a}\0\0\u{10}\u{6}\0\0\0\u{5}\u{8}\0\0\0\u{2}\u{1}\0\u{10}\u{7}\0\0\0\u{9}\u{9}\0\0\0\u{a}\u{2}\0\u{10}\u{8}\0\u{1}\0\u{e}\u{a}\0\0\0\u{2}\u{3}\0\u{10}\u{9}\0\u{2}\0\u{b}\u{b}\0\0\0\u{2}\u{4}\0\u{10}\u{a}\0\0\0\u{9}\u{c}\0\0\0\u{2}\u{5}\0\u{10}\u{b}\0\0\0\u{9}(\0edition_unittest.TestCamelCaseFieldNames"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{c}\0\0\0\0\0\u{6}\0\0\u{d}\0\0\u{6}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\0\0\00\u{3}\0\u{2}\0\u{b}\u{5}\0\0\0\0\u{1}\0@\u{4}\0\0\0\u{9}\u{6}\0\0\0\0\u{2}\0@\u{5}\0\0\0\u{9}\u{7}\0\0\0(\0\0\u{10}\u{6}\0\0\0\u{5}\u{8}\0\0\0\u{8}\u{1}\0\u{10}\u{7}\0\0\0\u{9}\u{9}\0\0\0(\u{2}\0\u{10}\u{8}\0\u{1}\0\u{e}\u{a}\0\0\0\u{8}\u{3}\0\u{10}\u{9}\0\u{2}\0\u{b}\u{b}\0\0\0\u{8}\u{4}\0\u{10}\u{a}\0\0\0\u{9}\u{c}\0\0\0\u{8}\u{5}\0\u{10}\u{b}\0\0\0\u{9}(\0edition_unittest.TestCamelCaseFieldNames"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{1c}\u{3}\0\0 ?^t.9M\u{14}Gj\u{6}Y\r'iV\u{8}\u{e}L>!\u{13}N\u{b}hBvEv\u{8}q\u{c}\"(e7\"u))zY@XOP\u{b}!Z\u{1b}Mi\u{2}\u{15}\u{17}:@@o\u{1d}<I=EjA@'(*W\\L\u{1}#^\t.\u{3}j'g\u{15}w{CM;Mq0\u{7}Xt%IYlo\u{11}`%2\u{17}M<f\u{19} q,\t\u{4}lT$[\u{15}bX7\u{b}1@L_\u{f}8rIB\0\u{16}\u{18}\0~\u{10}jx\u{8}wv\u{1e}\u{5}.\u{13}jBaPk:6\\LhTuvM\u{1e}v\u{10}(p^\t\u{7f}IP\u{1a}y.C\u{8}H8WTL1\r6\u{1c}j4\u{4}F%\u{18}[\u{1d}M#\u{1f}\0\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11307,7 +11307,7 @@ nonisolated extension EditionUnittest_OneString: SwiftProtobuf.GeneratedMessage 
 }
 
 nonisolated extension EditionUnittest_MoreString: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\0\0\u{9}\u{1b}\0edition_unittest.MoreString"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\0\0\u{9}\u{1b}\0edition_unittest.MoreString"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\0\0\0\0?k,%\u{7}&p\u{1d}-`\u{15}Wp_c;Xy\u{4}y\u{18}gfi\u{17}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -11327,7 +11327,7 @@ nonisolated extension EditionUnittest_OneBytes: SwiftProtobuf.GeneratedMessage {
 }
 
 nonisolated extension EditionUnittest_MoreBytes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\0\0\u{c}\u{1a}\0edition_unittest.MoreBytes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\0\0\u{c}\u{1a}\0edition_unittest.MoreBytes"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\0\0\0\0?k,%\u{7}&p\u{1d}-`\u{15}Wp_c;Xy\u{4}y\u{18}gfi\u{17}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -11488,7 +11488,7 @@ nonisolated extension EditionUnittest_TestOneof2.FooGroup: SwiftProtobuf.Generat
 }
 
 nonisolated extension EditionUnittest_TestOneof2.NestedMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0\u{a}\0\0\u{10}\u{1}\0\0\0\u{5})\0edition_unittest.TestOneof2.NestedMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0(\0\0\u{10}\u{1}\0\0\0\u{5})\0edition_unittest.TestOneof2.NestedMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\0\0\0\u{10}?fLaZ[,%L\u{6}\u{10}al;tEH:\u{19}0O^KB1\u{1d}ru\u{4}\u{16}0\u{15}MF\u{2}X-n8\t-.q)^\u{15}y_TVc\u{12}ZH[z\u{1}Gj\u{10}!Wv\u{8}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -11525,7 +11525,7 @@ nonisolated extension EditionUnittest_TestRequiredOneof.NestedMessage: SwiftProt
 }
 
 nonisolated extension EditionUnittest_TestPackedTypes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{e}\0\0\0\0\0\0\0\0\u{1}\0\0\u{e}\0\0\0\0\0\0\0\0\0\0\0\0\0\0Z\0\0\0\u{a}\0\0\u{10}\0\0\0\0\u{5}[\0\0\0\u{a}\u{1}\0\u{10}\u{1}\0\0\0\u{3}\\\0\0\0\u{a}\u{2}\0\u{10}\u{2}\0\0\0\u{d}]\0\0\0\u{a}\u{3}\0\u{10}\u{3}\0\0\0\u{4}^\0\0\0\u{a}\u{4}\0\u{10}\u{4}\0\0\0\u{11}_\0\0\0\u{a}\u{5}\0\u{10}\u{5}\0\0\0\u{12}`\0\0\0\u{a}\u{6}\0\u{10}\u{6}\0\0\0\u{7}a\0\0\0\u{a}\u{7}\0\u{10}\u{7}\0\0\0\u{6}b\0\0\0\u{a}\u{8}\0\u{10}\u{8}\0\0\0\u{f}c\0\0\0\u{a}\u{9}\0\u{10}\u{9}\0\0\0\u{10}d\0\0\0\u{a}\u{a}\0\u{10}\u{a}\0\0\0\u{2}e\0\0\0\u{a}\u{b}\0\u{10}\u{b}\0\0\0\u{1}f\0\0\0\u{a}\u{c}\0\u{10}\u{c}\0\0\0\u{8}g\0\0\0\u{a}\u{d}\0\u{10}\u{d}\0\u{1}\0\u{e} \0edition_unittest.TestPackedTypes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{e}\0\0\0\0\0\0\0\0\u{1}\0\0\u{e}\0\0\0\0\0\0\0\0\0\0\0\0\0\0Z\0\0\0(\0\0\u{10}\0\0\0\0\u{5}[\0\0\0(\u{1}\0\u{10}\u{1}\0\0\0\u{3}\\\0\0\0(\u{2}\0\u{10}\u{2}\0\0\0\u{d}]\0\0\0(\u{3}\0\u{10}\u{3}\0\0\0\u{4}^\0\0\0(\u{4}\0\u{10}\u{4}\0\0\0\u{11}_\0\0\0(\u{5}\0\u{10}\u{5}\0\0\0\u{12}`\0\0\0(\u{6}\0\u{10}\u{6}\0\0\0\u{7}a\0\0\0(\u{7}\0\u{10}\u{7}\0\0\0\u{6}b\0\0\0(\u{8}\0\u{10}\u{8}\0\0\0\u{f}c\0\0\0(\u{9}\0\u{10}\u{9}\0\0\0\u{10}d\0\0\0(\u{a}\0\u{10}\u{a}\0\0\0\u{2}e\0\0\0(\u{b}\0\u{10}\u{b}\0\0\0\u{1}f\0\0\0(\u{c}\0\u{10}\u{c}\0\0\0\u{8}g\0\0\0(\u{d}\0\u{10}\u{d}\0\u{1}\0\u{e} \0edition_unittest.TestPackedTypes"
   private static let _protobuf_reflectionData: Swift.StaticString = "X\u{5}\0\00_\u{19}\u{1c}\u{10}9=+\u{10}\u{4}$]\u{7f}\u{b}jbU3\u{1f} C7[\u{15}x\u{18}Lgs\u{17}#\u{1a}gR.\u{2}g?]\u{7}iFIfPpQ\u{5}\u{1}>>nnY\u{13}?}r\u{10}^\u{3}SH7\r/OXx\u{b}\u{16}\u{11}\u{b}=;,\u{6}Z\u{19}{VMK!\u{5}!d\u{10}S@\u{5}~*JZ\u{7f}p\u{f}~0V/uA\u{7}iuQ\0k$XT%\t`(z'8\u{1f}v</dtd\n\u{12}0V<^G w\u{f},\"~N/K\u{18}[l\u{1f}is\u{17}\u{16}~,Zb\u{c}mp\u{1d}\u{f}l\u{13}]d\u{16}5(zVH{G/\u{8}5@E8\u{10}\u{2}Y<5\n\u{12}Jw8_x\u{11}R\u{13}*\u{5}.]Y'w\u{7f}\u{10}!*\u{4}PS,$\u{5}M\"\u{f}\u{8}W2$\u{4}i{Z(fdwr{=%ey>H=6.\u{1b}<c7;e\nN|\n\u{1e}\u{1}x#x#eadI#\u{15}k\u{f}!<#\"s\u{19}B\u{1}S}W.=Cb0)W\u{11}BzXAA\ruOk2\u{3}\u{7f}#LnTK]4^[\u{7f}O0]J)=Z\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11542,7 +11542,7 @@ nonisolated extension EditionUnittest_TestPackedTypes: SwiftProtobuf.GeneratedMe
 }
 
 nonisolated extension EditionUnittest_TestUnpackedTypes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{e}\0\0\0\0\0\0\0\0\u{1}\0\0\u{e}\0\0\0\0\0\0\0\0\0\0\0\0\0\0Z\0\0\0\u{2}\0\0\u{10}\0\0\0\0\u{5}[\0\0\0\u{2}\u{1}\0\u{10}\u{1}\0\0\0\u{3}\\\0\0\0\u{2}\u{2}\0\u{10}\u{2}\0\0\0\u{d}]\0\0\0\u{2}\u{3}\0\u{10}\u{3}\0\0\0\u{4}^\0\0\0\u{2}\u{4}\0\u{10}\u{4}\0\0\0\u{11}_\0\0\0\u{2}\u{5}\0\u{10}\u{5}\0\0\0\u{12}`\0\0\0\u{2}\u{6}\0\u{10}\u{6}\0\0\0\u{7}a\0\0\0\u{2}\u{7}\0\u{10}\u{7}\0\0\0\u{6}b\0\0\0\u{2}\u{8}\0\u{10}\u{8}\0\0\0\u{f}c\0\0\0\u{2}\u{9}\0\u{10}\u{9}\0\0\0\u{10}d\0\0\0\u{2}\u{a}\0\u{10}\u{a}\0\0\0\u{2}e\0\0\0\u{2}\u{b}\0\u{10}\u{b}\0\0\0\u{1}f\0\0\0\u{2}\u{c}\0\u{10}\u{c}\0\0\0\u{8}g\0\0\0\u{2}\u{d}\0\u{10}\u{d}\0\u{1}\0\u{e}\"\0edition_unittest.TestUnpackedTypes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{e}\0\0\0\0\0\0\0\0\u{1}\0\0\u{e}\0\0\0\0\0\0\0\0\0\0\0\0\0\0Z\0\0\0\u{8}\0\0\u{10}\0\0\0\0\u{5}[\0\0\0\u{8}\u{1}\0\u{10}\u{1}\0\0\0\u{3}\\\0\0\0\u{8}\u{2}\0\u{10}\u{2}\0\0\0\u{d}]\0\0\0\u{8}\u{3}\0\u{10}\u{3}\0\0\0\u{4}^\0\0\0\u{8}\u{4}\0\u{10}\u{4}\0\0\0\u{11}_\0\0\0\u{8}\u{5}\0\u{10}\u{5}\0\0\0\u{12}`\0\0\0\u{8}\u{6}\0\u{10}\u{6}\0\0\0\u{7}a\0\0\0\u{8}\u{7}\0\u{10}\u{7}\0\0\0\u{6}b\0\0\0\u{8}\u{8}\0\u{10}\u{8}\0\0\0\u{f}c\0\0\0\u{8}\u{9}\0\u{10}\u{9}\0\0\0\u{10}d\0\0\0\u{8}\u{a}\0\u{10}\u{a}\0\0\0\u{2}e\0\0\0\u{8}\u{b}\0\u{10}\u{b}\0\0\0\u{1}f\0\0\0\u{8}\u{c}\0\u{10}\u{c}\0\0\0\u{8}g\0\0\0\u{8}\u{d}\0\u{10}\u{d}\0\u{1}\0\u{e}\"\0edition_unittest.TestUnpackedTypes"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\u{6}\0\0\0_TCv\u{16}'T2D2:y\r(bUs?:c\u{1}\0W hdO\nK$\u{5}E'cv\u{7f}+nYqBRa'?,zWdpD\u{18}hNa\\\u{6}/{K|fS\\@*i\rU\u{1a}`9%\u{5}tci\u{7f}5k-\u{14}XK\u{3}w1=l{\u{1d}\"yz0kL\u{16}\u{e}DFck\u{7f}kr\u{1f}D\u{7}l>\u{12}\u{1}(\u{7}K\u{7}=!\u{7}&c3^'Zp\u{1c}J2\n/\u{16}@C3)zngtcc5*\u{7}KCo<3->Bor\u{5};0\u{13}L\u{f}i8A\u{1a}M--ZNa\u{7}\u{f}lrhz'1\0pja};lcx\u{8}\rqm\u{e}\u{8}{\u{c}9X&4\u{f}o~\u{7}W3B)F\u{14}7\u{f}|VU\u{3}f`=\u{1b}wfB\u{2}SGT<uh2\u{3}fq0YD,:,\u{16}=\u{15}<\u{f}\u{6}YIGh\u{1d}KA\u{1f}d\u{1}\u{1c}fN9\u{b}*+&YRtPz| /\rcp\tS./+i=Xy~\u{10}1Z)Wg\u{10}E:b$\rrp*;G_NqE#\u{19}VD\t\u{12}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11579,7 +11579,7 @@ nonisolated extension EditionUnittest_TestUnpackedExtensions: SwiftProtobuf.Gene
 }
 
 nonisolated extension EditionUnittest_TestDynamicExtensions: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{7}\0\0\0\0\0\u{5}\0\0\u{1}\0\0\u{2}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0P\u{f}\0\0\0\u{4}\0\0\0\0\0\0\u{7}Q\u{f}\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}R\u{f}\0\0\0\u{c}\0\0\u{2}\0\u{2}\0\u{e}S\u{f}\0\0\0\0\00\u{3}\0\u{3}\0\u{b}T\u{f}\0\0\0\u{1}\00\u{4}\0\u{4}\0\u{b}U\u{f}\0\0\u{2}\0\0\u{10}\u{5}\0\0\0\u{9}V\u{f}\0\0\u{a}\u{1}\0\u{10}\u{6}\0\0\0\u{11}&\0edition_unittest.TestDynamicExtensions"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{7}\0\0\0\0\0\u{5}\0\0\u{1}\0\0\u{2}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0P\u{f}\0\0\0\u{4}\0\0\0\0\0\0\u{7}Q\u{f}\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}R\u{f}\0\0\0\u{c}\0\0\u{2}\0\u{2}\0\u{e}S\u{f}\0\0\0\0\00\u{3}\0\u{3}\0\u{b}T\u{f}\0\0\0\u{1}\00\u{4}\0\u{4}\0\u{b}U\u{f}\0\0\u{8}\0\0\u{10}\u{5}\0\0\0\u{9}V\u{f}\0\0(\u{1}\0\u{10}\u{6}\0\0\0\u{11}&\0edition_unittest.TestDynamicExtensions"
   private static let _protobuf_reflectionData: Swift.StaticString = "@\u{3}\0\00\u{7f}\u{1}Y\t[OZ_\u{1e}pVL~y9\u{1e}l\u{11}\u{c}]-C\u{3}&H\u{6}W\t\u{6}=e\u{13}t#\u{13}\u{15}OT\nc!\u{f}B)N\u{7f};g\u{4}\u{10}hZRja{\rf9;v#t!\u{11}1<(kkK\u{c}W\r7B,qHIp@\u{7}\nTj@\u{5}$!xOmTg{g\u{7}_d>\u{19}8\u{4}\u{7}\u{c}>\tFt=(\u{10}7Mu^/z6Jv\u{f}u\u{1c}U[\u{3}/#[\u{11}!Er\\yA}\u{1d}\u{15}(\u{16}\u{f}v\u{e}&\u{8}\u{18}\u{3}Ivd\u{6}ojeaMAdx&t3\u{2}[`{^\u{1a}cw;P@-\n7&ErkTLoWr.\u{19}\u{11}\u{17}\u{f}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11615,7 +11615,7 @@ nonisolated extension EditionUnittest_TestDynamicExtensions.DynamicMessageType: 
 }
 
 nonisolated extension EditionUnittest_TestRepeatedString: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{4}\0\0\0\0\0\0\0\0\u{3}\0\0\u{4}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\0\0\u{9}\u{2}\0\0\0\u{2}\u{1}\0\u{10}\u{1}\0\0\0\u{9}\u{b}\0\0\0\u{2}\u{2}\0\u{10}\u{2}\0\0\0\u{c}\u{c}\0\0\0\u{2}\u{3}\0\u{10}\u{3}\0\0\0\u{c}#\0edition_unittest.TestRepeatedString"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{4}\0\0\0\0\0\0\0\0\u{3}\0\0\u{4}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\0\0\u{9}\u{2}\0\0\0\u{8}\u{1}\0\u{10}\u{1}\0\0\0\u{9}\u{b}\0\0\0\u{8}\u{2}\0\u{10}\u{2}\0\0\0\u{c}\u{c}\0\0\0\u{8}\u{3}\0\u{10}\u{3}\0\0\0\u{c}#\0edition_unittest.TestRepeatedString"
   private static let _protobuf_reflectionData: Swift.StaticString = "t\u{1}\0\00\u{1f}4^Q[\u{7}\u{f}+l\u{5}dS&\t\u{16}}COH{f\u{1e}oZ\u{5}\u{1a}\u{10}YK^:\u{12}\u{3}\u{1}g%.\u{2}\\.0B% C2w\u{12}vbE\u{e}Jn\u{1d}`nAtC\t \u{1}{\u{4}F{\u{1a}xcEw6b|\u{1b}m&TE\u{1b}P8\u{1e}}p\u{12}5\u{5}2\u{1c}^\u{1b}m\rl;}~=60*sv0\u{18}\u{5}\u{14}\u{2}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -11625,7 +11625,7 @@ nonisolated extension EditionUnittest_TestRepeatedString: SwiftProtobuf.Generate
 }
 
 nonisolated extension EditionUnittest_TestRepeatedScalarDifferentTagSizes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{6}\0\0\0\0\0\0\0\0\u{1}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{c}\0\0\0\u{a}\0\0\u{10}\0\0\0\0\u{7}\u{d}\0\0\0\u{a}\u{1}\0\u{10}\u{1}\0\0\0\u{5}~\u{f}\0\0\u{a}\u{2}\0\u{10}\u{2}\0\0\0\u{6}\u{7f}\u{f}\0\0\u{a}\u{3}\0\u{10}\u{3}\0\0\0\u{3}~\u{7f}\u{f}\0\u{a}\u{4}\0\u{10}\u{4}\0\0\0\u{2}\u{7f}\u{7f}\u{f}\0\u{a}\u{5}\0\u{10}\u{5}\0\0\0\u{4}4\0edition_unittest.TestRepeatedScalarDifferentTagSizes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{6}\0\0\0\0\0\0\0\0\u{1}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{c}\0\0\0(\0\0\u{10}\0\0\0\0\u{7}\u{d}\0\0\0(\u{1}\0\u{10}\u{1}\0\0\0\u{5}~\u{f}\0\0(\u{2}\0\u{10}\u{2}\0\0\0\u{6}\u{7f}\u{f}\0\0(\u{3}\0\u{10}\u{3}\0\0\0\u{3}~\u{7f}\u{f}\0(\u{4}\0\u{10}\u{4}\0\0\0\u{2}\u{7f}\u{7f}\u{f}\0(\u{5}\0\u{10}\u{5}\0\0\0\u{4}4\0edition_unittest.TestRepeatedScalarDifferentTagSizes"
   private static let _protobuf_reflectionData: Swift.StaticString = "X\u{2}\0\0\07\u{7f}\t\u{11}H\u{16}-\u{19}}9\rOJ\u{7}cB>ihZHz. nxM\u{b}\u{13}K0@\u{8}\u{19}\"\u{1})\u{14}\u{10}\u{15}A|\u{1d}\u{7}R\u{17}591\02j\\S-AgG}}uGaZ\u{4}\u{1e}N/0P\u{4}_0}q\u{10}\n\u{15}%\u{18}FqPEKd[aQ9\u{6}z\u{1e}Ni+W;b>P\u{15}\r\u{12}U]!\u{1c}SS}\u{1}$S\u{4}8f6~DkR\u{1a}R\u{1e}8b\n&/lL\u{5}b}g[m\\K\u{1b}\u{16}\u{4}\u{18}\u{16}BCYk?@]Q\u{11}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -11635,7 +11635,7 @@ nonisolated extension EditionUnittest_TestRepeatedScalarDifferentTagSizes: Swift
 }
 
 nonisolated extension EditionUnittest_TestParsingMerge: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0 \u{5}\0\0\u{1}\0\0\u{3}\0\0\u{4}\0\0\u{2}\0\0\0\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{1}\0\u{b}\u{3}\0\0\0\u{2}\0\0\u{10}\u{3}\0\u{1}\0\u{b}\u{a}\0\0\0\0\u{2}\00\u{2}\0\u{3}\0\u{a}\u{14}\0\0\0\u{2}\u{1}\0\u{10}\u{4}\0\u{2}\0\u{a}!\0edition_unittest.TestParsingMerge"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0 \u{5}\0\0\u{1}\0\0\u{3}\0\0\u{4}\0\0\u{2}\0\0\0\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{1}\0\u{b}\u{3}\0\0\0\u{8}\0\0\u{10}\u{3}\0\u{1}\0\u{b}\u{a}\0\0\0\0\u{2}\00\u{2}\0\u{3}\0\u{a}\u{14}\0\0\0\u{8}\u{1}\0\u{10}\u{4}\0\u{2}\0\u{a}!\0edition_unittest.TestParsingMerge"
   private static let _protobuf_reflectionData: Swift.StaticString = ",\u{2}\0\0\0\u{1f}0g\u{1d}ZO\u{2}+\rPLN1,V2\u{7f}7+3qyU\n\u{1b}.H\r\u{8}\"\u{3}e\u{1a}\u{3}O\\:\u{e}\u{e},3\u{1c}\u{4}z{dHC\u{15}@\u{1d}.\u{16}m6\u{1}i.Y\u{15}\u{1c}x\nt5\u{c}D\u{1c}\\P%\u{17}\u{1c}\u{c}MTW{qH)!V9;My\u{7f}JLAkd#kv-k\"\u{1e}S+8D\u{1b}Hb1B\u{2}Ou6\u{f}>\u{15}U0Vk\0\u{7f}\rH\u{3}\u{18}l!69oBc+bK\u{5}\u{2}[S/\u{4}FYC\u{1e}C(O\u{12}\u{1}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11654,7 +11654,7 @@ nonisolated extension EditionUnittest_TestParsingMerge: SwiftProtobuf.GeneratedM
 }
 
 nonisolated extension EditionUnittest_TestParsingMerge.RepeatedFieldsGenerator: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{7}\0\0\0\0\0\0\0\0\u{4}\0\0\u{7}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\u{1}\0\u{b}\u{2}\0\0\0\u{2}\u{1}\0\u{10}\u{1}\0\u{1}\0\u{b}\u{3}\0\0\0\u{2}\u{2}\0\u{10}\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\u{3}\0\u{10}\u{3}\0\u{2}\0\u{a}\u{14}\0\0\0\u{2}\u{4}\0\u{10}\u{4}\0\u{3}\0\u{a}h\u{7}\0\0\u{2}\u{5}\0\u{10}\u{5}\0\u{1}\0\u{b}i\u{7}\0\0\u{2}\u{6}\0\u{10}\u{6}\0\u{1}\0\u{b}9\0edition_unittest.TestParsingMerge.RepeatedFieldsGenerator"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{7}\0\0\0\0\0\0\0\0\u{4}\0\0\u{7}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{b}\u{2}\0\0\0\u{8}\u{1}\0\u{10}\u{1}\0\u{1}\0\u{b}\u{3}\0\0\0\u{8}\u{2}\0\u{10}\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\u{3}\0\u{10}\u{3}\0\u{2}\0\u{a}\u{14}\0\0\0\u{8}\u{4}\0\u{10}\u{4}\0\u{3}\0\u{a}h\u{7}\0\0\u{8}\u{5}\0\u{10}\u{5}\0\u{1}\0\u{b}i\u{7}\0\0\u{8}\u{6}\0\u{10}\u{6}\0\u{1}\0\u{b}9\0edition_unittest.TestParsingMerge.RepeatedFieldsGenerator"
   private static let _protobuf_reflectionData: Swift.StaticString = "L\u{1}\0\00\u{7f}\u{c}\u{19}y[W|H#`Q5sZ\u{1f}+\u{13}\u{19}<[{|%4'Ek\u{16}\u{f}\u{15}t\u{7}jfGDN}y\u{11}\u{e}C\02ic8['\u{4}'\u{13}\u{1f}\u{17}Gy \u{5}^?`h+^7\u{4}ym\u{5}\u{1f}Q\u{15}:rM\u{f}d/\u{13}D\rA',w$;Dm\u{2}^z$H#\rI\u{3}]\u{12}e[]\u{14}!s4;8.\u{6}U]~\u{18};K<\u{10})\u{18}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11875,7 +11875,7 @@ nonisolated extension EditionUnittest_TestJsonName: SwiftProtobuf.GeneratedMessa
 }
 
 nonisolated extension EditionUnittest_TestHugeFieldNumbers: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0 \u{e}\0\0\0\0\0\u{7}\0\0\u{1}\0\0\u{2}\0\0\u{1}\0\0\u{3}\0\0\u{2}\0\0\u{2}\0\0px\u{7f}\u{7f}\u{1}\u{8}\0\0\0\0\0\0\u{5}qx\u{7f}\u{7f}\u{1}\u{c}\0\0\u{1}\0\0\0\u{5}rx\u{7f}\u{7f}\u{3}\0\0\u{10}\u{7}\0\0\0\u{5}sx\u{7f}\u{7f}\u{b}\u{1}\0\u{10}\u{8}\0\0\0\u{5}tx\u{7f}\u{7f}\u{1}\u{10}\0\0\u{2}\0\u{1}\0\u{e}ux\u{7f}\u{7f}\u{1}\0\0@\u{3}\0\0\0\u{9}vx\u{7f}\u{7f}\u{1}\0\0P\u{4}\0\0\0\u{c}wx\u{7f}\u{7f}\u{1}\0\00\u{5}\0\u{3}\0\u{b}xx\u{7f}\u{7f}\u{1}\u{1}\00\u{6}\0\u{4}\0\u{a}zx\u{7f}\u{7f}\u{5}\0\0 \u{9}\0\u{2}\0\u{b}{x\u{7f}\u{7f}\u{1}\u{14}\0\0{\u{7f}\0\0\u{d}|x\u{7f}\u{7f}\u{1}\u{2}\00{\u{7f}\u{5}\0\u{b}}x\u{7f}\u{7f}\u{1}\u{1}\0@{\u{7f}\0\0\u{9}~x\u{7f}\u{7f}\u{1}\u{1}\0P{\u{7f}\0\0\u{c}%\0edition_unittest.TestHugeFieldNumbers"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0 \u{e}\0\0\0\0\0\u{7}\0\0\u{1}\0\0\u{2}\0\0\u{1}\0\0\u{3}\0\0\u{2}\0\0\u{2}\0\0px\u{7f}\u{7f}\u{1}\u{8}\0\0\0\0\0\0\u{5}qx\u{7f}\u{7f}\u{1}\u{c}\0\0\u{1}\0\0\0\u{5}rx\u{7f}\u{7f}\u{9}\0\0\u{10}\u{7}\0\0\0\u{5}sx\u{7f}\u{7f})\u{1}\0\u{10}\u{8}\0\0\0\u{5}tx\u{7f}\u{7f}\u{1}\u{10}\0\0\u{2}\0\u{1}\0\u{e}ux\u{7f}\u{7f}\u{1}\0\0@\u{3}\0\0\0\u{9}vx\u{7f}\u{7f}\u{1}\0\0P\u{4}\0\0\0\u{c}wx\u{7f}\u{7f}\u{1}\0\00\u{5}\0\u{3}\0\u{b}xx\u{7f}\u{7f}\u{1}\u{1}\00\u{6}\0\u{4}\0\u{a}zx\u{7f}\u{7f}\u{11}\0\0 \u{9}\0\u{2}\0\u{b}{x\u{7f}\u{7f}\u{1}\u{14}\0\0{\u{7f}\0\0\u{d}|x\u{7f}\u{7f}\u{1}\u{2}\00{\u{7f}\u{5}\0\u{b}}x\u{7f}\u{7f}\u{1}\u{1}\0@{\u{7f}\0\0\u{9}~x\u{7f}\u{7f}\u{1}\u{1}\0P{\u{7f}\0\0\u{c}%\0edition_unittest.TestHugeFieldNumbers"
   private static let _protobuf_reflectionData: Swift.StaticString = "l\u{5}\0\00\u{1f}m~|8m\u{11}@jg\u{7f}zjRH\u{e}\u{7f}nqN\u{7f}+Bo}04\nn\u{e}%~n\u{e}\u{16}\tgG\u{8}T\u{2}\u{1f}\u{f}z\u{1d}\r+,\\0\u{2}\u{19},-S\u{6}+^d42[\u{17}^\u{5}wg;=>rR'fDGpR)\u{14}\u{16}W\u{b}G?\u{10}}]\u{1a}W\u{e}1/+\u{c}\u{10}PQWY\u{1b}6m\\{=c;8$~\u{8}'\u{1f}u\rf/#DqTj,`~t\u{19}Ka\u{16} S\u{1d}\u{1a}\u{2})Q\u{c},14ibBL\u{7f}^\u{19}M]f\u{12}P:\u{8}Gx|1C}`QKx_Al=\u{18}!YE\u{1f}/@w[9F\u{11}NNb\"5Q;W\0Fd@Z;\u{12}]xOT\u{18}6\u{2}SM\u{19}%Q\u{12}3l`#&\u{3}:6x\u{1f}(n\"/08n\u{10}\\EpRMX{\u{5}CkuH\u{1c}\u{c}gSkD e\u{1d} 8\u{8}5#aq0'n\u{16}/9G=8r+p*ykv\n\u{1c}ol<\u{f}\u{e}F44\t|=\u{14}\u{15}L,\u{18}bj\u{15}rOh#c,{\u{1c}Wk\u{1}\u{4}y2bO>\u{b}3g \u{5}\u{8}sOi\\`\u{11}g?T[3a4DbU\u{15}|D\u{2}WEuF&9,O/&;\u{5}^po 1\u{2}#4!7lfw\u{15}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -11935,7 +11935,7 @@ nonisolated extension EditionUnittest_TestNestedGroupExtensionOuter: SwiftProtob
 }
 
 nonisolated extension EditionUnittest_TestNestedGroupExtensionOuter.Layer1OptionalGroup: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\u{2}\0\0\u{10}\0\0\u{1}\0\u{a}\u{4}\0\0\0\u{2}\u{1}\0\u{10}\u{1}\0\u{2}\0\u{a}B\0edition_unittest.TestNestedGroupExtensionOuter.Layer1OptionalGroup"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{a}\u{4}\0\0\0\u{8}\u{1}\0\u{10}\u{1}\0\u{2}\0\u{a}B\0edition_unittest.TestNestedGroupExtensionOuter.Layer1OptionalGroup"
   private static let _protobuf_reflectionData: Swift.StaticString = "0\u{1}\0\0 \u{1f}1v\u{15}Z[,\u{5}\u{15}\\2[\u{16}\t\u{19}@}\u{17}6F_{v\nG\u{19}\u{5}@?v%\u{7}\u{3}YmfxQ\u{2}\r\u{5}}\u{15}J#Q\u{1e}&DvgVDn_!\u{12}k\tN\u{1a}4B[\u{1c}\nHp\u{1e}Q31\u{7}F\u{16}`;\u{b}^59b9i7Wn\"\u{17}u'c\u{11}\u{1}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12003,7 +12003,7 @@ nonisolated extension EditionUnittest_TestVerifyInt32Simple: SwiftProtobuf.Gener
 }
 
 nonisolated extension EditionUnittest_TestVerifyInt32: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\u{5}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\0\0\u{10}\u{5}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{5} \0edition_unittest.TestVerifyInt32"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\u{5}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\0\0\u{10}\u{5}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{5} \0edition_unittest.TestVerifyInt32"
   private static let _protobuf_reflectionData: Swift.StaticString = "l\u{2}\0\00d\u{14}\\ Siu[,s\u{19}K\u{1a}\u{7}\u{7f}4l8A/\"({o\u{f}6Wq| ,;\u{b}+4(\u{6}XT\u{5}\u{16}\u{7}ydK##5bn\\\0<GZA+;aa\u{4}\tse*994\u{8}eTVBB\u{1d}\u{7f}aMQj\r/C!\u{16}\n\u{b}pWT\u{1c}\u{1}i\u{7}qt3/E \t}6\t\"^\u{e}\u{4}\u{16}\u{10}fG@S\u{e}fN~3\u{13}\u{1c}^9\u{12}?1P\u{16}tW\u{8}N!7',%,'\u{5}(mtn\u{1a}eu\r(:\u{1b}rj#4\u{1c}GTUm\u{1}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12020,7 +12020,7 @@ nonisolated extension EditionUnittest_TestVerifyInt32: SwiftProtobuf.GeneratedMe
 }
 
 nonisolated extension EditionUnittest_TestVerifyMostlyInt32: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{9}\0\0\0\0\0\u{8}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{4}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\0\0\u{10}\u{8}\0\u{1}\0\u{b}\u{1e}\0\0\0\0 \0\0\u{5}\0\0\0\u{3}?\0\0\0\0\u{14}\0\0\u{6}\0\0\0\u{5}@\0\0\0\0\u{18}\0\0\u{7}\0\0\0\u{5}&\0edition_unittest.TestVerifyMostlyInt32"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{9}\0\0\0\0\0\u{8}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{4}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\0\0\u{10}\u{8}\0\u{1}\0\u{b}\u{1e}\0\0\0\0 \0\0\u{5}\0\0\0\u{3}?\0\0\0\0\u{14}\0\0\u{6}\0\0\0\u{5}@\0\0\0\0\u{18}\0\0\u{7}\0\0\0\u{5}&\0edition_unittest.TestVerifyMostlyInt32"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{18}\u{4}\0\0\0_\\\u{4}P89CDHgj\u{16}.j}\u{1a});I\u{4}p^CF]\0\u{f}\nOO\u{1e}^\u{c}\u{10}F\t1!foR[mw\u{8}mxk\u{7f}F^\nG;q>^KZU-0gt(<N:\u{1e}@j^yv HL(k`\u{2}\u{1}\u{15}hyDL.\u{11}~\u{1a}dbH'\u{17}\u{c}e*LCpGw\u{5}\u{b} 1W\u{5}Y\u{1b}1P+,o\u{1d}\u{10}URxT;K1=H %\u{1e}XPC{|=\\iTN<<\u{12}Vdv{K\u{1c}`LP~9Q\u{b}/bETt@w4|uP\u{5}wU\u{1b}?\u{3}\u{16}SN\u{18}Y\u{5}H6Ob\u{1e}g\u{10}g6\u{f},\u{6}h&\u{4}s$,[!\\\u{11}=D.,l\u{1a}@\t\u{1b}uf.}J%{\u{4}\u{7}:\u{1c}\u{7}<>a\u{4}t{\u{11}\u{6}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12037,7 +12037,7 @@ nonisolated extension EditionUnittest_TestVerifyMostlyInt32: SwiftProtobuf.Gener
 }
 
 nonisolated extension EditionUnittest_TestVerifyMostlyInt32BigFieldNumber: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{a}\0\0\0\0\0\u{9}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{4}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\0\0\u{10}\u{9}\0\u{1}\0\u{b}\u{1e}\0\0\0\0 \0\0\u{5}\0\0\0\u{3}?\0\0\0\0\u{14}\0\0\u{6}\0\0\0\u{5}@\0\0\0\0\u{18}\0\0\u{7}\0\0\0\u{5},\u{2}\0\0\0\u{1c}\0\0\u{8}\0\0\0\u{5}4\0edition_unittest.TestVerifyMostlyInt32BigFieldNumber"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{a}\0\0\0\0\0\u{9}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{4}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\0\0\u{10}\u{9}\0\u{1}\0\u{b}\u{1e}\0\0\0\0 \0\0\u{5}\0\0\0\u{3}?\0\0\0\0\u{14}\0\0\u{6}\0\0\0\u{5}@\0\0\0\0\u{18}\0\0\u{7}\0\0\0\u{5},\u{2}\0\0\0\u{1c}\0\0\u{8}\0\0\0\u{5}4\0edition_unittest.TestVerifyMostlyInt32BigFieldNumber"
   private static let _protobuf_reflectionData: Swift.StaticString = "T\u{4}\0\0\u{10}\u{15}\u{f}\u{13}M\\4\u{7}\u{18}Eb:!7[3i6\u{7}\u{7f}[vN\u{19}Z\u{19}OkO7S5\u{1a}.QX/\u{15}S\u{13}ux=+\u{c}W\u{6}4\u{12}\"\u{1b}ytESBl\u{7f}2\u{15}vpD\u{5}w\u{19}\u{f}=gn\u{15}\u{4}>#x\u{13}\u{6}'}wO.{t^C\u{1e}H\u{16}\r;C-#p#0Fi\r\u{b}\r\0vB\u{5}4\u{8}j#yQba\u{1d}(lu\u{1a}q\u{1b}t\u{c}\u{4}\u{4}d\u{f}wa\u{4}cJ=/G\"kv2<|U\u{18}\0U\u{c}b^>Yn]\u{15}/\u{c}Qk\u{14}JrU\u{18} pTP'u2a\u{2}\u{17}\u{1f}\u{2}\u{10}\u{c}>\u{14}o\u{1f}jR\u{15}p-\\\u{f}f\\\u{14}\u{b}\u{1f}S\u{1c}\u{6}\u{3}D3\u{13}}i@9\u{4}cqIW\u{f}\n)sd|%D\u{18}cVQ#a\u{1b}j\u{4}xP%$Ew\u{19}X\u{16}\u{18}EphIr=H:YyE\u{4}\u{15}\u{6}\r\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12064,7 +12064,7 @@ nonisolated extension EditionUnittest_TestVerifyUint32Simple: SwiftProtobuf.Gene
 }
 
 nonisolated extension EditionUnittest_TestVerifyUint32: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\u{5}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{d}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\0\0\u{10}\u{5}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{d}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{d}!\0edition_unittest.TestVerifyUint32"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\u{5}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{d}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\0\0\u{10}\u{5}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{d}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{d}!\0edition_unittest.TestVerifyUint32"
   private static let _protobuf_reflectionData: Swift.StaticString = "t\u{2}\0\0 (5X8Siu[,s\u{19}K\u{1a}\u{7}\u{7f}4l8A/8L\u{7f}jouv=s\u{1a}NRNBG=\u{14})\u{3}\u{7f}Av,I#\\'wP~ej\u{2}io%K\u{17}]\u{7f}-Q&(uE'=K;\n/[\u{5}\u{1a}ZL4Y\u{6}J$lB:-\u{1b}\u{11}\u{4}A\u{12}#\u{1a}0@\u{7}2\u{1f}]\u{1b}d^dQ{/F\u{6}(w,\u{7f}s3t\u{1c}(,\u{1f}2LM[}B@K\u{1b}.\0v[')(\u{3}H\u{16}nl2u&\u{17}\u{e}>\u{11}hTv/\u{f}\u{14}#-9\u{1}90\u{14}S\u{1}\u{1f}$\u{1}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12081,7 +12081,7 @@ nonisolated extension EditionUnittest_TestVerifyUint32: SwiftProtobuf.GeneratedM
 }
 
 nonisolated extension EditionUnittest_TestVerifyOneUint32: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\u{5}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\0\0\u{10}\u{5}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{5}$\0edition_unittest.TestVerifyOneUint32"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\u{5}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\0\0\u{10}\u{5}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{5}$\0edition_unittest.TestVerifyOneUint32"
   private static let _protobuf_reflectionData: Swift.StaticString = "p\u{2}\0\00\u{6}\u{5}Z,Siu[,s\u{19}K\u{1a}\u{7}\u{7f}4l8A/8L\u{7f}jouv\u{7}ll\u{17}\u{17}:L_U\u{19}[HTP>\u{f}V]34\u{10}U$q\u{18}\u{19}\u{8}6\u{1}\u{c}*>,jX@BE\u{14}I\u{2}5\u{4}\u{19}GrnJ9d\u{e}S\t<:G\u{c}NU.\u{1d}\u{3}J-dk<\u{c}?s!%A\u{13}<Se\u{13}\u{11}&~xtf&QKIl0mI\u{6}yh p\u{1a}4G_\u{7f}K\u{3}\u{4}l\u{15}\\\u{18}x,xqy~dd\n^L$&Rt[^l\u{f}1[]L\u{11}Nq}s\u{2}T\0`\u{11}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12098,7 +12098,7 @@ nonisolated extension EditionUnittest_TestVerifyOneUint32: SwiftProtobuf.Generat
 }
 
 nonisolated extension EditionUnittest_TestVerifyOneInt32BigFieldNumber: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{7}\0\0\0\0\0\u{6}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{3}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\0\0\u{10}\u{6}\0\u{1}\0\u{b}?\0\0\0\0\u{18}\0\0\u{3}\0\0\0\u{3}@\0\0\0\0 \0\0\u{4}\0\0\0\u{3}A\0\0\0\0\u{4}\0\0\u{5}\0\0\0\u{5}1\0edition_unittest.TestVerifyOneInt32BigFieldNumber"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{7}\0\0\0\0\0\u{6}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{3}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\0\0\u{10}\u{6}\0\u{1}\0\u{b}?\0\0\0\0\u{18}\0\0\u{3}\0\0\0\u{3}@\0\0\0\0 \0\0\u{4}\0\0\0\u{3}A\0\0\0\0\u{4}\0\0\u{5}\0\0\0\u{5}1\0edition_unittest.TestVerifyOneInt32BigFieldNumber"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\u{3}\0\0 ?*\u{16}![OZ_\u{1e}pW M\u{1a}\u{2}*\u{1b}\u{1e}7=qYI\u{1e}^\u{6}V8F\u{14}`L:\u{19}\u{18}>=6S^\u{e}.rX`(\u{10}G\u{e}\n\u{c}\u{2}OoN;\u{4}~\u{f}4\u{1d}\u{10}kO\u{7}.\u{6}4/hwd\u{6}EaO\u{16}jK|6ZMW6\u{6}S<\u{1b}r*q\u{19}\u{16}(^\u{4}\u{14}\u{10}k\u{7}I>\u{c}]*\u{13};z}m\u{c}X\u{17}C\u{14}\u{7}N\u{19}'=w\u{17}O\u{7}t\u{7}Yr'\u{15}'BE+\0r^V6vRbi@w'\n;X^\u{1}4uf3t!\u{5}`-\u{1a}bR`RRv\u{f}\u{e}!F+?6Z>?%Z,aU'0gN\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12115,7 +12115,7 @@ nonisolated extension EditionUnittest_TestVerifyOneInt32BigFieldNumber: SwiftPro
 }
 
 nonisolated extension EditionUnittest_TestVerifyInt32BigFieldNumber: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1c}\0\0\u{8}\0\0\0\0\0\u{7}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\0\0\u{10}\u{7}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{5}A\0\0\0\0\u{14}\0\0\u{5}\0\0\0\u{5}h\u{7}\0\0\0\u{18}\0\0\u{6}\0\0\0\u{5}.\0edition_unittest.TestVerifyInt32BigFieldNumber"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1c}\0\0\u{8}\0\0\0\0\0\u{7}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\0\0\u{10}\u{7}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{5}A\0\0\0\0\u{14}\0\0\u{5}\0\0\0\u{5}h\u{7}\0\0\0\u{18}\0\0\u{6}\0\0\0\u{5}.\0edition_unittest.TestVerifyInt32BigFieldNumber"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\u{3}\0\00?e=eZS\n2w`LN1,V\"^UB6e\r\u{6} q\r1^v7,n5\u{1b}\u{18}>=6S^\u{e}.rX^,!O.IMbT\u{1d}s,e\u{15}wCh4NH\u{5}\u{1d}!f\u{f}\\l4\u{14}o%)[N*HN@\u{7f}\u{1c}<dA3RYN[\u{e}\u{5}h\u{e}\u{1b}BF'.S~!v(Y)?2p.\u{18}.H3&&q\u{b}c\u{1d}qJ9(\u{1a}/6w\u{19}\u{1d}\u{c}~\u{19}\u{14}o\u{4}\u{11}:E\u{14}i~'*p\u{7}n;YE\u{3}3Z\u{1a}r\u{14}3dGB:\u{1e}`-\nPWlt;\u{1d}\u{10}5$;\u{1a}_,,vH\u{12}\u{c}%U\tA\tYTQ\u{16}\u{13}qpWw{!-\u{6};n<\u{1}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12132,7 +12132,7 @@ nonisolated extension EditionUnittest_TestVerifyInt32BigFieldNumber: SwiftProtob
 }
 
 nonisolated extension EditionUnittest_TestVerifyUint32BigFieldNumber: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1c}\0\0\u{8}\0\0\0\0\0\u{7}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{d}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\0\0\u{10}\u{7}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{d}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{d}A\0\0\0\0\u{14}\0\0\u{5}\0\0\0\u{d}h\u{7}\0\0\0\u{18}\0\0\u{6}\0\0\0\u{d}/\0edition_unittest.TestVerifyUint32BigFieldNumber"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1c}\0\0\u{8}\0\0\0\0\0\u{7}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{d}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\0\0\u{10}\u{7}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{d}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{d}A\0\0\0\0\u{14}\0\0\u{5}\0\0\0\u{d}h\u{7}\0\0\0\u{18}\0\0\u{6}\0\0\0\u{d}/\0edition_unittest.TestVerifyUint32BigFieldNumber"
   private static let _protobuf_reflectionData: Swift.StaticString = "p\u{3}\0\00\u{1f}1_YZS\n2w`LN1,V\"^UB6g\u{19}\u{8}\u{1e}DL4\n/U=ZE\u{1e}\u{14}aH\u{11}1/\u{5}rJysDcm<W\u{6}O!\u{1}g+#yD?4*\u{3}i\tE\u{6}\u{1a}!Bf\u{f}~m1K\u{18}Lc|:\u{13}ME\tUu\u{14};N\u{12}%\u{18}\n\u{4}oIcm~!\u{1c}\u{10}S}6r\"i\u{2}oB7F\u{c}jb\u{b}\u{1d}O0l@\u{14}1>A\u{10}mFW\u{3}:m?>a-V\u{1}k\u{2}Chb21J\u{b}IcZ\u{5}\u{1d}\u{f}\u{12}\u{1d}/\u{15}(E\r8wC/-b>m:\u{7f}wgR/YF oRe3&\u{1e}*?`=\u{17}J&gDts\u{15}TV=7a2rY4X\u{1b}Z\0\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12166,7 +12166,7 @@ nonisolated extension EditionUnittest_TestVerifyBigFieldNumberUint32: SwiftProto
 }
 
 nonisolated extension EditionUnittest_TestVerifyBigFieldNumberUint32.Nested: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{a}\0\0\0\0\0\u{9}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{d}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{2}\0\0\u{10}\u{9}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{d}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{d}A\0\0\0\0\u{14}\0\0\u{5}\0\0\0\u{d}B\0\0\0\0\u{18}\0\0\u{6}\0\0\0\u{d}h\u{7}\0\0\0\u{1c}\0\0\u{7}\0\0\0\u{d}\u{8}'\0\0\0 \0\0\u{8}\0\0\0\u{d}6\0edition_unittest.TestVerifyBigFieldNumberUint32.Nested"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{a}\0\0\0\0\0\u{9}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{d}\u{9}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{a}\0\0\0\u{8}\0\0\u{10}\u{9}\0\u{1}\0\u{b}?\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{d}@\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{d}A\0\0\0\0\u{14}\0\0\u{5}\0\0\0\u{d}B\0\0\0\0\u{18}\0\0\u{6}\0\0\0\u{d}h\u{7}\0\0\0\u{1c}\0\0\u{7}\0\0\0\u{d}\u{8}'\0\0\0 \0\0\u{8}\0\0\0\u{d}6\0edition_unittest.TestVerifyBigFieldNumberUint32.Nested"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\u{4}\0\0\u{10}?'.\u{4}89s&\u{1}Zj\u{16}.j}\u{1a});I\u{4}p\u{6}T\u{1d}iHd\u{1f}p\u{1e}\u{5}\u{3}\u{7}'-L`\"\u{1d}7^mcyVAr\\\u{1b}c<\u{b};]dca\u{1b}pZ%dI|\u{1d}Q^q{R\0u\u{15}r,\u{1a}u\u{16}BS% `V8Fg2d\u{1c}\u{14}L-\u{e}1[WH>f?X\u{3}Q\u{17}+ag`n\tMA\u{3}B\t\u{2}7c\u{c}W\u{1d}`\u{18}\u{1b}\ttLr\u{8}\u{12}F3wY{[\0\u{1e})w8/7KT{-\u{1d}\t^\u{8}W\u{7f}\u{1f}\u{17}\u{1};\u{1e}\u{3}*\ro{=I?@\u{f}c\u{1d}]rEl%}4|@'\u{3}lPQB{ u;\u{13}\u{14}\u{1a};Jd\u{10}G4UF9ivc+Fmd;2\u{15}8a\r\u{4}\u{13}n$U8ML(}H]*c/\u{4}>\u{13}3NdI\u{12}\u{17}B\t\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12183,7 +12183,7 @@ nonisolated extension EditionUnittest_TestVerifyBigFieldNumberUint32.Nested: Swi
 }
 
 nonisolated extension EditionUnittest_EnumParseTester: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0<\0 %\0\0\0\0\0\u{d}\0\0\u{d}\0\0\u{18}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\u{a}\0\0\u{10}\u{d}\0\u{1}\0\u{e}\u{3}\0\0\0\u{a}\u{1}\0\u{10}\u{e}\0\u{1}\0\u{e}\u{4}\0\0\0\0\u{c}\0\0\u{1}\0\u{2}\0\u{e}\u{5}\0\0\0\u{a}\u{2}\0\u{10}\u{f}\0\u{2}\0\u{e}\u{6}\0\0\0\u{a}\u{3}\0\u{10}\u{10}\0\u{2}\0\u{e}\u{7}\0\0\0\0\u{10}\0\0\u{2}\0\u{3}\0\u{e}\u{8}\0\0\0\u{a}\u{4}\0\u{10}\u{11}\0\u{3}\0\u{e}\u{9}\0\0\0\u{a}\u{5}\0\u{10}\u{12}\0\u{3}\0\u{e}\u{a}\0\0\0\0\u{14}\0\0\u{3}\0\u{4}\0\u{e}\u{b}\0\0\0\u{a}\u{6}\0\u{10}\u{13}\0\u{4}\0\u{e}\u{c}\0\0\0\u{a}\u{7}\0\u{10}\u{14}\0\u{4}\0\u{e}c\0\0\0\0\u{18}\0\0\u{4}\0\0\0\u{5}i\u{7}\0\0\0\u{1c}\0\0\u{5}\0\u{1}\0\u{e}j\u{7}\0\0\u{a}\u{8}\0\u{10}\u{15}\0\u{1}\0\u{e}k\u{7}\0\0\u{a}\u{9}\0\u{10}\u{16}\0\u{1}\0\u{e}l\u{7}\0\0\0 \0\0\u{6}\0\u{2}\0\u{e}m\u{7}\0\0\u{a}\u{a}\0\u{10}\u{17}\0\u{2}\0\u{e}n\u{7}\0\0\u{a}\u{b}\0\u{10}\u{18}\0\u{2}\0\u{e}o\u{7}\0\0\0$\0\0\u{7}\0\u{3}\0\u{e}p\u{7}\0\0\u{a}\u{c}\0\u{10}\u{19}\0\u{3}\0\u{e}q\u{7}\0\0\u{a}\u{d}\0\u{10}\u{1a}\0\u{3}\0\u{e}r\u{7}\0\0\0(\0\0\u{8}\0\u{4}\0\u{e}s\u{7}\0\0\u{a}\u{e}\0\u{10}\u{1b}\0\u{4}\0\u{e}t\u{7}\0\0\u{a}\u{f}\0\u{10}\u{1c}\0\u{4}\0\u{e}A\u{4}=\0\0,\0\0\u{9}\0\u{1}\0\u{e}B\u{4}=\0\u{a}\u{10}\0\u{10}\u{1d}\0\u{1}\0\u{e}C\u{4}=\0\u{a}\u{11}\0\u{10}\u{1e}\0\u{1}\0\u{e}D\u{4}=\0\00\0\0\u{a}\0\u{2}\0\u{e}E\u{4}=\0\u{a}\u{12}\0\u{10}\u{1f}\0\u{2}\0\u{e}F\u{4}=\0\u{a}\u{13}\0\u{10} \0\u{2}\0\u{e}G\u{4}=\0\04\0\0\u{b}\0\u{3}\0\u{e}H\u{4}=\0\u{a}\u{14}\0\u{10}!\0\u{3}\0\u{e}I\u{4}=\0\u{a}\u{15}\0\u{10}\"\0\u{3}\0\u{e}J\u{4}=\0\08\0\0\u{c}\0\u{4}\0\u{e}K\u{4}=\0\u{a}\u{16}\0\u{10}#\0\u{4}\0\u{e}L\u{4}=\0\u{a}\u{17}\0\u{10}$\0\u{4}\0\u{e} \0edition_unittest.EnumParseTester"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0<\0 %\0\0\0\0\0\u{d}\0\0\u{d}\0\0\u{18}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0(\0\0\u{10}\u{d}\0\u{1}\0\u{e}\u{3}\0\0\0(\u{1}\0\u{10}\u{e}\0\u{1}\0\u{e}\u{4}\0\0\0\0\u{c}\0\0\u{1}\0\u{2}\0\u{e}\u{5}\0\0\0(\u{2}\0\u{10}\u{f}\0\u{2}\0\u{e}\u{6}\0\0\0(\u{3}\0\u{10}\u{10}\0\u{2}\0\u{e}\u{7}\0\0\0\0\u{10}\0\0\u{2}\0\u{3}\0\u{e}\u{8}\0\0\0(\u{4}\0\u{10}\u{11}\0\u{3}\0\u{e}\u{9}\0\0\0(\u{5}\0\u{10}\u{12}\0\u{3}\0\u{e}\u{a}\0\0\0\0\u{14}\0\0\u{3}\0\u{4}\0\u{e}\u{b}\0\0\0(\u{6}\0\u{10}\u{13}\0\u{4}\0\u{e}\u{c}\0\0\0(\u{7}\0\u{10}\u{14}\0\u{4}\0\u{e}c\0\0\0\0\u{18}\0\0\u{4}\0\0\0\u{5}i\u{7}\0\0\0\u{1c}\0\0\u{5}\0\u{1}\0\u{e}j\u{7}\0\0(\u{8}\0\u{10}\u{15}\0\u{1}\0\u{e}k\u{7}\0\0(\u{9}\0\u{10}\u{16}\0\u{1}\0\u{e}l\u{7}\0\0\0 \0\0\u{6}\0\u{2}\0\u{e}m\u{7}\0\0(\u{a}\0\u{10}\u{17}\0\u{2}\0\u{e}n\u{7}\0\0(\u{b}\0\u{10}\u{18}\0\u{2}\0\u{e}o\u{7}\0\0\0$\0\0\u{7}\0\u{3}\0\u{e}p\u{7}\0\0(\u{c}\0\u{10}\u{19}\0\u{3}\0\u{e}q\u{7}\0\0(\u{d}\0\u{10}\u{1a}\0\u{3}\0\u{e}r\u{7}\0\0\0(\0\0\u{8}\0\u{4}\0\u{e}s\u{7}\0\0(\u{e}\0\u{10}\u{1b}\0\u{4}\0\u{e}t\u{7}\0\0(\u{f}\0\u{10}\u{1c}\0\u{4}\0\u{e}A\u{4}=\0\0,\0\0\u{9}\0\u{1}\0\u{e}B\u{4}=\0(\u{10}\0\u{10}\u{1d}\0\u{1}\0\u{e}C\u{4}=\0(\u{11}\0\u{10}\u{1e}\0\u{1}\0\u{e}D\u{4}=\0\00\0\0\u{a}\0\u{2}\0\u{e}E\u{4}=\0(\u{12}\0\u{10}\u{1f}\0\u{2}\0\u{e}F\u{4}=\0(\u{13}\0\u{10} \0\u{2}\0\u{e}G\u{4}=\0\04\0\0\u{b}\0\u{3}\0\u{e}H\u{4}=\0(\u{14}\0\u{10}!\0\u{3}\0\u{e}I\u{4}=\0(\u{15}\0\u{10}\"\0\u{3}\0\u{e}J\u{4}=\0\08\0\0\u{c}\0\u{4}\0\u{e}K\u{4}=\0(\u{16}\0\u{10}#\0\u{4}\0\u{e}L\u{4}=\0(\u{17}\0\u{10}$\0\u{4}\0\u{e} \0edition_unittest.EnumParseTester"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{c}\u{16}\0\0\0_Pc\u{c}gZs\u{8}=HG\u{10}&hh+~\u{2}-G\u{5}+Fu6\"\u{16}7$Ee+SU&k\u{1d}\u{4}\u{b}r\u{1}r\u{10}rW'\u{7}u+\u{1b}_\u{17}*t~\u{12}k.\u{1}m]Z\u{6}E\u{3}*jd{NQAZ8\\.\u{2}AofnB}3\u{19}\u{1a}pY]\u{7}Vf\u{10}Mh_y>9,-\u{6}F'\u{1e}`X8ji-d~k-\u{1e}3L'C\rnIe\0\u{5}Q\u{7f}x]2s=B\u{18}~\t\u{8}n*m+G-+5\u{b}M\u{10}d&$F\"hBr\tDG\u{6}D\u{13}hI\u{1f}\u{18}`\u{17};0BT\n\n0`W\u{1}Jb\u{1}n.q$\u{3}\rZ\u{f}v\u{19}KtK\u{1f}t4\u{1f}y!G2P$h\u{1f}\u{1f}\u{4}b\u{1e}{\u{4}X\u{1e}1\u{4}D\u{11}_/O5\u{6}wQedIA`54\u{e}\\Qt\u{7f}X^p\t?\u{1d}M\u{2}fF[\u{1}4~!\u{f}arQDPF\u{3}{}.I\u{1a}s7\u{19}x=\u{11}E\u{6}a+mFq_6_p\u{c}^v)5\u{14}L9\"+\u{15}5\u{16}p>Y$\u{16}()kV\u{1e}bA$\u{1f}d/\r\u{15}@h,qlU5[BnV?9DOI};]{t(Ibmh\u{1e}VMrjslMrWg\u{8}ME-X\"Hpm\u{c}hD\u{16}XUR_\0v\u{10}u\u{15}@\u{1f}o\r9#\u{1}3Qs\u{12}0c\t\n+v\rW<\u{1a}\u{8}et\u{13}avo\u{8}2\n\u{8}!\u{1b}L~J6@&\\O\u{15}\u{4}I59-O\u{15}\u{e}\u{1a}Ce9n^t\u{c}n(sYs\u{16}$GOsc,cu3c5\u{6}j~}a\\\u{19}/F\u{1a}3z.{B-P*v!@(\r\u{1f}onS]\u{1a}\u{2}\r\u{14}\u{7f}t\u{1e}m&$T\n?'\u{15}]WLpZ={\u{7f}T0I-a'\u{5}:.PY\u{15}d\u{1b}do\u{f}|\u{7f}\u{15}\u{8}#uY_5\u{19}e\u{17}?/&9Wc czh/Tj5\u{5}\u{10}\u{f}%\u{11}QXY.].oc\nd\u{14}m\u{e}T\u{1c}\u{7}aD1?\u{e}c\na6R24\u{8}}~\t&\0\u{1c}4\u{7}\u{5}=\u{e}S\u{10}!\u{1a}H\u{1}:\u{17}\u{7f}\u{3}o\u{1e}J\u{4}m\u{f})\u{10}'e:6-\u{4}Q|d09\u{1e}15\u{c}%\u{8}MObA\u{3}\\)\u{1f}$b45;\u{3}\u{4}\u{14}\u{5}Y\u{18}-#\0!Fa\tu^ud0/\u{f}pU@Xog&\u{1d}\u{13}F)Kg&\u{1}K3\u{7f}\rmp!C\u{e}\u{1b}\r\u{13}J7U\u{c}\u{1}/\u{8}9\u{1}\u{c}D\r(\u{1f}\u{10}.j\u{c}\u{1d}\u{1b}8\\<p7Hf\u{11}\u{19}\u{12}\u{17}\u{1b}c\u{8}|\u{8}c6jt4AxF'\u{1f}xcD\\F\u{10}6~=@\u{5}ZD\"\u{1c}+3\u{5}yQ\u{19}[\u{f}VMbm;\u{1}\u{f}\u{1a}o\u{e}\"{9m#`\u{1c}3*]KjpPn0(\u{3}r\u{10}\u{10}\u{14}`'6d\u{2}N^w\u{7f}F\n>Sh\r?\u{8}C\u{e}Z8N_QOj\u{2}!\u{7f}iFD=J!.\nb\u{2}[5\u{7}\u{e}p\u{e}5HC#\u{3}?\u{14}a7-J_\u{18}yD}I\u{1b}<`n<atd\u{10}\u{14}&SHjEh\u{6}&Y|vDnl\u{14}1\u{8}yqA&\u{11}A\u{17}\u{14}#b\u{e}z}eS>k\u{18}D\u{3}\u{1f} 4{IJ\u{c}rWts\\\u{e}?zrf\u{13}\u{4};\u{7f}=\u{19}3\"\0\"0YOu&;?/fm@ -\u{1b}*w'\r|\rDUTD\u{15}B:TsNH6\t\u{1e}rH-\u{11}iJ\u{7}uE@Uu-?5I\u{19}\u{1f}Xh\":12HxN\tR!\u{7} 0u\u{7}-:]\u{7}Bbx[|p|tYQUD\u{f}zUk:BV7;W\u{1c}*HgEH/\u{7f}I\nh F\u{14}\u{1c}~\u{13}d\u{1a}}CU\u{12}L\u{10};Ch\u{19}_~\u{11}&-\u{1f}Xj\u{4}=L\u{15}^\u{4}\u{16}9\u{1b}\u{12}\u{18}!\u{1a}\u{8}&wk\u{5}\\8EiLUN\u{1c}&\u{f}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12227,7 +12227,7 @@ nonisolated extension EditionUnittest_EnumParseTester.Arbitrary {
 }
 
 nonisolated extension EditionUnittest_BoolParseTester: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0 \u{a}\0\0\0\0\0\u{4}\0\0\u{4}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{2}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\u{a}\0\0\u{10}\u{4}\0\0\0\u{8}\u{3}\0\0\0\u{a}\u{1}\0\u{10}\u{5}\0\0\0\u{8}c\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}i\u{7}\0\0\0\u{3}\0\0\u{2}\0\0\0\u{8}j\u{7}\0\0\u{a}\u{2}\0\u{10}\u{6}\0\0\0\u{8}k\u{7}\0\0\u{a}\u{3}\0\u{10}\u{7}\0\0\0\u{8}A\u{4}=\0\0\u{4}\0\0\u{3}\0\0\0\u{8}B\u{4}=\0\u{a}\u{4}\0\u{10}\u{8}\0\0\0\u{8}C\u{4}=\0\u{a}\u{5}\0\u{10}\u{9}\0\0\0\u{8} \0edition_unittest.BoolParseTester"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0 \u{a}\0\0\0\0\0\u{4}\0\0\u{4}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{2}\0\0\0\0\0\0\u{8}\u{2}\0\0\0(\0\0\u{10}\u{4}\0\0\0\u{8}\u{3}\0\0\0(\u{1}\0\u{10}\u{5}\0\0\0\u{8}c\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}i\u{7}\0\0\0\u{3}\0\0\u{2}\0\0\0\u{8}j\u{7}\0\0(\u{2}\0\u{10}\u{6}\0\0\0\u{8}k\u{7}\0\0(\u{3}\0\u{10}\u{7}\0\0\0\u{8}A\u{4}=\0\0\u{4}\0\0\u{3}\0\0\0\u{8}B\u{4}=\0(\u{4}\0\u{10}\u{8}\0\0\0\u{8}C\u{4}=\0(\u{5}\0\u{10}\u{9}\0\0\0\u{8} \0edition_unittest.BoolParseTester"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{14}\u{5}\0\0 _V3T99s&\u{1}Zj\u{16}.j}\u{1a}iz\u{8}%p*?4=\u{1}\u{15}pt\u{3}KWFwJck\u{7}zI|Lg}QR;\u{4}3X\u{b}R:.`K9\u{16}!\u{5}.74\" \u{b}{\u{14}\u{16}5,!~\u{4}\u{5}t!ORJ\u{4}XYP~aPF\nN+3FyX=(g\u{15}\u{1a}z(;\u{10}Bb5\u{10}~J\u{17}\\r%&S`!ST.9uu\u{1e}\u{7f}/`P!0T9r\u{f}f#~(\u{7f}y\u{11}Pwk;\u{17};I\u{10}v\u{6}\u{1a}%+\u{19}TTt5V(\tyXld3\n\\\u{1d}\u{11}R{p:r$ML\u{e}D\u{1b}I\u{1e}glMv\u{3}\u{2}tDzV|=z\u{4}N=}\u{f}B\u{18}}\u{4}\u{7f}j\u{13}7;Y,\"G%jM.Gf\u{1d}Gk\u{13}tI^u\u{5}Di\\u<\u{15}bNe+\"\u{1c}\nDc5\u{6}\u{6}6lL\u{2}%a1T`[)p\u{1}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -12237,7 +12237,7 @@ nonisolated extension EditionUnittest_BoolParseTester: SwiftProtobuf.GeneratedMe
 }
 
 nonisolated extension EditionUnittest_Int32ParseTester: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0 \u{a}\0\0\0\0\0\u{4}\0\0\u{4}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{a}\0\0\u{10}\u{4}\0\0\0\u{5}\u{3}\0\0\0\u{a}\u{1}\0\u{10}\u{5}\0\0\0\u{5}c\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}i\u{7}\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}j\u{7}\0\0\u{a}\u{2}\0\u{10}\u{6}\0\0\0\u{5}k\u{7}\0\0\u{a}\u{3}\0\u{10}\u{7}\0\0\0\u{5}A\u{4}=\0\0\u{10}\0\0\u{3}\0\0\0\u{5}B\u{4}=\0\u{a}\u{4}\0\u{10}\u{8}\0\0\0\u{5}C\u{4}=\0\u{a}\u{5}\0\u{10}\u{9}\0\0\0\u{5}!\0edition_unittest.Int32ParseTester"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0 \u{a}\0\0\0\0\0\u{4}\0\0\u{4}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0(\0\0\u{10}\u{4}\0\0\0\u{5}\u{3}\0\0\0(\u{1}\0\u{10}\u{5}\0\0\0\u{5}c\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}i\u{7}\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}j\u{7}\0\0(\u{2}\0\u{10}\u{6}\0\0\0\u{5}k\u{7}\0\0(\u{3}\0\u{10}\u{7}\0\0\0\u{5}A\u{4}=\0\0\u{10}\0\0\u{3}\0\0\0\u{5}B\u{4}=\0(\u{4}\0\u{10}\u{8}\0\0\0\u{5}C\u{4}=\0(\u{5}\0\u{10}\u{9}\0\0\0\u{5}!\0edition_unittest.Int32ParseTester"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\u{5}\0\0 ?f5D99s&\u{1}Zj\u{16}.j}\u{1a}iz\u{8}%p~WR4\u{1}\u{15}\u{2}C[6H\u{12}&E\u{b}\tZ 6F&8B.W[t_=Yp\u{b}3Pb\u{1a}?s+\u{16}\u{1e}\u{5}%{>\u{18}R\"5;\r82#EL/U\u{16}\u{7f}\u{1c}\u{3}k\u{2},C\u{f}Z<`~JwNGs]L,\u{1f}RWy\t\u{7f}l#yk~,!uo\0Zb\u{16}{\nXYar\u{4}aD.Amb\\\u{1}Fsbq\u{1b}X5]0\u{8}1!rb\u{5}EE5U]$\u{3}W}6qBcf8aJ,.~7\u{18}\r\u{e}\u{2}uG7\rZ\u{14}vy\u{1e}~\rO5hr,\0L\0\u{18}k:`\u{15}UFliF6{L\u{1e}B18\u{8},\"B\u{2}%\u{5}Z\u{4}WZt##>uN\u{f})y>\u{13}/vO\u{18}\u{19}E\u{17}\u{10}6%v&MK\t\t=&Ns\u{13}{6cI(\"\u{13}\u{17}1ZG\u{14}8\u{16}+\u{15}X@'+i\u{18}t0\u{2}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -12247,7 +12247,7 @@ nonisolated extension EditionUnittest_Int32ParseTester: SwiftProtobuf.GeneratedM
 }
 
 nonisolated extension EditionUnittest_Int64ParseTester: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0 \0 \u{a}\0\0\0\0\0\u{4}\0\0\u{4}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0\u{a}\0\0\u{10}\u{4}\0\0\0\u{3}\u{3}\0\0\0\u{a}\u{1}\0\u{10}\u{5}\0\0\0\u{3}c\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}i\u{7}\0\0\0\u{10}\0\0\u{2}\0\0\0\u{3}j\u{7}\0\0\u{a}\u{2}\0\u{10}\u{6}\0\0\0\u{3}k\u{7}\0\0\u{a}\u{3}\0\u{10}\u{7}\0\0\0\u{3}A\u{4}=\0\0\u{18}\0\0\u{3}\0\0\0\u{3}B\u{4}=\0\u{a}\u{4}\0\u{10}\u{8}\0\0\0\u{3}C\u{4}=\0\u{a}\u{5}\0\u{10}\u{9}\0\0\0\u{3}!\0edition_unittest.Int64ParseTester"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0 \0 \u{a}\0\0\0\0\0\u{4}\0\0\u{4}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0(\0\0\u{10}\u{4}\0\0\0\u{3}\u{3}\0\0\0(\u{1}\0\u{10}\u{5}\0\0\0\u{3}c\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}i\u{7}\0\0\0\u{10}\0\0\u{2}\0\0\0\u{3}j\u{7}\0\0(\u{2}\0\u{10}\u{6}\0\0\0\u{3}k\u{7}\0\0(\u{3}\0\u{10}\u{7}\0\0\0\u{3}A\u{4}=\0\0\u{18}\0\0\u{3}\0\0\0\u{3}B\u{4}=\0(\u{4}\0\u{10}\u{8}\0\0\0\u{3}C\u{4}=\0(\u{5}\0\u{10}\u{9}\0\0\0\u{3}!\0edition_unittest.Int64ParseTester"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\u{5}\0\0 ?f5D99s&\u{1}Zj\u{16}.j}\u{1a}iz\u{8}%p~WR4\u{1}\u{15}\u{2}C[6H\u{12}&E\u{b}\tZ 6F&8B.W[t_=Yp\u{b}3Pb\u{1a}?s+\u{16}\u{1e}\u{5}%{>\u{18}R\"5;\r82#EL/U\u{16}\u{7f}\u{1c}\u{3}k\u{2},C\u{f}Z<`~JwNGs]L,\u{1f}RWy\t\u{7f}l#yk~,!uo\0Zb\u{16}{\nXYar\u{4}aD.Amb\\\u{1}Fsbq\u{1b}X5]0\u{8}1!rb\u{5}EE5VH\u{1}\u{b}W}6qBcf8aJ,.~7\u{18}\r\u{e}\u{2}uG7\rZ\u{14}vy\u{1e}~\rO5hr,\0L\0\u{18}k:`\u{15}UFliF6{L\u{1e}B18\u{8},\"B\u{2}%\u{5}Z\u{4}WZt##>uN\u{f})y>\u{13}/vO\u{18}\u{19}E\u{17}\u{10}6%v&MK\t\t=&Ns\u{13}{6cI(\"\u{13}\u{17}1ZG\u{14}8\u{16}+\u{15}X@'+i\u{18}t0\u{2}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -12274,7 +12274,7 @@ nonisolated extension EditionUnittest_InlinedStringIdxRegressionProto: SwiftProt
 }
 
 nonisolated extension EditionUnittest_StringParseTester: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0 \u{6}\0\0\0\0\0\u{3}\0\0\u{3}\0\0\u{3}\0\0\0\0\0\0\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\u{2}\0\0\u{10}\u{3}\0\0\0\u{9}i\u{7}\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}j\u{7}\0\0\u{2}\u{1}\0\u{10}\u{4}\0\0\0\u{9}A\u{4}=\0\0\u{2}\0@\u{2}\0\0\0\u{9}B\u{4}=\0\u{2}\u{2}\0\u{10}\u{5}\0\0\0\u{9}\"\0edition_unittest.StringParseTester"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0 \u{6}\0\0\0\0\0\u{3}\0\0\u{3}\0\0\u{3}\0\0\0\0\0\0\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\u{8}\0\0\u{10}\u{3}\0\0\0\u{9}i\u{7}\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}j\u{7}\0\0\u{8}\u{1}\0\u{10}\u{4}\0\0\0\u{9}A\u{4}=\0\0\u{2}\0@\u{2}\0\0\0\u{9}B\u{4}=\0\u{8}\u{2}\0\u{10}\u{5}\0\0\0\u{9}\"\0edition_unittest.StringParseTester"
   private static let _protobuf_reflectionData: Swift.StaticString = "<\u{3}\0\0 \u{7f}}x\r[g!}\u{4}V@4\u{19}Hs\t\u{1e}\u{1e}7=\te/\u{3}R\u{1}p1!tR0\u{18}jB{i\u{1}z\\\u{13}8]\u{b}k%|/=c{\u{c}\u{7}W9\u{13}q\u{11}\u{3}0s\u{16}w!\u{19} \\T#*u\u{1e}\u{1}9Ij1\u{1f}vb-Av=1R-\"2N|/L{ D=e6j%u=\u{1b}=-D\u{1d}K\u{3}eT\u{6}\\kL?jNr1M\u{1d}T3Jha\u{7f}-\t\u{e}!kF\u{e}Ol\u{6}iz\0&Q|]MRs&\u{3},5GalO?}iK\nDR\u{1e}q>\"\u{2}F<?{LV.\u{1d}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -12304,7 +12304,7 @@ nonisolated extension EditionUnittest_TestNestedMessageRedaction: SwiftProtobuf.
 }
 
 nonisolated extension EditionUnittest_RedactedFields: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{a}\0\0\0\0\0\u{4}\0\0\u{b}\0\0\u{4}\0\0\u{2}\0\0\u{2}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{3}\0\0\0\u{2}\0\0\u{10}\u{4}\0\0\0\u{9}\u{4}\0\0\0\u{2}\u{1}\0\u{10}\u{5}\0\0\0\u{9}\u{5}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{6}\0\0\0\0\u{1}\00\u{3}\0\u{1}\0\u{b}\u{7}\0\0\0\u{2}\u{2}\0\u{10}\u{6}\0\u{1}\0\u{b}\u{8}\0\0\0\u{2}\u{3}\0\u{10}\u{7}\0\u{1}\0\u{b}\u{9}\0\0\0\u{4}\0\0 \u{8}\0\u{2}\0\u{b}\u{a}\0\0\0\u{4}\u{1}\0 \u{9}\0\u{3}\0\u{b}\u{1f}\0edition_unittest.RedactedFields"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{a}\0\0\0\0\0\u{4}\0\0\u{b}\0\0\u{4}\0\0\u{2}\0\0\u{2}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{3}\0\0\0\u{8}\0\0\u{10}\u{4}\0\0\0\u{9}\u{4}\0\0\0\u{8}\u{1}\0\u{10}\u{5}\0\0\0\u{9}\u{5}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}\u{6}\0\0\0\0\u{1}\00\u{3}\0\u{1}\0\u{b}\u{7}\0\0\0\u{8}\u{2}\0\u{10}\u{6}\0\u{1}\0\u{b}\u{8}\0\0\0\u{8}\u{3}\0\u{10}\u{7}\0\u{1}\0\u{b}\u{9}\0\0\0\u{10}\0\0 \u{8}\0\u{2}\0\u{b}\u{a}\0\0\0\u{10}\u{1}\0 \u{9}\0\u{3}\0\u{b}\u{1f}\0edition_unittest.RedactedFields"
   private static let _protobuf_reflectionData: Swift.StaticString = "h\u{5}\0\00?)\u{1e}\099s&\u{1}Zj\u{16}.j}\u{1a}iz\u{8}%P\"uo\u{5}jp8OGD\u{1a}y8m'\0yJO\u{11}O?@aP\u{2}TF-^Hdl\u{5}}Z \u{b}\u{11}YEonT\u{1b}VA@tk7iTh'POrU>*\u{f}]pG0(\0\u{f}\u{7}N\u{c}lm\u{5}F0\u{7}d\u{11}Z#/NG+B\u{6}\u{8}EN=\u{1f}\u{b}J\u{e}oWk`<b&A\u{12}01XpmQ'C$WT1>\u{16}?\0\tB0\u{13}XT\u{11}g\u{17}YqB,\0}\u{12}Ff#\u{4}\u{1e}\u{1b}_\u{17}%+*etw\u{13}>1s\u{7}7\u{1b})`N#Hxy>\u{1a}\u{1a}#\u{14}Q\u{12} ^e\u{1a}W\u{b}\u{13}E?P@\\|!\u{1c}\u{1c}V\t+\rc\0!q@Yi<\u{15}`.+\u{e}cAU!xs\u{c}]\u{8}~Y\u{14}\u{6}o;9\u{11}`XsL=O&\u{2}Q90{8r-b&9\u{1a}\r)\u{1}9\u{c}\u{19}\u{7f}s x\u{15}\n\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12337,7 +12337,7 @@ nonisolated extension EditionUnittest_TestCord: SwiftProtobuf.GeneratedMessage {
 }
 
 nonisolated extension EditionUnittest_TestPackedEnumSmallRange: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{a}\0\0\u{10}\0\0\u{1}\0\u{e})\0edition_unittest.TestPackedEnumSmallRange"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0(\0\0\u{10}\0\0\u{1}\0\u{e})\0edition_unittest.TestPackedEnumSmallRange"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\0\0\0\0?k,%\u{7}&p\u{1d}-`\u{15}Wp\u{7}u\u{1e}q\t|;b/K\u{c}\u{17}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -12388,7 +12388,7 @@ nonisolated extension EditionUnittest_EnumsForBenchmark.Sparse {
 }
 
 nonisolated extension EditionUnittest_TestMessageWithManyRepeatedPtrFields: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0 \0\0\0\0\0\0\0\0!\0\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\0\0\u{9}\u{2}\0\0\0\u{2}\u{1}\0\u{10}\u{1}\0\0\0\u{9}\u{3}\0\0\0\u{2}\u{2}\0\u{10}\u{2}\0\0\0\u{9}\u{4}\0\0\0\u{2}\u{3}\0\u{10}\u{3}\0\0\0\u{9}\u{5}\0\0\0\u{2}\u{4}\0\u{10}\u{4}\0\0\0\u{9}\u{6}\0\0\0\u{2}\u{5}\0\u{10}\u{5}\0\0\0\u{9}\u{7}\0\0\0\u{2}\u{6}\0\u{10}\u{6}\0\0\0\u{9}\u{8}\0\0\0\u{2}\u{7}\0\u{10}\u{7}\0\0\0\u{9}\u{9}\0\0\0\u{2}\u{8}\0\u{10}\u{8}\0\0\0\u{9}\u{a}\0\0\0\u{2}\u{9}\0\u{10}\u{9}\0\0\0\u{9}\u{b}\0\0\0\u{2}\u{a}\0\u{10}\u{a}\0\0\0\u{9}\u{c}\0\0\0\u{2}\u{b}\0\u{10}\u{b}\0\0\0\u{9}\u{d}\0\0\0\u{2}\u{c}\0\u{10}\u{c}\0\0\0\u{9}\u{e}\0\0\0\u{2}\u{d}\0\u{10}\u{d}\0\0\0\u{9}\u{f}\0\0\0\u{2}\u{e}\0\u{10}\u{e}\0\0\0\u{9}\u{10}\0\0\0\u{2}\u{f}\0\u{10}\u{f}\0\0\0\u{9}\u{11}\0\0\0\u{2}\u{10}\0\u{10}\u{10}\0\0\0\u{9}\u{12}\0\0\0\u{2}\u{11}\0\u{10}\u{11}\0\0\0\u{9}\u{13}\0\0\0\u{2}\u{12}\0\u{10}\u{12}\0\0\0\u{9}\u{14}\0\0\0\u{2}\u{13}\0\u{10}\u{13}\0\0\0\u{9}\u{15}\0\0\0\u{2}\u{14}\0\u{10}\u{14}\0\0\0\u{9}\u{16}\0\0\0\u{2}\u{15}\0\u{10}\u{15}\0\0\0\u{9}\u{17}\0\0\0\u{2}\u{16}\0\u{10}\u{16}\0\0\0\u{9}\u{18}\0\0\0\u{2}\u{17}\0\u{10}\u{17}\0\0\0\u{9}\u{19}\0\0\0\u{2}\u{18}\0\u{10}\u{18}\0\0\0\u{9}\u{1a}\0\0\0\u{2}\u{19}\0\u{10}\u{19}\0\0\0\u{9}\u{1b}\0\0\0\u{2}\u{1a}\0\u{10}\u{1a}\0\0\0\u{9}\u{1c}\0\0\0\u{2}\u{1b}\0\u{10}\u{1b}\0\0\0\u{9}\u{1d}\0\0\0\u{2}\u{1c}\0\u{10}\u{1c}\0\0\0\u{9}\u{1e}\0\0\0\u{2}\u{1d}\0\u{10}\u{1d}\0\0\0\u{9}\u{1f}\0\0\0\u{2}\u{1e}\0\u{10}\u{1e}\0\0\0\u{9} \0\0\0\u{2}\u{1f}\0\u{10}\u{1f}\0\0\0\u{9}5\0edition_unittest.TestMessageWithManyRepeatedPtrFields"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0 \0\0\0\0\0\0\0\0!\0\0 \0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\0\0\u{9}\u{2}\0\0\0\u{8}\u{1}\0\u{10}\u{1}\0\0\0\u{9}\u{3}\0\0\0\u{8}\u{2}\0\u{10}\u{2}\0\0\0\u{9}\u{4}\0\0\0\u{8}\u{3}\0\u{10}\u{3}\0\0\0\u{9}\u{5}\0\0\0\u{8}\u{4}\0\u{10}\u{4}\0\0\0\u{9}\u{6}\0\0\0\u{8}\u{5}\0\u{10}\u{5}\0\0\0\u{9}\u{7}\0\0\0\u{8}\u{6}\0\u{10}\u{6}\0\0\0\u{9}\u{8}\0\0\0\u{8}\u{7}\0\u{10}\u{7}\0\0\0\u{9}\u{9}\0\0\0\u{8}\u{8}\0\u{10}\u{8}\0\0\0\u{9}\u{a}\0\0\0\u{8}\u{9}\0\u{10}\u{9}\0\0\0\u{9}\u{b}\0\0\0\u{8}\u{a}\0\u{10}\u{a}\0\0\0\u{9}\u{c}\0\0\0\u{8}\u{b}\0\u{10}\u{b}\0\0\0\u{9}\u{d}\0\0\0\u{8}\u{c}\0\u{10}\u{c}\0\0\0\u{9}\u{e}\0\0\0\u{8}\u{d}\0\u{10}\u{d}\0\0\0\u{9}\u{f}\0\0\0\u{8}\u{e}\0\u{10}\u{e}\0\0\0\u{9}\u{10}\0\0\0\u{8}\u{f}\0\u{10}\u{f}\0\0\0\u{9}\u{11}\0\0\0\u{8}\u{10}\0\u{10}\u{10}\0\0\0\u{9}\u{12}\0\0\0\u{8}\u{11}\0\u{10}\u{11}\0\0\0\u{9}\u{13}\0\0\0\u{8}\u{12}\0\u{10}\u{12}\0\0\0\u{9}\u{14}\0\0\0\u{8}\u{13}\0\u{10}\u{13}\0\0\0\u{9}\u{15}\0\0\0\u{8}\u{14}\0\u{10}\u{14}\0\0\0\u{9}\u{16}\0\0\0\u{8}\u{15}\0\u{10}\u{15}\0\0\0\u{9}\u{17}\0\0\0\u{8}\u{16}\0\u{10}\u{16}\0\0\0\u{9}\u{18}\0\0\0\u{8}\u{17}\0\u{10}\u{17}\0\0\0\u{9}\u{19}\0\0\0\u{8}\u{18}\0\u{10}\u{18}\0\0\0\u{9}\u{1a}\0\0\0\u{8}\u{19}\0\u{10}\u{19}\0\0\0\u{9}\u{1b}\0\0\0\u{8}\u{1a}\0\u{10}\u{1a}\0\0\0\u{9}\u{1c}\0\0\0\u{8}\u{1b}\0\u{10}\u{1b}\0\0\0\u{9}\u{1d}\0\0\0\u{8}\u{1c}\0\u{10}\u{1c}\0\0\0\u{9}\u{1e}\0\0\0\u{8}\u{1d}\0\u{10}\u{1d}\0\0\0\u{9}\u{1f}\0\0\0\u{8}\u{1e}\0\u{10}\u{1e}\0\0\0\u{9} \0\0\0\u{8}\u{1f}\0\u{10}\u{1f}\0\0\0\u{9}5\0edition_unittest.TestMessageWithManyRepeatedPtrFields"
   private static let _protobuf_reflectionData: Swift.StaticString = "\0\u{f}\0\0 \u{7f}BQ\0\u{f}Ngz],-Ml0EE\u{f}=EoA*\u{c}_{1\u{b}\u{13}E0\u{17}qwq\u{c}5h3z\u{13}(x2x\u{6}D\u{1}Boek+n)Y}R9\rY<)MBG99H\u{f}_RC|\u{8}\u{b}r\u{f}Vc.50&\t(d5\u{12}J\u{1e}\u{16}Y\u{1a}!W\u{8}\u{1}\u{4}r\u{e}~(<\0[N\u{1}2RR+}\u{1c} fA&n\u{1a}\u{16}lQr\u{19}\u{e}V[\u{8}1zB1\u{e}\u{17}\u{e}NZ3rgRO\u{7f}A\u{1b}Q~Jd\u{16}^l\"%KI\u{19}1G~\tj\u{4}x\"TlW=G/x\u{b}+w\u{1a}Xo\t\u{e}ld4c\u{1e}k\u{14}\u{11}9\u{1f}\u{1b}-YR\\\u{e}J%\u{5}74{\"\u{18}\r\u{b}\u{2}Q\u{16},\tt\u{4}\u{c}3^\u{1}\u{13}T\u{2}0%\0x\u{8}!w&,Ot?j\u{1e}_j=\u{7f}>BP>}1Ylr]y\t?\u{7f}:c8p\u{f}5lA\u{4}\u{17}=iH:A4L'nnd3U=h\u{1c}S\u{18},x4\rG:K\u{c}_?6s\u{5}\u{10}\u{18}\t\u{1b}0@a+}PI\u{1a}Xz\u{17}Ed@\u{7}\u{8}ZPY}&8\u{b}\u{f}5N\u{5}M~\u{2}&\0s2oG\u{4}# \0g7:RN%dvJbM{\u{1d}\u{16}{HZoQB\rV\rg^4\u{13}ov!k5\u{18}\u{2}H)\u{15}h#\u{19}ewPh]hs&0\n\u{e}>9\u{6}\t\u{1c}3x\u{1b})>sg6myZQ^7~H\u{15}\u{1f}o\t\u{1d}@5++7BQ .Y\u{7f}r1\"?^w/4~R^\u{16}L!?#\u{e}Mh/6w4{\nd\u{1}Qu\"1N^!\u{14}@\u{14}\u{19}p(\u{18}R[&Pix\u{1f}dj\u{1d}~TU\u{2}t0w\u{1c}d\u{7}le\u{f}Q&}C=ppZJN(t\u{c}m\u{f}nH\u{e}u_|o\0;aU{E\u{6}QuX8[\u{f}l@\u{1}~\u{16}V|8fhq\u{13}\tD?=6\u{14}rQ\u{13}AA\u{8}yM7\u{2},\u{1c}\u{e}Op0x\u{1a}Y1\u{18},0\u{10}p0EVU\u{6}\r'(_+2@V=\u{10}lm$2=`Q\u{7}S\u{e}\r\u{c}gQ\u{c}nl\u{2}\u{11}t\u{1f},.G=K=m=)V&\u{8}\u{8}g,G_\rPm\0\u{3}c$s=Yh\u{1f}k-\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

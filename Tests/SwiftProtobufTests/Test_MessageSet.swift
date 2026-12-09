@@ -599,6 +599,96 @@ final class Test_MessageSet: XCTestCase {
         )
     }
 
+    // MessageSet extensions can use field numbers that don't fit in a regular wire format tag
+    // (> 536,870,911), because the number is encoded as the item's `type_id` instead.
+    func testExtensionsWithLargeTypeIDs() throws {
+        let smallExt = SwiftProtoTesting_TestMessageSetExtension1.Extensions.message_set_extension
+        let largeExt1 = SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1.Extensions.message_set_extension
+        let largeExt2 = SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2.Extensions.message_set_extension
+        XCTAssertEqual(largeExt1.fieldNumber, 0x2000_0000)
+        XCTAssertEqual(largeExt2.fieldNumber, Int(Int32.max) - 1)
+        let expectedFieldNumbers = [smallExt.fieldNumber, largeExt1.fieldNumber, largeExt2.fieldNumber]
+
+        let msg = SwiftProtoTesting_TestMessageSetContainer.with {
+            $0.messageSet.SwiftProtoTesting_TestMessageSetExtension1_messageSetExtension.i = 23
+            $0.messageSet.SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1_messageSetExtension.i = 123
+            $0.messageSet.SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2_messageSetExtension.str = "foo"
+        }
+        XCTAssertTrue(msg.messageSet.hasSwiftProtoTesting_TestMessageSetExtensionLargeTypeID1_messageSetExtension)
+        XCTAssertTrue(msg.messageSet.hasSwiftProtoTesting_TestMessageSetExtensionLargeTypeID2_messageSetExtension)
+        assertMessage(msg.messageSet, hasExtensions: expectedFieldNumbers, expectedUnknowns: Data())
+
+        // Binary: each extension is written as an item with its full field number as the type ID.
+        let messageSetBytes: [UInt8] = try msg.messageSet.serializedBytes()
+        let raw = try SwiftProtoTesting_RawMessageSet(serializedBytes: messageSetBytes)
+        XCTAssertTrue(raw.unknownFields.data.isEmpty)
+        XCTAssertEqual(raw.item.map { Int($0.typeID) }, expectedFieldNumbers)
+        XCTAssertEqual(
+            try SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1(serializedBytes: raw.item[1].message).i,
+            123
+        )
+        XCTAssertEqual(
+            try SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2(serializedBytes: raw.item[2].message).str,
+            "foo"
+        )
+
+        let bytes: [UInt8] = try msg.serializedBytes()
+        let fromBinary = try SwiftProtoTesting_TestMessageSetContainer(
+            serializedBytes: bytes,
+            extensions: SwiftProtoTesting_UnittestMset_Extensions
+        )
+        XCTAssertEqual(fromBinary, msg)
+        XCTAssertEqual(fromBinary.hashValue, msg.hashValue)
+        assertMessage(fromBinary.messageSet, hasExtensions: expectedFieldNumbers, expectedUnknowns: Data())
+
+        // Without the extensions, the items are kept as unknown fields and written back unchanged.
+        let withoutExtensions = try SwiftProtoTesting_WireFormat_TestMessageSet(serializedBytes: messageSetBytes)
+        assertMessage(withoutExtensions, hasExtensions: [], expectedUnknowns: Data(messageSetBytes))
+        XCTAssertEqual(try withoutExtensions.serializedBytes() as [UInt8], messageSetBytes)
+        XCTAssertNotEqual(withoutExtensions, msg.messageSet)
+
+        // Text format.
+        let text = msg.textFormatString()
+        XCTAssertEqual(
+            text,
+            """
+            message_set {
+              [swift_proto_testing.TestMessageSetExtension1] {
+                i: 23
+              }
+              [swift_proto_testing.TestMessageSetExtensionLargeTypeID1] {
+                i: 123
+              }
+              [swift_proto_testing.TestMessageSetExtensionLargeTypeID2] {
+                str: "foo"
+              }
+            }
+
+            """
+        )
+        let fromText = try SwiftProtoTesting_TestMessageSetContainer(
+            textFormatString: text,
+            extensions: SwiftProtoTesting_UnittestMset_Extensions
+        )
+        XCTAssertEqual(fromText, msg)
+        assertMessage(fromText.messageSet, hasExtensions: expectedFieldNumbers, expectedUnknowns: Data())
+
+        // JSON.
+        let json = try msg.jsonString()
+        XCTAssertEqual(
+            json,
+            #"{"messageSet":{"[swift_proto_testing.TestMessageSetExtension1]":{"i":23},"#
+                + #""[swift_proto_testing.TestMessageSetExtensionLargeTypeID1]":{"i":123},"#
+                + #""[swift_proto_testing.TestMessageSetExtensionLargeTypeID2]":{"str":"foo"}}}"#
+        )
+        let fromJSON = try SwiftProtoTesting_TestMessageSetContainer(
+            jsonString: json,
+            extensions: SwiftProtoTesting_UnittestMset_Extensions
+        )
+        XCTAssertEqual(fromJSON, msg)
+        assertMessage(fromJSON.messageSet, hasExtensions: expectedFieldNumbers, expectedUnknowns: Data())
+    }
+
     func testParse_MessageDepthLimit() throws {
         // Each message in the chain counts once against the limit, the same as regular message
         // fields and extensions.

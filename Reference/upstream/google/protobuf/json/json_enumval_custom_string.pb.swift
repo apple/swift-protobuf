@@ -137,7 +137,7 @@ nonisolated extension JsonEnumvalCustomString_Armor {
 }
 
 nonisolated extension JsonEnumvalCustomString_Knight: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\u{4}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\u{a}\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\u{4}\0\0 \u{2}\0\u{2}\0\u{b}!\0json_enumval_custom_string.Knight"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\u{4}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0(\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\u{10}\0\0 \u{2}\0\u{2}\0\u{b}!\0json_enumval_custom_string.Knight"
   private static let _protobuf_reflectionData: Swift.StaticString = "h\0\0\0p!p\0\u{c}lDg,$H\u{5}Dz\u{f}Y\u{8}:@u\u{13}D/1n\t\u{1e}Do\u{2}\n\u{8}\u{1}kz3f\u{1c}\u{4}\u{8}<]\u{5}sHufxG[5x}.\u{e}o9\u{7f}[\u{c}\u{1d}+lE\t\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

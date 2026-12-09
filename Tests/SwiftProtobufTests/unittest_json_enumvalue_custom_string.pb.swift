@@ -317,19 +317,19 @@ nonisolated let SwiftProtoTesting_EnumValueJsonString_UnittestJsonEnumvalueCusto
 // accessors for the extension fields on the messages directly.
 
 nonisolated let SwiftProtoTesting_EnumValueJsonString_Extensions_ext_singular_enum = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString>, SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONStringsMessage>(
-  schema: "\0d\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}<\0swift_proto_testing.enum_value_json_string.ext_singular_enum",
+  schema: "\0d\0\0\0@\0\0\0\0\0\u{1}\0\u{e}<\0swift_proto_testing.enum_value_json_string.ext_singular_enum",
   extendedMessageResolver: { SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONStringsMessage.messageSchema },
   submessageOrEnumResolver: { .enum(SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString.enumSchema) }
 )
 
 nonisolated let SwiftProtoTesting_EnumValueJsonString_Extensions_ext_repeated_enum = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString>, SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONStringsMessage>(
-  schema: "\0e\0\0\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}<\0swift_proto_testing.enum_value_json_string.ext_repeated_enum",
+  schema: "\0e\0\0\0h\0\0\0\0\0\u{1}\0\u{e}<\0swift_proto_testing.enum_value_json_string.ext_repeated_enum",
   extendedMessageResolver: { SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONStringsMessage.messageSchema },
   submessageOrEnumResolver: { .enum(SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString.enumSchema) }
 )
 
 nonisolated let SwiftProtoTesting_EnumValueJsonString_Extensions_ext_unpacked_enum = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString>, SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONStringsMessage>(
-  schema: "\0f\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e}<\0swift_proto_testing.enum_value_json_string.ext_unpacked_enum",
+  schema: "\0f\0\0\0H\0\0\0\0\0\u{1}\0\u{e}<\0swift_proto_testing.enum_value_json_string.ext_unpacked_enum",
   extendedMessageResolver: { SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONStringsMessage.messageSchema },
   submessageOrEnumResolver: { .enum(SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString.enumSchema) }
 )
@@ -361,7 +361,7 @@ nonisolated extension SwiftProtoTesting_EnumValueJsonString_EnumEmptyJSONOptionA
 }
 
 nonisolated extension SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONStringsMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0 \u{6}\0\0\0\0\0\u{4}\0\0\u{7}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{2}\0\u{e}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\u{3}\0\u{e}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\u{4}\0\u{e}\u{5}\0\0\0\u{a}\0\0\u{10}\u{4}\0\u{1}\0\u{e}\u{6}\0\0\0\u{4}\0\0 \u{5}\0\u{5}\0\u{b}G\0swift_proto_testing.enum_value_json_string.EnumCustomJSONStringsMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0 \u{6}\0\0\0\0\0\u{4}\0\0\u{7}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{2}\0\u{e}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\u{3}\0\u{e}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\u{4}\0\u{e}\u{5}\0\0\0(\0\0\u{10}\u{4}\0\u{1}\0\u{e}\u{6}\0\0\0\u{10}\0\0 \u{5}\0\u{5}\0\u{b}G\0swift_proto_testing.enum_value_json_string.EnumCustomJSONStringsMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "|\u{2}\0\0 l\u{15}TPSe%wcQ\u{16}\u{c}U[\u{5}VW\u{13}V?yoqo6$V-5\u{7}0\u{15}+\u{1a}0'l:\u{1c}JWM8\u{18}\u{1a}CV2gkaT]yK$N\u{18}hZ!Wzy 3\u{1d}7m\u{1b}n]QP\u{10}QW\u{18}K;Y\u{16}r\u{10}\u{2}*wxi?\u{15}r|\tJ\u{1d}4j7\u{12}C\u{1}\nx-#-\u{1b}\u{16}_nY%U,<\u{19}=Z\u{f}\u{15}a\u{5}T<>Oj\u{15}\u{16}+\u{f},\u{17}\u{c}.]MZOTN\u{12}~\"DX(t\0Z0Wk)e6\u{17}E\u{b}v'^Va3_i<6-h\u{1c}\u{7}\rO\u{16}\u{12}co]E8y}\u{2}(!!tk\t\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

@@ -91,7 +91,7 @@ nonisolated struct SwiftDescriptorTest_EditionsMessageForDelimited: @unchecked S
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftDescriptorTest_EditionsMessageForDelimited: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{5}\0\0\0\0\0\u{3}\0\0\u{6}\0\0\0\0\0\u{2}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{4}\0\0 \u{3}\0\u{1}\0\u{b}\u{3}\0\0\0\u{4}\u{1}\0 \u{4}\0\u{2}\0\u{b}\u{4}\0\0\0\0\0\00\u{1}\0\u{3}\0\u{a}\u{5}\0\0\0\0\u{1}\00\u{2}\0\u{3}\0\u{b}1\0swift_descriptor_test.EditionsMessageForDelimited"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{5}\0\0\0\0\0\u{3}\0\0\u{6}\0\0\0\0\0\u{2}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{10}\0\0 \u{3}\0\u{1}\0\u{b}\u{3}\0\0\0\u{10}\u{1}\0 \u{4}\0\u{2}\0\u{b}\u{4}\0\0\0\0\0\00\u{1}\0\u{3}\0\u{a}\u{5}\0\0\0\0\u{1}\00\u{2}\0\u{3}\0\u{b}1\0swift_descriptor_test.EditionsMessageForDelimited"
   private static let _protobuf_reflectionData: Swift.StaticString = " \u{2}\0\0\0?dE)ZO\u{2}+\rPLN1,V2\u{7f}7+3o%B%\u{b}n=gt2*n\u{8}i\\Pw\u{5}cS\u{11}:Ij~#&sP<]\u{1f},gr\u{3}\u{5}\u{8}'m~$6r+,w\\dd$\u{10}~V2@]V\0\u{1f}'\u{c}uQc\u{10}zA./ZV(\u{1}W1Wu*:\u{16}\nH?e6>c\u{10}\"Si_\u{3} R_RIzm\u{e}<xJ|&Kb\u{5}<*-F;7\u{19}az8hK\u{f}y8_:e\u{14}\rn\u{7}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

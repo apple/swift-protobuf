@@ -28,24 +28,24 @@ extension AnyMessageExtension {
 // Define some extension to use for testing behaviors.
 
 let ext1 = MessageExtension<OptionalExtensionField<ProtobufInt32>, SwiftProtoTesting_TestAllExtensions>(
-    schema: "\0\u{01}\0\0\0\u{08}\0\0\0\0\0\0\0\u{05}\u{07}\0my_ext1",
+    schema: "\0\u{01}\0\0\0\u{40}\0\0\0\0\0\0\0\u{05}\u{07}\0my_ext1",
     extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema }
 )
 
 let ext2 = MessageExtension<OptionalExtensionField<ProtobufInt64>, SwiftProtoTesting_TestAllExtensions>(
-    schema: "\0\u{02}\0\0\0\u{08}\0\0\0\0\0\0\0\u{03}\u{07}\0my_ext2",
+    schema: "\0\u{02}\0\0\0\u{40}\0\0\0\0\0\0\0\u{03}\u{07}\0my_ext2",
     extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema }
 )
 
 // Same field number as ext1, but different class being extended.
 let ext3 = MessageExtension<OptionalExtensionField<ProtobufDouble>, SwiftProtoTesting_TestPackedExtensions>(
-    schema: "\0\u{01}\0\0\0\u{08}\0\0\0\0\0\0\0\u{01}\u{08}\0my_ext1b",
+    schema: "\0\u{01}\0\0\0\u{40}\0\0\0\0\0\0\0\u{01}\u{08}\0my_ext1b",
     extendedMessageResolver: { SwiftProtoTesting_TestPackedExtensions.messageSchema }
 )
 
 // Same field number and message type as ext2, so it will replace it in the mapping.
 let ext4 = MessageExtension<OptionalExtensionField<ProtobufBool>, SwiftProtoTesting_TestAllExtensions>(
-    schema: "\0\u{02}\0\0\0\u{08}\0\0\0\0\0\0\0\u{08}\u{07}\0my_ext4",
+    schema: "\0\u{02}\0\0\0\u{40}\0\0\0\0\0\0\0\u{08}\u{07}\0my_ext4",
     extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema }
 )
 

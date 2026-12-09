@@ -284,7 +284,7 @@ nonisolated extension SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra {
 }
 
 nonisolated extension SwiftProtoTesting_UnknownEnum_Proto3_MyMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\0\0\0\u{7}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\u{a}\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\u{a}\u{1}\0\u{10}\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\u{a}\u{2}\0\u{10}\u{3}\0\u{2}\0\u{e}\u{5}\0\0\0\0\u{c}\0\0{\u{7f}\u{1}\0\u{e}\u{6}\0\0\0\0\u{10}\0\0{\u{7f}\u{1}\0\u{e}1\0swift_proto_testing.unknown_enum.proto3.MyMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\0\0\0\u{7}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0(\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0(\u{1}\0\u{10}\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0(\u{2}\0\u{10}\u{3}\0\u{2}\0\u{e}\u{5}\0\0\0\0\u{c}\0\0{\u{7f}\u{1}\0\u{e}\u{6}\0\0\0\0\u{10}\0\0{\u{7f}\u{1}\0\u{e}1\0swift_proto_testing.unknown_enum.proto3.MyMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = ",\u{2}\0\0\0\u{1f}0g\u{1d}ZOr::B6\u{11}\u{14}#\u{2}\u{1}\u{14}G(\u{1})K1\0?V\u{1c}Lt;4b!0\u{1c}U1l\u{4}`a\u{1d}P\0`1.\u{1f}<cYd>$0<l\n_.40b\u{4}4xw H\"c;$RM=\u{8}=9\u{19}\u{1}.Q\u{4}\u{7f}\u{7}sgo=U\u{15}\u{e}\\V0j?\u{1b}fN\u{18} F0H4FF\u{1e}\u{7f}lF5\0\0\u{b}ZYxp;0\u{8}+\u{1d}qQ\u{8}208y}2{$+\u{7f}I{RV\u{7}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -302,7 +302,7 @@ nonisolated extension SwiftProtoTesting_UnknownEnum_Proto3_MyMessage: SwiftProto
 }
 
 nonisolated extension SwiftProtoTesting_UnknownEnum_Proto3_MyMessagePlusExtra: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\0\0\0\u{7}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\u{a}\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\u{a}\u{1}\0\u{10}\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\u{a}\u{2}\0\u{10}\u{3}\0\u{1}\0\u{e}\u{5}\0\0\0\0\u{c}\0\0{\u{7f}\u{1}\0\u{e}\u{6}\0\0\0\0\u{10}\0\0{\u{7f}\u{1}\0\u{e}:\0swift_proto_testing.unknown_enum.proto3.MyMessagePlusExtra"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{6}\0\0\0\0\0\0\0\0\u{7}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0(\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0(\u{1}\0\u{10}\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0(\u{2}\0\u{10}\u{3}\0\u{1}\0\u{e}\u{5}\0\0\0\0\u{c}\0\0{\u{7f}\u{1}\0\u{e}\u{6}\0\0\0\0\u{10}\0\0{\u{7f}\u{1}\0\u{e}:\0swift_proto_testing.unknown_enum.proto3.MyMessagePlusExtra"
   private static let _protobuf_reflectionData: Swift.StaticString = ",\u{2}\0\0\0\u{1f}0g\u{1d}ZOr::B6\u{11}\u{14}#\u{2}\u{1}\u{14}G(\u{1})K1\0?V\u{1c}Lt;4b!0\u{1c}U1l\u{4}`a\u{1d}P\0`1.\u{1f}<cYd>$0<l\n_.40b\u{4}4xw H\"c;$RM=\u{8}=9\u{19}\u{1}.Q\u{4}\u{7f}\u{7}sgo=U\u{15}\u{e}\\V0j?\u{1b}fN\u{18} F0H4FF\u{1e}\u{7f}lF5\0\0\u{b}ZYxp;0\u{8}+\u{1d}qQ\u{8}208y}2{$+\u{7f}I{RV\u{7}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

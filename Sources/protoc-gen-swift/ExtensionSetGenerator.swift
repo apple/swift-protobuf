@@ -116,7 +116,8 @@ class ExtensionSetGenerator {
 
             let extensionSchemaCalculator = try MessageSchemaCalculator(
                 extensionField: self,
-                extensionName: generatorOptions.experimentalHiddenNames.contains(.fields) ? "" : extensionName
+                extensionName: generatorOptions.experimentalHiddenNames.contains(.fields) ? "" : extensionName,
+                isMessageSetExtension: fieldDescriptor.containingType.useMessageSetWireFormat
             )
             let schemaLiteral = extensionSchemaCalculator.schemaLiteral
             let visibility = generatorOptions.visibilitySourceSnippet

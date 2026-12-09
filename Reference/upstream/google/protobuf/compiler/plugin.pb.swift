@@ -374,7 +374,7 @@ nonisolated extension Google_Protobuf_Compiler_Version: SwiftProtobuf.GeneratedM
 }
 
 nonisolated extension Google_Protobuf_Compiler_CodeGeneratorRequest: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{5}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\u{2}\0\0\0\u{9}\u{2}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{3}\0\0\0\0\0\00\u{1}\0\u{2}\0\u{b}\u{f}\0\0\0\u{2}\u{1}\0\u{10}\u{3}\0\u{1}\0\u{b}\u{11}\0\0\0\u{2}\u{2}\0\u{10}\u{4}\0\u{1}\0\u{b}-\0google.protobuf.compiler.CodeGeneratorRequest"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{5}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\u{2}\0\0\0\u{9}\u{2}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{3}\0\0\0\0\0\00\u{1}\0\u{2}\0\u{b}\u{f}\0\0\0\u{8}\u{1}\0\u{10}\u{3}\0\u{1}\0\u{b}\u{11}\0\0\0\u{8}\u{2}\0\u{10}\u{4}\0\u{1}\0\u{b}-\0google.protobuf.compiler.CodeGeneratorRequest"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\u{2}\0\0\0_TC9ZOJX\u{1}\u{12}+\u{16}_#\u{2}\u{1}tB^\u{1d}5x\u{3}Q\u{7}_1\u{1b}~Sw \0]z@\u{10}\\v}\u{1b}\u{1a}:\u{b}fmd=7xoE\u{f}}%\u{c}+.3 F5.<\u{1c}\t8(\n.\u{15}z^:2:%\u{15}\u{19}?{k\u{e}A-\u{8}3,\u{1c}%kCb:g;A\u{15}a\u{1e}3+mFvo\06&\u{7f}+I5'\u{14}N\u{1d}zLB\u{6}9\u{15}\u{16}\u{19}\u{19}\u{12}~bqC\n,\u{1d}\u{1e}\0\u{14}G\u{1f}\u{11}Bd\u{17}c[G\u{15}c\u{17}^mqw\u{13}#bJr*\u{19}@\u{7}A\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -392,7 +392,7 @@ nonisolated extension Google_Protobuf_Compiler_CodeGeneratorRequest: SwiftProtob
 }
 
 nonisolated extension Google_Protobuf_Compiler_CodeGeneratorResponse: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0\0\u{5}\0\0\0\0\0\u{4}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{4}\u{3}\0\0\0\0\u{4}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{8}\0\0\u{3}\0\0\0\u{5}\u{f}\0\0\0\u{2}\0\0\u{10}\u{4}\0\u{1}\0\u{b}.\0google.protobuf.compiler.CodeGeneratorResponse"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0\0\u{5}\0\0\0\0\0\u{4}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{4}\u{3}\0\0\0\0\u{4}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{8}\0\0\u{3}\0\0\0\u{5}\u{f}\0\0\0\u{8}\0\0\u{10}\u{4}\0\u{1}\0\u{b}.\0google.protobuf.compiler.CodeGeneratorResponse"
   private static let _protobuf_reflectionData: Swift.StaticString = "h\u{1}\0\00?h<][o\u{5}J\u{3} \u{17}+rZ\u{1f}+\u{13}\u{19}*q[gVZK\u{1f},GEj7\u{1c}/yHSM-b\u{1f}\u{1e}K^q4Jm2Y\"\u{7f}\u{19}p\u{1b}\u{8}NUq~S1;)l%5K2bt@[_x-MSA\u{b}~\u{2}l\u{18}*D\u{f}\u{1b}_wTh\u{1a}\"bJ |N\r<\u{18}\tPcZz:>,d\u{6}}v\\{\u{8}Kub[5')*bI>\u{b}Ip0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

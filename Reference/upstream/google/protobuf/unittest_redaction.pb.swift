@@ -336,19 +336,19 @@ nonisolated let Proto2Unittest_UnittestRedaction_Extensions: SwiftProtobuf.Simpl
 // accessors for the extension fields on the messages directly.
 
 nonisolated let Proto2Unittest_Extensions_meta_annotated_enum = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2Unittest_MetaAnnotatedEnum>, SwiftProtobuf.Google_Protobuf_FieldOptions>(
-  schema: "\0E\\>\u{7f}\u{11}\0\0\0\0\0\u{1}\0\u{e}#\0proto2_unittest.meta_annotated_enum",
+  schema: "\0E\\>\u{7f}A\0\0\0\0\0\u{1}\0\u{e}#\0proto2_unittest.meta_annotated_enum",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FieldOptions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_MetaAnnotatedEnum.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_repeated_meta_annotated_enum = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<Proto2Unittest_MetaAnnotatedEnum>, SwiftProtobuf.Google_Protobuf_FieldOptions>(
-  schema: "\0F\\>\u{7f}\u{13}\0\0\0\0\0\u{1}\0\u{e},\0proto2_unittest.repeated_meta_annotated_enum",
+  schema: "\0F\\>\u{7f}I\0\0\0\0\0\u{1}\0\u{e},\0proto2_unittest.repeated_meta_annotated_enum",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FieldOptions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2Unittest_MetaAnnotatedEnum.enumSchema) }
 )
 
 nonisolated let Proto2Unittest_Extensions_test_nested_message_enum = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2Unittest_TestNestedMessageEnum>, SwiftProtobuf.Google_Protobuf_FieldOptions>(
-  schema: "\0G\\>\u{7f}\u{11}\0\0\0\0\0\u{1}\0\u{b}(\0proto2_unittest.test_nested_message_enum",
+  schema: "\0G\\>\u{7f}A\0\0\0\0\0\u{1}\0\u{b}(\0proto2_unittest.test_nested_message_enum",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FieldOptions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2Unittest_TestNestedMessageEnum.messageSchema) }
 )
@@ -382,7 +382,7 @@ nonisolated extension Proto2Unittest_TestRepeatedRedactedNestMessage: SwiftProto
 }
 
 nonisolated extension Proto2Unittest_TestMessageEnum: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\u{1}\0\u{e}\u{1f}\0proto2_unittest.TestMessageEnum"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{e}\u{1f}\0proto2_unittest.TestMessageEnum"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\0\0\0`nI3ZLIJww:\u{16}+|8_h:\u{6}:\u{1b}iX<}Hud&\u{5}42Q\u{6}|%~OS\u{f}RU\u{1f}\u{16}`\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -399,7 +399,7 @@ nonisolated extension Proto2Unittest_TestMessageEnum: SwiftProtobuf.GeneratedMes
 }
 
 nonisolated extension Proto2Unittest_TestNestedMessageEnum: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\u{2}\0\u{1}\0\u{e}\u{2}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{3}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}%\0proto2_unittest.TestNestedMessageEnum"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{e}\u{2}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{3}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}%\0proto2_unittest.TestNestedMessageEnum"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\u{1}\0\0 ?)5\u{1d}Zs5&L\u{6}\u{10}al;tE#Cwg>w\u{f}~6\"7\u{5}ekTqxRn3`\u{8}Ew\"m{@*\\y#WgA\u{10}FfNIQ9QJGyM~\u{1b}?'M3vs\u{16}:mic\u{13}v\u{15}y8*&\u{1}PFC\u{19}<_'FvKF..\u{c}~\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

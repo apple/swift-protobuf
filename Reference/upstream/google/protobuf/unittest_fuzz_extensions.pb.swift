@@ -1665,118 +1665,118 @@ nonisolated let FuzzUnittest_UnittestFuzzExtensions_Extensions: SwiftProtobuf.Si
 
 /// Singular
 nonisolated let FuzzUnittest_Extensions_optional_int32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{1}\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}&\0fuzz_unittest.optional_int32_extension",
+  schema: "\0\u{1}\0\0\0@\0\0\0\0\0\0\0\u{5}&\0fuzz_unittest.optional_int32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_int64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\0\0\u{3}&\0fuzz_unittest.optional_int64_extension",
+  schema: "\0\u{2}\0\0\0@\0\0\0\0\0\0\0\u{3}&\0fuzz_unittest.optional_int64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_uint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{3}\0\0\0\u{10}\0\0\0\0\0\0\0\u{d}'\0fuzz_unittest.optional_uint32_extension",
+  schema: "\0\u{3}\0\0\0@\0\0\0\0\0\0\0\u{d}'\0fuzz_unittest.optional_uint32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_uint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{4}\0\0\0\u{10}\0\0\0\0\0\0\0\u{4}'\0fuzz_unittest.optional_uint64_extension",
+  schema: "\0\u{4}\0\0\0@\0\0\0\0\0\0\0\u{4}'\0fuzz_unittest.optional_uint64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_sint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{5}\0\0\0\u{10}\0\0\0\0\0\0\0\u{11}'\0fuzz_unittest.optional_sint32_extension",
+  schema: "\0\u{5}\0\0\0@\0\0\0\0\0\0\0\u{11}'\0fuzz_unittest.optional_sint32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_sint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{6}\0\0\0\u{10}\0\0\0\0\0\0\0\u{12}'\0fuzz_unittest.optional_sint64_extension",
+  schema: "\0\u{6}\0\0\0@\0\0\0\0\0\0\0\u{12}'\0fuzz_unittest.optional_sint64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_fixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{7}\0\0\0\u{10}\0\0\0\0\0\0\0\u{7}(\0fuzz_unittest.optional_fixed32_extension",
+  schema: "\0\u{7}\0\0\0@\0\0\0\0\0\0\0\u{7}(\0fuzz_unittest.optional_fixed32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_fixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{8}\0\0\0\u{10}\0\0\0\0\0\0\0\u{6}(\0fuzz_unittest.optional_fixed64_extension",
+  schema: "\0\u{8}\0\0\0@\0\0\0\0\0\0\0\u{6}(\0fuzz_unittest.optional_fixed64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_sfixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{9}\0\0\0\u{10}\0\0\0\0\0\0\0\u{f})\0fuzz_unittest.optional_sfixed32_extension",
+  schema: "\0\u{9}\0\0\0@\0\0\0\0\0\0\0\u{f})\0fuzz_unittest.optional_sfixed32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_sfixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{a}\0\0\0\u{10}\0\0\0\0\0\0\0\u{10})\0fuzz_unittest.optional_sfixed64_extension",
+  schema: "\0\u{a}\0\0\0@\0\0\0\0\0\0\0\u{10})\0fuzz_unittest.optional_sfixed64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_float_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFloat>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{b}\0\0\0\u{10}\0\0\0\0\0\0\0\u{2}&\0fuzz_unittest.optional_float_extension",
+  schema: "\0\u{b}\0\0\0@\0\0\0\0\0\0\0\u{2}&\0fuzz_unittest.optional_float_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_double_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufDouble>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{c}\0\0\0\u{10}\0\0\0\0\0\0\0\u{1}'\0fuzz_unittest.optional_double_extension",
+  schema: "\0\u{c}\0\0\0@\0\0\0\0\0\0\0\u{1}'\0fuzz_unittest.optional_double_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_bool_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{d}\0\0\0\u{10}\0\0\0\0\0\0\0\u{8}%\0fuzz_unittest.optional_bool_extension",
+  schema: "\0\u{d}\0\0\0@\0\0\0\0\0\0\0\u{8}%\0fuzz_unittest.optional_bool_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{e}\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}'\0fuzz_unittest.optional_string_extension",
+  schema: "\0\u{e}\0\0\0@\0\0\0\0\0\0\0\u{9}'\0fuzz_unittest.optional_string_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_bytes_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{f}\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}&\0fuzz_unittest.optional_bytes_extension",
+  schema: "\0\u{f}\0\0\0@\0\0\0\0\0\0\0\u{c}&\0fuzz_unittest.optional_bytes_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_group_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalGroupExtensionField<FuzzUnittest_OptionalGroupExtension>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{10}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{a}&\0fuzz_unittest.optional_group_extension",
+  schema: "\0\u{10}\0\0\0@\0\0\0\0\0\u{1}\0\u{a}&\0fuzz_unittest.optional_group_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(FuzzUnittest_OptionalGroupExtension.messageSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_nested_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<FuzzUnittest_FuzzMostTypes.NestedMessage>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{12}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}/\0fuzz_unittest.optional_nested_message_extension",
+  schema: "\0\u{12}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}/\0fuzz_unittest.optional_nested_message_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(FuzzUnittest_FuzzMostTypes.NestedMessage.messageSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_foreign_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<FuzzUnittest_ForeignMessage>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{13}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}0\0fuzz_unittest.optional_foreign_message_extension",
+  schema: "\0\u{13}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}0\0fuzz_unittest.optional_foreign_message_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(FuzzUnittest_ForeignMessage.messageSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_import_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2UnittestImport_ImportMessage>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{14}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}/\0fuzz_unittest.optional_import_message_extension",
+  schema: "\0\u{14}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}/\0fuzz_unittest.optional_import_message_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2UnittestImport_ImportMessage.messageSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_nested_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<FuzzUnittest_FuzzMostTypes.NestedEnum>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{15}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.optional_nested_enum_extension",
+  schema: "\0\u{15}\0\0\0@\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.optional_nested_enum_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(FuzzUnittest_FuzzMostTypes.NestedEnum.enumSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_foreign_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<FuzzUnittest_ForeignEnum>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{16}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}-\0fuzz_unittest.optional_foreign_enum_extension",
+  schema: "\0\u{16}\0\0\0@\0\0\0\0\0\u{1}\0\u{e}-\0fuzz_unittest.optional_foreign_enum_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(FuzzUnittest_ForeignEnum.enumSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_import_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2UnittestImport_ImportEnum>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{17}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.optional_import_enum_extension",
+  schema: "\0\u{17}\0\0\0@\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.optional_import_enum_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2UnittestImport_ImportEnum.enumSchema) }
 )
@@ -1785,141 +1785,141 @@ nonisolated let FuzzUnittest_Extensions_optional_import_enum_extension = SwiftPr
 /// extension. Add features.(pb.cpp).string_type=CORD option back after it is
 /// supported.
 nonisolated let FuzzUnittest_Extensions_optional_cord_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{19}\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}%\0fuzz_unittest.optional_cord_extension",
+  schema: "\0\u{19}\0\0\0@\0\0\0\0\0\0\0\u{9}%\0fuzz_unittest.optional_cord_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_bytes_cord_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0V\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}+\0fuzz_unittest.optional_bytes_cord_extension",
+  schema: "\0V\0\0\0@\0\0\0\0\0\0\0\u{c}+\0fuzz_unittest.optional_bytes_cord_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_public_import_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Proto2UnittestImport_PublicImportMessage>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{1a}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}6\0fuzz_unittest.optional_public_import_message_extension",
+  schema: "\0\u{1a}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}6\0fuzz_unittest.optional_public_import_message_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2UnittestImport_PublicImportMessage.messageSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_lazy_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<FuzzUnittest_FuzzMostTypes.NestedMessage>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{1b}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}-\0fuzz_unittest.optional_lazy_message_extension",
+  schema: "\0\u{1b}\0\0\0@\0\0\0\0\0\u{1}\0\u{b}-\0fuzz_unittest.optional_lazy_message_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(FuzzUnittest_FuzzMostTypes.NestedMessage.messageSchema) }
 )
 
 /// Repeated
 nonisolated let FuzzUnittest_Extensions_repeated_int32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufInt32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\u{1f}\0\0\0\u{12}\0\0\0\0\0\0\0\u{5}&\0fuzz_unittest.repeated_int32_extension",
+  schema: "\0\u{1f}\0\0\0H\0\0\0\0\0\0\0\u{5}&\0fuzz_unittest.repeated_int32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_int64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufInt64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0 \0\0\0\u{12}\0\0\0\0\0\0\0\u{3}&\0fuzz_unittest.repeated_int64_extension",
+  schema: "\0 \0\0\0H\0\0\0\0\0\0\0\u{3}&\0fuzz_unittest.repeated_int64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_uint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufUInt32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0!\0\0\0\u{12}\0\0\0\0\0\0\0\u{d}'\0fuzz_unittest.repeated_uint32_extension",
+  schema: "\0!\0\0\0H\0\0\0\0\0\0\0\u{d}'\0fuzz_unittest.repeated_uint32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_uint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufUInt64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0\"\0\0\0\u{12}\0\0\0\0\0\0\0\u{4}'\0fuzz_unittest.repeated_uint64_extension",
+  schema: "\0\"\0\0\0H\0\0\0\0\0\0\0\u{4}'\0fuzz_unittest.repeated_uint64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_sint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSInt32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0#\0\0\0\u{12}\0\0\0\0\0\0\0\u{11}'\0fuzz_unittest.repeated_sint32_extension",
+  schema: "\0#\0\0\0H\0\0\0\0\0\0\0\u{11}'\0fuzz_unittest.repeated_sint32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_sint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSInt64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0$\0\0\0\u{12}\0\0\0\0\0\0\0\u{12}'\0fuzz_unittest.repeated_sint64_extension",
+  schema: "\0$\0\0\0H\0\0\0\0\0\0\0\u{12}'\0fuzz_unittest.repeated_sint64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_fixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0%\0\0\0\u{12}\0\0\0\0\0\0\0\u{7}(\0fuzz_unittest.repeated_fixed32_extension",
+  schema: "\0%\0\0\0H\0\0\0\0\0\0\0\u{7}(\0fuzz_unittest.repeated_fixed32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_fixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0&\0\0\0\u{12}\0\0\0\0\0\0\0\u{6}(\0fuzz_unittest.repeated_fixed64_extension",
+  schema: "\0&\0\0\0H\0\0\0\0\0\0\0\u{6}(\0fuzz_unittest.repeated_fixed64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_sfixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSFixed32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0'\0\0\0\u{12}\0\0\0\0\0\0\0\u{f})\0fuzz_unittest.repeated_sfixed32_extension",
+  schema: "\0'\0\0\0H\0\0\0\0\0\0\0\u{f})\0fuzz_unittest.repeated_sfixed32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_sfixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSFixed64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0(\0\0\0\u{12}\0\0\0\0\0\0\0\u{10})\0fuzz_unittest.repeated_sfixed64_extension",
+  schema: "\0(\0\0\0H\0\0\0\0\0\0\0\u{10})\0fuzz_unittest.repeated_sfixed64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_float_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFloat>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0)\0\0\0\u{12}\0\0\0\0\0\0\0\u{2}&\0fuzz_unittest.repeated_float_extension",
+  schema: "\0)\0\0\0H\0\0\0\0\0\0\0\u{2}&\0fuzz_unittest.repeated_float_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_double_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufDouble>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0*\0\0\0\u{12}\0\0\0\0\0\0\0\u{1}'\0fuzz_unittest.repeated_double_extension",
+  schema: "\0*\0\0\0H\0\0\0\0\0\0\0\u{1}'\0fuzz_unittest.repeated_double_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_bool_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufBool>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0+\0\0\0\u{12}\0\0\0\0\0\0\0\u{8}%\0fuzz_unittest.repeated_bool_extension",
+  schema: "\0+\0\0\0H\0\0\0\0\0\0\0\u{8}%\0fuzz_unittest.repeated_bool_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0,\0\0\0\u{12}\0\0\0\0\0\0\0\u{9}'\0fuzz_unittest.repeated_string_extension",
+  schema: "\0,\0\0\0H\0\0\0\0\0\0\0\u{9}'\0fuzz_unittest.repeated_string_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_bytes_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufBytes>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0-\0\0\0\u{12}\0\0\0\0\0\0\0\u{c}&\0fuzz_unittest.repeated_bytes_extension",
+  schema: "\0-\0\0\0H\0\0\0\0\0\0\0\u{c}&\0fuzz_unittest.repeated_bytes_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_group_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedGroupExtensionField<FuzzUnittest_RepeatedGroupExtension>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0.\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{a}&\0fuzz_unittest.repeated_group_extension",
+  schema: "\0.\0\0\0H\0\0\0\0\0\u{1}\0\u{a}&\0fuzz_unittest.repeated_group_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(FuzzUnittest_RepeatedGroupExtension.messageSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_nested_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<FuzzUnittest_FuzzMostTypes.NestedMessage>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\00\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}/\0fuzz_unittest.repeated_nested_message_extension",
+  schema: "\00\0\0\0H\0\0\0\0\0\u{1}\0\u{b}/\0fuzz_unittest.repeated_nested_message_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(FuzzUnittest_FuzzMostTypes.NestedMessage.messageSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_foreign_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<FuzzUnittest_ForeignMessage>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\01\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}0\0fuzz_unittest.repeated_foreign_message_extension",
+  schema: "\01\0\0\0H\0\0\0\0\0\u{1}\0\u{b}0\0fuzz_unittest.repeated_foreign_message_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(FuzzUnittest_ForeignMessage.messageSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_import_message_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<Proto2UnittestImport_ImportMessage>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\02\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}/\0fuzz_unittest.repeated_import_message_extension",
+  schema: "\02\0\0\0H\0\0\0\0\0\u{1}\0\u{b}/\0fuzz_unittest.repeated_import_message_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .message(Proto2UnittestImport_ImportMessage.messageSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_nested_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<FuzzUnittest_FuzzMostTypes.NestedEnum>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\03\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.repeated_nested_enum_extension",
+  schema: "\03\0\0\0H\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.repeated_nested_enum_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(FuzzUnittest_FuzzMostTypes.NestedEnum.enumSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_foreign_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<FuzzUnittest_ForeignEnum>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\04\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e}-\0fuzz_unittest.repeated_foreign_enum_extension",
+  schema: "\04\0\0\0H\0\0\0\0\0\u{1}\0\u{e}-\0fuzz_unittest.repeated_foreign_enum_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(FuzzUnittest_ForeignEnum.enumSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_import_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<Proto2UnittestImport_ImportEnum>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\05\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.repeated_import_enum_extension",
+  schema: "\05\0\0\0H\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.repeated_import_enum_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2UnittestImport_ImportEnum.enumSchema) }
 )
@@ -1928,100 +1928,100 @@ nonisolated let FuzzUnittest_Extensions_repeated_import_enum_extension = SwiftPr
 /// extension. Add features.(pb.cpp).string_type=CORD option back after it is
 /// supported.
 nonisolated let FuzzUnittest_Extensions_repeated_cord_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\07\0\0\0\u{12}\0\0\0\0\0\0\0\u{9}%\0fuzz_unittest.repeated_cord_extension",
+  schema: "\07\0\0\0H\0\0\0\0\0\0\0\u{9}%\0fuzz_unittest.repeated_cord_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 /// Singular with defaults
 nonisolated let FuzzUnittest_Extensions_default_int32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0=\0\0\0\u{10}\0\0\0\0\0\0\0\u{5}%\0fuzz_unittest.default_int32_extension",
+  schema: "\0=\0\0\0@\0\0\0\0\0\0\0\u{5}%\0fuzz_unittest.default_int32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_int64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0>\0\0\0\u{10}\0\0\0\0\0\0\0\u{3}%\0fuzz_unittest.default_int64_extension",
+  schema: "\0>\0\0\0@\0\0\0\0\0\0\0\u{3}%\0fuzz_unittest.default_int64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_uint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0?\0\0\0\u{10}\0\0\0\0\0\0\0\u{d}&\0fuzz_unittest.default_uint32_extension",
+  schema: "\0?\0\0\0@\0\0\0\0\0\0\0\u{d}&\0fuzz_unittest.default_uint32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_uint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0@\0\0\0\u{10}\0\0\0\0\0\0\0\u{4}&\0fuzz_unittest.default_uint64_extension",
+  schema: "\0@\0\0\0@\0\0\0\0\0\0\0\u{4}&\0fuzz_unittest.default_uint64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_sint32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0A\0\0\0\u{10}\0\0\0\0\0\0\0\u{11}&\0fuzz_unittest.default_sint32_extension",
+  schema: "\0A\0\0\0@\0\0\0\0\0\0\0\u{11}&\0fuzz_unittest.default_sint32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_sint64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0B\0\0\0\u{10}\0\0\0\0\0\0\0\u{12}&\0fuzz_unittest.default_sint64_extension",
+  schema: "\0B\0\0\0@\0\0\0\0\0\0\0\u{12}&\0fuzz_unittest.default_sint64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_fixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0C\0\0\0\u{10}\0\0\0\0\0\0\0\u{7}'\0fuzz_unittest.default_fixed32_extension",
+  schema: "\0C\0\0\0@\0\0\0\0\0\0\0\u{7}'\0fuzz_unittest.default_fixed32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_fixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0D\0\0\0\u{10}\0\0\0\0\0\0\0\u{6}'\0fuzz_unittest.default_fixed64_extension",
+  schema: "\0D\0\0\0@\0\0\0\0\0\0\0\u{6}'\0fuzz_unittest.default_fixed64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_sfixed32_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed32>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0E\0\0\0\u{10}\0\0\0\0\0\0\0\u{f}(\0fuzz_unittest.default_sfixed32_extension",
+  schema: "\0E\0\0\0@\0\0\0\0\0\0\0\u{f}(\0fuzz_unittest.default_sfixed32_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_sfixed64_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed64>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0F\0\0\0\u{10}\0\0\0\0\0\0\0\u{10}(\0fuzz_unittest.default_sfixed64_extension",
+  schema: "\0F\0\0\0@\0\0\0\0\0\0\0\u{10}(\0fuzz_unittest.default_sfixed64_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_float_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFloat>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0G\0\0\0\u{10}\0\0\0\0\0\0\0\u{2}%\0fuzz_unittest.default_float_extension",
+  schema: "\0G\0\0\0@\0\0\0\0\0\0\0\u{2}%\0fuzz_unittest.default_float_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_double_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufDouble>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0H\0\0\0\u{10}\0\0\0\0\0\0\0\u{1}&\0fuzz_unittest.default_double_extension",
+  schema: "\0H\0\0\0@\0\0\0\0\0\0\0\u{1}&\0fuzz_unittest.default_double_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_bool_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0I\0\0\0\u{10}\0\0\0\0\0\0\0\u{8}$\0fuzz_unittest.default_bool_extension",
+  schema: "\0I\0\0\0@\0\0\0\0\0\0\0\u{8}$\0fuzz_unittest.default_bool_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0J\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}&\0fuzz_unittest.default_string_extension",
+  schema: "\0J\0\0\0@\0\0\0\0\0\0\0\u{9}&\0fuzz_unittest.default_string_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_bytes_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0K\0\0\0\u{10}\0\0\0\0\0\0\0\u{c}%\0fuzz_unittest.default_bytes_extension",
+  schema: "\0K\0\0\0@\0\0\0\0\0\0\0\u{c}%\0fuzz_unittest.default_bytes_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_nested_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<FuzzUnittest_FuzzMostTypes.NestedEnum>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0Q\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}+\0fuzz_unittest.default_nested_enum_extension",
+  schema: "\0Q\0\0\0@\0\0\0\0\0\u{1}\0\u{e}+\0fuzz_unittest.default_nested_enum_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(FuzzUnittest_FuzzMostTypes.NestedEnum.enumSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_foreign_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<FuzzUnittest_ForeignEnum>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0R\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.default_foreign_enum_extension",
+  schema: "\0R\0\0\0@\0\0\0\0\0\u{1}\0\u{e},\0fuzz_unittest.default_foreign_enum_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(FuzzUnittest_ForeignEnum.enumSchema) }
 )
 
 nonisolated let FuzzUnittest_Extensions_default_import_enum_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<Proto2UnittestImport_ImportEnum>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0S\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}+\0fuzz_unittest.default_import_enum_extension",
+  schema: "\0S\0\0\0@\0\0\0\0\0\u{1}\0\u{e}+\0fuzz_unittest.default_import_enum_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
   submessageOrEnumResolver: { .enum(Proto2UnittestImport_ImportEnum.enumSchema) }
 )
@@ -2030,30 +2030,30 @@ nonisolated let FuzzUnittest_Extensions_default_import_enum_extension = SwiftPro
 /// extension. Add features.(pb.cpp).string_type=CORD option back after it is
 /// supported.
 nonisolated let FuzzUnittest_Extensions_default_cord_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0U\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}$\0fuzz_unittest.default_cord_extension",
+  schema: "\0U\0\0\0@\0\0\0\0\0\0\0\u{9}$\0fuzz_unittest.default_cord_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_optional_utf8_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0Z\0\0\0\u{10}\0\0\0\0\0\0\0\u{9},\0fuzz_unittest.optional_utf8_string_extension",
+  schema: "\0Z\0\0\0@\0\0\0\0\0\0\0\u{9},\0fuzz_unittest.optional_utf8_string_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated let FuzzUnittest_Extensions_repeated_utf8_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-  schema: "\0[\0\0\0\u{12}\0\0\0\0\0\0\0\u{9},\0fuzz_unittest.repeated_utf8_string_extension",
+  schema: "\0[\0\0\0H\0\0\0\0\0\0\0\u{9},\0fuzz_unittest.repeated_utf8_string_extension",
   extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
 )
 
 nonisolated extension FuzzUnittest_TestRequired {
   enum Extensions {
     static let single = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<FuzzUnittest_TestRequired>, FuzzUnittest_FuzzMostExtensions>(
-      schema: "\0h\u{7}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}!\0fuzz_unittest.TestRequired.single",
+      schema: "\0h\u{7}\0\0@\0\0\0\0\0\u{1}\0\u{b}!\0fuzz_unittest.TestRequired.single",
       extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
       submessageOrEnumResolver: { .message(FuzzUnittest_TestRequired.messageSchema) }
     )
 
     static let multi = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<FuzzUnittest_TestRequired>, FuzzUnittest_FuzzMostExtensions>(
-      schema: "\0i\u{7}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b} \0fuzz_unittest.TestRequired.multi",
+      schema: "\0i\u{7}\0\0H\0\0\0\0\0\u{1}\0\u{b} \0fuzz_unittest.TestRequired.multi",
       extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema },
       submessageOrEnumResolver: { .message(FuzzUnittest_TestRequired.messageSchema) }
     )
@@ -2065,14 +2065,14 @@ nonisolated extension FuzzUnittest_TestNestedExtension {
     /// Check for bug where string extensions declared in tested scope did not
     /// compile.
     static let test = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-      schema: "\0j\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{9}&\0fuzz_unittest.TestNestedExtension.test",
+      schema: "\0j\u{7}\0\0@\0\0\0\0\0\0\0\u{9}&\0fuzz_unittest.TestNestedExtension.test",
       extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
     )
 
     /// Used to test if generated extension name is correct when there are
     /// underscores.
     static let nested_string_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, FuzzUnittest_FuzzMostExtensions>(
-      schema: "\0k\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{9}9\0fuzz_unittest.TestNestedExtension.nested_string_extension",
+      schema: "\0k\u{7}\0\0@\0\0\0\0\0\0\0\u{9}9\0fuzz_unittest.TestNestedExtension.nested_string_extension",
       extendedMessageResolver: { FuzzUnittest_FuzzMostExtensions.messageSchema }
     )
   }
@@ -2087,7 +2087,7 @@ nonisolated extension FuzzUnittest_ForeignEnum {
 }
 
 nonisolated extension FuzzUnittest_FuzzMostTypes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\08\u{1}\0J\0\0\0\0\01\0\0\u{11}\0\0\u{19}\0\0\0\0\0\u{7}\0\0\u{7}\0\0\u{3}\0\0\u{1}\0\0\0\0\u{c}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0X\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\0\u{10}\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0`\0\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0h\0\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\0\u{18}\0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0p\0\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\0\u{1c}\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0x\0\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0 \0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0\0\u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0\u{a}\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0\0\00\u{f}\0\u{9}\0\u{a}\u{12}\0\0\0\0\u{1}\00\u{10}\0\u{5}\0\u{b}\u{13}\0\0\0\0\u{2}\00\u{11}\0\u{6}\0\u{b}\u{14}\0\0\0\0\u{3}\00\u{12}\0\u{7}\0\u{b}\u{15}\0\0\0\0$\0\0\u{13}\0\u{1}\0\u{e}\u{16}\0\0\0\0(\0\0\u{14}\0\u{2}\0\u{e}\u{17}\0\0\0\0,\0\0\u{15}\0\u{3}\0\u{e}\u{19}\0\0\0\0\u{1}\0@\u{16}\0\0\0\u{9}\u{1a}\0\0\0\0\u{4}\00\u{17}\0\u{a}\0\u{b}\u{1b}\0\0\0\0\u{5}\00\u{18}\0\u{5}\0\u{b}\u{1f}\0\0\0\u{2}\0\0\u{10}1\0\0\0\u{5} \0\0\0\u{2}\u{1}\0\u{10}2\0\0\0\u{3}!\0\0\0\u{2}\u{2}\0\u{10}3\0\0\0\u{d}\"\0\0\0\u{2}\u{3}\0\u{10}4\0\0\0\u{4}#\0\0\0\u{2}\u{4}\0\u{10}5\0\0\0\u{11}$\0\0\0\u{2}\u{5}\0\u{10}6\0\0\0\u{12}%\0\0\0\u{2}\u{6}\0\u{10}7\0\0\0\u{7}&\0\0\0\u{2}\u{7}\0\u{10}8\0\0\0\u{6}'\0\0\0\u{2}\u{8}\0\u{10}9\0\0\0\u{f}(\0\0\0\u{2}\u{9}\0\u{10}:\0\0\0\u{10})\0\0\0\u{2}\u{a}\0\u{10};\0\0\0\u{2}*\0\0\0\u{2}\u{b}\0\u{10}<\0\0\0\u{1}+\0\0\0\u{2}\u{c}\0\u{10}=\0\0\0\u{8},\0\0\0\u{2}\u{d}\0\u{10}>\0\0\0\u{9}-\0\0\0\u{2}\u{e}\0\u{10}?\0\0\0\u{c}.\0\0\0\u{2}\u{f}\0\u{10}@\0\u{4}\0\u{a}0\0\0\0\u{2}\u{10}\0\u{10}A\0\u{5}\0\u{b}1\0\0\0\u{2}\u{11}\0\u{10}B\0\u{6}\0\u{b}2\0\0\0\u{2}\u{12}\0\u{10}C\0\u{7}\0\u{b}3\0\0\0\u{2}\u{13}\0\u{10}D\0\u{1}\0\u{e}4\0\0\0\u{2}\u{14}\0\u{10}E\0\u{2}\0\u{e}5\0\0\0\u{2}\u{15}\0\u{10}F\0\u{3}\0\u{e}7\0\0\0\u{2}\u{16}\0\u{10}G\0\0\0\u{9}=\0\0\0\00\0\0\u{19}\0\0\0\u{5}>\0\0\0\0\u{8}\u{1}\0\u{1a}\0\0\0\u{3}?\0\0\0\04\0\0\u{1b}\0\0\0\u{d}@\0\0\0\0\u{10}\u{1}\0\u{1c}\0\0\0\u{4}A\0\0\0\08\0\0\u{1d}\0\0\0\u{11}B\0\0\0\0\u{18}\u{1}\0\u{1e}\0\0\0\u{12}C\0\0\0\0<\0\0\u{1f}\0\0\0\u{7}D\0\0\0\0 \u{1}\0 \0\0\0\u{6}E\0\0\0\0@\0\0!\0\0\0\u{f}F\0\0\0\0(\u{1}\0\"\0\0\0\u{10}G\0\0\0\0D\0\0#\0\0\0\u{2}H\0\0\0\00\u{1}\0$\0\0\0\u{1}I\0\0\0\0\u{b}\0\0%\0\0\0\u{8}J\0\0\0\0\u{2}\0@&\0\0\0\u{9}K\0\0\0\0\u{1}\0P'\0\0\0\u{c}Q\0\0\0\0H\0\0(\0\u{1}\0\u{e}R\0\0\0\0L\0\0)\0\u{2}\0\u{e}S\0\0\0\0P\0\0*\0\u{3}\0\u{e}U\0\0\0\0\u{3}\0@+\0\0\0\u{9}V\0\0\0\0\u{2}\0P,\0\0\0\u{c}Z\0\0\0\0\u{4}\0@-\0\0\0\u{9}[\0\0\0\u{2}\u{17}\0\u{10}H\0\0\0\u{9}h\u{7}\0\0\0\u{6}\00.\0\u{8}\0\u{b}i\u{7}\0\0\u{2}\u{18}\0\u{10}I\0\u{8}\0\u{b}j\u{7}\0\0\0\u{5}\0@/\0\0\0\u{9}k\u{7}\0\0\0\u{6}\0@0\0\0\0\u{9}\u{1b}\0fuzz_unittest.FuzzMostTypes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\08\u{1}\0J\0\0\0\0\01\0\0\u{11}\0\0\u{19}\0\0\0\0\0\u{7}\0\0\u{7}\0\0\u{3}\0\0\u{1}\0\0\0\0\u{c}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0X\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\0\u{10}\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0`\0\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0h\0\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\0\u{18}\0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0p\0\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\0\u{1c}\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0x\0\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0 \0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0\0\u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0\u{a}\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0\0\00\u{f}\0\u{9}\0\u{a}\u{12}\0\0\0\0\u{1}\00\u{10}\0\u{5}\0\u{b}\u{13}\0\0\0\0\u{2}\00\u{11}\0\u{6}\0\u{b}\u{14}\0\0\0\0\u{3}\00\u{12}\0\u{7}\0\u{b}\u{15}\0\0\0\0$\0\0\u{13}\0\u{1}\0\u{e}\u{16}\0\0\0\0(\0\0\u{14}\0\u{2}\0\u{e}\u{17}\0\0\0\0,\0\0\u{15}\0\u{3}\0\u{e}\u{19}\0\0\0\0\u{1}\0@\u{16}\0\0\0\u{9}\u{1a}\0\0\0\0\u{4}\00\u{17}\0\u{a}\0\u{b}\u{1b}\0\0\0\0\u{5}\00\u{18}\0\u{5}\0\u{b}\u{1f}\0\0\0\u{8}\0\0\u{10}1\0\0\0\u{5} \0\0\0\u{8}\u{1}\0\u{10}2\0\0\0\u{3}!\0\0\0\u{8}\u{2}\0\u{10}3\0\0\0\u{d}\"\0\0\0\u{8}\u{3}\0\u{10}4\0\0\0\u{4}#\0\0\0\u{8}\u{4}\0\u{10}5\0\0\0\u{11}$\0\0\0\u{8}\u{5}\0\u{10}6\0\0\0\u{12}%\0\0\0\u{8}\u{6}\0\u{10}7\0\0\0\u{7}&\0\0\0\u{8}\u{7}\0\u{10}8\0\0\0\u{6}'\0\0\0\u{8}\u{8}\0\u{10}9\0\0\0\u{f}(\0\0\0\u{8}\u{9}\0\u{10}:\0\0\0\u{10})\0\0\0\u{8}\u{a}\0\u{10};\0\0\0\u{2}*\0\0\0\u{8}\u{b}\0\u{10}<\0\0\0\u{1}+\0\0\0\u{8}\u{c}\0\u{10}=\0\0\0\u{8},\0\0\0\u{8}\u{d}\0\u{10}>\0\0\0\u{9}-\0\0\0\u{8}\u{e}\0\u{10}?\0\0\0\u{c}.\0\0\0\u{8}\u{f}\0\u{10}@\0\u{4}\0\u{a}0\0\0\0\u{8}\u{10}\0\u{10}A\0\u{5}\0\u{b}1\0\0\0\u{8}\u{11}\0\u{10}B\0\u{6}\0\u{b}2\0\0\0\u{8}\u{12}\0\u{10}C\0\u{7}\0\u{b}3\0\0\0\u{8}\u{13}\0\u{10}D\0\u{1}\0\u{e}4\0\0\0\u{8}\u{14}\0\u{10}E\0\u{2}\0\u{e}5\0\0\0\u{8}\u{15}\0\u{10}F\0\u{3}\0\u{e}7\0\0\0\u{8}\u{16}\0\u{10}G\0\0\0\u{9}=\0\0\0\00\0\0\u{19}\0\0\0\u{5}>\0\0\0\0\u{8}\u{1}\0\u{1a}\0\0\0\u{3}?\0\0\0\04\0\0\u{1b}\0\0\0\u{d}@\0\0\0\0\u{10}\u{1}\0\u{1c}\0\0\0\u{4}A\0\0\0\08\0\0\u{1d}\0\0\0\u{11}B\0\0\0\0\u{18}\u{1}\0\u{1e}\0\0\0\u{12}C\0\0\0\0<\0\0\u{1f}\0\0\0\u{7}D\0\0\0\0 \u{1}\0 \0\0\0\u{6}E\0\0\0\0@\0\0!\0\0\0\u{f}F\0\0\0\0(\u{1}\0\"\0\0\0\u{10}G\0\0\0\0D\0\0#\0\0\0\u{2}H\0\0\0\00\u{1}\0$\0\0\0\u{1}I\0\0\0\0\u{b}\0\0%\0\0\0\u{8}J\0\0\0\0\u{2}\0@&\0\0\0\u{9}K\0\0\0\0\u{1}\0P'\0\0\0\u{c}Q\0\0\0\0H\0\0(\0\u{1}\0\u{e}R\0\0\0\0L\0\0)\0\u{2}\0\u{e}S\0\0\0\0P\0\0*\0\u{3}\0\u{e}U\0\0\0\0\u{3}\0@+\0\0\0\u{9}V\0\0\0\0\u{2}\0P,\0\0\0\u{c}Z\0\0\0\0\u{4}\0@-\0\0\0\u{9}[\0\0\0\u{8}\u{17}\0\u{10}H\0\0\0\u{9}h\u{7}\0\0\0\u{6}\00.\0\u{8}\0\u{b}i\u{7}\0\0\u{8}\u{18}\0\u{10}I\0\u{8}\0\u{b}j\u{7}\0\0\0\u{5}\0@/\0\0\0\u{9}k\u{7}\0\0\0\u{6}\0@0\0\0\0\u{9}\u{1b}\0fuzz_unittest.FuzzMostTypes"
   private static let _protobuf_reflectionData: Swift.StaticString = "L \0\0\u{10}q.\u{2}\u{13}\\4oOeK\u{11}\u{f}\u{2}Moq!\u{12}\u{7f}_d@zUQe{b\u{10}&;; #T\u{7}(\u{14}\u{1c}T\0i8uW\\*\u{1d}j\u{14}c,\u{1}M&k\u{13}ah\u{2}\u{7f}o4l<\u{4}l=T^n-4=$PMU\u{7}v&:N\u{15}k[r$\u{1}r$\t\u{6}5.W\u{13}:^**N\u{15}\u{3}<2\tX\u{5}n\u{16}+8\u{16}0\u{f}H\u{6}\u{2}[>\u{12}\u{7}/%\u{12}fE\u{15}<?Og\"gqzdCv\"?o\u{3}\u{1b}z^(\\*\u{f}hv,j\0O\u{f}5AX\u{16}\u{3}*\u{1}#\u{16}\u{3}\u{3}c\u{1e}\np+)\u{1e}\r/\u{11}2a_9iw)}pYNg2\u{11})vGT\u{1}/]F0pf6j0L~q-m\u{1f}YX\u{7}9QM\u{b}aR\"dy_\u{f}\u{7}`i$NS{7\u{14}$aPP&\u{1b}e\u{14}c\u{1c}|K$Z\u{f}O4q \\J\u{1a}\u{c}<\u{18}Fe:hOyC\u{1d}y) k+B\u{8}\u{15}sn<\u{3}\u{16}\u{18}F{q\u{6}]6^i\r\u{12}p\u{b}M\r\u{1e}>%=G(\u{1b}\u{7f}E\u{b}6D\u{11}Yz\u{7f}A\u{5}?}ew.\u{19}X\u{8},S_ 0\u{e}xN\u{6}g\u{5}-z.RE4Y9%M;rp}L|\u{7}:R( [\u{7f}`\n_\u{17}_XSg\u{19}_lx\u{4}LxL'@Y ,vzlUq\"(9\r\0\u{b}P(;V-8\u{17}{Z\u{7f}bDm;C'W\n\u{14}*\u{15}:'Q,J\u{e}GC<a|u\u{12}@\u{1c}[\u{19}x\u{14}Dd=}\u{1c}5(`0\u{8}\u{1}\u{4}^\u{1d}79ql\u{7f}e\r|\u{7}t~\u{4}\u{15}9ICRKW,O\u{13}\u{16}x(P\u{1d}\u{1c}tb</#\u{10}\u{14}.\u{1b}j'\u{12}b\u{11}\u{6}<5S\u{4}_!F\u{4}bz5\nJ\u{16}'$|O\0;8\u{17}x\u{10}=\u{c}[9 D+s4<_})_\tG\u{8}E\u{14}!<M\"\u{10}CN\u{4}Q\u{18}\\TJ\u{19}a~I\\P^^:\u{7}L+^zj LEn0\u{13}@|M~$:'I_np\u{1c}0\u{1c}vuR/=H2j\u{e}@ik0IEc\u{f}fKk\u{1e}\u{b};\u{1d}\u{f}\u{1}VcuqHa\u{4}\u{4}`Y. I_y\u{7}f.%\re1feVp^Xt&Ut\\Z\u{16}\u{b}a\u{19}X\r\u{e}c[Ap\u{1b}[=\t5:\u{1}&FEt\0\\7*)n3sm#\u{15}\u{18})o\rEl\u{14}s\u{16}I\u{15}<^OR_r<\u{19}\u{1a}~yeD+\u{19}\u{7f}\u{16}$$\u{b}Lt2\u{1e}l|p=\u{1d}f\\\\vsO\u{7}RUA!(\u{4}K>-9@Mg\"4:(yp\u{7f}i\u{2}\u{b}<\u{5}QP\0dQ<3]r,`a\u{10}}\rso~0Jpd\u{6}' oU@\u{3}`w\u{1}!\u{3}\u{1e}\u{17}#-\u{16}\u{17}bet$Kp.b\u{1f}.M67gn^\u{1b}wj@+_Kh=E`xg6zC!eBg\u{7f}\u{b} 0K9GZ+\u{1e}w$L\u{1c}02;\u{5}bjZvU`YF\u{5}\"?{|yd*yw\u{16}\u{6}D\u{17}A\u{16}\u{1d}..tPG\u{1}=#\u{11}CPl\\\u{14}\u{1b}|UcaDDZD\\\t=\u{7f}l)r&\u{19}\u{2},`PNj0oriA CoKC\u{c}b\u{16}\u{1f}i\u{11}2\u{10}}\u{15}\u{13}\u{19}o>Bm\".oh: \u{5}f3^|c{9=m6M\u{8}>3 CTP\u{f}8\u{15}\u{1c}x\u{1f}\u{19};A\u{1c}y(\u{18}WJrq;R\r\u{1e}Bd9G1;1pHq%s\u{7f}\u{4};\0`^;}4F\\m\\\u{7f}.!?_VlBRN&\u{1}\u{1c}\u{1b}j\u{4}:s\u{1c}\u{e}'\u{18}N4K\u{11},\u{1d}E:0\u{16}z24<lar\u{14}}Se=\u{1}\u{4},\u{17}\u{1e}\u{3}\u{e}<\"\u{5}!x>H;\u{14}z7f\u{3}7=\u{11}%IRf\u{17}8)w\t%\u{13}\u{16}0.|/\r^/\u{f}]\u{1c}KYe|m\u{1f}'LE\u{2}l-yBXS\u{19}e9\u{1}<\u{b}zfw9\u{1d}Eis\u{15}G1<:Z\u{13}<{b'\u{f}\u{12}A\03\u{11}ySo\u{6}Y*Vt\u{15}5\u{1},d\"\u{10}V\"AjLZN}\u{15}l\u{13}B[SD^'\0lvb#0!~\u{16}NQ@in6[4\u{1a}I=u`60U@m4U@\r\u{13}Uk7GZ\u{c}yZ15\u{f}znT4[ pc{je\u{1a}n\tF!qVS\u{3} q4\"f7\u{1d}-\u{19}Si\u{11}\u{1}7w?^%S\u{6}\u{15} \u{1}6(\u{5}]\u{1c}L4t\u{14}Om1V\"h\u{7f}[V=VKt=\u{e}kv\tQmZ'\u{2}z1s\u{c}Y\u{16}2\u{19}\u{3}hd\u{1c}\te~<3\u{1f}+ZC(e\u{12}\u{7}\u{5}\u{7}\u{3}j\u{3}k.]zS~L&\u{19}n\tHoIy&aw{p\u{c}mO:\u{6}6\u{1e}3=<1<n\\Yt\r03\u{12}1\u{7f}a\u{7f}1TMy*nUp\u{1c}CP2QIS\r \u{12};\u{19}}\u{6}\u{4}\u{14}yUT'H\rq }F\u{4}(\01\u{c}sDm2 \u{1c}2gPqr0bt\u{8}^u9yHO\u{11}\u{12}r8RL\u{c}o=I YH>X\u{4}hi;\u{14}\u{16}W}\u{1f}VX\r\u{19}B\u{1f}X\u{4}9\"s\u{e}\u{1e}.\u{12}CU*\u{e}\"7%\u{7f}?\u{b}3~sYH\u{18}DG\0\u{f}\u{10}# 'O\u{1e} Fh\u{7f}\u{16}\u{6}Hu\t+\u{6}\u{11}I+.\u{12}\u{c},s'\0Ts+$4#m7\u{b}#`P2\u{1b}\u{15}.1)\u{1b}\u{3}T+OM=;((s{sk<TT\u{16}z\u{3}%.\u{17}\u{b}+D\u{1a}&FuEOE9kyq`4A<\u{f}\u{1c}HK]\u{1f}b\u{17}? ;*\u{f}\"Z\"\u{11}G2\u{15}%0C+2_m\u{1c}8\u{18}\u{8}\u{c}6\u{1c}[0(\u{1c}o%\u{2}\t6P~\0\u{1}\u{18}\u{8}(W\tO`~h\u{6}i\u{1f}\u{13}gzCd~\"h\u{7f}6\u{c}Yk)\u{11}SDV`G\u{1d}Y5 \u{5}\u{7}_y'\u{1f}_\u{1f},\u{19}U6>u\u{7f}\u{1a}\u{14}\u{10}y\u{b}\u{1c}c\u{1d}bUn!3$(^OZ-|\u{1f}[f\u{7}\u{e}u{9TE\u{18}~\u{13}qcqQ\u{16}\u{10}\u{7f}Ol?\u{15}M\r\u{13}J\u{b}Zg\u{b}_*\u{1e}vp%GBEA\u{13} W_`q\\0 \u{3}`\u{10}\u{5}OQwDK*4,;A\u{6}2\\COmw\u{1c}#R\u{16}u\u{7}\u{2}$#RgV\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

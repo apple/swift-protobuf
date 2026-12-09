@@ -339,13 +339,13 @@ nonisolated let SwiftProtoTesting_UnittestSwiftGroups_Extensions: SwiftProtobuf.
 // accessors for the extension fields on the messages directly.
 
 nonisolated let SwiftProtoTesting_Extensions_ExtensionGroup = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalGroupExtensionField<SwiftProtoTesting_ExtensionGroup>, SwiftProtoTesting_GroupExtensions>(
-  schema: "\0\u{2}\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{a}\"\0swift_proto_testing.extensiongroup",
+  schema: "\0\u{2}\0\0\0@\0\0\0\0\0\u{1}\0\u{a}\"\0swift_proto_testing.extensiongroup",
   extendedMessageResolver: { SwiftProtoTesting_GroupExtensions.messageSchema },
   submessageOrEnumResolver: { .message(SwiftProtoTesting_ExtensionGroup.messageSchema) }
 )
 
 nonisolated let SwiftProtoTesting_Extensions_RepeatedExtensionGroup = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedGroupExtensionField<SwiftProtoTesting_RepeatedExtensionGroup>, SwiftProtoTesting_GroupExtensions>(
-  schema: "\0\u{3}\0\0\0\u{12}\0\0\0\0\0\u{1}\0\u{a}*\0swift_proto_testing.repeatedextensiongroup",
+  schema: "\0\u{3}\0\0\0H\0\0\0\0\0\u{1}\0\u{a}*\0swift_proto_testing.repeatedextensiongroup",
   extendedMessageResolver: { SwiftProtoTesting_GroupExtensions.messageSchema },
   submessageOrEnumResolver: { .message(SwiftProtoTesting_RepeatedExtensionGroup.messageSchema) }
 )
@@ -393,7 +393,7 @@ nonisolated extension SwiftProtoTesting_GroupUnextended: SwiftProtobuf.Generated
 }
 
 nonisolated extension SwiftProtoTesting_NestingGroupsMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{2}\0\u{a}\u{3}\0\0\0\u{2}\0\0\u{10}\u{2}\0\u{1}\0\u{a}(\0swift_proto_testing.NestingGroupsMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{2}\0\u{a}\u{3}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{a}(\0swift_proto_testing.NestingGroupsMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\u{1}\0\0 _\u{11}r5Zs5&L\u{6}\u{10}al;tE#Cwg2\u{3}\r/wxZ\u{15}'\u{1f}D\u{7f}EV>\u{1f}vs\u{1b}'};R%\u{11}\tCBCg}t6\u{7}KQ\u{5}*L\u{11}\u{10}XKY\u{19}U(m\u{7}d\u{17}/\u{13}8t!m[&\"^`-x=\u{17}\u{4}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -438,7 +438,7 @@ nonisolated extension SwiftProtoTesting_NestingGroupsMessage.SubGroup1.SubGroup2
 }
 
 nonisolated extension SwiftProtoTesting_NestingGroupsMessage.SubGroup3: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{2}\0\0\u{10}\u{1}\0\u{1}\0\u{a}2\0swift_proto_testing.NestingGroupsMessage.SubGroup3"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{8}\0\0\u{10}\u{1}\0\u{1}\0\u{a}2\0swift_proto_testing.NestingGroupsMessage.SubGroup3"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\0\0\0\u{10}?fLaZ[,%L\u{6}\u{10}al;tEH:\u{19})oVJB1\u{1d}ru\u{4}\u{12}pg\u{1c}\u{12}\n>S\rp(\rj~w1f\u{7f}gH2,wZb\u{c}\u{14}]\u{1d}4BS\nK+\u{10}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

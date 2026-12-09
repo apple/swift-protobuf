@@ -639,13 +639,13 @@ nonisolated let Pb_UnittestFeatures_Extensions: SwiftProtobuf.SimpleExtensionMap
 // accessors for the extension fields on the messages directly.
 
 nonisolated let Pb_Extensions_custom_option_lifetimes_message = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Pb_CustomOptionLifetimesMessage>, SwiftProtobuf.Google_Protobuf_MessageOptions>(
-  schema: "\04\u{1d}X\u{3}\u{10}\0\0\0\0\0\u{1}\0\u{b}\"\0pb.custom_option_lifetimes_message",
+  schema: "\04\u{1d}X\u{3}@\0\0\0\0\0\u{1}\0\u{b}\"\0pb.custom_option_lifetimes_message",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_MessageOptions.messageSchema },
   submessageOrEnumResolver: { .message(Pb_CustomOptionLifetimesMessage.messageSchema) }
 )
 
 nonisolated let Pb_Extensions_test = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Pb_TestFeatures>, SwiftProtobuf.Google_Protobuf_FeatureSet>(
-  schema: "\0\u{f}N\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{7}\0pb.test",
+  schema: "\0\u{f}N\0\0@\0\0\0\0\0\u{1}\0\u{b}\u{7}\0pb.test",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FeatureSet.messageSchema },
   submessageOrEnumResolver: { .message(Pb_TestFeatures.messageSchema) }
 )
@@ -653,7 +653,7 @@ nonisolated let Pb_Extensions_test = SwiftProtobuf.MessageExtension<SwiftProtobu
 nonisolated extension Pb_TestMessage {
   enum Extensions {
     static let test_message = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Pb_TestMessageFeatures>, SwiftProtobuf.Google_Protobuf_FeatureSet>(
-      schema: "\0\u{e}N\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{1b}\0pb.TestMessage.test_message",
+      schema: "\0\u{e}N\0\0@\0\0\0\0\0\u{1}\0\u{b}\u{1b}\0pb.TestMessage.test_message",
       extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FeatureSet.messageSchema },
       submessageOrEnumResolver: { .message(Pb_TestMessageFeatures.messageSchema) }
     )
@@ -663,7 +663,7 @@ nonisolated extension Pb_TestMessage {
 nonisolated extension Pb_TestMessage.Nested {
   enum Extensions {
     static let test_nested = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Pb_TestNestedFeatures>, SwiftProtobuf.Google_Protobuf_FeatureSet>(
-      schema: "\0\u{d}N\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}!\0pb.TestMessage.Nested.test_nested",
+      schema: "\0\u{d}N\0\0@\0\0\0\0\0\u{1}\0\u{b}!\0pb.TestMessage.Nested.test_nested",
       extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FeatureSet.messageSchema },
       submessageOrEnumResolver: { .message(Pb_TestNestedFeatures.messageSchema) }
     )
@@ -697,7 +697,7 @@ nonisolated extension Pb_ValueLifetimeFeature {
 }
 
 nonisolated extension Pb_CustomOptionLifetimesMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\u{a}\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{1f}\0pb.CustomOptionLifetimesMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0(\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{1f}\0pb.CustomOptionLifetimesMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "\0\u{1}\0\0 \u{7f}\u{1}pEZ[,%L\u{6}\u{10}al;tEH:\u{19}LO}O$\u{4}ErV\u{2}\"7\u{1a}Z<L\u{13}RUaHnTk\u{e}S\u{1d}3's/\u{14}\\LdW\nN],\u{5}Q\"\u{16}'%^\0v\u{11}B\u{4}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

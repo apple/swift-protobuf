@@ -160,6 +160,57 @@ nonisolated struct SwiftProtoTesting_TestMessageSetExtension2: @unchecked Swift.
   mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
 }
 
+/// MessageSet extensions can use field numbers that are too large for a regular
+/// field (> 536870911), since the number is encoded as the item's type_id rather
+/// than in a tag. "extensions 4 to max" on a MessageSet allows up to 2147483646.
+nonisolated struct SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1: @unchecked Swift.Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var i: Int32 {
+    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+  }
+  /// Returns true if `i` has been explicitly set.
+  var hasI: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  /// Clears the value of `i`. Subsequent reads from it will return its default value.
+  mutating func clearI() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+
+  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+
+  private var _storage: SwiftProtobuf.MessageStorage
+  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
+    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
+    return _storage
+  }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+}
+
+nonisolated struct SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2: @unchecked Swift.Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var str: String {
+    get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+  }
+  /// Returns true if `str` has been explicitly set.
+  var hasStr: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  /// Clears the value of `str`. Subsequent reads from it will return its default value.
+  mutating func clearStr() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+
+  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+
+  private var _storage: SwiftProtobuf.MessageStorage
+  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
+    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
+    return _storage
+  }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+}
+
 /// This isn't on swift_proto_testing.wire_format.TestMessageSet, so it will be unknown
 /// when parsing there.
 nonisolated struct SwiftProtoTesting_TestMessageSetExtension3: @unchecked Swift.Sendable {
@@ -345,6 +396,28 @@ nonisolated extension SwiftProtoTesting_WireFormat_TestMessageSet {
   /// Subsequent reads from it will return its default value.
   mutating func clearSwiftProtoTesting_TestMessageSetExtension2_messageSetExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_TestMessageSetExtension2.Extensions.message_set_extension) }
 
+  var SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1_messageSetExtension: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1 {
+    get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1.Extensions.message_set_extension, default: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1()) }
+    set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1.Extensions.message_set_extension, to: newValue) }
+  }
+  /// Returns true if extension `SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1.Extensions.message_set_extension`
+  /// has been explicitly set.
+  var hasSwiftProtoTesting_TestMessageSetExtensionLargeTypeID1_messageSetExtension: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1.Extensions.message_set_extension) }
+  /// Clears the value of extension `SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1.Extensions.message_set_extension`.
+  /// Subsequent reads from it will return its default value.
+  mutating func clearSwiftProtoTesting_TestMessageSetExtensionLargeTypeID1_messageSetExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1.Extensions.message_set_extension) }
+
+  var SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2_messageSetExtension: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2 {
+    get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2.Extensions.message_set_extension, default: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2()) }
+    set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2.Extensions.message_set_extension, to: newValue) }
+  }
+  /// Returns true if extension `SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2.Extensions.message_set_extension`
+  /// has been explicitly set.
+  var hasSwiftProtoTesting_TestMessageSetExtensionLargeTypeID2_messageSetExtension: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2.Extensions.message_set_extension) }
+  /// Clears the value of extension `SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2.Extensions.message_set_extension`.
+  /// Subsequent reads from it will return its default value.
+  mutating func clearSwiftProtoTesting_TestMessageSetExtensionLargeTypeID2_messageSetExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2.Extensions.message_set_extension) }
+
 }
 
 // MARK: - File's ExtensionMap: SwiftProtoTesting_UnittestMset_Extensions
@@ -356,6 +429,8 @@ nonisolated let SwiftProtoTesting_UnittestMset_Extensions: SwiftProtobuf.SimpleE
   SwiftProtoTesting_TestMessageSetExtension1.Extensions.message_set_extension,
   SwiftProtoTesting_TestMessageSetExtension1.Extensions.doppelganger_message_set_extension,
   SwiftProtoTesting_TestMessageSetExtension2.Extensions.message_set_extension,
+  SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1.Extensions.message_set_extension,
+  SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2.Extensions.message_set_extension,
   SwiftProtoTesting_TestMessageSetExtension3.Extensions.doppelganger_message_set_extension
 ]
 
@@ -366,13 +441,13 @@ nonisolated let SwiftProtoTesting_UnittestMset_Extensions: SwiftProtobuf.SimpleE
 nonisolated extension SwiftProtoTesting_TestMessageSetExtension1 {
   enum Extensions {
     static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_TestMessageSetExtension1>, SwiftProtoTesting_WireFormat_TestMessageSet>(
-      schema: "\00&^\0\u{10}\0\0\0\0\0\u{1}\0\u{b},\0swift_proto_testing.TestMessageSetExtension1",
+      schema: "\00&^\0@\0\0\0\0\0\u{1}\0\u{b},\0swift_proto_testing.TestMessageSetExtension1",
       extendedMessageResolver: { SwiftProtoTesting_WireFormat_TestMessageSet.messageSchema },
       submessageOrEnumResolver: { .message(SwiftProtoTesting_TestMessageSetExtension1.messageSchema) }
     )
 
     static let doppelganger_message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_TestMessageSetExtension1>, SwiftProtoTesting_MessageEx>(
-      schema: "\00&^\0\u{10}\0\0\0\0\0\u{1}\0\u{b}O\0swift_proto_testing.TestMessageSetExtension1.doppelganger_message_set_extension",
+      schema: "\00&^\0@\0\0\0\0\0\u{1}\0\u{b}O\0swift_proto_testing.TestMessageSetExtension1.doppelganger_message_set_extension",
       extendedMessageResolver: { SwiftProtoTesting_MessageEx.messageSchema },
       submessageOrEnumResolver: { .message(SwiftProtoTesting_TestMessageSetExtension1.messageSchema) }
     )
@@ -382,9 +457,29 @@ nonisolated extension SwiftProtoTesting_TestMessageSetExtension1 {
 nonisolated extension SwiftProtoTesting_TestMessageSetExtension2 {
   enum Extensions {
     static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_TestMessageSetExtension2>, SwiftProtoTesting_WireFormat_TestMessageSet>(
-      schema: "\0y;^\0\u{10}\0\0\0\0\0\u{1}\0\u{b},\0swift_proto_testing.TestMessageSetExtension2",
+      schema: "\0y;^\0@\0\0\0\0\0\u{1}\0\u{b},\0swift_proto_testing.TestMessageSetExtension2",
       extendedMessageResolver: { SwiftProtoTesting_WireFormat_TestMessageSet.messageSchema },
       submessageOrEnumResolver: { .message(SwiftProtoTesting_TestMessageSetExtension2.messageSchema) }
+    )
+  }
+}
+
+nonisolated extension SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1 {
+  enum Extensions {
+    static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1>, SwiftProtoTesting_WireFormat_TestMessageSet>(
+      schema: "\0\0\0\0\0B\0\0\0\0\0\u{1}\0\u{b}7\0swift_proto_testing.TestMessageSetExtensionLargeTypeID1",
+      extendedMessageResolver: { SwiftProtoTesting_WireFormat_TestMessageSet.messageSchema },
+      submessageOrEnumResolver: { .message(SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1.messageSchema) }
+    )
+  }
+}
+
+nonisolated extension SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2 {
+  enum Extensions {
+    static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2>, SwiftProtoTesting_WireFormat_TestMessageSet>(
+      schema: "\0~\u{7f}\u{7f}\u{7f}G\0\0\0\0\0\u{1}\0\u{b}7\0swift_proto_testing.TestMessageSetExtensionLargeTypeID2",
+      extendedMessageResolver: { SwiftProtoTesting_WireFormat_TestMessageSet.messageSchema },
+      submessageOrEnumResolver: { .message(SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2.messageSchema) }
     )
   }
 }
@@ -392,7 +487,7 @@ nonisolated extension SwiftProtoTesting_TestMessageSetExtension2 {
 nonisolated extension SwiftProtoTesting_TestMessageSetExtension3 {
   enum Extensions {
     static let doppelganger_message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_TestMessageSetExtension3>, SwiftProtoTesting_MessageEx>(
-      schema: "\0z;^\0\u{10}\0\0\0\0\0\u{1}\0\u{b}O\0swift_proto_testing.TestMessageSetExtension3.doppelganger_message_set_extension",
+      schema: "\0z;^\0@\0\0\0\0\0\u{1}\0\u{b}O\0swift_proto_testing.TestMessageSetExtension3.doppelganger_message_set_extension",
       extendedMessageResolver: { SwiftProtoTesting_MessageEx.messageSchema },
       submessageOrEnumResolver: { .message(SwiftProtoTesting_TestMessageSetExtension3.messageSchema) }
     )
@@ -455,6 +550,26 @@ nonisolated extension SwiftProtoTesting_TestMessageSetExtension2: SwiftProtobuf.
 
 }
 
+nonisolated extension SwiftProtoTesting_TestMessageSetExtensionLargeTypeID1: SwiftProtobuf.GeneratedMessage {
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}7\0swift_proto_testing.TestMessageSetExtensionLargeTypeID1"
+  private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}Wp\u{17}\u{1c}y\u{4}N%6c'\0\0"
+
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
+
+  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
+
+}
+
+nonisolated extension SwiftProtoTesting_TestMessageSetExtensionLargeTypeID2: SwiftProtobuf.GeneratedMessage {
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}7\0swift_proto_testing.TestMessageSetExtensionLargeTypeID2"
+  private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}Wpo\\x\0J(dH)\"\u{7}\0"
+
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
+
+  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
+
+}
+
 nonisolated extension SwiftProtoTesting_TestMessageSetExtension3: SwiftProtobuf.GeneratedMessage {
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1a}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5},\0swift_proto_testing.TestMessageSetExtension3"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\rM$+e1d~/\u{3}[\u{17}qpI1\u{e}f2\0"
@@ -466,7 +581,7 @@ nonisolated extension SwiftProtoTesting_TestMessageSetExtension3: SwiftProtobuf.
 }
 
 nonisolated extension SwiftProtoTesting_RawMessageSet: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\u{1}\0\u{a}!\0swift_proto_testing.RawMessageSet"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{a}!\0swift_proto_testing.RawMessageSet"
   private static let _protobuf_reflectionData: Swift.StaticString = "4\0\0\0@:k'\"MIJww:\u{16}+|8_XZsy\\K~q\r5 \nu\u{4}O\u{16}D\u{3}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -493,7 +608,7 @@ nonisolated extension SwiftProtoTesting_RawMessageSet.Item: SwiftProtobuf.Genera
 }
 
 nonisolated extension SwiftProtoTesting_RawBreakableMessageSet: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\u{1}\0\u{a}*\0swift_proto_testing.RawBreakableMessageSet"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{a}*\0swift_proto_testing.RawBreakableMessageSet"
   private static let _protobuf_reflectionData: Swift.StaticString = "4\0\0\0@:k'\"MIJww:\u{16}+|8_XZsy\\K~q\r5 \nu\u{4}O\u{16}D\u{3}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -510,7 +625,7 @@ nonisolated extension SwiftProtoTesting_RawBreakableMessageSet: SwiftProtobuf.Ge
 }
 
 nonisolated extension SwiftProtoTesting_RawBreakableMessageSet.Item: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\u{2}\0\0\u{10}\0\0\0\0\u{5}\u{3}\0\0\0\u{2}\u{1}\0\u{10}\u{1}\0\0\0\u{c}/\0swift_proto_testing.RawBreakableMessageSet.Item"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\u{8}\0\0\u{10}\0\0\0\0\u{5}\u{3}\0\0\0\u{8}\u{1}\0\u{10}\u{1}\0\0\0\u{c}/\0swift_proto_testing.RawBreakableMessageSet.Item"
   private static let _protobuf_reflectionData: Swift.StaticString = "P\0\0\0P2j/rLI\u{1a}\u{3}\u{14}MP\u{f}Z\u{18}^ ru%\u{1f}Q.-<86\t\nW|\u{16}ujnf{.#r=@\u{f}}[&OrKrlY0jt\"\u{e}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

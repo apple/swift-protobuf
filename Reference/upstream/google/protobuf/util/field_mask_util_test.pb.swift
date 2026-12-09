@@ -94,7 +94,7 @@ nonisolated struct ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: @uncheck
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\u{2}\0\0\u{10}\u{2}\0\u{1}\0\u{b}\u{3}\0\0\0\0\u{1}\00\u{1}\0\u{1}\0\u{b}6\0third_party_protobuf_util.TestTrimMessageRepeatedField"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{2}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{b}\u{3}\0\0\0\0\u{1}\00\u{1}\0\u{1}\0\u{b}6\0third_party_protobuf_util.TestTrimMessageRepeatedField"
   private static let _protobuf_reflectionData: Swift.StaticString = "D\u{1}\0\00\u{7f}DX\u{1}Z7$\u{1b}\rE;p\u{13}r.?\u{1f}.S:I\u{8}vZ?D=\u{18}7?)aK\u{1c}^FxE\u{2}N\u{13}]\u{1e}\u{13}\u{11}ST:\u{8}lK\u{1d}\u{b}6=d\u{f}1tN-g|u\u{14}2\u{1f}\rQT.XGoP\u{14}h*\nRkF2E$t7j2T*D\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

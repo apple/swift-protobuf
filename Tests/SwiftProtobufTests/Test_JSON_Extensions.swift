@@ -316,14 +316,14 @@ final class Test_JSON_RecursiveNested_Extensions: XCTestCase, PBTestHelpers {
 
 /// A repeated `google.protobuf.ListValue` extension on `TestAllExtensions` (field 9001).
 private let repeatedListValueExtension = ExtensionSchema(
-    schema: "\0\u{29}\u{46}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}\u{16}\0my_repeated_list_value",
+    schema: "\0\u{29}\u{46}\0\0\u{48}\0\0\0\0\0\u{1}\0\u{b}\u{16}\0my_repeated_list_value",
     extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema },
     submessageOrEnumResolver: { .message(Google_Protobuf_ListValue.messageSchema) }
 )
 
 /// A repeated `google.protobuf.Value` extension on `TestAllExtensions` (field 9002).
 private let repeatedValueExtension = ExtensionSchema(
-    schema: "\0\u{2a}\u{46}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}\u{11}\0my_repeated_value",
+    schema: "\0\u{2a}\u{46}\0\0\u{48}\0\0\0\0\0\u{1}\0\u{b}\u{11}\0my_repeated_value",
     extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema },
     submessageOrEnumResolver: { .message(Google_Protobuf_Value.messageSchema) }
 )

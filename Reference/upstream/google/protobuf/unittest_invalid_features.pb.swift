@@ -85,7 +85,7 @@ nonisolated let Pb_UnittestInvalidFeatures_Extensions: SwiftProtobuf.SimpleExten
 // accessors for the extension fields on the messages directly.
 
 nonisolated let Pb_Extensions_test_invalid = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<Pb_TestInvalidFeatures>, SwiftProtobuf.Google_Protobuf_FeatureSet>(
-  schema: "\0\u{c}N\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{f}\0pb.test_invalid",
+  schema: "\0\u{c}N\0\0@\0\0\0\0\0\u{1}\0\u{b}\u{f}\0pb.test_invalid",
   extendedMessageResolver: { SwiftProtobuf.Google_Protobuf_FeatureSet.messageSchema },
   submessageOrEnumResolver: { .message(Pb_TestInvalidFeatures.messageSchema) }
 )
@@ -93,7 +93,7 @@ nonisolated let Pb_Extensions_test_invalid = SwiftProtobuf.MessageExtension<Swif
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Pb_TestInvalidFeatures: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{2}\0\0\u{10}\0\0\0\0\u{5}\u{16}\0pb.TestInvalidFeatures"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\0\0\u{5}\u{16}\0pb.TestInvalidFeatures"
   private static let _protobuf_reflectionData: Swift.StaticString = "L\0\0\0P\u{10}z1fLIJww:\u{16}+|8_h\u{1a}\u{8}\u{1d}~h(=,1\u{7f}Jh\u{1c}Z\u{1d}-\nM.\u{b}9\u{19}lAQ\u{15}\r~2\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

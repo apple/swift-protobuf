@@ -51,6 +51,13 @@ private final class LayoutField: FieldGenerator {
     func generateInterface(printer: inout CodePrinter) {}
 }
 
+/// Returns a field mode with only the extension flag set.
+private func extensionMode() -> FieldMode {
+    var mode = FieldMode(rawValue: 0)
+    mode.isExtension = true
+    return mode
+}
+
 /// Creates `count` fields numbered from 1 using `make` to build each one.
 private func makeFields(_ count: Int, _ make: (Int) -> LayoutField = { LayoutField(number: $0 + 1) }) -> [LayoutField] {
     (0..<count).map(make)
@@ -162,34 +169,66 @@ struct MessageSchemaLimitsTests: ~Copyable {
     }
 
     @Test func `extension names are limited to 14 bits of length`() throws {
-        let field = LayoutField(number: 100, fieldMode: FieldMode(rawValue: 0b001_0000))
+        let field = LayoutField(number: 100, fieldMode: extensionMode())
         _ = try MessageSchemaCalculator(extensionField: field, extensionName: String(repeating: "E", count: 0x3FFF))
         expectError(containing: "extension name") {
             _ = try MessageSchemaCalculator(extensionField: field, extensionName: String(repeating: "E", count: 0x4000))
         }
     }
 
-    @Test(arguments: [0, 0x2000_0000, 0x7FFF_FFFF])
+    @Test(arguments: [-1, 0, 0x2000_0000, 0x7FFF_FFFF])
     func `extension numbers outside the valid range are rejected`(number: Int) {
-        let field = LayoutField(number: number, fieldMode: FieldMode(rawValue: 0b001_0000))
+        let field = LayoutField(number: number, fieldMode: extensionMode())
         expectError(containing: "field number \(number)") {
             _ = try MessageSchemaCalculator(extensionField: field, extensionName: "pkg.ext")
         }
     }
 
-    @Test func `the largest extension number round-trips with its field mode`() throws {
-        var mode = FieldMode(rawValue: 0)
-        mode.isExtension = true
-        mode.cardinality = .array
-        let field = LayoutField(number: 0x1FFF_FFFF, fieldMode: mode)
-        let bytes = try MessageSchemaCalculator(extensionField: field, extensionName: "pkg.ext").schemaBytes
+    @Test(arguments: [-1, 0, 0x8000_0000])
+    func `message set extension numbers outside the valid range are rejected`(number: Int) {
+        let field = LayoutField(number: number, type: .message, fieldMode: extensionMode())
+        expectError(containing: "field number \(number)") {
+            _ = try MessageSchemaCalculator(
+                extensionField: field,
+                extensionName: "pkg.ext",
+                isMessageSetExtension: true
+            )
+        }
+    }
 
-        // Decode bytes 1-5 the same way the runtime does: a 29-bit field number with the field mode
-        // in bits 1-4 of the last byte.
-        let b = bytes[1...5].map { UInt32($0) }
-        let number = b[0] | (b[1] << 7) | (b[2] << 14) | (b[3] << 21) | ((b[4] & 1) << 28)
-        #expect(number == 0x1FFF_FFFF)
-        #expect(FieldMode(rawValue: UInt8(b[4]) & 0x1e) == mode)
+    @Test(arguments: [
+        (0x1FFF_FFFF, false),
+        (1, true),
+        (0x1FFF_FFFF, true),
+        (0x2000_0000, true),
+        (0x7FFF_FFFF, true),
+    ])
+    func `the largest extension numbers round-trip with their field mode`(number: Int, isMessageSet: Bool) throws {
+        var modes = [FieldMode]()
+        for cardinality in [FieldMode.Cardinality.scalar, .array, .map] {
+            for isPacked in [false, true] {
+                var mode = extensionMode()
+                mode.cardinality = cardinality
+                mode.isPacked = isPacked
+                modes.append(mode)
+            }
+        }
+        for mode in modes {
+            let field = LayoutField(number: number, type: .message, fieldMode: mode)
+            let bytes = try MessageSchemaCalculator(
+                extensionField: field,
+                extensionName: "pkg.ext",
+                isMessageSetExtension: isMessageSet
+            ).schemaBytes
+
+            // Decode bytes 1-5 the same way the runtime does: a 31-bit field number with the field mode
+            // in bits 3-6 of the last byte.
+            let b = bytes[1...5].map { UInt32($0) }
+            #expect(b.allSatisfy { $0 < 0x80 })
+            let decodedNumber = b[0] | (b[1] << 7) | (b[2] << 14) | (b[3] << 21) | ((b[4] & 0x07) << 28)
+            #expect(Int(decodedNumber) == number)
+            #expect(FieldMode(rawValue: UInt8(b[4]) & 0x78) == mode)
+        }
     }
 
     @Test(arguments: [0, 1, 0x1000, 0x1FFF])

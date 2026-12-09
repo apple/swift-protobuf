@@ -85,25 +85,25 @@ public nonisolated let Test_Ext_Extensions: SwiftProtobuf.SimpleExtensionMap = [
 // accessors for the extension fields on the messages directly.
 
 public nonisolated let Test_Extensions_ext_message_d = SwiftProtobuf.ExtensionSchema(
-  schema: "\0H\u{1}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}\u{12}\0test.ext_message_d",
+  schema: "\0H\u{1}\0\0@\0\0\0\0\0\u{1}\0\u{b}\u{12}\0test.ext_message_d",
   extendedMessageResolver: { ModuleA.Test_MessageA.messageSchema },
   submessageOrEnumResolver: { SwiftProtobuf.MessageSchema.resolveLazy(named: "test_DMessageD_getMessageSchema").map(SwiftProtobuf.SubmessageOrEnumSchema.message) }
 )
 
 public nonisolated let Test_Extensions_ext_enum_d = SwiftProtobuf.ExtensionSchema(
-  schema: "\0I\u{1}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}\u{f}\0test.ext_enum_d",
+  schema: "\0I\u{1}\0\0@\0\0\0\0\0\u{1}\0\u{e}\u{f}\0test.ext_enum_d",
   extendedMessageResolver: { ModuleA.Test_MessageA.messageSchema },
   submessageOrEnumResolver: { SwiftProtobuf.EnumSchema.resolveLazy(named: "test_DEnumD_getEnumSchema").map(SwiftProtobuf.SubmessageOrEnumSchema.enum) }
 )
 
 public nonisolated let Test_Extensions_ext_repeated_message_d = SwiftProtobuf.ExtensionSchema(
-  schema: "\0J\u{1}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}\u{1b}\0test.ext_repeated_message_d",
+  schema: "\0J\u{1}\0\0H\0\0\0\0\0\u{1}\0\u{b}\u{1b}\0test.ext_repeated_message_d",
   extendedMessageResolver: { ModuleA.Test_MessageA.messageSchema },
   submessageOrEnumResolver: { SwiftProtobuf.MessageSchema.resolveLazy(named: "test_DMessageD_getMessageSchema").map(SwiftProtobuf.SubmessageOrEnumSchema.message) }
 )
 
 public nonisolated let Test_Extensions_ext_repeated_enum_d = SwiftProtobuf.ExtensionSchema(
-  schema: "\0K\u{1}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e}\u{18}\0test.ext_repeated_enum_d",
+  schema: "\0K\u{1}\0\0H\0\0\0\0\0\u{1}\0\u{e}\u{18}\0test.ext_repeated_enum_d",
   extendedMessageResolver: { ModuleA.Test_MessageA.messageSchema },
   submessageOrEnumResolver: { SwiftProtobuf.EnumSchema.resolveLazy(named: "test_DEnumD_getEnumSchema").map(SwiftProtobuf.SubmessageOrEnumSchema.enum) }
 )

@@ -486,20 +486,20 @@ nonisolated let SDTPluginlibDescriptorTest_Extensions: SwiftProtobuf.SimpleExten
 // accessors for the extension fields on the messages directly.
 
 nonisolated let SDTExtensions_ext_str = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, SwiftDescriptorTest_Import_ExtendableOne>(
-  schema: "\0\u{10}?\u{5}\0\u{10}\0\0\0\0\0\0\0\u{9}\u{1d}\0swift_descriptor_test.ext_str",
+  schema: "\0\u{10}?\u{5}\0@\0\0\0\0\0\0\0\u{9}\u{1d}\0swift_descriptor_test.ext_str",
   extendedMessageResolver: { SwiftDescriptorTest_Import_ExtendableOne.messageSchema }
 )
 
 nonisolated extension SDTScoperForExt {
   enum Extensions {
     static let ext_enum = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<SDTTopLevelEnum>, SwiftDescriptorTest_Import_ExtendableOne.ExtendableTwo>(
-      schema: "\09\u{5}\u{6}\0\u{10}\0\0\0\0\0\u{1}\0\u{e}+\0swift_descriptor_test.ScoperForExt.ext_enum",
+      schema: "\09\u{5}\u{6}\0@\0\0\0\0\0\u{1}\0\u{e}+\0swift_descriptor_test.ScoperForExt.ext_enum",
       extendedMessageResolver: { SwiftDescriptorTest_Import_ExtendableOne.ExtendableTwo.messageSchema },
       submessageOrEnumResolver: { .enum(SDTTopLevelEnum.enumSchema) }
     )
 
     static let ext_msg = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SDTTopLevelMessage2>, SwiftDescriptorTest_Import_ExtendableOne.ExtendableTwo>(
-      schema: "\0:\u{5}\u{6}\0\u{10}\0\0\0\0\0\u{1}\0\u{b}*\0swift_descriptor_test.ScoperForExt.ext_msg",
+      schema: "\0:\u{5}\u{6}\0@\0\0\0\0\0\u{1}\0\u{b}*\0swift_descriptor_test.ScoperForExt.ext_msg",
       extendedMessageResolver: { SwiftDescriptorTest_Import_ExtendableOne.ExtendableTwo.messageSchema },
       submessageOrEnumResolver: { .message(SDTTopLevelMessage2.messageSchema) }
     )
@@ -604,7 +604,7 @@ nonisolated extension SDTScoperForExt: SwiftProtobuf.GeneratedMessage {
 }
 
 nonisolated extension SDTProto2MessageForPresence: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0 \0\0\u{10}\0\0\u{4}\0\0\u{8}\0\0\u{5}\0\0\u{4}\0\0\0\0\0\u{3}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\0\0\00\u{3}\0\u{2}\0\u{b}\u{b}\0\0\0\0\u{1}\0@\u{4}\0\0\0\u{9}\u{c}\0\0\0\0\u{10}\0\0\u{5}\0\0\0\u{5}\u{d}\0\0\0\0\u{14}\0\0\u{6}\0\u{1}\0\u{e}\u{e}\0\0\0\0\u{1}\00\u{7}\0\u{2}\0\u{b}\u{15}\0\0\0\u{2}\0\0\u{10}\u{8}\0\0\0\u{9}\u{16}\0\0\0\u{2}\u{1}\0\u{10}\u{9}\0\0\0\u{5}\u{17}\0\0\0\u{2}\u{2}\0\u{10}\u{a}\0\u{1}\0\u{e}\u{18}\0\0\0\u{2}\u{3}\0\u{10}\u{b}\0\u{2}\0\u{b}\u{1f}\0\0\0\0\u{2}\0@{\u{7f}\0\0\u{9} \0\0\0\0\u{18}\0\0{\u{7f}\0\0\u{5}!\0\0\0\0\u{1c}\0\0{\u{7f}\u{1}\0\u{e}\"\0\0\0\0\u{2}\00{\u{7f}\u{2}\0\u{b}.\0swift_descriptor_test.Proto2MessageForPresence"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0 \0\0\u{10}\0\0\u{4}\0\0\u{8}\0\0\u{5}\0\0\u{4}\0\0\0\0\0\u{3}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\0\0\00\u{3}\0\u{2}\0\u{b}\u{b}\0\0\0\0\u{1}\0@\u{4}\0\0\0\u{9}\u{c}\0\0\0\0\u{10}\0\0\u{5}\0\0\0\u{5}\u{d}\0\0\0\0\u{14}\0\0\u{6}\0\u{1}\0\u{e}\u{e}\0\0\0\0\u{1}\00\u{7}\0\u{2}\0\u{b}\u{15}\0\0\0\u{8}\0\0\u{10}\u{8}\0\0\0\u{9}\u{16}\0\0\0\u{8}\u{1}\0\u{10}\u{9}\0\0\0\u{5}\u{17}\0\0\0\u{8}\u{2}\0\u{10}\u{a}\0\u{1}\0\u{e}\u{18}\0\0\0\u{8}\u{3}\0\u{10}\u{b}\0\u{2}\0\u{b}\u{1f}\0\0\0\0\u{2}\0@{\u{7f}\0\0\u{9} \0\0\0\0\u{18}\0\0{\u{7f}\0\0\u{5}!\0\0\0\0\u{1c}\0\0{\u{7f}\u{1}\0\u{e}\"\0\0\0\0\u{2}\00{\u{7f}\u{2}\0\u{b}.\0swift_descriptor_test.Proto2MessageForPresence"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\u{7}\0\0 _\u{12}Sv\u{17}'DTH']5\u{7f}<\u{b}56{D;?\u{5}\"\u{b}L(<.VXlMk\u{b}\u{7f}@Ww\u{7f}?n+\u{7}\u{17}w-\t[\u{17}\u{1b}a9.hF,\u{7}\u{1a})6|\u{5}j,=^\u{8}p{\n\u{18}TezU%}L<p&KW.|}n}?{\u{10}:&\u{1a}+N{\\0\u{1e}+\u{e}$\u{1}$N3l\u{2}1r77q\r0hDl\u{1d}\u{1}.MEU\t\nn\u{e}%a1 =\\\r)\u{17}K^\u{5}m9\u{11}d~dz} )j\u{c}?$u\u{16}/U?\u{4}|\u{1f}c!TD\u{c}]\u{11}5\r+_~>emp\u{10}h[Iv\u{12}@ \u{1b}\u{3}B\u{10}I@WFR?|4\u{c}S\u{1}Z\\fK._\u{14}MJJIM\u{7}U/8=s!x\u{16}|\u{17}.g||\u{10}#^f\u{12}FhKhQ\u{15}A29`),<mT}o\u{6}cv\u{17}\0\u{e}\";?V&P`Qh9\u{10}w>/;^]\u{4}>*k~CO88'HO\"(P\u{1c}-\u{1e}\u{b}a\u{6}@c\u{14}^4wF%(7\0Ps'5<U\\aV\u{7}F\u{b}~zkk* \u{1e}N>g\u{16}\u{8}P\u{17}+^=\u{4}L7e~K\"NBxh^4&t\u{1c}nb g\u{7f}}KY\u{11}Qa{.\u{1e}WMv3:\u{13}lr\u{1c}\u{e}Qj\u{2}S\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

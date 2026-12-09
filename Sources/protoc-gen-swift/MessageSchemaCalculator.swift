@@ -252,7 +252,7 @@ package struct MessageSchemaCalculator {
         schemaWriter.writeBase128Int(UInt64(bytesFields.count), byteWidth: 3)
 
         for field in fieldsSortedByNumber {
-            schemaWriter.writeBase128Int(UInt64(field.number) | (UInt64(field.fieldMode.rawValue) << 28), byteWidth: 5)
+            schemaWriter.writeBase128Int(packedFieldNumberAndMode(of: field), byteWidth: 5)
 
             // Pack 3-bit StorageBucket into the top 3 bits (bits 18-20) of the 21-bit offset/index payload
             let rawOffsetOrIndex = UInt64(field.storageOffsetOrIndex)
@@ -273,16 +273,22 @@ package struct MessageSchemaCalculator {
 
     /// Creates a new message schema writer for a single extension field.
     ///
+    /// - Parameters:
+    ///   - extensionField: The extension field whose schema should be written.
+    ///   - extensionName: The fully-qualified name of the extension.
+    ///   - isMessageSetExtension: Whether the extension extends a message that uses the message
+    ///     set wire format. Such extensions can use field numbers up to `Int32.max`, since their
+    ///     field number is encoded as the `type_id` of a message set item rather than in a tag.
     /// - Throws: `GenerationError` if the extension cannot be represented by the schema encoding.
-    package init(extensionField: any FieldGenerator, extensionName: String) throws {
+    package init(extensionField: any FieldGenerator, extensionName: String, isMessageSetExtension: Bool = false) throws
+    {
         guard extensionName.utf8.count <= maxNameLength else {
             throw GenerationError.message(
                 message: "\(extensionName): the extension name is longer than \(maxNameLength) bytes."
             )
         }
-        // The field number shares its 5-byte encoding with the field mode, so it is limited to the
-        // same 29 bits as regular fields.
-        guard extensionField.number >= 1 && extensionField.number <= maxFieldNumber else {
+        let maxExtensionFieldNumber = isMessageSetExtension ? maxMessageSetExtensionFieldNumber : maxFieldNumber
+        guard extensionField.number >= 1 && extensionField.number <= maxExtensionFieldNumber else {
             throw GenerationError.message(
                 message: "\(extensionName): field number \(extensionField.number) is outside the supported range."
             )
@@ -291,10 +297,7 @@ package struct MessageSchemaCalculator {
 
         self.schemaWriter = .init()
         schemaWriter.writeBase128Int(0, byteWidth: 1)
-        schemaWriter.writeBase128Int(
-            UInt64(extensionField.number) | (UInt64(extensionField.fieldMode.rawValue) << 28),
-            byteWidth: 5
-        )
+        schemaWriter.writeBase128Int(packedFieldNumberAndMode(of: extensionField), byteWidth: 5)
         schemaWriter.writeBase128Int(UInt64(0), byteWidth: 3)
         schemaWriter.writeBase128Int(UInt64(0), byteWidth: 2)
         schemaWriter.writeBase128Int(
@@ -308,11 +311,27 @@ package struct MessageSchemaCalculator {
     }
 }
 
+/// Returns the 35-bit value that is written as the 5-byte base-128 integer at the start of a field
+/// schema.
+///
+/// The field number occupies the low 31 bits (bytes 0-3 and bits 0-2 of byte 4), and the field mode
+/// occupies bits 3-6 of byte 4. Since byte 4 holds bits 28-34 of the value, the raw field mode (whose
+/// bits are already positioned relative to byte 4) is shifted left by 28.
+private func packedFieldNumberAndMode(of field: any FieldGenerator) -> UInt64 {
+    UInt64(field.number) | (UInt64(field.fieldMode.rawValue) << 28)
+}
+
 /// The maximum number of fields in a message.
 private let maxFieldCount = 65_536
 
-/// The largest field number (for regular fields and extensions) that fits in a field schema.
+/// The largest field number for regular fields and extensions, which is the largest field number
+/// that fits in a wire format tag.
 private let maxFieldNumber = 0x1FFF_FFFF
+
+/// The largest field number for extensions of messages that use the message set wire format. Their
+/// field numbers are encoded as the `int32` `type_id` of a message set item, and the field schema
+/// has room for 31 bits.
+private let maxMessageSetExtensionFieldNumber = Int(Int32.max)
 
 /// The largest value that can be stored in the 14-bit presence slot of a field schema (has-bit
 /// indices and `oneof` offsets are encoded as signed 14-bit values).

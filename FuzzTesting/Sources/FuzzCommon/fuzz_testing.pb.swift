@@ -2360,260 +2360,260 @@ public nonisolated let SwiftProtoTesting_Fuzz_FuzzTesting_Extensions: SwiftProto
 
 /// Singular
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_int32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0i\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.fuzz.singular_int32_ext",
+  schema: "\0i\u{7}\0\0@\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.fuzz.singular_int32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_int64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0j\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{3}+\0swift_proto_testing.fuzz.singular_int64_ext",
+  schema: "\0j\u{7}\0\0@\0\0\0\0\0\0\0\u{3}+\0swift_proto_testing.fuzz.singular_int64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_uint32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0k\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{d},\0swift_proto_testing.fuzz.singular_uint32_ext",
+  schema: "\0k\u{7}\0\0@\0\0\0\0\0\0\0\u{d},\0swift_proto_testing.fuzz.singular_uint32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_uint64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufUInt64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0l\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{4},\0swift_proto_testing.fuzz.singular_uint64_ext",
+  schema: "\0l\u{7}\0\0@\0\0\0\0\0\0\0\u{4},\0swift_proto_testing.fuzz.singular_uint64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_sint32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0m\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{11},\0swift_proto_testing.fuzz.singular_sint32_ext",
+  schema: "\0m\u{7}\0\0@\0\0\0\0\0\0\0\u{11},\0swift_proto_testing.fuzz.singular_sint32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_sint64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSInt64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0n\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{12},\0swift_proto_testing.fuzz.singular_sint64_ext",
+  schema: "\0n\u{7}\0\0@\0\0\0\0\0\0\0\u{12},\0swift_proto_testing.fuzz.singular_sint64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_fixed32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0o\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{7}-\0swift_proto_testing.fuzz.singular_fixed32_ext",
+  schema: "\0o\u{7}\0\0@\0\0\0\0\0\0\0\u{7}-\0swift_proto_testing.fuzz.singular_fixed32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_fixed64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFixed64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0p\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{6}-\0swift_proto_testing.fuzz.singular_fixed64_ext",
+  schema: "\0p\u{7}\0\0@\0\0\0\0\0\0\0\u{6}-\0swift_proto_testing.fuzz.singular_fixed64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_sfixed32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0q\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{f}.\0swift_proto_testing.fuzz.singular_sfixed32_ext",
+  schema: "\0q\u{7}\0\0@\0\0\0\0\0\0\0\u{f}.\0swift_proto_testing.fuzz.singular_sfixed32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_sfixed64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufSFixed64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0r\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{10}.\0swift_proto_testing.fuzz.singular_sfixed64_ext",
+  schema: "\0r\u{7}\0\0@\0\0\0\0\0\0\0\u{10}.\0swift_proto_testing.fuzz.singular_sfixed64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_float_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufFloat>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0s\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{2}+\0swift_proto_testing.fuzz.singular_float_ext",
+  schema: "\0s\u{7}\0\0@\0\0\0\0\0\0\0\u{2}+\0swift_proto_testing.fuzz.singular_float_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_double_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufDouble>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0t\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{1},\0swift_proto_testing.fuzz.singular_double_ext",
+  schema: "\0t\u{7}\0\0@\0\0\0\0\0\0\0\u{1},\0swift_proto_testing.fuzz.singular_double_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_bool_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBool>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0u\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{8}*\0swift_proto_testing.fuzz.singular_bool_ext",
+  schema: "\0u\u{7}\0\0@\0\0\0\0\0\0\0\u{8}*\0swift_proto_testing.fuzz.singular_bool_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_string_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0v\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{9},\0swift_proto_testing.fuzz.singular_string_ext",
+  schema: "\0v\u{7}\0\0@\0\0\0\0\0\0\0\u{9},\0swift_proto_testing.fuzz.singular_string_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_bytes_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufBytes>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0w\u{7}\0\0\u{10}\0\0\0\0\0\0\0\u{c}+\0swift_proto_testing.fuzz.singular_bytes_ext",
+  schema: "\0w\u{7}\0\0@\0\0\0\0\0\0\0\u{c}+\0swift_proto_testing.fuzz.singular_bytes_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_enum_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalEnumExtensionField<SwiftProtoTesting_Fuzz_AnEnum>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0x\u{7}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{e}*\0swift_proto_testing.fuzz.singular_enum_ext",
+  schema: "\0x\u{7}\0\0@\0\0\0\0\0\u{1}\0\u{e}*\0swift_proto_testing.fuzz.singular_enum_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
   submessageOrEnumResolver: { .enum(SwiftProtoTesting_Fuzz_AnEnum.enumSchema) }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_SingularGroup_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalGroupExtensionField<SwiftProtoTesting_Fuzz_SingularGroup_ext>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0y\u{7}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{a}*\0swift_proto_testing.fuzz.singulargroup_ext",
+  schema: "\0y\u{7}\0\0@\0\0\0\0\0\u{1}\0\u{a}*\0swift_proto_testing.fuzz.singulargroup_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
   submessageOrEnumResolver: { .message(SwiftProtoTesting_Fuzz_SingularGroup_ext.messageSchema) }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_singular_message_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_Fuzz_Message>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0{\u{7}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}-\0swift_proto_testing.fuzz.singular_message_ext",
+  schema: "\0{\u{7}\0\0@\0\0\0\0\0\u{1}\0\u{b}-\0swift_proto_testing.fuzz.singular_message_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
   submessageOrEnumResolver: { .message(SwiftProtoTesting_Fuzz_Message.messageSchema) }
 )
 
 /// Repeated
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_int32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{7}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.fuzz.repeated_int32_ext",
+  schema: "\0\u{7}\u{8}\0\0H\0\0\0\0\0\0\0\u{5}+\0swift_proto_testing.fuzz.repeated_int32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_int64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufInt64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{8}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{3}+\0swift_proto_testing.fuzz.repeated_int64_ext",
+  schema: "\0\u{8}\u{8}\0\0H\0\0\0\0\0\0\0\u{3}+\0swift_proto_testing.fuzz.repeated_int64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_uint32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufUInt32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{9}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{d},\0swift_proto_testing.fuzz.repeated_uint32_ext",
+  schema: "\0\u{9}\u{8}\0\0H\0\0\0\0\0\0\0\u{d},\0swift_proto_testing.fuzz.repeated_uint32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_uint64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufUInt64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{a}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{4},\0swift_proto_testing.fuzz.repeated_uint64_ext",
+  schema: "\0\u{a}\u{8}\0\0H\0\0\0\0\0\0\0\u{4},\0swift_proto_testing.fuzz.repeated_uint64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_sint32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSInt32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{b}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{11},\0swift_proto_testing.fuzz.repeated_sint32_ext",
+  schema: "\0\u{b}\u{8}\0\0H\0\0\0\0\0\0\0\u{11},\0swift_proto_testing.fuzz.repeated_sint32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_sint64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSInt64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{c}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{12},\0swift_proto_testing.fuzz.repeated_sint64_ext",
+  schema: "\0\u{c}\u{8}\0\0H\0\0\0\0\0\0\0\u{12},\0swift_proto_testing.fuzz.repeated_sint64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_fixed32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{d}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{7}-\0swift_proto_testing.fuzz.repeated_fixed32_ext",
+  schema: "\0\u{d}\u{8}\0\0H\0\0\0\0\0\0\0\u{7}-\0swift_proto_testing.fuzz.repeated_fixed32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_fixed64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{e}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{6}-\0swift_proto_testing.fuzz.repeated_fixed64_ext",
+  schema: "\0\u{e}\u{8}\0\0H\0\0\0\0\0\0\0\u{6}-\0swift_proto_testing.fuzz.repeated_fixed64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_sfixed32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSFixed32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{f}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{f}.\0swift_proto_testing.fuzz.repeated_sfixed32_ext",
+  schema: "\0\u{f}\u{8}\0\0H\0\0\0\0\0\0\0\u{f}.\0swift_proto_testing.fuzz.repeated_sfixed32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_sfixed64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufSFixed64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{10}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{10}.\0swift_proto_testing.fuzz.repeated_sfixed64_ext",
+  schema: "\0\u{10}\u{8}\0\0H\0\0\0\0\0\0\0\u{10}.\0swift_proto_testing.fuzz.repeated_sfixed64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_float_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFloat>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{11}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{2}+\0swift_proto_testing.fuzz.repeated_float_ext",
+  schema: "\0\u{11}\u{8}\0\0H\0\0\0\0\0\0\0\u{2}+\0swift_proto_testing.fuzz.repeated_float_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_double_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufDouble>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{12}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{1},\0swift_proto_testing.fuzz.repeated_double_ext",
+  schema: "\0\u{12}\u{8}\0\0H\0\0\0\0\0\0\0\u{1},\0swift_proto_testing.fuzz.repeated_double_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_bool_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufBool>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{13}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{8}*\0swift_proto_testing.fuzz.repeated_bool_ext",
+  schema: "\0\u{13}\u{8}\0\0H\0\0\0\0\0\0\0\u{8}*\0swift_proto_testing.fuzz.repeated_bool_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_string_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufString>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{14}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{9},\0swift_proto_testing.fuzz.repeated_string_ext",
+  schema: "\0\u{14}\u{8}\0\0H\0\0\0\0\0\0\0\u{9},\0swift_proto_testing.fuzz.repeated_string_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_bytes_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufBytes>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{15}\u{8}\0\0\u{12}\0\0\0\0\0\0\0\u{c}+\0swift_proto_testing.fuzz.repeated_bytes_ext",
+  schema: "\0\u{15}\u{8}\0\0H\0\0\0\0\0\0\0\u{c}+\0swift_proto_testing.fuzz.repeated_bytes_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_enum_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedEnumExtensionField<SwiftProtoTesting_Fuzz_AnEnum>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{16}\u{8}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e}*\0swift_proto_testing.fuzz.repeated_enum_ext",
+  schema: "\0\u{16}\u{8}\0\0H\0\0\0\0\0\u{1}\0\u{e}*\0swift_proto_testing.fuzz.repeated_enum_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
   submessageOrEnumResolver: { .enum(SwiftProtoTesting_Fuzz_AnEnum.enumSchema) }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_RepeatedGroup_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedGroupExtensionField<SwiftProtoTesting_Fuzz_RepeatedGroup_ext>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{17}\u{8}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{a}*\0swift_proto_testing.fuzz.repeatedgroup_ext",
+  schema: "\0\u{17}\u{8}\0\0H\0\0\0\0\0\u{1}\0\u{a}*\0swift_proto_testing.fuzz.repeatedgroup_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
   submessageOrEnumResolver: { .message(SwiftProtoTesting_Fuzz_RepeatedGroup_ext.messageSchema) }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_message_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedMessageExtensionField<SwiftProtoTesting_Fuzz_Message>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0\u{19}\u{8}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}-\0swift_proto_testing.fuzz.repeated_message_ext",
+  schema: "\0\u{19}\u{8}\0\0H\0\0\0\0\0\u{1}\0\u{b}-\0swift_proto_testing.fuzz.repeated_message_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
   submessageOrEnumResolver: { .message(SwiftProtoTesting_Fuzz_Message.messageSchema) }
 )
 
 /// Repeated Packed
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_int32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0%\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.fuzz.repeated_packed_int32_ext",
+  schema: "\0%\u{8}\0\0h\0\0\0\0\0\0\0\u{5}2\0swift_proto_testing.fuzz.repeated_packed_int32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_int64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufInt64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0&\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{3}2\0swift_proto_testing.fuzz.repeated_packed_int64_ext",
+  schema: "\0&\u{8}\0\0h\0\0\0\0\0\0\0\u{3}2\0swift_proto_testing.fuzz.repeated_packed_int64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_uint32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufUInt32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0'\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{d}3\0swift_proto_testing.fuzz.repeated_packed_uint32_ext",
+  schema: "\0'\u{8}\0\0h\0\0\0\0\0\0\0\u{d}3\0swift_proto_testing.fuzz.repeated_packed_uint32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_uint64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufUInt64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0(\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{4}3\0swift_proto_testing.fuzz.repeated_packed_uint64_ext",
+  schema: "\0(\u{8}\0\0h\0\0\0\0\0\0\0\u{4}3\0swift_proto_testing.fuzz.repeated_packed_uint64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_sint32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSInt32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0)\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{11}3\0swift_proto_testing.fuzz.repeated_packed_sint32_ext",
+  schema: "\0)\u{8}\0\0h\0\0\0\0\0\0\0\u{11}3\0swift_proto_testing.fuzz.repeated_packed_sint32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_sint64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSInt64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0*\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{12}3\0swift_proto_testing.fuzz.repeated_packed_sint64_ext",
+  schema: "\0*\u{8}\0\0h\0\0\0\0\0\0\0\u{12}3\0swift_proto_testing.fuzz.repeated_packed_sint64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_fixed32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFixed32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0+\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{7}4\0swift_proto_testing.fuzz.repeated_packed_fixed32_ext",
+  schema: "\0+\u{8}\0\0h\0\0\0\0\0\0\0\u{7}4\0swift_proto_testing.fuzz.repeated_packed_fixed32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_fixed64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFixed64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0,\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{6}4\0swift_proto_testing.fuzz.repeated_packed_fixed64_ext",
+  schema: "\0,\u{8}\0\0h\0\0\0\0\0\0\0\u{6}4\0swift_proto_testing.fuzz.repeated_packed_fixed64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_sfixed32_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSFixed32>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0-\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{f}5\0swift_proto_testing.fuzz.repeated_packed_sfixed32_ext",
+  schema: "\0-\u{8}\0\0h\0\0\0\0\0\0\0\u{f}5\0swift_proto_testing.fuzz.repeated_packed_sfixed32_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_sfixed64_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufSFixed64>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0.\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{10}5\0swift_proto_testing.fuzz.repeated_packed_sfixed64_ext",
+  schema: "\0.\u{8}\0\0h\0\0\0\0\0\0\0\u{10}5\0swift_proto_testing.fuzz.repeated_packed_sfixed64_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_float_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufFloat>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\0/\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{2}2\0swift_proto_testing.fuzz.repeated_packed_float_ext",
+  schema: "\0/\u{8}\0\0h\0\0\0\0\0\0\0\u{2}2\0swift_proto_testing.fuzz.repeated_packed_float_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_double_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufDouble>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\00\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{1}3\0swift_proto_testing.fuzz.repeated_packed_double_ext",
+  schema: "\00\u{8}\0\0h\0\0\0\0\0\0\0\u{1}3\0swift_proto_testing.fuzz.repeated_packed_double_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_bool_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedExtensionField<SwiftProtobuf.ProtobufBool>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\01\u{8}\0\0\u{1a}\0\0\0\0\0\0\0\u{8}1\0swift_proto_testing.fuzz.repeated_packed_bool_ext",
+  schema: "\01\u{8}\0\0h\0\0\0\0\0\0\0\u{8}1\0swift_proto_testing.fuzz.repeated_packed_bool_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
 )
 
 public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_enum_ext = SwiftProtobuf.MessageExtension<SwiftProtobuf.PackedEnumExtensionField<SwiftProtoTesting_Fuzz_AnEnum>, SwiftProtoTesting_Fuzz_Message>(
-  schema: "\02\u{8}\0\0\u{1a}\0\0\0\0\0\u{1}\0\u{e}1\0swift_proto_testing.fuzz.repeated_packed_enum_ext",
+  schema: "\02\u{8}\0\0h\0\0\0\0\0\u{1}\0\u{e}1\0swift_proto_testing.fuzz.repeated_packed_enum_ext",
   extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
   submessageOrEnumResolver: { .enum(SwiftProtoTesting_Fuzz_AnEnum.enumSchema) }
 )
@@ -2621,7 +2621,7 @@ public nonisolated let SwiftProtoTesting_Fuzz_Extensions_repeated_packed_enum_ex
 nonisolated extension SwiftProtoTesting_Fuzz_AMessageSetMessageExtension1 {
   public enum Extensions {
     public static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_Fuzz_AMessageSetMessageExtension1>, SwiftProtoTesting_Fuzz_AMessageSetMessage>(
-      schema: "\0y;^\0\u{10}\0\0\0\0\0\u{1}\0\u{b}5\0swift_proto_testing.fuzz.AMessageSetMessageExtension1",
+      schema: "\0y;^\0@\0\0\0\0\0\u{1}\0\u{b}5\0swift_proto_testing.fuzz.AMessageSetMessageExtension1",
       extendedMessageResolver: { SwiftProtoTesting_Fuzz_AMessageSetMessage.messageSchema },
       submessageOrEnumResolver: { .message(SwiftProtoTesting_Fuzz_AMessageSetMessageExtension1.messageSchema) }
     )
@@ -2631,7 +2631,7 @@ nonisolated extension SwiftProtoTesting_Fuzz_AMessageSetMessageExtension1 {
 nonisolated extension SwiftProtoTesting_Fuzz_AMessageSetMessageExtension2 {
   public enum Extensions {
     public static let message_set_extension = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_Fuzz_AMessageSetMessageExtension2>, SwiftProtoTesting_Fuzz_AMessageSetMessage>(
-      schema: "\0\u{10}3|\u{1}\u{10}\0\0\0\0\0\u{1}\0\u{b}5\0swift_proto_testing.fuzz.AMessageSetMessageExtension2",
+      schema: "\0\u{10}3|\u{1}@\0\0\0\0\0\u{1}\0\u{b}5\0swift_proto_testing.fuzz.AMessageSetMessageExtension2",
       extendedMessageResolver: { SwiftProtoTesting_Fuzz_AMessageSetMessage.messageSchema },
       submessageOrEnumResolver: { .message(SwiftProtoTesting_Fuzz_AMessageSetMessageExtension2.messageSchema) }
     )
@@ -2647,7 +2647,7 @@ nonisolated extension SwiftProtoTesting_Fuzz_AnEnum {
 }
 
 nonisolated extension SwiftProtoTesting_Fuzz_Message: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0H\u{1} \u{15}\u{2}\0\0\0\0&\0\0\u{12}\0\0\"\0\0;\u{1}\0\u{18}\0\0\u{2}\0\0\u{2}\0\0\u{1}\0\0\0\0,\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0h\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\00\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0p\0\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\04\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0x\0\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\08\0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0\0\u{1}\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\0<\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0\u{8}\u{1}\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0@\0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0\u{10}\u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0(\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0D\0\0\u{f}\0\u{1}\0\u{e}\u{11}\0\0\0\0\0\00\u{10}\0A\u{1}\u{a}\u{13}\0\0\0\0\u{1}\00\u{11}\0\u{3}\0\u{b}\u{1f}\0\0\0\u{2}\0\0\u{10}&\0\0\0\u{5} \0\0\0\u{2}\u{1}\0\u{10}'\0\0\0\u{3}!\0\0\0\u{2}\u{2}\0\u{10}(\0\0\0\u{d}\"\0\0\0\u{2}\u{3}\0\u{10})\0\0\0\u{4}#\0\0\0\u{2}\u{4}\0\u{10}*\0\0\0\u{11}$\0\0\0\u{2}\u{5}\0\u{10}+\0\0\0\u{12}%\0\0\0\u{2}\u{6}\0\u{10},\0\0\0\u{7}&\0\0\0\u{2}\u{7}\0\u{10}-\0\0\0\u{6}'\0\0\0\u{2}\u{8}\0\u{10}.\0\0\0\u{f}(\0\0\0\u{2}\u{9}\0\u{10}/\0\0\0\u{10})\0\0\0\u{2}\u{a}\0\u{10}0\0\0\0\u{2}*\0\0\0\u{2}\u{b}\0\u{10}1\0\0\0\u{1}+\0\0\0\u{2}\u{c}\0\u{10}2\0\0\0\u{8},\0\0\0\u{2}\u{d}\0\u{10}3\0\0\0\u{9}-\0\0\0\u{2}\u{e}\0\u{10}4\0\0\0\u{c}.\0\0\0\u{2}\u{f}\0\u{10}5\0\u{1}\0\u{e}/\0\0\0\u{2}\u{10}\0\u{10}6\0\u{2}\0\u{a}1\0\0\0\u{2}\u{11}\0\u{10}7\0\u{3}\0\u{b}=\0\0\0\0H\0\0[\u{7f}\0\0\u{5}>\0\0\0\0\u{18}\u{1}\0[\u{7f}\0\0\u{3}?\0\0\0\0L\0\0[\u{7f}\0\0\u{d}@\0\0\0\0 \u{1}\0[\u{7f}\0\0\u{4}A\0\0\0\0P\0\0[\u{7f}\0\0\u{11}B\0\0\0\0(\u{1}\0[\u{7f}\0\0\u{12}C\0\0\0\0T\0\0[\u{7f}\0\0\u{7}D\0\0\0\00\u{1}\0[\u{7f}\0\0\u{6}E\0\0\0\0X\0\0[\u{7f}\0\0\u{f}F\0\0\0\08\u{1}\0[\u{7f}\0\0\u{10}G\0\0\0\0\\\0\0[\u{7f}\0\0\u{2}H\0\0\0\0@\u{1}\0[\u{7f}\0\0\u{1}I\0\0\0\0)\0\0[\u{7f}\0\0\u{8}J\0\0\0\0\u{1}\0@[\u{7f}\0\0\u{9}K\0\0\0\0\u{1}\0P[\u{7f}\0\0\u{c}L\0\0\0\0`\0\0[\u{7f}\u{1}\0\u{e}M\0\0\0\0\u{2}\00[\u{7f}B\u{1}\u{a}O\0\0\0\0\u{3}\00[\u{7f}\u{3}\0\u{b}Q\0\0\0\u{a}\u{12}\0\u{10}8\0\0\0\u{5}R\0\0\0\u{a}\u{13}\0\u{10}9\0\0\0\u{3}S\0\0\0\u{a}\u{14}\0\u{10}:\0\0\0\u{d}T\0\0\0\u{a}\u{15}\0\u{10};\0\0\0\u{4}U\0\0\0\u{a}\u{16}\0\u{10}<\0\0\0\u{11}V\0\0\0\u{a}\u{17}\0\u{10}=\0\0\0\u{12}W\0\0\0\u{a}\u{18}\0\u{10}>\0\0\0\u{7}X\0\0\0\u{a}\u{19}\0\u{10}?\0\0\0\u{6}Y\0\0\0\u{a}\u{1a}\0\u{10}@\0\0\0\u{f}Z\0\0\0\u{a}\u{1b}\0\u{10}A\0\0\0\u{10}[\0\0\0\u{a}\u{1c}\0\u{10}B\0\0\0\u{2}\\\0\0\0\u{a}\u{1d}\0\u{10}C\0\0\0\u{1}]\0\0\0\u{a}\u{1e}\0\u{10}D\0\0\0\u{8}^\0\0\0\u{a}\u{1f}\0\u{10}E\0\u{1}\0\u{e}d\0\0\0\u{4}\0\0 F\0\u{6}\0\u{b}e\0\0\0\u{4}\u{1}\0 G\0\u{7}\0\u{b}f\0\0\0\u{4}\u{2}\0 H\0\u{8}\0\u{b}g\0\0\0\u{4}\u{3}\0 I\0\u{9}\0\u{b}h\0\0\0\u{4}\u{4}\0 J\0\u{a}\0\u{b}i\0\0\0\u{4}\u{5}\0 K\0\u{b}\0\u{b}j\0\0\0\u{4}\u{6}\0 L\0\u{c}\0\u{b}k\0\0\0\u{4}\u{7}\0 M\0\u{d}\0\u{b}l\0\0\0\u{4}\u{8}\0 N\0\u{e}\0\u{b}m\0\0\0\u{4}\u{9}\0 O\0\u{f}\0\u{b}n\0\0\0\u{4}\u{a}\0 P\0\u{10}\0\u{b}o\0\0\0\u{4}\u{b}\0 Q\0\u{11}\0\u{b}p\0\0\0\u{4}\u{c}\0 R\0\u{12}\0\u{b}q\0\0\0\u{4}\u{d}\0 S\0\u{13}\0\u{b}r\0\0\0\u{4}\u{e}\0 T\0\u{14}\0\u{b}s\0\0\0\u{4}\u{f}\0 U\0\u{15}\0\u{b}t\0\0\0\u{4}\u{10}\0 V\0\u{16}\0\u{b}u\0\0\0\u{4}\u{11}\0 W\0\u{17}\0\u{b}v\0\0\0\u{4}\u{12}\0 X\0\u{18}\0\u{b}w\0\0\0\u{4}\u{13}\0 Y\0\u{19}\0\u{b}x\0\0\0\u{4}\u{14}\0 Z\0\u{1a}\0\u{b}y\0\0\0\u{4}\u{15}\0 [\0\u{1b}\0\u{b}z\0\0\0\u{4}\u{16}\0 \\\0\u{1c}\0\u{b}{\0\0\0\u{4}\u{17}\0 ]\0\u{1d}\0\u{b}|\0\0\0\u{4}\u{18}\0 ^\0\u{1e}\0\u{b}}\0\0\0\u{4}\u{19}\0 _\0\u{1f}\0\u{b}~\0\0\0\u{4}\u{1a}\0 `\0 \0\u{b}\u{7f}\0\0\0\u{4}\u{1b}\0 a\0!\0\u{b}\0\u{1}\0\0\u{4}\u{1c}\0 b\0\"\0\u{b}\u{1}\u{1}\0\0\u{4}\u{1d}\0 c\0#\0\u{b}\u{2}\u{1}\0\0\u{4}\u{1e}\0 d\0$\0\u{b}\u{3}\u{1}\0\0\u{4}\u{1f}\0 e\0%\0\u{b}\u{4}\u{1}\0\0\u{4} \0 f\0&\0\u{b}\u{5}\u{1}\0\0\u{4}!\0 g\0'\0\u{b}\u{6}\u{1}\0\0\u{4}\"\0 h\0(\0\u{b}\u{7}\u{1}\0\0\u{4}#\0 i\0)\0\u{b}\u{8}\u{1}\0\0\u{4}$\0 j\0*\0\u{b}\u{9}\u{1}\0\0\u{4}%\0 k\0+\0\u{b}\u{a}\u{1}\0\0\u{4}&\0 l\0,\0\u{b}\u{b}\u{1}\0\0\u{4}'\0 m\0-\0\u{b}\u{c}\u{1}\0\0\u{4}(\0 n\0.\0\u{b}\u{d}\u{1}\0\0\u{4})\0 o\0/\0\u{b}\u{e}\u{1}\0\0\u{4}*\0 p\00\0\u{b}\u{f}\u{1}\0\0\u{4}+\0 q\01\0\u{b}\u{10}\u{1}\0\0\u{4},\0 r\02\0\u{b}\u{11}\u{1}\0\0\u{4}-\0 s\03\0\u{b}\u{12}\u{1}\0\0\u{4}.\0 t\04\0\u{b}\u{13}\u{1}\0\0\u{4}/\0 u\05\0\u{b}\u{14}\u{1}\0\0\u{4}0\0 v\06\0\u{b}\u{15}\u{1}\0\0\u{4}1\0 w\07\0\u{b}\u{16}\u{1}\0\0\u{4}2\0 x\08\0\u{b}\u{17}\u{1}\0\0\u{4}3\0 y\09\0\u{b}\u{18}\u{1}\0\0\u{4}4\0 z\0:\0\u{b}\u{19}\u{1}\0\0\u{4}5\0 {\0;\0\u{b}\u{1a}\u{1}\0\0\u{4}6\0 |\0<\0\u{b}\u{1b}\u{1}\0\0\u{4}7\0 }\0=\0\u{b}\u{1c}\u{1}\0\0\u{4}8\0 ~\0>\0\u{b}\u{1d}\u{1}\0\0\u{4}9\0 \u{7f}\0?\0\u{b}\u{1e}\u{1}\0\0\u{4}:\0 \0\u{1}@\0\u{b}\u{1f}\u{1}\0\0\u{4};\0 \u{1}\u{1}A\0\u{b} \u{1}\0\0\u{4}<\0 \u{2}\u{1}B\0\u{b}!\u{1}\0\0\u{4}=\0 \u{3}\u{1}C\0\u{b}\"\u{1}\0\0\u{4}>\0 \u{4}\u{1}D\0\u{b}#\u{1}\0\0\u{4}?\0 \u{5}\u{1}E\0\u{b}$\u{1}\0\0\u{4}@\0 \u{6}\u{1}F\0\u{b}%\u{1}\0\0\u{4}A\0 \u{7}\u{1}G\0\u{b}&\u{1}\0\0\u{4}B\0 \u{8}\u{1}H\0\u{b}'\u{1}\0\0\u{4}C\0 \u{9}\u{1}I\0\u{b}(\u{1}\0\0\u{4}D\0 \u{a}\u{1}J\0\u{b})\u{1}\0\0\u{4}E\0 \u{b}\u{1}K\0\u{b}*\u{1}\0\0\u{4}F\0 \u{c}\u{1}L\0\u{b}+\u{1}\0\0\u{4}G\0 \u{d}\u{1}M\0\u{b},\u{1}\0\0\u{4}H\0 \u{e}\u{1}N\0\u{b}-\u{1}\0\0\u{4}I\0 \u{f}\u{1}O\0\u{b}.\u{1}\0\0\u{4}J\0 \u{10}\u{1}P\0\u{b}/\u{1}\0\0\u{4}K\0 \u{11}\u{1}Q\0\u{b}0\u{1}\0\0\u{4}L\0 \u{12}\u{1}R\0\u{b}1\u{1}\0\0\u{4}M\0 \u{13}\u{1}S\0\u{b}2\u{1}\0\0\u{4}N\0 \u{14}\u{1}T\0\u{b}3\u{1}\0\0\u{4}O\0 \u{15}\u{1}U\0\u{b}4\u{1}\0\0\u{4}P\0 \u{16}\u{1}V\0\u{b}5\u{1}\0\0\u{4}Q\0 \u{17}\u{1}W\0\u{b}6\u{1}\0\0\u{4}R\0 \u{18}\u{1}X\0\u{b}7\u{1}\0\0\u{4}S\0 \u{19}\u{1}Y\0\u{b}8\u{1}\0\0\u{4}T\0 \u{1a}\u{1}Z\0\u{b}9\u{1}\0\0\u{4}U\0 \u{1b}\u{1}[\0\u{b}:\u{1}\0\0\u{4}V\0 \u{1c}\u{1}\\\0\u{b};\u{1}\0\0\u{4}W\0 \u{1d}\u{1}]\0\u{b}<\u{1}\0\0\u{4}X\0 \u{1e}\u{1}^\0\u{b}=\u{1}\0\0\u{4}Y\0 \u{1f}\u{1}_\0\u{b}>\u{1}\0\0\u{4}Z\0  \u{1}`\0\u{b}?\u{1}\0\0\u{4}[\0 !\u{1}a\0\u{b}@\u{1}\0\0\u{4}\\\0 \"\u{1}b\0\u{b}A\u{1}\0\0\u{4}]\0 #\u{1}c\0\u{b}B\u{1}\0\0\u{4}^\0 $\u{1}d\0\u{b}C\u{1}\0\0\u{4}_\0 %\u{1}e\0\u{b}D\u{1}\0\0\u{4}`\0 &\u{1}f\0\u{b}E\u{1}\0\0\u{4}a\0 '\u{1}g\0\u{b}F\u{1}\0\0\u{4}b\0 (\u{1}h\0\u{b}G\u{1}\0\0\u{4}c\0 )\u{1}i\0\u{b}H\u{1}\0\0\u{4}d\0 *\u{1}j\0\u{b}I\u{1}\0\0\u{4}e\0 +\u{1}k\0\u{b}J\u{1}\0\0\u{4}f\0 ,\u{1}l\0\u{b}K\u{1}\0\0\u{4}g\0 -\u{1}m\0\u{b}L\u{1}\0\0\u{4}h\0 .\u{1}n\0\u{b}M\u{1}\0\0\u{4}i\0 /\u{1}o\0\u{b}N\u{1}\0\0\u{4}j\0 0\u{1}p\0\u{b}O\u{1}\0\0\u{4}k\0 1\u{1}q\0\u{b}P\u{1}\0\0\u{4}l\0 2\u{1}r\0\u{b}Q\u{1}\0\0\u{4}m\0 3\u{1}s\0\u{b}R\u{1}\0\0\u{4}n\0 4\u{1}t\0\u{b}S\u{1}\0\0\u{4}o\0 5\u{1}u\0\u{b}T\u{1}\0\0\u{4}p\0 6\u{1}v\0\u{b}U\u{1}\0\0\u{4}q\0 7\u{1}w\0\u{b}V\u{1}\0\0\u{4}r\0 8\u{1}x\0\u{b}W\u{1}\0\0\u{4}s\0 9\u{1}y\0\u{b}X\u{1}\0\0\u{4}t\0 :\u{1}z\0\u{b}Y\u{1}\0\0\u{4}u\0 ;\u{1}{\0\u{b}Z\u{1}\0\0\u{4}v\0 <\u{1}|\0\u{b}[\u{1}\0\0\u{4}w\0 =\u{1}}\0\u{b}\\\u{1}\0\0\u{4}x\0 >\u{1}~\0\u{b}]\u{1}\0\0\u{4}y\0 ?\u{1}\u{7f}\0\u{b}^\u{1}\0\0\u{4}z\0 @\u{1}\0\u{1}\u{b}_\u{1}\0\0\u{4}{\0 A\u{1}\u{1}\u{1}\u{b}`\u{1}\0\0\u{4}|\0 B\u{1}\u{2}\u{1}\u{b}a\u{1}\0\0\u{4}}\0 C\u{1}\u{3}\u{1}\u{b}b\u{1}\0\0\u{4}~\0 D\u{1}\u{4}\u{1}\u{b}c\u{1}\0\0\u{4}\u{7f}\0 E\u{1}\u{5}\u{1}\u{b}d\u{1}\0\0\u{4}\0\u{1} F\u{1}\u{6}\u{1}\u{b}e\u{1}\0\0\u{4}\u{1}\u{1} G\u{1}\u{7}\u{1}\u{b}f\u{1}\0\0\u{4}\u{2}\u{1} H\u{1}\u{8}\u{1}\u{b}g\u{1}\0\0\u{4}\u{3}\u{1} I\u{1}\u{9}\u{1}\u{b}h\u{1}\0\0\u{4}\u{4}\u{1} J\u{1}\u{a}\u{1}\u{b}i\u{1}\0\0\u{4}\u{5}\u{1} K\u{1}\u{b}\u{1}\u{b}j\u{1}\0\0\u{4}\u{6}\u{1} L\u{1}\u{c}\u{1}\u{b}k\u{1}\0\0\u{4}\u{7}\u{1} M\u{1}\u{d}\u{1}\u{b}l\u{1}\0\0\u{4}\u{8}\u{1} N\u{1}\u{e}\u{1}\u{b}m\u{1}\0\0\u{4}\u{9}\u{1} O\u{1}\u{f}\u{1}\u{b}n\u{1}\0\0\u{4}\u{a}\u{1} P\u{1}\u{10}\u{1}\u{b}o\u{1}\0\0\u{4}\u{b}\u{1} Q\u{1}\u{11}\u{1}\u{b}p\u{1}\0\0\u{4}\u{c}\u{1} R\u{1}\u{12}\u{1}\u{b}q\u{1}\0\0\u{4}\u{d}\u{1} S\u{1}\u{13}\u{1}\u{b}r\u{1}\0\0\u{4}\u{e}\u{1} T\u{1}\u{14}\u{1}\u{b}s\u{1}\0\0\u{4}\u{f}\u{1} U\u{1}\u{15}\u{1}\u{b}t\u{1}\0\0\u{4}\u{10}\u{1} V\u{1}\u{16}\u{1}\u{b}u\u{1}\0\0\u{4}\u{11}\u{1} W\u{1}\u{17}\u{1}\u{b}v\u{1}\0\0\u{4}\u{12}\u{1} X\u{1}\u{18}\u{1}\u{b}w\u{1}\0\0\u{4}\u{13}\u{1} Y\u{1}\u{19}\u{1}\u{b}x\u{1}\0\0\u{4}\u{14}\u{1} Z\u{1}\u{1a}\u{1}\u{b}y\u{1}\0\0\u{4}\u{15}\u{1} [\u{1}\u{1b}\u{1}\u{b}z\u{1}\0\0\u{4}\u{16}\u{1} \\\u{1}\u{1c}\u{1}\u{b}{\u{1}\0\0\u{4}\u{17}\u{1} ]\u{1}\u{1d}\u{1}\u{b}|\u{1}\0\0\u{4}\u{18}\u{1} ^\u{1}\u{1e}\u{1}\u{b}}\u{1}\0\0\u{4}\u{19}\u{1} _\u{1}\u{1f}\u{1}\u{b}~\u{1}\0\0\u{4}\u{1a}\u{1} `\u{1} \u{1}\u{b}\u{7f}\u{1}\0\0\u{4}\u{1b}\u{1} a\u{1}!\u{1}\u{b}\0\u{2}\0\0\u{4}\u{1c}\u{1} b\u{1}\"\u{1}\u{b}\u{1}\u{2}\0\0\u{4}\u{1d}\u{1} c\u{1}#\u{1}\u{b}\u{2}\u{2}\0\0\u{4}\u{1e}\u{1} d\u{1}$\u{1}\u{b}\u{3}\u{2}\0\0\u{4}\u{1f}\u{1} e\u{1}%\u{1}\u{b}\u{4}\u{2}\0\0\u{4} \u{1} f\u{1}&\u{1}\u{b}\u{5}\u{2}\0\0\u{4}!\u{1} g\u{1}'\u{1}\u{b}\u{6}\u{2}\0\0\u{4}\"\u{1} h\u{1}(\u{1}\u{b}\u{7}\u{2}\0\0\u{4}#\u{1} i\u{1})\u{1}\u{b}\u{8}\u{2}\0\0\u{4}$\u{1} j\u{1}*\u{1}\u{b}\u{9}\u{2}\0\0\u{4}%\u{1} k\u{1}+\u{1}\u{b}\u{a}\u{2}\0\0\u{4}&\u{1} l\u{1},\u{1}\u{b}\u{b}\u{2}\0\0\u{4}'\u{1} m\u{1}-\u{1}\u{b}\u{c}\u{2}\0\0\u{4}(\u{1} n\u{1}.\u{1}\u{b}\u{d}\u{2}\0\0\u{4})\u{1} o\u{1}/\u{1}\u{b}\u{e}\u{2}\0\0\u{4}*\u{1} p\u{1}0\u{1}\u{b}\u{f}\u{2}\0\0\u{4}+\u{1} q\u{1}1\u{1}\u{b}\u{10}\u{2}\0\0\u{4},\u{1} r\u{1}2\u{1}\u{b}\u{11}\u{2}\0\0\u{4}-\u{1} s\u{1}3\u{1}\u{b}\u{12}\u{2}\0\0\u{4}.\u{1} t\u{1}4\u{1}\u{b}\u{13}\u{2}\0\0\u{4}/\u{1} u\u{1}5\u{1}\u{b}\u{14}\u{2}\0\0\u{4}0\u{1} v\u{1}6\u{1}\u{b}\u{15}\u{2}\0\0\u{4}1\u{1} w\u{1}7\u{1}\u{b}\u{16}\u{2}\0\0\u{4}2\u{1} x\u{1}8\u{1}\u{b}\u{17}\u{2}\0\0\u{4}3\u{1} y\u{1}9\u{1}\u{b}\u{18}\u{2}\0\0\u{4}4\u{1} z\u{1}:\u{1}\u{b}\u{19}\u{2}\0\0\u{4}5\u{1} {\u{1};\u{1}\u{b}\u{1a}\u{2}\0\0\u{4}6\u{1} |\u{1}<\u{1}\u{b}\u{1b}\u{2}\0\0\u{4}7\u{1} }\u{1}=\u{1}\u{b}\u{1c}\u{2}\0\0\u{4}8\u{1} ~\u{1}>\u{1}\u{b}\u{1d}\u{2}\0\0\u{4}9\u{1} \u{7f}\u{1}?\u{1}\u{b}\u{1e}\u{2}\0\0\u{4}:\u{1} \0\u{2}@\u{1}\u{b}t\u{3}\0\0\0\u{4}\00\u{12}\0C\u{1}\u{b}u\u{3}\0\0\0\u{5}\00\u{13}\0D\u{1}\u{b}v\u{3}\0\0\0\u{6}\00\u{14}\0E\u{1}\u{b}w\u{3}\0\0\0\u{7}\00\u{15}\0F\u{1}\u{b}x\u{3}\0\0\0\u{8}\00\u{16}\0G\u{1}\u{b}y\u{3}\0\0\0\u{9}\00\u{17}\0H\u{1}\u{b}z\u{3}\0\0\0\u{a}\00\u{18}\0I\u{1}\u{b}{\u{3}\0\0\0\u{b}\00\u{19}\0J\u{1}\u{b}|\u{3}\0\0\0\u{c}\00\u{1a}\0K\u{1}\u{b}}\u{3}\0\0\0\u{d}\00\u{1b}\0L\u{1}\u{b}~\u{3}\0\0\0\u{e}\00\u{1c}\0M\u{1}\u{b}\u{7f}\u{3}\0\0\0\u{f}\00\u{1d}\0N\u{1}\u{b}\0\u{4}\0\0\0\u{10}\00\u{1e}\0O\u{1}\u{b}\u{1}\u{4}\0\0\0\u{11}\00\u{1f}\0P\u{1}\u{b}\u{2}\u{4}\0\0\0\u{12}\00 \0Q\u{1}\u{b}\u{3}\u{4}\0\0\0\u{13}\00!\0R\u{1}\u{b}\u{4}\u{4}\0\0\0\u{14}\00\"\0S\u{1}\u{b}\u{5}\u{4}\0\0\0\u{15}\00#\0T\u{1}\u{b}X\u{4}\0\0\0\u{16}\00$\0\u{4}\0\u{b}Y\u{4}\0\0\u{2} \0\u{10}\u{1}\u{2}\u{4}\0\u{b}Z\u{4}\0\0\0\u{17}\00%\0\u{5}\0\u{b}[\u{4}\0\0\u{2}!\0\u{10}\u{2}\u{2}\u{5}\0\u{b} \0swift_proto_testing.fuzz.Message"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0H\u{1} \u{15}\u{2}\0\0\0\0&\0\0\u{12}\0\0\"\0\0;\u{1}\0\u{18}\0\0\u{2}\0\0\u{2}\0\0\u{1}\0\0\0\0,\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0h\0\0\u{1}\0\0\0\u{3}\u{3}\0\0\0\00\0\0\u{2}\0\0\0\u{d}\u{4}\0\0\0\0p\0\0\u{3}\0\0\0\u{4}\u{5}\0\0\0\04\0\0\u{4}\0\0\0\u{11}\u{6}\0\0\0\0x\0\0\u{5}\0\0\0\u{12}\u{7}\0\0\0\08\0\0\u{6}\0\0\0\u{7}\u{8}\0\0\0\0\0\u{1}\0\u{7}\0\0\0\u{6}\u{9}\0\0\0\0<\0\0\u{8}\0\0\0\u{f}\u{a}\0\0\0\0\u{8}\u{1}\0\u{9}\0\0\0\u{10}\u{b}\0\0\0\0@\0\0\u{a}\0\0\0\u{2}\u{c}\0\0\0\0\u{10}\u{1}\0\u{b}\0\0\0\u{1}\u{d}\0\0\0\0(\0\0\u{c}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{d}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{e}\0\0\0\u{c}\u{10}\0\0\0\0D\0\0\u{f}\0\u{1}\0\u{e}\u{11}\0\0\0\0\0\00\u{10}\0A\u{1}\u{a}\u{13}\0\0\0\0\u{1}\00\u{11}\0\u{3}\0\u{b}\u{1f}\0\0\0\u{8}\0\0\u{10}&\0\0\0\u{5} \0\0\0\u{8}\u{1}\0\u{10}'\0\0\0\u{3}!\0\0\0\u{8}\u{2}\0\u{10}(\0\0\0\u{d}\"\0\0\0\u{8}\u{3}\0\u{10})\0\0\0\u{4}#\0\0\0\u{8}\u{4}\0\u{10}*\0\0\0\u{11}$\0\0\0\u{8}\u{5}\0\u{10}+\0\0\0\u{12}%\0\0\0\u{8}\u{6}\0\u{10},\0\0\0\u{7}&\0\0\0\u{8}\u{7}\0\u{10}-\0\0\0\u{6}'\0\0\0\u{8}\u{8}\0\u{10}.\0\0\0\u{f}(\0\0\0\u{8}\u{9}\0\u{10}/\0\0\0\u{10})\0\0\0\u{8}\u{a}\0\u{10}0\0\0\0\u{2}*\0\0\0\u{8}\u{b}\0\u{10}1\0\0\0\u{1}+\0\0\0\u{8}\u{c}\0\u{10}2\0\0\0\u{8},\0\0\0\u{8}\u{d}\0\u{10}3\0\0\0\u{9}-\0\0\0\u{8}\u{e}\0\u{10}4\0\0\0\u{c}.\0\0\0\u{8}\u{f}\0\u{10}5\0\u{1}\0\u{e}/\0\0\0\u{8}\u{10}\0\u{10}6\0\u{2}\0\u{a}1\0\0\0\u{8}\u{11}\0\u{10}7\0\u{3}\0\u{b}=\0\0\0\0H\0\0[\u{7f}\0\0\u{5}>\0\0\0\0\u{18}\u{1}\0[\u{7f}\0\0\u{3}?\0\0\0\0L\0\0[\u{7f}\0\0\u{d}@\0\0\0\0 \u{1}\0[\u{7f}\0\0\u{4}A\0\0\0\0P\0\0[\u{7f}\0\0\u{11}B\0\0\0\0(\u{1}\0[\u{7f}\0\0\u{12}C\0\0\0\0T\0\0[\u{7f}\0\0\u{7}D\0\0\0\00\u{1}\0[\u{7f}\0\0\u{6}E\0\0\0\0X\0\0[\u{7f}\0\0\u{f}F\0\0\0\08\u{1}\0[\u{7f}\0\0\u{10}G\0\0\0\0\\\0\0[\u{7f}\0\0\u{2}H\0\0\0\0@\u{1}\0[\u{7f}\0\0\u{1}I\0\0\0\0)\0\0[\u{7f}\0\0\u{8}J\0\0\0\0\u{1}\0@[\u{7f}\0\0\u{9}K\0\0\0\0\u{1}\0P[\u{7f}\0\0\u{c}L\0\0\0\0`\0\0[\u{7f}\u{1}\0\u{e}M\0\0\0\0\u{2}\00[\u{7f}B\u{1}\u{a}O\0\0\0\0\u{3}\00[\u{7f}\u{3}\0\u{b}Q\0\0\0(\u{12}\0\u{10}8\0\0\0\u{5}R\0\0\0(\u{13}\0\u{10}9\0\0\0\u{3}S\0\0\0(\u{14}\0\u{10}:\0\0\0\u{d}T\0\0\0(\u{15}\0\u{10};\0\0\0\u{4}U\0\0\0(\u{16}\0\u{10}<\0\0\0\u{11}V\0\0\0(\u{17}\0\u{10}=\0\0\0\u{12}W\0\0\0(\u{18}\0\u{10}>\0\0\0\u{7}X\0\0\0(\u{19}\0\u{10}?\0\0\0\u{6}Y\0\0\0(\u{1a}\0\u{10}@\0\0\0\u{f}Z\0\0\0(\u{1b}\0\u{10}A\0\0\0\u{10}[\0\0\0(\u{1c}\0\u{10}B\0\0\0\u{2}\\\0\0\0(\u{1d}\0\u{10}C\0\0\0\u{1}]\0\0\0(\u{1e}\0\u{10}D\0\0\0\u{8}^\0\0\0(\u{1f}\0\u{10}E\0\u{1}\0\u{e}d\0\0\0\u{10}\0\0 F\0\u{6}\0\u{b}e\0\0\0\u{10}\u{1}\0 G\0\u{7}\0\u{b}f\0\0\0\u{10}\u{2}\0 H\0\u{8}\0\u{b}g\0\0\0\u{10}\u{3}\0 I\0\u{9}\0\u{b}h\0\0\0\u{10}\u{4}\0 J\0\u{a}\0\u{b}i\0\0\0\u{10}\u{5}\0 K\0\u{b}\0\u{b}j\0\0\0\u{10}\u{6}\0 L\0\u{c}\0\u{b}k\0\0\0\u{10}\u{7}\0 M\0\u{d}\0\u{b}l\0\0\0\u{10}\u{8}\0 N\0\u{e}\0\u{b}m\0\0\0\u{10}\u{9}\0 O\0\u{f}\0\u{b}n\0\0\0\u{10}\u{a}\0 P\0\u{10}\0\u{b}o\0\0\0\u{10}\u{b}\0 Q\0\u{11}\0\u{b}p\0\0\0\u{10}\u{c}\0 R\0\u{12}\0\u{b}q\0\0\0\u{10}\u{d}\0 S\0\u{13}\0\u{b}r\0\0\0\u{10}\u{e}\0 T\0\u{14}\0\u{b}s\0\0\0\u{10}\u{f}\0 U\0\u{15}\0\u{b}t\0\0\0\u{10}\u{10}\0 V\0\u{16}\0\u{b}u\0\0\0\u{10}\u{11}\0 W\0\u{17}\0\u{b}v\0\0\0\u{10}\u{12}\0 X\0\u{18}\0\u{b}w\0\0\0\u{10}\u{13}\0 Y\0\u{19}\0\u{b}x\0\0\0\u{10}\u{14}\0 Z\0\u{1a}\0\u{b}y\0\0\0\u{10}\u{15}\0 [\0\u{1b}\0\u{b}z\0\0\0\u{10}\u{16}\0 \\\0\u{1c}\0\u{b}{\0\0\0\u{10}\u{17}\0 ]\0\u{1d}\0\u{b}|\0\0\0\u{10}\u{18}\0 ^\0\u{1e}\0\u{b}}\0\0\0\u{10}\u{19}\0 _\0\u{1f}\0\u{b}~\0\0\0\u{10}\u{1a}\0 `\0 \0\u{b}\u{7f}\0\0\0\u{10}\u{1b}\0 a\0!\0\u{b}\0\u{1}\0\0\u{10}\u{1c}\0 b\0\"\0\u{b}\u{1}\u{1}\0\0\u{10}\u{1d}\0 c\0#\0\u{b}\u{2}\u{1}\0\0\u{10}\u{1e}\0 d\0$\0\u{b}\u{3}\u{1}\0\0\u{10}\u{1f}\0 e\0%\0\u{b}\u{4}\u{1}\0\0\u{10} \0 f\0&\0\u{b}\u{5}\u{1}\0\0\u{10}!\0 g\0'\0\u{b}\u{6}\u{1}\0\0\u{10}\"\0 h\0(\0\u{b}\u{7}\u{1}\0\0\u{10}#\0 i\0)\0\u{b}\u{8}\u{1}\0\0\u{10}$\0 j\0*\0\u{b}\u{9}\u{1}\0\0\u{10}%\0 k\0+\0\u{b}\u{a}\u{1}\0\0\u{10}&\0 l\0,\0\u{b}\u{b}\u{1}\0\0\u{10}'\0 m\0-\0\u{b}\u{c}\u{1}\0\0\u{10}(\0 n\0.\0\u{b}\u{d}\u{1}\0\0\u{10})\0 o\0/\0\u{b}\u{e}\u{1}\0\0\u{10}*\0 p\00\0\u{b}\u{f}\u{1}\0\0\u{10}+\0 q\01\0\u{b}\u{10}\u{1}\0\0\u{10},\0 r\02\0\u{b}\u{11}\u{1}\0\0\u{10}-\0 s\03\0\u{b}\u{12}\u{1}\0\0\u{10}.\0 t\04\0\u{b}\u{13}\u{1}\0\0\u{10}/\0 u\05\0\u{b}\u{14}\u{1}\0\0\u{10}0\0 v\06\0\u{b}\u{15}\u{1}\0\0\u{10}1\0 w\07\0\u{b}\u{16}\u{1}\0\0\u{10}2\0 x\08\0\u{b}\u{17}\u{1}\0\0\u{10}3\0 y\09\0\u{b}\u{18}\u{1}\0\0\u{10}4\0 z\0:\0\u{b}\u{19}\u{1}\0\0\u{10}5\0 {\0;\0\u{b}\u{1a}\u{1}\0\0\u{10}6\0 |\0<\0\u{b}\u{1b}\u{1}\0\0\u{10}7\0 }\0=\0\u{b}\u{1c}\u{1}\0\0\u{10}8\0 ~\0>\0\u{b}\u{1d}\u{1}\0\0\u{10}9\0 \u{7f}\0?\0\u{b}\u{1e}\u{1}\0\0\u{10}:\0 \0\u{1}@\0\u{b}\u{1f}\u{1}\0\0\u{10};\0 \u{1}\u{1}A\0\u{b} \u{1}\0\0\u{10}<\0 \u{2}\u{1}B\0\u{b}!\u{1}\0\0\u{10}=\0 \u{3}\u{1}C\0\u{b}\"\u{1}\0\0\u{10}>\0 \u{4}\u{1}D\0\u{b}#\u{1}\0\0\u{10}?\0 \u{5}\u{1}E\0\u{b}$\u{1}\0\0\u{10}@\0 \u{6}\u{1}F\0\u{b}%\u{1}\0\0\u{10}A\0 \u{7}\u{1}G\0\u{b}&\u{1}\0\0\u{10}B\0 \u{8}\u{1}H\0\u{b}'\u{1}\0\0\u{10}C\0 \u{9}\u{1}I\0\u{b}(\u{1}\0\0\u{10}D\0 \u{a}\u{1}J\0\u{b})\u{1}\0\0\u{10}E\0 \u{b}\u{1}K\0\u{b}*\u{1}\0\0\u{10}F\0 \u{c}\u{1}L\0\u{b}+\u{1}\0\0\u{10}G\0 \u{d}\u{1}M\0\u{b},\u{1}\0\0\u{10}H\0 \u{e}\u{1}N\0\u{b}-\u{1}\0\0\u{10}I\0 \u{f}\u{1}O\0\u{b}.\u{1}\0\0\u{10}J\0 \u{10}\u{1}P\0\u{b}/\u{1}\0\0\u{10}K\0 \u{11}\u{1}Q\0\u{b}0\u{1}\0\0\u{10}L\0 \u{12}\u{1}R\0\u{b}1\u{1}\0\0\u{10}M\0 \u{13}\u{1}S\0\u{b}2\u{1}\0\0\u{10}N\0 \u{14}\u{1}T\0\u{b}3\u{1}\0\0\u{10}O\0 \u{15}\u{1}U\0\u{b}4\u{1}\0\0\u{10}P\0 \u{16}\u{1}V\0\u{b}5\u{1}\0\0\u{10}Q\0 \u{17}\u{1}W\0\u{b}6\u{1}\0\0\u{10}R\0 \u{18}\u{1}X\0\u{b}7\u{1}\0\0\u{10}S\0 \u{19}\u{1}Y\0\u{b}8\u{1}\0\0\u{10}T\0 \u{1a}\u{1}Z\0\u{b}9\u{1}\0\0\u{10}U\0 \u{1b}\u{1}[\0\u{b}:\u{1}\0\0\u{10}V\0 \u{1c}\u{1}\\\0\u{b};\u{1}\0\0\u{10}W\0 \u{1d}\u{1}]\0\u{b}<\u{1}\0\0\u{10}X\0 \u{1e}\u{1}^\0\u{b}=\u{1}\0\0\u{10}Y\0 \u{1f}\u{1}_\0\u{b}>\u{1}\0\0\u{10}Z\0  \u{1}`\0\u{b}?\u{1}\0\0\u{10}[\0 !\u{1}a\0\u{b}@\u{1}\0\0\u{10}\\\0 \"\u{1}b\0\u{b}A\u{1}\0\0\u{10}]\0 #\u{1}c\0\u{b}B\u{1}\0\0\u{10}^\0 $\u{1}d\0\u{b}C\u{1}\0\0\u{10}_\0 %\u{1}e\0\u{b}D\u{1}\0\0\u{10}`\0 &\u{1}f\0\u{b}E\u{1}\0\0\u{10}a\0 '\u{1}g\0\u{b}F\u{1}\0\0\u{10}b\0 (\u{1}h\0\u{b}G\u{1}\0\0\u{10}c\0 )\u{1}i\0\u{b}H\u{1}\0\0\u{10}d\0 *\u{1}j\0\u{b}I\u{1}\0\0\u{10}e\0 +\u{1}k\0\u{b}J\u{1}\0\0\u{10}f\0 ,\u{1}l\0\u{b}K\u{1}\0\0\u{10}g\0 -\u{1}m\0\u{b}L\u{1}\0\0\u{10}h\0 .\u{1}n\0\u{b}M\u{1}\0\0\u{10}i\0 /\u{1}o\0\u{b}N\u{1}\0\0\u{10}j\0 0\u{1}p\0\u{b}O\u{1}\0\0\u{10}k\0 1\u{1}q\0\u{b}P\u{1}\0\0\u{10}l\0 2\u{1}r\0\u{b}Q\u{1}\0\0\u{10}m\0 3\u{1}s\0\u{b}R\u{1}\0\0\u{10}n\0 4\u{1}t\0\u{b}S\u{1}\0\0\u{10}o\0 5\u{1}u\0\u{b}T\u{1}\0\0\u{10}p\0 6\u{1}v\0\u{b}U\u{1}\0\0\u{10}q\0 7\u{1}w\0\u{b}V\u{1}\0\0\u{10}r\0 8\u{1}x\0\u{b}W\u{1}\0\0\u{10}s\0 9\u{1}y\0\u{b}X\u{1}\0\0\u{10}t\0 :\u{1}z\0\u{b}Y\u{1}\0\0\u{10}u\0 ;\u{1}{\0\u{b}Z\u{1}\0\0\u{10}v\0 <\u{1}|\0\u{b}[\u{1}\0\0\u{10}w\0 =\u{1}}\0\u{b}\\\u{1}\0\0\u{10}x\0 >\u{1}~\0\u{b}]\u{1}\0\0\u{10}y\0 ?\u{1}\u{7f}\0\u{b}^\u{1}\0\0\u{10}z\0 @\u{1}\0\u{1}\u{b}_\u{1}\0\0\u{10}{\0 A\u{1}\u{1}\u{1}\u{b}`\u{1}\0\0\u{10}|\0 B\u{1}\u{2}\u{1}\u{b}a\u{1}\0\0\u{10}}\0 C\u{1}\u{3}\u{1}\u{b}b\u{1}\0\0\u{10}~\0 D\u{1}\u{4}\u{1}\u{b}c\u{1}\0\0\u{10}\u{7f}\0 E\u{1}\u{5}\u{1}\u{b}d\u{1}\0\0\u{10}\0\u{1} F\u{1}\u{6}\u{1}\u{b}e\u{1}\0\0\u{10}\u{1}\u{1} G\u{1}\u{7}\u{1}\u{b}f\u{1}\0\0\u{10}\u{2}\u{1} H\u{1}\u{8}\u{1}\u{b}g\u{1}\0\0\u{10}\u{3}\u{1} I\u{1}\u{9}\u{1}\u{b}h\u{1}\0\0\u{10}\u{4}\u{1} J\u{1}\u{a}\u{1}\u{b}i\u{1}\0\0\u{10}\u{5}\u{1} K\u{1}\u{b}\u{1}\u{b}j\u{1}\0\0\u{10}\u{6}\u{1} L\u{1}\u{c}\u{1}\u{b}k\u{1}\0\0\u{10}\u{7}\u{1} M\u{1}\u{d}\u{1}\u{b}l\u{1}\0\0\u{10}\u{8}\u{1} N\u{1}\u{e}\u{1}\u{b}m\u{1}\0\0\u{10}\u{9}\u{1} O\u{1}\u{f}\u{1}\u{b}n\u{1}\0\0\u{10}\u{a}\u{1} P\u{1}\u{10}\u{1}\u{b}o\u{1}\0\0\u{10}\u{b}\u{1} Q\u{1}\u{11}\u{1}\u{b}p\u{1}\0\0\u{10}\u{c}\u{1} R\u{1}\u{12}\u{1}\u{b}q\u{1}\0\0\u{10}\u{d}\u{1} S\u{1}\u{13}\u{1}\u{b}r\u{1}\0\0\u{10}\u{e}\u{1} T\u{1}\u{14}\u{1}\u{b}s\u{1}\0\0\u{10}\u{f}\u{1} U\u{1}\u{15}\u{1}\u{b}t\u{1}\0\0\u{10}\u{10}\u{1} V\u{1}\u{16}\u{1}\u{b}u\u{1}\0\0\u{10}\u{11}\u{1} W\u{1}\u{17}\u{1}\u{b}v\u{1}\0\0\u{10}\u{12}\u{1} X\u{1}\u{18}\u{1}\u{b}w\u{1}\0\0\u{10}\u{13}\u{1} Y\u{1}\u{19}\u{1}\u{b}x\u{1}\0\0\u{10}\u{14}\u{1} Z\u{1}\u{1a}\u{1}\u{b}y\u{1}\0\0\u{10}\u{15}\u{1} [\u{1}\u{1b}\u{1}\u{b}z\u{1}\0\0\u{10}\u{16}\u{1} \\\u{1}\u{1c}\u{1}\u{b}{\u{1}\0\0\u{10}\u{17}\u{1} ]\u{1}\u{1d}\u{1}\u{b}|\u{1}\0\0\u{10}\u{18}\u{1} ^\u{1}\u{1e}\u{1}\u{b}}\u{1}\0\0\u{10}\u{19}\u{1} _\u{1}\u{1f}\u{1}\u{b}~\u{1}\0\0\u{10}\u{1a}\u{1} `\u{1} \u{1}\u{b}\u{7f}\u{1}\0\0\u{10}\u{1b}\u{1} a\u{1}!\u{1}\u{b}\0\u{2}\0\0\u{10}\u{1c}\u{1} b\u{1}\"\u{1}\u{b}\u{1}\u{2}\0\0\u{10}\u{1d}\u{1} c\u{1}#\u{1}\u{b}\u{2}\u{2}\0\0\u{10}\u{1e}\u{1} d\u{1}$\u{1}\u{b}\u{3}\u{2}\0\0\u{10}\u{1f}\u{1} e\u{1}%\u{1}\u{b}\u{4}\u{2}\0\0\u{10} \u{1} f\u{1}&\u{1}\u{b}\u{5}\u{2}\0\0\u{10}!\u{1} g\u{1}'\u{1}\u{b}\u{6}\u{2}\0\0\u{10}\"\u{1} h\u{1}(\u{1}\u{b}\u{7}\u{2}\0\0\u{10}#\u{1} i\u{1})\u{1}\u{b}\u{8}\u{2}\0\0\u{10}$\u{1} j\u{1}*\u{1}\u{b}\u{9}\u{2}\0\0\u{10}%\u{1} k\u{1}+\u{1}\u{b}\u{a}\u{2}\0\0\u{10}&\u{1} l\u{1},\u{1}\u{b}\u{b}\u{2}\0\0\u{10}'\u{1} m\u{1}-\u{1}\u{b}\u{c}\u{2}\0\0\u{10}(\u{1} n\u{1}.\u{1}\u{b}\u{d}\u{2}\0\0\u{10})\u{1} o\u{1}/\u{1}\u{b}\u{e}\u{2}\0\0\u{10}*\u{1} p\u{1}0\u{1}\u{b}\u{f}\u{2}\0\0\u{10}+\u{1} q\u{1}1\u{1}\u{b}\u{10}\u{2}\0\0\u{10},\u{1} r\u{1}2\u{1}\u{b}\u{11}\u{2}\0\0\u{10}-\u{1} s\u{1}3\u{1}\u{b}\u{12}\u{2}\0\0\u{10}.\u{1} t\u{1}4\u{1}\u{b}\u{13}\u{2}\0\0\u{10}/\u{1} u\u{1}5\u{1}\u{b}\u{14}\u{2}\0\0\u{10}0\u{1} v\u{1}6\u{1}\u{b}\u{15}\u{2}\0\0\u{10}1\u{1} w\u{1}7\u{1}\u{b}\u{16}\u{2}\0\0\u{10}2\u{1} x\u{1}8\u{1}\u{b}\u{17}\u{2}\0\0\u{10}3\u{1} y\u{1}9\u{1}\u{b}\u{18}\u{2}\0\0\u{10}4\u{1} z\u{1}:\u{1}\u{b}\u{19}\u{2}\0\0\u{10}5\u{1} {\u{1};\u{1}\u{b}\u{1a}\u{2}\0\0\u{10}6\u{1} |\u{1}<\u{1}\u{b}\u{1b}\u{2}\0\0\u{10}7\u{1} }\u{1}=\u{1}\u{b}\u{1c}\u{2}\0\0\u{10}8\u{1} ~\u{1}>\u{1}\u{b}\u{1d}\u{2}\0\0\u{10}9\u{1} \u{7f}\u{1}?\u{1}\u{b}\u{1e}\u{2}\0\0\u{10}:\u{1} \0\u{2}@\u{1}\u{b}t\u{3}\0\0\0\u{4}\00\u{12}\0C\u{1}\u{b}u\u{3}\0\0\0\u{5}\00\u{13}\0D\u{1}\u{b}v\u{3}\0\0\0\u{6}\00\u{14}\0E\u{1}\u{b}w\u{3}\0\0\0\u{7}\00\u{15}\0F\u{1}\u{b}x\u{3}\0\0\0\u{8}\00\u{16}\0G\u{1}\u{b}y\u{3}\0\0\0\u{9}\00\u{17}\0H\u{1}\u{b}z\u{3}\0\0\0\u{a}\00\u{18}\0I\u{1}\u{b}{\u{3}\0\0\0\u{b}\00\u{19}\0J\u{1}\u{b}|\u{3}\0\0\0\u{c}\00\u{1a}\0K\u{1}\u{b}}\u{3}\0\0\0\u{d}\00\u{1b}\0L\u{1}\u{b}~\u{3}\0\0\0\u{e}\00\u{1c}\0M\u{1}\u{b}\u{7f}\u{3}\0\0\0\u{f}\00\u{1d}\0N\u{1}\u{b}\0\u{4}\0\0\0\u{10}\00\u{1e}\0O\u{1}\u{b}\u{1}\u{4}\0\0\0\u{11}\00\u{1f}\0P\u{1}\u{b}\u{2}\u{4}\0\0\0\u{12}\00 \0Q\u{1}\u{b}\u{3}\u{4}\0\0\0\u{13}\00!\0R\u{1}\u{b}\u{4}\u{4}\0\0\0\u{14}\00\"\0S\u{1}\u{b}\u{5}\u{4}\0\0\0\u{15}\00#\0T\u{1}\u{b}X\u{4}\0\0\0\u{16}\00$\0\u{4}\0\u{b}Y\u{4}\0\0\u{8} \0\u{10}\u{1}\u{2}\u{4}\0\u{b}Z\u{4}\0\0\0\u{17}\00%\0\u{5}\0\u{b}[\u{4}\0\0\u{8}!\0\u{10}\u{2}\u{2}\u{5}\0\u{b} \0swift_proto_testing.fuzz.Message"
   private static let _protobuf_reflectionData: Swift.StaticString = "@|\0\0\u{10}\u{7f}\u{3}Mh*\u{b}E`\u{f}=e%\u{15}LJs8C\u{11}`du\u{b}Ulg\u{14} nVbS\u{f}\u{6}d\r0?hu_\u{19}%\u{6}pJf>L\u{4}BRV\u{1}u1\u{15}?+f\u{12}?-KMHz+A\u{5}$RS\u{10}\t6\n\0\u{14}AG\u{15}\u{12}@ T_zjB\u{b}%'~oID'&[L}V,!?un6=H\u{14}ly#N\u{1a}\u{4}\u{10}`58L\tuEG'NT|tL?\u{6},B(^Wz\u{14}bQR!tPuB )f\u{3}\0C\u{1c};f\u{7f}\u{12}yj]\u{1a}\tz\u{10}oy4\u{19}J\u{7}\u{8}U\u{5}`\u{7}0n9\u{7}M4x\u{13}^Ry\u{7f}\u{14}\u{7}t-c\u{17}\u{7f}%Dz&1\u{1a}\u{2}'u/5\u{7}pxx9D\u{1b}`q$~pgltN\u{4}\u{16}7T[C1X\u{15}\u{5}\u{4}\"\u{5}\rwD(rqFsKCR>3{Qg\u{e}\u{1a}\u{b}\u{5}*9\n\u{4}kgBEJ\tb4t\"@=k\u{1b}\u{1}<k*j0}+?-0A\u{c}3Cdza\u{8}z\u{1a}&M&\u{18}\u{1a};0\u{7f}]L \u{1f}].k9A\u{10}*,3\u{7f}~<\u{19}\u{2}$X\0\u{11}\u{1}\u{19}1h\u{2}mXo \u{e}cH\u{11}\u{15}2 hrz\u{16}!jAV\\p\u{1d}0\u{c}YJ\u{15}&\u{12}\u{6}\u{7f}s\r`\u{15}'S\u{1c}aVa\\v\u{2}0P,hE6\u{1f}\u{1d}-4y#\n7v\u{6}Hb4%o\u{13}r\u{1c}\0V;D\u{f}))95;Y\u{8}bf\u{7}\u{17}qW7\u{10}hq\n\u{c}\u{e}P;+;jv\u{1f}\nQq\u{5}90%v3mZ\u{e}Za[\u{1}q\u{13}\u{b}ufJ!\u{1d}`dg\u{12}pe^,\rA\u{4}O3|oLl\u{1c},Na\u{7}DU\tH_L\u{14}\u{14}\0\u{7f}fxBN\u{14}5)e\u{b}hx\u{16}65\"\r#5S)\r$\u{8}\u{6}\u{7}\reu`\u{1d}f}F\r\u{e}\u{e}\u{13}\u{13}3\u{7}!C\u{17}\tt3Ek^I\\g93YP>i\u{13}/v#7Ee5l8xv\\\u{1}Xjw$&p\u{16}E\u{c}MnD*t%\u{1a}\u{2}lrmlD]}\u{4}>WwK@z\u{19}s1'hjo;\r\u{4}]\u{1b}RE\u{1}8[\u{e}\u{1b}a1FE\u{f}f$\u{1c}*Z;^r\u{b}SB\u{19}dW\u{19}\u{2}|!\u{4}R\u{14}3}#&>\u{17}B[@u\u{1f}\u{6}p\u{8}p@k:\u{1a}L]Ne1\u{8}{\u{c}\u{17}T\u{13}CFKgSd]\u{1f}i_Y\u{1a}vKvXS:V.%-\\Dyv\u{1}-Ld2\u{11}M1:HE-'o\u{7f}a\u{1}KEKqGFKn\u{11}5\t4\u{2}u6l\u{8}Iq\u{10}!=zx\u{1d}R:]V\u{1a}NfbQ\u{11}btDKT\u{19}El\nazoyd\u{b}\u{10}@X\u{15}u0b\"TkkC\u{1d}\u{18}DN\\\u{1c}v7U\r[r2s/\u{17}q,%\u{19}a>w/[G(;\u{2}x\rZ_ 7tp\u{5}-V.\u{1};E[/\u{4}Q\\\u{15}bC\\5\u{1a}RX\u{5}\0{%&/?b\r'\u{e}\u{1e}\u{6},;\u{f}% \u{7f}Ngm]\u{15}KA968&/\u{1a}\u{18}j!*50i@7,\u{5}B,f\u{c}-/\u{b}`\0\u{f}EQb+\u{b}f}2#nM;r+\"\u{17}hfD\u{18})p\u{5}4`&\u{14}\"\u{8}#~eozF$\u{1a}\u{4}\u{1a}\u{e}InQ\"B\u{1e}CWqg\u{e}d4?\u{7}f\u{14}NnZcm;'()\u{1b}l\u{1f}2[\u{2}QI:\u{8}\u{b}z2A\u{19}Cb-3lk+=KSa\0\u{1e}]\u{10}sjIT\u{13}g\\\\?`d\u{15}cl1C\u{6}W@^^LU\u{3}Hv m1u\u{1c}Gd0!DAQz\u{1a}\u{5}\u{7f}4\"!msd\u{4}\u{c}<S$\u{1b}\u{8}cp\u{12}DWS)+X@\u{17}Tr\"\u{1a}j\u{10}O^ty,;ZP>F=\u{15}6Ls(^\u{5}x\u{b}\u{5}f\\Eq,52e~Xl_4\u{11}\u{1b}e@\u{8}\u{17}\u{16}\u{6} &zm&\u{13}/u\u{5}\u{7f}R\u{16}zm.\u{13} 4\"v\u{8}5.5\\J\u{5}laF'\u{8}\u{1a}UHcu:6`4S|,\u{1f}\u{1a}cr|{.\u{14}\u{2}W\u{19}t;'Ql~K\nLv\u{17}phK\u{16}#zyik}\tIpKj{4C\0:\0D&LJ6Y\u{1e}$\u{13}\u{c}\u{3}!\u{6}5\0m\u{1b}k )s=gR_Z\u{5}Wf\u{e}SE)1KP1\u{e}|\u{c}\u{11}\u{15}i\u{f}kCbv_\u{1b}\n7/4\r\0Ch`Ij?\u{1c}kf&t:P\u{f}\u{1}{\u{14}\u{f}\u{10}^v?=/\u{7}iC1JTt\u{6}\0o\u{16}}\t\u{1c}i\u{c}\u{16}Wh\u{1f}\n\u{5}\u{1e}HUW<Mv\u{17}3T\u{b}\u{6}@\n7/.\u{19}*\u{18}_Z#9=..2QA>'\u{1}ds01b<Ehh\u{4}FC*\u{8}AN0<7T\u{1b}\u{16}(\u{1c}4\u{1b}#lTQ\"gtCJF\u{6}>\u{1c}\u{16}\u{16}\u{4}\u{3}Y\u{7f}6.Ypd*\u{17}pn\u{e}\"7`\u{1a}\u{7})\u{1b}6\u{f}\u{18}\t\u{b}\u{b}\u{17}L2tE\nF30Kw\u{16}\u{f}k<_&\u{11}\u{b}\u{2}*zOnXgS\u{14}#!l0}k6Dr7\u{7f}mwtlUX@E$\u{3}\u{3}\u{1e}\u{10}\rJP\u{12}\u{1c}G\u{7f}dNhE zk\u{5}6\u{f}aoP\r:\u{18}P\u{15}6\u{19}}aZ1\u{14}\u{1e}^\u{19}Q8>$\t6F\u{3}\u{17}\u{16}\u{1c},\u{14}poK8.\u{1e}\u{1e}.\u{19}\u{3}\u{2}\u{1}\u{19}>ofv|u\u{13}>(}&e\u{17}\u{17}\u{7}<f\\]I%!q#)\u{1}%+\u{15}W}\u{4}\"MQ]\u{13}]XVO\u{3}{\u{8}rnG!$\u{1d}]\u{1e}^3\u{12}?l^N\nD\u{11}-\u{7}'Lbz{:MD\u{1f}\u{10}.T\u{1}E.\u{1c}\t3B#2~s@7{2\u{1b}\u{12}SN\u{c}SI{/\u{1d}\u{1a}_\u{c}T_Cw#<uSf:B}(FBgkQu;H\u{14}7OXT}H$W,wyfRY\"OvIO)su9\u{10}\"<34x\u{1f}L\r/(0\u{1f}I2!\u{7f}S\u{1a}\u{12}\u{1e}e\u{5}Kx\u{16}Nx|p\r)s#CZNMV+?\u{13}o..1E1A\u{8}5\u{e}+L^s@\u{e}/ n=eG=fEi]V.\u{c}}*9rm\u{c}=pvFi\tw%M\u{6}EU\u{f}[5T<83eB\u{13}CM\u{1}\"i\u{16}?{\u{1a}\"-\u{1}\t\u{1c}0*\u{1b}XF\u{1}\u{e}\u{11}tK\u{1e}\u{17}P\u{10}X_n\u{1f}\u{13}C\u{14}\\[?1H\u{13}3>\t\u{11}w\u{18}n\u{1f}!xc)Lfl\u{10}:DtQ\u{1a}Qg/}odhx:\\\r\u{3}dQ(\u{1}4\u{b}XWD?3k\0H\u{19}\u{19}y,v}-\u{14}Xtcs\u{16}\u{18}CyL5s86\u{19}!:HV1N\u{c}ga\"\u{7f}b{E(\u{19}+\u{1}z\n\u{16}-|p%b>p>\u{17}\\SNFC`\u{2}\u{f}\u{1c}Fvt)T\u{3}8$FQ-81%&D\u{4}\u{11}#{9\u{1}\u{10}=l\u{1}\"\\<\u{16}4\u{17}?C\u{16}\u{1a}\u{2}\u{6}*xMciA\u{4}6\u{6}Y+wo\u{10}B*H1+j\n<kb[)Q\u{7}\0:fC=\u{12}+]*Q4#613VhflS_\u{1b}wb:Z|b)&M}K\\e9IS=A\u{17}M\0*X\u{8}:]\u{7f}=\u{f}&RQ^\u{b}\u{1c}ck#\u{7f}\tLDo@;`doQzRN0]\u{1c}JjP6Cg\u{8})|}\u{2}p\nf+)\\9\u{12}\u{16}@\u{10}k\u{16}\u{12}+\u{1}W'zRm]bror^2,\\7Y*[Hr[)DDCqh[\u{16},Xg}%\u{1e}p$\u{1d}|.k\u{14}\u{1a} N;\u{1a}#D3N)\u{6}e#xx:#\\\u{5}zft8i\u{13}_\u{13}=$.4QDA\u{13}\u{2}Uj8R%UPqy\u{5}\u{b}}\u{3}/ioHZ2NzfHt\u{1d}6s\u{7}wL\\qt<:f\t1pH(\r37gn\ntH[}bX2\u{b}m.\u{4}K\u{14}:P\u{2}ewr-~\u{1b}n\u{5}Bl_b>/Tm^0AR\u{15}iNygyr|O]B\u{c}J\\1\u{10}^\u{1}\u{15}[\u{7}WJ\t2= #\u{f}]-\u{10}Gy^AW5S8{hS\u{1b}\u{5}[\u{6}/kNAo!Y%6wQG=/\u{1a}\u{11}R&WIiyl\u{4}A\u{7f}Q+KNOz~THE6#O4m\u{3}p_N[j%ROeS%AB\u{7}\0N,S$V*c\u{1e}\"VP(!uk\u{17}@\u{1c}z\u{e}(<3D,\u{1e};arRN l\u{18}s?\u{3}~k~)\u{17}10\u{8}\u{2}xO*\\\\Q;]\u{1c}g\u{13}B5\u{1b}\u{1e}>xDP)2;)!\u{7}yJ\u{b}oWW$\u{1c}k\u{12},Z$\u{15}8~\u{11}\u{1d}URij\"2o\"_g6~\"j$~\0c^H@2<\u{7f}\u{6}(w\u{5}\u{5}\u{19}?x`\u{f}BCy\u{4}uQl0\u{12}\u{3}K)>L\"\u{2}cx?j\tr%c\nd\u{7f}q\u{15}H\u{12}EJ~A\t\u{15}RnbA-A]\u{f}S\u{8}UY\u{7f}W\u{14}\u{1b}(\u{4}xD\u{1e}%9J[\u{3}3\u{16}\u{18}qV}\u{6}v}\u{12}n#jL`\u{6}aq\u{7}\u{17}\u{14}\u{1a}-4D\u{10}\u{1e}\u{c}/+8!7\u{1d}PX|^\r\u{b}\u{f}\u{12}Vg,}\0ZuFTR\u{4}Lf|%\u{1f}!\0\u{1}m'8Cl\u{1a}|0PF>\n\u{7}HQ$Q\u{1b} x;5b\u{11}a#\u{2}RsuN\u{3}swU2j\u{8}5\u{12}Q/2Z?\u{10}E\u{12}\\O\u{7f}\u{1c}\u{2}k\u{e}|_]}e\u{19}\u{b}nr,T1]&;Ke\u{1a}\u{5}cOa\u{1e}W\u{e}\u{1f}T\u{1a}A\u{2}\u{19}2(\u{7f}.vVsq-2Mf-\u{1c}G_\u{19}D?D;*$x\u{1}<\u{13}\u{14}b\u{1e}y\u{15}q\u{5}\"/\u{1b}\u{1f}*\u{5}\u{7f}k\u{17}\t81\u{5}R6Rh&#xMN-]\02\u{1c}Z?\u{15}$w\u{1b}pm0\u{f}12\u{17}9|\u{5}4\u{5}@\u{5}pUGX'{W'UP8n\u{c}|wR^\rGx!?\u{1a}ZkQhm~nG'\0I/\u{1a}/\u{17}1j\02w3Kkal\u{7}3YKB7>TO<,[JD8+)a6D}\u{1e}%F\u{1f}[Fb\u{b}-+zEM\u{11}2N+\u{11}9Y[\u{13}v\u{15}\u{6}p[d\u{13}:iG\u{e}Bi5>\u{17}^\u{7f} U)l\u{e};5WtAbr.+\u{6}g^'\u{11}~\u{1d}\u{4}\nx\0m~\u{1c}%GN\u{14}<53cl\u{3}\u{1d}Ta#|eyh`N\u{3}\u{19}/Xrivw\u{1d}6=c+4@N\u{7f}\0z~E%Z\u{6}k\u{f}39W\u{3}\u{7}0\u{6}'\u{1}_U\">\nMI(tCu\u{19}B&!2\u{12}\u{f}k_yR\u{f}-RC|{;`\u{19}\u{10}+p\u{3}\u{13}EF7CL5\u{19}\u{17}\u{18}&}\u{5}Zb#+1E\n*b94b@\u{11}d8Ba,!Ses~w(A:;^\t==l\u{16}\u{5}-JT\u{1a}\u{14}1`\t\u{1a}a\u{7f}\tS8\u{16}J@\u{1e}\u{12}>y\u{1b}=m.\u{6}'P~\u{2}'du#\u{1c}$@BA_\u{1e};Y\u{14}\u{18}\u{15}\u{13}C\u{e}\u{13}\u{14}|i\u{16}4q/\u{1c}kUg\u{17}59\0\u{1b}\u{17}E[2=K$Qsh^t#h\u{f}Aqw1tI&%f~$I\u{1e}\u{b}$_Sn0bA@<FTf(\u{b}\u{f}\u{1d}do\u{11}\u{15}\u{6}A)\u{f}#\u{14}Y5k5a\u{18}Q\u{19}\u{8}\u{18}*Q\u{c}\u{2},H@\u{2}\\e2z\u{14}\"x0\u{4}p\u{3}2@d_(\u{1e}\u{1a}\r&\u{19}3l:\u{1b}\u{1e}<)\u{f}[\u{8}\"r\u{18}na\u{b}_W%*Aj*osX!7&p\u{e}1V9P \")$\u{19}\\w6+?!c<ed{j:Rs9\"\u{1f} ?eF%97pie}q`\u{1c}U5+ &}go\n\u{1b}\u{16}'TCR{\u{1c}q\u{14}\u{11},ckEcl|\\6V\u{5}TRg)I\u{e}x)l\nD:\u{1}\u{16}G`\u{1c}\u{1c}D9d$\u{1f}o\u{13}Qr5TTIOF<z1}\rRi4^.4nx(nn!XA\u{1e}G\n\0r5q[\u{2}\u{8}ii\u{f}\u{e}4`%\u{1}c\u{1d}\u{7}\0Zgd*azO\u{b}ym\u{14}8a\u{7f}\u{1f}.V\u{14})\u{5}st*L.\"\u{f}eZch.M\u{11}N\u{10}TL>\u{18}MD\u{1e}\u{14}H\u{e}o\u{14}D8!V{+Tg\u{1d}wM~l\u{14}:5^D'I,Y\tXqOQ#NN0>\u{11}$IYxhK8L\u{14}\u{6}3j;\u{f}\u{7f}e\u{19}Vp4G2\"cxDm\u{11}\u{8}\u{7f}^\t\u{12}\tL XS\"Y\u{18}j1IU\u{3}\u{3}z\u{8}_Kpz\u{6}\u{e}&24+\u{1}u\u{17}\"c5=\u{1f}|Un|3}1z\u{7f}F$)A\u{4}-hSi\u{17}~UDy1n5xm*]1lQ\u{c}P\u{8}t\u{8}2\u{17}\u{19}\u{f}\u{7}@HUAxn\u{1}Fy)V\u{1f}*p\u{1d}\u{7}yYS7,<Vk!M\u{17}\0=TPV\u{1e}3x C8r\u{8}IT#\u{1c}15\u{7f}cU`q\"q\rp-VwmVN\"\"LU\u{18}\u{6}o\u{19}f_\u{1f}\u{1b}V}l\u{1e}99IRw_\"D%\u{e}^/.\"3[\u{c}\r\u{1e}\u{19}\u{7f}/8j]?\u{15}\u{1}p}\u{14}tU\u{1f}<Hz1b]{V\03N\"NyD)y\u{7}\u{14}+RT'iF6\u{1f}k\u{7f}0av,I>k}\u{e}\u{1b}V\u{7}\u{16}@\u{11}O\u{1a}@N%\u{11}\"\u{1c}\u{12}C\\\u{2}\u{1e}\u{1}SBU,)\0F\u{8}\u{18}L\0zBhB\u{f}Q\0|Z$\\\u{19}8R#]\u{b}0t(9aEBm\u{17}v|KY:\u{1c}\u{7f}zPLJ\u{c}R\u{1f}_j_gfHPr}86.\u{15}\u{c}5cC2yZ\u{18}$\n>j'\u{5}o%^h\u{17}\u{5}P\\\n$y4p`,.}SI\u{1b}0\\\u{6}1(DwdzsJpc,R:v\u{15}R<\u{c}!\u{e}^=Xy(R mJ\u{2}dp\u{11}-\u{6}\u{8}P\u{12}*\u{1f}]9\u{2}ox'P(\u{14}\u{e}\u{7f}\"v\u{1a}^\t^0[okCpZ\u{5}=p\t\u{13}5RD\u{1c}h\u{12}$\u{f}amS\u{c}twq\u{1a}hNLo]:N@p\u{1f}\u{10}Z\u{19}pH\u{1}.OJ1lt\u{15}\u{3}ORcr\u{10}{1^\u{f}a\u{15}3#\u{1f}3\u{f}FcpW0aQk4p|G[z\u{c}48\u{1a}q*\u{4}\r\u{e}\u{7}y8_f-8\u{b}\u{3}h\"5IsM>\u{3}:\u{4}<E[.w,s=oYe#>B\u{10}$\u{7f}s?@Y\u{1f}%\u{7f}P\u{19}\u{12}mgd=\u{c}ji5\u{f}`h{\u{c}a@]&o/\u{1}7gwMr`x|\u{4}$Y\0!n\u{14}_\u{1e}\u{2}R\"0#2\u{e}(R@vUrm\u{16}U\u{10}~2qcl]S&\r(IK+\\e{&KX\u{7}.Ucb\u{1a}cs#@Q\u{6}WE*mr2\u{e}I\u{1b}!giP\u{18}v\u{1c}\u{1}\u{1b}\u{7f}3[f]/LL#9g4Zrx)\u{16}d(3\u{1f}c\u{13}xIOvt\"RQ\u{7}/<=/l}<w:p9'\u{4}\u{11}AF`\u{1b}G#T?\u{7}OQXj\u{b}Vl0\u{c}\u{7f}@l@\u{b}Mw{\u{14}\"]\u{15}\u{e}U{0LaL\u{f}(B}\u{18}\u{10}\u{14}sUQi?Q.\u{10}LFuD\t\u{1b},H{L\u{1a}`FL\u{11}\u{1d}^\u{11}sP\u{1f}-R\u{10}K)\u{1d}+U;\"\u{1}_~5p\u{1e}u!w\u{1b}\u{1}\u{c}Z[|MNEc\u{f}\u{11}\t{\u{b}KGgT]hlHZnP\u{6}|\u{1d}zG!+\u{4}\u{12}=$8\\\u{7f}\"eL@&d[7c,rZ\\\u{6}\u{1e}w?Abl;rd'qz5\u{c}Q*=W$>\u{11}rb^\r\u{19}oa@-;edt\u{5}cS\u{e}\u{1e}\u{15}\u{1c}S\u{b}\u{11}\u{c}\u{c}7j_Y\n!R@l@z+,<)\u{1b}\u{16}CYMuHJ<8OQk\u{e}\u{1f}j\u{4}x\n\u{1}D2P4d\"'A\u{b}\0s)G}#:A\u{2}s*\u{11}\u{18}TZ\u{c}!X%oy9\u{f}e\r=\u{5}$s7+rHU\u{13}T\u{18}46~Bq\u{1}d\\*\u{1d}S8O&\u{15},\n@]W|\u{13}M\\5w\u{12}_\u{1d}X\u{18}1\u{10}\u{1}-\u{8}\u{4} c\u{b}j\u{1f}/Y\u{10}Hu\u{f}\u{b}zf\u{19}\u{8}d:H-\u{7}3T uCW,,hPX\u{6}5XM\0X\u{5}]rJ\u{12}N\u{4}_\0gum9t\u{11}z$U\u{10}8?X'A3/Q\u{7f}E0#yiRhAO(J\u{8}`Vs4/\u{e}\u{1}\u{1f}Cr.& 7^$)C}GOj`\u{11}5\u{4}c\u{4}\u{13}Xp(hvPLc\u{e}%\u{4}P_3}cH>\nU\u{5}\u{1b}{G\u{1c}Nghb.\u{2}\u{1f}w/y=2rs+s\u{17}+,\u{1a}-pjs\u{6}o\u{1d}\u{b}\u{b}$s7id(G.MM\u{14}b{|ZWQ\u{19}KQf#=C,&W{EiuH\u{3}Z\u{7}X~q6&_P:0jAdKh\\\u{4}\u{1a}[%e$,\u{7f}pI4=7\u{c}.\u{e}CPYq-\u{18}O#\u{10}0=\u{1d}R4iDr<\u{2}\u{7f}VQ\u{17}V)\tM0*Eu85U5\u{1b}.n\u{2}G0<.\\@sA_p]2Jf\u{11}-=5hZ\tM;tD\u{1e}[.pN=@[8\u{16}<c+[Kvd\u{8}^\u{17}t\u{1e}\u{4}('i-K\u{1b}e|3_\u{f}A<\u{13}u!@\"\u{2}_?|.T\u{1}\r1v%\u{e} %\u{f}{ReQ4\u{15}+\u{c}\u{7}?k\\s\u{2}\u{4}5\u{11}\0#d\ry~S\u{10}Eh\u{16}tLy-\u{f}9h\u{1}(VsZq\u{19}!N d1\u{f}PZ|\u{c}CVj\u{4}.E|d:\u{1}7\t1MT\u{e}E\u{8}\u{7}\0\u{12}\u{10}AbyLxP\u{17}\u{1c}+;ZP\0d\u{2}X\u{4}~*h\u{8}M~d\r6h[c2}Lqr\u{4}U?\u{2}uD\u{15}k$t~\u{11}z?5-aD/Hh}KwaAf`BnM\u{7}JO\u{1c}VNP\u{7}I0j#\u{12}\u{f}d@A4\u{17}y@}j&48\"%\u{1a}M$b\u{19}In\\_KF\u{1d}\u{13}8$<g\u{f})\u{1b}X+xKo#7\u{7f}pw\"G\u{16}bEc^\u{3}E.X\u{1}e\u{19}\u{12}&3`']\0UiT\u{1}#4\u{3}\u{7}D\u{16}\u{13}$\u{6}$D\u{1}\u{17}\u{2}`v>U27ZUpm^vB|cC\u{4}8mtnL\u{4}+4\u{17}aP`X\u{f}O3\u{13}\u{1c}]@E~\u{14}!#nzk\u{7}&\u{11}.\u{7}\u{1f}ZNs{+#\u{1e}\u{5}\u{1f}\u{f}\u{b}mE=u\t\u{11}O,\u{16}rFy\u{12}\"q\u{14}/F}-ouT\u{1a}7yJP!W\u{8}j\u{16}\u{13}\u{f}_l|%s\u{7}\"dtD)h=S\u{18}\u{8}1:TpO\u{15}G;]]ur\u{1f};'0\u{14})}\u{b}u2+99\u{f}\u{e}\u{f}IsO\taa\u{1b}=VF\t\u{19}\u{7}~('*x\u{18}*\u{5}P!\u{13}B8\rflW\u{11}#\u{1e}[\u{15}\u{c}\u{6}Jo8\u{5}\u{4}u\u{8}vB3%1nVIFT*\u{3}C[8GkzQ&c(E4\rW,6\nn5la\u{6}}pofP\u{1e}\r\u{1d}i$'bGPX\u{1f}aiR-^\tA(N+\u{16}tU :LMpy3tnQeJRQ\u{7}z\\RZBrv7u}S,\u{1d}\u{1a}g<z\u{8}l\u{2}43\u{3}i9LJ\u{1e}\u{14}> J'L0\u{3}\u{e}F\n\u{18}=\u{1a}\u{1c}4\u{1c}[\u{14}\u{1d}>\u{5}&d\u{1b}z fCnTU\u{e}\u{1}\u{1c}]0-$9($E\u{7f}<\u{e}M\0dv%E\\wWK\u{e}>V=Lu\u{1e}]:A\u{e}5N=\u{1a}\u{11}\u{14}\u{13}\u{14}i|uA\u{5}O,6-\u{18}w\u{f}BZn\u{17}c\0zW\u{2}y=\u{1d}p4\u{b}C\u{1c}\u{15}\u{7}X\0A\u{17}_e,\u{7f}@in\u{b}Cht ^Q\u{7}kCu}\u{12}^I\u{7}lpd>Pk\u{f}-\u{11}qc\u{19}b~Oga\u{1c}\u{b}\u{1d}\u{1d}O\u{15}HS6W&\u{6}u:\n=Q=\u{7f}\u{e}\u{7f}.C\u{1a}oO\u{13}7v\t\u{f}\r\u{f}\"\\\u{e}1\u{4}SWl:w;GV^\u{18}H;d A+M\u{19}\u{3}\u{14}L8VIhm\u{11}^Z>\u{5}*dB\n!7KbFi2'_6\u{10}vi]\u{12}ZPG \u{1b}I\u{11}T\u{c}Q\tt`r<1\u{1b}\u{7f}Mx\u{1}\u{e}#f\u{18}\u{1f}/N\u{1}\\t`\u{12}\u{14}A\u{1b}gGX[jBHyBC&\u{13}d\u{1a}):'M{f:nsd8\u{15}\u{17}\r.w\u{e}x3r-Dp\u{13}8\u{f}`:3}5\"\u{17}t\u{1b}[\"\n8=\u{18}?^Lu\u{17}nSjX?@2o(\u{1d}yv=M{\rR=o\u{4}v%\0N8[\u{1f}4q\u{8}\u{1b}\u{17}lWzc\u{4}\u{1c}AC!\u{1a}\u{11}i<\u{13}\u{7})\rFm\u{1c}\u{1d}Ov.wa|L\u{17}HJ\u{11}\u{13}kO\u{f}pZC%\u{1a}IiUNP+@jJV\u{8}+TjSxZ\u{1f}7\u{1}U\"\r_\u{7f}q*<Dmf`A-F\u{1b}5~YSo\u{8}^hWL\u{19}p7\u{14}.v\0Ey.\u{4}/\u{7}N&./9\u{10},\u{1}MP\rx;q:Tk}\u{1a}\u{15}t-[l8f<G\u{7f}rOK-\u{1b}Z4\u{4}\u{15}\u{5}`\u{1d}\u{1c}i>\u{f}@.,l\u{7f}|@\u{13}yH\u{15}KmI\u{1b}v]%\nLwjq%W55\u{1f}vv\"\rsW}fC\u{13}\u{c}fB>k:M:h*KlB!\ra\u{12}6m\u{2}\te>hBW;2\u{1b}HA|\u{8}\u{1b} V{d3\r\u{5}_~aOTF=TBj%6KM*qF\u{1d}F\"8rFd8b\n/\u{2}*371\u{19}P\u{1f}\0nYS\u{7}?{k\u{13}\0_%w\u{1c}i)T!t\u{c}?rnw VE\u{1d}d\u{14}Pj\u{18}mv\u{1f}\u{12}ih\u{f}\u{12}Z\u{19}k\u{c}<d`\nyo)Uzh#D`\tJAaR!#\u{e}d\u{f}4\u{1b}\u{19}TA[Rl\u{13}9s\u{3}Y#\u{17}\u{10}jce\u{f}J\u{11} D\u{7f}\u{e}\u{12}w>\"e3\u{8}T\u{13}\u{f}\u{1c}Q\u{10}l2dpvZ!_Hs\u{12}\u{11}Xn*\u{13}\u{6}%h\u{1b}c8\u{17}\"\nqYl:%\u{1b}b d\u{7}H\nz9)*\u{1}6:*u|\u{1c} \\sSIb\u{10}umpU5_\u{1}J{>jiy[\u{1a}\u{8}o6LL\u{12}'o\u{4}@9|$1+lm{[\u{2}\0LFD,:\u{4}\u{e}|cS.H\u{19}KC6\u{6}#\u{7}_;9!\u{17}\u{b})}EE}E\\\u{2}\u{4}f\u{1c}R\u{15}<\u{13}d\u{c}\u{17})*8L9'nb6\u{14}d\u{e}o;\u{2}tM_#wS9Wu\r\0\0\0"
 
   public static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

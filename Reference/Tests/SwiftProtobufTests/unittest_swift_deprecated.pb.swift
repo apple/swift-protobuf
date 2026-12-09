@@ -313,25 +313,25 @@ nonisolated let SwiftProtoTesting_Deprecated_UnittestSwiftDeprecated_Extensions:
 ///
 /// NOTE: This extension field was marked as deprecated in the .proto file.
 nonisolated let SwiftProtoTesting_Deprecated_Extensions_string_ext_field = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, SwiftProtoTesting_Deprecated_MyMsg>(
-  schema: "\0e\0\0\0\u{10}\0\0\0\0\0\0\0\u{9}/\0swift_proto_testing.deprecated.string_ext_field",
+  schema: "\0e\0\0\0@\0\0\0\0\0\0\0\u{9}/\0swift_proto_testing.deprecated.string_ext_field",
   extendedMessageResolver: { SwiftProtoTesting_Deprecated_MyMsg.messageSchema }
 )
 
 /// NOTE: This extension field was marked as deprecated in the .proto file.
 nonisolated let SwiftProtoTesting_Deprecated_Extensions_int_ext_field = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Deprecated_MyMsg>(
-  schema: "\0f\0\0\0\u{10}\0\0\0\0\0\0\0\u{5},\0swift_proto_testing.deprecated.int_ext_field",
+  schema: "\0f\0\0\0@\0\0\0\0\0\0\0\u{5},\0swift_proto_testing.deprecated.int_ext_field",
   extendedMessageResolver: { SwiftProtoTesting_Deprecated_MyMsg.messageSchema }
 )
 
 /// NOTE: This extension field was marked as deprecated in the .proto file.
 nonisolated let SwiftProtoTesting_Deprecated_Extensions_fixed_ext_field = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed32>, SwiftProtoTesting_Deprecated_MyMsg>(
-  schema: "\0g\0\0\0\u{12}\0\0\0\0\0\0\0\u{7}.\0swift_proto_testing.deprecated.fixed_ext_field",
+  schema: "\0g\0\0\0H\0\0\0\0\0\0\0\u{7}.\0swift_proto_testing.deprecated.fixed_ext_field",
   extendedMessageResolver: { SwiftProtoTesting_Deprecated_MyMsg.messageSchema }
 )
 
 /// NOTE: This extension field was marked as deprecated in the .proto file.
 nonisolated let SwiftProtoTesting_Deprecated_Extensions_msg_ext_field = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_Deprecated_MyMsg>, SwiftProtoTesting_Deprecated_MyMsg>(
-  schema: "\0h\0\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b},\0swift_proto_testing.deprecated.msg_ext_field",
+  schema: "\0h\0\0\0@\0\0\0\0\0\u{1}\0\u{b},\0swift_proto_testing.deprecated.msg_ext_field",
   extendedMessageResolver: { SwiftProtoTesting_Deprecated_MyMsg.messageSchema },
   submessageOrEnumResolver: { .message(SwiftProtoTesting_Deprecated_MyMsg.messageSchema) }
 )
@@ -342,25 +342,25 @@ nonisolated extension SwiftProtoTesting_Deprecated_MsgScope {
     ///
     /// NOTE: This extension field was marked as deprecated in the .proto file.
     static let string_ext2_field = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufString>, SwiftProtoTesting_Deprecated_MyMsg>(
-      schema: "\0I\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{9}9\0swift_proto_testing.deprecated.MsgScope.string_ext2_field",
+      schema: "\0I\u{1}\0\0@\0\0\0\0\0\0\0\u{9}9\0swift_proto_testing.deprecated.MsgScope.string_ext2_field",
       extendedMessageResolver: { SwiftProtoTesting_Deprecated_MyMsg.messageSchema }
     )
 
     /// NOTE: This extension field was marked as deprecated in the .proto file.
     static let int_ext2_field = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalExtensionField<SwiftProtobuf.ProtobufInt32>, SwiftProtoTesting_Deprecated_MyMsg>(
-      schema: "\0J\u{1}\0\0\u{10}\0\0\0\0\0\0\0\u{5}6\0swift_proto_testing.deprecated.MsgScope.int_ext2_field",
+      schema: "\0J\u{1}\0\0@\0\0\0\0\0\0\0\u{5}6\0swift_proto_testing.deprecated.MsgScope.int_ext2_field",
       extendedMessageResolver: { SwiftProtoTesting_Deprecated_MyMsg.messageSchema }
     )
 
     /// NOTE: This extension field was marked as deprecated in the .proto file.
     static let fixed_ext2_field = SwiftProtobuf.MessageExtension<SwiftProtobuf.RepeatedExtensionField<SwiftProtobuf.ProtobufFixed32>, SwiftProtoTesting_Deprecated_MyMsg>(
-      schema: "\0K\u{1}\0\0\u{12}\0\0\0\0\0\0\0\u{7}8\0swift_proto_testing.deprecated.MsgScope.fixed_ext2_field",
+      schema: "\0K\u{1}\0\0H\0\0\0\0\0\0\0\u{7}8\0swift_proto_testing.deprecated.MsgScope.fixed_ext2_field",
       extendedMessageResolver: { SwiftProtoTesting_Deprecated_MyMsg.messageSchema }
     )
 
     /// NOTE: This extension field was marked as deprecated in the .proto file.
     static let msg_ext2_field = SwiftProtobuf.MessageExtension<SwiftProtobuf.OptionalMessageExtensionField<SwiftProtoTesting_Deprecated_MyMsg>, SwiftProtoTesting_Deprecated_MyMsg>(
-      schema: "\0L\u{1}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}6\0swift_proto_testing.deprecated.MsgScope.msg_ext2_field",
+      schema: "\0L\u{1}\0\0@\0\0\0\0\0\u{1}\0\u{b}6\0swift_proto_testing.deprecated.MsgScope.msg_ext2_field",
       extendedMessageResolver: { SwiftProtoTesting_Deprecated_MyMsg.messageSchema },
       submessageOrEnumResolver: { .message(SwiftProtoTesting_Deprecated_MyMsg.messageSchema) }
     )
@@ -382,7 +382,7 @@ nonisolated extension SwiftProtoTesting_Deprecated_MyEnum2 {
 }
 
 nonisolated extension SwiftProtoTesting_Deprecated_MyMsg: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0 \u{4}\0\0\u{1}\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{3}\0\0\0\u{2}\0\0\u{10}\u{3}\0\0\0\u{7}\u{4}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}$\0swift_proto_testing.deprecated.MyMsg"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0 \u{4}\0\0\u{1}\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{3}\0\0\0\u{8}\0\0\u{10}\u{3}\0\0\0\u{7}\u{4}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}$\0swift_proto_testing.deprecated.MyMsg"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\u{1}\0\00\u{7f}H8}[\u{7}\u{f}+l\u{5}dS&\t\u{16}}COH{Z*d\u{1a}\u{1e}\u{e}r\u{1b}Z_\u{c}veWwzyTD\u{12}#Do7\u{c}3\"G@\u{1f}@B\"$6u86d*ySIDD~9\u{6}#\u{16}=\u{19}a|C#[QYD\u{1}xI6\n\u{14}<a3\u{e}\u{15}\u{8}J.\u{3}/*\u{7f}NLNVz qD~,p\u{2}"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -409,7 +409,7 @@ nonisolated extension SwiftProtoTesting_Deprecated_MsgScope: SwiftProtobuf.Gener
 }
 
 nonisolated extension SwiftProtoTesting_Deprecated_MyMsg2: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{4}\0\0\u{1}\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{3}\0\0\0\u{2}\0\0\u{10}\u{3}\0\0\0\u{7}\u{4}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}%\0swift_proto_testing.deprecated.MyMsg2"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{4}\0\0\u{1}\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{3}\0\0\0\u{8}\0\0\u{10}\u{3}\0\0\0\u{7}\u{4}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}%\0swift_proto_testing.deprecated.MyMsg2"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\u{1}\0\00\u{7f}H8}[\u{7}\u{f}+l\u{5}dS&\t\u{16}}COH{Z*d\u{1a}\u{1e}\u{e}r\u{1b}Z_\u{c}veWwzyTD\u{12}#Do7\u{c}3\"G@\u{1f}@B\"$6u86d*ySIDD~9\u{6}#\u{16}=\u{19}a|C#[QYD\u{1}xI6\n\u{14}<a3\u{e}\u{15}\u{8}J.\u{3}/*\u{7f}NLNVz qD~,p\u{2}"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
