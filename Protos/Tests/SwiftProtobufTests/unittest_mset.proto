@@ -71,6 +71,23 @@ message TestMessageSetExtension2 {
   optional string str = 25;
 }
 
+// MessageSet extensions can use field numbers that are too large for a regular
+// field (> 536870911), since the number is encoded as the item's type_id rather
+// than in a tag. "extensions 4 to max" on a MessageSet allows up to 2147483646.
+message TestMessageSetExtensionLargeTypeID1 {
+  extend swift_proto_testing.wire_format.TestMessageSet {
+    optional TestMessageSetExtensionLargeTypeID1 message_set_extension = 536870912;
+  }
+  optional int32 i = 1;
+}
+
+message TestMessageSetExtensionLargeTypeID2 {
+  extend swift_proto_testing.wire_format.TestMessageSet {
+    optional TestMessageSetExtensionLargeTypeID2 message_set_extension = 2147483646;
+  }
+  optional string str = 1;
+}
+
 // This isn't on swift_proto_testing.wire_format.TestMessageSet, so it will be unknown
 // when parsing there.
 message TestMessageSetExtension3 {

@@ -189,26 +189,26 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
         // `SwiftProtoTesting_Fuzz_Message` (using `ExtensionSchema` directly so
         // this test compiles both with and without `-DREMOVE_LEGACY_EXTENSION_APIS`).
         let conflictSingularMsg1001 = SwiftProtobuf.ExtensionSchema(
-            schema: "\0i\u{7}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}*\0swift_proto_testing.fuzz.conflict_msg_1001",
+            schema: "\0i\u{7}\0\0\u{40}\0\0\0\0\0\u{1}\0\u{b}*\0swift_proto_testing.fuzz.conflict_msg_1001",
             extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
             submessageOrEnumResolver: { .message(SwiftProtoTesting_Fuzz_Message.messageSchema) }
         )
         let conflictRepeatedInt1001 = SwiftProtobuf.ExtensionSchema(
-            schema: "\0i\u{7}\0\0\u{12}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.fuzz.conflict_rep_1001",
+            schema: "\0i\u{7}\0\0\u{48}\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.fuzz.conflict_rep_1001",
             extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema }
         )
         let conflictRepeatedEnum1001 = SwiftProtobuf.ExtensionSchema(
-            schema: "\0i\u{7}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{e}*\0swift_proto_testing.fuzz.conflict_ren_1001",
+            schema: "\0i\u{7}\0\0\u{48}\0\0\0\0\0\u{1}\0\u{e}*\0swift_proto_testing.fuzz.conflict_ren_1001",
             extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
             submessageOrEnumResolver: { .enum(SwiftProtoTesting_Fuzz_AnEnum.enumSchema) }
         )
         let conflictRepeatedMsg1001 = SwiftProtobuf.ExtensionSchema(
-            schema: "\0i\u{7}\0\0\u{12}\0\0\0\0\0\u{1}\0\u{b}*\0swift_proto_testing.fuzz.conflict_rmg_1001",
+            schema: "\0i\u{7}\0\0\u{48}\0\0\0\0\0\u{1}\0\u{b}*\0swift_proto_testing.fuzz.conflict_rmg_1001",
             extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
             submessageOrEnumResolver: { .message(SwiftProtoTesting_Fuzz_Message.messageSchema) }
         )
         let conflictDifferentMsg1019 = SwiftProtobuf.ExtensionSchema(
-            schema: "\0{\u{7}\0\0\u{10}\0\0\0\0\0\u{1}\0\u{b}*\0swift_proto_testing.fuzz.conflict_msg_1019",
+            schema: "\0{\u{7}\0\0\u{40}\0\0\0\0\0\u{1}\0\u{b}*\0swift_proto_testing.fuzz.conflict_msg_1019",
             extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
             submessageOrEnumResolver: { .message(SwiftProtoTesting_TestAllTypes.messageSchema) }
         )

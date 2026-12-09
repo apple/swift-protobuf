@@ -96,8 +96,10 @@ public final class MessageSchema: @unchecked Sendable {
     /// +---------------------+-----------------+-----------+------------------+------------+
     /// ```
     ///
-    /// *   Bytes 0-4: A packed value where the low 33-bits are a base-128 integer that encodes the
-    ///     29-bit field number, and the remaining bits of byte 4 represent the field mode.
+    /// *   Bytes 0-4: A packed value where the low 31 bits of the base-128 integer encode the field
+    ///     number (bytes 0-3 and bits 0-2 of byte 4), and bits 3-6 of byte 4 represent the field
+    ///     mode. Regular fields are limited to 29-bit field numbers, but extensions of messages that
+    ///     use the message set wire format can use any positive 32-bit signed integer (31 bits).
     /// *   Bytes 5-7: The byte offset or index of the field in in-memory storage, as a base-128
     ///     integer. For fields with sizes that are architecture-agnostic and ABI-stable, this is
     ///     the byte offset into the storage buffer. For other fields that need their size computed
@@ -1005,7 +1007,7 @@ extension MessageSchema {
                     | ((rawBits & 0x00_0000_7f00) >> 1)
                     | ((rawBits & 0x00_007f_0000) >> 2)
                     | ((rawBits & 0x00_7f00_0000) >> 3)
-                    | ((rawBits & 0x01_0000_0000) >> 4)
+                    | ((rawBits & 0x07_0000_0000) >> 4)
             )
         }
 
@@ -1054,7 +1056,7 @@ extension MessageSchema {
 
         /// Mode properties of the field.
         var fieldMode: FieldMode {
-            FieldMode(rawValue: buffer.load(fromByteOffset: 4, as: UInt8.self) & 0x1e)
+            FieldMode(rawValue: buffer.load(fromByteOffset: 4, as: UInt8.self) & 0x78)
         }
 
         /// The wire format used by this field.
@@ -1146,15 +1148,15 @@ package struct RawFieldType: RawRepresentable, Equatable, Hashable, Sendable {
     }
 }
 
-/// Note that the least-significant bit of this value is not used because this value is packed
-/// into the high byte of the field number, which uses that bit.
+/// Note that the three least-significant bits of this value are not used because this value is
+/// packed into the high byte of the field number, which uses those bits.
 package struct FieldMode: RawRepresentable, Equatable, Hashable, Sendable {
     /// Describes the cardinality of a field (whether it represents a scalar value, an array of
     /// values, or a mapping between values).
     package struct Cardinality: RawRepresentable, Equatable, Hashable, Sendable {
         package static var scalar: Self { .init(rawValue: 0b000_0000) }
-        package static var array: Self { .init(rawValue: 0b000_0010) }
-        package static var map: Self { .init(rawValue: 0b000_0100) }
+        package static var array: Self { .init(rawValue: 0b000_1000) }
+        package static var map: Self { .init(rawValue: 0b001_0000) }
 
         package let rawValue: UInt8
 
@@ -1165,20 +1167,20 @@ package struct FieldMode: RawRepresentable, Equatable, Hashable, Sendable {
 
     /// The cardinality of a field.
     package var cardinality: Cardinality {
-        get { .init(rawValue: rawValue & 0b000_0110) }
-        set { self = .init(rawValue: rawValue & ~0b000_0110 | newValue.rawValue) }
+        get { .init(rawValue: rawValue & 0b001_1000) }
+        set { self = .init(rawValue: rawValue & ~0b001_1000 | newValue.rawValue) }
     }
 
     /// Indicates whether or not the field uses packed representation on the wire by default.
     package var isPacked: Bool {
-        get { rawValue & 0b000_1000 != 0 }
-        set { self = .init(rawValue: rawValue & ~0b000_1000 | (newValue ? 0b000_1000 : 0)) }
+        get { rawValue & 0b010_0000 != 0 }
+        set { self = .init(rawValue: rawValue & ~0b010_0000 | (newValue ? 0b010_0000 : 0)) }
     }
 
     /// Indicates whether or not the field is an extension field.
     package var isExtension: Bool {
-        get { rawValue & 0b001_0000 != 0 }
-        set { self = .init(rawValue: rawValue & ~0b001_0000 | (newValue ? 0b001_0000 : 0)) }
+        get { rawValue & 0b100_0000 != 0 }
+        set { self = .init(rawValue: rawValue & ~0b100_0000 | (newValue ? 0b100_0000 : 0)) }
     }
 
     package let rawValue: UInt8
