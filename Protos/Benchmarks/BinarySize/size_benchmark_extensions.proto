@@ -1,0 +1,16 @@
+// Extensions of `SmallMessage`, used by the binary size benchmarks whose names
+// end in `Ext`. These are generated into their own module so that the other
+// benchmarks don't link them.
+
+edition = "2023";
+
+package size_benchmark;
+
+import "size_benchmark.proto";
+
+extend SmallMessage {
+  int32 ext_count = 100;
+  string ext_label = 101;
+  SmallMessage.Nested ext_nested = 102;
+  repeated int32 ext_values = 103;
+}

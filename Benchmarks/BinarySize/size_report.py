@@ -9,8 +9,10 @@ scenario itself, and toolchain/system files); bytes that no input file claims,
 such as symbol tables or stubs created by the linker, are reported as
 "linker-synthesized".
 
-The comparison also lists the symbols that were added, removed, or changed in
-size in each scenario, sorted by how much they changed.
+The comparison comes in two parts: a compact one (one row per scenario and the
+largest symbol changes), short enough for a pull request comment, and a
+detailed one with the buckets and the symbols that were added, removed, or
+changed in each scenario, sorted by how much they changed.
 
 Usage:
 
@@ -18,7 +20,8 @@ Usage:
         [--platform NAME] [--toolchain TEXT] [--revision TEXT] \\
         --scenario NAME BINARY MAP [--scenario NAME BINARY MAP ...]
 
-    size_report.py compare [--markdown compare.md] [--symbol-limit N] \\
+    size_report.py compare [--markdown comparison.md] \\
+        [--details-markdown comparison-details.md] [--symbol-limit N] \\
         base.json head.json
 """
 
@@ -90,7 +93,7 @@ def classify(input_path, scenario):
     library, member = m.group(1), m.group(2)
     if library == "SwiftProtobuf":
       return BUCKET_RUNTIME_WKT if member in RUNTIME_WKT_MEMBERS else BUCKET_RUNTIME
-    if library == "SizeBenchmarkProtos":
+    if library.startswith("SizeBenchmark"):
       return BUCKET_GENERATED
     return BUCKET_TOOLCHAIN
   if os.path.basename(input_path) == scenario + ".o":
@@ -389,8 +392,6 @@ def summarize_symbol_changes(name, changes):
 
 def render_symbol_changes(name, changes, limit):
   """Renders a collapsible section listing a scenario's symbol changes."""
-  if not any(changes.values()):
-    return [f"{name}: no symbol changes.", ""]
   shown = {kind: entries[:limit] for kind, entries in changes.items()}
   names = [e[0] for entries in shown.values() for e in entries]
   pretty = dict(zip(names, demangle(names)))
@@ -417,42 +418,149 @@ def render_symbol_changes(name, changes, limit):
   return lines
 
 
-def render_comparison(base, head, symbol_limit=20):
-  lines = [f"## Binary size changes ({head['platform']})", ""]
+def render_header(title, base, head):
+  lines = [f"## {title} ({head['platform']})", ""]
   lines.append(f"Base: `{base.get('revision') or 'base'}`, head: `{head.get('revision') or 'head'}`, "
                f"toolchain: `{head['toolchain']}`")
   if base["toolchain"] != head["toolchain"]:
     lines.append("")
     lines.append(f"**Warning:** the base was measured with a different toolchain (`{base['toolchain']}`).")
   lines.append("")
-  lines.append("| Scenario | Bucket | Base | Head | Change | % |")
-  lines.append("| :-- | :-- | --: | --: | --: | --: |")
+  return lines
+
+
+def scenario_changed(base_scenario, head_scenario):
+  """Returns whether a scenario's total or any of its buckets changed."""
+  if base_scenario is None or base_scenario["total"] != head_scenario["total"]:
+    return True
+  return any(
+      base_scenario["buckets"].get(bucket, 0) != head_scenario["buckets"].get(bucket, 0) for bucket in BUCKET_ORDER)
+
+
+def plural(count, noun):
+  """Returns `noun`, pluralized if `count` isn't 1."""
+  return noun if count == 1 else noun + "s"
+
+
+def render_comparison_summary(base, head, symbol_limit=10):
+  """Renders a compact comparison: one row per scenario, plus the largest symbol changes.
+
+  This is meant to be short enough for a pull request comment; the details
+  are in `render_comparison`.
+  """
+  lines = render_header("Binary size changes", base, head)
+  lines.append("| Scenario | Base | Head | Change | % |")
+  lines.append("| :-- | --: | --: | --: | --: |")
+  changed = 0
   for name, head_scenario in head["scenarios"].items():
     base_scenario = base["scenarios"].get(name)
     if base_scenario is None:
-      lines.append(f"| {name} | total | (new) | {format_bytes(head_scenario['total'])} | | |")
+      changed += 1
+      lines.append(f"| {name} | (new) | {format_bytes(head_scenario['total'])} | | |")
       continue
-    rows = [("**total**", base_scenario["total"], head_scenario["total"])]
-    for bucket in BUCKET_ORDER:
-      rows.append((bucket, base_scenario["buckets"].get(bucket, 0), head_scenario["buckets"].get(bucket, 0)))
-    for bucket, base_value, head_value in rows:
-      if bucket != "**total**" and base_value == 0 and head_value == 0:
-        continue
-      delta, percent = format_delta(base_value, head_value)
-      lines.append(f"| {name} | {bucket} | {format_bytes(base_value)} | {format_bytes(head_value)} | "
-                   f"{delta} | {percent} |")
+    if scenario_changed(base_scenario, head_scenario):
+      changed += 1
+    delta, percent = format_delta(base_scenario["total"], head_scenario["total"])
+    lines.append(f"| {name} | {format_bytes(base_scenario['total'])} | {format_bytes(head_scenario['total'])} | "
+                 f"{delta} | {percent} |")
   for name in base["scenarios"]:
     if name not in head["scenarios"]:
-      lines.append(f"| {name} | total | {format_bytes(base['scenarios'][name]['total'])} | (removed) | | |")
+      changed += 1
+      lines.append(f"| {name} | {format_bytes(base['scenarios'][name]['total'])} | (removed) | | |")
   lines.append("")
+
+  # A symbol usually changes the same way in every scenario that links it, so
+  # list each symbol once, with its largest change and the scenarios it changed
+  # in.
+  by_symbol = {}
+  for name, head_scenario in head["scenarios"].items():
+    base_scenario = base["scenarios"].get(name)
+    if base_scenario is None:
+      continue
+    for entries in diff_symbols(base_scenario["symbols"], head_scenario["symbols"]).values():
+      for symbol, _, base_size, head_size in entries:
+        delta = head_size - base_size
+        largest, scenarios = by_symbol.get(symbol, (0, []))
+        scenarios.append(name)
+        by_symbol[symbol] = (delta if abs(delta) > abs(largest) else largest, scenarios)
+
+  if changed == 0 and not by_symbol:
+    lines.append("No scenario changed size.")
+  else:
+    total = len(set(base["scenarios"]) | set(head["scenarios"]))
+    lines.append(f"{changed:,} of {total:,} {plural(total, 'scenario')} changed size or composition.")
+  if by_symbol:
+    ranked = sorted(by_symbol.items(), key=lambda kv: (-abs(kv[1][0]), kv[0]))
+    shown = ranked[:symbol_limit]
+    pretty = dict(zip([s for s, _ in shown], demangle([s for s, _ in shown])))
+    lines.append("")
+    count = len(by_symbol)
+    lines.append(f"<details><summary>Largest symbol changes ({count:,} {plural(count, 'symbol')} changed)</summary>")
+    lines.append("")
+    lines.append("| Change | Symbol | Scenarios |")
+    lines.append("| --: | :-- | :-- |")
+    for symbol, (delta, scenarios) in shown:
+      where = ", ".join(scenarios[:3]) + (f" and {len(scenarios) - 3} more" if len(scenarios) > 3 else "")
+      lines.append(f"| {format_signed(delta)} | {escape_cell(pretty[symbol])} | {escape_cell(where)} |")
+    if len(ranked) > len(shown):
+      lines.append(f"| | ...and {len(ranked) - len(shown):,} more | |")
+    lines.append("")
+    lines.append("</details>")
+  lines.append("")
+  lines.append("Per-bucket sizes and the symbols that changed in each scenario are in the detailed comparison "
+               "(the workflow run's summary page, or `comparison-details.md`).")
+  return "\n".join(lines).rstrip("\n") + "\n"
+
+
+def render_comparison(base, head, symbol_limit=20):
+  """Renders the detailed comparison: per-bucket sizes and symbol changes of every changed scenario."""
+  lines = render_header("Binary size changes in detail", base, head)
+  unchanged = []
+  rows = []
+  for name, head_scenario in head["scenarios"].items():
+    base_scenario = base["scenarios"].get(name)
+    if base_scenario is None:
+      rows.append(f"| {name} | total | (new) | {format_bytes(head_scenario['total'])} | | |")
+      continue
+    if not scenario_changed(base_scenario, head_scenario):
+      unchanged.append(name)
+      continue
+    values = [("**total**", base_scenario["total"], head_scenario["total"])]
+    for bucket in BUCKET_ORDER:
+      values.append((bucket, base_scenario["buckets"].get(bucket, 0), head_scenario["buckets"].get(bucket, 0)))
+    for bucket, base_value, head_value in values:
+      if bucket != "**total**" and base_value == head_value:
+        continue
+      delta, percent = format_delta(base_value, head_value)
+      rows.append(f"| {name} | {bucket} | {format_bytes(base_value)} | {format_bytes(head_value)} | "
+                  f"{delta} | {percent} |")
+  for name in base["scenarios"]:
+    if name not in head["scenarios"]:
+      rows.append(f"| {name} | total | {format_bytes(base['scenarios'][name]['total'])} | (removed) | | |")
+  if rows:
+    lines.append("Buckets that didn't change are left out.")
+    lines.append("")
+    lines.append("| Scenario | Bucket | Base | Head | Change | % |")
+    lines.append("| :-- | :-- | --: | --: | --: | --: |")
+    lines.extend(rows)
+    lines.append("")
+  if unchanged:
+    lines.append("No size changes: " + ", ".join(unchanged) + ".")
+    lines.append("")
   lines.append("### Symbol changes")
   lines.append("")
+  without_changes = []
   for name, head_scenario in head["scenarios"].items():
     base_scenario = base["scenarios"].get(name)
     if base_scenario is None:
       continue
     changes = diff_symbols(base_scenario["symbols"], head_scenario["symbols"])
-    lines.extend(render_symbol_changes(name, changes, symbol_limit))
+    if any(changes.values()):
+      lines.extend(render_symbol_changes(name, changes, symbol_limit))
+    else:
+      without_changes.append(name)
+  if without_changes:
+    lines.append("No symbol changes: " + ", ".join(without_changes) + ".")
   return "\n".join(lines).rstrip("\n") + "\n"
 
 
@@ -473,7 +581,8 @@ def command_analyze(args):
       "scenarios": scenarios,
   }
   with open(args.output, "w", encoding="utf-8") as f:
-    json.dump(report, f, indent=2)
+    # The symbol tables make the report large, so it isn't indented.
+    json.dump(report, f, separators=(",", ":"))
     f.write("\n")
   markdown = render_report(report)
   if args.markdown:
@@ -497,10 +606,16 @@ def non_negative_int(text):
 
 
 def command_compare(args):
-  markdown = render_comparison(load_report(args.base), load_report(args.head), args.symbol_limit)
+  base = load_report(args.base)
+  head = load_report(args.head)
+  summary = render_comparison_summary(base, head)
   if args.markdown:
-    write_text(args.markdown, markdown)
-  print(markdown)
+    write_text(args.markdown, summary)
+  details = render_comparison(base, head, args.symbol_limit)
+  if args.details_markdown:
+    write_text(args.details_markdown, details)
+  print(summary)
+  print(details)
 
 
 def main():
@@ -525,12 +640,13 @@ def main():
   analyze.set_defaults(func=command_analyze)
 
   compare = subparsers.add_parser("compare", help="Compare two JSON reports.")
-  compare.add_argument("--markdown", help="Path of a Markdown summary to write")
+  compare.add_argument("--markdown", help="Path of the compact Markdown comparison to write")
+  compare.add_argument("--details-markdown", help="Path of the detailed Markdown comparison to write")
   compare.add_argument(
       "--symbol-limit",
       type=non_negative_int,
       default=20,
-      help="Maximum number of added, removed, and changed symbols to list per scenario")
+      help="Maximum number of added, removed, and changed symbols to list per scenario in the details")
   compare.add_argument("base")
   compare.add_argument("head")
   compare.set_defaults(func=command_compare)

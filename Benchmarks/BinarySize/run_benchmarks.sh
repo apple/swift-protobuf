@@ -1,16 +1,18 @@
 #!/bin/bash
 #
-# Builds the binary size benchmark scenarios, links them the way a size-conscious
-# client would (static archives, dead stripping), and reports how many bytes of
-# each executable come from generated code, the SwiftProtobuf runtime, and
-# everything else.
+# Builds the binary size benchmark scenarios, links them against static archives
+# of the runtime and the generated code, and reports how many bytes of each
+# executable come from generated code, the SwiftProtobuf runtime, and everything
+# else.
 #
-# Like CompileTests/WeakImports/run_test.sh, this invokes the compiler and linker
-# directly instead of going through SwiftPM. SwiftPM links object files directly
-# (and on Linux it builds the runtime into a single object file), which prevents
-# the linker from leaving out the parts of the runtime that a client never uses.
-# Here, the runtime is compiled into one object file per source file and put in a
-# static archive.
+# This uses the same generator options, compiler flags, and linker flags as
+# CompileTests/WeakImports/run_test.sh, and like it, invokes the compiler and
+# linker directly instead of going through SwiftPM. The one difference is how the
+# runtime is built: on Linux, SwiftPM builds the runtime into a single object
+# file, which prevents the linker from leaving out the parts of the runtime that
+# a client never uses. Here, the runtime is compiled (with the same flags) into
+# one object file per source file and put in a static archive, like other build
+# systems do.
 #
 # With `--baseline <ref>`, the same scenarios are also built against the runtime
 # and `protoc-gen-swift` from `<ref>` (checked out into a temporary git worktree)
@@ -82,18 +84,53 @@ CLIENT_FLAGS=(
   -Xfrontend -disable-reflection-names
 )
 
+# The generated code uses weak imports, which look up some symbols by name at
+# runtime, so the executables need to allow unresolved symbols and (on Linux)
+# export their symbols. These are the same link flags that
+# CompileTests/WeakImports uses. On Linux, lld is used because size_report.py
+# reads its linker map format.
 LINK_FLAGS=()
 if [ "${OS}" = "Darwin" ]; then
-  LINK_FLAGS+=(-Xlinker -dead_strip)
+  LINK_FLAGS+=(
+    -Xlinker -dead_strip
+    -Xlinker -undefined -Xlinker dynamic_lookup
+  )
 else
-  LINK_FLAGS+=(-use-ld=lld -Xlinker --gc-sections)
+  LINK_FLAGS+=(
+    -use-ld=lld
+    -Xlinker -export-dynamic
+    -Xlinker --unresolved-symbols=ignore-in-object-files
+  )
 fi
 
 # Scenarios are listed explicitly so that their order in reports is stable.
 SCENARIOS=(
   Empty
   Accessors
+  AccessorsExt
+  BinaryParse
+  BinarySerialize
+  BinaryParseExt
+  BinarySerializeExt
+  TextParse
+  TextSerialize
+  JSONParse
+  JSONSerialize
+  All
+  AllExt
+  WellKnownTypes
+  LargeSchema
 )
+
+# Scenarios are built in parallel, one per CPU.
+if [ -z "${JOBS:-}" ]; then
+  JOBS="$(getconf _NPROCESSORS_ONLN 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"
+fi
+if ! [ "${JOBS}" -ge 1 ] 2>/dev/null; then
+  JOBS=1
+fi
+
+PROTO_DIR="${REPO_ROOT}/Protos/Benchmarks/BinarySize"
 
 echo "==> Testing size_report.py..."
 "${PYTHON}" "${SCRIPT_DIR}/size_report_test.py"
@@ -106,6 +143,43 @@ if [ -z "${PROTOC}" ]; then
   "${SWIFT}" build --package-path "${REPO_ROOT}" --product protoc
   PROTOC="$("${SWIFT}" build --package-path "${REPO_ROOT}" --show-bin-path)/protoc"
 fi
+
+# Compiles, links, and runs one scenario against the runtime and generated
+# modules in an output directory.
+#
+#   build_scenario <output directory> <scenario>
+build_scenario() {
+  local out="$1"
+  local scenario="$2"
+  local source="${SCRIPT_DIR}/Scenarios/${scenario}.swift"
+  local binary="${out}/scenarios/${scenario}"
+  local map="${out}/scenarios/${scenario}.map"
+
+  set -x
+  "${SWIFTC}" "${SWIFT_FLAGS[@]}" "${CLIENT_FLAGS[@]}" -parse-as-library \
+    -module-name "${scenario}" \
+    -I "${out}/runtime" -I "${out}/generated" \
+    -c "${source}" -o "${out}/scenarios/${scenario}.o"
+  local map_flags=(-Xlinker -Map="${map}")
+  if [ "${OS}" = "Darwin" ]; then
+    map_flags=(-Xlinker -map -Xlinker "${map}")
+  fi
+  "${SWIFTC}" "${out}/scenarios/${scenario}.o" \
+    "${out}/generated/libSizeBenchmarkExtensions.a" \
+    "${out}/generated/libSizeBenchmarkProtos.a" \
+    "${out}/generated/libSizeBenchmarkLargeProtos.a" \
+    "${out}/runtime/libSwiftProtobuf.a" \
+    "${LINK_FLAGS[@]}" "${map_flags[@]}" \
+    -o "${binary}"
+
+  # Make sure the scenario actually runs, and that it doesn't contain symbols
+  # it isn't supposed to.
+  "${binary}" > /dev/null
+  if grep -q "HAS-SYMBOL" "${source}"; then
+    "${PYTHON}" "${REPO_ROOT}/CompileTests/WeakImports/check_symbols.py" \
+      --binary "${binary}" --check-file "${source}"
+  fi
+}
 
 # Builds and measures the scenarios against the runtime and generator in a
 # source tree.
@@ -141,59 +215,71 @@ measure() {
     ranlib libSwiftProtobuf.a
   )
 
-  echo "==> [${revision}] Generating and compiling SizeBenchmarkProtos..."
+  echo "==> [${revision}] Generating the benchmark protos..."
+  # These are the same generator options that CompileTests/WeakImports uses:
+  # each proto file is its own module, and they import each other weakly.
   "${PROTOC}" \
     --plugin=protoc-gen-tfiws="${plugin}" \
     --tfiws_opt=Visibility=Public \
+    --tfiws_opt=ExperimentalWeakImports=true \
+    --tfiws_opt=ProtoPathModuleMappings="${PROTO_DIR}/module_mappings.pbascii" \
     --tfiws_out="${out}/generated-src" \
-    -I "${REPO_ROOT}/Protos/Benchmarks/BinarySize" \
-    "${REPO_ROOT}"/Protos/Benchmarks/BinarySize/*.proto
-  local generated_sources=()
-  while IFS= read -r -d '' f; do
-    generated_sources+=("${f}")
-  done < <(find "${out}/generated-src" -name '*.swift' -print0 | sort -z)
-  (
-    cd "${out}/generated"
-    "${SWIFTC}" "${SWIFT_FLAGS[@]}" "${CLIENT_FLAGS[@]}" -parse-as-library \
-      -module-name SizeBenchmarkProtos \
-      -I "${out}/runtime" \
-      -emit-module -emit-module-path "${out}/generated/SizeBenchmarkProtos.swiftmodule" \
-      -c "${generated_sources[@]}"
-    ar cr libSizeBenchmarkProtos.a ./*.o
-    ranlib libSizeBenchmarkProtos.a
-  )
+    -I "${PROTO_DIR}" \
+    "${PROTO_DIR}/size_benchmark.proto" \
+    "${PROTO_DIR}/size_benchmark_extensions.proto" \
+    "${PROTO_DIR}/size_benchmark_large.proto"
+
+  # Compiles a generated module into a static archive.
+  #
+  #   compile_generated_module <module name> <proto file base name>
+  compile_generated_module() {
+    local module="$1"
+    local base="$2"
+    echo "==> [${revision}] Compiling ${module}..."
+    mkdir -p "${out}/generated/${module}"
+    (
+      cd "${out}/generated/${module}"
+      "${SWIFTC}" "${SWIFT_FLAGS[@]}" "${CLIENT_FLAGS[@]}" -parse-as-library \
+        -module-name "${module}" \
+        -I "${out}/runtime" -I "${out}/generated" \
+        -emit-module -emit-module-path "${out}/generated/${module}.swiftmodule" \
+        -c "${out}/generated-src/${base}".*.swift
+      ar cr "${out}/generated/lib${module}.a" ./*.o
+      ranlib "${out}/generated/lib${module}.a"
+    )
+  }
+  compile_generated_module SizeBenchmarkProtos size_benchmark
+  compile_generated_module SizeBenchmarkExtensions size_benchmark_extensions
+  compile_generated_module SizeBenchmarkLargeProtos size_benchmark_large
+
+  local scenario
+  local pids=()
+  for scenario in "${SCENARIOS[@]}"; do
+    # Don't run more than `JOBS` scenario builds at once.
+    while [ "$(jobs -rp | wc -l)" -ge "${JOBS}" ]; do
+      sleep 0.2
+    done
+    echo "==> [${revision}] Building ${scenario}..."
+    build_scenario "${out}" "${scenario}" > "${out}/scenarios/${scenario}.log" 2>&1 &
+    pids+=("$!")
+  done
 
   local analyze_args=()
-  local scenario
-  for scenario in "${SCENARIOS[@]}"; do
-    echo "==> [${revision}] Building ${scenario}..."
-    local source="${SCRIPT_DIR}/Scenarios/${scenario}.swift"
-    local binary="${out}/scenarios/${scenario}"
-    local map="${out}/scenarios/${scenario}.map"
-    "${SWIFTC}" "${SWIFT_FLAGS[@]}" "${CLIENT_FLAGS[@]}" -parse-as-library \
-      -module-name "${scenario}" \
-      -I "${out}/runtime" -I "${out}/generated" \
-      -c "${source}" -o "${out}/scenarios/${scenario}.o"
-    local map_flags=(-Xlinker -Map="${map}")
-    if [ "${OS}" = "Darwin" ]; then
-      map_flags=(-Xlinker -map -Xlinker "${map}")
+  local failed=0
+  local i
+  for i in "${!SCENARIOS[@]}"; do
+    scenario="${SCENARIOS[$i]}"
+    if ! wait "${pids[$i]}"; then
+      echo "error: [${revision}] ${scenario} failed:" >&2
+      cat "${out}/scenarios/${scenario}.log" >&2
+      failed=1
     fi
-    "${SWIFTC}" "${out}/scenarios/${scenario}.o" \
-      "${out}/generated/libSizeBenchmarkProtos.a" \
-      "${out}/runtime/libSwiftProtobuf.a" \
-      "${LINK_FLAGS[@]}" "${map_flags[@]}" \
-      -o "${binary}"
-
-    # Make sure the scenario actually runs, and that it doesn't contain symbols
-    # it isn't supposed to.
-    "${binary}" > /dev/null
-    if grep -q "HAS-SYMBOL" "${source}"; then
-      "${PYTHON}" "${REPO_ROOT}/CompileTests/WeakImports/check_symbols.py" \
-        --binary "${binary}" --check-file "${source}"
-    fi
-
-    analyze_args+=(--scenario "${scenario}" "${binary}" "${map}")
+    analyze_args+=(--scenario "${scenario}" \
+      "${out}/scenarios/${scenario}" "${out}/scenarios/${scenario}.map")
   done
+  if [ "${failed}" -ne 0 ]; then
+    exit 1
+  fi
 
   "${PYTHON}" "${SCRIPT_DIR}/size_report.py" analyze \
     --platform "${PLATFORM}" \
@@ -228,5 +314,6 @@ measure "${REPO_ROOT}" "${BUILD_ROOT}/current" "$(describe_revision "${REPO_ROOT
 
 "${PYTHON}" "${SCRIPT_DIR}/size_report.py" compare \
   --markdown "${BUILD_ROOT}/comparison.md" \
+  --details-markdown "${BUILD_ROOT}/comparison-details.md" \
   "${BUILD_ROOT}/baseline/report.json" \
   "${BUILD_ROOT}/current/report.json"

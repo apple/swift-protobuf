@@ -63,24 +63,31 @@ def write_temp(contents):
   return f.name
 
 
-def report(symbols, total=None, buckets=None):
-  """Builds a minimal report with one scenario using the given symbols."""
-  size = sum(s[2] for s in symbols)
+def scenario(symbols):
+  """Builds a minimal scenario whose buckets are the sums of its symbols."""
+  buckets = {}
+  for _, bucket, size in symbols:
+    buckets[bucket] = buckets.get(bucket, 0) + size
+  return {
+      "total": sum(buckets.values()),
+      "file_size": 0,
+      "buckets": buckets,
+      "sections": {},
+      "top_symbols": [],
+      "symbols": symbols,
+  }
+
+
+def report(symbols=None, **scenarios):
+  """Builds a minimal report, by default with one `Accessors` scenario."""
+  if symbols is not None:
+    scenarios = {"Accessors": symbols, **scenarios}
   return {
       "schema_version": size_report.SCHEMA_VERSION,
       "platform": "test",
       "toolchain": "test toolchain",
       "revision": "rev",
-      "scenarios": {
-          "Accessors": {
-              "total": size if total is None else total,
-              "file_size": size,
-              "buckets": buckets or {"runtime": size},
-              "sections": {},
-              "top_symbols": [],
-              "symbols": symbols,
-          }
-      },
+      "scenarios": {name: scenario(symbols) for name, symbols in scenarios.items()},
   }
 
 
@@ -188,7 +195,64 @@ class CompareTest(unittest.TestCase):
   def test_render_comparison_without_symbol_changes(self, _):
     symbols = [["a", "runtime", 100]]
     markdown = size_report.render_comparison(report(symbols), report(symbols))
-    self.assertIn("Accessors: no symbol changes.", markdown)
+    self.assertIn("No size changes: Accessors.", markdown)
+    self.assertIn("No symbol changes: Accessors.", markdown)
+    self.assertNotIn("<details>", markdown)
+    self.assertNotIn("| Scenario |", markdown)
+
+  def test_render_comparison_leaves_out_unchanged_scenarios_and_buckets(self, _):
+    same = [["s", "scenario", 10]]
+    base = report(Empty=same, Accessors=[["a", "runtime", 100], ["g", "generated", 5]])
+    head = report(Empty=same, Accessors=[["a", "runtime", 90], ["g", "generated", 5]])
+    markdown = size_report.render_comparison(base, head)
+    self.assertIn("| Accessors | **total** | 105 | 95 | -10 | -9.52% |", markdown)
+    self.assertIn("| Accessors | runtime | 100 | 90 | -10 | -10.00% |", markdown)
+    self.assertNotIn("| Accessors | generated |", markdown)
+    self.assertNotIn("| Empty |", markdown)
+    self.assertIn("No size changes: Empty.", markdown)
+    self.assertIn("No symbol changes: Empty.", markdown)
+
+  def test_render_comparison_summary(self, _):
+    base = report(
+        Empty=[["s", "scenario", 10]],
+        Accessors=[["shared", "runtime", 100], ["gone", "runtime", 7]],
+        BinaryParse=[["shared", "runtime", 100], ["reader", "runtime", 50]])
+    head = report(
+        Empty=[["s", "scenario", 10]],
+        Accessors=[["shared", "runtime", 120]],
+        BinaryParse=[["shared", "runtime", 120], ["reader", "runtime", 50]],
+        JSONParse=[["json", "runtime", 9]])
+    markdown = size_report.render_comparison_summary(base, head)
+    self.assertIn("| Empty | 10 | 10 | 0 |  |", markdown)
+    self.assertIn("| Accessors | 107 | 120 | +13 | +12.15% |", markdown)
+    self.assertIn("| JSONParse | (new) | 9 | | |", markdown)
+    self.assertIn("3 of 4 scenarios changed size or composition.", markdown)
+    self.assertIn("<details><summary>Largest symbol changes (2 symbols changed)</summary>", markdown)
+    # Each symbol is listed once, with the scenarios it changed in.
+    self.assertIn("| +20 | demangled(shared) | Accessors, BinaryParse |", markdown)
+    self.assertIn("| -7 | demangled(gone) | Accessors |", markdown)
+    self.assertNotIn("Bucket", markdown)
+
+  def test_render_comparison_summary_counts_removed_scenarios(self, _):
+    base = report(Accessors=[["a", "runtime", 100]], Gone=[["g", "runtime", 5]])
+    head = report(Accessors=[["a", "runtime", 101]], New=[["n", "runtime", 7]])
+    markdown = size_report.render_comparison_summary(base, head)
+    self.assertIn("| Gone | 5 | (removed) | | |", markdown)
+    self.assertIn("3 of 3 scenarios changed size or composition.", markdown)
+    self.assertIn("(1 symbol changed)", markdown)
+
+  def test_render_comparison_summary_limits_symbols(self, _):
+    base = report([])
+    head = report([[f"s{i}", "runtime", i] for i in range(1, 6)])
+    markdown = size_report.render_comparison_summary(base, head, symbol_limit=2)
+    rows = [line for line in markdown.splitlines() if "demangled(" in line]
+    self.assertEqual(rows, ["| +5 | demangled(s5) | Accessors |", "| +4 | demangled(s4) | Accessors |"])
+    self.assertIn("| | ...and 3 more | |", markdown)
+
+  def test_render_comparison_summary_without_changes(self, _):
+    symbols = [["a", "runtime", 100]]
+    markdown = size_report.render_comparison_summary(report(symbols), report(symbols))
+    self.assertIn("No scenario changed size.", markdown)
     self.assertNotIn("<details>", markdown)
 
 
