@@ -223,4 +223,43 @@ final class Test_Bytecode: XCTestCase {
         }
         XCTAssertEqual(output, "38")
     }
+
+    func testProtoNameWriter_smallDeltas() {
+        var writer = ProtoNameInstructionWriter()
+        writer.writeSame(number: 1, name: "A")
+        writer.writeSame(number: 2, name: "B")
+        writer.writeSame(number: 10, name: "C")
+        XCTAssertEqual(writer.bytecode.stringLiteral, #""\0\u{1}A\0\u{1}B\0\u{2}\u{8}C\0""#)
+    }
+
+    func testProtoNameWriter_deltasWiderThanInt32() {
+        // `Int32.min` to `0` and `0` to `Int32.max` don't fit in an `Int32`, so they wrap around
+        // and are written as `Int32.min` and `Int32.max` respectively.
+        var writer = ProtoNameInstructionWriter()
+        writer.writeSame(number: Int32.min, name: "A")
+        writer.writeSame(number: 0, name: "B")
+        writer.writeSame(number: Int32.max, name: "C")
+        XCTAssertEqual(
+            writer.bytecode.stringLiteral,
+            #""\0\u{2}@@@@@\u{2}A\0\u{2}@@@@@\u{2}B\0\u{2}\u{7f}\u{7f}\u{7f}\u{7f}\u{7f}\u{1}C\0""#
+        )
+    }
+
+    func testProtoNameWriter_adjacentToInt32Min() {
+        var writer = ProtoNameInstructionWriter()
+        writer.writeSame(number: Int32.min, name: "A")
+        writer.writeSame(number: Int32.min + 1, name: "B")
+        XCTAssertEqual(writer.bytecode.stringLiteral, #""\0\u{2}@@@@@\u{2}A\0\u{1}B\0""#)
+    }
+
+    func testProtoNameWriter_int32MinToInt32Max() {
+        // The delta from `Int32.min` to `Int32.max` wraps around to `-1`.
+        var writer = ProtoNameInstructionWriter()
+        writer.writeSame(number: Int32.min, name: "A")
+        writer.writeSame(number: Int32.max, name: "B")
+        XCTAssertEqual(
+            writer.bytecode.stringLiteral,
+            #""\0\u{2}@@@@@\u{2}A\0\u{2}\u{7f}\u{7f}\u{7f}\u{7f}\u{7f}\u{3}B\0""#
+        )
+    }
 }

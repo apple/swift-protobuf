@@ -380,17 +380,18 @@ public struct _NameMap: ExpressibleByDictionaryLiteral {
     #endif  // !REMOVE_LEGACY_NAMEMAP_INITIALIZERS
 
     public init(bytecode: StaticString) {
-        var previousNumber = 0
+        // Field and case numbers are always `Int32`s. The generator writes the deltas between them
+        // with wrapping arithmetic so that gaps wider than `Int32.max` (e.g., from `Int32.min` to
+        // `0`) can be represented, so they must be undone with wrapping arithmetic here too.
+        var previousNumber: Int32 = 0
         BytecodeInterpreter<ProtoNameInstruction>(program: bytecode).execute { instruction, reader in
             func nextNumber() -> Int {
-                let next: Int
                 if instruction.hasExplicitDelta {
-                    next = previousNumber + Int(reader.nextInt32())
+                    previousNumber &+= reader.nextInt32()
                 } else {
-                    next = previousNumber + 1
+                    previousNumber &+= 1
                 }
-                previousNumber = next
-                return next
+                return Int(previousNumber)
             }
 
             switch instruction {

@@ -13,8 +13,8 @@ import SwiftProtobufPluginLibrary
 
 /// A convenience wrapper that adds operations to write `ProtoNameInstruction`s and their operands
 /// into bytecode streams.
-struct ProtoNameInstructionWriter {
-    private(set) var bytecode = BytecodeWriter<ProtoNameInstruction>()
+package struct ProtoNameInstructionWriter {
+    package private(set) var bytecode = BytecodeWriter<ProtoNameInstruction>()
 
     /// The previous field or case number written to the stream, which is used to compute deltas.
     private var previousNumber: Int32? = nil
@@ -25,7 +25,9 @@ struct ProtoNameInstructionWriter {
         !bytecode.hasData
     }
 
-    mutating func writeSame(number: Int32, name: String) {
+    package init() {}
+
+    package mutating func writeSame(number: Int32, name: String) {
         let delta = delta(updatingToNextNumber: number)
         if delta == 1 {
             bytecode.writeOpcode(of: .sameNext)
@@ -101,7 +103,10 @@ struct ProtoNameInstructionWriter {
             return number
         }
         precondition(number >= previousNumber, "field/case numbers must be written in ascending order")
-        let delta = number - previousNumber
+        // The gap between two numbers can be wider than `Int32.max` (e.g., from `Int32.min` to `0`),
+        // so let the delta wrap around. The runtime undoes this with a wrapping add, which recovers
+        // the exact number because numbers are always written in ascending order.
+        let delta = number &- previousNumber
         self.previousNumber = number
         return delta
     }
