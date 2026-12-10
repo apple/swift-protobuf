@@ -67,3 +67,25 @@ message SwiftEnumWithAliasTest {
     }
     repeated EnumWithAlias values = 1 [packed=true];
 }
+
+// Enums whose values are far enough apart that the gap between them doesn't
+// fit in an int32.
+message SwiftEnumFullRangeTest {
+    enum EnumFullRange {
+        ENUM_FULL_RANGE_LOWEST = -2147483648;
+        ENUM_FULL_RANGE_ZERO = 0;
+        ENUM_FULL_RANGE_HIGHEST = 2147483647;
+    }
+    enum EnumMinAdjacent {
+        ENUM_MIN_ADJACENT_LOWEST = -2147483648;
+        ENUM_MIN_ADJACENT_NEXT = -2147483647;
+        ENUM_MIN_ADJACENT_HIGHEST = 2147483647;
+    }
+    enum EnumMinMax {
+        ENUM_MIN_MAX_LOWEST = -2147483648;
+        ENUM_MIN_MAX_HIGHEST = 2147483647;
+    }
+    repeated EnumFullRange values1 = 1;
+    repeated EnumMinAdjacent values2 = 2;
+    repeated EnumMinMax values3 = 3;
+}
