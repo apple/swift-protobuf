@@ -8,6 +8,11 @@
 // For information on using the generated types, please see the documentation:
 //   https://github.com/apple/swift-protobuf/
 
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
 import SwiftProtobuf
 
 // If the compiler emits an error on this type, it is because this file
@@ -51,6 +56,68 @@ nonisolated struct Proto2Unittest_RepFieldSortMessage: Sendable {
   fileprivate var _s: String? = nil
 }
 
+nonisolated struct Proto2Unittest_RepFieldWithBoolForFastOverflow: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var b: [Bool] = []
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+nonisolated struct Proto2Unittest_RepeatedStringTrim: @unchecked Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var fastString: [String] {
+    get {_storage._fastString}
+    set {_uniqueStorage()._fastString = newValue}
+  }
+
+  var fastBytes: [Data] {
+    get {_storage._fastBytes}
+    set {_uniqueStorage()._fastBytes = newValue}
+  }
+
+  var miniString: [String] {
+    get {_storage._miniString}
+    set {_uniqueStorage()._miniString = newValue}
+  }
+
+  var miniBytes: [Data] {
+    get {_storage._miniBytes}
+    set {_uniqueStorage()._miniBytes = newValue}
+  }
+
+  var i32: Int32 {
+    get {_storage._i32 ?? 0}
+    set {_uniqueStorage()._i32 = newValue}
+  }
+  /// Returns true if `i32` has been explicitly set.
+  var hasI32: Bool {_storage._i32 != nil}
+  /// Clears the value of `i32`. Subsequent reads from it will return its default value.
+  mutating func clearI32() {_uniqueStorage()._i32 = nil}
+
+  var msg: Proto2Unittest_RepeatedStringTrim {
+    get {_storage._msg ?? Proto2Unittest_RepeatedStringTrim()}
+    set {_uniqueStorage()._msg = newValue}
+  }
+  /// Returns true if `msg` has been explicitly set.
+  var hasMsg: Bool {_storage._msg != nil}
+  /// Clears the value of `msg`. Subsequent reads from it will return its default value.
+  mutating func clearMsg() {_uniqueStorage()._msg = nil}
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _storage = _StorageClass.defaultInstance
+}
+
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 fileprivate nonisolated let _protobuf_package = "proto2_unittest"
@@ -89,6 +156,141 @@ nonisolated extension Proto2Unittest_RepFieldSortMessage: SwiftProtobuf.Message,
   static func ==(lhs: Proto2Unittest_RepFieldSortMessage, rhs: Proto2Unittest_RepFieldSortMessage) -> Bool {
     if lhs._i != rhs._i {return false}
     if lhs._s != rhs._s {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension Proto2Unittest_RepFieldWithBoolForFastOverflow: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".RepFieldWithBoolForFastOverflow"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}b\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeRepeatedBoolField(value: &self.b) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.b.isEmpty {
+      try visitor.visitRepeatedBoolField(value: self.b, fieldNumber: 1)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Proto2Unittest_RepFieldWithBoolForFastOverflow, rhs: Proto2Unittest_RepFieldWithBoolForFastOverflow) -> Bool {
+    if lhs.b != rhs.b {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension Proto2Unittest_RepeatedStringTrim: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".RepeatedStringTrim"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}fast_string\0\u{3}fast_bytes\0\u{2}\u{8}i32\0\u{1}msg\0\u{4}u?mini_string\0\u{3}mini_bytes\0")
+
+  fileprivate class _StorageClass {
+    var _fastString: [String] = []
+    var _fastBytes: [Data] = []
+    var _miniString: [String] = []
+    var _miniBytes: [Data] = []
+    var _i32: Int32? = nil
+    var _msg: Proto2Unittest_RepeatedStringTrim? = nil
+
+      // This property is used as the initial default value for new instances of the type.
+      // The type itself is protecting the reference to its storage via CoW semantics.
+      // This will force a copy to be made of this reference when the first mutation occurs;
+      // hence, it is safe to mark this as `nonisolated(unsafe)`.
+      static nonisolated(unsafe) let defaultInstance = _StorageClass()
+
+    private init() {}
+
+    init(copying source: _StorageClass) {
+      _fastString = source._fastString
+      _fastBytes = source._fastBytes
+      _miniString = source._miniString
+      _miniBytes = source._miniBytes
+      _i32 = source._i32
+      _msg = source._msg
+    }
+  }
+
+  fileprivate mutating func _uniqueStorage() -> _StorageClass {
+    if !isKnownUniquelyReferenced(&_storage) {
+      _storage = _StorageClass(copying: _storage)
+    }
+    return _storage
+  }
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    _ = _uniqueStorage()
+    try withExtendedLifetime(_storage) { (_storage: _StorageClass) in
+      while let fieldNumber = try decoder.nextFieldNumber() {
+        // The use of inline closures is to circumvent an issue where the compiler
+        // allocates stack space for every case branch when no optimizations are
+        // enabled. https://github.com/apple/swift-protobuf/issues/1034
+        switch fieldNumber {
+        case 1: try { try decoder.decodeRepeatedStringField(value: &_storage._fastString) }()
+        case 2: try { try decoder.decodeRepeatedBytesField(value: &_storage._fastBytes) }()
+        case 10: try { try decoder.decodeSingularInt32Field(value: &_storage._i32) }()
+        case 11: try { try decoder.decodeSingularMessageField(value: &_storage._msg) }()
+        case 4096: try { try decoder.decodeRepeatedStringField(value: &_storage._miniString) }()
+        case 4097: try { try decoder.decodeRepeatedBytesField(value: &_storage._miniBytes) }()
+        default: break
+        }
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    try withExtendedLifetime(_storage) { (_storage: _StorageClass) in
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every if/case branch local when no optimizations
+      // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+      // https://github.com/apple/swift-protobuf/issues/1182
+      if !_storage._fastString.isEmpty {
+        try visitor.visitRepeatedStringField(value: _storage._fastString, fieldNumber: 1)
+      }
+      if !_storage._fastBytes.isEmpty {
+        try visitor.visitRepeatedBytesField(value: _storage._fastBytes, fieldNumber: 2)
+      }
+      try { if let v = _storage._i32 {
+        try visitor.visitSingularInt32Field(value: v, fieldNumber: 10)
+      } }()
+      try { if let v = _storage._msg {
+        try visitor.visitSingularMessageField(value: v, fieldNumber: 11)
+      } }()
+      if !_storage._miniString.isEmpty {
+        try visitor.visitRepeatedStringField(value: _storage._miniString, fieldNumber: 4096)
+      }
+      if !_storage._miniBytes.isEmpty {
+        try visitor.visitRepeatedBytesField(value: _storage._miniBytes, fieldNumber: 4097)
+      }
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Proto2Unittest_RepeatedStringTrim, rhs: Proto2Unittest_RepeatedStringTrim) -> Bool {
+    if lhs._storage !== rhs._storage {
+      let storagesAreEqual: Bool = withExtendedLifetime((lhs._storage, rhs._storage)) { (_args: (_StorageClass, _StorageClass)) in
+        let _storage = _args.0
+        let rhs_storage = _args.1
+        if _storage._fastString != rhs_storage._fastString {return false}
+        if _storage._fastBytes != rhs_storage._fastBytes {return false}
+        if _storage._miniString != rhs_storage._miniString {return false}
+        if _storage._miniBytes != rhs_storage._miniBytes {return false}
+        if _storage._i32 != rhs_storage._i32 {return false}
+        if _storage._msg != rhs_storage._msg {return false}
+        return true
+      }
+      if !storagesAreEqual {return false}
+    }
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
