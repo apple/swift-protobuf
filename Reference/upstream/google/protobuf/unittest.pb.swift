@@ -5147,7 +5147,62 @@ nonisolated struct Proto2Unittest_OpenEnumMessage: Sendable {
 
   var repeatedClosed: [Proto2Unittest_ForeignEnum] = []
 
+  var optClosedSmall: Proto2Unittest_OpenEnumMessage.ClosedSmallEnum {
+    get {_optClosedSmall ?? .closedSmallZero}
+    set {_optClosedSmall = newValue}
+  }
+  /// Returns true if `optClosedSmall` has been explicitly set.
+  var hasOptClosedSmall: Bool {self._optClosedSmall != nil}
+  /// Clears the value of `optClosedSmall`. Subsequent reads from it will return its default value.
+  mutating func clearOptClosedSmall() {self._optClosedSmall = nil}
+
+  var repeatedClosedSmall: [Proto2Unittest_OpenEnumMessage.ClosedSmallEnum] = []
+
+  var optClosedLarge: Proto2Unittest_OpenEnumMessage.ClosedLargeEnum {
+    get {_optClosedLarge ?? .closedLargeMin}
+    set {_optClosedLarge = newValue}
+  }
+  /// Returns true if `optClosedLarge` has been explicitly set.
+  var hasOptClosedLarge: Bool {self._optClosedLarge != nil}
+  /// Clears the value of `optClosedLarge`. Subsequent reads from it will return its default value.
+  mutating func clearOptClosedLarge() {self._optClosedLarge = nil}
+
+  var repeatedClosedLarge: [Proto2Unittest_OpenEnumMessage.ClosedLargeEnum] = []
+
+  var enumOneof: Proto2Unittest_OpenEnumMessage.OneOf_EnumOneof? = nil
+
+  var oneofOpen: Proto2Unittest_OpenEnumMessage.TestEnum {
+    get {
+      if case .oneofOpen(let v)? = enumOneof {return v}
+      return .unknown
+    }
+    set {enumOneof = .oneofOpen(newValue)}
+  }
+
+  var oneofClosedSmall: Proto2Unittest_OpenEnumMessage.ClosedSmallEnum {
+    get {
+      if case .oneofClosedSmall(let v)? = enumOneof {return v}
+      return .closedSmallZero
+    }
+    set {enumOneof = .oneofClosedSmall(newValue)}
+  }
+
+  var oneofClosedLarge: Proto2Unittest_OpenEnumMessage.ClosedLargeEnum {
+    get {
+      if case .oneofClosedLarge(let v)? = enumOneof {return v}
+      return .closedLargeMin
+    }
+    set {enumOneof = .oneofClosedLarge(newValue)}
+  }
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  nonisolated enum OneOf_EnumOneof: Equatable, Sendable {
+    case oneofOpen(Proto2Unittest_OpenEnumMessage.TestEnum)
+    case oneofClosedSmall(Proto2Unittest_OpenEnumMessage.ClosedSmallEnum)
+    case oneofClosedLarge(Proto2Unittest_OpenEnumMessage.ClosedLargeEnum)
+
+  }
 
   nonisolated enum TestEnum: SwiftProtobuf.Enum, Swift.CaseIterable {
     typealias RawValue = Int
@@ -5191,10 +5246,33 @@ nonisolated struct Proto2Unittest_OpenEnumMessage: Sendable {
 
   }
 
+  nonisolated enum ClosedSmallEnum: Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case closedSmallZero = 0
+    case closedSmallOne = 1
+
+    init() {
+      self = .closedSmallZero
+    }
+
+  }
+
+  nonisolated enum ClosedLargeEnum: Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case closedLargeMin = -2147483648
+    case closedLargeZero = 0
+    case closedLargeMax = 2147483647
+
+    init() {
+      self = .closedLargeMin
+    }
+
+  }
+
   init() {}
 
   fileprivate var _optOpen: Proto2Unittest_OpenEnumMessage.TestEnum? = nil
   fileprivate var _optClosed: Proto2Unittest_ForeignEnum? = nil
+  fileprivate var _optClosedSmall: Proto2Unittest_OpenEnumMessage.ClosedSmallEnum? = nil
+  fileprivate var _optClosedLarge: Proto2Unittest_OpenEnumMessage.ClosedLargeEnum? = nil
 }
 
 /// Tests eager verification of a lazy message field.
@@ -17522,7 +17600,7 @@ nonisolated extension Proto2Unittest_TestMessageSize: SwiftProtobuf.Message, Swi
 
 nonisolated extension Proto2Unittest_OpenEnumMessage: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".OpenEnumMessage"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}opt_open\0\u{3}opt_closed\0\u{3}repeated_open\0\u{3}repeated_closed\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}opt_open\0\u{3}opt_closed\0\u{3}repeated_open\0\u{3}repeated_closed\0\u{3}opt_closed_small\0\u{3}repeated_closed_small\0\u{3}opt_closed_large\0\u{3}repeated_closed_large\0\u{3}oneof_open\0\u{3}oneof_closed_small\0\u{3}oneof_closed_large\0")
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
@@ -17534,6 +17612,34 @@ nonisolated extension Proto2Unittest_OpenEnumMessage: SwiftProtobuf.Message, Swi
       case 2: try { try decoder.decodeSingularEnumField(value: &self._optClosed) }()
       case 3: try { try decoder.decodeRepeatedEnumField(value: &self.repeatedOpen) }()
       case 4: try { try decoder.decodeRepeatedEnumField(value: &self.repeatedClosed) }()
+      case 5: try { try decoder.decodeSingularEnumField(value: &self._optClosedSmall) }()
+      case 6: try { try decoder.decodeRepeatedEnumField(value: &self.repeatedClosedSmall) }()
+      case 7: try { try decoder.decodeSingularEnumField(value: &self._optClosedLarge) }()
+      case 8: try { try decoder.decodeRepeatedEnumField(value: &self.repeatedClosedLarge) }()
+      case 9: try {
+        var v: Proto2Unittest_OpenEnumMessage.TestEnum?
+        try decoder.decodeSingularEnumField(value: &v)
+        if let v = v {
+          if self.enumOneof != nil {try decoder.handleConflictingOneOf()}
+          self.enumOneof = .oneofOpen(v)
+        }
+      }()
+      case 10: try {
+        var v: Proto2Unittest_OpenEnumMessage.ClosedSmallEnum?
+        try decoder.decodeSingularEnumField(value: &v)
+        if let v = v {
+          if self.enumOneof != nil {try decoder.handleConflictingOneOf()}
+          self.enumOneof = .oneofClosedSmall(v)
+        }
+      }()
+      case 11: try {
+        var v: Proto2Unittest_OpenEnumMessage.ClosedLargeEnum?
+        try decoder.decodeSingularEnumField(value: &v)
+        if let v = v {
+          if self.enumOneof != nil {try decoder.handleConflictingOneOf()}
+          self.enumOneof = .oneofClosedLarge(v)
+        }
+      }()
       default: break
       }
     }
@@ -17556,6 +17662,33 @@ nonisolated extension Proto2Unittest_OpenEnumMessage: SwiftProtobuf.Message, Swi
     if !self.repeatedClosed.isEmpty {
       try visitor.visitRepeatedEnumField(value: self.repeatedClosed, fieldNumber: 4)
     }
+    try { if let v = self._optClosedSmall {
+      try visitor.visitSingularEnumField(value: v, fieldNumber: 5)
+    } }()
+    if !self.repeatedClosedSmall.isEmpty {
+      try visitor.visitRepeatedEnumField(value: self.repeatedClosedSmall, fieldNumber: 6)
+    }
+    try { if let v = self._optClosedLarge {
+      try visitor.visitSingularEnumField(value: v, fieldNumber: 7)
+    } }()
+    if !self.repeatedClosedLarge.isEmpty {
+      try visitor.visitRepeatedEnumField(value: self.repeatedClosedLarge, fieldNumber: 8)
+    }
+    switch self.enumOneof {
+    case .oneofOpen?: try {
+      guard case .oneofOpen(let v)? = self.enumOneof else { preconditionFailure() }
+      try visitor.visitSingularEnumField(value: v, fieldNumber: 9)
+    }()
+    case .oneofClosedSmall?: try {
+      guard case .oneofClosedSmall(let v)? = self.enumOneof else { preconditionFailure() }
+      try visitor.visitSingularEnumField(value: v, fieldNumber: 10)
+    }()
+    case .oneofClosedLarge?: try {
+      guard case .oneofClosedLarge(let v)? = self.enumOneof else { preconditionFailure() }
+      try visitor.visitSingularEnumField(value: v, fieldNumber: 11)
+    }()
+    case nil: break
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -17564,6 +17697,11 @@ nonisolated extension Proto2Unittest_OpenEnumMessage: SwiftProtobuf.Message, Swi
     if lhs._optClosed != rhs._optClosed {return false}
     if lhs.repeatedOpen != rhs.repeatedOpen {return false}
     if lhs.repeatedClosed != rhs.repeatedClosed {return false}
+    if lhs._optClosedSmall != rhs._optClosedSmall {return false}
+    if lhs.repeatedClosedSmall != rhs.repeatedClosedSmall {return false}
+    if lhs._optClosedLarge != rhs._optClosedLarge {return false}
+    if lhs.repeatedClosedLarge != rhs.repeatedClosedLarge {return false}
+    if lhs.enumOneof != rhs.enumOneof {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
@@ -17571,6 +17709,14 @@ nonisolated extension Proto2Unittest_OpenEnumMessage: SwiftProtobuf.Message, Swi
 
 nonisolated extension Proto2Unittest_OpenEnumMessage.TestEnum: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0UNKNOWN\0\u{1}FOO\0\u{1}BAR\0\u{1}BAZ\0")
+}
+
+nonisolated extension Proto2Unittest_OpenEnumMessage.ClosedSmallEnum: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0CLOSED_SMALL_ZERO\0\u{1}CLOSED_SMALL_ONE\0")
+}
+
+nonisolated extension Proto2Unittest_OpenEnumMessage.ClosedLargeEnum: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}@@@@@\u{2}CLOSED_LARGE_MIN\0\u{2}@@@@@\u{2}CLOSED_LARGE_ZERO\0\u{2}\u{7f}\u{7f}\u{7f}\u{7f}\u{7f}\u{1}CLOSED_LARGE_MAX\0")
 }
 
 nonisolated extension Proto2Unittest_TestEagerlyVerifiedLazyMessage: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
