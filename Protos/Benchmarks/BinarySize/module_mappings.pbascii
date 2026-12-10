@@ -1,0 +1,12 @@
+mapping {
+  module_name: "SizeBenchmarkProtos"
+  proto_file_path: "size_benchmark.proto"
+}
+mapping {
+  module_name: "SizeBenchmarkExtensions"
+  proto_file_path: "size_benchmark_extensions.proto"
+}
+mapping {
+  module_name: "SizeBenchmarkLargeProtos"
+  proto_file_path: "size_benchmark_large.proto"
+}

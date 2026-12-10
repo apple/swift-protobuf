@@ -1,0 +1,559 @@
+// A larger schema used by the `LargeSchema` binary size benchmark to measure
+// how generated code grows with the number of messages. The messages are all
+// alike so that the cost per message is easy to compute.
+//
+// This file was generated with a short script; regenerate it rather than
+// editing the messages by hand if the shape needs to change.
+
+edition = "2023";
+
+package size_benchmark.large;
+
+message Message01 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+}
+
+message Message02 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message01 child = 8;
+}
+
+message Message03 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message02 child = 8;
+}
+
+message Message04 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message03 child = 8;
+}
+
+message Message05 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message04 child = 8;
+}
+
+message Message06 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message05 child = 8;
+}
+
+message Message07 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message06 child = 8;
+}
+
+message Message08 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message07 child = 8;
+}
+
+message Message09 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message08 child = 8;
+}
+
+message Message10 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message09 child = 8;
+}
+
+message Message11 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message10 child = 8;
+}
+
+message Message12 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message11 child = 8;
+}
+
+message Message13 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message12 child = 8;
+}
+
+message Message14 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message13 child = 8;
+}
+
+message Message15 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message14 child = 8;
+}
+
+message Message16 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message15 child = 8;
+}
+
+message Message17 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message16 child = 8;
+}
+
+message Message18 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message17 child = 8;
+}
+
+message Message19 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message18 child = 8;
+}
+
+message Message20 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message19 child = 8;
+}
+
+message Message21 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message20 child = 8;
+}
+
+message Message22 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message21 child = 8;
+}
+
+message Message23 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message22 child = 8;
+}
+
+message Message24 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message23 child = 8;
+}
+
+message Message25 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message24 child = 8;
+}
+
+message Message26 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message25 child = 8;
+}
+
+message Message27 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message26 child = 8;
+}
+
+message Message28 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message27 child = 8;
+}
+
+message Message29 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message28 child = 8;
+}
+
+message Message30 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message29 child = 8;
+}
+
+message Message31 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message30 child = 8;
+}
+
+message Message32 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message31 child = 8;
+}
+
+message Message33 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message32 child = 8;
+}
+
+message Message34 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message33 child = 8;
+}
+
+message Message35 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message34 child = 8;
+}
+
+message Message36 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message35 child = 8;
+}
+
+message Message37 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message36 child = 8;
+}
+
+message Message38 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message37 child = 8;
+}
+
+message Message39 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message38 child = 8;
+}
+
+message Message40 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message39 child = 8;
+}
+
+message Message41 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message40 child = 8;
+}
+
+message Message42 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message41 child = 8;
+}
+
+message Message43 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message42 child = 8;
+}
+
+message Message44 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message43 child = 8;
+}
+
+message Message45 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message44 child = 8;
+}
+
+message Message46 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message45 child = 8;
+}
+
+message Message47 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message46 child = 8;
+}
+
+message Message48 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message47 child = 8;
+}
+
+message Message49 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message48 child = 8;
+}
+
+message Message50 {
+  int32 id = 1;
+  int64 count = 2;
+  string name = 3;
+  bool flag = 4;
+  double value = 5;
+  bytes data = 6;
+  repeated int32 values = 7;
+  Message49 child = 8;
+}

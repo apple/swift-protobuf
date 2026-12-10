@@ -2,9 +2,9 @@ name: Binary Size
 
 # Runs the binary size benchmarks in Benchmarks/BinarySize against the commit
 # being tested and against its first parent (for a pull request, the PR merged
-# into the latest base branch and that base branch), and writes the comparison
-# to the job summary (the run's "Summary" page). The full reports and linker
-# maps are uploaded as the `binary-size-report` artifact.
+# into the latest base branch and that base branch), and writes the short and
+# detailed comparisons to the job summary (the run's "Summary" page). The full
+# reports and linker maps are uploaded as the `binary-size-report` artifact.
 #
 # This only uses `pull_request` with a read-only token, so it is safe to run on
 # pull requests from forks: the PR's code runs, but it can't write to the
@@ -65,6 +65,8 @@ jobs:
         {
           cat "${build_dir}/comparison.md"
           echo
+          cat "${build_dir}/comparison-details.md"
+          echo
           cat "${build_dir}/current/report.md"
         } > "${summary}"
         cat "${summary}"
@@ -96,6 +98,7 @@ jobs:
         name: binary-size-report
         path: |
           Benchmarks/BinarySize/.build/comparison.md
+          Benchmarks/BinarySize/.build/comparison-details.md
           Benchmarks/BinarySize/.build/pr.json
           Benchmarks/BinarySize/.build/baseline/report.*
           Benchmarks/BinarySize/.build/current/report.*

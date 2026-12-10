@@ -2,8 +2,11 @@
 //
 // Keep this schema small and stable: changing it changes every benchmark
 // result, which makes comparisons across revisions meaningless.
+//
+// This uses editions (rather than proto3) so that `SmallMessage` can be
+// extended by size_benchmark_extensions.proto.
 
-syntax = "proto3";
+edition = "2023";
 
 package size_benchmark;
 
@@ -29,5 +32,12 @@ message SmallMessage {
   Nested nested = 8;
   repeated int32 values = 9;
   map<string, int32> counts = 10;
-  optional string note = 11;
+  string note = 11;
+
+  oneof choice {
+    string text_choice = 12;
+    Nested nested_choice = 13;
+  }
+
+  extensions 100 to 199;
 }

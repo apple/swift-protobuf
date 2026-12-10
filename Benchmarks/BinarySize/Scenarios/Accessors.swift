@@ -30,11 +30,13 @@ struct Accessors {
         message.values = [seed, seed &* 2]
         message.counts[name] = seed
         message.note = "note"
+        message.textChoice = name
 
         var copy = message
         copy.clearNote()
         copy.clearNested()
         copy.values.append(seed &* 3)
+        copy.nestedChoice.id = seed
 
         print(
             message.id,
@@ -49,9 +51,11 @@ struct Accessors {
             message.values.count,
             message.counts[name] ?? 0,
             message.hasNote,
+            message.textChoice,
             copy.hasNote,
             copy.hasNested,
-            copy.values.count
+            copy.values.count,
+            copy.nestedChoice.id
         )
     }
 }

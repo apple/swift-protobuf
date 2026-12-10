@@ -1,0 +1,42 @@
+import SizeBenchmarkProtos
+
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
+
+/// Serializes a message to the binary format.
+///
+/// Field values are derived from the command line arguments so that the optimizer cannot constant-fold the
+/// serialization away.
+@main
+struct BinarySerialize {
+    static func main() {
+        let arguments = CommandLine.arguments
+        let seed = Int32(truncatingIfNeeded: arguments.count)
+        let name = arguments[0]
+
+        var message = SizeBenchmark_SmallMessage()
+        message.id = seed
+        message.timestamp = Int64(seed) * 1000
+        message.enabled = seed % 2 == 1
+        message.score = Double(seed) / 3
+        message.name = name
+        message.payload = Data(name.utf8)
+        message.kind = seed > 1 ? .second : .first
+        message.nested.id = seed &+ 1
+        message.nested.label = "nested"
+        message.values = [seed, seed &* 2]
+        message.counts[name] = seed
+        message.note = "note"
+        message.textChoice = name
+
+        do {
+            let bytes: [UInt8] = try message.serializedBytes()
+            print(bytes.count)
+        } catch {
+            print("error: \(error)")
+        }
+    }
+}
