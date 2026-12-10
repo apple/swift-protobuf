@@ -42,7 +42,7 @@ extension MessageSchema {
                 }
 
                 let component = UTF8Name(UnsafeBufferPointer(rebasing: utf8[cursor..<end]))
-                guard let fieldNumber = currentTable.fieldNumber(forTextName: component) else {
+                guard let fieldNumber = currentTable.fieldNumber(forProtoName: component) else {
                     return false
                 }
 

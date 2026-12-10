@@ -66,3 +66,40 @@ message NestingGroupsMessage {
     }
   }
 }
+
+// Groups whose proto names, text format names, and JSON names all differ.
+message GroupNamesMessage {
+  // Proto name "my_group", text format name "My_Group", JSON name "myGroup".
+  optional group My_Group = 1 {
+    optional int32 a = 1;
+  }
+  // Proto name "optgroup", text format name "OptGroup", JSON name "customGroup".
+  optional group OptGroup = 2 [json_name = "customGroup"] {
+    optional int32 a = 1;
+  }
+  // Proto name "emptyjsongroup", text format name "EmptyJsonGroup", JSON name "".
+  optional group EmptyJsonGroup = 3 [json_name = ""] {
+    optional int32 a = 1;
+  }
+}
+
+// Another field's json_name may match a group's text format name or proto name.
+message GroupJSONNameCollisions {
+  optional group OptionalGroup = 1 {
+    optional int32 a = 1;
+  }
+  optional group My_Group = 2 {
+    optional int32 a = 1;
+  }
+  optional int32 other = 3 [json_name = "OptionalGroup"];
+  optional int32 other2 = 4 [json_name = "my_group"];
+}
+
+// protoc checks reserved names against the proto name of a group ("optionalgroup"), so the
+// text format name of the group may be reserved.
+message GroupReservedTextName {
+  reserved "OptionalGroup";
+  optional group OptionalGroup = 1 {
+    optional int32 a = 1;
+  }
+}

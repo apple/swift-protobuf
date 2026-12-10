@@ -739,6 +739,11 @@ extension MessageSchema {
         withReflectionTable { $0 }
     }
 
+    /// Returns the proto name for the given field number.
+    func protoName(forFieldNumber number: UInt32) -> UTF8Name? {
+        withReflectionTable { $0.protoName(forFieldNumber: number) }
+    }
+
     /// Returns the text name for the given field number.
     func textName(forFieldNumber number: UInt32) -> UTF8Name? {
         withReflectionTable { $0.textName(forFieldNumber: number) }
@@ -751,23 +756,7 @@ extension MessageSchema {
 
     /// Returns the field number for the given text name.
     func fieldNumber(forTextName name: String) -> UInt32? {
-        withReflectionTable { reflectionTable in
-            // Fast path: Binary search in the reflection table.
-            if let number = reflectionTable.fieldNumber(forTextName: name) {
-                return number
-            }
-            // Slow path: If it wasn't found, check if it's a group name spelled in
-            // lowercase form.
-            let lowercaseName = name.lowercased()
-            for field in fields where field.rawFieldType == .group {
-                if let textName = reflectionTable.textName(forFieldNumber: field.fieldNumber),
-                    String(decoding: textName.buffer, as: UTF8.self).lowercased() == lowercaseName
-                {
-                    return field.fieldNumber
-                }
-            }
-            return nil
-        }
+        withReflectionTable { $0.fieldNumber(forTextName: name) }
     }
 
     /// Returns the field number for the given JSON name.

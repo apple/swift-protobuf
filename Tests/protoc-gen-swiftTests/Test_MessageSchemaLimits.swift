@@ -39,8 +39,9 @@ private final class LayoutField: FieldGenerator {
 
     var isRequired: Bool { false }
     var hasPresence: Bool { true }
-    var name: String { "f\(number)" }
-    var jsonName: String { name }
+    var protoName: String { "f\(number)" }
+    var textName: String { protoName }
+    var jsonName: String { protoName }
     var stableStride: Int {
         switch rawFieldType {
         case .bool: return 1

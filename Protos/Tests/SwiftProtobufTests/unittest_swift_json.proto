@@ -49,3 +49,19 @@ message TestEvilJson {
   int32 low_codepoint = 7 [json_name = "\1"];
   int32 non_ascii = 8 [json_name = "日本語"];
 }
+
+// protoc only checks a json_name against the other fields' json_names and
+// against their default (lowerCamelCase) names, so a json_name is allowed to
+// be the proto name of a different field in the same message.
+message TestJSONNameCollision {
+  int32 a = 1 [json_name = "first"];
+  int32 b = 2 [json_name = "a"];
+  int32 c_d = 3 [json_name = "second"];
+  int32 e = 4 [json_name = "c_d"];
+  int32 f = 5 [json_name = "g"];
+  int32 g = 6 [json_name = "third"];
+  // x_y has no json_name of its own, so "x_y" is only its proto name while
+  // also being z's json_name.
+  int32 x_y = 7;
+  int32 z = 8 [json_name = "x_y"];
+}

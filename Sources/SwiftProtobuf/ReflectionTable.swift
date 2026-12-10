@@ -54,30 +54,38 @@
 /// beginning of the section.
 ///
 /// ```
-/// +---------------------+---------------------+-----------------+-------------+-----------------+
-/// | Bytes 0-1           | Bytes 2-3           | Bytes 4-5       | Bytes 6-7   | Bytes 8...      |
-/// | Distinct JSON count | Reserved name count | Text name count | (Padding)   | Tables and text |
-/// +---------------------+---------------------+-----------------+-------------+-----------------+
+/// +---------------------+---------------------+------------------+---------------------+-----------------+
+/// | Bytes 0-1           | Bytes 2-3           | Bytes 4-5        | Bytes 6-7           | Bytes 8...      |
+/// | Distinct JSON count | Reserved name count | Proto name count | Distinct text count | Tables and text |
+/// +---------------------+---------------------+------------------+---------------------+-----------------+
 /// ```
 ///
-/// *   **Distinct JSON count**: The number of fields whose JSON names differ from their text format
-///     names.
+/// *   **Distinct JSON count**: The number of fields whose JSON names differ from their proto names.
 /// *   **Reserved name count**: The number of reserved names.
-/// *   **Text name count**: The total count of entries in the text name to number table.
+/// *   **Proto name count**: The total count of entries in the proto name to number table.
+/// *   **Distinct text count**: The number of group-like fields whose text format names (the name of
+///     the message type) differ from their proto names.
 ///
 /// Following the header are the tables and the name data blob:
 ///
-/// *   **Field number to text offset table** (size: `fieldCount * 8` bytes): A sequence of pairs of
-///     `UInt32` values `[FieldNumber, TaggedTextOffset]`. The `TaggedTextOffset` is an offset into
-///     the name data blob. Its high bit indicates whether the field has a distinct JSON name (1) or
-///     not (0).
-/// *   **Text offset to field number table** (size: `textNameTableCount * 8` bytes): A sequence of
-///     pairs of `UInt32` values `[TextOffset, FieldNumber]`. This table is sorted by the string
-///     value at `TextOffset` to allow binary search.
+/// *   **Field number to proto offset table** (size: `fieldCount * 8` bytes): A sequence of pairs of
+///     `UInt32` values `[FieldNumber, TaggedProtoOffset]`. The low 30 bits of `TaggedProtoOffset`
+///     are an offset into the name data blob. Bit 31 indicates whether the field has a distinct
+///     JSON name (1) or not (0), and bit 30 indicates whether the field has a distinct text format
+///     name (1) or not (0).
+/// *   **Proto offset to field number table** (size: `protoNameTableCount * 8` bytes): A sequence
+///     of pairs of `UInt32` values `[ProtoOffset, FieldNumber]`. This table is sorted by the string
+///     value at `ProtoOffset` to allow binary search. Reserved names are also stored in this table,
+///     with a field number of 0.
 /// *   **JSON name offset to field number table** (size: `distinctJSONNameCount * 8` bytes): A
 ///     sequence of pairs of `UInt32` values `[JSONOffset, FieldNumber]`. This table is sorted by
 ///     the string value at `JSONOffset` to allow binary search.
+/// *   **Group text name offset to field number table** (size: `distinctTextNameCount * 8` bytes):
+///     A sequence of pairs of `UInt32` values `[TextOffset, FieldNumber]`. This table is sorted by
+///     the string value at `TextOffset` to allow binary search.
 /// *   **Name data blob**: A sequence of null-terminated UTF-8 strings containing the field names.
+///     For each field, the proto name is followed by the JSON name (if distinct) and then the text
+///     format name (if distinct).
 ///
 /// ### Section 1 Layout
 ///
@@ -137,12 +145,40 @@ private func loadUInt32(from bytes: UnsafeRawBufferPointer, at offset: Int) -> U
     UInt32(littleEndian: bytes.load(fromByteOffset: offset, as: UInt32.self))
 }
 
+/// The bit set in a tagged proto offset when the field or enum case has a JSON name that differs
+/// from its proto name.
+private let hasDistinctJSONNameTag: UInt32 = 0x8000_0000
+
+/// The bit set in a tagged proto offset when the group-like field has a text format name that
+/// differs from its proto name.
+private let hasDistinctTextNameTag: UInt32 = 0x4000_0000
+
+/// The bits of a tagged proto offset that hold the offset into the name data blob.
+private let nameOffsetMask: UInt32 = 0x3fff_ffff
+
 extension ReflectionTable {
-    /// Returns the text name for the given field number.
+    /// Returns the proto name for the given field number.
+    package func protoName(forFieldNumber fieldNumber: UInt32) -> UTF8Name? {
+        guard protoNameTableCount > 0 else { return nil }
+        guard let taggedOffset = taggedProtoOffset(forFieldNumber: fieldNumber) else { return nil }
+        return nthName(at: taggedOffset, skipping: 0)
+    }
+
+    /// Returns the text format name for the given field number.
+    ///
+    /// This is the name of the message type for group-like fields and the proto name for all other
+    /// fields.
     package func textName(forFieldNumber fieldNumber: UInt32) -> UTF8Name? {
-        guard textNameTableCount > 0 else { return nil }
-        guard let offset = taggedTextOffset(forFieldNumber: fieldNumber) else { return nil }
-        return name(at: offset)
+        guard protoNameTableCount > 0 else { return nil }
+        guard let taggedOffset = taggedProtoOffset(forFieldNumber: fieldNumber) else { return nil }
+        let skipping: Int
+        if taggedOffset & hasDistinctTextNameTag == 0 {
+            skipping = 0
+        } else {
+            // The text format name comes after the JSON name, if present.
+            skipping = taggedOffset & hasDistinctJSONNameTag == 0 ? 1 : 2
+        }
+        return nthName(at: taggedOffset, skipping: skipping)
     }
 
     /// Returns the text name for the given enum case.
@@ -152,9 +188,9 @@ extension ReflectionTable {
 
     /// Returns the JSON name for the given field number.
     package func jsonName(forFieldNumber fieldNumber: UInt32) -> UTF8Name? {
-        guard textNameTableCount > 0 else { return nil }
-        guard let offset = taggedTextOffset(forFieldNumber: fieldNumber) else { return nil }
-        return secondName(at: offset)
+        guard protoNameTableCount > 0 else { return nil }
+        guard let taggedOffset = taggedProtoOffset(forFieldNumber: fieldNumber) else { return nil }
+        return nthName(at: taggedOffset, skipping: taggedOffset & hasDistinctJSONNameTag == 0 ? 0 : 1)
     }
 
     /// Returns the JSON name for the given enum case.
@@ -162,35 +198,60 @@ extension ReflectionTable {
         jsonName(forFieldNumber: UInt32(bitPattern: enumCase))
     }
 
-    /// Returns the field number with the given exact UTF-8 text name.
-    package func fieldNumber(forTextName name: UTF8Name) -> UInt32? {
-        let num = rawNumber(forTextName: name)
+    /// Returns the field number with the given exact UTF-8 proto name.
+    package func fieldNumber(forProtoName name: UTF8Name) -> UInt32? {
+        let num = rawNumber(forProtoName: name)
         // We might hit a reserved name with a number of 0, so convert that to nil.
         return num == 0 ? nil : num
     }
 
-    /// Returns the field number with the given text name.
-    package func fieldNumber(forTextName name: String) -> UInt32? {
-        let num = rawNumber(forTextName: name)
+    /// Returns the field number with the given proto name.
+    package func fieldNumber(forProtoName name: String) -> UInt32? {
+        let num = rawNumber(forProtoName: name)
         // We might hit a reserved name with a number of 0, so convert that to nil.
         return num == 0 ? nil : num
+    }
+
+    /// Returns the field number with the given text format name.
+    ///
+    /// Text format accepts the proto name of any field, as well as the name of the message type for
+    /// group-like fields.
+    private func fieldNumber(forTextName name: UTF8Name) -> UInt32? {
+        // A reserved name has a number of 0. Group text names are checked even in that case, since
+        // a reserved name may match the message type name of a group-like field (but never its
+        // proto name).
+        if let num = rawNumber(forProtoName: name), num != 0 {
+            return num
+        }
+        return rawNumber(forGroupTextName: name)
+    }
+
+    /// Returns the field number with the given text format name.
+    ///
+    /// Text format accepts the proto name of any field, as well as the name of the message type for
+    /// group-like fields.
+    package func fieldNumber(forTextName name: String) -> UInt32? {
+        UTF8Name.withTemporary(viewing: name) { fieldNumber(forTextName: $0) }
     }
 
     /// Returns the enum case with the given text name.
     package func enumCase(forTextName name: String) -> Int32? {
-        rawNumber(forTextName: name).map(Int32.init(bitPattern:))
+        rawNumber(forProtoName: name).map(Int32.init(bitPattern:))
     }
 
     /// Returns the field number with the given JSON name.
+    ///
+    /// JSON accepts the JSON name or the proto name of any field. If one field's JSON name is the
+    /// same as another field's proto name, the JSON name takes precedence.
     package func fieldNumber(forJSONName name: String) -> UInt32? {
-        let num = rawNumber(forJSONName: name) ?? fieldNumber(forTextName: name)
+        let num = rawNumber(forJSONName: name) ?? rawNumber(forProtoName: name)
         // We might hit a reserved name with a number of 0, so convert that to nil.
         return num == 0 ? nil : num
     }
 
     /// Returns the enum case with the given JSON name.
     package func enumCase(forJSONName name: String) -> Int32? {
-        guard let number = rawNumber(forJSONName: name) ?? rawNumber(forTextName: name) else { return nil }
+        guard let number = rawNumber(forJSONName: name) ?? rawNumber(forProtoName: name) else { return nil }
         return Int32(bitPattern: number)
     }
 }
@@ -244,12 +305,8 @@ extension ReflectionTable {
 
     /// Returns true if the given name is reserved.
     package func isNameReserved(_ name: String) -> Bool {
-        let fieldTableSize = fieldCount &* 2 &* MemoryLayout<UInt32>.size
-        return number(
-            for: name,
-            inTableStartingAt: 3 &* MemoryLayout<UInt32>.size &+ fieldTableSize,
-            count: textNameTableCount
-        ) == 0
+        guard reservedNameCount > 0 else { return false }
+        return rawNumber(forProtoName: name) == 0
     }
 
     /// Returns the bounds of the given section.
@@ -280,7 +337,7 @@ extension ReflectionTable {
 
 extension ReflectionTable {
     /// Returns the count of fields with distinct JSON names (i.e., that differ from
-    /// their text names).
+    /// their proto names).
     @inline(__always) @_alwaysEmitIntoClient
     private var distinctJSONNameCount: Int {
         data.withUnsafeBytes { bytes in
@@ -296,69 +353,93 @@ extension ReflectionTable {
         }
     }
 
-    /// Returns the total count of entries in the text name to number table.
+    /// Returns the total count of entries in the proto name to number table.
     @inline(__always) @_alwaysEmitIntoClient
-    private var textNameTableCount: Int {
+    private var protoNameTableCount: Int {
         data.withUnsafeBytes { bytes in
             Int(loadUInt16(from: bytes, at: firstSectionStart &+ 4))
         }
     }
 
-    /// The offset of the name table within the reflection data.
+    /// Returns the count of group-like fields with distinct text format names (i.e., that differ
+    /// from their proto names).
     @inline(__always) @_alwaysEmitIntoClient
-    private var nameTableOffset: Int {
+    private var distinctTextNameCount: Int {
+        data.withUnsafeBytes { bytes in
+            Int(loadUInt16(from: bytes, at: firstSectionStart &+ 6))
+        }
+    }
+
+    /// The offset of the proto name to number table within the reflection data.
+    @inline(__always) @_alwaysEmitIntoClient
+    private var protoNameTableOffset: Int {
         3 &* MemoryLayout<UInt32>.size
             &+ 2 &* fieldCount &* MemoryLayout<UInt32>.size
-            &+ 2 &* textNameTableCount &* MemoryLayout<UInt32>.size
+    }
+
+    /// The offset of the JSON name to number table within the reflection data.
+    @inline(__always) @_alwaysEmitIntoClient
+    private var jsonNameTableOffset: Int {
+        protoNameTableOffset
+            &+ 2 &* protoNameTableCount &* MemoryLayout<UInt32>.size
+    }
+
+    /// The offset of the group text name to number table within the reflection data.
+    @inline(__always) @_alwaysEmitIntoClient
+    private var groupTextNameTableOffset: Int {
+        jsonNameTableOffset
             &+ 2 &* distinctJSONNameCount &* MemoryLayout<UInt32>.size
     }
 
-    /// Returns the field or enum case number associated with the given exact UTF-8 text name.
-    private func rawNumber(forTextName name: UTF8Name) -> UInt32? {
-        let fieldTableSize = fieldCount &* 2 &* MemoryLayout<UInt32>.size
-        return number(
-            for: name,
-            inTableStartingAt: 3 &* MemoryLayout<UInt32>.size &+ fieldTableSize,
-            count: textNameTableCount
-        )
+    /// The offset of the name table within the reflection data.
+    @inline(__always) @_alwaysEmitIntoClient
+    private var nameTableOffset: Int {
+        groupTextNameTableOffset
+            &+ 2 &* distinctTextNameCount &* MemoryLayout<UInt32>.size
     }
 
-    /// Returns the field or enum case number associated with the given text name.
-    private func rawNumber(forTextName name: String) -> UInt32? {
-        let fieldTableSize = fieldCount &* 2 &* MemoryLayout<UInt32>.size
-        return number(
-            for: name,
-            inTableStartingAt: 3 &* MemoryLayout<UInt32>.size &+ fieldTableSize,
-            count: textNameTableCount
-        )
+    /// Returns the field or enum case number associated with the given exact UTF-8 proto name.
+    ///
+    /// The returned number is 0 if the name is reserved.
+    private func rawNumber(forProtoName name: UTF8Name) -> UInt32? {
+        number(for: name, inTableStartingAt: protoNameTableOffset, count: protoNameTableCount)
+    }
+
+    /// Returns the field or enum case number associated with the given proto name.
+    ///
+    /// The returned number is 0 if the name is reserved.
+    private func rawNumber(forProtoName name: String) -> UInt32? {
+        number(for: name, inTableStartingAt: protoNameTableOffset, count: protoNameTableCount)
     }
 
     /// Returns the field or enum case number associated with the given JSON name.
     private func rawNumber(forJSONName name: String) -> UInt32? {
-        let fieldTableSize = fieldCount &* 2 &* MemoryLayout<UInt32>.size
-        let textTableSize = textNameTableCount &* 2 &* MemoryLayout<UInt32>.size
-        return number(
-            for: name,
-            inTableStartingAt: 3 &* MemoryLayout<UInt32>.size &+ fieldTableSize &+ textTableSize,
-            count: distinctJSONNameCount
-        )
+        number(for: name, inTableStartingAt: jsonNameTableOffset, count: distinctJSONNameCount)
     }
 
-    /// Returns the offset of the text name for the given field number.
+    /// Returns the field number associated with the given group text format name.
+    private func rawNumber(forGroupTextName name: UTF8Name) -> UInt32? {
+        let count = distinctTextNameCount
+        guard count > 0 else { return nil }
+        return number(for: name, inTableStartingAt: groupTextNameTableOffset, count: count)
+    }
+
+    /// Returns the offset of the proto name for the given field number.
     ///
-    /// The returned offset is "tagged" so that the high bit indicates whether the
-    /// corresponding JSON name is distinct from the text name (if the high bit is 0,
-    /// the JSON name is the same as the text name; if 1, it is different).
-    private func taggedTextOffset(forFieldNumber fieldNumber: UInt32) -> UInt32? {
+    /// The returned offset is "tagged" so that bit 31 indicates whether the corresponding JSON name
+    /// is distinct from the proto name and bit 30 indicates whether the corresponding text format
+    /// name is distinct from the proto name (if a bit is 0, the name is the same as the proto name;
+    /// if 1, it is different).
+    private func taggedProtoOffset(forFieldNumber fieldNumber: UInt32) -> UInt32? {
         guard fieldCount > 0 else { return nil }
+        let tableStart = 3 &* MemoryLayout<UInt32>.size
         return data.withUnsafeBytes { bytes in
             var low = 0
             var high = fieldCount &- 1
 
             while low <= high {
                 let mid = (low &+ high) / 2
-                let bounds = sectionBounds(forSection: 0)
-                let offset = bounds.start &+ 2 &* MemoryLayout<UInt32>.size &+ mid &* (2 &* MemoryLayout<UInt32>.size)
+                let offset = tableStart &+ mid &* (2 &* MemoryLayout<UInt32>.size)
                 let currentNumber = loadUInt32(from: bytes, at: offset)
 
                 if currentNumber == fieldNumber {
@@ -392,7 +473,7 @@ extension ReflectionTable {
                 let entryOffset = tableStart &+ mid &* (2 &* MemoryLayout<UInt32>.size)
                 let stringOffset = loadUInt32(from: bytes, at: entryOffset)
 
-                let currentName = self.name(at: stringOffset)
+                let currentName = self.nthName(at: stringOffset, skipping: 0)
                 let order = currentName.compareUTF8CodeUnits(to: name)
                 if order == 0 {
                     return loadUInt32(from: bytes, at: entryOffset &+ MemoryLayout<UInt32>.size)
@@ -406,42 +487,27 @@ extension ReflectionTable {
         }
     }
 
-    /// Returns the string at the given offset in the name table.
-    private func name(at taggedOffset: UInt32) -> UTF8Name {
-        let offset = taggedOffset & 0x7fff_ffff
-        let start = nameTableOffset &+ Int(offset)
-        return data.withUnsafeBytes { bytes in
-            let base = bytes.baseAddress!.assumingMemoryBound(to: UInt8.self)
-            let ptr = base + start
-            var count = 0
-            while ptr[count] != 0 {
-                count += 1
-            }
-            return UTF8Name(start: UnsafeRawPointer(ptr), count: count)
-        }
-    }
-
-    /// Returns the string at the given offset in the name table.
-    private func secondName(at taggedOffset: UInt32) -> UTF8Name {
-        guard taggedOffset & 0x8000_0000 != 0 else {
-            return name(at: taggedOffset)
-        }
-        let offset = taggedOffset & 0x7fff_ffff
-        let start = nameTableOffset &+ Int(offset)
+    /// Returns the string at the given offset in the name table, after skipping the given number of
+    /// null-terminated strings.
+    ///
+    /// Any tag bits in `taggedOffset` are ignored. Skipped strings may be empty (for example, an
+    /// empty custom JSON name).
+    private func nthName(at taggedOffset: UInt32, skipping: Int) -> UTF8Name {
+        let start = nameTableOffset &+ Int(taggedOffset & nameOffsetMask)
         return data.withUnsafeBytes { bytes in
             let base = bytes.baseAddress!.assumingMemoryBound(to: UInt8.self)
             var p = base + start
-            while p.pointee != 0 {
-                p += 1
+            for _ in 0..<skipping {
+                while p.pointee != 0 {
+                    p += 1
+                }
+                p += 1  // Skip the null terminator of the previous string.
             }
-            p += 1  // Skip the null terminator of the first string
-            let startPtr = p
             var count = 0
-            while p.pointee != 0 {
+            while p[count] != 0 {
                 count += 1
-                p += 1
             }
-            return UTF8Name(start: UnsafeRawPointer(startPtr), count: count)
+            return UTF8Name(start: UnsafeRawPointer(p), count: count)
         }
     }
 }
@@ -506,14 +572,14 @@ extension ReflectionTable {
             56, 0, 0, 0,  // Offset to Section 1
             0, 0,  // distinctJSONNameCount (0)
             0, 0,  // reservedNameCount (0)
-            2, 0,  // textNameTableCount (2)
-            0, 0,  // Padding
-            // Field number to text offset table
+            2, 0,  // protoNameTableCount (2)
+            0, 0,  // distinctTextNameCount (0)
+            // Field number to proto offset table
             1, 0, 0, 0,  // field 1
             0, 0, 0, 0,  // offset 0
             2, 0, 0, 0,  // field 2
             4, 0, 0, 0,  // offset 4
-            // Text offset to field number table (sorted by name)
+            // Proto offset to field number table (sorted by name)
             0, 0, 0, 0,  // offset 0 ("key")
             1, 0, 0, 0,  // field 1
             4, 0, 0, 0,  // offset 4 ("value")

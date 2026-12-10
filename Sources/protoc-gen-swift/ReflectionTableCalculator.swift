@@ -23,13 +23,19 @@ import SwiftProtobufPluginLibrary
 package struct ReflectionTableCalculator {
     /// Describes the name of a field or enum case.
     struct Names {
-        /// The text format name of the field or enum case.
-        var name: String
+        /// The proto name of the field or the name of the enum case.
+        var protoName: String
 
-        /// The JSON name of the field or enum case, if it differs from the text format name.
+        /// The JSON name of the field or enum case, if it differs from the proto name.
         ///
-        /// If nil, the JSON name is assumed to be the same as the text format name.
+        /// If nil, the JSON name is assumed to be the same as the proto name.
         var jsonName: String?
+
+        /// The text format name of the field, if it differs from the proto name.
+        ///
+        /// This is only non-nil for group-like fields, whose text format name is the name of the
+        /// message type. If nil, the text format name is assumed to be the same as the proto name.
+        var textName: String?
     }
 
     /// The names of the fields or enum cases.
@@ -83,8 +89,18 @@ package struct ReflectionTableCalculator {
     /// Adds information about a message field to the reflection tables.
     private mutating func addField(_ field: any FieldGenerator) {
         let fieldNumber = UInt32(field.number)
-        let jsonName: String? = (field.name == field.jsonName) ? nil : field.jsonName
-        names[fieldNumber] = [Names(name: field.name, jsonName: jsonName)]
+        let protoName = field.protoName
+        let jsonName = field.jsonName
+        let textName = field.textName
+        // Compare raw UTF-8 code units (see `addEnumValue` below) rather than using `String.==`.
+        let names = UTF8Name.withTemporary(viewing: protoName) { protoUTF8 in
+            Names(
+                protoName: protoName,
+                jsonName: protoUTF8.utf8CodeUnitsEqual(jsonName) ? nil : jsonName,
+                textName: protoUTF8.utf8CodeUnitsEqual(textName) ? nil : textName
+            )
+        }
+        self.names[fieldNumber] = [names]
     }
 
     /// Adds information about an enum value and all of its aliases to the reflection tables.
@@ -109,9 +125,9 @@ package struct ReflectionTableCalculator {
                     $0.utf8CodeUnitsEqual(enumValue.name) ? nil : candidate
                 }
             }
-        var list = [Names(name: enumValue.name, jsonName: jsonName)]
+        var list = [Names(protoName: enumValue.name, jsonName: jsonName)]
         for alias in aliases {
-            list.append(Names(name: alias.name, jsonName: nil))
+            list.append(Names(protoName: alias.name))
         }
         names[valueNumber] = list
     }
@@ -169,29 +185,30 @@ package struct ReflectionTableCalculator {
         }
 
         // Build the string blob and index tables.
-        var numberToTextOffset: [UInt32: UInt32] = [:]
-        var textOffsetToNumber: [NameOffsetKey: UInt32] = [:]
+        var numberToProtoOffset: [UInt32: UInt32] = [:]
+        var protoOffsetToNumber: [NameOffsetKey: UInt32] = [:]
         var jsonOffsetToNumber: [NameOffsetKey: UInt32] = [:]
+        var groupTextOffsetToNumber: [NameOffsetKey: UInt32] = [:]
         var namesBlob: [UInt8] = []
         for number in names.keys.sorted() {
             let namesAndAliases = names[number]!
             for (index, names) in namesAndAliases.enumerated() {
-                // Record the offset of the text format name.
-                let textOffset = UInt32(namesBlob.count)
-                textOffsetToNumber[.init(offset: textOffset, name: names.name)] = number
+                // Record the offset of the proto name.
+                let protoOffset = UInt32(namesBlob.count)
+                protoOffsetToNumber[.init(offset: protoOffset, name: names.protoName)] = number
 
                 // Append the name to the blob.
-                namesBlob.append(contentsOf: names.name.utf8)
+                namesBlob.append(contentsOf: names.protoName.utf8)
                 namesBlob.append(0)
 
                 // Record the offset of the JSON name and append it to the blob if it's different
-                // from the text format name.
-                var numberToTextOffsetTag: UInt32 = 0
+                // from the proto name.
+                var numberToProtoOffsetTag: UInt32 = 0
                 if let jsonName = names.jsonName {
                     // If the JSON name is distinct, use the MSB of the offset in the number -> name
                     // offset map to indicate that JSON serialization will need to scan forward to
                     // the next name.
-                    numberToTextOffsetTag = 0x8000_0000
+                    numberToProtoOffsetTag |= hasDistinctJSONNameTag
 
                     let jsonOffset = UInt32(namesBlob.count)
                     jsonOffsetToNumber[.init(offset: jsonOffset, name: jsonName)] = number
@@ -199,24 +216,50 @@ package struct ReflectionTableCalculator {
                     namesBlob.append(0)
                 }
 
+                // Likewise, record the offset of the text format name (only for group-like
+                // fields) and append it to the blob after the JSON name if it's different from the
+                // proto name.
+                if let textName = names.textName {
+                    numberToProtoOffsetTag |= hasDistinctTextNameTag
+
+                    let textOffset = UInt32(namesBlob.count)
+                    groupTextOffsetToNumber[.init(offset: textOffset, name: textName)] = number
+                    namesBlob.append(contentsOf: textName.utf8)
+                    namesBlob.append(0)
+                }
+
                 // Only record the number -> offset mapping for the primary name (in the case of an
                 // enum with aliases).
                 if index == 0 {
-                    numberToTextOffset[number] = textOffset | numberToTextOffsetTag
+                    numberToProtoOffset[number] = protoOffset | numberToProtoOffsetTag
                 }
             }
         }
 
         // Add any reserved names to the table.
         for name in reservedNames {
-            // Record the offset of the text format name, and use field number 0 (invalid) to
+            // Record the offset of the reserved name, and use field number 0 (invalid) to
             // indicate that it's a reserved name.
-            let textOffset = UInt32(namesBlob.count)
-            textOffsetToNumber[.init(offset: textOffset, name: name)] = 0
+            let protoOffset = UInt32(namesBlob.count)
+            protoOffsetToNumber[.init(offset: protoOffset, name: name)] = 0
 
             // Append the name to the blob.
             namesBlob.append(contentsOf: name.utf8)
             namesBlob.append(0)
+        }
+        guard
+            protoOffsetToNumber.count <= Int(UInt16.max)
+                && jsonOffsetToNumber.count <= Int(UInt16.max)
+                && groupTextOffsetToNumber.count <= Int(UInt16.max)
+                && namesBlob.count <= Int(nameOffsetMask)
+        else {
+            // Nobody should ever hit this.
+            fatalError(
+                """
+                The current metadata format only supports a maximum of 65535 entries in each name \
+                table and 2^30 bytes of name data.
+                """
+            )
         }
 
         // Split the reserved ranges into those that have a single element and those that are
@@ -231,15 +274,15 @@ package struct ReflectionTableCalculator {
             }
         }
         guard
-            reservedNames.count <= 1 << 16
-                && singleElementReservedRanges.count <= 1 << 16
-                && multipleElementReservedRanges.count <= 1 << 16
+            reservedNames.count <= Int(UInt16.max)
+                && singleElementReservedRanges.count <= Int(UInt16.max)
+                && multipleElementReservedRanges.count <= Int(UInt16.max)
         else {
             // Nobody should ever hit this.
             fatalError(
                 """
-                The current metadata format only supports a maximum of 2^16 reserved names, \
-                2^16 single-element reserved ranges, and 2^16 multi-element reserved ranges.
+                The current metadata format only supports a maximum of 65535 reserved names, \
+                65535 single-element reserved ranges, and 65535 multi-element reserved ranges.
                 """
             )
         }
@@ -248,23 +291,27 @@ package struct ReflectionTableCalculator {
 
         // This section contains bidirectional mappings between numbers and names.
         appendSection {
-            // Number of fields with JSON names that differ from their text format counterparts,
-            // 16-bit little endian.
+            // Number of fields with JSON names that differ from their proto names, 16-bit little
+            // endian.
             appendInteger(UInt16(jsonOffsetToNumber.count))
 
             // Number of reserved names, 16-bit little endian.
             appendInteger(UInt16(reservedNames.count))
 
-            // Total number of entries in the text name to number table, 16-bit little endian.
-            appendInteger(UInt16(textOffsetToNumber.count))
+            // Total number of entries in the proto name to number table, 16-bit little endian.
+            appendInteger(UInt16(protoOffsetToNumber.count))
 
-            // Field/case number to text offset table (UInt32 -> UInt32), in field/case number order.
-            // Note that enum values are stored as their unsigned bit-pattern, so the effective sort
-            // order is 0...2^31-1, then -2^31...-1. The runtime must therefore perform an unsigned
-            // search when looking up enum values.
-            for (number, textOffset) in numberToTextOffset.sorted(by: { $0.key < $1.key }) {
+            // Number of group-like fields with text format names that differ from their proto
+            // names, 16-bit little endian.
+            appendInteger(UInt16(groupTextOffsetToNumber.count))
+
+            // Field/case number to proto offset table (UInt32 -> UInt32), in field/case number
+            // order. Note that enum values are stored as their unsigned bit-pattern, so the effective
+            // sort order is 0...2^31-1, then -2^31...-1. The runtime must therefore perform an
+            // unsigned search when looking up enum values.
+            for (number, protoOffset) in numberToProtoOffset.sorted(by: { $0.key < $1.key }) {
                 appendInteger(number)
-                appendInteger(textOffset)
+                appendInteger(protoOffset)
             }
 
             // Compare names using `UTF8Name` (matching `ReflectionTable`'s runtime binary search)
@@ -284,14 +331,21 @@ package struct ReflectionTableCalculator {
                 }
             }
 
-            // Text format name offset to field/case number (UInt32 -> UInt32), in UTF-8 byte order.
-            for (offsetAndName, number) in textOffsetToNumber.sorted(by: byUTF8Order) {
+            // Proto name offset to field/case number (UInt32 -> UInt32), in UTF-8 byte order.
+            for (offsetAndName, number) in protoOffsetToNumber.sorted(by: byUTF8Order) {
                 appendInteger(offsetAndName.offset)
                 appendInteger(number)
             }
 
             // JSON format name offset to field/case number (UInt32 -> UInt32), in UTF-8 byte order.
             for (offsetAndName, number) in jsonOffsetToNumber.sorted(by: byUTF8Order) {
+                appendInteger(offsetAndName.offset)
+                appendInteger(number)
+            }
+
+            // Group text format name offset to field number (UInt32 -> UInt32), in UTF-8 byte
+            // order.
+            for (offsetAndName, number) in groupTextOffsetToNumber.sorted(by: byUTF8Order) {
                 appendInteger(offsetAndName.offset)
                 appendInteger(number)
             }
@@ -349,3 +403,14 @@ package struct ReflectionTableCalculator {
         return literal
     }
 }
+
+/// The bit set in a `numberToProtoOffset` entry when the field or enum case has a JSON name that
+/// differs from its proto name.
+private let hasDistinctJSONNameTag: UInt32 = 0x8000_0000
+
+/// The bit set in a `numberToProtoOffset` entry when the group-like field has a text format name
+/// that differs from its proto name.
+private let hasDistinctTextNameTag: UInt32 = 0x4000_0000
+
+/// The bits of a `numberToProtoOffset` entry that hold the offset of the proto name.
+private let nameOffsetMask: UInt32 = 0x3fff_ffff

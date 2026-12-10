@@ -132,7 +132,7 @@ internal struct FieldMaskTrie {
                 }
 
                 let component = UTF8Name(UnsafeBufferPointer(rebasing: utf8[cursor..<end]))
-                guard let fieldNumber = table.fieldNumber(forTextName: component) else {
+                guard let fieldNumber = table.fieldNumber(forProtoName: component) else {
                     // Unknown field name: skip without allocating nodes for trailing segments.
                     return
                 }
@@ -200,7 +200,7 @@ internal struct FieldMaskTrie {
 
                 let component = UTF8Name(UnsafeBufferPointer(rebasing: utf8[cursor..<end]))
                 guard
-                    let fieldNumber = table.fieldNumber(forTextName: component),
+                    let fieldNumber = table.fieldNumber(forProtoName: component),
                     let field = schema[fieldNumber: fieldNumber]
                 else {
                     return false

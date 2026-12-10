@@ -75,7 +75,7 @@ extension Google_Protobuf_FieldMask {
         paths.reserveCapacity(schema.fieldCount)
         schema.withReflectionTable { reflectionTable in
             for field in schema.fields {
-                if let name = reflectionTable.textName(forFieldNumber: field.fieldNumber) {
+                if let name = reflectionTable.protoName(forFieldNumber: field.fieldNumber) {
                     paths.append(String(decoding: name.buffer, as: UTF8.self))
                 }
             }
@@ -104,7 +104,7 @@ extension Google_Protobuf_FieldMask {
             for number in fieldNumbers {
                 guard
                     let fieldNumber = UInt32(exactly: number),
-                    let name = reflectionTable.textName(forFieldNumber: fieldNumber)
+                    let name = reflectionTable.protoName(forFieldNumber: fieldNumber)
                 else {
                     throw FieldMaskError.invalidFieldNumber
                 }

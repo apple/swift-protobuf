@@ -431,6 +431,7 @@ message GeneratedSwiftReservedMessages {
   message forMessageName { int32 forMessageName = 1; }
   message formUnion { int32 formUnion = 1; }
   message forNewlyAppendedElementOfRepeatedMessageField { int32 forNewlyAppendedElementOfRepeatedMessageField = 1; }
+  message forProtoName { int32 forProtoName = 1; }
   message forSingularMessageField { int32 forSingularMessageField = 1; }
   message forTextName { int32 forTextName = 1; }
   message forTypeURL { int32 forTypeURL = 1; }
@@ -955,6 +956,7 @@ message GeneratedSwiftReservedMessages {
   message protocol { int32 protocol = 1; }
   message ProtoLimitsFeature { int32 ProtoLimitsFeature = 1; }
   message protoMessageName { int32 protoMessageName = 1; }
+  message protoName { int32 protoName = 1; }
   message protoPaths { int32 protoPaths = 1; }
   message pthread_mutexattr_t { int32 pthread_mutexattr_t = 1; }
   message public { int32 public = 1; }

@@ -309,6 +309,35 @@ final class Test_JSONEncodingOptions: XCTestCase {
             "{\"optional_message\":{\"map_int32_enum\":{\"42\":\"BAZ\"}}}"
         )
 
+        // Groups use their proto names (the lowercased group name), not the names of their message
+        // types.
+
+        let msgGroups = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalGroup.a = 1
+            $0.repeatedGroup = [SwiftProtoTesting_TestAllTypes.RepeatedGroup.with { $0.a = 2 }]
+        }
+        XCTAssertEqual(
+            try msgGroups.jsonString(options: jsonNames),
+            "{\"optionalgroup\":{\"a\":1},\"repeatedgroup\":[{\"a\":2}]}"
+        )
+        XCTAssertEqual(
+            try msgGroups.jsonString(options: protoNames),
+            "{\"optionalgroup\":{\"a\":1},\"repeatedgroup\":[{\"a\":2}]}"
+        )
+
+        let msgGroupNames = SwiftProtoTesting_GroupNamesMessage.with {
+            $0.myGroup.a = 1
+            $0.optGroup.a = 2
+        }
+        XCTAssertEqual(
+            try msgGroupNames.jsonString(options: jsonNames),
+            "{\"myGroup\":{\"a\":1},\"customGroup\":{\"a\":2}}"
+        )
+        XCTAssertEqual(
+            try msgGroupNames.jsonString(options: protoNames),
+            "{\"my_group\":{\"a\":1},\"optgroup\":{\"a\":2}}"
+        )
+
         /* TODO: Re-enable.
         // The array additions
         let msgArray = [msg1, msg2, msg3]

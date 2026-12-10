@@ -12839,6 +12839,36 @@ nonisolated struct SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums: @unc
 
   }
 
+  nonisolated enum forProtoName: SwiftProtobuf.Enum, Swift.CaseIterable {
+    typealias RawValue = Swift.Int
+    case noneForProtoName // = 0
+    case UNRECOGNIZED(Swift.Int)
+
+    init() {
+      self = .noneForProtoName
+    }
+
+    init?(rawValue: Swift.Int) {
+      switch rawValue {
+      case 0: self = .noneForProtoName
+      default: self = .UNRECOGNIZED(rawValue)
+      }
+    }
+
+    var rawValue: Swift.Int {
+      switch self {
+      case .noneForProtoName: return 0
+      case .UNRECOGNIZED(let i): return i
+      }
+    }
+
+    // The compiler won't synthesize support with the UNRECOGNIZED case.
+    static let allCases: [SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.forProtoName] = [
+      .noneForProtoName,
+    ]
+
+  }
+
   nonisolated enum forSingularMessageField: SwiftProtobuf.Enum, Swift.CaseIterable {
     typealias RawValue = Swift.Int
     case noneForSingularMessageField // = 0
@@ -28559,6 +28589,36 @@ nonisolated struct SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums: @unc
 
   }
 
+  nonisolated enum protoName: SwiftProtobuf.Enum, Swift.CaseIterable {
+    typealias RawValue = Swift.Int
+    case noneProtoName // = 0
+    case UNRECOGNIZED(Swift.Int)
+
+    init() {
+      self = .noneProtoName
+    }
+
+    init?(rawValue: Swift.Int) {
+      switch rawValue {
+      case 0: self = .noneProtoName
+      default: self = .UNRECOGNIZED(rawValue)
+      }
+    }
+
+    var rawValue: Swift.Int {
+      switch self {
+      case .noneProtoName: return 0
+      case .UNRECOGNIZED(let i): return i
+      }
+    }
+
+    // The compiler won't synthesize support with the UNRECOGNIZED case.
+    static let allCases: [SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.protoName] = [
+      .noneProtoName,
+    ]
+
+  }
+
   nonisolated enum protoPaths: SwiftProtobuf.Enum, Swift.CaseIterable {
     typealias RawValue = Swift.Int
     case noneProtoPaths // = 0
@@ -41073,6 +41133,12 @@ nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.fo
   static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
 }
 
+nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.forProtoName {
+  private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\u{1}\0\0F\0swift_proto_testing.generated.GeneratedSwiftReservedEnums.forProtoName"
+  private static let _protobuf_reflectionData: Swift.StaticString = "4\0\0\0@\u{1a}o+%J\0)x@\u{8}/;57Sn\u{19}Q^Fp5o\u{7f}\r?\nL\u{1e}{{\u{e}\0\0"
+  static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
+}
+
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.forSingularMessageField {
   private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\u{1}\0\0Q\0swift_proto_testing.generated.GeneratedSwiftReservedEnums.forSingularMessageField"
   private static let _protobuf_reflectionData: Swift.StaticString = "@\0\0\0\u{10}\u{7f}Bo\r\u{7}&pm\u{e}\u{6}8m;!\0gS?&.k\u{b}ni|\u{3}J-\u{12}\u{4}\u{19}\u{12}\u{1b}W\u{2}[\u{6}\u{e},\u{8}LP\u{7}\u{18}\0\0"
@@ -44214,6 +44280,12 @@ nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.Pr
 nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.protoMessageNameEnum {
   private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\u{1}\0\0J\0swift_proto_testing.generated.GeneratedSwiftReservedEnums.protoMessageName"
   private static let _protobuf_reflectionData: Swift.StaticString = "8\0\0\0@<_)1J\0)x@\u{8}/;5;Spbtu|(;Yy}\u{18}=K;\\7.\u{f}6\u{17}Y\u{1}\0"
+  static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
+}
+
+nonisolated extension SwiftProtoTesting_Generated_GeneratedSwiftReservedEnums.protoName {
+  private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\u{1}\0\0C\0swift_proto_testing.generated.GeneratedSwiftReservedEnums.protoName"
+  private static let _protobuf_reflectionData: Swift.StaticString = "0\0\0\0\0\u{1f}sm\u{1d}\u{7}&pm\u{e}\u{6}8m;!\0W{\u{14}?y\u{16}[:[^s:\u{8}\u{e}\n\0\0"
   static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
 }
 

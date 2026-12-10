@@ -106,8 +106,14 @@ package protocol FieldGenerator: AnyObject {
     /// or zero-based unstable index).
     var storageOffsetOrIndex: Int { get set }
 
+    /// The name of the field as declared in the `.proto` file.
+    var protoName: String { get }
+
     /// The text format name of the field.
-    var name: String { get }
+    ///
+    /// This is the name of the message type for group-like fields and the proto name for all
+    /// other fields.
+    var textName: String { get }
 
     /// The JSON name of the field.
     var jsonName: String { get }
@@ -149,7 +155,11 @@ class FieldGeneratorBase {
         return result
     }
 
-    var name: String {
+    var protoName: String {
+        fieldDescriptor.name
+    }
+
+    var textName: String {
         if fieldDescriptor.isGroupLike {
             fieldDescriptor.messageType!.name
         } else {
