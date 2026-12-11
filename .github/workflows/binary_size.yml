@@ -1,16 +1,20 @@
 name: Binary Size
 
-# Runs the binary size benchmarks in Benchmarks/BinarySize against the commit
-# being tested and against its first parent (for a pull request, the PR merged
-# into the latest base branch and that base branch), and writes the short and
-# detailed comparisons to the job summary (the run's "Summary" page). The full
-# reports and linker maps are uploaded as the `binary-size-report` artifact.
+# Runs the binary size benchmarks in Benchmarks/BinarySize on Linux and macOS
+# against the commit being tested and against its first parent (for a pull
+# request, the PR merged into the latest base branch and that base branch), and
+# writes the short and detailed comparisons to each job's summary (the run's
+# "Summary" page). Each platform's full reports and linker maps are uploaded as
+# the `binary-size-linux` and `binary-size-macos` artifacts, and the `Report`
+# job combines the two platforms' comparisons into the `binary-size-report`
+# artifact.
 #
 # This only uses `pull_request` with a read-only token, so it is safe to run on
 # pull requests from forks: the PR's code runs, but it can't write to the
 # repository. For pull requests, it also records the pull request in the
-# artifact so that the `Binary Size Comment` workflow on the default branch,
-# which can write to pull requests, can post the report as a comment.
+# `binary-size-report` artifact so that the `Binary Size Comment` workflow on
+# the default branch, which can write to pull requests, can post the report as a
+# comment.
 
 permissions:
   contents: read
@@ -74,10 +78,116 @@ jobs:
         limit=1000000
         if [ "$(wc -c < "${summary}")" -gt "${limit}" ]; then
           head -c "${limit}" "${summary}" >> "${GITHUB_STEP_SUMMARY}"
-          printf '\n\nTruncated, see the binary-size-report artifact for the full report.\n' >> "${GITHUB_STEP_SUMMARY}"
+          printf '\n\nTruncated, see the binary-size-linux artifact for the full report.\n' >> "${GITHUB_STEP_SUMMARY}"
         else
           cat "${summary}" >> "${GITHUB_STEP_SUMMARY}"
         fi
+    - name: Upload reports
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: binary-size-linux
+        path: |
+          Benchmarks/BinarySize/.build/comparison.md
+          Benchmarks/BinarySize/.build/comparison-details.md
+          Benchmarks/BinarySize/.build/baseline/report.*
+          Benchmarks/BinarySize/.build/current/report.*
+          Benchmarks/BinarySize/.build/baseline/scenarios/*.map
+          Benchmarks/BinarySize/.build/current/scenarios/*.map
+        # Everything is under `.build`, which is skipped by default.
+        include-hidden-files: true
+        if-no-files-found: warn
+
+  macos:
+    name: macOS
+    # GitHub's macOS runner with its default Xcode. The base and head are
+    # measured in the same job with the same toolchain, so the comparison
+    # doesn't depend on which Xcode this is.
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v6
+      with:
+        # The benchmarks are compared against the first parent of HEAD.
+        fetch-depth: 2
+        persist-credentials: false
+    - name: Measure binary size
+      run: |
+        set -eu
+        # For pull requests, HEAD is the PR merged into its base branch, so the
+        # first parent is the base branch. For pushes, it is the previous commit.
+        baseline="$(git rev-parse --verify 'HEAD^1^{commit}')"
+        make size-benchmarks SIZE_BENCHMARKS_BASELINE="${baseline}"
+    - name: Write job summary
+      run: |
+        set -eu
+        build_dir=Benchmarks/BinarySize/.build
+        summary="${RUNNER_TEMP}/binary-size-summary.md"
+        {
+          cat "${build_dir}/comparison.md"
+          echo
+          cat "${build_dir}/comparison-details.md"
+          echo
+          cat "${build_dir}/current/report.md"
+        } > "${summary}"
+        cat "${summary}"
+        # Each step's summary is limited to 1 MiB.
+        limit=1000000
+        if [ "$(wc -c < "${summary}")" -gt "${limit}" ]; then
+          head -c "${limit}" "${summary}" >> "${GITHUB_STEP_SUMMARY}"
+          printf '\n\nTruncated, see the binary-size-macos artifact for the full report.\n' >> "${GITHUB_STEP_SUMMARY}"
+        else
+          cat "${summary}" >> "${GITHUB_STEP_SUMMARY}"
+        fi
+    - name: Upload reports
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: binary-size-macos
+        path: |
+          Benchmarks/BinarySize/.build/comparison.md
+          Benchmarks/BinarySize/.build/comparison-details.md
+          Benchmarks/BinarySize/.build/baseline/report.*
+          Benchmarks/BinarySize/.build/current/report.*
+          Benchmarks/BinarySize/.build/baseline/scenarios/*.map
+          Benchmarks/BinarySize/.build/current/scenarios/*.map
+        # Everything is under `.build`, which is skipped by default.
+        include-hidden-files: true
+        if-no-files-found: warn
+
+  report:
+    name: Report
+    # Combines the Linux and macOS comparisons into the report that the
+    # `Binary Size Comment` workflow posts.
+    needs: [ linux, macos ]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+    - name: Download Linux reports
+      uses: actions/download-artifact@v4
+      with:
+        name: binary-size-linux
+        path: ${{ runner.temp }}/linux
+    - name: Download macOS reports
+      uses: actions/download-artifact@v4
+      with:
+        name: binary-size-macos
+        path: ${{ runner.temp }}/macos
+    - name: Combine comparisons
+      run: |
+        set -eu
+        out="${RUNNER_TEMP}/binary-size-report"
+        mkdir -p "${out}"
+        for name in comparison.md comparison-details.md; do
+          {
+            cat "${RUNNER_TEMP}/linux/${name}"
+            echo
+            cat "${RUNNER_TEMP}/macos/${name}"
+          } > "${out}/${name}"
+        done
+        cat "${out}/comparison.md"
+        cat "${out}/comparison.md" >> "${GITHUB_STEP_SUMMARY}"
     - name: Record the pull request
       # The `Binary Size Comment` workflow on the default branch uses this to
       # find the pull request to comment on. It checks it against the GitHub
@@ -89,21 +199,11 @@ jobs:
       run: |
         set -eu
         printf '{"number": %d, "head_sha": "%s"}\n' "${PR_NUMBER}" "${PR_HEAD_SHA}" \
-          > Benchmarks/BinarySize/.build/pr.json
-        cat Benchmarks/BinarySize/.build/pr.json
-    - name: Upload reports
-      if: ${{ !cancelled() }}
+          > "${RUNNER_TEMP}/binary-size-report/pr.json"
+        cat "${RUNNER_TEMP}/binary-size-report/pr.json"
+    - name: Upload report
       uses: actions/upload-artifact@v4
       with:
         name: binary-size-report
-        path: |
-          Benchmarks/BinarySize/.build/comparison.md
-          Benchmarks/BinarySize/.build/comparison-details.md
-          Benchmarks/BinarySize/.build/pr.json
-          Benchmarks/BinarySize/.build/baseline/report.*
-          Benchmarks/BinarySize/.build/current/report.*
-          Benchmarks/BinarySize/.build/baseline/scenarios/*.map
-          Benchmarks/BinarySize/.build/current/scenarios/*.map
-        # Everything is under `.build`, which is skipped by default.
-        include-hidden-files: true
-        if-no-files-found: warn
+        path: ${{ runner.temp }}/binary-size-report/
+        if-no-files-found: error

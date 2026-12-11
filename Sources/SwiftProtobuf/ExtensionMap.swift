@@ -186,8 +186,8 @@ public struct SimpleExtensionMap: ExtensionMap, Sendable, ExpressibleByArrayLite
 #if !REMOVE_LEGACY_EXTENSION_APIS
 extension SimpleExtensionMap {
     /// All extension schemas currently registered in the map, used for testing.
-    package var allExtensions: some Collection<ExtensionSchema> {
-        registryByNumber.values
+    package var allExtensions: [ExtensionSchema] {
+        Array(registryByNumber.values)
     }
 
     /// Adds an extension into the receiver.

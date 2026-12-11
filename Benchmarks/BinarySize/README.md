@@ -104,10 +104,10 @@ formatting; `run_benchmarks.sh` runs them first.
 ## Continuous integration
 
 The `Binary Size` workflow (`.github/workflows/binary_size.yml`) runs the
-benchmarks on Linux for every pull request and every push to the branch. For a
-pull request, it measures the pull request merged into the latest base branch
-and compares it against that base branch, which is about the same as running
-this on the pull request's branch:
+benchmarks on Linux and macOS for every pull request and every push to the
+branch. For a pull request, it measures the pull request merged into the latest
+base branch and compares it against that base branch, which is about the same as
+running this on the pull request's branch:
 
 ```sh
 make size-benchmarks SIZE_BENCHMARKS_BASELINE=origin/table-driven-branch
@@ -115,17 +115,19 @@ make size-benchmarks SIZE_BENCHMARKS_BASELINE=origin/table-driven-branch
 
 For a push, it compares the pushed commit against its first parent.
 
-The short comparison, the detailed comparison, and the report are shown on the
-workflow run's summary page, and the JSON reports and linker maps are uploaded
-as the `binary-size-report` artifact. The workflow only reports sizes; it
-doesn't fail when they grow.
+Each platform's short comparison, detailed comparison, and report are shown on
+the workflow run's summary page, and its JSON reports and linker maps are
+uploaded as the `binary-size-linux` and `binary-size-macos` artifacts. A final
+job puts both platforms' comparisons into the `binary-size-report` artifact. The
+workflow only reports sizes; it doesn't fail when they grow.
 
-For pull requests, the artifact also has a `pr.json` with the pull request's
-number and head commit. The `Binary Size Comment` workflow on the default branch
-uses it to post the short comparison (`comparison.md`) as a comment on the pull
-request, with a link to the workflow run for the details, updating the same
-comment on each push. That workflow runs separately with permission to comment,
-because this one can't when the pull request comes from a fork.
+For pull requests, the `binary-size-report` artifact also has a `pr.json` with
+the pull request's number and head commit. The `Binary Size Comment` workflow on
+the default branch uses it to post the short comparisons for both platforms
+(`comparison.md`) as a comment on the pull request, with a link to the workflow
+run for the details, updating the same comment on each push. That workflow runs
+separately with permission to comment, because this one can't when the pull
+request comes from a fork.
 
 ## Adding a scenario
 

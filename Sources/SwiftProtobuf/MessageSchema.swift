@@ -783,7 +783,7 @@ var fieldSchemaSize: Int { 13 }
 
 extension MessageSchema {
     /// Iterates over the field schemas in the schema string.
-    struct FieldIterator: IteratorProtocol {
+    package struct FieldIterator: IteratorProtocol {
         // This implementation originally used `Slice<UnsafeRawBufferPointer>`, but it is
         // _significantly_ slower in debug mode and still measurably slower in release mode.
         let baseAddress: UnsafeRawPointer
@@ -796,7 +796,7 @@ extension MessageSchema {
             self.end = fields.endIndex
         }
 
-        mutating func next() -> Field? {
+        package mutating func next() -> Field? {
             guard offset < end else { return nil }
             let fieldPtr = baseAddress + offset
             offset += fieldSchemaSize
@@ -812,7 +812,7 @@ extension MessageSchema {
 
     /// Returns a sequence that represents the schemas of the fields in the message, in field number
     /// order.
-    package var fields: some Sequence<Field> {
+    package var fields: IteratorSequence<FieldIterator> {
         // For ease of iteration, we strip off the message schema header at the beginning and the
         // message name at the end, leaving only the slice containing the fixed-size field schemas.
         IteratorSequence(makeFieldIterator())
