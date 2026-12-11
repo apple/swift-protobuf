@@ -20,10 +20,16 @@ about binary size would build them:
   with `-export-dynamic --unresolved-symbols=ignore-in-object-files`.
 
 There are two differences from `CompileTests/WeakImports`. The runtime is
-compiled into one object file per source file instead of being built by SwiftPM,
-because SwiftPM on Linux builds it into a single object file, which would make
-every scenario link the whole runtime. And on Linux, the scenarios are linked
-with `lld`, because `size_report.py` reads its map format.
+compiled without whole-module optimization, into one object file per source
+file, instead of being built by `swift build -c release`, which uses
+whole-module optimization. This is how Bazel builds it by default. With
+whole-module optimization, the compiler can put code that is shared across the
+module, such as generic specializations, in any object file, so a client that
+uses one part of the runtime can end up linking object files (and everything
+their protocol conformances keep alive) that it otherwise wouldn't need. On
+Linux, SwiftPM also builds the runtime into a single object file, which would
+make every scenario link the whole runtime. And on Linux, the scenarios are
+linked with `lld`, because `size_report.py` reads its map format.
 
 `size_report.py` then reads the map file written by the linker and attributes
 every byte of the executable to the input that contributed it:
@@ -141,15 +147,14 @@ understood by `CompileTests/WeakImports/check_symbols.py`.
 
 ## Caveats
 
-The runtime is compiled with whole-module optimization, like a release build
-would be. That lets the compiler put code in a different object file than the
-source file it came from (for example, a specialization of a generic runtime
-function for one of the well-known types can end up in any of the runtime's
-object files), so the split between "runtime" and "runtime (WKTs)" is
-approximate. The split between generated code, the runtime, and the scenario is
-exact, because those are separate modules, except that on ELF platforms the
-linker merges identical string literals and constants from all files into
-sections of its own, which are counted as "linker-synthesized".
+The split between "runtime" and "runtime (WKTs)" is by object file, and the
+compiler emits inlined code and generic specializations in the object file of
+the caller, so some code from one source file can be attributed to another (for
+example, a generic runtime function specialized for a well-known type counts as
+"runtime (WKTs)"). The split between generated code, the runtime, and the
+scenario is exact, because those are separate modules, except that on ELF
+platforms the linker merges identical string literals and constants from all
+files into sections of its own, which are counted as "linker-synthesized".
 
 Because of weak imports, the scenarios are linked with flags that allow
 undefined symbols, so a symbol that a change accidentally leaves undefined
