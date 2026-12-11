@@ -98,74 +98,14 @@ extension MessageStorage {
         case .array:
             let isPacked = field.fieldMode.isPacked
             switch field.rawFieldType {
-            case .bool:
-                let values = assumedPresentValue(at: offset, as: [Bool].self)
-                if isPacked {
-                    encoder.serializePackedFixedField(values, for: fieldNumber) {
-                        $1.putBoolValue(value: $0)
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeBoolField(value, for: fieldNumber)
-                    }
-                }
-
             case .bytes:
                 precondition(!isPacked, "a packed bytes field should not be reachable")
                 for value in assumedPresentValue(at: offset, as: [Data].self) {
                     encoder.serializeBytesField(value, for: fieldNumber)
                 }
 
-            case .double:
-                let values = assumedPresentValue(at: offset, as: [Double].self)
-                if isPacked {
-                    encoder.serializePackedFixedField(values, for: fieldNumber) {
-                        $1.putDoubleValue(value: $0)
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeDoubleField(value, for: fieldNumber)
-                    }
-                }
-
             case .enum:
                 try serializeRepeatedEnumField(for: fieldNumber, field: field, into: &encoder, isPacked: isPacked)
-
-            case .fixed32:
-                let values = assumedPresentValue(at: offset, as: [UInt32].self)
-                if isPacked {
-                    encoder.serializePackedFixedField(values, for: fieldNumber) {
-                        $1.putFixedUInt32(value: $0)
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeFixed32Field(value, for: fieldNumber)
-                    }
-                }
-
-            case .fixed64:
-                let values = assumedPresentValue(at: offset, as: [UInt64].self)
-                if isPacked {
-                    encoder.serializePackedFixedField(values, for: fieldNumber) {
-                        $1.putFixedUInt64(value: $0)
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeFixed64Field(value, for: fieldNumber)
-                    }
-                }
-
-            case .float:
-                let values = assumedPresentValue(at: offset, as: [Float].self)
-                if isPacked {
-                    encoder.serializePackedFixedField(values, for: fieldNumber) {
-                        $1.putFloatValue(value: $0)
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeFloatField(value, for: fieldNumber)
-                    }
-                }
 
             case .group:
                 precondition(!isPacked, "a packed group field should not be reachable")
@@ -174,34 +114,6 @@ extension MessageStorage {
                     try groupStorage.serializeBytes(into: &encoder, options: options)
                     encoder.startField(fieldNumber: fieldNumber, wireFormat: .endGroup)
                     return .continue
-                }
-
-            case .int32:
-                let values = assumedPresentValue(at: offset, as: [Int32].self)
-                if isPacked {
-                    encoder.serializePackedVarintsField(values, for: fieldNumber) {
-                        $1.putVarInt(value: UInt64(bitPattern: Int64($0)))
-                    } lengthOfElement: {
-                        Varint.encodedSize(of: $0)
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeInt32Field(value, for: fieldNumber)
-                    }
-                }
-
-            case .int64:
-                let values = assumedPresentValue(at: offset, as: [Int64].self)
-                if isPacked {
-                    encoder.serializePackedVarintsField(values, for: fieldNumber) {
-                        $1.putVarInt(value: UInt64(bitPattern: $0))
-                    } lengthOfElement: {
-                        Varint.encodedSize(of: $0)
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeInt64Field(value, for: fieldNumber)
-                    }
                 }
 
             case .message:
@@ -216,130 +128,32 @@ extension MessageStorage {
                     return .continue
                 }
 
-            case .sfixed32:
-                let values = assumedPresentValue(at: offset, as: [Int32].self)
-                if isPacked {
-                    encoder.serializePackedFixedField(values, for: fieldNumber) {
-                        $1.putFixedUInt32(value: UInt32(bitPattern: $0))
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeSFixed32Field(value, for: fieldNumber)
-                    }
-                }
-
-            case .sfixed64:
-                let values = assumedPresentValue(at: offset, as: [Int64].self)
-                if isPacked {
-                    encoder.serializePackedFixedField(values, for: fieldNumber) {
-                        $1.putFixedUInt64(value: UInt64(bitPattern: $0))
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeSFixed64Field(value, for: fieldNumber)
-                    }
-                }
-
-            case .sint32:
-                let values = assumedPresentValue(at: offset, as: [Int32].self)
-                if isPacked {
-                    encoder.serializePackedVarintsField(values, for: fieldNumber) {
-                        $1.putVarInt(value: UInt64(zigZagEncoded: Int64($0)))
-                    } lengthOfElement: {
-                        Varint.encodedSize(of: UInt64(zigZagEncoded: Int64($0)))
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeSInt32Field(value, for: fieldNumber)
-                    }
-                }
-
-            case .sint64:
-                let values = assumedPresentValue(at: offset, as: [Int64].self)
-                if isPacked {
-                    encoder.serializePackedVarintsField(values, for: fieldNumber) {
-                        $1.putVarInt(value: UInt64(zigZagEncoded: $0))
-                    } lengthOfElement: {
-                        Varint.encodedSize(of: UInt64(zigZagEncoded: $0))
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeSInt64Field(value, for: fieldNumber)
-                    }
-                }
-
             case .string:
                 precondition(!isPacked, "a packed string field should not be reachable")
                 for value in assumedPresentValue(at: offset, as: [String].self) {
                     encoder.serializeStringField(value, for: fieldNumber)
                 }
 
-            case .uint32:
-                let values = assumedPresentValue(at: offset, as: [UInt32].self)
-                if isPacked {
-                    encoder.serializePackedVarintsField(values, for: fieldNumber) {
-                        $1.putVarInt(value: UInt64($0))
-                    } lengthOfElement: {
-                        Varint.encodedSize(of: $0)
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeUInt32Field(value, for: fieldNumber)
-                    }
-                }
-
-            case .uint64:
-                let values = assumedPresentValue(at: offset, as: [UInt64].self)
-                if isPacked {
-                    encoder.serializePackedVarintsField(values, for: fieldNumber) {
-                        $1.putVarInt(value: $0)
-                    } lengthOfElement: {
-                        Varint.encodedSize(of: $0)
-                    }
-                } else {
-                    for value in values {
-                        encoder.serializeUInt64Field(value, for: fieldNumber)
-                    }
-                }
-
             default:
-                preconditionFailure("Unreachable")
+                serializeRepeatedNumericField(
+                    field,
+                    fieldNumber: fieldNumber,
+                    at: offset,
+                    isPacked: isPacked,
+                    into: &encoder
+                )
             }
 
         case .scalar:
             switch field.rawFieldType {
-            case .bool:
-                encoder.serializeBoolField(assumedPresentValue(at: offset), for: fieldNumber)
-
             case .bytes:
                 encoder.serializeBytesField(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .double:
-                encoder.serializeDoubleField(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .enum:
-                encoder.serializeInt32Field(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .fixed32:
-                encoder.serializeFixed32Field(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .fixed64:
-                encoder.serializeFixed64Field(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .float:
-                encoder.serializeFloatField(assumedPresentValue(at: offset), for: fieldNumber)
 
             case .group:
                 encoder.startField(fieldNumber: fieldNumber, wireFormat: .startGroup)
                 try messageStorage(forAssumedPresentSingularMessageField: field)
                     .serializeBytes(into: &encoder, options: options)
                 encoder.startField(fieldNumber: fieldNumber, wireFormat: .endGroup)
-
-            case .int32:
-                encoder.serializeInt32Field(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .int64:
-                encoder.serializeInt64Field(assumedPresentValue(at: offset), for: fieldNumber)
 
             case .message:
                 let subMessageStorage = messageStorage(forAssumedPresentSingularMessageField: field)
@@ -350,32 +164,169 @@ extension MessageStorage {
                 )
                 try subMessageStorage.serializeBytes(into: &encoder, options: options)
 
-            case .sfixed32:
-                encoder.serializeSFixed32Field(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .sfixed64:
-                encoder.serializeSFixed64Field(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .sint32:
-                encoder.serializeSInt32Field(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .sint64:
-                encoder.serializeSInt64Field(assumedPresentValue(at: offset), for: fieldNumber)
-
             case .string:
                 encoder.serializeStringField(assumedPresentValue(at: offset), for: fieldNumber)
 
-            case .uint32:
-                encoder.serializeUInt32Field(assumedPresentValue(at: offset), for: fieldNumber)
-
-            case .uint64:
-                encoder.serializeUInt64Field(assumedPresentValue(at: offset), for: fieldNumber)
-
-            default: preconditionFailure("Unreachable")
+            default:
+                serializeSingularNumericField(field, fieldNumber: fieldNumber, at: offset, into: &encoder)
             }
 
         default:
             preconditionFailure("Unreachable")
+        }
+    }
+
+    /// Serializes the value of a singular numeric field (including `enum`) into the given encoder.
+    ///
+    /// Types that are identical on the wire share a single path: `fixed32`, `sfixed32`, and `float`
+    /// are written as 32 raw bits, `fixed64`, `sfixed64`, and `double` as 64 raw bits, and every
+    /// varint type through a single `UInt64` varint.
+    private func serializeSingularNumericField(
+        _ field: MessageSchema.Field,
+        fieldNumber: Int,
+        at offset: Int,
+        into encoder: inout BinaryEncoder
+    ) {
+        let pointer = UnsafeRawPointer(rawPointer(at: offset))
+        switch field.wireFormat {
+        case .fixed32:
+            encoder.serializeFixed32Field(pointer.load(as: UInt32.self), for: fieldNumber)
+        case .fixed64:
+            encoder.serializeFixed64Field(pointer.load(as: UInt64.self), for: fieldNumber)
+        default:
+            encoder.serializeUInt64Field(Self.varintWireValue(of: field.rawFieldType, at: pointer), for: fieldNumber)
+        }
+    }
+
+    /// Serializes the values of a repeated numeric (non-enum) field into the given encoder.
+    private func serializeRepeatedNumericField(
+        _ field: MessageSchema.Field,
+        fieldNumber: Int,
+        at offset: Int,
+        isPacked: Bool,
+        into encoder: inout BinaryEncoder
+    ) {
+        let rawFieldType = field.rawFieldType
+        let wireFormat = field.wireFormat
+        _ = withAssumedPresentNumericArrayBytes(of: rawFieldType, at: offset) { bytes in
+            Self.serializeNumericElements(
+                bytes,
+                of: rawFieldType,
+                wireFormat: wireFormat,
+                fieldNumber: fieldNumber,
+                isPacked: isPacked,
+                into: &encoder
+            )
+            return 0
+        }
+    }
+
+    /// Serializes the raw bytes of the elements of a repeated numeric (non-enum) field into the
+    /// given encoder.
+    ///
+    /// This is kept out of line and shared by all numeric types so that `serializeField` does not
+    /// duplicate the tag, length, and loop boilerplate for each of them.
+    @inline(never)
+    private static func serializeNumericElements(
+        _ bytes: UnsafeRawBufferPointer,
+        of rawFieldType: RawFieldType,
+        wireFormat: WireFormat,
+        fieldNumber: Int,
+        isPacked: Bool,
+        into encoder: inout BinaryEncoder
+    ) {
+        switch wireFormat {
+        case .fixed32:
+            serializeFixedWidthElements(
+                bytes,
+                fieldNumber: fieldNumber,
+                elementSize: 4,
+                isPacked: isPacked,
+                into: &encoder
+            )
+        case .fixed64:
+            serializeFixedWidthElements(
+                bytes,
+                fieldNumber: fieldNumber,
+                elementSize: 8,
+                isPacked: isPacked,
+                into: &encoder
+            )
+        default:
+            serializeVarintElements(
+                bytes,
+                of: rawFieldType,
+                fieldNumber: fieldNumber,
+                isPacked: isPacked,
+                into: &encoder
+            )
+        }
+    }
+
+    /// Serializes the given raw bytes of an array of 32-bit (`fixed32`, `sfixed32`, or `float`)
+    /// or 64-bit (`fixed64`, `sfixed64`, or `double`) values as a packed or unpacked field.
+    private static func serializeFixedWidthElements(
+        _ bytes: UnsafeRawBufferPointer,
+        fieldNumber: Int,
+        elementSize: Int,
+        isPacked: Bool,
+        into encoder: inout BinaryEncoder
+    ) {
+        if isPacked {
+            encoder.putFieldVarInt(fieldNumber: fieldNumber, wireFormat: .lengthDelimited, value: bytes.count)
+        }
+        let tag = FieldTag(fieldNumber: fieldNumber, wireFormat: elementSize == 4 ? .fixed32 : .fixed64)
+        var elementOffset = 0
+        while elementOffset < bytes.count {
+            if !isPacked {
+                encoder.startField(tag: tag)
+            }
+            if elementSize == 4 {
+                encoder.putFixedUInt32(value: bytes.load(fromByteOffset: elementOffset, as: UInt32.self))
+            } else {
+                encoder.putFixedUInt64(value: bytes.load(fromByteOffset: elementOffset, as: UInt64.self))
+            }
+            elementOffset += elementSize
+        }
+    }
+
+    /// Serializes the given raw bytes of an array of values of the given varint-encoded type as a
+    /// packed or unpacked field.
+    private static func serializeVarintElements(
+        _ bytes: UnsafeRawBufferPointer,
+        of rawFieldType: RawFieldType,
+        fieldNumber: Int,
+        isPacked: Bool,
+        into encoder: inout BinaryEncoder
+    ) {
+        let width = varintElementWidth(of: rawFieldType)
+        if isPacked {
+            // First, iterate over the values to compute the packed length.
+            var length = 0
+            var elementOffset = 0
+            while elementOffset < bytes.count {
+                length += Varint.encodedSize(
+                    of: varintWireValue(of: rawFieldType, at: bytes.baseAddress! + elementOffset)
+                )
+                elementOffset += width
+            }
+            encoder.putFieldVarInt(fieldNumber: fieldNumber, wireFormat: .lengthDelimited, value: length)
+
+            // Then, iterate over them again to encode the actual varints.
+            elementOffset = 0
+            while elementOffset < bytes.count {
+                encoder.putVarInt(value: varintWireValue(of: rawFieldType, at: bytes.baseAddress! + elementOffset))
+                elementOffset += width
+            }
+        } else {
+            var elementOffset = 0
+            while elementOffset < bytes.count {
+                encoder.serializeUInt64Field(
+                    varintWireValue(of: rawFieldType, at: bytes.baseAddress! + elementOffset),
+                    for: fieldNumber
+                )
+                elementOffset += width
+            }
         }
     }
 

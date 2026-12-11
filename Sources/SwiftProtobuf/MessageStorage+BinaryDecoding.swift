@@ -282,20 +282,10 @@ extension MessageStorage {
 
         case .array:
             switch field.rawFieldType {
-            case .bool:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .varint) {
-                    try $0.nextVarint() != 0
-                }
-
             case .bytes:
                 guard tag.wireFormat == .lengthDelimited else { return false }
                 try reader.nextLengthDelimitedSlice().withMemoryRebound(to: UInt8.self) { buffer in
                     appendValue(Data(buffer: buffer), to: field)
-                }
-
-            case .double:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .fixed64) {
-                    Double(bitPattern: try $0.nextLittleEndianUInt64())
                 }
 
             case .enum:
@@ -319,21 +309,6 @@ extension MessageStorage {
                     return false
                 }
 
-            case .fixed32:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .fixed32) {
-                    try $0.nextLittleEndianUInt32()
-                }
-
-            case .fixed64:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .fixed64) {
-                    try $0.nextLittleEndianUInt64()
-                }
-
-            case .float:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .fixed32) {
-                    Float(bitPattern: try $0.nextLittleEndianUInt32())
-                }
-
             case .group:
                 guard tag.wireFormat == .startGroup else { return false }
                 let submessageStorage = messageStorage(forNewlyAppendedElementOfRepeatedMessageField: field)
@@ -344,18 +319,6 @@ extension MessageStorage {
                         options: options,
                         isInitializedShallow: &isInitializedShallow
                     )
-                }
-
-            case .int32:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .varint) {
-                    // If the number on the wire is larger than fits into an `Int32`, this is not an
-                    // error; we truncate it.
-                    Int32(truncatingIfNeeded: try $0.nextVarint())
-                }
-
-            case .int64:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .varint) {
-                    Int64(truncatingIfNeeded: try $0.nextVarint())
                 }
 
             case .message:
@@ -370,28 +333,6 @@ extension MessageStorage {
                     )
                 }
 
-            case .sfixed32:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .fixed32) {
-                    Int32(bitPattern: try $0.nextLittleEndianUInt32())
-                }
-
-            case .sfixed64:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .fixed64) {
-                    Int64(bitPattern: try $0.nextLittleEndianUInt64())
-                }
-
-            case .sint32:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .varint) {
-                    // If the number on the wire is larger than fits into an `Int32`, this is not an
-                    // error; we truncate it.
-                    Int32(zigZagDecoded: UInt32(truncatingIfNeeded: try $0.nextVarint()))
-                }
-
-            case .sint64:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .varint) {
-                    Int64(zigZagDecoded: try $0.nextVarint())
-                }
-
             case .string:
                 guard tag.wireFormat == .lengthDelimited else { return false }
                 let buffer = try reader.nextLengthDelimitedSlice()
@@ -400,37 +341,17 @@ extension MessageStorage {
                 }
                 appendValue(string, to: field)
 
-            case .uint32:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .varint) {
-                    // If the number on the wire is larger than fits into a `UInt32`, this is not an
-                    // error; we truncate it.
-                    UInt32(truncatingIfNeeded: try $0.nextVarint())
-                }
-
-            case .uint64:
-                return try appendMaybePackedValues(from: &reader, to: field, tag: tag, unpackedWireFormat: .varint) {
-                    try $0.nextVarint()
-                }
-
             default:
-                preconditionFailure("Unreachable")
+                return try appendNumericValues(from: &reader, to: field, tag: tag)
             }
 
         case .scalar:
             switch field.rawFieldType {
-            case .bool:
-                guard tag.wireFormat == .varint else { return false }
-                updateValue(of: field, to: try reader.nextVarint() != 0)
-
             case .bytes:
                 guard tag.wireFormat == .lengthDelimited else { return false }
                 try reader.nextLengthDelimitedSlice().withMemoryRebound(to: UInt8.self) { buffer in
                     updateValue(of: field, to: Data(buffer: buffer))
                 }
-
-            case .double:
-                guard tag.wireFormat == .fixed64 else { return false }
-                updateValue(of: field, to: Double(bitPattern: try reader.nextLittleEndianUInt64()))
 
             case .enum:
                 guard tag.wireFormat == .varint else { return false }
@@ -442,18 +363,6 @@ extension MessageStorage {
                     discardUnknownFields: options.discardUnknownFields
                 )
 
-            case .fixed32:
-                guard tag.wireFormat == .fixed32 else { return false }
-                updateValue(of: field, to: try reader.nextLittleEndianUInt32())
-
-            case .fixed64:
-                guard tag.wireFormat == .fixed64 else { return false }
-                updateValue(of: field, to: try reader.nextLittleEndianUInt64())
-
-            case .float:
-                guard tag.wireFormat == .fixed32 else { return false }
-                updateValue(of: field, to: Float(bitPattern: try reader.nextLittleEndianUInt32()))
-
             case .group:
                 guard tag.wireFormat == .startGroup else { return false }
                 let submessageStorage = uniqueMessageStorage(forSingularMessageField: field)
@@ -465,16 +374,6 @@ extension MessageStorage {
                         isInitializedShallow: &isInitializedShallow
                     )
                 }
-
-            case .int32:
-                guard tag.wireFormat == .varint else { return false }
-                // If the number on the wire is larger than fits into an `Int32`, this is not an
-                // error; we truncate it.
-                updateValue(of: field, to: Int32(truncatingIfNeeded: try reader.nextVarint()))
-
-            case .int64:
-                guard tag.wireFormat == .varint else { return false }
-                updateValue(of: field, to: Int64(bitPattern: try reader.nextVarint()))
 
             case .message:
                 guard tag.wireFormat == .lengthDelimited else { return false }
@@ -488,24 +387,6 @@ extension MessageStorage {
                     )
                 }
 
-            case .sfixed32:
-                guard tag.wireFormat == .fixed32 else { return false }
-                updateValue(of: field, to: Int32(bitPattern: try reader.nextLittleEndianUInt32()))
-
-            case .sfixed64:
-                guard tag.wireFormat == .fixed64 else { return false }
-                updateValue(of: field, to: Int64(bitPattern: try reader.nextLittleEndianUInt64()))
-
-            case .sint32:
-                guard tag.wireFormat == .varint else { return false }
-                // If the number on the wire is larger than fits into an `Int32`, this is not an
-                // error; we truncate it.
-                updateValue(of: field, to: Int32(zigZagDecoded: UInt32(truncatingIfNeeded: try reader.nextVarint())))
-
-            case .sint64:
-                guard tag.wireFormat == .varint else { return false }
-                updateValue(of: field, to: Int64(zigZagDecoded: try reader.nextVarint()))
-
             case .string:
                 guard tag.wireFormat == .lengthDelimited else { return false }
                 let buffer = try reader.nextLengthDelimitedSlice()
@@ -514,18 +395,8 @@ extension MessageStorage {
                 }
                 updateValue(of: field, to: string)
 
-            case .uint32:
-                guard tag.wireFormat == .varint else { return false }
-                // If the number on the wire is larger than fits into a `UInt32`, this is not an
-                // error; we truncate it.
-                updateValue(of: field, to: UInt32(truncatingIfNeeded: try reader.nextVarint()))
-
-            case .uint64:
-                guard tag.wireFormat == .varint else { return false }
-                updateValue(of: field, to: try reader.nextVarint())
-
             default:
-                preconditionFailure("Unreachable")
+                return try updateNumericValue(of: field, from: &reader, tag: tag)
             }
 
         default:
@@ -534,43 +405,357 @@ extension MessageStorage {
         return true
     }
 
-    /// Appends either a single unpacked value or multiple packed values to the array value of the
-    /// given field, depending on the wire format of the corresponding tag.
+    /// Decodes a singular numeric (non-enum) field and stores its value.
     ///
-    /// - Parameters:
-    ///   - reader: The reader from which the values to append should be read.
-    ///   - field: The field being decoded.
-    ///   - tag: The tag that was read from the wire.
-    ///   - unpackedWireFormat: The wire format that should be expected for values of this type if
-    ///     they are unpacked.
-    ///   - decodeElement: A function that takes a `WireFormatReader` covering the slice of packed
-    ///     elements and reads and returns a single element from it.
+    /// Types that are identical on the wire share a single read: `fixed32`, `sfixed32`, and `float`
+    /// are read as 32 raw bits, `fixed64`, `sfixed64`, and `double` as 64 raw bits, and the
+    /// integer varint types as a single `UInt64`. Every type except `bool` is then stored by bit
+    /// pattern through the same 32- or 64-bit path.
+    ///
+    /// - Returns: True if the value was consumed, or false if the wire format did not match the
+    ///   field's type.
+    private func updateNumericValue(
+        of field: MessageSchema.Field,
+        from reader: inout WireFormatReader,
+        tag: FieldTag
+    ) throws -> Bool {
+        let wireFormat = field.wireFormat
+        guard tag.wireFormat == wireFormat else { return false }
+        switch wireFormat {
+        case .fixed32:
+            updateNumericValue(of: field, toBitPattern: try reader.nextLittleEndianUInt32())
+        case .fixed64:
+            updateNumericValue(of: field, toBitPattern: try reader.nextLittleEndianUInt64())
+        default:
+            let rawValue = try reader.nextVarint()
+            switch field.rawFieldType {
+            case .bool:
+                updateValue(of: field, to: rawValue != 0)
+            case .int32, .uint32:
+                // If the number on the wire is larger than fits into 32 bits, this is not an error;
+                // we truncate it.
+                updateNumericValue(of: field, toBitPattern: UInt32(truncatingIfNeeded: rawValue))
+            case .sint32:
+                let value = Int32(zigZagDecoded: UInt32(truncatingIfNeeded: rawValue))
+                updateNumericValue(of: field, toBitPattern: UInt32(bitPattern: value))
+            case .sint64:
+                updateNumericValue(of: field, toBitPattern: UInt64(bitPattern: Int64(zigZagDecoded: rawValue)))
+            default:
+                assert(field.rawFieldType == .int64 || field.rawFieldType == .uint64)
+                updateNumericValue(of: field, toBitPattern: rawValue)
+            }
+        }
+        return true
+    }
+
+    /// Stores the given bit pattern as the value of a singular numeric field whose in-memory
+    /// representation has the same size as `Bits`, tracking its presence accordingly.
+    ///
+    /// The value is written through a raw pointer, which is valid for every trivial type of that
+    /// size (for example, `Float`, `Int32`, and `UInt32` for 32-bit patterns).
+    ///
+    /// For fields without explicit presence, any nonzero bit pattern is treated as a non-default
+    /// value, which matches the per-type checks (including preserving `-0.0` for floating point
+    /// values).
+    private func updateNumericValue<Bits: FixedWidthInteger & UnsignedInteger & BitwiseCopyable>(
+        of field: MessageSchema.Field,
+        toBitPattern bits: Bits
+    ) {
+        let offset = schema.byteOffset(of: field)
+        switch field.presence {
+        case .hasBit(let hasByteOffset, let hasMask):
+            rawPointer(at: offset).storeBytes(of: bits, as: Bits.self)
+            _ = updatePresence(
+                hasBit: (hasByteOffset, hasMask),
+                willBeSet: schema.fieldHasPresence(field) || bits != 0
+            )
+        case .oneOfMember(let oneofOffset):
+            updateValue(at: offset, to: bits, oneofPresence: (oneofOffset, field.fieldNumber))
+        }
+    }
+
+    /// Appends either a single unpacked value or multiple packed values to the array value of the
+    /// given numeric (non-enum) repeated field, depending on the wire format of the tag.
+    ///
+    /// This is kept out of line so that the packed/unpacked dispatch is not duplicated for every
+    /// numeric type in `decodeNextField`.
+    ///
     /// - Returns: True if the value was consumed properly, or false if the wire format was not
     ///   what was expected.
-    private func appendMaybePackedValues<T: BitwiseCopyable>(
+    @inline(never)
+    private func appendNumericValues(
         from reader: inout WireFormatReader,
         to field: MessageSchema.Field,
-        tag: FieldTag,
-        unpackedWireFormat: WireFormat,
-        decodeElement: (inout WireFormatReader) throws -> T
+        tag: FieldTag
     ) throws -> Bool {
-        assert(
-            field.rawFieldType != .bytes && field.rawFieldType != .group && field.rawFieldType != .message
-                && field.rawFieldType != .string,
-            "Internal error: length-delimited singular values should not reach here"
-        )
-
+        let unpackedWireFormat = field.wireFormat
+        let isPacked: Bool
         switch tag.wireFormat {
         case unpackedWireFormat:
-            appendValue(try decodeElement(&reader), to: field)
-            return true
+            isPacked = false
         case .lengthDelimited:
-            try appendPackedValues(from: &reader, to: field, hasVarints: unpackedWireFormat == .varint) {
-                try decodeElement(&$0)
-            }
-            return true
+            isPacked = true
         default:
             return false
+        }
+
+        switch unpackedWireFormat {
+        case .fixed32, .fixed64:
+            let elements =
+                isPacked
+                ? try reader.nextLengthDelimitedSlice()
+                : try reader.nextFixedWidthSlice(byteCount: unpackedWireFormat == .fixed32 ? 4 : 8)
+            // An empty packed slice contributes no elements, so it must not mark the field as
+            // present.
+            guard elements.count > 0 else { return true }
+            try appendFixedWidthValues(from: elements, to: field)
+
+        default:
+            guard isPacked else {
+                try appendVarintValues(from: &reader, to: field, isPacked: false, count: 1)
+                return true
+            }
+            let elements = try reader.nextLengthDelimitedSlice()
+            // An empty packed slice contributes no elements, so it must not mark the field as
+            // present.
+            guard let elementsPointer = elements.baseAddress, elements.count > 0 else { return true }
+            // Recursion budget is irrelevant here because we should never recurse into groups or
+            // messages here; they're not supported as packed fields.
+            var elementsReader = WireFormatReader(buffer: elements, recursionBudget: 0)
+            try appendVarintValues(
+                from: &elementsReader,
+                to: field,
+                isPacked: true,
+                count: Varint.countVarintsInBuffer(start: elementsPointer, count: elements.count)
+            )
+        }
+        return true
+    }
+
+    /// Appends the little-endian fixed-width values in the given non-empty buffer to the array
+    /// value of the given `fixed32`, `sfixed32`, `float`, `fixed64`, `sfixed64`, or `double` field.
+    private func appendFixedWidthValues(from elements: UnsafeRawBufferPointer, to field: MessageSchema.Field) throws {
+        switch field.rawFieldType {
+        case .fixed32: try appendLittleEndianValues(from: elements, to: field, as: UInt32.self)
+        case .sfixed32: try appendLittleEndianValues(from: elements, to: field, as: Int32.self)
+        case .float: try appendLittleEndianValues(from: elements, to: field, as: Float.self)
+        case .fixed64: try appendLittleEndianValues(from: elements, to: field, as: UInt64.self)
+        case .sfixed64: try appendLittleEndianValues(from: elements, to: field, as: Int64.self)
+        default:
+            assert(field.rawFieldType == .double)
+            try appendLittleEndianValues(from: elements, to: field, as: Double.self)
+        }
+    }
+
+    /// Copies the little-endian fixed-width values in the given non-empty buffer into the array
+    /// value of the given field, initializing the array if necessary.
+    ///
+    /// The elements are copied as raw bytes (byte-swapping them in a single pass on big-endian
+    /// platforms), so no per-type decoding is needed.
+    @inline(never)
+    private func appendLittleEndianValues<T: BitwiseCopyable>(
+        from elements: UnsafeRawBufferPointer,
+        to field: MessageSchema.Field,
+        as type: T.Type
+    ) throws {
+        let size = MemoryLayout<T>.size
+        // A partial trailing element means that the data was truncated. Check this before touching
+        // the field so that it is never marked present with an empty array.
+        guard elements.count % size == 0 else {
+            throw BinaryDecodingError.truncated
+        }
+        let count = elements.count / size
+
+        let pointer = arrayPointerMarkingPresent(for: field, as: T.self)
+        if count == 1 {
+            // Load the element as a little-endian integer of the same width and reinterpret its
+            // bytes as `T`. On little-endian platforms this folds into a single load; on big-endian
+            // platforms it is a single byte swap.
+            let value =
+                size == 4
+                ? withUnsafeBytes(of: UInt32(littleEndian: elements.loadUnaligned(as: UInt32.self))) {
+                    $0.load(as: T.self)
+                }
+                : withUnsafeBytes(of: UInt64(littleEndian: elements.loadUnaligned(as: UInt64.self))) {
+                    $0.load(as: T.self)
+                }
+            pointer.pointee.append(value)
+            return
+        }
+
+        let newValues = [T](unsafeUninitializedCapacity: count) { buffer, initializedCount in
+            Self.copyLittleEndianFixedWidthValues(
+                from: elements,
+                to: UnsafeMutableRawBufferPointer(buffer),
+                elementSize: size
+            )
+            initializedCount = count
+        }
+        // For the first chunk, the new array has exactly the right capacity. Later chunks of a
+        // field split across many chunks are appended, which grows the array geometrically and
+        // keeps decoding linear.
+        if pointer.pointee.isEmpty {
+            pointer.pointee = newValues
+        } else {
+            pointer.pointee.append(contentsOf: newValues)
+        }
+    }
+
+    /// Copies the little-endian 4- or 8-byte values in `source` into `destination` in native byte
+    /// order.
+    ///
+    /// On little-endian platforms this is a single memory copy. On big-endian platforms each value
+    /// is loaded as a little-endian integer and stored once, so the bytes are swapped in a single
+    /// pass instead of being copied and then reversed in place.
+    private static func copyLittleEndianFixedWidthValues(
+        from source: UnsafeRawBufferPointer,
+        to destination: UnsafeMutableRawBufferPointer,
+        elementSize: Int
+    ) {
+        #if _endian(little)
+        destination.copyMemory(from: source)
+        #else
+        var offset = 0
+        while offset < source.count {
+            if elementSize == 4 {
+                let value = UInt32(littleEndian: source.loadUnaligned(fromByteOffset: offset, as: UInt32.self))
+                destination.storeBytes(of: value, toByteOffset: offset, as: UInt32.self)
+            } else {
+                let value = UInt64(littleEndian: source.loadUnaligned(fromByteOffset: offset, as: UInt64.self))
+                destination.storeBytes(of: value, toByteOffset: offset, as: UInt64.self)
+            }
+            offset += elementSize
+        }
+        #endif
+    }
+
+    /// Reads varints from the reader and appends them to the array value of the given `bool`,
+    /// `int32`, `sint32`, `uint32`, `int64`, `sint64`, or `uint64` field.
+    ///
+    /// - Parameters:
+    ///   - reader: The reader from which the values should be read.
+    ///   - field: The field being decoded.
+    ///   - isPacked: If true, the reader covers only the packed elements and is read to the end;
+    ///     otherwise, a single value is read.
+    ///   - count: The number of elements expected, used to reserve capacity.
+    private func appendVarintValues(
+        from reader: inout WireFormatReader,
+        to field: MessageSchema.Field,
+        isPacked: Bool,
+        count: Int
+    ) throws {
+        switch field.rawFieldType {
+        case .bool:
+            try appendBoolValues(from: &reader, to: field, isPacked: isPacked, count: count)
+        case .int32:
+            try appendIntegerValues(from: &reader, to: field, isPacked: isPacked, count: count, as: Int32.self)
+        case .sint32:
+            try appendIntegerValues(
+                from: &reader,
+                to: field,
+                isPacked: isPacked,
+                count: count,
+                zigZag: true,
+                as: Int32.self
+            )
+        case .uint32:
+            try appendIntegerValues(from: &reader, to: field, isPacked: isPacked, count: count, as: UInt32.self)
+        case .int64:
+            try appendIntegerValues(from: &reader, to: field, isPacked: isPacked, count: count, as: Int64.self)
+        case .sint64:
+            try appendIntegerValues(
+                from: &reader,
+                to: field,
+                isPacked: isPacked,
+                count: count,
+                zigZag: true,
+                as: Int64.self
+            )
+        default:
+            assert(field.rawFieldType == .uint64)
+            try appendIntegerValues(from: &reader, to: field, isPacked: isPacked, count: count, as: UInt64.self)
+        }
+    }
+
+    /// Reads varints from the reader and appends them to the array value of the given integer
+    /// field.
+    ///
+    /// Values that are larger than fit into `T` are not an error; they are truncated. If `zigZag`
+    /// is true, the (truncated) values are ZigZag-decoded.
+    @inline(never)
+    private func appendIntegerValues<T: FixedWidthInteger & BitwiseCopyable>(
+        from reader: inout WireFormatReader,
+        to field: MessageSchema.Field,
+        isPacked: Bool,
+        count: Int,
+        zigZag: Bool = false,
+        as type: T.Type
+    ) throws {
+        @inline(__always) func decode(_ rawValue: UInt64) -> T {
+            let bits = T.Magnitude(truncatingIfNeeded: rawValue)
+            return T(truncatingIfNeeded: zigZag ? (bits >> 1) ^ (0 &- (bits & 1)) : bits)
+        }
+
+        // Read the first value before touching the field so that a decoding error never leaves it
+        // marked present with an empty array.
+        let first = decode(try reader.nextVarint())
+        let pointer = arrayPointerMarkingPresent(for: field, as: T.self)
+        // Only reserve for the first chunk; see `appendLittleEndianValues`.
+        if isPacked && pointer.pointee.isEmpty {
+            pointer.pointee.reserveCapacity(count)
+        }
+        pointer.pointee.append(first)
+        while isPacked && reader.hasAvailableData {
+            pointer.pointee.append(decode(try reader.nextVarint()))
+        }
+    }
+
+    /// Reads varints from the reader and appends them to the array value of the given `bool`
+    /// field.
+    @inline(never)
+    private func appendBoolValues(
+        from reader: inout WireFormatReader,
+        to field: MessageSchema.Field,
+        isPacked: Bool,
+        count: Int
+    ) throws {
+        // Read the first value before touching the field so that a decoding error never leaves it
+        // marked present with an empty array.
+        let first = try reader.nextVarint() != 0
+        let pointer = arrayPointerMarkingPresent(for: field, as: Bool.self)
+        // Only reserve for the first chunk; see `appendLittleEndianValues`.
+        if isPacked && pointer.pointee.isEmpty {
+            pointer.pointee.reserveCapacity(count)
+        }
+        pointer.pointee.append(first)
+        while isPacked && reader.hasAvailableData {
+            pointer.pointee.append(try reader.nextVarint() != 0)
+        }
+    }
+
+    /// Returns a pointer to the array value of the given repeated field, initializing it to an
+    /// empty array and marking the field present if it was not already present.
+    ///
+    /// The caller must append at least one element to the array.
+    private func arrayPointerMarkingPresent<T>(
+        for field: MessageSchema.Field,
+        as type: T.Type
+    ) -> UnsafeMutablePointer<[T]> {
+        let pointer = typedPointer(for: field, as: [T].self)
+        if !isPresent(field) {
+            pointer.initialize(to: [])
+            markArrayFieldPresent(field)
+        }
+        return pointer
+    }
+
+    /// Marks the given repeated field as present after its array has been initialized.
+    private func markArrayFieldPresent(_ field: MessageSchema.Field) {
+        switch field.presence {
+        case .hasBit(let hasByteOffset, let hasMask):
+            _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
+        case .oneOfMember(let oneofOffset):
+            _ = updatePopulatedOneofMember((oneofOffset, field.fieldNumber))
         }
     }
 
@@ -680,63 +865,6 @@ extension MessageStorage {
                 encoder.putVarInt(value: Int64(value))
             }
             unknownFields.append(protobufBytes: UnsafeRawBufferPointer(body))
-        }
-    }
-
-    /// Reads the next length-delimited slice from the reader and calls the given function to
-    /// decode and append the elements, having already initialized the array (if not present and the
-    /// slice is non-empty) and reserved capacity for the expected number of new elements.
-    ///
-    /// - Parameters:
-    ///   - reader: The reader from which the next length-delimited slice of values should be read.
-    ///   - field: The field being decoded.
-    ///   - hasVarints: If true, determine the number of new elements by counting the varints in the
-    ///     slice; otherwise, compute them based on the element's fixed size.
-    ///   - decodeElement: A function that takes a `WireFormatReader` covering the slice of packed
-    ///     elements and reads and returns a single element from it.
-    private func appendPackedValues<T: BitwiseCopyable>(
-        from reader: inout WireFormatReader,
-        to field: MessageSchema.Field,
-        hasVarints: Bool,
-        decodeElement: (inout WireFormatReader) throws -> T
-    ) throws {
-        // An empty packed slice contributes no elements, so it must not mark the field as present.
-        let elementsBuffer = try reader.nextLengthDelimitedSlice()
-        guard let elementsPointer = elementsBuffer.baseAddress, elementsBuffer.count > 0 else {
-            return
-        }
-
-        // If the field isn't already present, we need to initialize a new array first.
-        let pointer = typedPointer(for: field, as: [T].self)
-        if !isPresent(field) {
-            pointer.initialize(to: [])
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
-            case .oneOfMember(let oneofOffset):
-                _ = updatePopulatedOneofMember((oneofOffset, field.fieldNumber))
-            }
-        }
-
-        // For the first chunk, reserve exactly enough capacity for the values in the buffer. In the
-        // varint case, it's still likely cheaper to do a quick pre-scan than to potentially
-        // reallocate multiple times. We don't reserve for later chunks because
-        // `reserveCapacity(_:)` does not grow geometrically, so a field split across many chunks
-        // would reallocate and copy on every chunk; letting `append(_:)` handle the growth keeps
-        // decoding linear.
-        if pointer.pointee.isEmpty {
-            let count =
-                hasVarints
-                ? Varint.countVarintsInBuffer(start: elementsPointer, count: elementsBuffer.count)
-                : elementsBuffer.count / MemoryLayout<T>.size
-            pointer.pointee.reserveCapacity(count)
-        }
-
-        // Recursion budget is irrelevant here because we should never recurse into groups or
-        // messages here; they're not supported as packed fields.
-        var elementsReader = WireFormatReader(buffer: elementsBuffer, recursionBudget: 0)
-        while elementsReader.hasAvailableData {
-            pointer.pointee.append(try decodeElement(&elementsReader))
         }
     }
 
