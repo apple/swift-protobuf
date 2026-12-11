@@ -8,11 +8,11 @@
 # This uses the same generator options, compiler flags, and linker flags as
 # CompileTests/WeakImports/run_test.sh, and like it, invokes the compiler and
 # linker directly instead of going through SwiftPM. The one difference is how the
-# runtime is built: on Linux, SwiftPM builds the runtime into a single object
-# file, which prevents the linker from leaving out the parts of the runtime that
-# a client never uses. Here, the runtime is compiled (with the same flags) into
-# one object file per source file and put in a static archive, like other build
-# systems do.
+# runtime is built: CompileTests/WeakImports builds it with `swift build -c
+# release`, which uses whole-module optimization (and on Linux puts the whole
+# runtime in a single object file). Here, the runtime is compiled (with the same
+# flags) without whole-module optimization, one object file per source file, and
+# put in a static archive, like Bazel builds it by default.
 #
 # With `--baseline <ref>`, the same scenarios are also built against the runtime
 # and `protoc-gen-swift` from `<ref>` (checked out into a temporary git worktree)
@@ -199,12 +199,16 @@ measure() {
   plugin="$("${SWIFT}" build --package-path "${source_root}" --show-bin-path)/protoc-gen-swift"
 
   echo "==> [${revision}] Compiling the SwiftProtobuf runtime..."
-  # `-num-threads` makes whole-module optimization emit one object file per
-  # source file. The `-D` flags enable the package's default traits.
+  # Without whole-module optimization, each source file is compiled into its own
+  # object file, and the compiler doesn't move code between them. With it, the
+  # compiler can put shared code (such as generic specializations) in any object
+  # file, so a client that uses one part of the runtime ends up linking object
+  # files, and everything they keep alive, that it otherwise wouldn't need. The
+  # `-D` flags enable the package's default traits.
   (
     cd "${out}/runtime"
     "${SWIFTC}" "${SWIFT_FLAGS[@]}" -parse-as-library \
-      -wmo -num-threads 4 \
+      -enable-batch-mode -j "${JOBS}" \
       -module-name SwiftProtobuf \
       -package-name swift_protobuf \
       -enable-upcoming-feature ExistentialAny \
