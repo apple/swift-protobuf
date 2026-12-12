@@ -345,6 +345,29 @@ final class Test_Map_JSON: XCTestCase, PBTestHelpers {
         // Distinct keys are still accepted.
         assertJSONDecodeSucceeds("{\"mapInt32Int32\":{\"1\":2,\"2\":3}}") { $0.mapInt32Int32 == [1: 2, 2: 3] }
     }
+
+    func testMap_nullValueRejected() {
+        // `null` is not a map value. The reference parser rejects it for a
+        // map<*, enum> as well: json/internal/parser.cc routes that field through
+        // ParseMapOfEnumsEntry -> ParseEnum, which accepts only a string or a
+        // number. The enum-valued map used to accept it and drop the entry.
+        assertJSONDecodeFails("{\"mapInt32Enum\":{\"1\":null}}")
+        assertJSONDecodeFails("{\"mapInt32Enum\":{\"1\":\"MAP_ENUM_FOO\",\"2\":null}}")
+        // Ignoring unknown enum values does not make `null` a value either.
+        var options = JSONDecodingOptions()
+        options.ignoreUnknownFields = true
+        assertJSONDecodeFails("{\"mapInt32Enum\":{\"1\":null}}", options: options)
+        // The sibling map kinds already behaved this way.
+        assertJSONDecodeFails("{\"mapInt32Int32\":{\"1\":null}}")
+        assertJSONDecodeFails("{\"mapStringString\":{\"a\":null}}")
+        assertJSONDecodeFails("{\"mapInt32ForeignMessage\":{\"1\":null}}")
+        // A whole map field set to `null` is still an empty map, not an error.
+        assertJSONDecodeSucceeds("{\"mapInt32Enum\":null}") { $0.mapInt32Enum.isEmpty }
+        // Real values are unaffected.
+        assertJSONDecodeSucceeds("{\"mapInt32Enum\":{\"1\":\"MAP_ENUM_FOO\",\"2\":2}}") {
+            $0.mapInt32Enum == [1: .foo, 2: .baz]
+        }
+    }
 }
 
 final class Test_Map_JSON_Proto2Enum: XCTestCase, PBTestHelpers {

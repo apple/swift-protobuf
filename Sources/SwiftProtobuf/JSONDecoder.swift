@@ -711,7 +711,22 @@ internal struct JSONDecoder: Decoder {
             isMapKey = false
             try scanner.skipRequiredColon()
             var valueField: ValueType?
-            try decodeSingularEnumField(value: &valueField)
+            if scanner.skipOptionalNull() {
+                // Only `google.protobuf.NullValue` has a `null` representation; for
+                // any other enum `null` is not a value, the same as for a repeated
+                // enum (see ``decodeRepeatedEnumField(value:)``). Handling it here
+                // keeps it from reaching ``decodeSingularEnumField(value:)``, which
+                // also reports a `null` as "nothing was read" and so would drop the
+                // whole entry below.
+                guard let customDecodable = ValueType.self as? any _CustomJSONCodable.Type,
+                    let e = try customDecodable.decodedFromJSONNull() as? ValueType
+                else {
+                    throw JSONDecodingError.illegalNull
+                }
+                valueField = e
+            } else {
+                try decodeSingularEnumField(value: &valueField)
+            }
             if let valueField = valueField {
                 value[keyField] = valueField
             } else {
