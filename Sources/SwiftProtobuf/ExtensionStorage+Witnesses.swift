@@ -58,25 +58,6 @@ extension ExtensionStorage {
         return submessageStorage!.takeUnretainedValue()
     }
 
-    /// Returns the number of elements for the given repeated submessage field.
-    ///
-    /// - Precondition: The field must be present and must be a repeated message or group field.
-    func elementCount(forAssumedPresentRepeatedMessageField ext: ExtensionSchema) -> Int {
-        withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.elementCountOfRepeatedMessageField }!
-    }
-
-    /// Returns the storage for the element at the given index in the given repeated submessage field.
-    ///
-    /// - Precondition: The field must be present and must be a repeated message or group field.
-    func messageStorage(
-        at index: Int,
-        inAssumedPresentRepeatedMessageField ext: ExtensionSchema
-    ) -> MessageStorage {
-        withStoredValue(forFieldNumber: ext.field.fieldNumber) {
-            $0.messageStorage(atRepeatedMessageFieldIndex: index)
-        }!
-    }
-
     /// Performs the given action for each message in the repeated message or group field.
     ///
     /// - Precondition: The field must be present and must be a repeated message or group field.
@@ -128,20 +109,6 @@ extension ExtensionStorage {
 // MARK: - Enum witness helpers
 
 extension ExtensionStorage {
-    /// Returns the number of elements for the given repeated enum field.
-    ///
-    /// - Precondition: The field must be present and must be a repeated enum field.
-    func elementCount(forAssumedPresentRepeatedEnumField ext: ExtensionSchema) -> Int {
-        withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.elementCountOfRepeatedEnumField }!
-    }
-
-    /// Returns the raw value for the enum element at the given index in the given repeated enum field.
-    ///
-    /// - Precondition: The field must be present and must be a repeated enum field.
-    func rawValue(at index: Int, inAssumedPresentRepeatedEnumField ext: ExtensionSchema) -> Int32 {
-        withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.rawValue(atRepeatedEnumFieldIndex: index) }!
-    }
-
     /// Performs the given action for each raw value in the repeated enum field.
     ///
     /// - Precondition: The field must be present and must be a repeated enum field.
