@@ -388,5 +388,8 @@ final class Test_Map_JSON_Proto2Enum: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{\"knownMapField\":{\"1\":-2147483649}}")
         assertJSONDecodeFails("{\"knownMapField\":{\"1\":2147483648}}", options: options)
         assertJSONDecodeFails("{\"knownMapField\":{\"1\":-2147483649}}", options: options)
+
+        assertJSONDecodeFails("{\"knownMapField\":{\"1\":null}}")
+        assertJSONDecodeFails("{\"knownMapField\":{\"1\":null}}", options: options)
     }
 }
