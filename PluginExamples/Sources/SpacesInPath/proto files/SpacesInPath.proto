@@ -1,0 +1,5 @@
+syntax = "proto3";
+
+message SpacesInPath {
+  string name = 1;
+}
