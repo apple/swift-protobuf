@@ -45,6 +45,21 @@ nonisolated struct SwiftProtoTesting_SwiftJSONTest: @unchecked Swift.Sendable {
     set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
   }
 
+  var mapStringNullValue: [String: SwiftProtobuf.Google_Protobuf_NullValue] {
+    get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+  }
+
+  var mapStringValue: [String: SwiftProtobuf.Google_Protobuf_Value] {
+    get { _storage.value(atIndex: 1, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+  }
+
+  var mapStringListValue: [String: SwiftProtobuf.Google_Protobuf_ListValue] {
+    get { _storage.value(atIndex: 2, hasBit: (0, 8)) }
+    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+  }
+
   init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
 
   private var _storage: SwiftProtobuf.MessageStorage
@@ -290,17 +305,26 @@ nonisolated struct SwiftProtoTesting_TestJSONNameCollision: @unchecked Swift.Sen
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_SwiftJSONTest: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0>\u{2}\0\0(\0\0\u{10}\0\0\u{1}\0\u{e}!\0swift_proto_testing.SwiftJSONTest"
-  private static let _protobuf_reflectionData: Swift.StaticString = "P\0\0\0P2j/rLI2uS/yLp\u{1e}\u{1d}+bf\u{18}\u{5}\u{1e}\u{1d}g\u{15}G\u{3}hH\"Q\u{12}\\\u{1e}i\"1,&I\u{11}\u{18}K\u{f}\u{f}\u{c}+<w7VUH\u{3}\u{2}\0"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0>\u{2}\0\0(\0\0\u{10}\0\0\u{1}\0\u{e}?\u{2}\0\0\u{10}\0\0 \u{1}\0\u{2}\0\u{b}@\u{2}\0\0\u{10}\u{1}\0 \u{2}\0\u{3}\0\u{b}A\u{2}\0\0\u{10}\u{2}\0 \u{3}\0\u{4}\0\u{b}!\0swift_proto_testing.SwiftJSONTest"
+  private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{2}\0\0\0\u{7f}L\u{2}AZObXGN\u{11}A\u{6}8M_IM3/2\u{3}g<k^0D\u{1e}J7G\u{1d}bN|}.F<[-\u{c}<\u{c}e\u{15}x}\u{15}fd\u{7}miDuBgOo^\u{10}q{wk\u{c}QJ\"k\tw\u{6}.E <G;[\u{e}*s\u{1e}\rz<\u{11}aG{\u{15}\u{1e}%&a\u{b}#\u{4}\u{2}^\u{b}*P4N&m#oy\u{1f},E\u{b}^\u{7}$\u{1d}\u{6}RZc;d\u{8}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 
   private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {
     switch token.index {
     case 1: return .enum(SwiftProtobuf.Google_Protobuf_NullValue.enumSchema)
+    case 2: return .message(_protobuf_mapEntrySchema_MapStringNullValueEntry)
+    case 3: return .message(_protobuf_mapEntrySchema_MapStringValueEntry)
+    case 4: return .message(_protobuf_mapEntrySchema_MapStringListValueEntry)
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
+  private static let _protobuf_mapEntrySchema_MapStringNullValueEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0\0\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}9\0swift_proto_testing.SwiftJSONTest.MapStringNullValueEntry"
+  private static let _protobuf_mapEntrySchema_MapStringNullValueEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringNullValueEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapEnumField<SwiftProtobuf.Google_Protobuf_NullValue>.self)
+  private static let _protobuf_mapEntrySchema_MapStringValueEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}5\0swift_proto_testing.SwiftJSONTest.MapStringValueEntry"
+  private static let _protobuf_mapEntrySchema_MapStringValueEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringValueEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Value>.self)
+  private static let _protobuf_mapEntrySchema_MapStringListValueEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}9\0swift_proto_testing.SwiftJSONTest.MapStringListValueEntry"
+  private static let _protobuf_mapEntrySchema_MapStringListValueEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringListValueEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_ListValue>.self)
 
   func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
 
