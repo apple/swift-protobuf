@@ -522,7 +522,7 @@ extension MessageStorage {
             if let workingSpace = mapEntryWorkingSpace.storage(for: fieldsField.submessageIndex) {
                 try forEachMapEntry(
                     in: fieldsField,
-                    useDeterministicOrdering: false,
+                    useDeterministicOrdering: options.useDeterministicOrdering,
                     workingSpace: workingSpace
                 ) { mapEntryStorage in
                     if !firstItem {
