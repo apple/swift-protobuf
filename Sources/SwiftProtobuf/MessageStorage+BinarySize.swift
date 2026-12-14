@@ -55,9 +55,6 @@ extension MessageStorage {
         case .array:
             let isPacked = field.fieldMode.isPacked
             switch field.rawFieldType {
-            case .bool:
-                return fixedWidthRepeatedFieldSize(for: fieldNumber, at: offset, isPacked: isPacked, as: Bool.self)
-
             case .bytes:
                 precondition(!isPacked, "a packed bytes field should not be reachable")
                 let values = assumedPresentValue(at: offset, as: [Data].self)
@@ -68,20 +65,8 @@ extension MessageStorage {
                 }
                 return (tagSize * values.count) + dataSize
 
-            case .double:
-                return fixedWidthRepeatedFieldSize(for: fieldNumber, at: offset, isPacked: isPacked, as: Double.self)
-
             case .enum:
                 return serializedByteSize(ofRepeatedEnumField: field, fieldNumber: fieldNumber)
-
-            case .fixed32:
-                return fixedWidthRepeatedFieldSize(for: fieldNumber, at: offset, isPacked: isPacked, as: UInt32.self)
-
-            case .fixed64:
-                return fixedWidthRepeatedFieldSize(for: fieldNumber, at: offset, isPacked: isPacked, as: UInt64.self)
-
-            case .float:
-                return fixedWidthRepeatedFieldSize(for: fieldNumber, at: offset, isPacked: isPacked, as: Float.self)
 
             case .group:
                 precondition(!isPacked, "a packed message/group field should not be reachable")
@@ -94,22 +79,6 @@ extension MessageStorage {
                         messageStorage(at: i, inAssumedPresentRepeatedMessageField: field).serializedBytesSize()
                 }
                 return totalSize
-
-            case .int32:
-                let values = assumedPresentValue(at: offset, as: [Int32].self)
-                let tagSize = FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                let dataSize = values.reduce(0) { $0 + Varint.encodedSize(of: $1) }
-                return isPacked
-                    ? tagSize + Varint.encodedSize(of: Int64(dataSize)) + dataSize
-                    : (tagSize * values.count) + dataSize
-
-            case .int64:
-                let values = assumedPresentValue(at: offset, as: [Int64].self)
-                let tagSize = FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                let dataSize = values.reduce(0) { $0 + Varint.encodedSize(of: $1) }
-                return isPacked
-                    ? tagSize + Varint.encodedSize(of: Int64(dataSize)) + dataSize
-                    : (tagSize * values.count) + dataSize
 
             case .message:
                 precondition(!isPacked, "a packed message/group field should not be reachable")
@@ -127,28 +96,6 @@ extension MessageStorage {
                 }
                 return totalSize
 
-            case .sfixed32:
-                return fixedWidthRepeatedFieldSize(for: fieldNumber, at: offset, isPacked: isPacked, as: Int32.self)
-
-            case .sfixed64:
-                return fixedWidthRepeatedFieldSize(for: fieldNumber, at: offset, isPacked: isPacked, as: Int64.self)
-
-            case .sint32:
-                let values = assumedPresentValue(at: offset, as: [Int32].self)
-                let tagSize = FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                let dataSize = values.reduce(0) { $0 + Varint.encodedSize(of: UInt32(zigZagEncoded: $1)) }
-                return isPacked
-                    ? tagSize + Varint.encodedSize(of: Int64(dataSize)) + dataSize
-                    : (tagSize * values.count) + dataSize
-
-            case .sint64:
-                let values = assumedPresentValue(at: offset, as: [Int64].self)
-                let tagSize = FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                let dataSize = values.reduce(0) { $0 + Varint.encodedSize(of: UInt64(zigZagEncoded: $1)) }
-                return isPacked
-                    ? tagSize + Varint.encodedSize(of: Int64(dataSize)) + dataSize
-                    : (tagSize * values.count) + dataSize
-
             case .string:
                 precondition(!isPacked, "a packed string field should not be reachable")
                 let values = assumedPresentValue(at: offset, as: [String].self)
@@ -159,65 +106,27 @@ extension MessageStorage {
                 }
                 return (tagSize * values.count) + dataSize
 
-            case .uint32:
-                let values = assumedPresentValue(at: offset, as: [UInt32].self)
-                let tagSize = FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                let dataSize = values.reduce(0) { $0 + Varint.encodedSize(of: $1) }
-                return isPacked
-                    ? tagSize + Varint.encodedSize(of: Int64(dataSize)) + dataSize
-                    : (tagSize * values.count) + dataSize
-
-            case .uint64:
-                let values = assumedPresentValue(at: offset, as: [UInt64].self)
-                let tagSize = FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                let dataSize = values.reduce(0) { $0 + Varint.encodedSize(of: $1) }
-                return isPacked
-                    ? tagSize + Varint.encodedSize(of: Int64(dataSize)) + dataSize
-                    : (tagSize * values.count) + dataSize
-
             default:
-                preconditionFailure("Unreachable")
+                return serializedByteSize(
+                    ofRepeatedNumericField: field,
+                    fieldNumber: fieldNumber,
+                    at: offset,
+                    isPacked: isPacked
+                )
             }
 
         case .scalar:
             switch field.rawFieldType {
-            case .bool:
-                return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber) + 1
-
             case .bytes:
                 let count = assumedPresentValue(at: offset, as: Data.self).count
                 return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
                     + Varint.encodedSize(of: Int64(count)) + count
-
-            case .double:
-                return fixedWidthSingularFieldSize(for: fieldNumber, as: Double.self)
-
-            case .enum:
-                return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                    + Varint.encodedSize(of: assumedPresentValue(at: offset, as: Int32.self))
-
-            case .fixed32:
-                return fixedWidthSingularFieldSize(for: fieldNumber, as: UInt32.self)
-
-            case .fixed64:
-                return fixedWidthSingularFieldSize(for: fieldNumber, as: UInt64.self)
-
-            case .float:
-                return fixedWidthSingularFieldSize(for: fieldNumber, as: Float.self)
 
             case .group:
                 let messageSize = messageStorage(forAssumedPresentSingularMessageField: field).serializedBytesSize()
                 return messageSize
                     // Include the size of the start tag and end tag.
                     + 2 * FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-
-            case .int32:
-                return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                    + Varint.encodedSize(of: assumedPresentValue(at: offset, as: Int32.self))
-
-            case .int64:
-                return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                    + Varint.encodedSize(of: assumedPresentValue(at: offset, as: Int64.self))
 
             case .message:
                 let messageSize = messageStorage(forAssumedPresentSingularMessageField: field).serializedBytesSize()
@@ -227,35 +136,22 @@ extension MessageStorage {
                     // Include the varint-encoded length.
                     + Varint.encodedSize(of: UInt64(messageSize))
 
-            case .sfixed32:
-                return fixedWidthSingularFieldSize(for: fieldNumber, as: Int32.self)
-
-            case .sfixed64:
-                return fixedWidthSingularFieldSize(for: fieldNumber, as: Int64.self)
-
-            case .sint32:
-                return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                    + Varint.encodedSize(of: UInt32(zigZagEncoded: assumedPresentValue(at: offset, as: Int32.self)))
-
-            case .sint64:
-                return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                    + Varint.encodedSize(of: UInt64(zigZagEncoded: assumedPresentValue(at: offset, as: Int64.self)))
-
             case .string:
                 let count = assumedPresentValue(at: offset, as: String.self).utf8.count
                 return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
                     + Varint.encodedSize(of: Int64(count)) + count
 
-            case .uint32:
-                return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                    + Varint.encodedSize(of: assumedPresentValue(at: offset, as: UInt32.self))
-
-            case .uint64:
-                return FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-                    + Varint.encodedSize(of: assumedPresentValue(at: offset, as: UInt64.self))
-
             default:
-                preconditionFailure("Unreachable")
+                let tagSize = FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
+                switch field.wireFormat {
+                case .fixed32:
+                    return tagSize + 4
+                case .fixed64:
+                    return tagSize + 8
+                default:
+                    let value = Self.varintWireValue(of: field.rawFieldType, at: rawPointer(at: offset))
+                    return tagSize + Varint.encodedSize(of: value)
+                }
             }
 
         default:
@@ -263,28 +159,159 @@ extension MessageStorage {
         }
     }
 
-    /// Returns the serialized byte size of a single value of the given trivial field.
-    @inline(__always)
-    private func fixedWidthSingularFieldSize<T>(for fieldNumber: Int, as type: T.Type) -> Int {
-        FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber) + MemoryLayout<T>.size
+    /// Returns the serialized byte size of the given repeated numeric (non-enum) field.
+    private func serializedByteSize(
+        ofRepeatedNumericField field: MessageSchema.Field,
+        fieldNumber: Int,
+        at offset: Int,
+        isPacked: Bool
+    ) -> Int {
+        let rawFieldType = field.rawFieldType
+        let wireFormat = field.wireFormat
+        return withAssumedPresentNumericArrayBytes(of: rawFieldType, at: offset) { bytes in
+            Self.serializedByteSize(
+                ofNumericElements: bytes,
+                rawFieldType: rawFieldType,
+                wireFormat: wireFormat,
+                fieldNumber: fieldNumber,
+                isPacked: isPacked
+            )
+        }
     }
 
-    /// Returns the size of the given repeated field, assuming that it is a sequence of fixed width
-    /// elements (i.e., elements where we do not need the values themselves to determine the size).
-    @inline(__always)
-    private func fixedWidthRepeatedFieldSize<T>(
-        for fieldNumber: Int,
-        at offset: Int,
-        isPacked: Bool,
-        as type: T.Type
+    /// Returns the serialized byte size of a repeated numeric (non-enum) field, given the raw bytes
+    /// of its elements.
+    ///
+    /// Types whose size depends only on the number of elements (`bool`, which is always encoded as
+    /// a single byte, and the 32- and 64-bit fixed types) share a single non-generic computation
+    /// based on the element size, and the varint types share a single loop over the element bytes.
+    @inline(never)
+    private static func serializedByteSize(
+        ofNumericElements bytes: UnsafeRawBufferPointer,
+        rawFieldType: RawFieldType,
+        wireFormat: WireFormat,
+        fieldNumber: Int,
+        isPacked: Bool
+    ) -> Int {
+        let elementSize: Int
+        switch wireFormat {
+        case .fixed32:
+            elementSize = 4
+        case .fixed64:
+            elementSize = 8
+        case _ where rawFieldType == .bool:
+            elementSize = 1
+        default:
+            let tagSize = FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
+            let width = varintElementWidth(of: rawFieldType)
+            var dataSize = 0
+            var elementOffset = 0
+            while elementOffset < bytes.count {
+                dataSize += Varint.encodedSize(
+                    of: varintWireValue(of: rawFieldType, at: bytes.baseAddress! + elementOffset)
+                )
+                elementOffset += width
+            }
+            return isPacked
+                ? tagSize + Varint.encodedSize(of: Int64(dataSize)) + dataSize
+                : (tagSize * (bytes.count / width)) + dataSize
+        }
+        return fixedWidthRepeatedFieldSize(
+            fieldNumber: fieldNumber,
+            count: bytes.count / elementSize,
+            elementSize: elementSize,
+            isPacked: isPacked
+        )
+    }
+
+    /// Returns the size of a repeated field whose elements all have the same encoded size (i.e.,
+    /// elements where we do not need the values themselves to determine the size).
+    ///
+    /// - Parameters:
+    ///   - fieldNumber: The field number.
+    ///   - count: The number of elements in the field.
+    ///   - elementSize: The encoded size of each element: 1 for `bool`, 4 for `fixed32`,
+    ///     `sfixed32`, and `float`, or 8 for `fixed64`, `sfixed64`, and `double`.
+    ///   - isPacked: Whether the field uses packed encoding.
+    private static func fixedWidthRepeatedFieldSize(
+        fieldNumber: Int,
+        count: Int,
+        elementSize: Int,
+        isPacked: Bool
     ) -> Int {
         let tagSize = FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber)
-        let count = assumedPresentValue(at: offset, as: [T].self).count
         if isPacked {
-            let dataSize = count * MemoryLayout<T>.size
+            let dataSize = count * elementSize
             return tagSize + Varint.encodedSize(of: Int64(dataSize)) + dataSize
         }
-        return (tagSize + MemoryLayout<T>.size) * count
+        return (tagSize + elementSize) * count
+    }
+
+    /// Calls the given function with the raw bytes of the elements of the repeated numeric
+    /// (non-enum) field stored at the given offset, which must already be known to be present, and
+    /// returns its result.
+    ///
+    /// The array is accessed using its actual element type; only the element bytes are passed on,
+    /// which lets the size and encoding loops be shared among types that use the same
+    /// representation. This is deliberately not generic over the result so that it is emitted
+    /// only once.
+    @inline(never)
+    func withAssumedPresentNumericArrayBytes(
+        of rawFieldType: RawFieldType,
+        at offset: Int,
+        _ body: (UnsafeRawBufferPointer) -> Int
+    ) -> Int {
+        switch rawFieldType {
+        case .bool:
+            return typedPointer(at: offset, as: [Bool].self).pointee.withUnsafeBytes(body)
+        case .int32, .sint32, .sfixed32:
+            return typedPointer(at: offset, as: [Int32].self).pointee.withUnsafeBytes(body)
+        case .uint32, .fixed32:
+            return typedPointer(at: offset, as: [UInt32].self).pointee.withUnsafeBytes(body)
+        case .float:
+            return typedPointer(at: offset, as: [Float].self).pointee.withUnsafeBytes(body)
+        case .int64, .sint64, .sfixed64:
+            return typedPointer(at: offset, as: [Int64].self).pointee.withUnsafeBytes(body)
+        case .uint64, .fixed64:
+            return typedPointer(at: offset, as: [UInt64].self).pointee.withUnsafeBytes(body)
+        default:
+            assert(rawFieldType == .double)
+            return typedPointer(at: offset, as: [Double].self).pointee.withUnsafeBytes(body)
+        }
+    }
+
+    /// Returns the in-memory size of a single value of the given varint-encoded numeric type.
+    static func varintElementWidth(of rawFieldType: RawFieldType) -> Int {
+        switch rawFieldType {
+        case .bool: return 1
+        case .int32, .sint32, .uint32, .enum: return 4
+        default: return 8
+        }
+    }
+
+    /// Returns the unsigned 64-bit value that is written to the wire as a varint for the value of
+    /// the given varint-encoded numeric type stored at the given pointer.
+    ///
+    /// Every varint-encoded type (`bool`, `enum`, `int32`, `sint32`, `uint32`, `int64`, `sint64`,
+    /// and `uint64`) goes through this function, so the size computation and the encoder share a
+    /// single `UInt64` varint core.
+    static func varintWireValue(of rawFieldType: RawFieldType, at pointer: UnsafeRawPointer) -> UInt64 {
+        switch rawFieldType {
+        case .bool:
+            return pointer.load(as: Bool.self) ? 1 : 0
+        case .int32, .enum:
+            // Negative values must be sign-extended to 64 bits.
+            return UInt64(bitPattern: Int64(pointer.load(as: Int32.self)))
+        case .uint32:
+            return UInt64(pointer.load(as: UInt32.self))
+        case .sint32:
+            return UInt64(UInt32(zigZagEncoded: pointer.load(as: Int32.self)))
+        case .sint64:
+            return UInt64(zigZagEncoded: pointer.load(as: Int64.self))
+        default:
+            assert(rawFieldType == .int64 || rawFieldType == .uint64)
+            return pointer.load(as: UInt64.self)
+        }
     }
 
     /// Returns the serialized byte size of the given repeated enum field.

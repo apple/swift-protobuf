@@ -188,6 +188,16 @@ struct WireFormatReader {
         return UInt64(littleEndian: pointer!.loadUnaligned(as: UInt64.self))
     }
 
+    /// Returns the next `byteCount` bytes of the input as a slice of the buffer (for example, the
+    /// raw little-endian bytes of a `fixed32` or `fixed64` value), advancing the reader past them.
+    ///
+    /// - Throws: `BinaryDecodingError` if fewer than `byteCount` bytes are available.
+    mutating func nextFixedWidthSlice(byteCount: Int) throws -> UnsafeRawBufferPointer {
+        guard available >= byteCount else { throw BinaryDecodingError.truncated }
+        defer { advance(by: byteCount) }
+        return UnsafeRawBufferPointer(start: pointer, count: byteCount)
+    }
+
     /// Reads the next varint from the input and validates that it falls within the permitted range
     /// for length delimited fields.
     ///
