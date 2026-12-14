@@ -159,6 +159,335 @@ final class Test_TextFormat_WKT_proto3: XCTestCase, PBTestHelpers {
         }
     }
 
+    private enum ExpectedAnyTextFormatError {
+        case malformedText
+        case unknownField
+    }
+
+    private func assertAnyTextFormatFails(
+        _ inner: String,
+        options: TextFormatDecodingOptions = TextFormatDecodingOptions(),
+        expected: ExpectedAnyTextFormatError,
+        file: XCTestFileArgType = #filePath,
+        line: UInt = #line
+    ) {
+        let check: (any Error, String) -> Void = { error, input in
+            guard let spbError = error as? SwiftProtobufError,
+                spbError.code == .textFormatDecodingError
+            else {
+                XCTFail("Expected textFormatDecodingError for \(input): \(error)", file: file, line: line)
+                return
+            }
+            let isUnknownField = spbError.message.contains(": Unknown field")
+            switch expected {
+            case .malformedText:
+                XCTAssertFalse(
+                    isUnknownField,
+                    "Expected malformed text error for \(input), got: \(spbError)",
+                    file: file,
+                    line: line
+                )
+            case .unknownField:
+                XCTAssertTrue(
+                    isUnknownField,
+                    "Expected unknown field error for \(input), got: \(spbError)",
+                    file: file,
+                    line: line
+                )
+            }
+        }
+        XCTAssertThrowsError(
+            try Google_Protobuf_Any(textFormatString: inner, options: options),
+            "Expected top-level failure for: \(inner)",
+            file: file,
+            line: line
+        ) { check($0, inner) }
+        let nested = "any_field { \(inner) }"
+        XCTAssertThrowsError(
+            try MessageTestType(textFormatString: nested, options: options),
+            "Expected nested failure for: \(nested)",
+            file: file,
+            line: line
+        ) { check($0, nested) }
+    }
+
+    private func assertAnyTextFormatDuplicate(
+        _ inner: String,
+        options: TextFormatDecodingOptions = TextFormatDecodingOptions(),
+        file: XCTestFileArgType = #filePath,
+        line: UInt = #line
+    ) {
+        let check: (any Error, String) -> Void = { error, input in
+            guard let spbError = error as? SwiftProtobufError,
+                self.isSwiftProtobufErrorEqual(spbError, .TextFormatDecoding.duplicateSingularField())
+            else {
+                XCTFail("Unexpected error for \(input): \(error)", file: file, line: line)
+                return
+            }
+        }
+        XCTAssertThrowsError(
+            try Google_Protobuf_Any(textFormatString: inner, options: options),
+            "Expected top-level duplicate error for: \(inner)",
+            file: file,
+            line: line
+        ) { check($0, inner) }
+        let nested = "any_field { \(inner) }"
+        XCTAssertThrowsError(
+            try MessageTestType(textFormatString: nested, options: options),
+            "Expected nested duplicate error for: \(nested)",
+            file: file,
+            line: line
+        ) { check($0, nested) }
+    }
+
+    private func assertAnyDecodesDuration(
+        _ inner: String,
+        expectedSeconds: Int64,
+        options: TextFormatDecodingOptions = TextFormatDecodingOptions(),
+        typeURL: String = "type.googleapis.com/google.protobuf.Duration",
+        file: XCTestFileArgType = #filePath,
+        line: UInt = #line
+    ) throws {
+        let topLevel = try Google_Protobuf_Any(textFormatString: inner, options: options)
+        XCTAssertEqual(topLevel.typeURL, typeURL, "Input: \(inner)", file: file, line: line)
+        XCTAssertEqual(
+            try Google_Protobuf_Duration(unpackingAny: topLevel).seconds,
+            expectedSeconds,
+            "Input: \(inner)",
+            file: file,
+            line: line
+        )
+
+        let nested = try MessageTestType(textFormatString: "any_field { \(inner) }", options: options)
+        XCTAssertEqual(nested.anyField.typeURL, typeURL, "Nested input: \(inner)", file: file, line: line)
+        XCTAssertEqual(
+            try Google_Protobuf_Duration(unpackingAny: nested.anyField).seconds,
+            expectedSeconds,
+            "Nested input: \(inner)",
+            file: file,
+            line: line
+        )
+    }
+
+    func testAny_verbose_optionalColonAndSeparators() throws {
+        let durationURL = "type.googleapis.com/google.protobuf.Duration"
+        let validInputs = [
+            "[\(durationURL)]: { seconds: 1 }",
+            "[\(durationURL)] : { seconds: 1 }",
+            "[\(durationURL)]:{seconds: 1}",
+            "[\(durationURL)]: < seconds: 1 >",
+            "[\(durationURL)] < seconds: 1 >",
+            "[\(durationURL)]: # comment\n { seconds: 1 }",
+            "[\(durationURL)] { seconds: 1 };",
+            "[\(durationURL)] { seconds: 1 },",
+            "[\(durationURL)]: { seconds: 1 };",
+            "[\(durationURL)]: < seconds: 1 >,",
+            "[\(durationURL)] { seconds: 1 } # comment\n ;",
+        ]
+        for input in validInputs {
+            try assertAnyDecodesDuration(input, expectedSeconds: 1)
+        }
+
+        let angleWrapper = try MessageTestType(textFormatString: "any_field < [\(durationURL)]: < seconds: 1 >; >")
+        XCTAssertEqual(try Google_Protobuf_Duration(unpackingAny: angleWrapper.anyField).seconds, 1)
+
+        for sep in [";", ","] {
+            let wrapped = try MessageTestType(
+                textFormatString: "any_field { [\(durationURL)] { seconds: 1 }\(sep) }\(sep)"
+            )
+            XCTAssertEqual(try Google_Protobuf_Duration(unpackingAny: wrapped.anyField).seconds, 1)
+        }
+
+        let nestedAny = try MessageTestType(
+            textFormatString:
+                "any_field { [type.googleapis.com/google.protobuf.Any]: { [\(durationURL)]: < seconds: 2 >, }; }"
+        )
+        let innerAny = try Google_Protobuf_Any(unpackingAny: nestedAny.anyField)
+        XCTAssertEqual(try Google_Protobuf_Duration(unpackingAny: innerAny).seconds, 2)
+
+        let invalidInputs = [
+            "[\(durationURL)]:: {}",
+            "[\(durationURL)]:",
+            "[\(durationURL)]: \"x\"",
+            "[\(durationURL)] {};;",
+            "[\(durationURL)] {},,",
+            "[\(durationURL)] {},;",
+            "; [\(durationURL)] {}",
+            ", [\(durationURL)] {}",
+        ]
+        for input in invalidInputs {
+            assertAnyTextFormatFails(input, expected: .malformedText)
+        }
+
+        for nested in [
+            "any_field { [\(durationURL)] {};",
+            "any_field { [\(durationURL)] {} >",
+        ] {
+            XCTAssertThrowsError(try MessageTestType(textFormatString: nested), "Input: \(nested)") {
+                XCTAssertEqual(
+                    ($0 as? SwiftProtobufError)?.code,
+                    .textFormatDecodingError,
+                    "Input: \(nested), error: \($0)"
+                )
+            }
+        }
+    }
+
+    func testAny_verbose_unknownFields() throws {
+        let durationURL = "type.googleapis.com/google.protobuf.Duration"
+        var ignoreUnknown = TextFormatDecodingOptions()
+        ignoreUnknown.ignoreUnknownFields = true
+
+        let validInputs = [
+            "unknown_field: 1 [\(durationURL)] { seconds: 1 }",
+            "unknown_field: 1; [\(durationURL)] { seconds: 1 }",
+            "unknown_field: 1, [\(durationURL)] { seconds: 1 }",
+            "u1: 1 u2 { nested: \"x\" } 99: [1, 2] [\(durationURL)]: < seconds: 1 >",
+            "[\(durationURL)] { seconds: 1 } unknown_field: 1",
+            "[\(durationURL)] { seconds: 1 }; unknown_field: 1;",
+            "[\(durationURL)] { seconds: 1 }, unknown_field: 1,",
+            "unknown_before: 1 [\(durationURL)] { seconds: 1 } unknown_after: 2",
+            "unknown_before: 1; [\(durationURL)]: { seconds: 1 }, u2: true; u3 { a: 3 }",
+        ]
+        for input in validInputs {
+            try assertAnyDecodesDuration(input, expectedSeconds: 1, options: ignoreUnknown)
+        }
+
+        for input in ["unknown_field: 1", "unknown_field: 1;"] {
+            let topLevel = try Google_Protobuf_Any(textFormatString: input, options: ignoreUnknown)
+            XCTAssertEqual(topLevel.typeURL, "")
+            XCTAssertTrue(topLevel.value.isEmpty)
+            let nested = try MessageTestType(textFormatString: "any_field { \(input) }", options: ignoreUnknown)
+            XCTAssertEqual(nested.anyField.typeURL, "")
+            XCTAssertTrue(nested.anyField.value.isEmpty)
+        }
+
+        let standardWithUnknowns = try Google_Protobuf_Any(
+            textFormatString: "unknown_field: 1 type_url: \"type.googleapis.com/foo\" value: \"bar\" unknown_after: 2",
+            options: ignoreUnknown
+        )
+        XCTAssertEqual(standardWithUnknowns.typeURL, "type.googleapis.com/foo")
+        XCTAssertEqual(standardWithUnknowns.value, Data("bar".utf8))
+
+        let nestedAny = try MessageTestType(
+            textFormatString:
+                "any_field { u1: 1 [type.googleapis.com/google.protobuf.Any] { u2: 2 [\(durationURL)] { seconds: 3 } u3: 4 } u4: 5 }",
+            options: ignoreUnknown
+        )
+        let innerAny = try Google_Protobuf_Any(unpackingAny: nestedAny.anyField)
+        XCTAssertEqual(try Google_Protobuf_Duration(unpackingAny: innerAny).seconds, 3)
+
+        for input in [
+            "unknown_field: 1;; [\(durationURL)] {}",
+            "[\(durationURL)] {};; unknown_field: 1",
+        ] {
+            assertAnyTextFormatFails(input, options: ignoreUnknown, expected: .malformedText)
+        }
+
+        for input in [
+            "unknown_field: 1 [\(durationURL)] { seconds: 1 }",
+            "[\(durationURL)] { seconds: 1 } unknown_field: 1",
+            "[\(durationURL)] { seconds: 1 }; unknown_field: 1",
+            "99: 1 [\(durationURL)] { seconds: 1 }",
+        ] {
+            assertAnyTextFormatFails(input, expected: .unknownField)
+        }
+    }
+
+    func testAny_verbose_mixedAndDuplicate() throws {
+        let durationURL = "type.googleapis.com/google.protobuf.Duration"
+        var ignoreBoth = TextFormatDecodingOptions()
+        ignoreBoth.ignoreUnknownFields = true
+        ignoreBoth.ignoreUnknownExtensionFields = true
+
+        let duplicateInputs = [
+            "[\(durationURL)] {} type_url: \"\(durationURL)\"",
+            "[\(durationURL)] {} type_url: \"\"",
+            "[\(durationURL)] {} value: \"\"",
+            "[\(durationURL)] {} 1: \"\"",
+            "[\(durationURL)] {} 2: \"\"",
+            "type_url: \"\(durationURL)\" [\(durationURL)] {}",
+            "type_url: \"\" [\(durationURL)] {}",
+            "value: \"\" [\(durationURL)] {}",
+            "1: \"\" [\(durationURL)] {}",
+            "2: \"\" [\(durationURL)] {}",
+            "type_url: \"\" value: \"\" [\(durationURL)] {}",
+            "[\(durationURL)] {} [\(durationURL)] {}",
+            "[\(durationURL)] {}; [\(durationURL)] {}",
+            "[\(durationURL)] {}, [type.googleapis.com/google.protobuf.Empty] {}",
+        ]
+        for input in duplicateInputs {
+            assertAnyTextFormatDuplicate(input)
+            assertAnyTextFormatDuplicate(input, options: ignoreBoth)
+        }
+
+        let duplicateWithUnknowns = [
+            "type_url: \"\" unknown_field: 1 [\(durationURL)] {}",
+            "[\(durationURL)] {} unknown_field: 1 type_url: \"\"",
+            "[\(durationURL)] {} unknown_field: 1 [\(durationURL)] {}",
+            "[\(durationURL)] {} [some.ext]: 1",
+        ]
+        for input in duplicateWithUnknowns {
+            assertAnyTextFormatDuplicate(input, options: ignoreBoth)
+        }
+    }
+
+    func testAny_verbose_typeURLSlashValidation() throws {
+        var ignoreUnknownExt = TextFormatDecodingOptions()
+        ignoreUnknownExt.ignoreUnknownExtensionFields = true
+
+        let invalidDecodeInputs = [
+            "[google.protobuf.Duration] {}",
+            "[/google.protobuf.Duration] {}",
+            "[/] {}",
+            "[type.googleapis.com/] {}",
+            "[type.googleapis.com%2Fgoogle.protobuf.Duration] {}",
+            "[some.ext]: 1",
+        ]
+        for input in invalidDecodeInputs {
+            assertAnyTextFormatFails(input, expected: .malformedText)
+            assertAnyTextFormatFails(input, options: ignoreUnknownExt, expected: .malformedText)
+        }
+
+        let duration = Google_Protobuf_Duration(seconds: 1)
+        let durationBytes: Data = try duration.serializedBytes()
+        for url in [
+            "google.protobuf.Duration",
+            "type.googleapis.com/",
+            "/google.protobuf.Duration",
+            "/",
+        ] {
+            let expected = "type_url: \"\(url)\"\nvalue: \"\\b\\001\"\n"
+
+            var packed = try Google_Protobuf_Any(packing: duration)
+            packed.typeURL = url
+            let packedText = packed.textFormatString()
+            XCTAssertEqual(packedText, expected, "Packed URL: \(url)")
+            let packedRoundTrip = try Google_Protobuf_Any(textFormatString: packedText)
+            XCTAssertEqual(packedRoundTrip.typeURL, url)
+            XCTAssertEqual(packedRoundTrip.value, durationBytes)
+
+            var raw = Google_Protobuf_Any()
+            raw.typeURL = url
+            raw.value = durationBytes
+            let rawText = raw.textFormatString()
+            XCTAssertEqual(rawText, expected, "Raw URL: \(url)")
+            let rawRoundTrip = try Google_Protobuf_Any(textFormatString: rawText)
+            XCTAssertEqual(rawRoundTrip.typeURL, url)
+            XCTAssertEqual(rawRoundTrip.value, durationBytes)
+        }
+
+        var emptyTrailingSlash = try Google_Protobuf_Any(packing: Google_Protobuf_Duration())
+        emptyTrailingSlash.typeURL = "type.googleapis.com/"
+        XCTAssertEqual(emptyTrailingSlash.textFormatString(), "type_url: \"type.googleapis.com/\"\n")
+
+        try assertAnyDecodesDuration(
+            "[example.com/a/google.protobuf.Duration]: { seconds: 1 }",
+            expectedSeconds: 1,
+            typeURL: "example.com/a/google.protobuf.Duration"
+        )
+    }
+
     func testApi() {
     }
 

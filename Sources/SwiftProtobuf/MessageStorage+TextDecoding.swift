@@ -21,22 +21,14 @@ import Foundation
 extension MessageStorage {
     /// Decodes values from the given text format reader into the receiver.
     func merge(byParsingTextFormatFrom reader: inout TextFormatReader) throws {
-        switch CustomJSONWKTClassification(messageSchema: schema) {
-        case .any:
-            // Check if the message is the expanded form of `google.protobuf.Any`.
-            if reader.at(.leftBracket) {
+        let isAny = CustomJSONWKTClassification(messageSchema: schema) == .any
+        var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
+        var seenSingularFields = FieldBitSet()
+        while true {
+            if isAny && reader.at(.leftBracket) {
                 let typeURL = try reader.consumeAnyTypeURLOrExtensionName()
-                try parseAsExpandedAny(from: &reader, typeURL: typeURL)
-                break
-            }
-
-            // If it didn't use the expanded form, then we should parse it as regular fields.
-            fallthrough
-
-        default:
-            var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
-            var seenSingularFields = FieldBitSet()
-            while let fieldOrExtension = try reader.consumeFieldOrExtensionIfPresent() {
+                try parseAsExpandedAny(from: &reader, typeURL: typeURL, seenSingularFields: &seenSingularFields)
+            } else if let fieldOrExtension = try reader.consumeFieldOrExtensionIfPresent() {
                 switch fieldOrExtension {
                 case .field(let field):
                     if field.fieldMode.cardinality == .scalar {
@@ -60,8 +52,10 @@ extension MessageStorage {
                 case .unknown:
                     try reader.skipField(wasNameAlreadyConsumed: true)
                 }
-                try reader.consumeFieldSeparatorIfPresent()
+            } else {
+                break
             }
+            try reader.consumeFieldSeparatorIfPresent()
         }
     }
 
@@ -199,7 +193,18 @@ extension MessageStorage {
     /// well-known type `Any` containing a message with the given type URL.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Any`.
-    private func parseAsExpandedAny(from reader: inout TextFormatReader, typeURL: String) throws {
+    private func parseAsExpandedAny(
+        from reader: inout TextFormatReader,
+        typeURL: String,
+        seenSingularFields: inout FieldBitSet
+    ) throws {
+        let typeURLField = KnownField.anyTypeURL(in: schema)
+        let valueField = KnownField.anyValue(in: schema)
+        guard seenSingularFields.insert(fieldIndex: schema.fieldIndex(of: typeURLField)),
+            seenSingularFields.insert(fieldIndex: schema.fieldIndex(of: valueField))
+        else {
+            throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
+        }
         guard isTypeURLValid(typeURL) else {
             throw SwiftProtobufError.TextFormatDecoding.invalidAnyTypeURL(type_url: typeURL)
         }
@@ -207,22 +212,20 @@ extension MessageStorage {
             throw SwiftProtobufError.TextFormatDecoding.unknownAnyTypeURL(type_url: typeURL)
         }
 
+        // A colon after the type URL is optional, just like for message fields.
+        try reader.consumeIfPresent(.colon)
+
         let messageStorage = MessageStorage(schema: messageSchema)
 
         try reader.withReaderForNextObject(expectedSchema: messageSchema) { subReader in
             try messageStorage.merge(byParsingTextFormatFrom: &subReader)
         }
-        // The expanded form of `Any` can never have additional keys. This call is required to
-        // verify that and to consume the closing separator.
-        guard reader.at(.rightBrace, .rightAngle, .end) else {
-            throw reader.parsingError(reason: "Expected end of message after expanded 'Any' form")
-        }
 
-        updateValue(of: KnownField.anyTypeURL(in: schema), to: typeURL)
+        updateValue(of: typeURLField, to: typeURL)
         var options = BinaryEncodingOptions()
         options.allowPartial = true
         updateValue(
-            of: KnownField.anyValue(in: schema),
+            of: valueField,
             to: try messageStorage.serializedBytes(options: options)
         )
     }
