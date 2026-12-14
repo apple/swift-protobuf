@@ -646,75 +646,77 @@ struct JSONReader: TextualParser {
 
         // Scan the digits again and populate the Data object.
         // In this pass, we check for (and fail) if there are
-        // unexpected characters.  But we don't check for end-of-input,
-        // because the loop above already verified that there was
-        // a closing double quote.
+        // unexpected characters or invalid padding. This must run
+        // even when the output is empty so that inputs with a single
+        // digit or with only padding (such as "A" or "=") are rejected.
         index = digitsStart
         try value.withUnsafeMutableBytes {
             (body: UnsafeMutableRawBufferPointer) in
-            if var p = body.baseAddress, body.count > 0 {
-                var n = 0
-                var chars = 0  // # chars in current group
-                var padding = 0  // # padding '=' chars
-                digits: while index != end {
-                    let digit = source[index]
-                    let k = base64Values[Int(digit)]
-                    if k < 0 {
-                        switch digit {
-                        case UInt8(ascii: " "):
-                            source.formIndex(after: &index)
-                            continue digits
-                        case UInt8(ascii: "="):  // Count padding
-                            while index != end {
-                                switch source[index] {
-                                case UInt8(ascii: " "):
-                                    break
-                                case UInt8(ascii: "="):
-                                    padding += 1
-                                default:  // Only '=' and whitespace permitted
-                                    throw parsingError(reason: "Invalid base64 string")
-                                }
-                                source.formIndex(after: &index)
+            var offset = 0  // next byte to write in `body`
+            var n = 0
+            var chars = 0  // # chars in current group
+            var padding = 0  // # padding '=' chars
+            digits: while index != end {
+                let digit = source[index]
+                let k = base64Values[Int(digit)]
+                if k < 0 {
+                    switch digit {
+                    case UInt8(ascii: " "):
+                        source.formIndex(after: &index)
+                        continue digits
+                    case UInt8(ascii: "="):  // Count padding
+                        while index != end {
+                            switch source[index] {
+                            case UInt8(ascii: " "):
+                                break
+                            case UInt8(ascii: "="):
+                                padding += 1
+                            default:  // Only '=' and whitespace permitted
+                                throw parsingError(reason: "Invalid base64 string")
                             }
-                            break digits
-                        default:
-                            throw parsingError(reason: "Invalid base64 string")
+                            source.formIndex(after: &index)
                         }
+                        break digits
+                    default:
+                        throw parsingError(reason: "Invalid base64 string")
                     }
-                    n <<= 6
-                    n |= k
-                    chars += 1
-                    if chars == 4 {
-                        p[0] = UInt8(truncatingIfNeeded: n >> 16)
-                        p[1] = UInt8(truncatingIfNeeded: n >> 8)
-                        p[2] = UInt8(truncatingIfNeeded: n)
-                        p += 3
-                        chars = 0
-                        n = 0
-                    }
-                    source.formIndex(after: &index)
                 }
-                switch chars {
-                case 3:
-                    p[0] = UInt8(truncatingIfNeeded: n >> 10)
-                    p[1] = UInt8(truncatingIfNeeded: n >> 2)
-                    if padding == 1 || padding == 0 {
-                        return
-                    }
-                case 2:
-                    p[0] = UInt8(truncatingIfNeeded: n >> 4)
-                    if padding == 2 || padding == 0 {
-                        return
-                    }
-                case 0:
-                    if padding == 0 {
-                        return
-                    }
-                default:
-                    break
+                n <<= 6
+                n |= k
+                chars += 1
+                if chars == 4 {
+                    body[offset] = UInt8(truncatingIfNeeded: n >> 16)
+                    body[offset + 1] = UInt8(truncatingIfNeeded: n >> 8)
+                    body[offset + 2] = UInt8(truncatingIfNeeded: n)
+                    offset += 3
+                    chars = 0
+                    n = 0
                 }
-                throw parsingError(reason: "Invalid base64 string")
+                source.formIndex(after: &index)
             }
+            // `body` was sized from the digit count in the first pass, so
+            // the writes below stay in bounds; groups of 0 or 1 digits
+            // never write.
+            switch chars {
+            case 3:
+                body[offset] = UInt8(truncatingIfNeeded: n >> 10)
+                body[offset + 1] = UInt8(truncatingIfNeeded: n >> 2)
+                if padding == 1 || padding == 0 {
+                    return
+                }
+            case 2:
+                body[offset] = UInt8(truncatingIfNeeded: n >> 4)
+                if padding == 2 || padding == 0 {
+                    return
+                }
+            case 0:
+                if padding == 0 {
+                    return
+                }
+            default:
+                break
+            }
+            throw parsingError(reason: "Invalid base64 string")
         }
         return value
     }
