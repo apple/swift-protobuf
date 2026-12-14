@@ -16,6 +16,9 @@ import "google/protobuf/struct.proto";
 message SwiftJSONTest {
   // This case was omitted from test_messages_proto3.proto
   repeated google.protobuf.NullValue repeated_null_value = 318;
+  map<string, google.protobuf.NullValue> map_string_null_value = 319;
+  map<string, google.protobuf.Value> map_string_value = 320;
+  map<string, google.protobuf.ListValue> map_string_list_value = 321;
 }
 
 message SwiftJSONOneofNullTest {
