@@ -145,6 +145,141 @@ final class Test_AsyncMessageSequence: XCTestCase {
         XCTAssertEqual(count, messageCount)
     }
 
+    // A malformed message ends the sequence, even if more valid messages follow it.
+    func testMalformedMessageEndsSequence() async throws {
+        // A one-byte message with an invalid field number 0, then a valid message.
+        let asyncBytes = asyncByteStream(bytes: [0x01, 0x00, 0x02, 0x08, 0x2a])
+        let decoded = asyncBytes.binaryProtobufDelimitedMessages(of: SwiftProtoTesting_TestAllTypes.self)
+        var iterator = decoded.makeAsyncIterator()
+        do {
+            _ = try await iterator.next()
+            XCTFail("Should have thrown for a malformed message.")
+        } catch BinaryDecodingError.malformedProtobuf {
+            // Expected.
+        }
+        let next = try await iterator.next()
+        XCTAssertNil(next, "The sequence should end after an error is thrown.")
+    }
+
+    // A payload that is cut short by the end of the stream ends the sequence, and the
+    // underlying sequence is not polled again.
+    func testTruncatedPayloadEndsSequence() async throws {
+        let bytes = ScriptedByteSequence(elements: [.success(0x05), .success(0x08), .success(0x01)])
+        let decoded = bytes.binaryProtobufDelimitedMessages(of: SwiftProtoTesting_TestAllTypes.self)
+        var iterator = decoded.makeAsyncIterator()
+        do {
+            _ = try await iterator.next()
+            XCTFail("Should have thrown for a truncated payload.")
+        } catch BinaryDelimited.Error.truncated {
+            // Expected.
+        }
+        let nextCallsAfterError = bytes.counter.nextCalls
+        let next = try await iterator.next()
+        XCTAssertNil(next, "The sequence should end after an error is thrown.")
+        XCTAssertEqual(
+            bytes.counter.nextCalls,
+            nextCallsAfterError,
+            "The underlying sequence should not be polled after an error is thrown."
+        )
+    }
+
+    // A message size that is too large ends the sequence, even if more bytes follow it.
+    func testTooLargeEndsSequence() async throws {
+        let asyncBytes = asyncByteStream(bytes: [0x80, 0x80, 0x80, 0x80, 0x08, 0x00])
+        let decoded = asyncBytes.binaryProtobufDelimitedMessages(of: SwiftProtoTesting_TestAllTypes.self)
+        var iterator = decoded.makeAsyncIterator()
+        do {
+            _ = try await iterator.next()
+            XCTFail("Should have thrown for a message that is too large.")
+        } catch let error as SwiftProtobufError {
+            XCTAssertTrue(self.isSwiftProtobufErrorEqual(error, .BinaryDecoding.tooLarge()))
+        }
+        let next = try await iterator.next()
+        XCTAssertNil(next, "The sequence should end after an error is thrown.")
+    }
+
+    // A zero-length message that fails required field checks ends the sequence.
+    func testMissingRequiredFieldsInEmptyMessageEndsSequence() async throws {
+        let asyncBytes = asyncByteStream(bytes: [0x00, 0x00])
+        let decoded = asyncBytes.binaryProtobufDelimitedMessages(of: SwiftProtoTesting_TestAllRequiredTypes.self)
+        var iterator = decoded.makeAsyncIterator()
+        do {
+            _ = try await iterator.next()
+            XCTFail("Should have thrown for missing required fields.")
+        } catch BinaryDecodingError.missingRequiredFields {
+            // Expected.
+        }
+        let next = try await iterator.next()
+        XCTAssertNil(next, "The sequence should end after an error is thrown.")
+    }
+
+    // An error thrown by the underlying byte sequence ends the sequence.
+    func testUnderlyingErrorEndsSequence() async throws {
+        let bytes = ScriptedByteSequence(elements: [.failure(TestError()), .success(0x00), .success(0x00)])
+        let decoded = bytes.binaryProtobufDelimitedMessages(of: SwiftProtoTesting_TestAllTypes.self)
+        var iterator = decoded.makeAsyncIterator()
+        do {
+            _ = try await iterator.next()
+            XCTFail("Should have rethrown the underlying error.")
+        } catch is TestError {
+            // Expected.
+        }
+        let next = try await iterator.next()
+        XCTAssertNil(next, "The sequence should end after an error is thrown.")
+    }
+
+    // An error thrown by the underlying byte sequence in the middle of a payload ends
+    // the sequence, even if a valid message follows it.
+    func testUnderlyingErrorMidPayloadEndsSequence() async throws {
+        let bytes = ScriptedByteSequence(elements: [
+            .success(0x02), .success(0x08), .failure(TestError()),
+            .success(0x02), .success(0x08), .success(0x2a),
+        ])
+        let decoded = bytes.binaryProtobufDelimitedMessages(of: SwiftProtoTesting_TestAllTypes.self)
+        var iterator = decoded.makeAsyncIterator()
+        do {
+            _ = try await iterator.next()
+            XCTFail("Should have rethrown the underlying error.")
+        } catch is TestError {
+            // Expected.
+        }
+        let next = try await iterator.next()
+        XCTAssertNil(next, "The sequence should end after an error is thrown.")
+    }
+
+    private struct TestError: Error {}
+
+    // A byte sequence that yields the given bytes and errors in order and counts calls
+    // to `next()`. Unlike `AsyncStream`, it keeps yielding after an error, so tests can
+    // check that the message iterator stops on its own.
+    private struct ScriptedByteSequence: AsyncSequence {
+        typealias Element = UInt8
+
+        final class Counter {
+            var nextCalls = 0
+        }
+
+        let elements: [Result<UInt8, TestError>]
+        let counter = Counter()
+
+        struct AsyncIterator: AsyncIteratorProtocol {
+            var remaining: ArraySlice<Result<UInt8, TestError>>
+            let counter: Counter
+
+            mutating func next() async throws -> UInt8? {
+                counter.nextCalls += 1
+                guard let element = remaining.popFirst() else {
+                    return nil
+                }
+                return try element.get()
+            }
+        }
+
+        func makeAsyncIterator() -> AsyncIterator {
+            AsyncIterator(remaining: elements[...], counter: counter)
+        }
+    }
+
     fileprivate func asyncByteStream(bytes: [UInt8]) -> AsyncStream<UInt8> {
         AsyncStream(UInt8.self) { continuation in
             for byte in bytes {
