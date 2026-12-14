@@ -150,6 +150,95 @@ final class Test_Required: XCTestCase, PBTestHelpers {
         XCTAssertTrue(msg.isInitialized)
     }
 
+    func test_areAllInitialized_concreteArray() {
+        var initialized = SwiftProtoTesting_TestRequired()
+        initialized.a = 1
+        initialized.b = 2
+        initialized.c = 3
+        let uninitialized = SwiftProtoTesting_TestRequired()
+
+        // Typed like generated message fields, so these resolve to the generic
+        // overload rather than converting to `[any Message]`.
+        let cases: [([SwiftProtoTesting_TestRequired], Bool)] = [
+            ([], true),
+            ([initialized], true),
+            ([initialized, initialized, initialized], true),
+            ([uninitialized], false),
+            ([uninitialized, initialized, initialized], false),
+            ([initialized, uninitialized, initialized], false),
+            ([initialized, initialized, uninitialized], false),
+        ]
+        for (list, expected) in cases {
+            XCTAssertEqual(Internal.areAllInitialized(list), expected, "\(list)")
+        }
+    }
+
+    func test_areAllInitialized_concreteMap() {
+        var initialized = SwiftProtoTesting_TestRequired()
+        initialized.a = 1
+        initialized.b = 2
+        initialized.c = 3
+        let uninitialized = SwiftProtoTesting_TestRequired()
+
+        // Typed like generated map fields, so these resolve to the generic
+        // overload rather than converting to `[K: any Message]`.
+        let cases: [([String: SwiftProtoTesting_TestRequired], Bool)] = [
+            ([:], true),
+            (["a": initialized], true),
+            (["a": initialized, "b": initialized, "c": initialized], true),
+            (["a": uninitialized], false),
+            (["a": uninitialized, "b": initialized, "c": initialized], false),
+            (["a": initialized, "b": uninitialized, "c": initialized], false),
+            (["a": initialized, "b": initialized, "c": uninitialized], false),
+        ]
+        for (map, expected) in cases {
+            XCTAssertEqual(Internal.areAllInitialized(map), expected, "\(map)")
+        }
+
+        let emptyInt32Map: [Int32: SwiftProtoTesting_TestRequired] = [:]
+        XCTAssertTrue(Internal.areAllInitialized(emptyInt32Map))
+        let int32Map: [Int32: SwiftProtoTesting_TestRequired] = [1: initialized, 2: uninitialized]
+        XCTAssertFalse(Internal.areAllInitialized(int32Map))
+    }
+
+    func test_areAllInitialized_existentialArray() {
+        var initialized = SwiftProtoTesting_TestRequired()
+        initialized.a = 1
+        initialized.b = 2
+        initialized.c = 3
+        let uninitialized = SwiftProtoTesting_TestRequired()
+        // Mixed message types, so only the existential overload applies.
+        let other = SwiftProtoTesting_TestRequiredOneof()
+
+        let empty: [any Message] = []
+        XCTAssertTrue(Internal.areAllInitialized(empty))
+        let allInitialized: [any Message] = [initialized, other]
+        XCTAssertTrue(Internal.areAllInitialized(allInitialized))
+        let firstUninitialized: [any Message] = [uninitialized, other, initialized]
+        XCTAssertFalse(Internal.areAllInitialized(firstUninitialized))
+        let middleUninitialized: [any Message] = [other, uninitialized, initialized]
+        XCTAssertFalse(Internal.areAllInitialized(middleUninitialized))
+        let lastUninitialized: [any Message] = [other, initialized, uninitialized]
+        XCTAssertFalse(Internal.areAllInitialized(lastUninitialized))
+    }
+
+    func test_areAllInitialized_existentialMap() {
+        var initialized = SwiftProtoTesting_TestRequired()
+        initialized.a = 1
+        initialized.b = 2
+        initialized.c = 3
+        let uninitialized = SwiftProtoTesting_TestRequired()
+        // Mixed message types, so only the existential overload applies.
+        let other = SwiftProtoTesting_TestRequiredOneof()
+
+        let empty: [String: any Message] = [:]
+        XCTAssertTrue(Internal.areAllInitialized(empty))
+        let allInitialized: [String: any Message] = ["a": initialized, "b": other]
+        XCTAssertTrue(Internal.areAllInitialized(allInitialized))
+        let someUninitialized: [String: any Message] = ["a": initialized, "b": other, "c": uninitialized]
+        XCTAssertFalse(Internal.areAllInitialized(someUninitialized))
+    }
+
     // Helper to assert decoding fails with a not initialized error.
     fileprivate func assertDecodeFailsNotInitialized(
         _ bytes: [UInt8],
