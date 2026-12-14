@@ -114,10 +114,13 @@ import Foundation
     }
 
     deinit {
+        defer { buffer.deallocate() }
+
+        // If there are no non-trivial fields, there is nothing to deinitialize.
+        guard schema.firstNontrivialOffset != schema.storageSize else { return }
         for field in schema.fields {
             deinitializeField(field)
         }
-        buffer.deallocate()
     }
 }
 
@@ -283,63 +286,45 @@ extension MessageStorage {
 
         // Copy-initialize the remaining non-trivial fields.
         for field in schema.fields {
+            guard isPresent(field) else { continue }
+            let offset = schema.byteOffset(of: field)
+            let source = rawPointer(at: offset)
+            let target = destination.rawPointer(at: offset)
+
             switch field.fieldMode.cardinality {
             case .map:
-                guard isPresent(field) else { continue }
-                let source = rawPointer(for: field)
-                let destination = destination.rawPointer(for: field)
                 let submessageSchema = messageSchema(for: field)
-                submessageSchema.invokeWitness(.mapCopyInitialize(source: source, destination: destination))
+                submessageSchema.invokeWitness(.mapCopyInitialize(source: source, destination: target))
 
             case .array:
                 switch field.rawFieldType {
-                case .bool: copyField(field, to: destination, type: [Bool].self)
-                case .bytes: copyField(field, to: destination, type: [Data].self)
-                case .double: copyField(field, to: destination, type: [Double].self)
+                case .bool: Self.copyInitialize([Bool].self, from: source, to: target)
+                case .bytes: Self.copyInitialize([Data].self, from: source, to: target)
+                case .double: Self.copyInitialize([Double].self, from: source, to: target)
                 case .enum:
-                    guard isPresent(field) else { continue }
-                    let source = rawPointer(for: field)
-                    let destination = destination.rawPointer(for: field)
                     let resolvedEnumSchema = enumSchema(for: field)
-                    resolvedEnumSchema.invokeWitness(.arrayCopyInitialize(source: source, destination: destination))
-
+                    resolvedEnumSchema.invokeWitness(.arrayCopyInitialize(source: source, destination: target))
                 case .group, .message:
-                    guard isPresent(field) else { continue }
-                    let source = rawPointer(for: field)
-                    let destination = destination.rawPointer(for: field)
                     let submessageSchema = messageSchema(for: field)
-                    submessageSchema.invokeWitness(
-                        .arrayCopyInitialize(source: source, destination: destination)
-                    )
-
-                case .fixed32, .uint32: copyField(field, to: destination, type: [UInt32].self)
-                case .fixed64, .uint64: copyField(field, to: destination, type: [UInt64].self)
-                case .float: copyField(field, to: destination, type: [Float].self)
-                case .int32, .sfixed32, .sint32: copyField(field, to: destination, type: [Int32].self)
-                case .int64, .sfixed64, .sint64: copyField(field, to: destination, type: [Int64].self)
-                case .string: copyField(field, to: destination, type: [String].self)
+                    submessageSchema.invokeWitness(.arrayCopyInitialize(source: source, destination: target))
+                case .fixed32, .uint32: Self.copyInitialize([UInt32].self, from: source, to: target)
+                case .fixed64, .uint64: Self.copyInitialize([UInt64].self, from: source, to: target)
+                case .float: Self.copyInitialize([Float].self, from: source, to: target)
+                case .int32, .sfixed32, .sint32: Self.copyInitialize([Int32].self, from: source, to: target)
+                case .int64, .sfixed64, .sint64: Self.copyInitialize([Int64].self, from: source, to: target)
+                case .string: Self.copyInitialize([String].self, from: source, to: target)
                 default: preconditionFailure("Unreachable")
                 }
 
             case .scalar:
                 switch field.rawFieldType {
-                case .bytes:
-                    copyField(field, to: destination, type: Data.self)
-
+                case .bytes: Self.copyInitialize(Data.self, from: source, to: target)
                 case .group, .message:
-                    guard isPresent(field) else { continue }
-                    let source = rawPointer(for: field)
-                    let destination = destination.rawPointer(for: field)
                     let submessageSchema = messageSchema(for: field)
-                    submessageSchema.invokeWitness(
-                        .messageCopyInitialize(source: source, destination: destination)
-                    )
-
-                case .string:
-                    copyField(field, to: destination, type: String.self)
-
+                    submessageSchema.invokeWitness(.messageCopyInitialize(source: source, destination: target))
+                case .string: Self.copyInitialize(String.self, from: source, to: target)
                 default:
-                    // Do nothing. Trivial fields will be bitwise-copied as a block below.
+                    // Do nothing. Trivial fields were already bitwise-copied as a block above.
                     break
                 }
 
@@ -351,13 +336,16 @@ extension MessageStorage {
         return destination
     }
 
-    /// Copy-initializes the field associated with the given layout information in the destination
-    /// storage using its value from this storage.
-    private func copyField<T>(_ field: MessageSchema.Field, to destination: MessageStorage, type: T.Type) {
-        guard isPresent(field) else { return }
-
-        let sourcePointer = typedPointer(for: field, as: T.self)
-        let destinationPointer = destination.typedPointer(for: field, as: T.self)
+    /// Copy-initializes the value of type `T` at `destination` from the value at `source`.
+    ///
+    /// The memory at `destination` must be uninitialized.
+    private static func copyInitialize<T>(
+        _ type: T.Type,
+        from source: UnsafeMutableRawPointer,
+        to destination: UnsafeMutableRawPointer
+    ) {
+        let sourcePointer = source.bindMemory(to: T.self, capacity: 1)
+        let destinationPointer = destination.bindMemory(to: T.self, capacity: 1)
         destinationPointer.initialize(from: sourcePointer, count: 1)
     }
 }
