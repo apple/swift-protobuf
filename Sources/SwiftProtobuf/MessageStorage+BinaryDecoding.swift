@@ -19,12 +19,6 @@ import Foundation
 #endif
 
 extension MessageStorage {
-    /// Errors that are thrown and caught internally during binary decoding.
-    enum InternalBinaryDecodingError: Error {
-        /// The value decoded for an enum used as a map value was unknown.
-        case unknownEnumValueInMapValue
-    }
-
     /// The target state to use when decoding a message from binary format.
     enum DecodingTarget {
         /// Decode into a new message instance.
@@ -131,6 +125,26 @@ extension MessageStorage {
         options: BinaryDecodingOptions,
         isInitializedShallow: inout Bool
     ) throws {
+        var ignored = false
+        try merge(
+            byReadingFrom: &reader,
+            extensions: extensions,
+            options: options,
+            isInitializedShallow: &isInitializedShallow,
+            hasUnknownMapEntryEnum: &ignored
+        )
+    }
+
+    /// Decodes field values from the given wire format reader into this storage class, setting
+    /// `hasUnknownMapEntryEnum` (without ever clearing it) if this storage represents a map entry
+    /// and a closed enum value is unrecognized.
+    private func merge(
+        byReadingFrom reader: inout WireFormatReader,
+        extensions: (any ExtensionMap)?,
+        options: BinaryDecodingOptions,
+        isInitializedShallow: inout Bool,
+        hasUnknownMapEntryEnum: inout Bool
+    ) throws {
         var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
         while reader.hasAvailableData {
             let tag = try reader.nextTag()
@@ -140,7 +154,8 @@ extension MessageStorage {
                 extensions: extensions,
                 options: options,
                 mapEntryWorkingSpace: &mapEntryWorkingSpace,
-                isInitializedShallow: &isInitializedShallow
+                isInitializedShallow: &isInitializedShallow,
+                hasUnknownMapEntryEnum: &hasUnknownMapEntryEnum
             )
             if !consumed {
                 try decodeUnknownField(from: &reader, tag: tag, discard: options.discardUnknownFields)
@@ -173,6 +188,8 @@ extension MessageStorage {
     ///     whether the field was successfully consumed by the parser. The caller is assumed to
     ///     have initialized it to true before the first call, and it will be set to false if any
     ///     message fails the initialization check while decoding.
+    ///   - hasUnknownMapEntryEnum: Set to true (and never cleared) if this storage represents a
+    ///     map entry and an unrecognized enum value is encountered.
     /// - Returns: True if the field was consumed, or false to indicate that it should be stored in
     ///   unknown fields (for example, because the field did not exist or the data on the wire did
     ///   not match the expected wire format)).
@@ -182,7 +199,8 @@ extension MessageStorage {
         extensions: (any ExtensionMap)?,
         options: BinaryDecodingOptions,
         mapEntryWorkingSpace: inout MapEntryWorkingSpace,
-        isInitializedShallow: inout Bool
+        isInitializedShallow: inout Bool,
+        hasUnknownMapEntryEnum: inout Bool
     ) throws -> Bool {
         guard tag.wireFormat != .endGroup else {
             // Just consume it; `nextTag` has already validated that it matches the last started
@@ -217,7 +235,8 @@ extension MessageStorage {
                     tag: tag,
                     extensions: extensions,
                     options: options,
-                    isInitializedShallow: &isInitializedShallow
+                    isInitializedShallow: &isInitializedShallow,
+                    hasUnknownMapEntryEnum: &hasUnknownMapEntryEnum
                 )
             {
                 // The extension consumed the field so we're done.
@@ -233,16 +252,18 @@ extension MessageStorage {
         case .map:
             guard tag.wireFormat == .lengthDelimited else { return false }
             let slice = try reader.nextLengthDelimitedSlice()
-            var success: Bool
-            do {
-                if let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) {
-                    var subReader = WireFormatReader(buffer: slice, recursionBudget: reader.recursionBudget)
-                    try workingSpace.merge(
-                        byReadingFrom: &subReader,
-                        extensions: extensions,
-                        options: options,
-                        isInitializedShallow: &isInitializedShallow
-                    )
+            var success = false
+            if let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) {
+                var subReader = WireFormatReader(buffer: slice, recursionBudget: reader.recursionBudget)
+                var entryHasUnknownEnum = false
+                try workingSpace.merge(
+                    byReadingFrom: &subReader,
+                    extensions: extensions,
+                    options: options,
+                    isInitializedShallow: &isInitializedShallow,
+                    hasUnknownMapEntryEnum: &entryHasUnknownEnum
+                )
+                if !entryHasUnknownEnum {
                     if !options.allowPartial && isInitializedShallow {
                         // If the entry omitted its value, nothing was decoded into it and so the
                         // shallow check above never saw it. If the value type has required fields,
@@ -258,11 +279,7 @@ extension MessageStorage {
                     }
                     insertMapEntry(in: field, from: workingSpace)
                     success = true
-                } else {
-                    success = false
                 }
-            } catch InternalBinaryDecodingError.unknownEnumValueInMapValue {
-                success = false
             }
             if !success && !options.discardUnknownFields {
                 // Re-parse the entire map entry as unknown fields.
@@ -286,7 +303,8 @@ extension MessageStorage {
                 tag: tag,
                 extensions: extensions,
                 options: options,
-                isInitializedShallow: &isInitializedShallow
+                isInitializedShallow: &isInitializedShallow,
+                hasUnknownMapEntryEnum: &hasUnknownMapEntryEnum
             )
         }
         return true
@@ -308,6 +326,8 @@ extension MessageStorage {
     ///   - isInitializedShallow: An `inout` boolean used to track if required fields are
     ///     shallowly present across the entire message tree parsed so far (see
     ///     `decodeNextField`).
+    ///   - hasUnknownMapEntryEnum: Set to true (and never cleared) if this storage represents a
+    ///     map entry and an unrecognized enum value is encountered.
     /// - Returns: True if the field was consumed, or false to indicate that it should be stored in
     ///   unknown fields (because the data on the wire did not match the expected wire format).
     private func decodeFieldValue(
@@ -316,7 +336,8 @@ extension MessageStorage {
         tag: FieldTag,
         extensions: (any ExtensionMap)?,
         options: BinaryDecodingOptions,
-        isInitializedShallow: inout Bool
+        isInitializedShallow: inout Bool,
+        hasUnknownMapEntryEnum: inout Bool
     ) throws -> Bool {
         let field = slot.field
         switch field.fieldMode.cardinality {
@@ -336,7 +357,8 @@ extension MessageStorage {
                         from: &reader,
                         fieldNumber: tag.fieldNumber,
                         isRepeated: true,
-                        discardUnknownFields: options.discardUnknownFields
+                        discardUnknownFields: options.discardUnknownFields,
+                        hasUnknownMapEntryEnum: &hasUnknownMapEntryEnum
                     )
                 case .lengthDelimited:
                     try appendPackedEnumValues(
@@ -400,7 +422,8 @@ extension MessageStorage {
                     from: &reader,
                     fieldNumber: tag.fieldNumber,
                     isRepeated: false,
-                    discardUnknownFields: options.discardUnknownFields
+                    discardUnknownFields: options.discardUnknownFields,
+                    hasUnknownMapEntryEnum: &hasUnknownMapEntryEnum
                 )
 
             case .group:
@@ -829,15 +852,18 @@ extension MessageStorage {
         from reader: inout WireFormatReader,
         fieldNumber: Int,
         isRepeated: Bool,
-        discardUnknownFields: Bool
+        discardUnknownFields: Bool,
+        hasUnknownMapEntryEnum: inout Bool
     ) throws {
         // Read a single raw value from the wire.
         let rawValue = Int32(bitPattern: UInt32(truncatingIfNeeded: try reader.nextVarint()))
         guard enumSchema(for: slot).isValidValue(rawValue) else {
             if self.schema.extensibilityMode == .mapEntry {
-                // Map entries are always parsed in the context of some other message, so this
-                // error will be caught upstream and handled, not leaked to the user.
-                throw InternalBinaryDecodingError.unknownEnumValueInMapValue
+                // Record the unknown value and keep reading the rest of the entry so trailing
+                // bytes are still validated. Leave the flag sticky so a later known value in the
+                // same entry does not clear it.
+                hasUnknownMapEntryEnum = true
+                return
             }
             guard !discardUnknownFields else { return }
 
