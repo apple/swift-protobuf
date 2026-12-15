@@ -18,6 +18,7 @@ add_library(SwiftProtobuf
   Enum.swift
   EnumSchema.swift
   EnumWitnesses.swift
+  ExtensionField.swift
   ExtensionMap.swift
   ExtensionSchema.swift
   ExtensionStorage.swift

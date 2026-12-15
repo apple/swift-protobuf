@@ -189,19 +189,5 @@ extension SimpleExtensionMap {
     package var allExtensions: [ExtensionSchema] {
         Array(registryByNumber.values)
     }
-
-    /// Adds an extension into the receiver.
-    public mutating func insert(_ newValue: any AnyMessageExtension) {
-        if let schema = newValue as? ExtensionSchema {
-            insert(schema)
-        }
-    }
-
-    /// Adds a sequence of extensions into the receiver.
-    public mutating func insert(contentsOf: [any AnyMessageExtension]) {
-        for ext in contentsOf {
-            insert(ext)
-        }
-    }
 }
 #endif  // !REMOVE_LEGACY_EXTENSION_APIS
