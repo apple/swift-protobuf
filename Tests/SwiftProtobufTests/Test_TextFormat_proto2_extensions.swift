@@ -83,4 +83,80 @@ final class Test_TextFormat_proto2_extensions: XCTestCase, PBTestHelpers {
         // Fails if we don't provide the extensions to the decoder:
         assertTextFormatDecodeFails("[swift_proto_testing.TestNestedExtension.test]: \"foo\"\n")
     }
+
+    func test_extensionsInRepeatedMessageField() throws {
+        var withExtensions = SwiftProtoTesting_Fuzz_Message()
+        withExtensions.singularInt32 = 1
+        withExtensions.SwiftProtoTesting_Fuzz_singularInt32Ext = 42
+        withExtensions.SwiftProtoTesting_Fuzz_singularMessageExt.singularString = "a"
+        var withoutExtensions = SwiftProtoTesting_Fuzz_Message()
+        withoutExtensions.singularInt32 = 2
+        var withOtherExtension = SwiftProtoTesting_Fuzz_Message()
+        withOtherExtension.SwiftProtoTesting_Fuzz_singularStringExt = "b"
+
+        var message = SwiftProtoTesting_Fuzz_Message()
+        message.repeatedMessage = [withExtensions, withoutExtensions, withOtherExtension]
+
+        let expected = """
+            repeated_message {
+              singular_int32: 1
+              [swift_proto_testing.fuzz.singular_int32_ext]: 42
+              [swift_proto_testing.fuzz.singular_message_ext] {
+                singular_string: "a"
+              }
+            }
+            repeated_message {
+              singular_int32: 2
+            }
+            repeated_message {
+              [swift_proto_testing.fuzz.singular_string_ext]: "b"
+            }
+
+            """
+        let encoded = message.textFormatString()
+        XCTAssertEqual(encoded, expected)
+
+        let decoded = try SwiftProtoTesting_Fuzz_Message(
+            textFormatString: encoded,
+            extensions: SwiftProtoTesting_Fuzz_FuzzTesting_Extensions
+        )
+        XCTAssertEqual(decoded, message)
+    }
+
+    func test_extensionsInRepeatedMessageExtension() throws {
+        var first = SwiftProtoTesting_Fuzz_Message()
+        first.SwiftProtoTesting_Fuzz_singularInt32Ext = 7
+        var second = SwiftProtoTesting_Fuzz_Message()
+        second.singularString = "x"
+
+        var message = SwiftProtoTesting_Fuzz_Message()
+        message.SwiftProtoTesting_Fuzz_repeatedMessageExt = [first, second]
+        // The outer extension is encoded right after a repeated message field
+        // whose element has its own extensions, which checks that the outer
+        // message's extensions are restored after encoding the elements.
+        message.repeatedMessage = [first]
+        message.SwiftProtoTesting_Fuzz_singularStringExt = "outer"
+
+        let expected = """
+            repeated_message {
+              [swift_proto_testing.fuzz.singular_int32_ext]: 7
+            }
+            [swift_proto_testing.fuzz.singular_string_ext]: "outer"
+            [swift_proto_testing.fuzz.repeated_message_ext] {
+              [swift_proto_testing.fuzz.singular_int32_ext]: 7
+            }
+            [swift_proto_testing.fuzz.repeated_message_ext] {
+              singular_string: "x"
+            }
+
+            """
+        let encoded = message.textFormatString()
+        XCTAssertEqual(encoded, expected)
+
+        let decoded = try SwiftProtoTesting_Fuzz_Message(
+            textFormatString: encoded,
+            extensions: SwiftProtoTesting_Fuzz_FuzzTesting_Extensions
+        )
+        XCTAssertEqual(decoded, message)
+    }
 }
