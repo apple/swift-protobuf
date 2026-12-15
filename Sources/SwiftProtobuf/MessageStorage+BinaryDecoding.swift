@@ -19,18 +19,30 @@ import Foundation
 #endif
 
 extension MessageStorage {
-    /// Errors that are thrown and caught internally during binary decoding.
-    enum InternalBinaryDecodingError: Error {
-        /// The value decoded for an enum used as a map value was unknown.
-        case unknownEnumValueInMapValue
-    }
-
     /// The target state to use when decoding a message from binary format.
     enum DecodingTarget {
         /// Decode into a new message instance.
         case newInstance
         /// Merge into an existing message instance.
         case existingInstance
+    }
+
+    /// State that is threaded through the recursive binary decoding functions.
+    ///
+    /// `.hasUnknownMapEntryEnum` is only ever inserted while decoding a map entry, which nested
+    /// submessages, groups, and message set items never are, so they can share their parent's
+    /// flags. Map entries are decoded with their own copy of the flags so that the bit stays
+    /// isolated to that entry.
+    private struct DecodingFlags: OptionSet {
+        var rawValue: UInt8
+
+        /// Whether all required fields have been shallowly present in every message decoded so
+        /// far. Decoding only ever removes it.
+        static let isInitializedShallow = Self(rawValue: 1 << 0)
+
+        /// Whether the map entry being decoded contained an unrecognized closed enum value. Once
+        /// inserted, it is never removed, so a later known value does not clear it.
+        static let hasUnknownMapEntryEnum = Self(rawValue: 1 << 1)
     }
 
     /// Decodes field values from the given binary-encoded buffer into this storage class.
@@ -47,16 +59,12 @@ extension MessageStorage {
         options: BinaryDecodingOptions,
         target: DecodingTarget
     ) throws {
+        var reader = WireFormatReader(buffer: buffer, recursionBudget: options.messageDepthLimit)
         switch target {
         case .newInstance:
-            var isShallowInitCheckPassed = true
-            try merge(
-                byReadingFrom: buffer,
-                extensions: extensions,
-                options: options,
-                isInitializedShallow: &isShallowInitCheckPassed
-            )
-            if !options.allowPartial && !isShallowInitCheckPassed {
+            var flags: DecodingFlags = .isInitializedShallow
+            try merge(byReadingFrom: &reader, extensions: extensions, options: options, flags: &flags)
+            if !options.allowPartial && !flags.contains(.isInitializedShallow) {
                 // Fallback: A shallow check failure might be a false positive if a submessage was
                 // parsed as incomplete initially but completed by a subsequent payload block in the
                 // stream. We must run a full deep `isInitialized` check to verify actual completeness.
@@ -72,64 +80,33 @@ extension MessageStorage {
             // validation checks by setting `allowPartial = true` during the merge execution.
             var subOptions = options
             subOptions.allowPartial = true
-            var ignored = true
-            try merge(
-                byReadingFrom: buffer,
-                extensions: extensions,
-                options: subOptions,
-                isInitializedShallow: &ignored
-            )
+            var flags: DecodingFlags = []
+            try merge(byReadingFrom: &reader, extensions: extensions, options: subOptions, flags: &flags)
             if !options.allowPartial && !isMessageInitializedRecursive {
                 throw BinaryDecodingError.missingRequiredFields
             }
         }
     }
 
-    /// Decodes field values from the given binary-encoded buffer into this storage class.
-    ///
-    /// - Parameters:
-    ///   - buffer: The binary-encoded message data to decode.
-    ///   - extensions: The extension map to use.
-    ///   - options: The ``BinaryDecodingOptions`` to use.
-    ///   - isInitializedShallow: An `inout` boolean used to track if required fields are
-    ///     shallowly present across the entire message tree parsed so far. It is passed as `inout`
-    ///     because deep recursion and multi-pass partial updates (e.g. out-of-order fields)
-    ///     require accumulative status tracking across nested submessages and extensions. The
-    ///     caller is assumed to have initialized it to true before the first call, and it will
-    ///     be set to false if any message fails the initialization check while decoding.
-    /// - Throws: ``BinaryDecodingError`` if decoding fails.
-    func merge(
-        byReadingFrom buffer: UnsafeRawBufferPointer,
-        extensions: (any ExtensionMap)?,
-        options: BinaryDecodingOptions,
-        isInitializedShallow: inout Bool
-    ) throws {
-        var reader = WireFormatReader(buffer: buffer, recursionBudget: options.messageDepthLimit)
-        try merge(
-            byReadingFrom: &reader,
-            extensions: extensions,
-            options: options,
-            isInitializedShallow: &isInitializedShallow
-        )
-    }
-
+    // `merge` and `decodeNextField` are mutually recursive (through map entries), so keep `merge`
+    // out of line. Otherwise the inliner unrolls the cycle into `decodeMessageSetItem` and
+    // duplicates the decode loop at each call site; this way `decodeNextField` is inlined once,
+    // into this loop.
     /// Decodes field values from the given wire format reader into this storage class.
     ///
     /// - Parameters:
     ///   - reader: The wire format reader from which to decode fields.
     ///   - extensions: The extension map to use.
     ///   - options: The decoding options.
-    ///   - isInitializedShallow: An `inout` boolean used to track if required fields are
-    ///     shallowly present across the entire message tree parsed so far. It is passed as `inout`
-    ///     because deep recursion and multi-pass partial updates (e.g. out-of-order fields)
-    ///     require accumulative status tracking across nested submessages and extensions. The
-    ///     caller is assumed to have initialized it to true before the first call, and it will
-    ///     be set to false if any message fails the initialization check while decoding.
-    func merge(
+    ///   - flags: The decoding state shared with the caller (see `DecodingFlags`). If partial
+    ///     decoding is not allowed and this message is missing required fields,
+    ///     `.isInitializedShallow` is removed.
+    @inline(never)
+    private func merge(
         byReadingFrom reader: inout WireFormatReader,
         extensions: (any ExtensionMap)?,
         options: BinaryDecodingOptions,
-        isInitializedShallow: inout Bool
+        flags: inout DecodingFlags
     ) throws {
         var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
         while reader.hasAvailableData {
@@ -140,7 +117,7 @@ extension MessageStorage {
                 extensions: extensions,
                 options: options,
                 mapEntryWorkingSpace: &mapEntryWorkingSpace,
-                isInitializedShallow: &isInitializedShallow
+                flags: &flags
             )
             if !consumed {
                 try decodeUnknownField(from: &reader, tag: tag, discard: options.discardUnknownFields)
@@ -153,7 +130,9 @@ extension MessageStorage {
         }
         // If partial decoding is not allowed, and we have any missing required fields, the message
         // is not initialized.
-        isInitializedShallow = isInitializedShallow && (options.allowPartial || isMessageInitializedShallow)
+        if !options.allowPartial && flags.contains(.isInitializedShallow) && !isMessageInitializedShallow {
+            flags.remove(.isInitializedShallow)
+        }
     }
 
     /// Decodes the next field from the binary reader, assuming that its tag has already been read.
@@ -164,15 +143,10 @@ extension MessageStorage {
     ///   - extensions: The extension map to use.
     ///   - options: The decoding options.
     ///   - mapEntryWorkingSpace: Temporary storage used for map entries.
-    ///   - isInitializedShallow: An `inout` boolean used to track if required fields are
-    ///     shallowly present across the entire message tree parsed so far. It is passed as `inout`
-    ///     because deep recursion and multi-pass partial updates (e.g. out-of-order fields)
-    ///     require accumulative status tracking across nested submessages and extensions (any
-    ///     missing required field in a nested submessage will set this to false, bubbling all the
-    ///     way up to the top-level caller), whereas the return value represents exclusively
-    ///     whether the field was successfully consumed by the parser. The caller is assumed to
-    ///     have initialized it to true before the first call, and it will be set to false if any
-    ///     message fails the initialization check while decoding.
+    ///   - flags: The decoding state shared with the caller (see `DecodingFlags`). Any missing
+    ///     required field in a nested submessage removes `.isInitializedShallow`, bubbling all
+    ///     the way up to the top-level caller, whereas the return value represents exclusively
+    ///     whether the field was successfully consumed by the parser.
     /// - Returns: True if the field was consumed, or false to indicate that it should be stored in
     ///   unknown fields (for example, because the field did not exist or the data on the wire did
     ///   not match the expected wire format)).
@@ -182,7 +156,7 @@ extension MessageStorage {
         extensions: (any ExtensionMap)?,
         options: BinaryDecodingOptions,
         mapEntryWorkingSpace: inout MapEntryWorkingSpace,
-        isInitializedShallow: inout Bool
+        flags: inout DecodingFlags
     ) throws -> Bool {
         guard tag.wireFormat != .endGroup else {
             // Just consume it; `nextTag` has already validated that it matches the last started
@@ -198,7 +172,7 @@ extension MessageStorage {
                     from: &reader,
                     extensions: extensions,
                     options: options,
-                    isInitializedShallow: &isInitializedShallow
+                    flags: &flags
                 )
             }
             return false
@@ -217,7 +191,7 @@ extension MessageStorage {
                     tag: tag,
                     extensions: extensions,
                     options: options,
-                    isInitializedShallow: &isInitializedShallow
+                    flags: &flags
                 )
             {
                 // The extension consumed the field so we're done.
@@ -233,17 +207,23 @@ extension MessageStorage {
         case .map:
             guard tag.wireFormat == .lengthDelimited else { return false }
             let slice = try reader.nextLengthDelimitedSlice()
-            var success: Bool
-            do {
-                if let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) {
-                    var subReader = WireFormatReader(buffer: slice, recursionBudget: reader.recursionBudget)
-                    try workingSpace.merge(
-                        byReadingFrom: &subReader,
-                        extensions: extensions,
-                        options: options,
-                        isInitializedShallow: &isInitializedShallow
-                    )
-                    if !options.allowPartial && isInitializedShallow {
+            var success = false
+            if let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) {
+                var subReader = WireFormatReader(buffer: slice, recursionBudget: reader.recursionBudget)
+                // Decode the entry with its own flags so `.hasUnknownMapEntryEnum` stays isolated to
+                // this entry.
+                var entryFlags = flags.intersection(.isInitializedShallow)
+                try workingSpace.merge(
+                    byReadingFrom: &subReader,
+                    extensions: extensions,
+                    options: options,
+                    flags: &entryFlags
+                )
+                if !entryFlags.contains(.isInitializedShallow) {
+                    flags.remove(.isInitializedShallow)
+                }
+                if !entryFlags.contains(.hasUnknownMapEntryEnum) {
+                    if !options.allowPartial && flags.contains(.isInitializedShallow) {
                         // If the entry omitted its value, nothing was decoded into it and so the
                         // shallow check above never saw it. If the value type has required fields,
                         // the default value that gets inserted is not initialized, so force the
@@ -253,16 +233,12 @@ extension MessageStorage {
                             && (valueField.rawFieldType == .message || valueField.rawFieldType == .group)
                             && workingSpace.messageSchema(for: valueField).requiredCount > 0
                         {
-                            isInitializedShallow = false
+                            flags.remove(.isInitializedShallow)
                         }
                     }
                     insertMapEntry(in: field, from: workingSpace)
                     success = true
-                } else {
-                    success = false
                 }
-            } catch InternalBinaryDecodingError.unknownEnumValueInMapValue {
-                success = false
             }
             if !success && !options.discardUnknownFields {
                 // Re-parse the entire map entry as unknown fields.
@@ -286,7 +262,7 @@ extension MessageStorage {
                 tag: tag,
                 extensions: extensions,
                 options: options,
-                isInitializedShallow: &isInitializedShallow
+                flags: &flags
             )
         }
         return true
@@ -305,9 +281,7 @@ extension MessageStorage {
     ///   - tag: The tag that was just read from the reader.
     ///   - extensions: The extension map to use.
     ///   - options: The decoding options.
-    ///   - isInitializedShallow: An `inout` boolean used to track if required fields are
-    ///     shallowly present across the entire message tree parsed so far (see
-    ///     `decodeNextField`).
+    ///   - flags: The decoding state shared with the caller (see `DecodingFlags`).
     /// - Returns: True if the field was consumed, or false to indicate that it should be stored in
     ///   unknown fields (because the data on the wire did not match the expected wire format).
     private func decodeFieldValue(
@@ -316,7 +290,7 @@ extension MessageStorage {
         tag: FieldTag,
         extensions: (any ExtensionMap)?,
         options: BinaryDecodingOptions,
-        isInitializedShallow: inout Bool
+        flags: inout DecodingFlags
     ) throws -> Bool {
         let field = slot.field
         switch field.fieldMode.cardinality {
@@ -336,7 +310,8 @@ extension MessageStorage {
                         from: &reader,
                         fieldNumber: tag.fieldNumber,
                         isRepeated: true,
-                        discardUnknownFields: options.discardUnknownFields
+                        discardUnknownFields: options.discardUnknownFields,
+                        flags: &flags
                     )
                 case .lengthDelimited:
                     try appendPackedEnumValues(
@@ -357,7 +332,7 @@ extension MessageStorage {
                         byReadingFrom: &subReader,
                         extensions: extensions,
                         options: options,
-                        isInitializedShallow: &isInitializedShallow
+                        flags: &flags
                     )
                 }
 
@@ -369,7 +344,7 @@ extension MessageStorage {
                         byReadingFrom: &subReader,
                         extensions: extensions,
                         options: options,
-                        isInitializedShallow: &isInitializedShallow
+                        flags: &flags
                     )
                 }
 
@@ -400,7 +375,8 @@ extension MessageStorage {
                     from: &reader,
                     fieldNumber: tag.fieldNumber,
                     isRepeated: false,
-                    discardUnknownFields: options.discardUnknownFields
+                    discardUnknownFields: options.discardUnknownFields,
+                    flags: &flags
                 )
 
             case .group:
@@ -411,7 +387,7 @@ extension MessageStorage {
                         byReadingFrom: &subReader,
                         extensions: extensions,
                         options: options,
-                        isInitializedShallow: &isInitializedShallow
+                        flags: &flags
                     )
                 }
 
@@ -423,7 +399,7 @@ extension MessageStorage {
                         byReadingFrom: &subReader,
                         extensions: extensions,
                         options: options,
-                        isInitializedShallow: &isInitializedShallow
+                        flags: &flags
                     )
                 }
 
@@ -829,15 +805,18 @@ extension MessageStorage {
         from reader: inout WireFormatReader,
         fieldNumber: Int,
         isRepeated: Bool,
-        discardUnknownFields: Bool
+        discardUnknownFields: Bool,
+        flags: inout DecodingFlags
     ) throws {
         // Read a single raw value from the wire.
         let rawValue = Int32(bitPattern: UInt32(truncatingIfNeeded: try reader.nextVarint()))
         guard enumSchema(for: slot).isValidValue(rawValue) else {
             if self.schema.extensibilityMode == .mapEntry {
-                // Map entries are always parsed in the context of some other message, so this
-                // error will be caught upstream and handled, not leaked to the user.
-                throw InternalBinaryDecodingError.unknownEnumValueInMapValue
+                // Record the unknown value and keep reading the rest of the entry so trailing
+                // bytes are still validated. Leave the flag sticky so a later known value in the
+                // same entry does not clear it.
+                flags.insert(.hasUnknownMapEntryEnum)
+                return
             }
             guard !discardUnknownFields else { return }
 
@@ -955,7 +934,7 @@ extension MessageStorage {
         from reader: inout WireFormatReader,
         extensions: (any ExtensionMap)?,
         options: BinaryDecodingOptions,
-        isInitializedShallow: inout Bool
+        flags: inout DecodingFlags
     ) throws -> Bool {
         // This is loosely based on the C++:
         //   ExtensionSet::ParseMessageSetItem()
@@ -1041,7 +1020,7 @@ extension MessageStorage {
             byReadingFrom: &subReader,
             extensions: extensions,
             options: options,
-            isInitializedShallow: &isInitializedShallow
+            flags: &flags
         )
         return true
     }
