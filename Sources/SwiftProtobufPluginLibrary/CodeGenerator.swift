@@ -15,6 +15,20 @@
 import Foundation
 import SwiftProtobuf
 
+#if canImport(Glibc)
+import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(Android)
+import Android
+#elseif canImport(WASILibc)
+import WASILibc
+#elseif canImport(Darwin)
+import Darwin
+#elseif os(Windows)
+import CRT
+#endif
+
 /// A protocol that generator should conform to then get easy support for
 /// being a protocol buffer compiler pluign.
 public protocol CodeGenerator {
@@ -117,7 +131,7 @@ extension CodeGenerator {
             // haven't needed it in a long time.
             var stderr = StandardErrorOutputStream()
             print("Unknown argument: \(arg)", to: &stderr)
-            return
+            exit(1)
         }
 
         var extensionMap = SimpleExtensionMap()
@@ -171,7 +185,7 @@ extension CodeGenerator {
         } catch let e {
             var stderr = StandardErrorOutputStream()
             print("\(programName): Received an unparsable request from the compiler: \(e)", to: &stderr)
-            return
+            exit(1)
         }
         let serializedResponse: Data
         do {
@@ -179,7 +193,7 @@ extension CodeGenerator {
         } catch let e {
             var stderr = StandardErrorOutputStream()
             print("\(programName): Failure while serializing response: \(e)", to: &stderr)
-            return
+            exit(1)
         }
         FileHandle.standardOutput.write(serializedResponse)
     }
