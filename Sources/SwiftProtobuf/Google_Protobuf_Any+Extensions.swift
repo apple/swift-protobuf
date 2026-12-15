@@ -151,20 +151,40 @@ extension Google_Protobuf_Any {
     internal mutating func decodeTextFormat(
         decoder: inout TextFormatDecoder
     ) throws {
-        // First, check if this uses the "verbose" Any encoding.
-        // If it does, and we have the type available, we can
-        // eagerly decode the contained Message object.
-        if let url = try decoder.scanner.nextOptionalAnyURL() {
-            try _uniqueStorage().decodeTextFormat(typeURL: url, decoder: &decoder)
-        } else {
-            // This is not using the specialized encoding, so we can use the
-            // standard path to decode the binary value.
-            // First, clear any existing fields so stale contents aren't
-            // carried over into the decoded value.
-            let remainingBudget = decoder.scanner.recursionBudget
-            self.typeURL = ""
-            self.value = Data()
-            try decodeMessage(decoder: &decoder)
+        let remainingBudget = decoder.scanner.recursionBudget
+        var sawStandardField = false
+        var sawExpandedField = false
+        var typeURL = ""
+        var value = Data()
+        while let field = try decoder.nextAnyField() {
+            switch field {
+            case .anyURL(let url):
+                guard !sawStandardField && !sawExpandedField else {
+                    throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
+                }
+                sawExpandedField = true
+                try _uniqueStorage().decodeTextFormat(typeURL: url, decoder: &decoder)
+            case .fieldNumber(1):
+                guard !sawExpandedField else {
+                    throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
+                }
+                sawStandardField = true
+                try decoder.decodeSingularStringField(value: &typeURL)
+            case .fieldNumber(2):
+                guard !sawExpandedField else {
+                    throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
+                }
+                sawStandardField = true
+                try decoder.decodeSingularBytesField(value: &value)
+            case .fieldNumber:
+                preconditionFailure("Unexpected field number on google.protobuf.Any")
+            }
+        }
+        if !sawExpandedField {
+            // Clear any existing fields so stale contents aren't carried over
+            // into the decoded value.
+            self.typeURL = typeURL
+            self.value = value
             recordDecodedBinaryDepthBudget(remainingBudget)
         }
     }
