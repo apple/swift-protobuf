@@ -431,6 +431,69 @@ final class Test_Map_JSON_Proto2Enum: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{\"knownMapField\":{\"1\":null}}")
         assertJSONDecodeFails("{\"knownMapField\":{\"1\":null}}", options: options)
     }
+
+    func testUnknownEnumValues_duplicateKeysAllKeyTypes() {
+        var options = JSONDecodingOptions()
+        options.ignoreUnknownFields = true
+
+        // Exercise duplicate key detection with ignored unknown enum values across all 6 map key
+        // representations (bool, int32, uint32, int64, uint64, string) and all 12 wire key types.
+        let cases: [(field: String, key1: String, key2: String)] = [
+            ("unknownMapFieldBool", "true", "false"),
+            ("unknownMapFieldInt32", "-2147483648", "2147483647"),
+            ("unknownMapFieldSint32", "-1", "1"),
+            ("unknownMapFieldSfixed32", "-2", "2"),
+            ("unknownMapFieldUint32", "4294967295", "0"),
+            ("unknownMapFieldFixed32", "4294967295", "1"),
+            ("unknownMapFieldInt64", "-9223372036854775808", "9223372036854775807"),
+            ("unknownMapFieldSint64", "-100", "100"),
+            ("unknownMapFieldSfixed64", "-200", "200"),
+            ("unknownMapFieldUint64", "18446744073709551615", "0"),
+            ("unknownMapFieldFixed64", "18446744073709551615", "1"),
+            ("unknownMapFieldString", "alpha", "beta"),
+        ]
+
+        for testCase in cases {
+            assertJSONDecodeFails(
+                "{\"\(testCase.field)\":{\"\(testCase.key1)\":\"UNKNOWN_1\",\"\(testCase.key1)\":\"PROTO2_MAP_ENUM_FOO\"}}",
+                options: options
+            )
+            assertJSONDecodeFails(
+                "{\"\(testCase.field)\":{\"\(testCase.key1)\":\"PROTO2_MAP_ENUM_FOO\",\"\(testCase.key1)\":\"UNKNOWN_1\"}}",
+                options: options
+            )
+            assertJSONDecodeFails(
+                "{\"\(testCase.field)\":{\"\(testCase.key1)\":\"UNKNOWN_1\",\"\(testCase.key1)\":\"UNKNOWN_2\"}}",
+                options: options
+            )
+            assertJSONDecodeSucceeds(
+                "{\"\(testCase.field)\":{\"\(testCase.key1)\":\"UNKNOWN_1\",\"\(testCase.key2)\":\"PROTO2_MAP_ENUM_BAR\"}}",
+                options: options
+            ) { decoded in
+                switch testCase.field {
+                case "unknownMapFieldBool": return decoded.unknownMapFieldBool == [false: .bar]
+                case "unknownMapFieldInt32": return decoded.unknownMapFieldInt32 == [2_147_483_647: .bar]
+                case "unknownMapFieldSint32": return decoded.unknownMapFieldSint32 == [1: .bar]
+                case "unknownMapFieldSfixed32": return decoded.unknownMapFieldSfixed32 == [2: .bar]
+                case "unknownMapFieldUint32": return decoded.unknownMapFieldUint32 == [0: .bar]
+                case "unknownMapFieldFixed32": return decoded.unknownMapFieldFixed32 == [1: .bar]
+                case "unknownMapFieldInt64": return decoded.unknownMapFieldInt64 == [9_223_372_036_854_775_807: .bar]
+                case "unknownMapFieldSint64": return decoded.unknownMapFieldSint64 == [100: .bar]
+                case "unknownMapFieldSfixed64": return decoded.unknownMapFieldSfixed64 == [200: .bar]
+                case "unknownMapFieldUint64": return decoded.unknownMapFieldUint64 == [0: .bar]
+                case "unknownMapFieldFixed64": return decoded.unknownMapFieldFixed64 == [1: .bar]
+                case "unknownMapFieldString": return decoded.unknownMapFieldString == ["beta": .bar]
+                default: return false
+                }
+            }
+        }
+
+        // Escaped string key matching an ignored unknown enum entry is also rejected.
+        assertJSONDecodeFails(
+            "{\"unknownMapFieldString\":{\"a\":\"UNKNOWN_1\",\"\\u0061\":\"PROTO2_MAP_ENUM_FOO\"}}",
+            options: options
+        )
+    }
 }
 
 final class Test_Map_JSON_NullableWKT: XCTestCase, PBTestHelpers {
