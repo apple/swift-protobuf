@@ -47,10 +47,22 @@ private func emitVerboseTextForm(visitor: inout TextFormatEncodingVisitor, messa
     visitor.visitAnyVerbose(value: message, typeURL: url)
 }
 
+private func hasNonEmptyTypeURLPrefixAndName(_ typeURL: String) -> Bool {
+    let utf8 = typeURL.utf8
+    guard let lastSlash = utf8.lastIndex(of: UInt8(ascii: "/")),
+        utf8[utf8.startIndex] != UInt8(ascii: "/"),
+        utf8.index(after: lastSlash) < utf8.endIndex
+    else {
+        return false
+    }
+    return true
+}
+
 // The verbose text form writes the type URL unquoted between "[" and "]", so it
-// can only be used for a URL that TextFormatScanner.parseComplexFieldName()
-// reads back unchanged. Anything else (e.g. "]", "{" or whitespace) could end
-// the name early and inject fields into the enclosing message.
+// can only be used for a URL that has a non-empty prefix before "/", a non-empty
+// type name after "/", and is read back unchanged by
+// TextFormatScanner.parseComplexFieldName(). Anything else (e.g. "]", "{" or
+// whitespace) could end the name early or produce unparseable output.
 private func canUseVerboseTextForm(typeURL: String) -> Bool {
     func isHexDigit(_ c: UInt8?) -> Bool {
         guard let c = c else { return false }
@@ -58,7 +70,7 @@ private func canUseVerboseTextForm(typeURL: String) -> Bool {
             || (c >= UInt8(ascii: "a") && c <= UInt8(ascii: "f"))
             || (c >= UInt8(ascii: "A") && c <= UInt8(ascii: "F"))
     }
-    guard let first = typeURL.utf8.first, first != UInt8(ascii: "/") else {
+    guard hasNonEmptyTypeURLPrefixAndName(typeURL) else {
         return false
     }
     var bytes = typeURL.utf8.makeIterator()
@@ -104,7 +116,7 @@ private func unpack(
         return try messageType.init(jsonUTF8Bytes: contentJSONAsObject, extensions: extensions, options: options)
     }
 
-    var value = String()
+    var value: String?
     try contentJSON.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
         if body.count > 0 {
             // contentJSON will be the valid JSON for inside an object (everything but
@@ -114,25 +126,30 @@ private func unpack(
                 let key = try scanner.nextQuotedString()
                 try scanner.skipRequiredColon()
                 if key == "value" {
+                    // A WKT should only ever have one "value".
+                    guard value == nil else {
+                        throw AnyUnpackError.malformedWellKnownTypeJSON
+                    }
                     value = try scanner.skip()
-                    break
-                }
-                if !options.ignoreUnknownFields {
+                } else if options.ignoreUnknownFields {
+                    let _ = try scanner.skip()
+                } else {
                     // The only thing within a WKT should be "value".
                     throw AnyUnpackError.malformedWellKnownTypeJSON
                 }
-                let _ = try scanner.skip()
-                try scanner.skipRequiredComma()
-            }
-            if !options.ignoreUnknownFields && !scanner.complete {
-                // If that wasn't the end, then there was another key, and WKTs should
-                // only have the one when not skipping unknowns.
-                throw AnyUnpackError.malformedWellKnownTypeJSON
+                if !scanner.complete {
+                    try scanner.skipRequiredComma()
+                }
             }
         }
     }
     guard options.messageDepthLimit > 1 else {
         throw JSONDecodingError.messageDepthLimit
+    }
+    guard let value else {
+        // An omitted "value" means the WKT has its default value (this matches
+        // what the other protobuf implementations do).
+        return messageType.init()
     }
     var nestedOptions = options
     nestedOptions.messageDepthLimit -= 1
@@ -387,32 +404,33 @@ internal class AnyMessageStorage {
 /// Custom handling for Text format.
 extension AnyMessageStorage {
     func decodeTextFormat(typeURL url: String, decoder: inout TextFormatDecoder) throws {
-        // Decoding the verbose form requires knowing the type.
-        _typeURL = url
-        guard let messageType = Google_Protobuf_Any.messageType(forTypeURL: url) else {
-            // The type wasn't registered, can't parse it.
+        // Decoding the verbose form requires a non-empty prefix and type name
+        // around "/" as well as a registered message type.
+        guard hasNonEmptyTypeURLPrefixAndName(url),
+            let messageType = Google_Protobuf_Any.messageType(forTypeURL: url)
+        else {
             throw TextFormatDecodingError.malformedText
         }
+        _ = decoder.scanner.skipOptionalColon()
         let terminator = try decoder.scanner.skipObjectStart()
         var subDecoder = try TextFormatDecoder(
             messageType: messageType,
             scanner: decoder.scanner,
             terminator: terminator
         )
+        let decodedMessage: any Message
         if messageType == Google_Protobuf_Any.self {
             var any = Google_Protobuf_Any()
             try any.decodeTextFormat(decoder: &subDecoder)
-            state = .message(any)
+            decodedMessage = any
         } else {
             var m = messageType.init()
             try m.decodeMessage(decoder: &subDecoder)
-            state = .message(m)
+            decodedMessage = m
         }
         decoder.scanner = subDecoder.scanner
-        if try decoder.nextFieldNumber() != nil {
-            // Verbose any can never have additional keys.
-            throw TextFormatDecodingError.malformedText
-        }
+        _typeURL = url
+        state = .message(decodedMessage)
     }
 
     // Specialized traverse for writing out a Text form of the Any.

@@ -86,6 +86,24 @@ internal struct TextFormatDecoder: Decoder {
         }
     }
 
+    internal mutating func nextAnyField() throws -> TextFormatScanner.AnyField? {
+        assert(messageType == Google_Protobuf_Any.self)
+        if fieldCount > 0 {
+            scanner.skipOptionalSeparator()
+        }
+        guard let field = try scanner.nextAnyField(names: fieldNameMap, terminator: terminator) else {
+            return nil
+        }
+        fieldCount += 1
+        switch field {
+        case .fieldNumber(let fieldNumber):
+            currentFieldNumber = fieldNumber
+        case .anyURL:
+            currentFieldNumber = 0
+        }
+        return field
+    }
+
     private mutating func checkSingularField() throws {
         // Field number 0 is never a real field; map entries use it to skip this check.
         guard currentFieldNumber != 0 else { return }
