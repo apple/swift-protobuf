@@ -324,10 +324,14 @@ extension SwiftProtobufPlugin: BuildToolPlugin {
 
 extension URL {
     fileprivate var fileSystemPath: String {
+        // Avoid `path()` (whose default `percentEncoded: true` breaks paths with spaces or
+        // special characters). Darwin uses `path(percentEncoded: false)` since `URL.path` is
+        // deprecated there; non-Darwin uses the `path` property to get a decoded native
+        // filesystem path (including stripping the leading `/` before Windows drive letters).
         #if canImport(Darwin)
         return self.path(percentEncoded: false)
         #else
-        return self.path()
+        return self.path
         #endif
     }
 }

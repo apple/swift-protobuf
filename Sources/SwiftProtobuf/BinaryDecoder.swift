@@ -1028,6 +1028,7 @@ internal struct BinaryDecoder: Decoder {
         }
         var k: KeyType.BaseType?
         var v: ValueType?
+        var hasUnknownEnumValue = false
         var count: Int = 0
         let p = try getFieldBodyBytes(count: &count)
         var subdecoder = BinaryDecoder(forReadingFrom: p, count: count, parent: self)
@@ -1043,25 +1044,30 @@ internal struct BinaryDecoder: Decoder {
             case 2:  // Value is an Enum type
                 try subdecoder.decodeSingularEnumField(value: &v)
                 if !subdecoder.consumed && tag.wireFormat == .varint {
-                    // Enum decode fail and wire format was varint, so this had to
-                    // have been a proto2 unknown enum value. This whole map entry
-                    // into the parent message's unknown fields. If the wire format
+                    // Enum decode failed and wire format was varint, so this had
+                    // to be an unknown closed enum value. Keep decoding to
+                    // validate the rest of the entry before leaving the whole
+                    // entry for the parent message's unknown fields; a later
+                    // known value does not clear this flag. If the wire format
                     // was wrong, treat it like an unknown field and drop it with
                     // the map entry.
-                    return
+                    hasUnknownEnumValue = true
                 }
             default:  // Other fields within the map entry object are skipped below
                 break
             }
-            // Skip any field that wasn't decoded (another field number, or a
-            // key/value with the wrong wire type) so its body isn't parsed as
-            // more fields of the entry.
+            // Skip any field that wasn't decoded (another field number, a
+            // key/value with the wrong wire type, or an unknown enum value) so
+            // its body isn't parsed as more fields of the entry.
             if !subdecoder.consumed {
                 try subdecoder.skip()
             }
         }
         if !subdecoder.complete {
             throw BinaryDecodingError.trailingGarbage
+        }
+        if hasUnknownEnumValue {
+            return
         }
         // A map<> definition can't provide a default value for the keys, so it
         // is safe to use the proto3 default to get the right integer/string/bytes.

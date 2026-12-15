@@ -549,6 +549,164 @@ final class Test_FieldMask: XCTestCase, PBTestHelpers {
         XCTAssertNil(nestedGroupDst.singularMessage.o)
     }
 
+    // A masked oneof scalar or enum field that is unset in the source must
+    // clear that case in the destination under the default merge options,
+    // matching C++ FieldMaskUtil::MergeMessageTo.
+    func testMergeClearsOneofScalarAndEnumFieldsUnsetInSource() throws {
+        let emptyValue = Google_Protobuf_Value()
+        let valueCases: [(Google_Protobuf_Value.OneOf_Kind, String)] = [
+            (.nullValue(.nullValue), "null_value"),
+            (.numberValue(1.5), "number_value"),
+            (.numberValue(0), "number_value"),
+            (.stringValue("s"), "string_value"),
+            (.stringValue(""), "string_value"),
+            (.boolValue(true), "bool_value"),
+            (.boolValue(false), "bool_value"),
+        ]
+        for (kind, path) in valueCases {
+            var dst = Google_Protobuf_Value()
+            dst.kind = kind
+            try dst.merge(from: emptyValue, fieldMask: .init(protoPaths: path))
+            XCTAssertNil(dst.kind, "\(path) was not cleared from \(kind)")
+        }
+
+        let unknownBytes = Data([0x98, 0x3E, 0x01])  // field 995 varint = 1
+        let emptyFuzz = SwiftProtoTesting_Fuzz_Message()
+        let fuzzCases: [(SwiftProtoTesting_Fuzz_Message.OneOf_O, String)] = [
+            (.oneofInt32(1), "oneof_int32"),
+            (.oneofInt32(0), "oneof_int32"),
+            (.oneofInt64(2), "oneof_int64"),
+            (.oneofUint32(3), "oneof_uint32"),
+            (.oneofUint64(4), "oneof_uint64"),
+            (.oneofSint32(-5), "oneof_sint32"),
+            (.oneofSint64(-6), "oneof_sint64"),
+            (.oneofFixed32(7), "oneof_fixed32"),
+            (.oneofFixed64(8), "oneof_fixed64"),
+            (.oneofSfixed32(-9), "oneof_sfixed32"),
+            (.oneofSfixed64(-10), "oneof_sfixed64"),
+            (.oneofFloat(1.25), "oneof_float"),
+            (.oneofDouble(2.5), "oneof_double"),
+            (.oneofBool(false), "oneof_bool"),
+            (.oneofString(""), "oneof_string"),
+            (.oneofBytes(Data([1])), "oneof_bytes"),
+            (.oneofEnum(.one), "oneof_enum"),
+            (.oneofEnum(.zero), "oneof_enum"),
+        ]
+        for (oneof, path) in fuzzCases {
+            var dst = SwiftProtoTesting_Fuzz_Message.with {
+                $0.singularInt32 = 7
+                $0.SwiftProtoTesting_Fuzz_singularInt32Ext = 11
+                $0.o = oneof
+            }
+            dst.unknownFields.append(protobufData: unknownBytes)
+            try dst.merge(from: emptyFuzz, fieldMask: .init(protoPaths: path))
+            XCTAssertNil(dst.o, "\(path) was not cleared from \(oneof)")
+            XCTAssertEqual(dst.singularInt32, 7)
+            XCTAssertEqual(dst.SwiftProtoTesting_Fuzz_singularInt32Ext, 11)
+            XCTAssertEqual(dst.unknownFields.data, unknownBytes)
+        }
+
+        // A different case set in the source does not keep the masked case.
+        var otherCaseDst = SwiftProtoTesting_Fuzz_Message.with { $0.o = .oneofInt32(5) }
+        let otherCaseSrc = SwiftProtoTesting_Fuzz_Message.with { $0.o = .oneofString("src") }
+        try otherCaseDst.merge(from: otherCaseSrc, fieldMask: .init(protoPaths: "oneof_int32"))
+        XCTAssertNil(otherCaseDst.o)
+
+        // A case set in the source still replaces the destination case.
+        var copiedDst = SwiftProtoTesting_Fuzz_Message.with { $0.o = .oneofInt32(5) }
+        try copiedDst.merge(from: otherCaseSrc, fieldMask: .init(protoPaths: "oneof_string"))
+        XCTAssertEqual(copiedDst.o, .oneofString("src"))
+    }
+
+    // Clearing a masked oneof scalar or enum field must not clear a different
+    // active case of the same oneof.
+    func testMergeKeepsUnrelatedOneofScalarCase() throws {
+        var replaceOptions = Google_Protobuf_FieldMask.MergeOptions()
+        replaceOptions.replaceMessageFields = true
+        for options in [Google_Protobuf_FieldMask.MergeOptions(), replaceOptions] {
+            var stringVal = Google_Protobuf_Value(stringValue: "keep")
+            try stringVal.merge(
+                from: Google_Protobuf_Value(),
+                fieldMask: .init(protoPaths: "number_value"),
+                mergeOption: options
+            )
+            XCTAssertEqual(stringVal.kind, .stringValue("keep"))
+
+            var intDst = SwiftProtoTesting_Fuzz_Message.with { $0.o = .oneofInt32(77) }
+            try intDst.merge(
+                from: SwiftProtoTesting_Fuzz_Message(),
+                fieldMask: .init(protoPaths: "oneof_enum"),
+                mergeOption: options
+            )
+            XCTAssertEqual(intDst.o, .oneofInt32(77))
+        }
+    }
+
+    // Oneof scalar and enum cases inside a submessage are cleared whether or not
+    // the source has that submessage.
+    func testMergeClearsNestedOneofScalarAndEnumFields() throws {
+        let srcWithSub = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = .with { $0.singularInt64 = 9 }
+        }
+        let srcWithoutSub = SwiftProtoTesting_Fuzz_Message()
+        let cases: [(SwiftProtoTesting_Fuzz_Message.OneOf_O, String)] = [
+            (.oneofInt32(3), "singular_message.oneof_int32"),
+            (.oneofEnum(.two), "singular_message.oneof_enum"),
+        ]
+        for (oneof, path) in cases {
+            for src in [srcWithSub, srcWithoutSub] {
+                var dst = SwiftProtoTesting_Fuzz_Message.with {
+                    $0.singularMessage = .with {
+                        $0.singularInt32 = 5
+                        $0.o = oneof
+                    }
+                }
+                try dst.merge(from: src, fieldMask: .init(protoPaths: path))
+                XCTAssertNil(dst.singularMessage.o, "\(path) was not cleared from \(oneof)")
+                XCTAssertEqual(dst.singularMessage.singularInt32, 5)
+                XCTAssertFalse(dst.singularMessage.hasSingularInt64)
+            }
+        }
+    }
+
+    // Explicit-presence optional scalars and enums outside a oneof keep their
+    // existing merge behavior.
+    func testMergeOptionalScalarAndEnumFieldsOutsideOneof() throws {
+        let emptyFuzz = SwiftProtoTesting_Fuzz_Message()
+        let mask = Google_Protobuf_FieldMask(protoPaths: "singular_int32", "singular_enum")
+
+        var setDst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularInt32 = 5
+            $0.singularEnum = .two
+            $0.singularString = "keep"
+            $0.o = .oneofInt32(1)
+        }
+        try setDst.merge(from: emptyFuzz, fieldMask: mask)
+        XCTAssertFalse(setDst.hasSingularInt32)
+        XCTAssertFalse(setDst.hasSingularEnum)
+        XCTAssertEqual(setDst.singularString, "keep")
+        XCTAssertEqual(setDst.o, .oneofInt32(1))
+
+        let unsetOriginal = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularString = "keep"
+            $0.o = .oneofInt32(1)
+        }
+        var unsetDst = unsetOriginal
+        try unsetDst.merge(from: emptyFuzz, fieldMask: mask)
+        XCTAssertEqual(unsetDst, unsetOriginal)
+
+        let src = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularInt32 = 0
+            $0.singularEnum = .zero
+        }
+        try unsetDst.merge(from: src, fieldMask: mask)
+        XCTAssertTrue(unsetDst.hasSingularInt32)
+        XCTAssertEqual(unsetDst.singularInt32, 0)
+        XCTAssertTrue(unsetDst.hasSingularEnum)
+        XCTAssertEqual(unsetDst.singularEnum, .zero)
+        XCTAssertEqual(unsetDst.o, .oneofInt32(1))
+    }
+
     // Non-canonical masks with duplicate or parent-covered child paths must not
     // duplicate repeated or unknown fields during merge or trim.
     func testMergeAndTrimDeduplicateOverlappingPaths() throws {
