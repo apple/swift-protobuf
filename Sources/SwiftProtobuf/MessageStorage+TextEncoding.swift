@@ -110,6 +110,7 @@ extension MessageStorage {
         let utf8 = typeURL.utf8
         guard let lastSlash = utf8.lastIndex(of: UInt8(ascii: "/")),
             lastSlash > utf8.startIndex,
+            lastSlash < utf8.index(before: utf8.endIndex),
             utf8[utf8.startIndex] != UInt8(ascii: "/")
         else {
             return false
