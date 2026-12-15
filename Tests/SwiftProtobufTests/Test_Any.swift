@@ -697,6 +697,116 @@ final class Test_Any: XCTestCase {
         XCTAssertNoThrow(try sharedOriginal.jsonString())
     }
 
+    func test_Any_binaryDefaultWKT_JSON() throws {
+        // A default-valued well-known type serializes to empty bytes, but an Any holding
+        // those bytes still has to write the type's default JSON as "value", the same as
+        // an Any holding the message does.
+        func check<M: Message & Equatable>(
+            _ type: M.Type,
+            _ expectedValue: String,
+            file: StaticString = #filePath,
+            line: UInt = #line
+        ) throws {
+            let typeURL = "type.googleapis.com/\(M.protoMessageName)"
+            let expected = "{\"@type\":\"\(typeURL)\",\"value\":\(expectedValue)}"
+
+            var any = Google_Protobuf_Any()
+            any.typeURL = typeURL
+            any.value = Data()
+            XCTAssertEqual(try any.jsonString(), expected, file: file, line: line)
+            XCTAssertEqual(try Google_Protobuf_Any(message: M()).jsonString(), expected, file: file, line: line)
+
+            // Also when the Any came from binary data.
+            let fromBinary = try Google_Protobuf_Any(serializedBytes: try any.serializedBytes() as [UInt8])
+            XCTAssertEqual(try fromBinary.jsonString(), expected, file: file, line: line)
+
+            // And it round trips.
+            let decoded = try Google_Protobuf_Any(jsonString: expected)
+            XCTAssertEqual(try M(unpackingAny: decoded), M(), file: file, line: line)
+            XCTAssertEqual(try decoded.jsonString(), expected, file: file, line: line)
+        }
+        try check(Google_Protobuf_Int32Value.self, "0")
+        try check(Google_Protobuf_Int64Value.self, "\"0\"")
+        try check(Google_Protobuf_UInt32Value.self, "0")
+        try check(Google_Protobuf_UInt64Value.self, "\"0\"")
+        try check(Google_Protobuf_FloatValue.self, "0.0")
+        try check(Google_Protobuf_DoubleValue.self, "0.0")
+        try check(Google_Protobuf_BoolValue.self, "false")
+        try check(Google_Protobuf_StringValue.self, "\"\"")
+        try check(Google_Protobuf_BytesValue.self, "\"\"")
+        try check(Google_Protobuf_Duration.self, "\"0s\"")
+        try check(Google_Protobuf_Timestamp.self, "\"1970-01-01T00:00:00Z\"")
+        try check(Google_Protobuf_FieldMask.self, "\"\"")
+        try check(Google_Protobuf_Struct.self, "{}")
+        try check(Google_Protobuf_ListValue.self, "[]")
+        try check(Google_Protobuf_Any.self, "{}")
+
+        // A Value with nothing set has no JSON form, so (like C++) an Any holding one leaves
+        // out "value", whether it holds the bytes or the message. On its own it still fails.
+        let emptyValueJSON = "{\"@type\":\"type.googleapis.com/google.protobuf.Value\"}"
+        var emptyValue = Google_Protobuf_Any()
+        emptyValue.typeURL = "type.googleapis.com/google.protobuf.Value"
+        emptyValue.value = Data()
+        XCTAssertEqual(try emptyValue.jsonString(), emptyValueJSON)
+        let emptyValueFromBinary = try Google_Protobuf_Any(serializedBytes: try emptyValue.serializedBytes() as [UInt8])
+        XCTAssertEqual(try emptyValueFromBinary.jsonString(), emptyValueJSON)
+        XCTAssertEqual(try Google_Protobuf_Any(message: Google_Protobuf_Value()).jsonString(), emptyValueJSON)
+        XCTAssertThrowsError(try Google_Protobuf_Value().jsonString()) { error in
+            XCTAssertEqual(error as? JSONEncodingError, .missingValue)
+        }
+
+        // Empty, regular messages, and unregistered types still only write the type URL.
+        Google_Protobuf_Any.register(messageType: SwiftProtoTesting_TestAllTypes.self)
+        for typeURL in [
+            "type.googleapis.com/google.protobuf.Empty",
+            "type.googleapis.com/swift_proto_testing.TestAllTypes",
+            "type.googleapis.com/SomeUnregisteredMessage",
+        ] {
+            var any = Google_Protobuf_Any()
+            any.typeURL = typeURL
+            any.value = Data()
+            XCTAssertEqual(try any.jsonString(), "{\"@type\":\"\(typeURL)\"}", typeURL)
+        }
+        XCTAssertEqual(
+            try Google_Protobuf_Any(message: Google_Protobuf_Empty()).jsonString(),
+            "{\"@type\":\"type.googleapis.com/google.protobuf.Empty\"}"
+        )
+    }
+
+    func test_Any_binaryDefaultWKT_JSONDepthLimit() throws {
+        // A default well-known type at the bottom of a chain of binary Anys counts toward
+        // the depth limit the same way a non-default one does.
+        func makeChain(leafTypeURL: String, wrappers: Int) throws -> Google_Protobuf_Any {
+            var currentBytes: [UInt8] = []
+            var currentTypeURL = leafTypeURL
+            for _ in 0..<wrappers {
+                var outer = Google_Protobuf_Any()
+                outer.typeURL = currentTypeURL
+                outer.value = Data(currentBytes)
+                currentBytes = try outer.serializedBytes()
+                currentTypeURL = "type.googleapis.com/google.protobuf.Any"
+            }
+            return try Google_Protobuf_Any(serializedBytes: currentBytes)
+        }
+        for (leafTypeURL, leafValue) in [
+            ("type.googleapis.com/google.protobuf.Int32Value", "0"),
+            ("type.googleapis.com/google.protobuf.Duration", "\"0s\""),
+            ("type.googleapis.com/google.protobuf.Any", "{}"),
+        ] {
+            // 99 Any wrappers + 1 default WKT = 100 messages total: succeeds.
+            let atLimit = try makeChain(leafTypeURL: leafTypeURL, wrappers: 99)
+            XCTAssertTrue(
+                try atLimit.jsonString().contains("{\"@type\":\"\(leafTypeURL)\",\"value\":\(leafValue)}"),
+                leafTypeURL
+            )
+            // 100 Any wrappers + 1 default WKT = 101 messages total: throws anyTranscodeFailure.
+            let overLimit = try makeChain(leafTypeURL: leafTypeURL, wrappers: 100)
+            XCTAssertThrowsError(try overLimit.jsonString(), leafTypeURL) { error in
+                XCTAssertEqual(error as? JSONEncodingError, .anyTranscodeFailure)
+            }
+        }
+    }
+
     func test_Any_TextFormatTranscodeDepthLimit() throws {
         // 99 Any wrappers + 1 Int32Value = 100 messages total (99 verbose "[...]" blocks): all levels use verbose form.
         let bytesVerbose = try makeSerializedNestedAnyBytes(wrappers: 99)

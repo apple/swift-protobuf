@@ -27,7 +27,10 @@ private func serializeAnyJSON(
     var visitor = try JSONEncodingVisitor(type: type(of: message), options: options)
     visitor.startObject(message: message)
     visitor.encodeField(name: "@type", stringValue: typeURL)
-    if let m = message as? (any _CustomJSONCodable) {
+    if let value = message as? Google_Protobuf_Value, value.kind == nil {
+        // A `google.protobuf.Value` with nothing set has no JSON form, so like
+        // C++, leave out "value" instead of failing.
+    } else if let m = message as? (any _CustomJSONCodable) {
         let value = try m.encodedJSONString(options: options)
         visitor.encodeField(name: "value", jsonText: value)
     } else {
@@ -642,7 +645,13 @@ extension AnyMessageStorage {
                 }
                 throw SwiftProtobufError.JSONEncoding.invalidAnyTypeURL(type_url: _typeURL)
             }
-            if valueData.isEmpty {
+            let messageType = Google_Protobuf_Any.messageType(forTypeURL: _typeURL)
+            // Empty data is a default-valued message. A regular message has no fields
+            // to write, and an unregistered type can't be decoded, so just write the
+            // type URL. A well-known type with a custom JSON representation still has
+            // to write its default (e.g. `"value":0`), so it goes through the normal
+            // transcode below, matching what an Any holding the message would write.
+            if valueData.isEmpty && !(messageType is any _CustomJSONCodable.Type) {
                 var jsonEncoder = JSONEncoder()
                 jsonEncoder.startObject()
                 jsonEncoder.startField(name: "@type")
@@ -652,7 +661,7 @@ extension AnyMessageStorage {
             }
             // Transcode by decoding the binary data to a message object
             // and then recode back into JSON.
-            guard let messageType = Google_Protobuf_Any.messageType(forTypeURL: _typeURL) else {
+            guard let messageType = messageType else {
                 // If we don't have the type available, we can't decode the
                 // binary value, so we're stuck.  (The Google spec does not
                 // provide a way to just package the binary value for someone
