@@ -1334,6 +1334,97 @@ final class Test_Any: XCTestCase {
         }
     }
 
+    func test_Any_WKT_OmittedValue() throws {
+        func check<M: Message & Equatable>(
+            _ type: M.Type,
+            typeURL: String,
+            file: StaticString = #filePath,
+            line: UInt = #line
+        ) throws {
+            let json = "{\"@type\":\"\(typeURL)\"}"
+            let decoded = try Google_Protobuf_Any(jsonString: json)
+            XCTAssertEqual(try M(unpackingAny: decoded), M(), file: file, line: line)
+
+            // Transcoding to binary must also work, producing an Any with no value.
+            let bytes: [UInt8] = try decoded.serializedBytes()
+            let redecoded = try Google_Protobuf_Any(serializedBytes: bytes)
+            XCTAssertEqual(redecoded.typeURL, typeURL, file: file, line: line)
+            XCTAssertTrue(redecoded.value.isEmpty, file: file, line: line)
+            XCTAssertEqual(try M(unpackingAny: redecoded), M(), file: file, line: line)
+        }
+
+        try check(Google_Protobuf_Value.self, typeURL: "type.googleapis.com/google.protobuf.Value")
+        try check(Google_Protobuf_Int32Value.self, typeURL: "type.googleapis.com/google.protobuf.Int32Value")
+        try check(Google_Protobuf_Duration.self, typeURL: "type.googleapis.com/google.protobuf.Duration")
+        try check(Google_Protobuf_Timestamp.self, typeURL: "type.googleapis.com/google.protobuf.Timestamp")
+        try check(Google_Protobuf_Struct.self, typeURL: "type.googleapis.com/google.protobuf.Struct")
+        try check(Google_Protobuf_ListValue.self, typeURL: "type.googleapis.com/google.protobuf.ListValue")
+        try check(Google_Protobuf_FieldMask.self, typeURL: "type.googleapis.com/google.protobuf.FieldMask")
+        try check(Google_Protobuf_Any.self, typeURL: "type.googleapis.com/google.protobuf.Any")
+
+        // An empty Value is a Value with no kind set.
+        let decodedValue = try Google_Protobuf_Any(
+            jsonString: "{\"@type\":\"type.googleapis.com/google.protobuf.Value\"}"
+        )
+        XCTAssertNil(try Google_Protobuf_Value(unpackingAny: decodedValue).kind)
+    }
+
+    func test_Any_WKT_OmittedValueWithUnknownFields() throws {
+        let testcases = [
+            "{\"@type\":\"type.googleapis.com/google.protobuf.Duration\",\"fred\":1}",
+            "{\"fred\":1,\"@type\":\"type.googleapis.com/google.protobuf.Duration\"}",
+        ]
+        for json in testcases {
+            for ignoreUnknown in [false, true] {
+                var options = JSONDecodingOptions()
+                options.ignoreUnknownFields = ignoreUnknown
+                let decoded = try Google_Protobuf_Any(jsonString: json, options: options)
+                if ignoreUnknown {
+                    XCTAssertEqual(try Google_Protobuf_Duration(unpackingAny: decoded), Google_Protobuf_Duration())
+                    let bytes: [UInt8] = try decoded.serializedBytes()
+                    let redecoded = try Google_Protobuf_Any(serializedBytes: bytes)
+                    XCTAssertEqual(redecoded.typeURL, "type.googleapis.com/google.protobuf.Duration")
+                    XCTAssertTrue(redecoded.value.isEmpty)
+                } else {
+                    XCTAssertThrowsError(try Google_Protobuf_Duration(unpackingAny: decoded)) { error in
+                        XCTAssertEqual(error as? AnyUnpackError, .malformedWellKnownTypeJSON, json)
+                    }
+                }
+            }
+        }
+    }
+
+    func test_Any_WKT_DuplicateValue() throws {
+        let testcases = [
+            "{\"@type\":\"type.googleapis.com/google.protobuf.Duration\",\"value\":\"1s\",\"value\":\"2s\"}",
+            "{\"@type\":\"type.googleapis.com/google.protobuf.Duration\",\"value\":\"1s\",\"fred\":1,\"value\":\"2s\"}",
+        ]
+        for json in testcases {
+            for ignoreUnknown in [false, true] {
+                var options = JSONDecodingOptions()
+                options.ignoreUnknownFields = ignoreUnknown
+                let decoded = try Google_Protobuf_Any(jsonString: json, options: options)
+                XCTAssertThrowsError(try Google_Protobuf_Duration(unpackingAny: decoded)) { error in
+                    XCTAssertEqual(error as? AnyUnpackError, .malformedWellKnownTypeJSON, json)
+                }
+            }
+        }
+    }
+
+    func test_Any_WKT_OmittedValueDepthLimit() throws {
+        let json = "{\"@type\":\"type.googleapis.com/google.protobuf.Duration\"}"
+        var options = JSONDecodingOptions()
+        options.messageDepthLimit = 1
+        let decoded = try Google_Protobuf_Any(jsonString: json, options: options)
+        XCTAssertThrowsError(try Google_Protobuf_Duration(unpackingAny: decoded)) { error in
+            if case .messageDepthLimit? = error as? JSONDecodingError {
+                // Expected
+            } else {
+                XCTFail("Expected JSONDecodingError.messageDepthLimit, got \(error)")
+            }
+        }
+    }
+
     func test_Any_empty() throws {
         let start = "{\"optionalAny\":{}}"
         let decoded = try SwiftProtoTesting_Test3_TestAllTypesProto3(jsonString: start)
