@@ -1356,8 +1356,12 @@ public final class EnumValueDescriptor {
     /// Numeric value of this enum constant.
     public let number: Int32
 
+    /// Deprecated: no longer populated (always `nil`), so it cannot be relied
+    /// on for alias information.
     @available(*, deprecated, message: "Please open a GitHub issue if you think functionality is missing.")
     public private(set) weak var aliasOf: EnumValueDescriptor?
+    /// Deprecated: no longer populated (always empty), so it cannot be relied
+    /// on for alias information.
     @available(*, deprecated, message: "Please open a GitHub issue if you think functionality is missing.")
     public fileprivate(set) var aliases: [EnumValueDescriptor] = []
 
