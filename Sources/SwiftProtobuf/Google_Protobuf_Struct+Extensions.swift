@@ -32,9 +32,16 @@ extension Google_Protobuf_Struct: _CustomJSONCodable {
         var jsonEncoder = JSONEncoder()
         jsonEncoder.startObject()
         var mapVisitor = JSONMapEncodingVisitor(encoder: jsonEncoder, options: options)
-        for (k, v) in fields {
-            try mapVisitor.visitSingularStringField(value: k, fieldNumber: 1)
-            try mapVisitor.visitSingularMessageField(value: v, fieldNumber: 2)
+        if options.useDeterministicOrdering {
+            for (k, v) in fields.sorted(by: { $0.0 < $1.0 }) {
+                try mapVisitor.visitSingularStringField(value: k, fieldNumber: 1)
+                try mapVisitor.visitSingularMessageField(value: v, fieldNumber: 2)
+            }
+        } else {
+            for (k, v) in fields {
+                try mapVisitor.visitSingularStringField(value: k, fieldNumber: 1)
+                try mapVisitor.visitSingularMessageField(value: v, fieldNumber: 2)
+            }
         }
         mapVisitor.encoder.endObject()
         return mapVisitor.encoder.stringResult

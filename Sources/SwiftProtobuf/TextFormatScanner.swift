@@ -1092,24 +1092,42 @@ internal struct TextFormatScanner {
             throw TextFormatDecodingError.malformedText
         }
         switch p[0] {
-        case asciiLowerA...asciiLowerZ, asciiUpperA...asciiUpperZ:
+        case asciiLowerA...asciiLowerZ, asciiUpperA...asciiUpperZ, asciiUnderscore:
             return parseUTF8Identifier()
         default:
             return nil
         }
     }
 
-    /// Any URLs are syntactically (almost) identical to extension
-    /// keys, so we share the code for those.
-    internal mutating func nextOptionalAnyURL() throws -> String? {
-        skipWhitespace()
-        if p == end {
+    internal enum AnyField {
+        case fieldNumber(Int)
+        case anyURL(String)
+    }
+
+    /// Parses the next field inside a `google.protobuf.Any`, returning either a
+    /// known field number (`type_url` or `value`), an expanded `[type_url]`
+    /// entry, or `nil` at the end of the message (consuming `terminator` if
+    /// present). Bracketed keys are always treated as `Any` type URLs rather
+    /// than extension fields, even when `options.ignoreUnknownExtensionFields`
+    /// is enabled.
+    internal mutating func nextAnyField(
+        names: _NameMap,
+        terminator: UInt8?
+    ) throws -> AnyField? {
+        guard
+            let fieldNumber = try nextFieldNumber(
+                names: names,
+                messageType: Google_Protobuf_Any.self,
+                terminator: terminator,
+                stopAtAnyURL: true
+            )
+        else {
             return nil
         }
-        guard p[0] == asciiOpenSquareBracket else {  // [
-            return nil
+        if fieldNumber == 0 {
+            return .anyURL(try parseComplexFieldName(allowAnyName: true))
         }
-        return try parseComplexFieldName(allowAnyName: true)
+        return .fieldNumber(fieldNumber)
     }
 
     /// Returns next extension key or nil if end-of-input or
@@ -1288,7 +1306,8 @@ internal struct TextFormatScanner {
             }
             throw TextFormatDecodingError.unknownField
         case asciiLowerA...asciiLowerZ,
-            asciiUpperA...asciiUpperZ:  // a...z, A...Z
+            asciiUpperA...asciiUpperZ,
+            asciiUnderscore:  // a...z, A...Z, _
             return parseIdentifier()
         case asciiOne...asciiNine:  // 1...9 (field numbers are 123, not 0123)
             let start = p
@@ -1326,7 +1345,8 @@ internal struct TextFormatScanner {
     internal mutating func nextFieldNumber(
         names: _NameMap,
         messageType: any Message.Type,
-        terminator: UInt8?
+        terminator: UInt8?,
+        stopAtAnyURL: Bool = false
     ) throws -> Int? {
         while true {
             skipWhitespace()
@@ -1342,7 +1362,8 @@ internal struct TextFormatScanner {
             let c = p[0]
             switch c {
             case asciiLowerA...asciiLowerZ,
-                asciiUpperA...asciiUpperZ:  // a...z, A...Z
+                asciiUpperA...asciiUpperZ,
+                asciiUnderscore:  // a...z, A...Z, _
                 let key = parseUTF8Identifier()
                 if let fieldNumber = names.number(forProtoName: key) {
                     return fieldNumber
@@ -1356,7 +1377,10 @@ internal struct TextFormatScanner {
                 }
                 // Unknown field name or reserved, break and skip
                 break
-            case asciiOpenSquareBracket:  // Start of an extension field
+            case asciiOpenSquareBracket:  // Start of an extension field (or Any type URL)
+                if stopAtAnyURL {
+                    return 0
+                }
                 let key = try parseComplexFieldName(allowAnyName: false)
                 if let fieldNumber = extensions?.fieldNumberForProto(messageType: messageType, protoFieldName: key) {
                     return fieldNumber

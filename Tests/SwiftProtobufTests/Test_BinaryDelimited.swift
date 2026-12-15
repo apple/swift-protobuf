@@ -20,6 +20,46 @@ private func openInputStream(_ bytes: [UInt8]) -> InputStream {
     return istream
 }
 
+private struct TestStreamError: Error, Equatable {}
+
+/// An `OutputStream` that accepts at most `maxBytesPerWrite` bytes per `write` call and, once `failAfter` bytes have
+/// been written, returns `failureResult` from every later `write` call.
+private final class ChunkedOutputStream: OutputStream {
+    // These have defaults and the class only adds a convenience initializer, so it
+    // inherits `init(toMemory:)`, which is `required` in swift-corelibs-foundation.
+    private var maxBytesPerWrite = Int.max
+    private var failAfter = Int.max
+    private var failureResult = 0
+    private var reportedError: (any Error)?
+    private(set) var bytes: [UInt8] = []
+
+    convenience init(
+        maxBytesPerWrite: Int,
+        failAfter: Int = Int.max,
+        failureResult: Int = 0,
+        streamError: (any Error)? = nil
+    ) {
+        self.init(toMemory: ())
+        self.maxBytesPerWrite = maxBytesPerWrite
+        self.failAfter = failAfter
+        self.failureResult = failureResult
+        self.reportedError = streamError
+    }
+
+    override func write(_ buffer: UnsafePointer<UInt8>, maxLength len: Int) -> Int {
+        if bytes.count >= failAfter {
+            return failureResult
+        }
+        let count = min(len, maxBytesPerWrite, failAfter - bytes.count)
+        bytes.append(contentsOf: UnsafeBufferPointer(start: buffer, count: count))
+        return count
+    }
+
+    override var hasSpaceAvailable: Bool { bytes.count < failAfter }
+
+    override var streamError: (any Error)? { reportedError }
+}
+
 final class Test_BinaryDelimited: XCTestCase {
 
     /// Helper to assert the next message read matches and expected one.
@@ -166,6 +206,136 @@ final class Test_BinaryDelimited: XCTestCase {
         assertParse(expected: msg2, onStream: stream2)
 
         assertParseFails(atEndOfStream: stream2)
+    }
+
+    func testSerializeWithPartialWrites() throws {
+        let stream = ChunkedOutputStream(maxBytesPerWrite: 3)
+
+        let msg1 = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBool = true
+            $0.optionalInt32 = 123
+            $0.optionalInt64 = 123_456_789
+            $0.optionalGroup.a = 456
+            $0.optionalNestedEnum = .baz
+            $0.repeatedString.append("wee")
+            $0.repeatedFloat.append(1.23)
+        }
+        try BinaryDelimited.serialize(message: msg1, to: stream)
+
+        let msg2 = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalString = String(repeating: "x", count: 200)
+        }
+        try BinaryDelimited.serialize(message: msg2, to: stream)
+
+        let istream = openInputStream(stream.bytes)
+        assertParse(expected: msg1, onStream: istream)
+        assertParse(expected: msg2, onStream: istream)
+        assertParseFails(atEndOfStream: istream)
+    }
+
+    func testSerializeWhenStreamStopsAcceptingData() {
+        let msg = SwiftProtoTesting_TestAllTypes.with { $0.optionalString = "hello world" }
+        let stream = ChunkedOutputStream(maxBytesPerWrite: 3, failAfter: 5, failureResult: 0)
+
+        XCTAssertThrowsError(try BinaryDelimited.serialize(message: msg, to: stream)) { error in
+            XCTAssertEqual(error as? BinaryDelimited.Error, .truncated)
+        }
+        XCTAssertEqual(stream.bytes.count, 5)
+    }
+
+    func testSerializeWhenStreamFailsPartway() {
+        let msg = SwiftProtoTesting_TestAllTypes.with { $0.optionalString = "hello world" }
+
+        let stream1 = ChunkedOutputStream(
+            maxBytesPerWrite: 3,
+            failAfter: 5,
+            failureResult: -1,
+            streamError: TestStreamError()
+        )
+        XCTAssertThrowsError(try BinaryDelimited.serialize(message: msg, to: stream1)) { error in
+            XCTAssertEqual(error as? TestStreamError, TestStreamError())
+        }
+
+        let stream2 = ChunkedOutputStream(maxBytesPerWrite: 3, failAfter: 5, failureResult: -1)
+        XCTAssertThrowsError(try BinaryDelimited.serialize(message: msg, to: stream2)) { error in
+            XCTAssertEqual(error as? BinaryDelimited.Error, .unknownStreamError)
+        }
+    }
+
+    func testZeroLengthMessageWithRequiredFields() throws {
+        XCTAssertThrowsError(
+            try BinaryDelimited.parse(
+                messageType: SwiftProtoTesting_TestAllRequiredTypes.self,
+                from: openInputStream([0])
+            )
+        ) { error in
+            XCTAssertEqual(error as? BinaryDecodingError, .missingRequiredFields)
+        }
+
+        let partialMsg = try BinaryDelimited.parse(
+            messageType: SwiftProtoTesting_TestAllRequiredTypes.self,
+            from: openInputStream([0]),
+            partial: true
+        )
+        XCTAssertFalse(partialMsg.isInitialized)
+        XCTAssertEqual(partialMsg, SwiftProtoTesting_TestAllRequiredTypes())
+
+        var uninitialized = SwiftProtoTesting_TestAllRequiredTypes()
+        XCTAssertThrowsError(try BinaryDelimited.merge(into: &uninitialized, from: openInputStream([0]))) { error in
+            XCTAssertEqual(error as? BinaryDecodingError, .missingRequiredFields)
+        }
+
+        let initialized = makeInitializedAllRequiredTypes()
+        XCTAssertTrue(initialized.isInitialized)
+        var merged = initialized
+        try BinaryDelimited.merge(into: &merged, from: openInputStream([0]))
+        XCTAssertEqual(merged, initialized)
+    }
+
+    private func makeInitializedAllRequiredTypes() -> SwiftProtoTesting_TestAllRequiredTypes {
+        SwiftProtoTesting_TestAllRequiredTypes.with {
+            $0.requiredInt32 = 1
+            $0.requiredInt64 = 2
+            $0.requiredUint32 = 3
+            $0.requiredUint64 = 4
+            $0.requiredSint32 = 5
+            $0.requiredSint64 = 6
+            $0.requiredFixed32 = 7
+            $0.requiredFixed64 = 8
+            $0.requiredSfixed32 = 9
+            $0.requiredSfixed64 = 10
+            $0.requiredFloat = 11
+            $0.requiredDouble = 12
+            $0.requiredBool = true
+            $0.requiredString = "14"
+            $0.requiredBytes = Data([15])
+            $0.requiredGroup.a = 17
+            $0.requiredNestedMessage.bb = 18
+            $0.requiredForeignMessage.c = 19
+            $0.requiredImportMessage.d = 20
+            $0.requiredNestedEnum = .baz
+            $0.requiredForeignEnum = .foreignBaz
+            $0.requiredImportEnum = .importBaz
+            $0.requiredPublicImportMessage.e = 26
+            $0.defaultInt32 = 61
+            $0.defaultInt64 = 62
+            $0.defaultUint32 = 63
+            $0.defaultUint64 = 64
+            $0.defaultSint32 = 65
+            $0.defaultSint64 = 66
+            $0.defaultFixed32 = 67
+            $0.defaultFixed64 = 68
+            $0.defaultSfixed32 = 69
+            $0.defaultSfixed64 = 70
+            $0.defaultFloat = 71
+            $0.defaultDouble = 72
+            $0.defaultBool = false
+            $0.defaultString = "74"
+            $0.defaultBytes = Data([75])
+            $0.defaultNestedEnum = .baz
+            $0.defaultForeignEnum = .foreignBaz
+            $0.defaultImportEnum = .importBaz
+        }
     }
 
     // oss-fuzz found this case that runs slowly for AsyncMessageSequence
