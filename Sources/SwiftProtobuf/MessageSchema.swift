@@ -435,9 +435,18 @@ public final class MessageSchema: @unchecked Sendable {
         )
         self.schema = schemaBuffer
         self.reflection = reflection
+        #if arch(wasm32) || hasFeature(Embedded)
+        guard let invokeWitness else {
+            preconditionFailure(
+                "Missing message witness; implicit weak linkage fallbacks are not supported on this platform"
+            )
+        }
+        self.invokeWitness = invokeWitness
+        #else
         // Use a placeholder if nil so all stored properties are initialized before
         // `self` is captured by the fallback closure below.
         self.invokeWitness = invokeWitness ?? { _ in }
+        #endif
         self.submessageOrEnumResolver = submessageOrEnumResolver
 
         // Referencing the thunks forces them to be retained by the compiler if the schema
@@ -534,6 +543,7 @@ public final class MessageSchema: @unchecked Sendable {
         self.packedBucketOffsetsLo = packedBucketOffsetsLo
         self.packedBucketOffsetsHi = packedBucketOffsetsHi
 
+        #if !arch(wasm32) && !hasFeature(Embedded)
         if invokeWitness == nil {
             // If this schema belongs to a weakly-imported message whose concrete Swift type
             // and witness table (`.pb.o`) were dead-stripped, use `SwiftProtobuf_ImplicitWeakMessage`
@@ -564,6 +574,7 @@ public final class MessageSchema: @unchecked Sendable {
                 }
             }
         }
+        #endif
     }
 }
 
@@ -867,12 +878,18 @@ extension MessageSchema {
     package func messageSchema(for field: Field) -> MessageSchema {
         switch submessageOrEnumResolver(SubmessageOrEnumToken(index: field.submessageIndex)) {
         case nil:
+            #if arch(wasm32) || hasFeature(Embedded)
+            preconditionFailure(
+                "Missing message schema; implicit weak linkage fallbacks are not supported on this platform"
+            )
+            #else
             // If the resolver returned nil, then the protos must have been
             // generated with weak imports and the schema was dropped by the
             // linker. Substitute the placeholder message, which will correctly
             // handle all fields during binary decoding and encoding (by using
             // unknown fields).
             return SwiftProtobuf_ImplicitWeakMessage.messageSchema
+            #endif
         case .message(let subSchema)?:
             return subSchema
         case .enum?:
@@ -887,11 +904,17 @@ extension MessageSchema {
     func enumSchema(for field: Field) -> EnumSchema {
         switch submessageOrEnumResolver(SubmessageOrEnumToken(index: field.submessageIndex)) {
         case nil:
+            #if arch(wasm32) || hasFeature(Embedded)
+            preconditionFailure(
+                "Missing enum schema; implicit weak linkage fallbacks are not supported on this platform"
+            )
+            #else
             // If the resolver returned nil, then the protos must have been
             // generated with weak imports and the schema was dropped by the
             // linker. Substitute the placeholder enum, which will correctly
             // handle all operations.
             return SwiftProtobuf_ImplicitWeakEnum.enumSchema
+            #endif
         case .enum(let enumSchema)?:
             return enumSchema
         case .message?:

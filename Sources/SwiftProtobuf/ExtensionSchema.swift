@@ -138,7 +138,13 @@ extension ExtensionSchema {
     var messageSchema: MessageSchema {
         switch submessageOrEnumResolver() {
         case nil:
+            #if arch(wasm32) || hasFeature(Embedded)
+            preconditionFailure(
+                "Missing message schema; implicit weak linkage fallbacks are not supported on this platform"
+            )
+            #else
             return SwiftProtobuf_ImplicitWeakMessage.messageSchema
+            #endif
         case .message(let messageSchema)?:
             return messageSchema
         case .enum?:
@@ -153,7 +159,13 @@ extension ExtensionSchema {
     var enumSchema: EnumSchema {
         switch submessageOrEnumResolver() {
         case nil:
+            #if arch(wasm32) || hasFeature(Embedded)
+            preconditionFailure(
+                "Missing enum schema; implicit weak linkage fallbacks are not supported on this platform"
+            )
+            #else
             return SwiftProtobuf_ImplicitWeakEnum.enumSchema
+            #endif
         case .enum(let enumSchema)?:
             return enumSchema
         case .message?:
