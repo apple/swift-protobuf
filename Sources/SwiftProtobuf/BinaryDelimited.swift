@@ -59,19 +59,32 @@ public enum BinaryDelimited {
             encoder.putBytesValue(value: serialized)
         }
 
-        var written: Int = 0
+        var totalWritten: Int = 0
+        var writeError = false
         bytes.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
             if let baseAddress = body.baseAddress, body.count > 0 {
                 // This assumingMemoryBound is technically unsafe, but without SR-11078
                 // (https://bugs.swift.org/browse/SR-11087) we don't have another option.
                 // It should be "safe enough".
                 let pointer = baseAddress.assumingMemoryBound(to: UInt8.self)
-                written = stream.write(pointer, maxLength: totalSize)
+                // A stream can accept fewer bytes than requested, so keep writing until
+                // everything is written or the stream stops accepting data.
+                while totalWritten < totalSize {
+                    let written = stream.write(
+                        pointer.advanced(by: totalWritten),
+                        maxLength: totalSize - totalWritten
+                    )
+                    if written <= 0 {
+                        writeError = (written == -1)
+                        break
+                    }
+                    totalWritten += written
+                }
             }
         }
 
-        if written != totalSize {
-            if written == -1 {
+        if totalWritten != totalSize {
+            if writeError {
                 if let streamError = stream.streamError {
                     throw streamError
                 }
@@ -210,7 +223,11 @@ public enum BinaryDelimited {
     ) throws {
         let unsignedLength = try decodeVarint(stream)
         if unsignedLength == 0 {
-            // The message was all defaults, nothing to actually read.
+            // The message was all defaults, nothing to actually read, but any
+            // required fields still need to be checked.
+            if !options.allowPartial && !message.isInitialized {
+                throw BinaryDecodingError.missingRequiredFields
+            }
             return
         }
         guard unsignedLength <= 0x7fff_ffff else {
