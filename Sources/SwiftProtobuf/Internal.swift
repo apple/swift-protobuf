@@ -61,4 +61,37 @@ public enum Internal {
         }
         return true
     }
+
+    /// Helper to loop over a list of Messages of a single concrete type to see
+    /// if they are all initialized (see Message.isInitialized for what that
+    /// means).
+    ///
+    /// Generated code calls this with arrays of a concrete message type; this
+    /// generic overload avoids converting the array to `[any Message]` (which
+    /// copies and boxes every element) on each call.
+    public static func areAllInitialized<M: Message>(_ listOfMessages: [M]) -> Bool {
+        for msg in listOfMessages {
+            if !msg.isInitialized {
+                return false
+            }
+        }
+        return true
+    }
+
+    /// Helper to loop over dictionary with values that are Messages of a single
+    /// concrete type to see if they are all initialized (see
+    /// Message.isInitialized for what that means).
+    ///
+    /// Generated code calls this with maps whose values are a concrete message
+    /// type; this generic overload avoids converting the dictionary to
+    /// `[K: any Message]` (which allocates and rehashes a new dictionary) on
+    /// each call.
+    public static func areAllInitialized<K, M: Message>(_ mapToMessages: [K: M]) -> Bool {
+        for (_, msg) in mapToMessages {
+            if !msg.isInitialized {
+                return false
+            }
+        }
+        return true
+    }
 }
