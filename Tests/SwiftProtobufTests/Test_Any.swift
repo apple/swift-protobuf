@@ -1842,6 +1842,24 @@ final class Test_Any: XCTestCase {
                 }
             }
         }
+
+        // An unknown key between the duplicate "value" keys. When unknown fields are ignored the
+        // duplicate is still rejected; otherwise the unknown key itself is rejected first.
+        let interleaved =
+            "{\"@type\":\"type.googleapis.com/google.protobuf.Duration\",\"value\":\"1s\",\"fred\":1,\"value\":\"2s\"}"
+        XCTAssertThrowsError(try Google_Protobuf_Any(jsonString: interleaved)) { error in
+            XCTAssertEqual(error as? AnyUnpackError, .malformedWellKnownTypeJSON)
+        }
+        var ignoreUnknownOptions = JSONDecodingOptions()
+        ignoreUnknownOptions.ignoreUnknownFields = true
+        XCTAssertThrowsError(try Google_Protobuf_Any(jsonString: interleaved, options: ignoreUnknownOptions)) { error in
+            let pbError = error as? SwiftProtobufError
+            XCTAssertEqual(pbError?.code, .jsonDecodingError)
+            XCTAssertTrue(
+                pbError?.message.hasSuffix(": Field 'value' specified more than once") == true,
+                "Unexpected error message: \(String(describing: pbError?.message))"
+            )
+        }
     }
 
     func test_Any_typeURLOrdering() throws {
@@ -2033,6 +2051,11 @@ final class Test_Any: XCTestCase {
         )
         XCTAssertEqual(try Google_Protobuf_Duration(unpackingAny: omittedDurationAny), Google_Protobuf_Duration())
 
+        let omittedTimestampAny = try Google_Protobuf_Any(
+            jsonString: #"{"@type":"type.googleapis.com/google.protobuf.Timestamp"}"#
+        )
+        XCTAssertEqual(try Google_Protobuf_Timestamp(unpackingAny: omittedTimestampAny), Google_Protobuf_Timestamp())
+
         let omittedStructAny = try Google_Protobuf_Any(
             jsonString: #"{"@type":"type.googleapis.com/google.protobuf.Struct"}"#
         )
@@ -2042,6 +2065,11 @@ final class Test_Any: XCTestCase {
             jsonString: #"{"@type":"type.googleapis.com/google.protobuf.ListValue"}"#
         )
         XCTAssertEqual(try Google_Protobuf_ListValue(unpackingAny: omittedListAny), Google_Protobuf_ListValue())
+
+        let omittedFieldMaskAny = try Google_Protobuf_Any(
+            jsonString: #"{"@type":"type.googleapis.com/google.protobuf.FieldMask"}"#
+        )
+        XCTAssertEqual(try Google_Protobuf_FieldMask(unpackingAny: omittedFieldMaskAny), Google_Protobuf_FieldMask())
 
         let omittedNestedAny = try Google_Protobuf_Any(
             jsonString: #"{"@type":"type.googleapis.com/google.protobuf.Any"}"#
@@ -2060,6 +2088,25 @@ final class Test_Any: XCTestCase {
             options.ignoreUnknownFields = true
             let anyWithIgnored = try Google_Protobuf_Any(jsonString: json, options: options)
             XCTAssertEqual(try Google_Protobuf_Duration(unpackingAny: anyWithIgnored), Google_Protobuf_Duration())
+        }
+    }
+
+    func test_Any_WKT_omittedValueDepthLimit() throws {
+        // Omitting "value" still counts the packed WKT message toward the depth limit
+        // (1 Any + 1 Duration = 2 messages).
+        let json = #"{"@type":"type.googleapis.com/google.protobuf.Duration"}"#
+        var options = JSONDecodingOptions()
+        options.messageDepthLimit = 1
+        XCTAssertThrowsError(try Google_Protobuf_Any(jsonString: json, options: options)) { error in
+            if let protobufError = error as? SwiftProtobufError {
+                XCTAssertEqual(protobufError.code, .jsonDecodingError)
+                XCTAssertTrue(
+                    protobufError.message.hasSuffix(": Message is too deep"),
+                    "Unexpected error message: \(protobufError.message)"
+                )
+            } else {
+                XCTFail("Expected SwiftProtobufError, got \(error)")
+            }
         }
     }
 
