@@ -278,14 +278,13 @@ extension MessageStorage {
         requireQuotedBool: Bool = false
     ) throws -> Bool {
         let isNull = try reader.consumeNullIfPresent()
-        // `null` is only allowed as the value of a map entry if the value type is a group or a
-        // message.
+        // `null` is only allowed as the value of a map entry for `google.protobuf.Value` and
+        // `google.protobuf.NullValue`, where `null` represents a real value rather than absence.
         if isNull && schema.extensibilityMode == .mapEntry && field.fieldNumber == 2 {
-            switch field.rawFieldType {
-            case .group, .message:
-                break
-            default:
-                throw reader.parsingError(reason: "null is only allowed in maps when the value is a message or group")
+            guard hasNonEmptyNullRepresentation(field) else {
+                throw reader.parsingError(
+                    reason: "null is only allowed in maps for google.protobuf.Value and google.protobuf.NullValue"
+                )
             }
         }
         switch field.rawFieldType {

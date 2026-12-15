@@ -370,6 +370,29 @@ final class Test_Map_JSON: XCTestCase, PBTestHelpers {
             $0.mapInt32Enum == [2: .foo]
         }
     }
+
+    func testMap_nullValueRejected() {
+        // `null` is not a map value. The reference parser rejects it for a
+        // map<*, enum> as well: json/internal/parser.cc routes that field through
+        // ParseMapOfEnumsEntry -> ParseEnum, which accepts only a string or a
+        // number. The enum-valued map used to accept it and drop the entry.
+        assertJSONDecodeFails("{\"mapInt32Enum\":{\"1\":null}}")
+        assertJSONDecodeFails("{\"mapInt32Enum\":{\"1\":\"MAP_ENUM_FOO\",\"2\":null}}")
+        // Ignoring unknown enum values does not make `null` a value either.
+        var options = JSONDecodingOptions()
+        options.ignoreUnknownFields = true
+        assertJSONDecodeFails("{\"mapInt32Enum\":{\"1\":null}}", options: options)
+        // The sibling map kinds already behaved this way.
+        assertJSONDecodeFails("{\"mapInt32Int32\":{\"1\":null}}")
+        assertJSONDecodeFails("{\"mapStringString\":{\"a\":null}}")
+        assertJSONDecodeFails("{\"mapInt32ForeignMessage\":{\"1\":null}}")
+        // A whole map field set to `null` is still an empty map, not an error.
+        assertJSONDecodeSucceeds("{\"mapInt32Enum\":null}") { $0.mapInt32Enum.isEmpty }
+        // Real values are unaffected.
+        assertJSONDecodeSucceeds("{\"mapInt32Enum\":{\"1\":\"MAP_ENUM_FOO\",\"2\":2}}") {
+            $0.mapInt32Enum == [1: .foo, 2: .baz]
+        }
+    }
 }
 
 final class Test_Map_JSON_Proto2Enum: XCTestCase, PBTestHelpers {
@@ -404,5 +427,96 @@ final class Test_Map_JSON_Proto2Enum: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{\"knownMapField\":{\"1\":2147483648,\"2\":0}}", options: options)
         assertJSONDecodeFails("{\"knownMapField\":{\"1\":-2147483649,\"2\":0}}", options: options)
         assertJSONDecodeFails("{\"knownMapField\":{\"1\":99999999999999999999,\"2\":0}}", options: options)
+
+        assertJSONDecodeFails("{\"knownMapField\":{\"1\":null}}")
+        assertJSONDecodeFails("{\"knownMapField\":{\"1\":null}}", options: options)
+    }
+}
+
+final class Test_Map_JSON_NullableWKT: XCTestCase, PBTestHelpers {
+    typealias MessageTestType = SwiftProtoTesting_SwiftJSONTest
+
+    func testMapStringNullValue() {
+        // `null` is a real value for `google.protobuf.NullValue`, so it is accepted in a map, as are
+        // the enum's name and number.
+        assertJSONDecodeSucceeds("{\"mapStringNullValue\":{\"a\":null,\"b\":\"NULL_VALUE\",\"c\":0}}") {
+            $0.mapStringNullValue == ["a": .nullValue, "b": .nullValue, "c": .nullValue]
+        }
+        assertJSONEncode("{\"mapStringNullValue\":{\"a\":null}}") { (o: inout MessageTestType) in
+            o.mapStringNullValue = ["a": .nullValue]
+        }
+
+        // Duplicate keys are still rejected.
+        assertJSONDecodeFails("{\"mapStringNullValue\":{\"a\":null,\"a\":null}}")
+        assertJSONDecodeFails("{\"mapStringNullValue\":{\"a\":null,\"a\":\"NULL_VALUE\"}}")
+
+        // A whole map field set to `null` is an empty map.
+        assertJSONDecodeSucceeds("{\"mapStringNullValue\":null}") { $0.mapStringNullValue.isEmpty }
+
+        // An unknown enum name is dropped when ignoring unknown fields, but `null` is kept.
+        var options = JSONDecodingOptions()
+        options.ignoreUnknownFields = true
+        assertJSONDecodeSucceeds(
+            "{\"mapStringNullValue\":{\"a\":\"UNKNOWN_NAME\",\"b\":null}}",
+            options: options
+        ) {
+            $0.mapStringNullValue == ["b": .nullValue]
+        }
+    }
+
+    func testMapStringValue() {
+        // `null` is a real value for `google.protobuf.Value`, so it is accepted in a map alongside
+        // the other kinds of values.
+        assertJSONDecodeSucceeds("{\"mapStringValue\":{\"a\":null,\"b\":1,\"c\":\"x\",\"d\":true}}") {
+            guard $0.mapStringValue.count == 4,
+                case .nullValue(.nullValue)? = $0.mapStringValue["a"]?.kind,
+                case .numberValue(1)? = $0.mapStringValue["b"]?.kind,
+                case .stringValue("x")? = $0.mapStringValue["c"]?.kind,
+                case .boolValue(true)? = $0.mapStringValue["d"]?.kind
+            else {
+                return false
+            }
+            return true
+        }
+        assertJSONEncode("{\"mapStringValue\":{\"a\":null}}") { (o: inout MessageTestType) in
+            let nullValue: Google_Protobuf_Value = nil
+            o.mapStringValue = ["a": nullValue]
+        }
+
+        // Duplicate keys are still rejected.
+        assertJSONDecodeFails("{\"mapStringValue\":{\"a\":null,\"a\":1}}")
+
+        // A whole map field set to `null` is an empty map.
+        assertJSONDecodeSucceeds("{\"mapStringValue\":null}") { $0.mapStringValue.isEmpty }
+    }
+
+    func testMapStringListValue_nullValueRejected() {
+        // `null` is not a value for `google.protobuf.ListValue`.
+        assertJSONDecodeFails("{\"mapStringListValue\":{\"a\":null}}")
+        var options = JSONDecodingOptions()
+        options.ignoreUnknownFields = true
+        assertJSONDecodeFails("{\"mapStringListValue\":{\"a\":null}}", options: options)
+    }
+}
+
+final class Test_Map_JSON_WellKnownTypes: XCTestCase, PBTestHelpers {
+    typealias MessageTestType = SwiftProtoTesting_MapWellKnownTypes
+
+    func testMap_nullValueRejected() {
+        // `null` is only a map value for `google.protobuf.Value` and `google.protobuf.NullValue`;
+        // other well-known types reject it, like regular messages do.
+        var options = JSONDecodingOptions()
+        options.ignoreUnknownFields = true
+        for field in [
+            "int32Field", "stringField", "boolField", "doubleField", "structField", "timestampField",
+            "durationField", "fieldMaskField", "anyField", "emptyField",
+        ] {
+            let json = "{\"\(field)\":{\"1\":null}}"
+            assertJSONDecodeFails(json)
+            assertJSONDecodeFails(json, options: options)
+        }
+
+        // A whole map field set to `null` is still an empty map, not an error.
+        assertJSONDecodeSucceeds("{\"int32Field\":null}") { $0.int32Field.isEmpty }
     }
 }
