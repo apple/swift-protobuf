@@ -1092,7 +1092,7 @@ internal struct TextFormatScanner {
             throw TextFormatDecodingError.malformedText
         }
         switch p[0] {
-        case asciiLowerA...asciiLowerZ, asciiUpperA...asciiUpperZ:
+        case asciiLowerA...asciiLowerZ, asciiUpperA...asciiUpperZ, asciiUnderscore:
             return parseUTF8Identifier()
         default:
             return nil
@@ -1306,7 +1306,8 @@ internal struct TextFormatScanner {
             }
             throw TextFormatDecodingError.unknownField
         case asciiLowerA...asciiLowerZ,
-            asciiUpperA...asciiUpperZ:  // a...z, A...Z
+            asciiUpperA...asciiUpperZ,
+            asciiUnderscore:  // a...z, A...Z, _
             return parseIdentifier()
         case asciiOne...asciiNine:  // 1...9 (field numbers are 123, not 0123)
             let start = p
@@ -1361,7 +1362,8 @@ internal struct TextFormatScanner {
             let c = p[0]
             switch c {
             case asciiLowerA...asciiLowerZ,
-                asciiUpperA...asciiUpperZ:  // a...z, A...Z
+                asciiUpperA...asciiUpperZ,
+                asciiUnderscore:  // a...z, A...Z, _
                 let key = parseUTF8Identifier()
                 if let fieldNumber = names.number(forProtoName: key) {
                     return fieldNumber
