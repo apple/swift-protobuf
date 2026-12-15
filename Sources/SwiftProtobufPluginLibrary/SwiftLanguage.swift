@@ -123,8 +123,8 @@ public func isValidSwiftIdentifier(_ s: String, allowQuoted: Bool = false) -> Bo
 public let swiftKeywordsUsedInDeclarations: Set<String> = [
     "associatedtype", "class", "deinit", "enum", "extension",
     "fileprivate", "func", "import", "init", "inout", "internal",
-    "let", "open", "operator", "private", "protocol", "public",
-    "static", "struct", "subscript", "typealias", "var",
+    "let", "open", "operator", "precedencegroup", "private", "protocol",
+    "public", "static", "struct", "subscript", "typealias", "var",
 ]
 
 public let swiftKeywordsUsedInStatements: Set<String> = [

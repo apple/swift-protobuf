@@ -190,9 +190,10 @@ private struct PathFieldDecoder: Decoder {
     internal private(set) var stepOutcome: StepOutcome = .notFoundOrNotMessage
     internal private(set) var didDecodeField = false
 
-    // Set when replaceMessageFields requests clearing a present singular
-    // message/group field so the caller can clear oneof storage if generated
-    // decodeMessage ignored the nil writeback.
+    // Set when a masked singular field must be cleared but generated
+    // decodeMessage may ignore the nil writeback, as it does for oneof fields
+    // that decode into a local optional, so the caller can clear the oneof
+    // storage directly.
     internal private(set) var pendingOneofClearFieldNumber: Int?
 
     internal init(
@@ -216,6 +217,34 @@ private struct PathFieldDecoder: Decoder {
             didDecodeField = true
             if leafValue == nil {
                 value = defaultValue()
+                return
+            }
+            guard let castedValue = leafValue as? V else {
+                throw PathDecodingError.typeMismatch
+            }
+            value = castedValue
+        }
+    }
+
+    private mutating func setOptionalValue<V>(_ value: inout V?) throws {
+        switch operation {
+        case .probeKind:
+            stepOutcome = .leaf
+        case .extractSubmessage:
+            stepOutcome = .notFoundOrNotMessage
+        case .writebackSubmessage:
+            throw PathDecodingError.typeMismatch
+        case .setLeaf(let leafValue, _):
+            didDecodeField = true
+            guard let leafValue else {
+                if value != nil {
+                    value = nil
+                } else {
+                    // Generated code decodes oneof fields into a fresh local
+                    // optional and ignores a nil result, so an active oneof
+                    // case has to be cleared by the caller.
+                    pendingOneofClearFieldNumber = fieldNumber
+                }
                 return
             }
             guard let castedValue = leafValue as? V else {
@@ -340,7 +369,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularFloatField(value: inout Float?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedFloatField(value: inout [Float]) throws {
@@ -352,7 +381,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularDoubleField(value: inout Double?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedDoubleField(value: inout [Double]) throws {
@@ -364,7 +393,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularInt32Field(value: inout Int32?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedInt32Field(value: inout [Int32]) throws {
@@ -376,7 +405,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularInt64Field(value: inout Int64?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedInt64Field(value: inout [Int64]) throws {
@@ -388,7 +417,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularUInt32Field(value: inout UInt32?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedUInt32Field(value: inout [UInt32]) throws {
@@ -400,7 +429,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularUInt64Field(value: inout UInt64?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedUInt64Field(value: inout [UInt64]) throws {
@@ -412,7 +441,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularSInt32Field(value: inout Int32?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedSInt32Field(value: inout [Int32]) throws {
@@ -424,7 +453,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularSInt64Field(value: inout Int64?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedSInt64Field(value: inout [Int64]) throws {
@@ -436,7 +465,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularFixed32Field(value: inout UInt32?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedFixed32Field(value: inout [UInt32]) throws {
@@ -448,7 +477,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularFixed64Field(value: inout UInt64?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedFixed64Field(value: inout [UInt64]) throws {
@@ -460,7 +489,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularSFixed32Field(value: inout Int32?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedSFixed32Field(value: inout [Int32]) throws {
@@ -472,7 +501,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularSFixed64Field(value: inout Int64?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedSFixed64Field(value: inout [Int64]) throws {
@@ -484,7 +513,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularBoolField(value: inout Bool?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedBoolField(value: inout [Bool]) throws {
@@ -496,7 +525,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularStringField(value: inout String?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedStringField(value: inout [String]) throws {
@@ -508,7 +537,7 @@ private struct PathFieldDecoder: Decoder {
     }
 
     mutating func decodeSingularBytesField(value: inout Data?) throws {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedBytesField(value: inout [Data]) throws {
@@ -524,7 +553,7 @@ private struct PathFieldDecoder: Decoder {
     mutating func decodeSingularEnumField<E>(
         value: inout E?
     ) throws where E: Enum, E.RawValue == Int {
-        try setValue(&value, defaultValue: nil)
+        try setOptionalValue(&value)
     }
 
     mutating func decodeRepeatedEnumField<E>(
@@ -1348,8 +1377,11 @@ private struct NonEmptyCheckVisitor: Visitor {
     }
 }
 
-/// Visitor that checks whether a specific singular message/group field number
-/// is still present on a message without traversing into submessages or Any.
+/// Visitor that checks whether a specific singular field number is still present on a message without traversing into
+/// submessages or Any.
+///
+/// The remaining singular visit methods (float, int32, uint32, sint, fixed, and group fields) forward to the ones below
+/// through the default `Visitor` implementations.
 private struct MessageFieldPresenceVisitor: Visitor {
     private let targetFieldNumber: Int
 
@@ -1357,17 +1389,35 @@ private struct MessageFieldPresenceVisitor: Visitor {
         self.targetFieldNumber = targetFieldNumber
     }
 
-    internal mutating func visitSingularDoubleField(value: Double, fieldNumber: Int) throws {}
-    internal mutating func visitSingularInt64Field(value: Int64, fieldNumber: Int) throws {}
-    internal mutating func visitSingularUInt64Field(value: UInt64, fieldNumber: Int) throws {}
-    internal mutating func visitSingularBoolField(value: Bool, fieldNumber: Int) throws {}
-    internal mutating func visitSingularStringField(value: String, fieldNumber: Int) throws {}
-    internal mutating func visitSingularBytesField(value: Data, fieldNumber: Int) throws {}
-    internal mutating func visitSingularEnumField<E: Enum>(value: E, fieldNumber: Int) throws {}
-    internal mutating func visitSingularMessageField<M: Message>(value: M, fieldNumber: Int) throws {
+    private func check(_ fieldNumber: Int) throws {
         if fieldNumber == targetFieldNumber {
             throw MessageFieldFound()
         }
+    }
+
+    internal mutating func visitSingularDoubleField(value: Double, fieldNumber: Int) throws {
+        try check(fieldNumber)
+    }
+    internal mutating func visitSingularInt64Field(value: Int64, fieldNumber: Int) throws {
+        try check(fieldNumber)
+    }
+    internal mutating func visitSingularUInt64Field(value: UInt64, fieldNumber: Int) throws {
+        try check(fieldNumber)
+    }
+    internal mutating func visitSingularBoolField(value: Bool, fieldNumber: Int) throws {
+        try check(fieldNumber)
+    }
+    internal mutating func visitSingularStringField(value: String, fieldNumber: Int) throws {
+        try check(fieldNumber)
+    }
+    internal mutating func visitSingularBytesField(value: Data, fieldNumber: Int) throws {
+        try check(fieldNumber)
+    }
+    internal mutating func visitSingularEnumField<E: Enum>(value: E, fieldNumber: Int) throws {
+        try check(fieldNumber)
+    }
+    internal mutating func visitSingularMessageField<M: Message>(value: M, fieldNumber: Int) throws {
+        try check(fieldNumber)
     }
 
     internal mutating func visitRepeatedFloatField(value: [Float], fieldNumber: Int) throws {}
