@@ -13,6 +13,7 @@ var exampleTestDependencies: [Target.Dependency] = [
     .target(name: "CustomProtoPath"),
     .target(name: "UsesWKTs"),
     .target(name: "PathToUnderscores"),
+    .target(name: "SpacesInPath"),
 ]
 #if compiler(>=6.2.3)
 packageDependencies.append(.package(path: "Subpackage"))
@@ -82,6 +83,15 @@ let package = Package(
         ),
         .target(
             name: "PathToUnderscores",
+            dependencies: [
+                .product(name: "SwiftProtobuf", package: "swift-protobuf")
+            ],
+            plugins: [
+                .plugin(name: "SwiftProtobufPlugin", package: "swift-protobuf")
+            ]
+        ),
+        .target(
+            name: "SpacesInPath",
             dependencies: [
                 .product(name: "SwiftProtobuf", package: "swift-protobuf")
             ],
