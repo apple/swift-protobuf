@@ -490,6 +490,39 @@ final class Test_Timestamp: XCTestCase, PBTestHelpers {
         XCTAssertEqual(r7.nanos, 999_999_999)
     }
 
+    func testArithmeticNanosOverflow() {
+        XCTAssertEqual(
+            Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.max)
+                + Google_Protobuf_Duration(seconds: 0, nanos: Int32.max),
+            Google_Protobuf_Timestamp(seconds: 4, nanos: 294_967_294)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Duration(seconds: 0, nanos: Int32.max)
+                + Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.max),
+            Google_Protobuf_Timestamp(seconds: 4, nanos: 294_967_294)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.min)
+                + Google_Protobuf_Duration(seconds: 0, nanos: Int32.min),
+            Google_Protobuf_Timestamp(seconds: -5, nanos: 705_032_704)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.min)
+                - Google_Protobuf_Duration(seconds: 0, nanos: 1),
+            Google_Protobuf_Timestamp(seconds: -3, nanos: 852_516_351)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.max)
+                - Google_Protobuf_Duration(seconds: 0, nanos: Int32.min),
+            Google_Protobuf_Timestamp(seconds: 4, nanos: 294_967_295)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.min)
+                - Google_Protobuf_Duration(seconds: 0, nanos: Int32.max),
+            Google_Protobuf_Timestamp(seconds: -5, nanos: 705_032_705)
+        )
+    }
+
     func testInitializationRoundingTimestamps() throws {
         // Negative timestamp
         let t1 = Google_Protobuf_Timestamp(roundingTimeIntervalSince1970: -123.456)
@@ -690,5 +723,33 @@ final class Test_Timestamp: XCTestCase, PBTestHelpers {
         XCTAssertEqual(t1.timeIntervalSinceReferenceDate, -965961521.987654322)
         let d = t1.date
         XCTAssertEqual(d.timeIntervalSinceReferenceDate, -965961521.987654322)
+    }
+
+    func testTimeIntervalSinceReferenceDateUnderflow() {
+        let minTimestamp = Google_Protobuf_Timestamp(seconds: Int64.min, nanos: 0)
+        let expectedMin = TimeInterval(Int64.min) - Date.timeIntervalBetween1970AndReferenceDate
+        XCTAssertEqual(minTimestamp.timeIntervalSinceReferenceDate, expectedMin)
+        XCTAssertEqual(minTimestamp.date.timeIntervalSinceReferenceDate, expectedMin)
+
+        let justBelowBoundarySeconds = Int64.min + 978_307_199
+        let justBelowBoundary = Google_Protobuf_Timestamp(seconds: justBelowBoundarySeconds, nanos: 0)
+        let expectedJustBelow = TimeInterval(justBelowBoundarySeconds) - Date.timeIntervalBetween1970AndReferenceDate
+        XCTAssertEqual(justBelowBoundary.timeIntervalSinceReferenceDate, expectedJustBelow)
+        XCTAssertEqual(justBelowBoundary.date.timeIntervalSinceReferenceDate, expectedJustBelow)
+
+        let boundary = Google_Protobuf_Timestamp(seconds: Int64.min + 978_307_200, nanos: 0)
+        XCTAssertEqual(boundary.timeIntervalSinceReferenceDate, TimeInterval(Int64.min))
+        XCTAssertEqual(boundary.date.timeIntervalSinceReferenceDate, TimeInterval(Int64.min))
+
+        // In-range timestamps preserve integer subtraction precision when subtracting the epoch offset
+        // brings the value below 2^53.
+        let precisionSeconds: Int64 = (1 << 53) + 1
+        let precisionTimestamp = Google_Protobuf_Timestamp(seconds: precisionSeconds, nanos: 0)
+        let expectedPrecision = TimeInterval(precisionSeconds - Int64(Date.timeIntervalBetween1970AndReferenceDate))
+        XCTAssertNotEqual(
+            expectedPrecision,
+            TimeInterval(precisionSeconds) - Date.timeIntervalBetween1970AndReferenceDate
+        )
+        XCTAssertEqual(precisionTimestamp.timeIntervalSinceReferenceDate, expectedPrecision)
     }
 }
