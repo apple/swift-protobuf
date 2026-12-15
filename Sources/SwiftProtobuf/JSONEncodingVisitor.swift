@@ -430,7 +430,7 @@ internal struct JSONEncodingVisitor: Visitor {
         let name: _NameMap.Name?
 
         if options.preserveProtoFieldNames {
-            name = nameMap.names(for: number)?.proto
+            name = nameMap.names(for: number)?.protoFieldName
         } else {
             name = nameMap.names(for: number)?.json
         }

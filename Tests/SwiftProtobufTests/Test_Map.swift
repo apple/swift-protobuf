@@ -13,6 +13,7 @@
 // -----------------------------------------------------------------------------
 
 import Foundation
+import SwiftProtobuf
 import XCTest
 
 final class Test_Map: XCTestCase, PBTestHelpers {
@@ -409,6 +410,75 @@ final class Test_Map: XCTestCase, PBTestHelpers {
         XCTAssertEqual(m3.knownMapField[0], .eProto2MapEnumFoo)
         XCTAssertEqual(m3.unknownMapField.count, 1)
         XCTAssertEqual(m3.unknownMapField[0], .eProto2MapEnumExtra)
+    }
+
+    func test_mapEnumUnknownTrailingValidation_Proto2() throws {
+        var discardOptions = BinaryDecodingOptions()
+        discardOptions.discardUnknownFields = true
+
+        // Field 101 (known_map_field: map<int32, Proto2MapEnum>), tag [170, 6].
+        // An unknown enum value (999 -> [16, 231, 7]) must still validate the
+        // remaining bytes of the map entry rather than swallowing them into
+        // unknown fields or discarding them.
+        let malformedEntries: [([UInt8], BinaryDecodingError)] = [
+            // Tag 0.
+            ([170, 6, 4, 16, 231, 7, 0x00], .malformedProtobuf),
+            // Truncated multi-byte varint (field 3, continuation bit set).
+            ([170, 6, 5, 16, 231, 7, 24, 0x80], .malformedProtobuf),
+            // Truncated varint (field 3 tag with missing value byte).
+            ([170, 6, 4, 16, 231, 7, 24], .truncated),
+            // Unexpected end-group tag (field 1, endGroup).
+            ([170, 6, 4, 16, 231, 7, 12], .malformedProtobuf),
+            // Unknown enum value, then known enum value, then tag 0.
+            ([170, 6, 6, 16, 231, 7, 16, 1, 0x00], .malformedProtobuf),
+        ]
+        for (bytes, expected) in malformedEntries {
+            XCTAssertThrowsError(try SwiftProtoTesting_TestEnumMap(serializedBytes: bytes)) { error in
+                XCTAssertEqual(error as? BinaryDecodingError, expected, "Unexpected error for \(bytes)")
+            }
+            XCTAssertThrowsError(
+                try SwiftProtoTesting_TestEnumMap(serializedBytes: bytes, options: discardOptions)
+            ) { error in
+                XCTAssertEqual(error as? BinaryDecodingError, expected, "Unexpected error (discard) for \(bytes)")
+            }
+        }
+
+        // Field 207 (unknown_map_field_string: map<string, Proto2MapEnum>),
+        // tag [250, 12]. Unknown enum value followed by an invalid UTF-8 key
+        // (field 1, length 1, 0xFF) must throw .invalidUTF8.
+        let invalidUTF8Key: [UInt8] = [250, 12, 6, 16, 231, 7, 10, 1, 0xFF]
+        XCTAssertThrowsError(try SwiftProtoTesting_TestEnumMap(serializedBytes: invalidUTF8Key)) { error in
+            XCTAssertEqual(error as? BinaryDecodingError, .invalidUTF8)
+        }
+        XCTAssertThrowsError(
+            try SwiftProtoTesting_TestEnumMap(serializedBytes: invalidUTF8Key, options: discardOptions)
+        ) { error in
+            XCTAssertEqual(error as? BinaryDecodingError, .invalidUTF8)
+        }
+
+        // Valid trailing fields after an unknown enum value keep the entry in
+        // unknown fields (or discard it when discardUnknownFields is true),
+        // including when a later known enum value appears in the same entry.
+        let validUnknownEntries: [[UInt8]] = [
+            // [value = 999, key = 1] on known_map_field (field 101).
+            [170, 6, 5, 16, 231, 7, 8, 1],
+            // [value = 999, key = "a"] on unknown_map_field_string (field 207).
+            [250, 12, 6, 16, 231, 7, 10, 1, 97],
+            // [key = 1, value = 999, value = 1] on known_map_field (field 101).
+            [170, 6, 7, 8, 1, 16, 231, 7, 16, 1],
+        ]
+        for bytes in validUnknownEntries {
+            let preserved = try SwiftProtoTesting_TestEnumMap(serializedBytes: bytes)
+            XCTAssertTrue(preserved.knownMapField.isEmpty)
+            XCTAssertTrue(preserved.unknownMapFieldString.isEmpty)
+            XCTAssertEqual(preserved.unknownFields.data, Data(bytes))
+            XCTAssertEqual(try preserved.serializedBytes(), bytes)
+
+            let discarded = try SwiftProtoTesting_TestEnumMap(serializedBytes: bytes, options: discardOptions)
+            XCTAssertTrue(discarded.knownMapField.isEmpty)
+            XCTAssertTrue(discarded.unknownMapFieldString.isEmpty)
+            XCTAssertTrue(discarded.unknownFields.data.isEmpty)
+        }
     }
 
     // Like test_mapEnumUnknowns_Proto2, but using the native .UNRECOGNIZED() support.

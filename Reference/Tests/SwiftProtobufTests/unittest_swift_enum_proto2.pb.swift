@@ -135,6 +135,56 @@ nonisolated struct SwiftProtoTesting_Enum2_SwiftEnumWithAliasTest: Sendable {
   init() {}
 }
 
+/// Enums whose values are far enough apart that the gap between them doesn't
+/// fit in an int32.
+nonisolated struct SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var values1: [SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumFullRange] = []
+
+  var values2: [SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinAdjacent] = []
+
+  var values3: [SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinMax] = []
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  nonisolated enum EnumFullRange: Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case lowest = -2147483648
+    case zero = 0
+    case highest = 2147483647
+
+    init() {
+      self = .lowest
+    }
+
+  }
+
+  nonisolated enum EnumMinAdjacent: Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case lowest = -2147483648
+    case next = -2147483647
+    case highest = 2147483647
+
+    init() {
+      self = .lowest
+    }
+
+  }
+
+  nonisolated enum EnumMinMax: Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case lowest = -2147483648
+    case highest = 2147483647
+
+    init() {
+      self = .lowest
+    }
+
+  }
+
+  init() {}
+}
+
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 fileprivate nonisolated let _protobuf_package = "swift_proto_testing.enum2"
@@ -232,4 +282,56 @@ nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumWithAliasTest: SwiftProto
 
 nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumWithAliasTest.EnumWithAlias: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{9}FOO1\0\u{1}FOO2\0\u{9}BAR1\0\u{1}BAR2\0\u{1}BAZ1\0")
+}
+
+nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SwiftEnumFullRangeTest"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}values1\0\u{1}values2\0\u{1}values3\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeRepeatedEnumField(value: &self.values1) }()
+      case 2: try { try decoder.decodeRepeatedEnumField(value: &self.values2) }()
+      case 3: try { try decoder.decodeRepeatedEnumField(value: &self.values3) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.values1.isEmpty {
+      try visitor.visitRepeatedEnumField(value: self.values1, fieldNumber: 1)
+    }
+    if !self.values2.isEmpty {
+      try visitor.visitRepeatedEnumField(value: self.values2, fieldNumber: 2)
+    }
+    if !self.values3.isEmpty {
+      try visitor.visitRepeatedEnumField(value: self.values3, fieldNumber: 3)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest, rhs: SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest) -> Bool {
+    if lhs.values1 != rhs.values1 {return false}
+    if lhs.values2 != rhs.values2 {return false}
+    if lhs.values3 != rhs.values3 {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumFullRange: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}@@@@@\u{2}ENUM_FULL_RANGE_LOWEST\0\u{2}@@@@@\u{2}ENUM_FULL_RANGE_ZERO\0\u{2}\u{7f}\u{7f}\u{7f}\u{7f}\u{7f}\u{1}ENUM_FULL_RANGE_HIGHEST\0")
+}
+
+nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinAdjacent: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}@@@@@\u{2}ENUM_MIN_ADJACENT_LOWEST\0\u{1}ENUM_MIN_ADJACENT_NEXT\0\u{2}~\u{7f}\u{7f}\u{7f}\u{7f}\u{3}ENUM_MIN_ADJACENT_HIGHEST\0")
+}
+
+nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinMax: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}@@@@@\u{2}ENUM_MIN_MAX_LOWEST\0\u{2}\u{7f}\u{7f}\u{7f}\u{7f}\u{7f}\u{3}ENUM_MIN_MAX_HIGHEST\0")
 }

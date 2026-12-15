@@ -241,7 +241,20 @@ public struct _NameMap: ExpressibleByDictionaryLiteral {
     /// The JSON and proto names for a particular field, enum case, or extension.
     internal struct Names {
         private(set) var json: Name?
+        /// The name used by TextFormat. For groups, this is the message type
+        /// name rather than the field name.
         private(set) var proto: Name
+        private(set) var isGroup: Bool = false
+
+        /// The field name from the .proto file. This only differs from `proto`
+        /// for groups, where the field name is the lowercased message type name
+        /// (which is also the JSON name).
+        var protoFieldName: Name {
+            if isGroup, let json = json {
+                return json
+            }
+            return proto
+        }
     }
 
     #if !REMOVE_LEGACY_NAMEMAP_INITIALIZERS
@@ -277,6 +290,13 @@ public struct _NameMap: ExpressibleByDictionaryLiteral {
 
     /// The mapping from proto/text names to field/enum-case numbers.
     private var protoToNumberMap: [Name: Int] = [:]
+
+    /// The mapping from TextFormat-only names to field numbers.
+    ///
+    /// This holds the message type names of groups (e.g. `OptionalGroup`),
+    /// which TextFormat uses as the field name. They are kept out of
+    /// `protoToNumberMap` because JSON must not accept them.
+    private var textOnlyToNumberMap: [Name: Int] = [:]
 
     /// The mapping from JSON names to field/enum-case numbers.
     ///
@@ -380,17 +400,18 @@ public struct _NameMap: ExpressibleByDictionaryLiteral {
     #endif  // !REMOVE_LEGACY_NAMEMAP_INITIALIZERS
 
     public init(bytecode: StaticString) {
-        var previousNumber = 0
+        // Field and case numbers are always `Int32`s. The generator writes the deltas between them
+        // with wrapping arithmetic so that gaps wider than `Int32.max` (e.g., from `Int32.min` to
+        // `0`) can be represented, so they must be undone with wrapping arithmetic here too.
+        var previousNumber: Int32 = 0
         BytecodeInterpreter<ProtoNameInstruction>(program: bytecode).execute { instruction, reader in
             func nextNumber() -> Int {
-                let next: Int
                 if instruction.hasExplicitDelta {
-                    next = previousNumber + Int(reader.nextInt32())
+                    previousNumber &+= reader.nextInt32()
                 } else {
-                    next = previousNumber + 1
+                    previousNumber &+= 1
                 }
-                previousNumber = next
-                return next
+                return Int(previousNumber)
             }
 
             switch instruction {
@@ -422,7 +443,6 @@ public struct _NameMap: ExpressibleByDictionaryLiteral {
                 let number = nextNumber()
                 let protoNameBuffer = reader.nextNullTerminatedString()
                 let protoName = Name(bytecodeUTF8Buffer: protoNameBuffer)
-                protoToNumberMap[protoName] = number
 
                 let lowercaseName: Name
                 let hasUppercase = protoNameBuffer.contains { (UInt8(ascii: "A")...UInt8(ascii: "Z")).contains($0) }
@@ -431,14 +451,17 @@ public struct _NameMap: ExpressibleByDictionaryLiteral {
                         string: String(decoding: protoNameBuffer, as: UTF8.self).lowercased(),
                         pool: internPool
                     )
-                    protoToNumberMap[lowercaseName] = number
+                    // The message type name is only valid in TextFormat; JSON
+                    // only accepts the field name.
+                    textOnlyToNumberMap[protoName] = number
                     jsonToNumberMap[lowercaseName] = number
                 } else {
                     // No need to convert and intern a separate copy of the string
                     // if it would be identical.
                     lowercaseName = protoName
                 }
-                numberToNameMap[number] = Names(json: lowercaseName, proto: protoName)
+                protoToNumberMap[lowercaseName] = number
+                numberToNameMap[number] = Names(json: lowercaseName, proto: protoName, isGroup: true)
 
             case .aliasNext, .aliasDelta:
                 let number = nextNumber()
@@ -475,7 +498,10 @@ public struct _NameMap: ExpressibleByDictionaryLiteral {
     /// names using a direct reference to the un-decoded UTF8 bytes.
     internal func number(forProtoName raw: UnsafeRawBufferPointer) -> Int? {
         let n = Name(transientUtf8Buffer: raw)
-        return protoToNumberMap[n]
+        if let number = protoToNumberMap[n] {
+            return number
+        }
+        return textOnlyToNumberMap.isEmpty ? nil : textOnlyToNumberMap[n]
     }
 
     /// Returns the field/enum-case number that has the given JSON name,

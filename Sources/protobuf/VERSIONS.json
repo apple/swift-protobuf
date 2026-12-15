@@ -1,10 +1,10 @@
 {
   "abseil": {
-    "commit": "76bb24329e8bf5f39704eb10d21b9a80befa7c81",
-    "tag": "20250512.1"
+    "commit": "d38452e1ee03523a208362186fd42248ff2609f6",
+    "tag": "20250814.1"
   },
   "protobuf": {
-    "commit": "2c74169b34066ceb8ddb6b882fcb3fb32d737a55",
-    "tag": "v36.2"
+    "commit": "0ff1aa5eaf4fca1b1c1c6c857182328d02c475b3",
+    "tag": "v37.0"
   }
 }
