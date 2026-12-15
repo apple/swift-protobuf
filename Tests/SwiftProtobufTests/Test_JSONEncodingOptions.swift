@@ -413,4 +413,74 @@ final class Test_JSONEncodingOptions: XCTestCase {
             "{\"mapInt32Enum\":{\"0\":\"BAZ\",\"1\":\"EXTRA_3\",\"3\":\"BAR\",\"5\":\"FOO\"}}"
         )
     }
+
+    func testUseDeterministicOrdering_Struct() throws {
+        var options = JSONEncodingOptions()
+        options.useDeterministicOrdering = true
+
+        let expectedInner = "{\"c\":\"C\",\"m\":\"M\",\"z\":\"Z\"}"
+        let expectedTopLevel =
+            "{\"0\":\"0\",\"UPPER\":true,\"a\":1.5,\"b\":\"B\","
+            + "\"l\":[\(expectedInner)],\"s\":\(expectedInner),\"x\":null}"
+        let expectedAny =
+            "{\"@type\":\"type.googleapis.com/google.protobuf.Struct\",\"value\":\(expectedTopLevel)}"
+
+        // Construct fresh Struct values on each iteration to exercise fresh map storage.
+        for _ in 0..<10 {
+            let inner: Google_Protobuf_Struct = [
+                "z": "Z",
+                "m": "M",
+                "c": "C",
+            ]
+            let topLevel: Google_Protobuf_Struct = [
+                "b": "B",
+                "a": 1.5,
+                "0": "0",
+                "UPPER": true,
+                "x": nil,
+                "s": Google_Protobuf_Value(structValue: inner),
+                "l": Google_Protobuf_Value(listValue: [Google_Protobuf_Value(structValue: inner)]),
+            ]
+            XCTAssertEqual(try topLevel.jsonString(options: options), expectedTopLevel)
+            XCTAssertEqual(
+                try Google_Protobuf_Value(structValue: topLevel).jsonString(options: options),
+                expectedTopLevel
+            )
+            XCTAssertEqual(try Google_Protobuf_Struct(jsonString: topLevel.jsonString()), topLevel)
+
+            let message = SwiftProtoTesting_Test3_TestAllTypesProto3.with {
+                $0.optionalStruct = topLevel
+            }
+            XCTAssertEqual(
+                try message.jsonString(options: options),
+                "{\"optionalStruct\":\(expectedTopLevel)}"
+            )
+
+            let repeatedMessage = SwiftProtoTesting_Test3_TestAllTypesProto3.with {
+                $0.repeatedStruct = [topLevel, inner]
+            }
+            XCTAssertEqual(
+                try repeatedMessage.jsonString(options: options),
+                "{\"repeatedStruct\":[\(expectedTopLevel),\(expectedInner)]}"
+            )
+
+            let mapMessage = SwiftProtoTesting_MapWellKnownTypes.with {
+                $0.structField = [
+                    2: inner,
+                    1: topLevel,
+                ]
+            }
+            XCTAssertEqual(
+                try mapMessage.jsonString(options: options),
+                "{\"structField\":{\"1\":\(expectedTopLevel),\"2\":\(expectedInner)}}"
+            )
+
+            let any = try Google_Protobuf_Any(packing: topLevel)
+            XCTAssertEqual(try any.jsonString(options: options), expectedAny)
+
+            let anyBytes: [UInt8] = try any.serializedBytes()
+            let decodedAny = try Google_Protobuf_Any(serializedBytes: anyBytes)
+            XCTAssertEqual(try decodedAny.jsonString(options: options), expectedAny)
+        }
+    }
 }
