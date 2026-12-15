@@ -150,7 +150,13 @@ public final class EnumSchema: @unchecked Sendable {
     package init(schemaBuffer: UnsafeRawBufferPointer) {
         self.schema = schemaBuffer
         self.reflection = .uncompressed(ReflectionTable(fieldCount: 0, data: []))
+        #if arch(wasm32) || hasFeature(Embedded)
+        self.invokeWitness = { _ in
+            preconditionFailure("EnumSchema(schemaBuffer:) does not provide a witness on this platform")
+        }
+        #else
         self.invokeWitness = EnumWitnesses<SwiftProtobuf_ImplicitWeakEnum>.perform
+        #endif
         validateSchemaBuffer()
     }
 
@@ -168,10 +174,19 @@ public final class EnumSchema: @unchecked Sendable {
         let schemaBuffer = schema.rawBufferPointer
         self.schema = schemaBuffer
         self.reflection = reflection
+        #if arch(wasm32) || hasFeature(Embedded)
+        guard let invokeWitness else {
+            preconditionFailure(
+                "Missing enum witness; implicit weak linkage fallbacks are not supported on this platform"
+            )
+        }
+        self.invokeWitness = invokeWitness
+        #else
         // If this schema belongs to a weakly-imported enum whose concrete Swift type and
         // witness table (`.pb.o`) were dead-stripped, use `SwiftProtobuf_ImplicitWeakEnum`
         // as a layout-compatible stand-in.
         self.invokeWitness = invokeWitness ?? EnumWitnesses<SwiftProtobuf_ImplicitWeakEnum>.perform
+        #endif
 
         // Referencing the thunks forces them to be retained by the compiler if the schema
         // itself is retained; see the comments in `WeakLinkageSupport.swift` for more details.

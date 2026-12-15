@@ -170,11 +170,24 @@ extension MessageSchema {
         mapWitnessNamed witnessSymbol: String,
         messageSchemaNamed schemaSymbol: String
     ) -> MessageSchema? {
+        #if arch(wasm32) || hasFeature(Embedded)
+        let invokeWitness: InvokeWitnessFunction?
+        if let witness = resolveLazyMapWitness(named: witnessSymbol, keyKind: keyKind) {
+            invokeWitness = witness
+        } else if resolveLazy(named: schemaSymbol) != nil {
+            preconditionFailure(
+                "Missing map witness; implicit weak linkage fallbacks are not supported on this platform"
+            )
+        } else {
+            invokeWitness = nil
+        }
+        #else
         let invokeWitness =
             resolveLazyMapWitness(named: witnessSymbol, keyKind: keyKind)
             ?? (resolveLazy(named: schemaSymbol) != nil
                 ? SwiftProtobuf_ImplicitWeakMessage._protobuf_mapWitness(for: keyKind)
                 : nil)
+        #endif
         return forMapEntry(
             schema: schema,
             invokeWitness: invokeWitness,
@@ -195,11 +208,24 @@ extension MessageSchema {
         mapWitnessNamed witnessSymbol: String,
         enumSchemaNamed schemaSymbol: String
     ) -> MessageSchema? {
+        #if arch(wasm32) || hasFeature(Embedded)
+        let invokeWitness: InvokeWitnessFunction?
+        if let witness = resolveLazyMapWitness(named: witnessSymbol, keyKind: keyKind) {
+            invokeWitness = witness
+        } else if EnumSchema.resolveLazy(named: schemaSymbol) != nil {
+            preconditionFailure(
+                "Missing map witness; implicit weak linkage fallbacks are not supported on this platform"
+            )
+        } else {
+            invokeWitness = nil
+        }
+        #else
         let invokeWitness =
             resolveLazyMapWitness(named: witnessSymbol, keyKind: keyKind)
             ?? (EnumSchema.resolveLazy(named: schemaSymbol) != nil
                 ? SwiftProtobuf_ImplicitWeakEnum._protobuf_mapWitness(for: keyKind)
                 : nil)
+        #endif
         return forMapEntry(
             schema: schema,
             invokeWitness: invokeWitness,
