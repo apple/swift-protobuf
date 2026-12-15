@@ -389,6 +389,21 @@ final class Test_TextFormat_Unknown: XCTestCase, PBTestHelpers {
         XCTAssertEqual(textWithoutUnknowns, "")
     }
 
+    func test_unknown_leading_underscore_names() throws {
+        // A leading underscore is valid in an identifier, so an unknown name is
+        // reported as an unknown field rather than as malformed text.
+        do {
+            let _ = try MessageTestType(textFormatString: "_unknown_field: 1")
+            XCTFail("Shouldn't get here")
+        } catch TextFormatDecodingError.unknownField {
+            // This is what should have happened.
+        }
+
+        let text = "_unknown_field: 1\n_unknown_msg { _nested: 1 }\n_unknown_enum: _SOME_VAL\n"
+        let msg = try MessageTestType(textFormatString: text, options: decodeIgnoreAllUnknowns)
+        XCTAssertEqual(try msg.serializedBytes(), [])
+    }
+
     func test_unknown_fieldnum_too_big() {
         // The max field number is 536,870,911, so anything that takes more digits, should
         // fail as malformed.

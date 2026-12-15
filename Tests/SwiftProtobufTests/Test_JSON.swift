@@ -952,6 +952,32 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         // assertJSONDecodeFails("{\"optionalBytes\":\"\u1234\u5678\"}")
     }
 
+    func testBytes_shortBase64() {
+        // Empty and whitespace-only strings decode to empty bytes.
+        assertJSONDecodeSucceeds(#"{"optionalBytes":""}"#) { $0.optionalBytes == Data() }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"   "}"#) { $0.optionalBytes == Data() }
+        assertJSONDecodeSucceeds(#"{"repeatedBytes":[" ", "QUJD"]}"#) {
+            $0.repeatedBytes == [Data(), Data([65, 66, 67])]
+        }
+
+        // Strings with fewer than two digits, or with invalid characters or
+        // padding, must be rejected even though they decode to no bytes.
+        let invalid = [
+            #""A""#, #"" A ""#, #""\/""#, #""=""#, #""==""#, #""===""#, #""====""#,
+            #""A=""#, #""=A""#, #""A==""#, #""A===""#, #""!""#, #"" ,""#, #""= ""#,
+        ]
+        for value in invalid {
+            assertJSONDecodeFails(#"{"optionalBytes":"# + value + "}")
+            assertJSONDecodeFails(#"{"repeatedBytes":["# + value + "]}")
+            assertJSONDecodeFails(#"{"repeatedBytes":["# + value + #", "QUJD"]}"#)
+        }
+
+        // A short string must not leave the scanner inside the literal, which
+        // previously let the rest of that literal parse as more elements.
+        assertJSONDecodeFails(#"{"repeatedBytes":[" ," ,"QUJD"]}"#)
+        assertJSONDecodeFails(#"{"repeatedBytes":[" ,", "QUJD"]}"#)
+    }
+
     func testOptionalBytes_roundtrip() throws {
         for i in UInt8(0)...UInt8(255) {
             let d = Data([i])
