@@ -166,11 +166,11 @@ private let reservedEnumCases: Set<String> = [
 
 ///
 /// Message scoped extensions are scoped within the Message struct with `enum
-/// Extensions { ... }`, so we resuse the same sets for backticks and reserved
-/// words.
+/// Extensions { ... }`, so we reuse the same sets for backticks and reserved
+/// words, plus `Protocol` and `Type` to avoid conflicting with metatypes.
 ///
 private let quotableMessageScopedExtensionNames: Set<String> = quotableEnumCases
-private let reservedMessageScopedExtensionNames: Set<String> = reservedEnumCases
+private let reservedMessageScopedExtensionNames: Set<String> = reservedEnumCases.union(["Protocol", "Type"])
 
 private func isAllUnderscore(_ s: String) -> Bool {
     if s.isEmpty {
