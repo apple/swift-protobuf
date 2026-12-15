@@ -5628,31 +5628,101 @@ nonisolated struct Proto2Unittest_OpenEnumMessage: @unchecked Swift.Sendable {
   // methods supported on all messages.
 
   var optOpen: Proto2Unittest_OpenEnumMessage.TestEnum {
-    get { _storage.value(at: 4, default: .unknown, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    get { _storage.value(at: 8, default: .unknown, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
   }
   /// Returns true if `optOpen` has been explicitly set.
   var hasOptOpen: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `optOpen`. Subsequent reads from it will return its default value.
-  mutating func clearOptOpen() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+  mutating func clearOptOpen() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 1)) }
 
   var optClosed: Proto2Unittest_ForeignEnum {
-    get { _storage.value(at: 8, default: .foreignFoo, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    get { _storage.value(at: 12, default: .foreignFoo, hasBit: (0, 2)) }
+    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 2)) }
   }
   /// Returns true if `optClosed` has been explicitly set.
   var hasOptClosed: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `optClosed`. Subsequent reads from it will return its default value.
-  mutating func clearOptClosed() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 2)) }
+  mutating func clearOptClosed() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 2)) }
 
   var repeatedOpen: [Proto2Unittest_OpenEnumMessage.TestEnum] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    get { _storage.value(atIndex: 0, hasBit: (0, 16)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
   }
 
   var repeatedClosed: [Proto2Unittest_ForeignEnum] {
-    get { _storage.value(atIndex: 1, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+    get { _storage.value(atIndex: 1, hasBit: (0, 32)) }
+    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32)) }
+  }
+
+  var optClosedSmall: Proto2Unittest_OpenEnumMessage.ClosedSmallEnum {
+    get { _storage.value(at: 16, default: .closedSmallZero, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+  }
+  /// Returns true if `optClosedSmall` has been explicitly set.
+  var hasOptClosedSmall: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  /// Clears the value of `optClosedSmall`. Subsequent reads from it will return its default value.
+  mutating func clearOptClosedSmall() { _uniqueStorage().clearEnumValue(at: 16, hasBit: (0, 4)) }
+
+  var repeatedClosedSmall: [Proto2Unittest_OpenEnumMessage.ClosedSmallEnum] {
+    get { _storage.value(atIndex: 2, hasBit: (0, 64)) }
+    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64)) }
+  }
+
+  var optClosedLarge: Proto2Unittest_OpenEnumMessage.ClosedLargeEnum {
+    get { _storage.value(at: 20, default: .closedLargeMin, hasBit: (0, 8)) }
+    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+  }
+  /// Returns true if `optClosedLarge` has been explicitly set.
+  var hasOptClosedLarge: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  /// Clears the value of `optClosedLarge`. Subsequent reads from it will return its default value.
+  mutating func clearOptClosedLarge() { _uniqueStorage().clearEnumValue(at: 20, hasBit: (0, 8)) }
+
+  var repeatedClosedLarge: [Proto2Unittest_OpenEnumMessage.ClosedLargeEnum] {
+    get { _storage.value(atIndex: 3, hasBit: (0, 128)) }
+    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128)) }
+  }
+
+  var enumOneof: Proto2Unittest_OpenEnumMessage.OneOf_EnumOneof? {
+    get {
+      let populatedField = _storage.populatedOneofMember(at: 4)
+      switch populatedField {
+      case 0: return nil
+      case 9: return .oneofOpen(oneofOpen)
+      case 10: return .oneofClosedSmall(oneofClosedSmall)
+      case 11: return .oneofClosedLarge(oneofClosedLarge)
+      default: preconditionFailure("Internal logic error; populated oneof field \(populatedField) is not a member of this oneof")
+      }
+    }
+    set {
+      switch newValue {
+      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case .oneofOpen(let value)?: self.oneofOpen = value
+      case .oneofClosedSmall(let value)?: self.oneofClosedSmall = value
+      case .oneofClosedLarge(let value)?: self.oneofClosedLarge = value
+      }
+    }
+  }
+
+  var oneofOpen: Proto2Unittest_OpenEnumMessage.TestEnum {
+    get { return _storage.value(at: 24, default: .unknown, oneofPresence: (4, 9)) }
+    set { _uniqueStorage().updateValue(at: 24, to: newValue, oneofPresence: (4, 9)) }
+  }
+
+  var oneofClosedSmall: Proto2Unittest_OpenEnumMessage.ClosedSmallEnum {
+    get { return _storage.value(at: 28, default: .closedSmallZero, oneofPresence: (4, 10)) }
+    set { _uniqueStorage().updateValue(at: 28, to: newValue, oneofPresence: (4, 10)) }
+  }
+
+  var oneofClosedLarge: Proto2Unittest_OpenEnumMessage.ClosedLargeEnum {
+    get { return _storage.value(at: 32, default: .closedLargeMin, oneofPresence: (4, 11)) }
+    set { _uniqueStorage().updateValue(at: 32, to: newValue, oneofPresence: (4, 11)) }
+  }
+
+  nonisolated enum OneOf_EnumOneof: Swift.Equatable, Swift.Sendable {
+    case oneofOpen(Proto2Unittest_OpenEnumMessage.TestEnum)
+    case oneofClosedSmall(Proto2Unittest_OpenEnumMessage.ClosedSmallEnum)
+    case oneofClosedLarge(Proto2Unittest_OpenEnumMessage.ClosedLargeEnum)
   }
 
   nonisolated enum TestEnum: SwiftProtobuf.Enum, Swift.CaseIterable {
@@ -5694,6 +5764,27 @@ nonisolated struct Proto2Unittest_OpenEnumMessage: @unchecked Swift.Sendable {
       .bar,
       .baz,
     ]
+
+  }
+
+  nonisolated enum ClosedSmallEnum: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case closedSmallZero = 0
+    case closedSmallOne = 1
+
+    init() {
+      self = .closedSmallZero
+    }
+
+  }
+
+  nonisolated enum ClosedLargeEnum: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case closedLargeMin = -2147483648
+    case closedLargeZero = 0
+    case closedLargeMax = 2147483647
+
+    init() {
+      self = .closedLargeMin
+    }
 
   }
 
@@ -12892,8 +12983,8 @@ nonisolated extension Proto2Unittest_TestMessageSize: SwiftProtobuf.GeneratedMes
 }
 
 nonisolated extension Proto2Unittest_OpenEnumMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{4}\0\0\0\0\0\u{2}\0\0\u{5}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{2}\0\u{e}\u{3}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\u{8}\u{1}\0\u{10}\u{3}\0\u{2}\0\u{e}\u{1f}\0proto2_unittest.OpenEnumMessage"
-  private static let _protobuf_reflectionData: Swift.StaticString = "P\u{1}\0\00_Pyu[OfS,nw\u{c}\t,\u{4}w!B\u{13},\0KLdO\u{c}\u{14}pU7\u{7}k{UA3oZj |_ l-\u{10}M,t\u{1}wVB-F(\u{4}m%)81^d\u{18}}Y\"z\nk\t\u{b}%)Hb.iY'\u{12}D\\8\u{15}\u{14}c44\u{16}A\u{1f}\t`qZB\u{6}\u{1c}\u{1e}\u{3}\u{4}KF\u{f},(\\\u{e}\u{2}\0"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{b}\0\0\0\0\0\u{4}\0\0\u{c}\0\0\u{4}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\0\u{c}\0\0\u{1}\0\u{2}\0\u{e}\u{3}\0\0\0\u{8}\0\0\u{10}\u{4}\0\u{1}\0\u{e}\u{4}\0\0\0\u{8}\u{1}\0\u{10}\u{5}\0\u{2}\0\u{e}\u{5}\0\0\0\0\u{10}\0\0\u{2}\0\u{3}\0\u{e}\u{6}\0\0\0\u{8}\u{2}\0\u{10}\u{6}\0\u{3}\0\u{e}\u{7}\0\0\0\0\u{14}\0\0\u{3}\0\u{4}\0\u{e}\u{8}\0\0\0\u{8}\u{3}\0\u{10}\u{7}\0\u{4}\0\u{e}\u{9}\0\0\0\0\u{18}\0\0{\u{7f}\u{1}\0\u{e}\u{a}\0\0\0\0\u{1c}\0\0{\u{7f}\u{3}\0\u{e}\u{b}\0\0\0\0 \0\0{\u{7f}\u{4}\0\u{e}\u{1f}\0proto2_unittest.OpenEnumMessage"
+  private static let _protobuf_reflectionData: Swift.StaticString = "l\u{4}\0\00dTcg]`7~\u{3}s\0x\u{18}kz6\u{7f}Ng&\u{7f}b`gT#\n}6L>^'0J\u{c}?<^z[k&#\u{1e}aRc\u{7f}7zK\\.a4[H5I\u{e}w,aj\u{2}\u{15}(axOV\u{4}X\u{e}\u{7}+k\u{7}^:>^0/\u{7f}\u{5}c9?\u{6}\u{8}\u{c}i~ja 6]#$ML\u{12}L\u{18}\u{13}oT\u{5}-h-\u{1e}@\u{1a}\u{12}CRGD+x<{f1\u{15}\u{5}kI^v^`\u{1c}D{\u{15}\u{10}6S\u{1e}|LE\u{7f}\0\u{15}\t\u{17}S9\t\u{8}\u{c}5K5K\u{19}\u{c}H,\nZU]:\u{13}I=]t1\u{4}x}lV_:9\u{1b}lKs&\t\tB\u{8}D~\u{2}=1g2y\u{1a}\u{8}JK&\u{1}N\u{3}\\fG\u{11};4\u{7f}\u{3}H#S$g\u{14}::nv=2\u{3}Vg#@PQHa\r.\t+N@\u{7}A4+\u{2}\u{b}\"t\u{1e}y_5MJW),&@H\u{1f}\u{1a}u\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 
@@ -12901,6 +12992,8 @@ nonisolated extension Proto2Unittest_OpenEnumMessage: SwiftProtobuf.GeneratedMes
     switch token.index {
     case 1: return .enum(Proto2Unittest_OpenEnumMessage.TestEnum.enumSchema)
     case 2: return .enum(Proto2Unittest_ForeignEnum.enumSchema)
+    case 3: return .enum(Proto2Unittest_OpenEnumMessage.ClosedSmallEnum.enumSchema)
+    case 4: return .enum(Proto2Unittest_OpenEnumMessage.ClosedLargeEnum.enumSchema)
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
@@ -12912,6 +13005,18 @@ nonisolated extension Proto2Unittest_OpenEnumMessage: SwiftProtobuf.GeneratedMes
 nonisolated extension Proto2Unittest_OpenEnumMessage.TestEnum {
   private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\u{4}\0\0(\0proto2_unittest.OpenEnumMessage.TestEnum"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\0\0\0\u{10}?&Ti\u{6}*\u{10}\u{8}496'\u{b}k\u{1d}nCO&\u{1d}\tcEaWXu<\u{7f}m;G\u{c}`E]`\r46\u{1c}5*Ii\u{18}F\u{1f}%}*\u{8}\u{13}~\u{7} L\u{8}/<[2\u{8}\0\0\0"
+  static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
+}
+
+nonisolated extension Proto2Unittest_OpenEnumMessage.ClosedSmallEnum {
+  private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\u{1}\0@\0\0\0\u{3}/\0proto2_unittest.OpenEnumMessage.ClosedSmallEnum"
+  private static let _protobuf_reflectionData: Swift.StaticString = "T\0\0\0P4^1\u{1}J\u{10}0:,\u{c}\u{16}\u{1e}\u{2}0<r\u{1d}+:\u{b}D\u{1e}..\u{8}\u{14}z\u{4}cPQY_U\ttPS\u{11}\"/K2c@S0\r\0\0"
+  static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
+}
+
+nonisolated extension Proto2Unittest_OpenEnumMessage.ClosedLargeEnum {
+  private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\u{1}\u{7f}\u{7f}\u{7f}\u{7f}\u{7}\0\0\0\0\u{8}/\0proto2_unittest.OpenEnumMessage.ClosedLargeEnum"
+  private static let _protobuf_reflectionData: Swift.StaticString = "t\0\0\0pG\u{4}~3K\u{14}\u{1a}:m&\u{2}\n\u{7f}a\u{1b}1F\u{7}0d W7N\u{12}\u{c}Ax\01p}\u{3}0\"wG\u{b}\u{7}\u{3}C#IU]#hkNF?i\u{14}\u{1}ib3\u{6}_mO\u{11}|\u{14}\u{8};\0"
   static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
 }
 
