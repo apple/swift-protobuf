@@ -104,7 +104,7 @@ private func unpack(
         return try messageType.init(jsonUTF8Bytes: contentJSONAsObject, extensions: extensions, options: options)
     }
 
-    var value = String()
+    var value: String?
     try contentJSON.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
         if body.count > 0 {
             // contentJSON will be the valid JSON for inside an object (everything but
@@ -114,25 +114,30 @@ private func unpack(
                 let key = try scanner.nextQuotedString()
                 try scanner.skipRequiredColon()
                 if key == "value" {
+                    // A WKT should only ever have one "value".
+                    guard value == nil else {
+                        throw AnyUnpackError.malformedWellKnownTypeJSON
+                    }
                     value = try scanner.skip()
-                    break
-                }
-                if !options.ignoreUnknownFields {
+                } else if options.ignoreUnknownFields {
+                    let _ = try scanner.skip()
+                } else {
                     // The only thing within a WKT should be "value".
                     throw AnyUnpackError.malformedWellKnownTypeJSON
                 }
-                let _ = try scanner.skip()
-                try scanner.skipRequiredComma()
-            }
-            if !options.ignoreUnknownFields && !scanner.complete {
-                // If that wasn't the end, then there was another key, and WKTs should
-                // only have the one when not skipping unknowns.
-                throw AnyUnpackError.malformedWellKnownTypeJSON
+                if !scanner.complete {
+                    try scanner.skipRequiredComma()
+                }
             }
         }
     }
     guard options.messageDepthLimit > 1 else {
         throw JSONDecodingError.messageDepthLimit
+    }
+    guard let value else {
+        // An omitted "value" means the WKT has its default value (this matches
+        // what the other protobuf implementations do).
+        return messageType.init()
     }
     var nestedOptions = options
     nestedOptions.messageDepthLimit -= 1

@@ -494,9 +494,15 @@ internal struct TextFormatEncodingVisitor: Visitor {
         // Update encoding state for new message type
         self.nameMap = (M.self as? any _ProtoNameProviding.Type)?._protobuf_nameMap
         self.nameResolver = [:]
-        self.extensions = (value as? (any ExtensibleMessage))?._protobuf_extensionFieldValues
+        self.extensions = nil
+        // Extensions belong to each element, not to the array, so they
+        // have to be picked up per message.
+        let isExtensible = M.self is any ExtensibleMessage.Type
         // Iterate and encode each message
         for v in value {
+            if isExtensible {
+                self.extensions = (v as? (any ExtensibleMessage))?._protobuf_extensionFieldValues
+            }
             encoder.emitFieldName(name: fieldName)
             encoder.startMessageField()
             recursionBudget -= 1

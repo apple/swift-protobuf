@@ -53,6 +53,13 @@ public final class SwiftProtobufNamer {
         self.targetModule = targetModule
     }
 
+    private var topLevelForbiddenTypeNames: Set<String> {
+        // Contextual type keywords (`any`, `some`, `each`) only conflict when
+        // referenced unqualified at top level; leave nested types such as
+        // `Outer.any` unchanged to avoid breaking existing APIs.
+        [self.swiftProtobufModuleName, "any", "some", "each"]
+    }
+
     /// Calculate the relative name for the given message.
     public func relativeName(message: Descriptor) -> String {
         if message.containingType != nil {
@@ -61,7 +68,7 @@ public final class SwiftProtobufNamer {
             let prefix = typePrefix(forFile: message.file)
             return NamingUtils.sanitize(
                 messageName: prefix + message.name,
-                forbiddenTypeNames: [self.swiftProtobufModuleName]
+                forbiddenTypeNames: self.topLevelForbiddenTypeNames
             )
         }
     }
@@ -81,7 +88,10 @@ public final class SwiftProtobufNamer {
             return NamingUtils.sanitize(enumName: e.name, forbiddenTypeNames: [self.swiftProtobufModuleName])
         } else {
             let prefix = typePrefix(forFile: e.file)
-            return NamingUtils.sanitize(enumName: prefix + e.name, forbiddenTypeNames: [self.swiftProtobufModuleName])
+            return NamingUtils.sanitize(
+                enumName: prefix + e.name,
+                forbiddenTypeNames: self.topLevelForbiddenTypeNames
+            )
         }
     }
 
@@ -108,48 +118,94 @@ public final class SwiftProtobufNamer {
             return NamingUtils.toLowerCamelCase(baseName)
         }
 
-        // Bucketed based on candidate names to check for duplicates.
-        let candidates: [String: [EnumValueDescriptor]] = e.values.reduce(into: [:]) {
-            $0[candidateName($1), default: []].append($1)
+        // Group first by unsanitized candidate name in proto declaration order
+        // so previously valid collisions on reserved enum case names (e.g.
+        // `E_INIT = 0; INIT = 1;`) keep their original `init_0` / `init_1`
+        // names instead of gaining an extra underscore.
+        var rawBuckets: [(candidate: String, values: [EnumValueDescriptor])] = []
+        var rawBucketIndices: [String: Int] = [:]
+        for enumValue in e.values {
+            let candidate = candidateName(enumValue)
+            if let index = rawBucketIndices[candidate] {
+                rawBuckets[index].values.append(enumValue)
+            } else {
+                rawBucketIndices[candidate] = rawBuckets.count
+                rawBuckets.append((candidate: candidate, values: [enumValue]))
+            }
         }
 
-        for (camelCased, enumValues) in candidates {
-            // If there is only one, sanitize and cache it.
-            guard enumValues.count > 1 else {
-                let fullName = enumValues.first!.fullName
-                enumValueRelativeNameCache[fullName] = NamingUtils.sanitize(enumCaseName: camelCased)
-                continue
-            }
-
-            // There are two possible cases:
-            // 1. There is the main entry and then all aliases for it that
-            //    happen to be the same after the prefix was stripped.
-            // 2. There are atleast two values (there could also be aliases).
-            //
-            // For the first case, there's no need to do anything, we'll go
-            // with just one Swift version. For the second, append "_#" to
-            // the names to help make the different Swift versions clear
-            // which they are.
-            let firstValue = enumValues.first!.number
-            let hasMultipleValues = enumValues.contains(where: { $0.number != firstValue })
-
-            guard hasMultipleValues else {
-                // Was the first case, all one value, just aliases that mapped
-                // to the same name.
-                let name = NamingUtils.sanitize(enumCaseName: camelCased)
-                for e in enumValues {
-                    let fullName = e.fullName
-                    enumValueRelativeNameCache[fullName] = name
+        // Coalesce remaining single-number raw buckets by their sanitized,
+        // backtick-stripped identifier so post-sanitize collisions (e.g.
+        // `RawValue` and `RAW_VALUE_`) are caught without depending on
+        // dictionary hash order.
+        var collidingBuckets: [(base: String, values: [EnumValueDescriptor])] = []
+        var sanitizedBuckets: [(key: String, sanitized: String, values: [EnumValueDescriptor])] = []
+        var sanitizedBucketIndices: [String: Int] = [:]
+        for bucket in rawBuckets {
+            let firstNumber = bucket.values[0].number
+            let hasMultipleValues = bucket.values.contains(where: { $0.number != firstNumber })
+            if hasMultipleValues {
+                collidingBuckets.append((base: bucket.candidate, values: bucket.values))
+            } else {
+                let sanitized = NamingUtils.sanitize(enumCaseName: bucket.candidate)
+                let key = NamingUtils.trimBackticks(sanitized)
+                if let index = sanitizedBucketIndices[key] {
+                    sanitizedBuckets[index].values.append(contentsOf: bucket.values)
+                } else {
+                    sanitizedBucketIndices[key] = sanitizedBuckets.count
+                    sanitizedBuckets.append((key: key, sanitized: sanitized, values: bucket.values))
                 }
-                continue
             }
+        }
 
-            for e in enumValues {
-                // Can't put a negative size, so use "n" and make the number
-                // positive.
-                let suffix = e.number >= 0 ? "_\(e.number)" : "_n\(-e.number)"
-                let fullName = e.fullName
-                enumValueRelativeNameCache[fullName] = NamingUtils.sanitize(enumCaseName: camelCased + suffix)
+        // Reserve names for non-colliding buckets first so appending a suffix
+        // to resolve a collision cannot steal another entry's natural name.
+        // Key without backticks because backtick-quoted keywords share the same
+        // identifier in Swift.
+        var usedNames: [String: (number: Int32, name: String)] = [:]
+        for bucket in sanitizedBuckets {
+            // There are two possible cases when a bucket has multiple entries:
+            // 1. All entries share the same numeric value (aliases that mapped
+            //    to the same name), so they collapse to one Swift case name.
+            // 2. At least two distinct numeric values mapped to the same name,
+            //    so each gets a numeric suffix below.
+            let firstNumber = bucket.values[0].number
+            let hasMultipleValues = bucket.values.contains(where: { $0.number != firstNumber })
+            if hasMultipleValues {
+                collidingBuckets.append((base: bucket.key, values: bucket.values))
+            } else {
+                usedNames[bucket.key] = (number: firstNumber, name: bucket.sanitized)
+                for enumValue in bucket.values {
+                    enumValueRelativeNameCache[enumValue.fullName] = bucket.sanitized
+                }
+            }
+        }
+        collidingBuckets.sort(by: { $0.values[0].index < $1.values[0].index })
+
+        for bucket in collidingBuckets {
+            for enumValue in bucket.values {
+                // Can't put a negative sign, so use "n" and the unsigned magnitude
+                // to avoid overflowing on `Int32.min`.
+                let suffix =
+                    enumValue.number >= 0
+                    ? "_\(enumValue.number)"
+                    : "_n\(enumValue.number.magnitude)"
+                var rawName = bucket.base + suffix
+                while true {
+                    let sanitized = NamingUtils.sanitize(enumCaseName: rawName)
+                    let key = NamingUtils.trimBackticks(sanitized)
+                    if let existing = usedNames[key] {
+                        if existing.number == enumValue.number {
+                            enumValueRelativeNameCache[enumValue.fullName] = existing.name
+                            break
+                        }
+                        rawName = key + "_"
+                    } else {
+                        usedNames[key] = (number: enumValue.number, name: sanitized)
+                        enumValueRelativeNameCache[enumValue.fullName] = sanitized
+                        break
+                    }
+                }
             }
         }
     }
@@ -179,6 +235,10 @@ public final class SwiftProtobufNamer {
     /// names. Only poorly named proto enum alias values get filtered
     /// away, so the assumption is they aren't really needed from an
     /// api pov.
+    ///
+    /// Note: `EnumValueDescriptor.aliasOf` and `EnumValueDescriptor.aliases`
+    /// are no longer populated, so this deprecated method always returns all
+    /// values without filtering out duplicate-named aliases.
     @available(*, deprecated, message: "Please open a GitHub issue if you think functionality is missing.")
     public func uniquelyNamedValues(enum e: EnumDescriptor) -> [EnumValueDescriptor] {
         e.values.filter {
@@ -318,22 +378,22 @@ public final class SwiftProtobufNamer {
             // extension name resulted in a reserved word, so the sanitize is always
             // needed.
             let swiftPrefix = typePrefix(forFile: field.file)
-            fieldName = NamingUtils.sanitize(fieldName: swiftPrefix + fieldBaseName)
+            let prefixedName = swiftPrefix + fieldBaseName
+            fieldName = NamingUtils.sanitize(fieldName: prefixedName)
             if swiftPrefix.isEmpty {
-                // No prefix, so got back to UpperCamelCasing the extension name, and then
+                // No prefix, so go back to UpperCamelCasing the extension name, and then
                 // sanitize it like we did for the lower form.
-                let upperCleaned = NamingUtils.sanitize(
-                    fieldName: NamingUtils.toUpperCamelCase(field.namingBase),
-                    basedOn: fieldBaseName
-                )
-                hasName = "has" + upperCleaned
-                clearName = "clear" + upperCleaned
+                let upperName = NamingUtils.toUpperCamelCase(field.namingBase)
+                hasName = NamingUtils.sanitize(fieldName: "has\(upperName)", basedOn: fieldBaseName)
+                clearName = NamingUtils.sanitize(fieldName: "clear\(upperName)", basedOn: fieldBaseName)
             } else {
-                // Since there was a prefix, just add has/clear and ensure the first letter
-                // was capitalized.
-                let fieldNameFirstUp = NamingUtils.uppercaseFirstCharacter(fieldName)
-                hasName = "has" + fieldNameFirstUp
-                clearName = "clear" + fieldNameFirstUp
+                // Since there was a prefix, ensure the first letter is capitalized and
+                // sanitize `has`/`clear` based on `prefixedName` so reserved-word suffixes
+                // carry over without wrapping backticks around the base name (or relying on
+                // `trimBackticks` if a caller passes an unvalidated `swift_prefix`).
+                let fieldNameFirstUp = NamingUtils.uppercaseFirstCharacter(prefixedName)
+                hasName = NamingUtils.sanitize(fieldName: "has\(fieldNameFirstUp)", basedOn: prefixedName)
+                clearName = NamingUtils.sanitize(fieldName: "clear\(fieldNameFirstUp)", basedOn: prefixedName)
             }
         }
 

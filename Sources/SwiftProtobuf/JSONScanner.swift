@@ -200,86 +200,91 @@ private func parseBytes(
     // unexpected characters.  But we don't check for end-of-input,
     // because the loop above already verified that there was
     // a closing double quote.
+    //
+    // This pass must run even when the output is empty (zero or one
+    // digits), both to reject invalid characters and padding and to
+    // leave `index` on the closing double quote.  Every output byte
+    // written below corresponds to digits counted in the first pass,
+    // so the writes always stay within `body`.
     index = digitsStart
     try value.withUnsafeMutableBytes {
         (body: UnsafeMutableRawBufferPointer) in
-        if var p = body.baseAddress, body.count > 0 {
-            var n = 0
-            var chars = 0  // # chars in current group
-            var padding = 0  // # padding '=' chars
-            digits: while true {
-                let digit = source[index]
-                var k = base64Values[Int(digit)]
-                if k < 0 {
-                    switch digit {
-                    case asciiDoubleQuote:
-                        break digits
-                    case asciiBackslash:
-                        source.formIndex(after: &index)
-                        let escaped = source[index]
-                        switch escaped {
-                        case asciiForwardSlash:
-                            k = base64Values[Int(escaped)]
-                        default:
-                            // Note: Invalid backslash escapes were caught
-                            // above; we should never get here.
-                            throw JSONDecodingError.malformedString
-                        }
-                    case asciiSpace:
-                        source.formIndex(after: &index)
-                        continue digits
-                    case asciiEqualSign:  // Count padding
-                        while true {
-                            switch source[index] {
-                            case asciiDoubleQuote:
-                                break digits
-                            case asciiSpace:
-                                break
-                            case 61:
-                                padding += 1
-                            default:  // Only '=' and whitespace permitted
-                                throw JSONDecodingError.malformedString
-                            }
-                            source.formIndex(after: &index)
-                        }
+        var out = 0
+        var n = 0
+        var chars = 0  // # chars in current group
+        var padding = 0  // # padding '=' chars
+        digits: while true {
+            let digit = source[index]
+            var k = base64Values[Int(digit)]
+            if k < 0 {
+                switch digit {
+                case asciiDoubleQuote:
+                    break digits
+                case asciiBackslash:
+                    source.formIndex(after: &index)
+                    let escaped = source[index]
+                    switch escaped {
+                    case asciiForwardSlash:
+                        k = base64Values[Int(escaped)]
                     default:
+                        // Note: Invalid backslash escapes were caught
+                        // above; we should never get here.
                         throw JSONDecodingError.malformedString
                     }
+                case asciiSpace:
+                    source.formIndex(after: &index)
+                    continue digits
+                case asciiEqualSign:  // Count padding
+                    while true {
+                        switch source[index] {
+                        case asciiDoubleQuote:
+                            break digits
+                        case asciiSpace:
+                            break
+                        case asciiEqualSign:
+                            padding += 1
+                        default:  // Only '=' and whitespace permitted
+                            throw JSONDecodingError.malformedString
+                        }
+                        source.formIndex(after: &index)
+                    }
+                default:
+                    throw JSONDecodingError.malformedString
                 }
-                n <<= 6
-                n |= k
-                chars += 1
-                if chars == 4 {
-                    p[0] = UInt8(truncatingIfNeeded: n >> 16)
-                    p[1] = UInt8(truncatingIfNeeded: n >> 8)
-                    p[2] = UInt8(truncatingIfNeeded: n)
-                    p += 3
-                    chars = 0
-                    n = 0
-                }
-                source.formIndex(after: &index)
             }
-            switch chars {
-            case 3:
-                p[0] = UInt8(truncatingIfNeeded: n >> 10)
-                p[1] = UInt8(truncatingIfNeeded: n >> 2)
-                if padding == 1 || padding == 0 {
-                    return
-                }
-            case 2:
-                p[0] = UInt8(truncatingIfNeeded: n >> 4)
-                if padding == 2 || padding == 0 {
-                    return
-                }
-            case 0:
-                if padding == 0 {
-                    return
-                }
-            default:
-                break
+            n <<= 6
+            n |= k
+            chars += 1
+            if chars == 4 {
+                body[out] = UInt8(truncatingIfNeeded: n >> 16)
+                body[out + 1] = UInt8(truncatingIfNeeded: n >> 8)
+                body[out + 2] = UInt8(truncatingIfNeeded: n)
+                out += 3
+                chars = 0
+                n = 0
             }
-            throw JSONDecodingError.malformedString
+            source.formIndex(after: &index)
         }
+        switch chars {
+        case 3:
+            body[out] = UInt8(truncatingIfNeeded: n >> 10)
+            body[out + 1] = UInt8(truncatingIfNeeded: n >> 2)
+            if padding == 1 || padding == 0 {
+                return
+            }
+        case 2:
+            body[out] = UInt8(truncatingIfNeeded: n >> 4)
+            if padding == 2 || padding == 0 {
+                return
+            }
+        case 0:
+            if padding == 0 {
+                return
+            }
+        default:
+            break
+        }
+        throw JSONDecodingError.malformedString
     }
     source.formIndex(after: &index)
     return value
