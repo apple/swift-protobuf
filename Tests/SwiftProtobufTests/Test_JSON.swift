@@ -976,6 +976,33 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         // assertJSONDecodeFails("{\"optionalBytes\":\"\u1234\u5678\"}")
     }
 
+    func testBytes_shortBase64() {
+        // Empty and whitespace-only strings decode to empty bytes.
+        assertJSONDecodeSucceeds("{\"optionalBytes\":\"\"}") {
+            $0.optionalBytes == Data()
+        }
+        assertJSONDecodeSucceeds("{\"optionalBytes\":\"   \"}") {
+            $0.optionalBytes == Data()
+        }
+        assertJSONDecodeSucceeds("{\"repeatedBytes\":[\" \", \"QUJD\"]}") {
+            $0.repeatedBytes == [Data(), Data("ABC".utf8)]
+        }
+
+        // A lone digit, padding without enough digits, or an invalid
+        // character must be rejected even when no bytes would be produced.
+        let invalid = [
+            "A", " A ", "\\/", "=", "==", "===", "====", "A=", "=A", "A==", "A===", "!", " ,", "= ",
+        ]
+        for value in invalid {
+            assertJSONDecodeFails("{\"optionalBytes\":\"\(value)\"}")
+            assertJSONDecodeFails("{\"repeatedBytes\":[\"\(value)\"]}")
+            assertJSONDecodeFails("{\"repeatedBytes\":[\"\(value)\", \"QUJD\"]}")
+            assertJSONDecodeFails("{\"repeatedBytes\":[\"QUJD\", \"\(value)\"]}")
+        }
+        assertJSONDecodeFails("{\"repeatedBytes\":[\" ,\" ,\"QUJD\"]}")
+        assertJSONDecodeFails("{\"repeatedBytes\":[\" ,\", \"QUJD\"]}")
+    }
+
     func testOptionalBytes_roundtrip() throws {
         for i in UInt8(0)...UInt8(255) {
             let d = Data([i])
