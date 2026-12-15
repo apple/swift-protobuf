@@ -3,6 +3,7 @@ import Import
 import Nested
 import PathToUnderscores
 import Simple
+import SpacesInPath
 import UsesWKTs
 import XCTest
 
@@ -53,6 +54,13 @@ final class ExampleTests: XCTestCase {
         let bar = BarDuplicate.with { $0.name = "Bar" }
         XCTAssertEqual(foo.name, "Foo")
         XCTAssertEqual(bar.name, "Bar")
+    }
+
+    // The protos in this target live in a directory whose name contains a space, so the build
+    // only succeeds if the plugin passes real filesystem paths (not percent-encoded ones) to protoc.
+    func testSpacesInPath() {
+        let message = SpacesInPath.with { $0.name = "SpacesInPath" }
+        XCTAssertEqual(message.name, "SpacesInPath")
     }
 
     #if compiler(>=6.2.3)
