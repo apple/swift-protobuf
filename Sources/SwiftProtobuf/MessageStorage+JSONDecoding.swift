@@ -427,10 +427,7 @@ extension MessageStorage {
         from reader: inout JSONReader,
         mapEntryWorkingSpace: inout MapEntryWorkingSpace
     ) throws {
-        // Lazily allocated only if an unknown enum value is ignored under `ignoreUnknownFields`,
-        // where the entry is not inserted into the underlying `Dictionary` so duplicate keys
-        // involving ignored entries cannot be detected from `Dictionary.updateValue` alone.
-        var ignoredEnumKeys: Set<AnyHashable>? = nil
+        var ignoredEnumKeys = IgnoredMapKeys()
 
         try reader.consumeObject { reader in
             guard let submessageStorage = mapEntryWorkingSpace.storage(for: field.submessageIndex) else {
@@ -457,48 +454,96 @@ extension MessageStorage {
                 from: &reader
             )
             if success {
-                if let ignoredEnumKeys,
-                    ignoredEnumKeys.contains(submessageStorage.mapKeyAnyHashable(of: keyField))
+                if ignoredEnumKeys.containsKey(from: submessageStorage)
+                    || !insertUniqueMapEntry(in: field, from: submessageStorage)
                 {
                     throw reader.parsingError(reason: "Duplicate key in map", at: keyToken)
                 }
-                if !insertUniqueMapEntry(in: field, from: submessageStorage) {
-                    throw reader.parsingError(reason: "Duplicate key in map", at: keyToken)
-                }
             } else {
-                if containsMapKey(in: field, from: submessageStorage) {
-                    throw reader.parsingError(reason: "Duplicate key in map", at: keyToken)
-                }
-                let key = submessageStorage.mapKeyAnyHashable(of: keyField)
-                if ignoredEnumKeys == nil {
-                    ignoredEnumKeys = [key]
-                } else if !ignoredEnumKeys!.insert(key).inserted {
+                if containsMapKey(in: field, from: submessageStorage)
+                    || !ignoredEnumKeys.insertUniqueKey(from: submessageStorage)
+                {
                     throw reader.parsingError(reason: "Duplicate key in map", at: keyToken)
                 }
             }
         }
     }
 
-    /// Returns the parsed map entry key stored in `keyField` wrapped in `AnyHashable`.
+    /// Lazily tracks map keys whose entries were ignored because their enum value was unknown under
+    /// `ignoreUnknownFields`, so duplicate keys involving ignored entries are still detected.
     ///
-    /// - Precondition: `self` must be a map-entry `MessageStorage` and `keyField` must be its key
-    ///   field.
-    private func mapKeyAnyHashable(of keyField: MessageSchema.Field) -> AnyHashable {
-        switch keyField.rawFieldType {
-        case .bool:
-            return AnyHashable(value(of: keyField) as Bool)
-        case .int32, .sfixed32, .sint32:
-            return AnyHashable(value(of: keyField) as Int32)
-        case .fixed32, .uint32:
-            return AnyHashable(value(of: keyField) as UInt32)
-        case .int64, .sfixed64, .sint64:
-            return AnyHashable(value(of: keyField) as Int64)
-        case .fixed64, .uint64:
-            return AnyHashable(value(of: keyField) as UInt64)
-        case .string:
-            return AnyHashable(value(of: keyField) as String)
-        default:
-            preconditionFailure("Unreachable")
+    /// Rather than introducing `Set<AnyHashable>` (which boxes keys and does not compile in Embedded Swift) or a custom
+    /// `Set<MapKey>` (which adds nominal type metadata and specialized `Set` codegen to every binary that links JSON
+    /// decoding), this reuses the map field's existing concrete `MapEntryWitnesses` to manage a scratch `Dictionary` of
+    /// the exact same `[Key: Enum]` type. Every map already compiles its own `.mapInitialize`, `.mapInsertElement`,
+    /// `.mapContainsKey`, and `.mapDeinitialize` witnesses, so tracking ignored keys this way adds no generic `Set`
+    /// specializations and preserves identical key equality and hashing.
+    ///
+    /// The single pointer-sized `MapFieldForLayout` slot is allocated with raw heap allocation on the cold path rather
+    /// than `try withUnsafeTemporaryAllocation` to avoid allocating on the common path and to stay clear of the Swift
+    /// 6.3/6.4 SILGen throwing-closure bug noted in `MessageStorage+Witnesses.swift`.
+    private struct IgnoredMapKeys: ~Copyable {
+        private var storage: UnsafeMutableRawPointer? = nil
+        private var schema: MessageSchema? = nil
+
+        deinit {
+            if let storage, let schema {
+                schema.invokeWitness(.mapDeinitialize(pointer: storage))
+                storage.deallocate()
+            }
+        }
+
+        /// Returns `true` if `workingSpace`'s key was previously recorded as an ignored enum entry.
+        func containsKey(from workingSpace: MessageStorage) -> Bool {
+            guard let storage, let schema else { return false }
+            var result = false
+            withUnsafeMutablePointer(to: &result) { resultPointer in
+                schema.invokeWitness(
+                    .mapContainsKey(
+                        pointer: storage,
+                        workingSpace: workingSpace,
+                        result: resultPointer
+                    )
+                )
+            }
+            return result
+        }
+
+        /// Records `workingSpace`'s key as an ignored unknown enum entry, returning `true` if the key was not already
+        /// recorded or `false` if it is a duplicate.
+        ///
+        /// - Precondition: `workingSpace` must be a map-entry `MessageStorage` for an enum-valued map whose key field
+        ///   has been decoded and whose unknown enum value was ignored.
+        mutating func insertUniqueKey(from workingSpace: MessageStorage) -> Bool {
+            let mapSchema = workingSpace.schema
+            let pointer: UnsafeMutableRawPointer
+            if let storage {
+                pointer = storage
+            } else {
+                let allocated = UnsafeMutableRawPointer.allocate(
+                    byteCount: MemoryLayout<MapFieldForLayout>.size,
+                    alignment: MemoryLayout<MapFieldForLayout>.alignment
+                )
+                mapSchema.invokeWitness(.mapInitialize(pointer: allocated))
+                self.storage = allocated
+                self.schema = mapSchema
+                pointer = allocated
+            }
+            // `scanSingularValue` only returns `false` for ignored unknown enum values, leaving the
+            // value field untouched. Clear it explicitly so the map witness reads the enum's default
+            // value (`E()`) as a dummy payload when inserting the key into the scratch dictionary.
+            workingSpace.clearValue(of: KnownField.mapEntryValue(in: mapSchema), type: Int32.self)
+            var wasDuplicate = false
+            withUnsafeMutablePointer(to: &wasDuplicate) { wasDuplicatePointer in
+                mapSchema.invokeWitness(
+                    .mapInsertElement(
+                        pointer: pointer,
+                        workingSpace: workingSpace,
+                        wasDuplicate: wasDuplicatePointer
+                    )
+                )
+            }
+            return !wasDuplicate
         }
     }
 
