@@ -284,6 +284,57 @@ final class Test_Duration: XCTestCase, PBTestHelpers {
         )
     }
 
+    func testArithmeticNanosOverflow() {
+        XCTAssertEqual(
+            -Google_Protobuf_Duration(seconds: 0, nanos: Int32.min),
+            Google_Protobuf_Duration(seconds: 2, nanos: 147_483_648)
+        )
+        XCTAssertEqual(
+            -Google_Protobuf_Duration(seconds: 3, nanos: Int32.min),
+            Google_Protobuf_Duration(seconds: 0, nanos: -852_516_352)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Duration(seconds: 0, nanos: Int32.max)
+                + Google_Protobuf_Duration(seconds: 0, nanos: Int32.max),
+            Google_Protobuf_Duration(seconds: 4, nanos: 294_967_294)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Duration(seconds: 0, nanos: Int32.min)
+                + Google_Protobuf_Duration(seconds: 0, nanos: Int32.min),
+            Google_Protobuf_Duration(seconds: -4, nanos: -294_967_296)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Duration(seconds: 5, nanos: Int32.min)
+                + Google_Protobuf_Duration(seconds: 0, nanos: Int32.min),
+            Google_Protobuf_Duration(seconds: 0, nanos: 705_032_704)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Duration(seconds: -5, nanos: Int32.max)
+                + Google_Protobuf_Duration(seconds: 0, nanos: Int32.max),
+            Google_Protobuf_Duration(seconds: 0, nanos: -705_032_706)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Duration(seconds: 0, nanos: Int32.max)
+                - Google_Protobuf_Duration(seconds: 0, nanos: Int32.min),
+            Google_Protobuf_Duration(seconds: 4, nanos: 294_967_295)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Duration(seconds: 0, nanos: Int32.min)
+                - Google_Protobuf_Duration(seconds: 0, nanos: Int32.max),
+            Google_Protobuf_Duration(seconds: -4, nanos: -294_967_295)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.max)
+                - Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.min),
+            Google_Protobuf_Duration(seconds: 4, nanos: 294_967_295)
+        )
+        XCTAssertEqual(
+            Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.min)
+                - Google_Protobuf_Timestamp(seconds: 0, nanos: Int32.max),
+            Google_Protobuf_Duration(seconds: -4, nanos: -294_967_295)
+        )
+    }
+
     func testFloatLiteralConvertible() throws {
         var a: Google_Protobuf_Duration = 1.5
         XCTAssertEqual(a, Google_Protobuf_Duration(seconds: 1, nanos: 500_000_000))

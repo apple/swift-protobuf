@@ -203,7 +203,7 @@ extension Google_Protobuf_Duration {
         let attos = duration.components.attoseconds
         let fracNanos =
             (Double(attos % attosPerNanosecond) / Double(attosPerNanosecond)).rounded(rule)
-        let nanos = Int32(attos / attosPerNanosecond) + Int32(fracNanos)
+        let nanos = attos / attosPerNanosecond &+ Int64(fracNanos)
         // Normalize is here incase things round up to a full second worth of nanos.
         let (s, n) = normalizeForDuration(seconds: secs, nanos: nanos)
         self.init(seconds: s, nanos: n)
@@ -237,34 +237,35 @@ private func roundedDurationComponents(
     let sd = Int64(value)
     let nd = ((value - Double(sd)) * Double(nanosPerSecond)).rounded(rule)
     // Normalize is here incase things round up to a full second worth of nanos.
-    return normalizeForDuration(seconds: sd, nanos: Int32(nd))
+    return normalizeForDuration(seconds: sd, nanos: Int64(nd))
 }
 
 private func normalizeForDuration(
     seconds: Int64,
-    nanos: Int32
+    nanos: Int64
 ) -> (seconds: Int64, nanos: Int32) {
+    let nanosPerSecond64 = Int64(nanosPerSecond)
     var s = seconds
     var n = nanos
 
     // If the magnitude of n exceeds a second then
     // we need to factor it into s instead.
-    if n >= nanosPerSecond || n <= -nanosPerSecond {
-        s += Int64(n / nanosPerSecond)
-        n = n % nanosPerSecond
+    if n >= nanosPerSecond64 || n <= -nanosPerSecond64 {
+        s += n / nanosPerSecond64
+        n = n % nanosPerSecond64
     }
 
     // The Duration spec says that when s != 0, s and
     // n must have the same sign.
     if s > 0 && n < 0 {
-        n += nanosPerSecond
+        n &+= nanosPerSecond64
         s -= 1
     } else if s < 0 && n > 0 {
-        n -= nanosPerSecond
+        n &-= nanosPerSecond64
         s += 1
     }
 
-    return (seconds: s, nanos: n)
+    return (seconds: s, nanos: Int32(truncatingIfNeeded: n))
 }
 
 public prefix func - (
@@ -275,7 +276,7 @@ public prefix func - (
     // over/under.
     let (s, n) = normalizeForDuration(
         seconds: -operand.seconds,
-        nanos: -operand.nanos
+        nanos: 0 &- Int64(operand.nanos)
     )
     return Google_Protobuf_Duration(seconds: s, nanos: n)
 }
@@ -286,7 +287,7 @@ public func + (
 ) -> Google_Protobuf_Duration {
     let (s, n) = normalizeForDuration(
         seconds: lhs.seconds + rhs.seconds,
-        nanos: lhs.nanos + rhs.nanos
+        nanos: Int64(lhs.nanos) &+ Int64(rhs.nanos)
     )
     return Google_Protobuf_Duration(seconds: s, nanos: n)
 }
@@ -297,7 +298,7 @@ public func - (
 ) -> Google_Protobuf_Duration {
     let (s, n) = normalizeForDuration(
         seconds: lhs.seconds - rhs.seconds,
-        nanos: lhs.nanos - rhs.nanos
+        nanos: Int64(lhs.nanos) &- Int64(rhs.nanos)
     )
     return Google_Protobuf_Duration(seconds: s, nanos: n)
 }
@@ -308,7 +309,7 @@ public func - (
 ) -> Google_Protobuf_Duration {
     let (s, n) = normalizeForDuration(
         seconds: lhs.seconds - rhs.seconds,
-        nanos: lhs.nanos - rhs.nanos
+        nanos: Int64(lhs.nanos) &- Int64(rhs.nanos)
     )
     return Google_Protobuf_Duration(seconds: s, nanos: n)
 }

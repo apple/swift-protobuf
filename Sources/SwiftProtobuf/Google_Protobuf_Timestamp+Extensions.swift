@@ -273,7 +273,7 @@ extension Google_Protobuf_Timestamp {
         let sd = Int64(timeIntervalSince1970)
         let nd = ((timeIntervalSince1970 - Double(sd)) * TimeInterval(nanosPerSecond)).rounded(rule)
         // Normalize is here incase things round to a full second worth of nanos.
-        let (s, n) = normalizeForTimestamp(seconds: sd, nanos: Int32(nd))
+        let (s, n) = normalizeForTimestamp(seconds: sd, nanos: Int64(nd))
         self.init(seconds: s, nanos: n)
     }
 
@@ -314,7 +314,7 @@ extension Google_Protobuf_Timestamp {
         // Normalize is here incase things round to a full second worth of nanos.
         let (s, n) = normalizeForTimestamp(
             seconds: sd + Int64(Date.timeIntervalBetween1970AndReferenceDate),
-            nanos: Int32(nd)
+            nanos: Int64(nd)
         )
         self.init(seconds: s, nanos: n)
     }
@@ -344,9 +344,19 @@ extension Google_Protobuf_Timestamp {
 
     /// The interval between the timestamp and 00:00:00 UTC on 1 January 2001.
     public var timeIntervalSinceReferenceDate: TimeInterval {
-        TimeInterval(
-            self.seconds - Int64(Date.timeIntervalBetween1970AndReferenceDate)
-        ) + TimeInterval(self.nanos) / TimeInterval(nanosPerSecond)
+        let (secondsSinceReferenceDate, overflow) = self.seconds.subtractingReportingOverflow(
+            Int64(Date.timeIntervalBetween1970AndReferenceDate)
+        )
+        // Keep exact integer subtraction for in-range values, and fall back to
+        // floating-point subtraction only when subtracting the epoch offset
+        // would underflow Int64.
+        let wholeSeconds: TimeInterval
+        if overflow {
+            wholeSeconds = TimeInterval(self.seconds) - Date.timeIntervalBetween1970AndReferenceDate
+        } else {
+            wholeSeconds = TimeInterval(secondsSinceReferenceDate)
+        }
+        return wholeSeconds + TimeInterval(self.nanos) / TimeInterval(nanosPerSecond)
     }
 
     /// A `Date` initialized to the same time as the timestamp.
@@ -360,12 +370,13 @@ extension Google_Protobuf_Timestamp {
 
 private func normalizeForTimestamp(
     seconds: Int64,
-    nanos: Int32
+    nanos: Int64
 ) -> (seconds: Int64, nanos: Int32) {
     // The Timestamp spec says that nanos must be in the range [0, 999999999),
     // as in actual modular arithmetic.
-    let s = seconds + Int64(div(nanos, nanosPerSecond))
-    let n = mod(nanos, nanosPerSecond)
+    let nanosPerSecond64 = Int64(nanosPerSecond)
+    let s = seconds + div(nanos, nanosPerSecond64)
+    let n = Int32(truncatingIfNeeded: mod(nanos, nanosPerSecond64))
     return (seconds: s, nanos: n)
 }
 
@@ -375,7 +386,7 @@ public func + (
 ) -> Google_Protobuf_Timestamp {
     let (s, n) = normalizeForTimestamp(
         seconds: lhs.seconds + rhs.seconds,
-        nanos: lhs.nanos + rhs.nanos
+        nanos: Int64(lhs.nanos) &+ Int64(rhs.nanos)
     )
     return Google_Protobuf_Timestamp(seconds: s, nanos: n)
 }
@@ -386,7 +397,7 @@ public func + (
 ) -> Google_Protobuf_Timestamp {
     let (s, n) = normalizeForTimestamp(
         seconds: lhs.seconds + rhs.seconds,
-        nanos: lhs.nanos + rhs.nanos
+        nanos: Int64(lhs.nanos) &+ Int64(rhs.nanos)
     )
     return Google_Protobuf_Timestamp(seconds: s, nanos: n)
 }
@@ -397,7 +408,7 @@ public func - (
 ) -> Google_Protobuf_Timestamp {
     let (s, n) = normalizeForTimestamp(
         seconds: lhs.seconds - rhs.seconds,
-        nanos: lhs.nanos - rhs.nanos
+        nanos: Int64(lhs.nanos) &- Int64(rhs.nanos)
     )
     return Google_Protobuf_Timestamp(seconds: s, nanos: n)
 }
