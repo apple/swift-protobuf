@@ -160,6 +160,70 @@ nonisolated struct SwiftProtoTesting_Enum2_SwiftEnumWithAliasTest: @unchecked Sw
   mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
 }
 
+/// Enums whose values are far enough apart that the gap between them doesn't
+/// fit in an int32.
+nonisolated struct SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest: @unchecked Swift.Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var values1: [SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumFullRange] {
+    get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
+    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+  }
+
+  var values2: [SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinAdjacent] {
+    get { _storage.value(atIndex: 1, hasBit: (0, 2)) }
+    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+  }
+
+  var values3: [SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinMax] {
+    get { _storage.value(atIndex: 2, hasBit: (0, 4)) }
+    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+  }
+
+  nonisolated enum EnumFullRange: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case lowest = -2147483648
+    case zero = 0
+    case highest = 2147483647
+
+    init() {
+      self = .lowest
+    }
+
+  }
+
+  nonisolated enum EnumMinAdjacent: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case lowest = -2147483648
+    case next = -2147483647
+    case highest = 2147483647
+
+    init() {
+      self = .lowest
+    }
+
+  }
+
+  nonisolated enum EnumMinMax: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
+    case lowest = -2147483648
+    case highest = 2147483647
+
+    init() {
+      self = .lowest
+    }
+
+  }
+
+  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+
+  private var _storage: SwiftProtobuf.MessageStorage
+  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
+    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
+    return _storage
+  }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+}
+
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumTest: SwiftProtobuf.GeneratedMessage {
@@ -226,5 +290,42 @@ nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumWithAliasTest: SwiftProto
 nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumWithAliasTest.EnumWithAlias {
   private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\u{1}\0@\0\0\0\u{e}>\0swift_proto_testing.enum2.SwiftEnumWithAliasTest.EnumWithAlias"
   private static let _protobuf_reflectionData: Swift.StaticString = "l\0\0\0p#$\u{2}\u{1b}K8lU\u{11}d GMwQ\ttA\u{1e}\u{17})rw\nK/>QUXgqta2\u{2}@\\\\\u{11}rdfc3\u{3}>\\0]1)\u{e}*^/\\\u{19}\u{8}W;TF\u{1}\0"
+  static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
+}
+
+nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest: SwiftProtobuf.GeneratedMessage {
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{4}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{e}\u{2}\0\0\0\u{8}\u{1}\0\u{10}\u{1}\0\u{2}\0\u{e}\u{3}\0\0\0\u{8}\u{2}\0\u{10}\u{2}\0\u{3}\0\u{e}0\0swift_proto_testing.enum2.SwiftEnumFullRangeTest"
+  private static let _protobuf_reflectionData: Swift.StaticString = "X\0\0\0PVN/\rJTZV{n GMwQ\tT@\u{4}*l\u{19}Akn-_$\u{8}\u{16}\u{3}\t5BkAoSt[\u{e}\u{1c}?=m\u{11}+>3\t\0"
+
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
+
+  private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {
+    switch token.index {
+    case 1: return .enum(SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumFullRange.enumSchema)
+    case 2: return .enum(SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinAdjacent.enumSchema)
+    case 3: return .enum(SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinMax.enumSchema)
+    default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
+    }
+  }
+
+  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
+
+}
+
+nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumFullRange {
+  private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\u{1}\u{7f}\u{7f}\u{7f}\u{7f}\u{7}\0\0\0\0\u{8}>\0swift_proto_testing.enum2.SwiftEnumFullRangeTest.EnumFullRange"
+  private static let _protobuf_reflectionData: Swift.StaticString = "\u{4}\u{1}\0\0 \u{7f}\u{5}XI\u{6}*Xt\\=6,\u{17}\"p3\"<WrLY\0}\r>:5\r\u{1d}\u{11}@}#\u{18}Y/ ^tf\u{c},B]r2\u{10}\u{1c}=\u{b}Jvp\u{15}]`9{'I7Afee}Z|&R u)\0\0\0"
+  static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
+}
+
+nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinAdjacent {
+  private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\0\0@\u{3}\0\0\u{7f}\u{7f}\u{7f}\u{7f}\u{7}\0\0\0\0\u{8}\u{1}\0\0\0\u{8}@\0swift_proto_testing.enum2.SwiftEnumFullRangeTest.EnumMinAdjacent"
+  private static let _protobuf_reflectionData: Swift.StaticString = "\u{c}\u{1}\0\0 \u{7f}\r\u{19}A\u{6}*X$[\u{1c}\u{13}\0wT=W\u{1b}{\nEH$@T\u{12}]vg!QMC\u{4}-wv\u{17}>eIA>\u{1a}dI\u{17}\u{4}W#\u{1d}o\u{16}\u{4}2V<>1C\u{7f}\u{8}!fe'\t\u{2}Gf\u{10}/7KPeM2!YW\u{14}\u{2}\0"
+  static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
+}
+
+nonisolated extension SwiftProtoTesting_Enum2_SwiftEnumFullRangeTest.EnumMinMax {
+  private static let _protobuf_enumSchemaString: Swift.StaticString = "\0\0\0@\u{2}\0\0\u{7f}\u{7f}\u{7f}\u{7f}\u{7}\0\0\0\0\u{8};\0swift_proto_testing.enum2.SwiftEnumFullRangeTest.EnumMinMax"
+  private static let _protobuf_reflectionData: Swift.StaticString = "\\\0\0\0@x~-\u{19}Jd!OaY`\u{4}2Ip\u{19}\u{1f}Dsp[M+FQ\u{13}\n*0`(ZYd(\u{2}7sLLQ\u{8}tRT$m\\0hr\u{b}0@\"\u{12}d\r\u{1e}k3\u{1}\0"
   static let enumSchema = SwiftProtobuf.EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.EnumWitnesses<Self>.perform)
 }
