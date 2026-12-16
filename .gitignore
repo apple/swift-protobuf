@@ -28,3 +28,7 @@ succeeding_tests.txt
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+# Runtime benchmark build artifacts and generated protos
+Benchmarks/Runtime/.build
+Benchmarks/Runtime/Sources/RuntimeBenchmarkProtos/*.pb.swift

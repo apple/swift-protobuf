@@ -1,0 +1,30 @@
+// Extensions of `SmallMessage` used by the runtime benchmarks.
+//
+// 16 extensions spread across non-contiguous field numbers in `100..199`
+// exercise lazy extension storage allocation, binary-search lookup, and
+// sorted-array insertion.
+
+edition = "2023";
+
+package runtime_benchmark;
+
+import "runtime_benchmark.proto";
+
+extend SmallMessage {
+  int32 ext_count = 100;
+  string ext_label = 101;
+  SmallMessage.Nested ext_nested = 102;
+  repeated int32 ext_values = 103;
+  int64 ext_timestamp = 107;
+  bool ext_enabled = 112;
+  double ext_score = 118;
+  fixed64 ext_tag = 125;
+  bytes ext_payload = 131;
+  SmallMessage.Kind ext_kind = 140;
+  int32 ext_extra_int_1 = 149;
+  int32 ext_extra_int_2 = 157;
+  string ext_extra_str_1 = 166;
+  string ext_extra_str_2 = 174;
+  SmallMessage.Nested ext_extra_nested = 183;
+  repeated int32 ext_extra_values = 195;
+}

@@ -190,6 +190,7 @@ PROTOS_DIRS=Sources/SwiftProtobuf Sources/SwiftProtobufPluginLibrary Sources/pro
 	regenerate-library-protos \
 	regenerate-plugin-protos \
 	regenerate-test-protos \
+	runtime-benchmarks \
 	size-benchmarks \
 	test \
 	test-all \
@@ -375,6 +376,15 @@ compile-tests-weakimports:
 size-benchmarks:
 	SWIFT="${SWIFT}" SWIFTC="${SWIFT}c" ./Benchmarks/BinarySize/run_benchmarks.sh \
 		$(if ${SIZE_BENCHMARKS_BASELINE},--baseline "${SIZE_BENCHMARKS_BASELINE}")
+
+# Run the runtime instruction-count and allocation benchmarks in
+# Benchmarks/Runtime. Set RUNTIME_BENCHMARKS_BASELINES to one or more
+# space-separated git refs (for example,
+# `make runtime-benchmarks RUNTIME_BENCHMARKS_BASELINES="origin/main HEAD^1"`)
+# to measure those revisions and compare the results.
+runtime-benchmarks:
+	SWIFT="${SWIFT}" ./Benchmarks/Runtime/run_benchmarks.sh \
+		$(foreach ref,${RUNTIME_BENCHMARKS_BASELINES},--baseline "${ref}")
 
 # Ensure all the the different traits compile correct.
 # NOTE: Not currently part of the regular "check" target.

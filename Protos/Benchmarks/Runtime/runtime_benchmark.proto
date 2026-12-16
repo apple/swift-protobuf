@@ -1,0 +1,229 @@
+// Messages used by the runtime instruction-count benchmarks in Benchmarks/Runtime.
+//
+// Keep this schema stable: changing field definitions or numbers alters
+// benchmark measurements across revisions.
+//
+// This uses Edition 2023 so that explicit presence, implicit presence, packed
+// and expanded repeated fields, delimited encoding, legacy required fields,
+// and extensions are all covered cleanly in one schema compatible with both
+// `main` and `table-driven-branch`.
+
+edition = "2023";
+
+package runtime_benchmark;
+
+// Flat scalar-only message (<= 256 bytes serialized) isolating trivial storage
+// fast paths and small stack-buffer encoding.
+message TrivialMessage {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_FIRST = 1;
+    KIND_SECOND = 2;
+    KIND_THIRD = 3;
+  }
+
+  int32 id = 1;
+  int64 timestamp = 2;
+  bool enabled = 3;
+  double score = 4;
+  fixed64 tag = 5;
+  Kind kind = 6;
+}
+
+// Balanced message mirroring Benchmarks/BinarySize's SmallMessage, with an
+// additional scalar oneof alternative for trivial/non-trivial oneof switching.
+message SmallMessage {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_FIRST = 1;
+    KIND_SECOND = 2;
+    KIND_THIRD = 3;
+  }
+
+  message Nested {
+    int32 id = 1;
+    string label = 2;
+  }
+
+  int32 id = 1;
+  int64 timestamp = 2;
+  bool enabled = 3;
+  double score = 4;
+  string name = 5;
+  bytes payload = 6;
+  Kind kind = 7;
+  Nested nested = 8;
+  repeated int32 values = 9;
+  map<string, int32> counts = 10;
+  string note = 11;
+
+  oneof choice {
+    string text_choice = 12;
+    Nested nested_choice = 13;
+    int32 int_choice = 14;
+  }
+
+  extensions 100 to 199;
+}
+
+// 50 consecutive fields (1..50) mixing trivial scalars and non-trivial fields.
+message LargeDenseMessage {
+  int32 f1 = 1;
+  int32 f2 = 2;
+  int32 f3 = 3;
+  int32 f4 = 4;
+  int32 f5 = 5;
+  int32 f6 = 6;
+  int32 f7 = 7;
+  int32 f8 = 8;
+  int32 f9 = 9;
+  int32 f10 = 10;
+  int64 f11 = 11;
+  int64 f12 = 12;
+  int64 f13 = 13;
+  int64 f14 = 14;
+  int64 f15 = 15;
+  int64 f16 = 16;
+  int64 f17 = 17;
+  int64 f18 = 18;
+  bool f19 = 19;
+  bool f20 = 20;
+  bool f21 = 21;
+  bool f22 = 22;
+  bool f23 = 23;
+  bool f24 = 24;
+  double f25 = 25;
+  double f26 = 26;
+  double f27 = 27;
+  double f28 = 28;
+  double f29 = 29;
+  double f30 = 30;
+  fixed64 f31 = 31;
+  fixed64 f32 = 32;
+  fixed64 f33 = 33;
+  fixed64 f34 = 34;
+  SmallMessage.Kind f35 = 35;
+  SmallMessage.Kind f36 = 36;
+  string f37 = 37;
+  string f38 = 38;
+  string f39 = 39;
+  string f40 = 40;
+  string f41 = 41;
+  string f42 = 42;
+  bytes f43 = 43;
+  bytes f44 = 44;
+  bytes f45 = 45;
+  SmallMessage.Nested f46 = 46;
+  SmallMessage.Nested f47 = 47;
+  SmallMessage.Nested f48 = 48;
+  repeated int32 f49 = 49;
+  map<string, int32> f50 = 50;
+}
+
+// 50 gapped fields spanning 1..50000 to exercise sparse field-number lookup.
+message LargeSparseMessage {
+  int32 f1 = 1;
+  int32 f2 = 17;
+  int32 f3 = 42;
+  int32 f4 = 100;
+  int32 f5 = 157;
+  int32 f6 = 256;
+  int32 f7 = 389;
+  int32 f8 = 500;
+  int32 f9 = 677;
+  int32 f10 = 821;
+  int64 f11 = 1024;
+  int64 f12 = 1337;
+  int64 f13 = 1777;
+  int64 f14 = 2048;
+  int64 f15 = 2500;
+  int64 f16 = 3100;
+  int64 f17 = 3850;
+  int64 f18 = 4096;
+  bool f19 = 5000;
+  bool f20 = 6100;
+  bool f21 = 7200;
+  bool f22 = 8192;
+  bool f23 = 9500;
+  bool f24 = 10500;
+  double f25 = 11800;
+  double f26 = 13000;
+  double f27 = 14500;
+  double f28 = 16384;
+  double f29 = 18000;
+  double f30 = 20100;
+  fixed64 f31 = 21000;
+  fixed64 f32 = 22800;
+  fixed64 f33 = 24500;
+  fixed64 f34 = 26000;
+  SmallMessage.Kind f35 = 28100;
+  SmallMessage.Kind f36 = 30000;
+  string f37 = 31500;
+  string f38 = 32768;
+  string f39 = 34500;
+  string f40 = 36000;
+  string f41 = 38200;
+  string f42 = 40000;
+  bytes f43 = 41500;
+  bytes f44 = 43200;
+  bytes f45 = 44800;
+  SmallMessage.Nested f46 = 46000;
+  SmallMessage.Nested f47 = 47500;
+  SmallMessage.Nested f48 = 48500;
+  repeated int32 f49 = 49200;
+  map<string, int32> f50 = 50000;
+}
+
+// Recursive message supporting both branching trees (`children`) and deep
+// linear chains (`next`).
+message TreeMessage {
+  int32 id = 1;
+  string label = 2;
+  int64 value = 3;
+  repeated TreeMessage children = 4;
+  TreeMessage next = 5;
+}
+
+// Packed vs. expanded repeated fields, nested repeated items, maps, and an
+// implicit-presence scalar.
+message RepeatedAndMapMessage {
+  repeated int32 packed_varints = 1;
+  repeated SmallMessage.Kind packed_enums = 2;
+  repeated fixed64 packed_fixed64_values = 3;
+  repeated int32 expanded_varints = 4 [features.repeated_field_encoding = EXPANDED];
+  repeated string strings = 5;
+  repeated SmallMessage.Nested nested_items = 6;
+  map<string, int32> string_to_int = 7;
+  map<int64, SmallMessage.Nested> int_to_nested = 8;
+  int32 implicit_count = 9 [features.field_presence = IMPLICIT];
+}
+
+// Legacy required fields and delimited (group-encoded) submessage.
+message RequiredAndDelimitedMessage {
+  message DelimitedGroup {
+    int32 group_id = 1 [features.field_presence = LEGACY_REQUIRED];
+    string group_label = 2;
+    int64 group_value = 3;
+  }
+
+  int32 required_id = 1 [features.field_presence = LEGACY_REQUIRED];
+  string required_name = 2 [features.field_presence = LEGACY_REQUIRED];
+  DelimitedGroup group = 3 [features.message_encoding = DELIMITED];
+  repeated RequiredAndDelimitedMessage children = 4;
+}
+
+// Superset of SmallMessage's core tags plus high-numbered fields used to build
+// deterministic binary payloads containing unknown fields for SmallMessage.
+message UnknownFieldsCarrier {
+  int32 id = 1;
+  string name = 5;
+  int32 unknown_varint_1 = 500;
+  int64 unknown_varint_2 = 501;
+  fixed64 unknown_fixed64 = 502;
+  fixed32 unknown_fixed32 = 503;
+  string unknown_string_1 = 504;
+  string unknown_string_2 = 505;
+  bytes unknown_bytes = 506;
+  SmallMessage.Nested unknown_nested = 507;
+  repeated int32 unknown_packed = 508;
+}
