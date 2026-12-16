@@ -209,8 +209,8 @@ public enum AccessorsWorkloads {
                     message.enabled = (v & 1) == 0
                     message.score = Double(v)
                     message.kind = (v & 1) == 0 ? .first : .second
+                    benchmarkTouch(&message)
                 }
-                benchmarkSink(message)
             }
         },
         BenchmarkDefinition(
@@ -236,8 +236,8 @@ public enum AccessorsWorkloads {
                     message.values = arrays[idx]
                     message.counts = maps[idx]
                     message.nested = nesteds[idx]
+                    benchmarkTouch(&message)
                 }
-                benchmarkSink(message)
             }
         },
         BenchmarkDefinition(
@@ -255,8 +255,8 @@ public enum AccessorsWorkloads {
                         message.values.removeAll(keepingCapacity: true)
                     }
                     message.values.append(Int32(truncatingIfNeeded: i))
+                    benchmarkTouch(&message)
                 }
-                benchmarkSink(message)
             }
         },
         BenchmarkDefinition(
@@ -272,8 +272,8 @@ public enum AccessorsWorkloads {
                 for i in 0..<iterations {
                     let key = keys[i & 15]
                     message.counts[key] = Int32(truncatingIfNeeded: i)
+                    benchmarkTouch(&message)
                 }
-                benchmarkSink(message)
             }
         },
         BenchmarkDefinition(
@@ -288,8 +288,8 @@ public enum AccessorsWorkloads {
                 for i in 0..<iterations {
                     message.nested.id = Int32(truncatingIfNeeded: i)
                     message.nested.label = labels[i & 1]
+                    benchmarkTouch(&message)
                 }
-                benchmarkSink(message)
             }
         },
         BenchmarkDefinition(
@@ -307,12 +307,14 @@ public enum AccessorsWorkloads {
                     if message.hasName { flags &+= 1 }
                     message.clearID()
                     message.clearName()
+                    benchmarkTouch(&message)
                     if message.hasID { flags &+= 1 }
                     if message.hasName { flags &+= 1 }
                     message.id = Int32(truncatingIfNeeded: i)
                     message.name = name
+                    benchmarkTouch(&message)
                 }
-                benchmarkSink((flags, message))
+                benchmarkSink(flags)
             }
         },
         BenchmarkDefinition(
@@ -334,9 +336,9 @@ public enum AccessorsWorkloads {
                     default:
                         message.nestedChoice = nested
                     }
+                    benchmarkTouch(&message)
                     benchmarkSink(message.choice)
                 }
-                benchmarkSink(message)
             }
         },
     ]

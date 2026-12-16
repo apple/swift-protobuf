@@ -442,10 +442,14 @@ def get_metric_pct(entry, metric_key, pct_key="p50"):
   return m.get(pct_key)
 
 
-def format_alloc_pair(head_entry, ref_entry):
-  """Formats `Allocs (PR / ref)` cell."""
+def format_alloc_pair(head_entry, ref_entry, primary_entry=None):
+  """Formats `Allocs` cell: `PR / ref`, or `base → PR / ref` when changed in dual-baseline mode."""
   h = get_allocs_p50(head_entry)
   r = get_allocs_p50(ref_entry)
+  if primary_entry is not None:
+    p = get_allocs_p50(primary_entry)
+    if p is not None and h is not None and h != p:
+      return f"{format_count(p)} → {format_count(h)} / {format_count(r)}"
   if h is None and r is None:
     return "n/a"
   return f"{format_count(h)} / {format_count(r)}"
@@ -526,12 +530,23 @@ def render_comparison(baselines, head, threshold_pct=1.0):
 
   effective_source = "unavailable" if use_cpu_fallback else source
 
+  alloc_desc = (
+      f"`PR / {ref_label}`, or `{primary_label} → PR / {ref_label}` when changed"
+      if dual
+      else f"`PR / {primary_label}`"
+  )
   lines = [
       f"## Runtime benchmarks ({head.get('platform', 'unknown')})",
       "",
       " | ".join(rev_parts),
-      f"Primary metric: **{primary_metric_name}** ({describe_instruction_source(effective_source)}; heap allocations shown as `PR / {ref_label}`)",
+      f"Primary metric: **{primary_metric_name}** ({describe_instruction_source(effective_source)}; heap allocations shown as {alloc_desc})",
   ]
+  if use_cpu_fallback:
+    lines.append(
+        "Note: Hardware instruction counters are unavailable on this runner, so CPU-time deltas "
+        "are excluded from notable regression flagging (only allocation changes and added/removed "
+        "benchmarks are flagged; full CPU timings remain in the collapsible table and workflow summary)."
+    )
 
   # Warn on toolchain or instruction-source mismatch across baselines.
   warnings = []
@@ -582,52 +597,73 @@ def render_comparison(baselines, head, threshold_pct=1.0):
     is_notable = (
         is_new_or_removed
         or alloc_changed
-        or (d_primary is not None and abs(d_primary) >= threshold_pct)
+        or (not use_cpu_fallback and d_primary is not None and abs(d_primary) >= threshold_pct)
     )
     if is_notable:
-      sort_mag = abs(d_primary) if d_primary is not None else float("inf")
-      alloc_mag = abs((h_alloc or 0) - (p_alloc or 0))
-      notable.append((sort_mag, alloc_mag, name, p_val, h_val, r_val, h_entry, r_entry))
+      if use_cpu_fallback:
+        sort_mag = float("inf") if is_new_or_removed else abs((h_alloc or 0) - (p_alloc or 0))
+        secondary_mag = abs(d_primary) if d_primary is not None else 0.0
+      else:
+        sort_mag = abs(d_primary) if d_primary is not None else float("inf")
+        secondary_mag = abs((h_alloc or 0) - (p_alloc or 0))
+      notable.append((sort_mag, secondary_mag, name, p_val, h_val, r_val, h_entry, p_entry, r_entry))
 
   notable.sort(key=lambda item: (-item[0], -item[1], item[2]))
 
   lines.append("")
   if not notable:
-    lines.append(
-        f"No benchmark changed by ≥ {threshold_pct:g}% (or changed allocations) vs. `{primary_label}`."
-    )
+    if use_cpu_fallback:
+      lines.append(
+          f"No allocation changes (or added/removed benchmarks) vs. `{primary_label}` "
+          "(hardware instructions unavailable; CPU-time deltas are not flagged)."
+      )
+    else:
+      lines.append(
+          f"No benchmark changed by ≥ {threshold_pct:g}% (or changed allocations) vs. `{primary_label}`."
+      )
   else:
-    lines.append(
-        f"### Notable changes vs. `{primary_label}` (|Δ| ≥ {threshold_pct:g}% or allocation change)"
-    )
+    if use_cpu_fallback:
+      lines.append(
+          f"### Notable changes vs. `{primary_label}` (allocation changes or added/removed benchmarks)"
+      )
+    else:
+      lines.append(
+          f"### Notable changes vs. `{primary_label}` (|Δ| ≥ {threshold_pct:g}% or allocation change)"
+      )
     lines.append("")
     if dual:
       lines.append(
           f"| Benchmark | {primary_label} | PR | vs. {primary_label} | vs. {ref_label} | Allocs (PR / {ref_label}) |"
       )
       lines.append("| :-- | --: | --: | --: | --: | --: |")
-      for _, _, name, p_val, h_val, r_val, h_entry, r_entry in notable:
+      for _, _, name, p_val, h_val, r_val, h_entry, p_entry, r_entry in notable:
         p_str = "(new)" if name not in primary_benches else format_count(p_val)
         h_str = "(removed)" if name not in head_benches else format_count(h_val)
-        vs_p = format_pct(p_val, h_val, bold=True)
+        vs_p = format_pct(p_val, h_val, bold=not use_cpu_fallback)
         vs_r = format_pct(r_val, h_val, bold=False)
-        allocs = format_alloc_pair(h_entry, r_entry)
+        allocs = format_alloc_pair(h_entry, r_entry, primary_entry=p_entry)
         lines.append(f"| `{name}` | {p_str} | {h_str} | {vs_p} | {vs_r} | {allocs} |")
     else:
       lines.append(f"| Benchmark | {primary_label} | PR | vs. {primary_label} | Allocs (PR / {primary_label}) |")
       lines.append("| :-- | --: | --: | --: | --: |")
-      for _, _, name, p_val, h_val, _, h_entry, r_entry in notable:
+      for _, _, name, p_val, h_val, _, h_entry, p_entry, _ in notable:
         p_str = "(new)" if name not in primary_benches else format_count(p_val)
         h_str = "(removed)" if name not in head_benches else format_count(h_val)
-        vs_p = format_pct(p_val, h_val, bold=True)
-        allocs = format_alloc_pair(h_entry, r_entry)
+        vs_p = format_pct(p_val, h_val, bold=not use_cpu_fallback)
+        allocs = format_alloc_pair(h_entry, p_entry)
         lines.append(f"| `{name}` | {p_str} | {h_str} | {vs_p} | {allocs} |")
     lines.append("")
     noun = "benchmark" if len(ordered_names) == 1 else "benchmarks"
-    lines.append(
-        f"{len(notable)} of {len(ordered_names)} {noun} changed by ≥ {threshold_pct:g}% "
-        f"or allocations vs. `{primary_label}`."
-    )
+    if use_cpu_fallback:
+      lines.append(
+          f"{len(notable)} of {len(ordered_names)} {noun} changed allocations or membership "
+          f"vs. `{primary_label}` (hardware instructions unavailable; CPU-time deltas are not flagged)."
+      )
+    else:
+      lines.append(
+          f"{len(notable)} of {len(ordered_names)} {noun} changed by ≥ {threshold_pct:g}% "
+          f"or allocations vs. `{primary_label}`."
+      )
 
   # Per-category geometric mean summary
   by_cat = collections.defaultdict(list)
@@ -636,9 +672,14 @@ def render_comparison(baselines, head, threshold_pct=1.0):
     by_cat[cat].append(name)
 
   cat_list = [c for c in CATEGORY_ORDER if c in by_cat] + [c for c in by_cat if c not in CATEGORY_ORDER]
+  summary_heading = (
+      "### Summary by category (geometric mean, CPU time — informational)"
+      if use_cpu_fallback
+      else "### Summary by category (geometric mean)"
+  )
   lines.append("")
   if dual:
-    lines.append(f"### Summary by category (geometric mean)")
+    lines.append(summary_heading)
     lines.append("")
     lines.append(f"| Category | Benchmarks | PR vs. {primary_label} | PR vs. {ref_label} |")
     lines.append("| :-- | --: | --: | --: |")
@@ -664,7 +705,7 @@ def render_comparison(baselines, head, threshold_pct=1.0):
       r_pct = format_pct(1.0, r_gm) if r_gm is not None else "n/a"
       lines.append(f"| {cat} | {len(names)} | {p_pct} | {r_pct} |")
   else:
-    lines.append("### Summary by category (geometric mean)")
+    lines.append(summary_heading)
     lines.append("")
     lines.append(f"| Category | Benchmarks | PR vs. {primary_label} |")
     lines.append("| :-- | --: | --: |")
@@ -699,7 +740,8 @@ def render_comparison(baselines, head, threshold_pct=1.0):
       r_val = get_primary_value(r_entry, use_cpu_time=use_cpu_fallback)
       lines.append(
           f"| `{name}` | {format_count(p_val)} | {format_count(h_val)} | "
-          f"{format_pct(p_val, h_val)} | {format_pct(r_val, h_val)} | {format_alloc_pair(h_entry, r_entry)} |"
+          f"{format_pct(p_val, h_val)} | {format_pct(r_val, h_val)} | "
+          f"{format_alloc_pair(h_entry, r_entry, primary_entry=p_entry)} |"
       )
   else:
     lines.append(f"| Benchmark | {primary_label} | PR | vs. {primary_label} | Allocs (PR / {primary_label}) |")
