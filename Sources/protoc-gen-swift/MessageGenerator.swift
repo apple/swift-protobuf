@@ -8,9 +8,8 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// This provides the overall support for building Swift structs to represent
-/// a proto message.  In particular, this handles the copy-on-write deferred
-/// for messages that require it.
+/// This provides the overall support for building Swift structs to represent a proto message. In particular, this
+/// handles the copy-on-write deferred for messages that require it.
 ///
 // -----------------------------------------------------------------------------
 
@@ -181,7 +180,9 @@ class MessageGenerator {
 
             // Nested enums
             for e in enums {
-                e.generateTypeDeclaration(to: &p)
+                p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                    e.generateTypeDeclaration(to: &sp)
+                }
             }
 
             // Nested messages
@@ -291,7 +292,9 @@ class MessageGenerator {
 
         // Nested enums and messages
         for e in enums {
-            e.generateRuntimeSupport(printer: &p)
+            p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                e.generateRuntimeSupport(printer: &sp)
+            }
         }
         for m in messages {
             m.generateRuntimeSupport(printer: &p, file: file, parent: self)
@@ -350,7 +353,9 @@ class MessageGenerator {
             for field in submessageOrEnumFields {
                 if case .map(let schemaName, _) = field.kind, let entryGenerator = mapEntries[schemaName] {
                     p.print()
-                    entryGenerator.generateSchema(into: &p, isTopLevel: true, namePrefix: mapPrefix)
+                    p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                        entryGenerator.generateSchema(into: &sp, isTopLevel: true, namePrefix: mapPrefix)
+                    }
                 }
             }
         }
@@ -419,7 +424,9 @@ class MessageGenerator {
 
         // Nested enums and messages
         for e in enums {
-            e.generateSchemaFileContent(printer: &p)
+            p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                e.generateSchemaFileContent(printer: &sp)
+            }
         }
         for m in messages {
             m.generateSchemaFileContent(
@@ -472,7 +479,9 @@ class MessageGenerator {
             // Generate map entry schemas, if any.
             for field in submessageOrEnumFields {
                 if case .map(let schemaName, _) = field.kind, let entryGenerator = mapEntries[schemaName] {
-                    entryGenerator.generateSchema(into: &p)
+                    p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                        entryGenerator.generateSchema(into: &sp)
+                    }
                 }
             }
         }

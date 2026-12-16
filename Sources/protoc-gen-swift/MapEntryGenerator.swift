@@ -8,8 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Generates the metadata needed for messages to encode and decode
-/// map entries.
+/// Generates the metadata needed for messages to encode and decode map entries.
 ///
 // -----------------------------------------------------------------------------
 
@@ -25,15 +24,15 @@ class MapEntryGenerator {
     private let swiftValueType: String
     private let entrySchemaCalculator: MessageSchemaCalculator
 
-    /// The name of the static variable of type `MessageSchema` that will be generated into the
-    /// containing message for the map entry.
+    /// The name of the static variable of type `MessageSchema` that will be generated into the containing message for
+    /// the map entry.
     let entrySchemaName: String
 
     private let keyParticipantType: String
     private let valueParticipantType: String
 
-    /// Computes the name of the static variable of type `MessageSchema` that will be generated into the
-    /// containing message for the map entry with the given descriptor.
+    /// Computes the name of the static variable of type `MessageSchema` that will be generated into the containing
+    /// message for the map entry with the given descriptor.
     static func schemaName(for descriptor: Descriptor) -> String {
         "_protobuf_mapEntrySchema_\(descriptor.name)"
     }
@@ -84,10 +83,10 @@ class MapEntryGenerator {
         }
     }
 
-    func generateSchema(into printer: inout CodePrinter, isTopLevel: Bool = false, namePrefix: String = "") {
+    func generateSchema(into p: inout SourcePrinter, isTopLevel: Bool = false, namePrefix: String = "") {
         let declKeyword = isTopLevel ? "private let" : "private static let"
         let fullSchemaName = "\(namePrefix)\(entrySchemaName)"
-        printer.print(
+        p.emit(
             #"\#(declKeyword) \#(fullSchemaName)_string: Swift.StaticString = "\#(entrySchemaCalculator.schemaLiteral)""#
         )
         let keyDescriptor = descriptor.mapKeyAndValue!.key
@@ -117,9 +116,9 @@ class MapEntryGenerator {
                         forProtoFullName: protoFullName,
                         suffix: "_getMessageSchema"
                     )
-                    printer.print(
-                        "\(declKeyword) \(fullSchemaName) = \(namer.swiftProtobufModulePrefix)MessageSchema.forLazyMapEntry(schema: \(fullSchemaName)_string, keyKind: \(keyKind), mapWitnessNamed: \"\(witnessSymbol)\", messageSchemaNamed: \"\(schemaSymbol)\")"
-                    )
+                    p.emit { v in
+                        "\(declKeyword) \(fullSchemaName) = \(v.pb)MessageSchema.forLazyMapEntry(schema: \(fullSchemaName)_string, keyKind: \(keyKind), mapWitnessNamed: \"\(witnessSymbol)\", messageSchemaNamed: \"\(schemaSymbol)\")"
+                    }
                     return
 
                 case .enum:
@@ -132,9 +131,9 @@ class MapEntryGenerator {
                         forProtoFullName: protoFullName,
                         suffix: "_getEnumSchema"
                     )
-                    printer.print(
-                        "\(declKeyword) \(fullSchemaName) = \(namer.swiftProtobufModulePrefix)MessageSchema.forLazyMapEntry(schema: \(fullSchemaName)_string, keyKind: \(keyKind), mapWitnessNamed: \"\(witnessSymbol)\", enumSchemaNamed: \"\(schemaSymbol)\")"
-                    )
+                    p.emit { v in
+                        "\(declKeyword) \(fullSchemaName) = \(v.pb)MessageSchema.forLazyMapEntry(schema: \(fullSchemaName)_string, keyKind: \(keyKind), mapWitnessNamed: \"\(witnessSymbol)\", enumSchemaNamed: \"\(schemaSymbol)\")"
+                    }
                     return
 
                 default:
@@ -143,15 +142,13 @@ class MapEntryGenerator {
             }
         }
 
-        let modulePrefix = namer.swiftProtobufModulePrefix
-        printer.print(
-            "\(declKeyword) \(fullSchemaName) = \(modulePrefix)MessageSchema(schema: \(fullSchemaName)_string, forMapEntryWithKeyType: \(modulePrefix)\(keyParticipantType).self, valueType: \(modulePrefix)\(valueParticipantType).self)"
-        )
+        p.emit { v in
+            "\(declKeyword) \(fullSchemaName) = \(v.pb)MessageSchema(schema: \(fullSchemaName)_string, forMapEntryWithKeyType: \(v.pb)\(keyParticipantType).self, valueType: \(v.pb)\(valueParticipantType).self)"
+        }
     }
 }
 
-/// Returns the name of the participant/proxy type that generalizes memory access to the key or
-/// value of a map entry.
+/// Returns the name of the participant/proxy type that generalizes memory access to the key or value of a map entry.
 private func participantTypeName(for field: FieldDescriptor, namer: SwiftProtobufNamer) -> String {
     switch field.type {
     case .bool:

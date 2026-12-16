@@ -8,10 +8,9 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// This provides the logic for each file that is stored in the plugin request.
-/// In particular, generateOutputFile() actually builds a Swift source file
-/// to represent a single .proto input.  Note that requests typically contain
-/// a number of proto files that are not to be generated.
+/// This provides the logic for each file that is stored in the plugin request. In particular, generateOutputFile()
+/// actually builds a Swift source file to represent a single .proto input. Note that requests typically contain a
+/// number of proto files that are not to be generated.
 ///
 // -----------------------------------------------------------------------------
 import Foundation
@@ -105,8 +104,7 @@ package class FileGenerator {
         }
     }
 
-    /// Generate, if `errorString` gets filled in, then report error instead of using
-    /// what written into `printer`.
+    /// Generate, if `errorString` gets filled in, then report error instead of using what written into `printer`.
     package func generateOutputFile(printer p: inout CodePrinter, errorString: inout String?) {
         do {
             try generateOutputFileContents(printer: &p, errorString: &errorString)
@@ -212,7 +210,9 @@ package class FileGenerator {
         }
 
         for e in enums {
-            e.generateTypeDeclaration(to: &p)
+            p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                e.generateTypeDeclaration(to: &sp)
+            }
         }
 
         for m in messages {
@@ -252,7 +252,9 @@ package class FileGenerator {
                 "// MARK: - Code below here is support for the SwiftProtobuf runtime."
             )
             for e in enums {
-                e.generateRuntimeSupport(printer: &p)
+                p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                    e.generateRuntimeSupport(printer: &sp)
+                }
             }
             for m in messages {
                 m.generateRuntimeSupport(printer: &p, file: self, parent: nil)
@@ -325,7 +327,9 @@ package class FileGenerator {
         // Generate schema strings, reflection data strings, `EnumSchema`/`MessageSchema`
         // instances, and dynamic lookup / `live_support` thunks for all enums and messages.
         for e in enums {
-            e.generateSchemaFileContent(printer: &p)
+            p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                e.generateSchemaFileContent(printer: &sp)
+            }
         }
         for m in messages {
             m.generateSchemaFileContent(
