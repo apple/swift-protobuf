@@ -898,6 +898,10 @@ internal struct TextFormatScanner {
                     p = start
                     return nil
                 }
+                guard let d = d else {
+                    p = start
+                    return nil
+                }
                 skipWhitespace()
                 return d
             default:
@@ -908,13 +912,18 @@ internal struct TextFormatScanner {
             p = start
             return nil
         }
-        let d = doubleParser.utf8ToDouble(
-            bytes: UnsafeRawBufferPointer(
-                start: start,
-                count: p - start
-            ),
-            finiteOnly: false
-        )
+        guard
+            let d = doubleParser.utf8ToDouble(
+                bytes: UnsafeRawBufferPointer(
+                    start: start,
+                    count: p - start
+                ),
+                finiteOnly: false
+            )
+        else {
+            p = start
+            return nil
+        }
         skipWhitespace()
         return d
     }
