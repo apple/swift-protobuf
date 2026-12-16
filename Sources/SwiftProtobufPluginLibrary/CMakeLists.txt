@@ -18,6 +18,10 @@ add_library(SwiftProtobufPluginLibrary
   ProvidesDeprecationComment.swift
   ProvidesLocationPath.swift
   ProvidesSourceCodeLocation.swift
+  SourceAnnotation.swift
+  SourceEnvironment.swift
+  SourcePrinter.swift
+  SourceTemplate.swift
   StandardErrorOutputStream.swift
   StringUtils.swift
   swift_protobuf_module_mappings.pb.swift
