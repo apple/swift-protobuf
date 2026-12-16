@@ -22,6 +22,15 @@ public func benchmarkSink<T>(_ value: T) {
     }
 }
 
+/// Non-inlinable opaque barrier on an `inout` value preventing dead-store elimination and store-to-load forwarding
+/// across loop iterations without copying or altering reference counts.
+@inline(__always)
+public func benchmarkTouch<T>(_ value: inout T) {
+    withUnsafeMutablePointer(to: &value) { ptr in
+        swift_protobuf_benchmark_touch(ptr)
+    }
+}
+
 /// A single runtime benchmark scenario shared between `ordo-one/package-benchmark` targets and `CallgrindDriver`.
 public struct BenchmarkDefinition: Sendable {
     public let category: String
