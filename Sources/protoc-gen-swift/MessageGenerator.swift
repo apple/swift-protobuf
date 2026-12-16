@@ -21,7 +21,7 @@ class MessageGenerator {
     private let descriptor: Descriptor
     private let generatorOptions: GeneratorOptions
     private let namer: SwiftProtobufNamer
-    private let visibility: String
+    private let isImplicitWeakMessage: Bool
     private let swiftFullName: String
     private let swiftRelativeName: String
     private let fields: [any FieldGenerator]
@@ -42,12 +42,7 @@ class MessageGenerator {
         self.descriptor = descriptor
         self.generatorOptions = generatorOptions
         self.namer = namer
-
-        if descriptor.fullName == "swift_protobuf.ImplicitWeakMessage" {
-            visibility = ""
-        } else {
-            visibility = generatorOptions.visibilitySourceSnippet
-        }
+        self.isImplicitWeakMessage = (descriptor.fullName == "swift_protobuf.ImplicitWeakMessage")
         swiftRelativeName = namer.relativeName(message: descriptor)
         swiftFullName = namer.fullName(message: descriptor)
 
@@ -121,8 +116,21 @@ class MessageGenerator {
         ).stringLiteral()
     }
 
+    /// Runs `body` with `SourceEnvironment.visibility` overridden to internal (`""`) for
+    /// `swift_protobuf.ImplicitWeakMessage`, preserving the ambient visibility for all other messages.
+    private func withEffectiveVisibility(
+        in printer: inout SourcePrinter,
+        _ body: (inout SourcePrinter) -> Void
+    ) {
+        if isImplicitWeakMessage {
+            printer.withEnvironment({ $0.visibility = "" }, body: body)
+        } else {
+            body(&printer)
+        }
+    }
+
     func generateMainStruct(
-        printer p: inout CodePrinter,
+        printer p: inout SourcePrinter,
         parent: MessageGenerator?,
         errorString: inout String?
     ) {
@@ -157,73 +165,61 @@ class MessageGenerator {
         // copy-on-write behavior.
         conformances.append("@unchecked Swift.Sendable")
 
-        p.print(
-            "",
-            "\(descriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions))\(visibility)nonisolated struct \(swiftRelativeName): \(conformances.joined(separator: ", ")) {"
-        )
-        p.withIndentation { p in
-            p.print(
-                """
-                // \(namer.swiftProtobufModuleName).Message conformance is added in an extension below. See the
-                // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-                // methods supported on all messages.
-                """
-            )
+        let comments = descriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
 
+        // Capture nested declarations under the ambient (non-overridden) environment so nested
+        // types determine their own visibility independently.
+        let bodyMembers = p.capture { p in
             for f in fields {
-                p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
-                    f.generateInterface(printer: &sp)
-                }
+                f.generateInterface(printer: &p)
             }
 
             for o in oneofs {
-                p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
-                    o.generateMainEnum(printer: &sp)
-                }
+                o.generateMainEnum(printer: &p)
             }
 
             // Nested enums
             for e in enums {
-                p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
-                    e.generateTypeDeclaration(to: &sp)
-                }
+                e.generateTypeDeclaration(to: &p)
             }
 
             // Nested messages
             for m in messages {
                 m.generateMainStruct(printer: &p, parent: self, errorString: &errorString)
             }
-
-            // Generate the default initializer. If we don't, Swift seems to sometimes
-            // generate it along with others that can take public proprerties. When it
-            // generates the others doesn't seem to be documented.
-            p.print(
-                "",
-                "\(visibility)init() { self._storage = \(namer.swiftProtobufModulePrefix)MessageStorage(schema: Self.messageSchema) }"
-            )
-            if descriptor.fullName == "swift_protobuf.ImplicitWeakMessage" {
-                p.print(
-                    "\(visibility)init(schema: \(namer.swiftProtobufModulePrefix)MessageSchema) { self._storage = \(namer.swiftProtobufModulePrefix)MessageStorage(schema: schema) }"
-                )
-            }
-
-            p.print(
-                "",
-                "private var _storage: \(namer.swiftProtobufModulePrefix)MessageStorage",
-                "private mutating func _uniqueStorage() -> \(namer.swiftProtobufModulePrefix)MessageStorage {"
-            )
-            p.withIndentation { p in
-                p.print(
-                    "if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }",
-                    "return _storage"
-                )
-            }
-            p.print("}")
-            p.print(
-                "\(visibility)mutating func _protobuf_ensureUniqueStorage(accessToken: \(namer.swiftProtobufModulePrefix)MessageStorageToken) { _ = _uniqueStorage() }"
-            )
         }
-        p.print("}")
+
+        withEffectiveVisibility(in: &p) { p in
+            let implicitWeakInit = p.capture { p in
+                guard isImplicitWeakMessage else { return }
+                p.emit { v in
+                    "\(v.visibility) init(schema: \(v.pb)MessageSchema) { self._storage = \(v.pb)MessageStorage(schema: schema) }"
+                }
+            }
+
+            p.emit { v in
+                """
+
+                \(comments)
+                \(v.visibility) nonisolated struct \(swiftRelativeName): \(conformances, style: .commaSeparated) {
+                  // \(v.pbModule).Message conformance is added in an extension below. See the
+                  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+                  // methods supported on all messages.
+                  \(bodyMembers)
+
+                  \(v.visibility) init() { self._storage = \(v.pb)MessageStorage(schema: Self.messageSchema) }
+                  \(implicitWeakInit)
+
+                  private var _storage: \(v.pb)MessageStorage
+                  private mutating func _uniqueStorage() -> \(v.pb)MessageStorage {
+                    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
+                    return _storage
+                  }
+                  \(v.visibility) mutating func _protobuf_ensureUniqueStorage(accessToken: \(v.pb)MessageStorageToken) { _ = _uniqueStorage() }
+                }
+                """
+            }
+        }
     }
 
     func collectDefinedProtoFullNames(into set: inout Set<String>) {
@@ -236,69 +232,66 @@ class MessageGenerator {
         }
     }
 
-    func generateRuntimeSupport(printer p: inout CodePrinter, file: FileGenerator, parent: MessageGenerator?) {
-        if generatorOptions.experimentalWeakImports {
-            let getterSymbol = namer.dynamicSymbolName(
-                forProtoFullName: descriptor.fullName,
-                suffix: "_getMessageSchema"
-            )
-            let witnessSymbol = namer.dynamicSymbolName(
-                forProtoFullName: descriptor.fullName,
-                suffix: "_getMessageWitness"
-            )
-            let mapWitnessSymbol = namer.dynamicSymbolName(
-                forProtoFullName: descriptor.fullName,
-                suffix: "_getMapWitness"
-            )
-            let spiSnippet =
-                !visibility.isEmpty && generatorOptions.visibility == .public ? "@_spi(ForGeneratedCodeOnly)\n" : ""
+    func generateRuntimeSupport(printer p: inout SourcePrinter, file: FileGenerator, parent: MessageGenerator?) {
+        withEffectiveVisibility(in: &p) { p in
+            if generatorOptions.experimentalWeakImports {
+                let getterSymbol = namer.dynamicSymbolName(
+                    forProtoFullName: descriptor.fullName,
+                    suffix: "_getMessageSchema"
+                )
+                let witnessSymbol = namer.dynamicSymbolName(
+                    forProtoFullName: descriptor.fullName,
+                    suffix: "_getMessageWitness"
+                )
+                let mapWitnessSymbol = namer.dynamicSymbolName(
+                    forProtoFullName: descriptor.fullName,
+                    suffix: "_getMapWitness"
+                )
+                let spiAttribute: String? =
+                    p.environment.visibility == "public" ? "@_spi(ForGeneratedCodeOnly)" : nil
 
-            p.print(
-                "",
-                "nonisolated extension \(swiftFullName): \(namer.swiftProtobufModulePrefix)GeneratedMessage {"
-            )
-            p.withIndentation { p in
-                p.print(
-                    "\(visibility)static let messageSchema = \(namer.swiftProtobufModulePrefix)MessageSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))",
-                    "",
-                    "\(visibility)func _protobuf_messageStorage(accessToken: \(namer.swiftProtobufModulePrefix)MessageStorageToken) -> Swift.AnyObject { _storage }",
-                    ""
-                )
+                p.emit { v in
+                    """
+
+                    nonisolated extension \(swiftFullName): \(v.pb)GeneratedMessage {
+                      \(v.visibility) static let messageSchema = \(v.pb)MessageSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))
+
+                      \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }
+
+                    }
+
+                    \(spiAttribute)
+                    @_silgen_name("\(witnessSymbol)")
+                    @Sendable \(v.visibility) func __\(witnessSymbol)(_ out: UnsafeMutableRawPointer) {
+                        out.assumingMemoryBound(to: (\(v.pb)MessageSchema.InvokeWitnessFunction?).self).pointee = \(v.pb)MessageWitnesses<\(swiftFullName)>.perform
+                    }
+
+                    \(spiAttribute)
+                    @_silgen_name("\(mapWitnessSymbol)")
+                    @Sendable \(v.visibility) func __\(mapWitnessSymbol)(_ keyKindRaw: UInt8, _ out: UnsafeMutableRawPointer) {
+                        out.assumingMemoryBound(to: (\(v.pb)MessageSchema.InvokeWitnessFunction?).self).pointee = \(swiftFullName)._protobuf_mapWitness(for: \(v.pb)ProtobufMapKeyKind(rawValue: keyKindRaw)!)
+                    }
+                    """
+                }
+            } else {
+                let schema = p.capture { generateMessageSchema(printer: &$0) }
+                p.emit { v in
+                    """
+
+                    nonisolated extension \(swiftFullName): \(v.pb)GeneratedMessage {
+                      \(schema)
+
+                      \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }
+
+                    }
+                    """
+                }
             }
-            p.print(
-                "}",
-                "",
-                "\(spiSnippet)@_silgen_name(\"\(witnessSymbol)\")",
-                "@Sendable \(visibility)func __\(witnessSymbol)(_ out: UnsafeMutableRawPointer) {",
-                "    out.assumingMemoryBound(to: (\(namer.swiftProtobufModulePrefix)MessageSchema.InvokeWitnessFunction?).self).pointee = \(namer.swiftProtobufModulePrefix)MessageWitnesses<\(swiftFullName)>.perform",
-                "}",
-                "",
-                "\(spiSnippet)@_silgen_name(\"\(mapWitnessSymbol)\")",
-                "@Sendable \(visibility)func __\(mapWitnessSymbol)(_ keyKindRaw: UInt8, _ out: UnsafeMutableRawPointer) {",
-                "    out.assumingMemoryBound(to: (\(namer.swiftProtobufModulePrefix)MessageSchema.InvokeWitnessFunction?).self).pointee = \(swiftFullName)._protobuf_mapWitness(for: \(namer.swiftProtobufModulePrefix)ProtobufMapKeyKind(rawValue: keyKindRaw)!)",
-                "}"
-            )
-        } else {
-            p.print(
-                "",
-                "nonisolated extension \(swiftFullName): \(namer.swiftProtobufModulePrefix)GeneratedMessage {"
-            )
-            p.withIndentation { p in
-                generateMessageSchema(printer: &p)
-                p.print(
-                    "",
-                    "\(visibility)func _protobuf_messageStorage(accessToken: \(namer.swiftProtobufModulePrefix)MessageStorageToken) -> Swift.AnyObject { _storage }",
-                    ""
-                )
-            }
-            p.print("}")
         }
 
         // Nested enums and messages
         for e in enums {
-            p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
-                e.generateRuntimeSupport(printer: &sp)
-            }
+            e.generateRuntimeSupport(printer: &p)
         }
         for m in messages {
             m.generateRuntimeSupport(printer: &p, file: file, parent: self)
@@ -306,131 +299,135 @@ class MessageGenerator {
     }
 
     func generateSchemaFileContent(
-        printer p: inout CodePrinter,
+        printer p: inout SourcePrinter,
         extensionSet: ExtensionSetGenerator,
         definedProtoFullNames: Set<String>,
         externalReflectionSymbols: inout Set<String>
     ) {
-        let symbolPrefix = namer.dynamicSymbolName(forProtoFullName: descriptor.fullName, suffix: "")
-        let getterSymbol = "\(symbolPrefix)_getMessageSchema"
-        let witnessSymbol = "\(symbolPrefix)_getMessageWitness"
-        let reflectionSymbol = "\(symbolPrefix)_getReflection"
-        let liveSupportSymbol = "\(symbolPrefix)_liveSupport"
-        let submessageOrEnumFields = messageSchemaCalculator.submessageOrEnumFields
-        let resolverArg =
-            submessageOrEnumFields.isEmpty
-            ? ""
-            : ", submessageOrEnumResolver: __\(symbolPrefix)_resolveSubmessageOrEnum"
-        let spiSnippet =
-            !visibility.isEmpty && generatorOptions.visibility == .public ? "@_spi(ForGeneratedCodeOnly)\n" : ""
+        withEffectiveVisibility(in: &p) { p in
+            let symbolPrefix = namer.dynamicSymbolName(forProtoFullName: descriptor.fullName, suffix: "")
+            let getterSymbol = "\(symbolPrefix)_getMessageSchema"
+            let witnessSymbol = "\(symbolPrefix)_getMessageWitness"
+            let reflectionSymbol = "\(symbolPrefix)_getReflection"
+            let liveSupportSymbol = "\(symbolPrefix)_liveSupport"
+            let submessageOrEnumFields = messageSchemaCalculator.submessageOrEnumFields
+            let resolverArg =
+                submessageOrEnumFields.isEmpty
+                ? ""
+                : ", submessageOrEnumResolver: __\(symbolPrefix)_resolveSubmessageOrEnum"
+            let spiAttribute: String? =
+                p.environment.visibility == "public" ? "@_spi(ForGeneratedCodeOnly)" : nil
 
-        p.print(
-            "",
-            #"private let __\#(symbolPrefix)_schemaString: Swift.StaticString = "\#(messageSchemaCalculator.schemaLiteral)""#,
-            #"private let __\#(symbolPrefix)_reflectionData: Swift.StaticString = "\#(compressedReflectionData)""#,
-            "",
-            "#if canImport(Darwin)",
-            "private let __\(symbolPrefix)_schema = \(namer.swiftProtobufModulePrefix)MessageSchema(schema: __\(symbolPrefix)_schemaString, reflectionSymbol: \"\(reflectionSymbol)\", witnessSymbol: \"\(witnessSymbol)\"\(resolverArg), dynamicLookupThunk: __\(getterSymbol))",
-            "#else",
-            "private let __\(symbolPrefix)_schema = \(namer.swiftProtobufModulePrefix)MessageSchema(schema: __\(symbolPrefix)_schemaString, reflection: __\(symbolPrefix)_reflectionData, witnessSymbol: \"\(witnessSymbol)\"\(resolverArg), dynamicLookupThunk: __\(getterSymbol))",
-            "#endif"
-        )
-
-        if !submessageOrEnumFields.isEmpty {
-            let mapPrefix = "__\(symbolPrefix)_"
-            p.print(
-                "",
-                "private func __\(symbolPrefix)_resolveSubmessageOrEnum(for token: \(namer.swiftProtobufModulePrefix)SubmessageOrEnumToken) -> \(namer.swiftProtobufModulePrefix)SubmessageOrEnumSchema? {"
-            )
-            p.withIndentation { p in
-                p.print("switch token.index {")
-                for field in submessageOrEnumFields {
+            let resolverAndMaps = p.capture { p in
+                guard !submessageOrEnumFields.isEmpty else { return }
+                let mapPrefix = "__\(symbolPrefix)_"
+                let cases = p.captureList(submessageOrEnumFields, style: .lines) { p, field in
                     generateWeakSubmessageOrEnumResolverCase(for: field, mapNamePrefix: mapPrefix, printer: &p)
                 }
-                p.print(
-                    "default: preconditionFailure(\"invalid submessage/enum token; this is a generator bug\")",
-                    "}"
-                )
-            }
-            p.print("}")
+                let maps = p.capture { p in
+                    for field in submessageOrEnumFields {
+                        if case .map(let schemaName, _) = field.kind, let entryGenerator = mapEntries[schemaName] {
+                            p.emit()
+                            entryGenerator.generateSchema(into: &p, isTopLevel: true, namePrefix: mapPrefix)
+                        }
+                    }
+                }
+                p.emit { v in
+                    """
 
+                    private func __\(symbolPrefix)_resolveSubmessageOrEnum(for token: \(v.pb)SubmessageOrEnumToken) -> \(v.pb)SubmessageOrEnumSchema? {
+                      switch token.index {
+                      \(cases)
+                      default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
+                      }
+                    }
+                    \(maps)
+                    """
+                }
+            }
+
+            var referencedProtoFullNames = [String]()
+            var seenProtoFullNames: Set<String> = [descriptor.fullName]
+            func addReferencedProtoFullName(_ name: String) {
+                if seenProtoFullNames.insert(name).inserted {
+                    referencedProtoFullNames.append(name)
+                }
+            }
             for field in submessageOrEnumFields {
-                if case .map(let schemaName, _) = field.kind, let entryGenerator = mapEntries[schemaName] {
-                    p.print()
-                    p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
-                        entryGenerator.generateSchema(into: &sp, isTopLevel: true, namePrefix: mapPrefix)
+                switch field.kind {
+                case .enum(_, let protoFullName), .message(_, let protoFullName):
+                    addReferencedProtoFullName(protoFullName)
+                case .map(let schemaName, _):
+                    if let entryGenerator = mapEntries[schemaName],
+                        let valueProtoFullName = entryGenerator.referencedValueProtoFullName
+                    {
+                        addReferencedProtoFullName(valueProtoFullName)
                     }
                 }
             }
-        }
-
-        var referencedProtoFullNames = [String]()
-        var seenProtoFullNames: Set<String> = [descriptor.fullName]
-        func addReferencedProtoFullName(_ name: String) {
-            if seenProtoFullNames.insert(name).inserted {
-                referencedProtoFullNames.append(name)
+            for extProtoFullName in extensionSet.referencedSubmessageAndEnumProtoFullNames(
+                forContainingTypeProtoFullName: descriptor.fullName
+            ) {
+                addReferencedProtoFullName(extProtoFullName)
             }
-        }
-        for field in submessageOrEnumFields {
-            switch field.kind {
-            case .enum(_, let protoFullName), .message(_, let protoFullName):
-                addReferencedProtoFullName(protoFullName)
-            case .map(let schemaName, _):
-                if let entryGenerator = mapEntries[schemaName],
-                    let valueProtoFullName = entryGenerator.referencedValueProtoFullName
-                {
-                    addReferencedProtoFullName(valueProtoFullName)
+
+            let liveSupportRefs = p.captureList(referencedProtoFullNames.enumerated(), style: .lines) { p, entry in
+                let (idx, protoFullName) = entry
+                let targetSym = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getReflection")
+                if definedProtoFullNames.contains(protoFullName) {
+                    p.emit("p[\(idx + 2)] = __\(targetSym)")
+                } else {
+                    externalReflectionSymbols.insert(targetSym)
+                    p.emit("p[\(idx + 2)] = __extern_\(targetSym)")
                 }
             }
-        }
-        for extProtoFullName in extensionSet.referencedSubmessageAndEnumProtoFullNames(
-            forContainingTypeProtoFullName: descriptor.fullName
-        ) {
-            addReferencedProtoFullName(extProtoFullName)
-        }
 
-        p.print(
-            "",
-            "\(spiSnippet)@_silgen_name(\"\(getterSymbol)\")",
-            "@Sendable \(visibility)func __\(getterSymbol)(_ out: UnsafeMutableRawPointer) {",
-            "    out.assumingMemoryBound(to: (\(namer.swiftProtobufModulePrefix)MessageSchema?).self).pointee = __\(symbolPrefix)_schema",
-            "}",
-            "",
-            "#if canImport(Darwin)",
-            "\(spiSnippet)@_silgen_name(\"\(reflectionSymbol)\")",
-            "@Sendable \(visibility)func __\(reflectionSymbol)(_ out: UnsafeMutableRawPointer) {",
-            "    out.assumingMemoryBound(to: (Swift.StaticString?).self).pointee = __\(symbolPrefix)_reflectionData",
-            "    _ = __\(symbolPrefix)_schema",
-            "}",
-            "",
-            "\(spiSnippet)@section(\"__TEXT,__pb_refl,regular,pure_instructions+live_support\")",
-            "\(visibility)func __\(liveSupportSymbol)(_ out: UnsafeMutableRawPointer) {",
-            "    out.storeBytes(",
-            "        of: \(namer.swiftProtobufModulePrefix)_protobuf_resolveReflection(named:),",
-            "        as: (@convention(thin) @Sendable (Swift.StaticString) -> Swift.StaticString?).self",
-            "    )",
-            "    let p = out.assumingMemoryBound(to: \(namer.swiftProtobufModulePrefix)MessageSchema.DynamicLookupThunk.self)",
-            "    p[1] = __\(reflectionSymbol)"
-        )
-        for (idx, protoFullName) in referencedProtoFullNames.enumerated() {
-            let targetSym = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getReflection")
-            if definedProtoFullNames.contains(protoFullName) {
-                p.print("    p[\(idx + 2)] = __\(targetSym)")
-            } else {
-                externalReflectionSymbols.insert(targetSym)
-                p.print("    p[\(idx + 2)] = __extern_\(targetSym)")
+            p.emit { v in
+                """
+
+                private let __\(symbolPrefix)_schemaString: Swift.StaticString = "\(messageSchemaCalculator.schemaLiteral)"
+                private let __\(symbolPrefix)_reflectionData: Swift.StaticString = "\(compressedReflectionData)"
+
+                #if canImport(Darwin)
+                private let __\(symbolPrefix)_schema = \(v.pb)MessageSchema(schema: __\(symbolPrefix)_schemaString, reflectionSymbol: "\(reflectionSymbol)", witnessSymbol: "\(witnessSymbol)"\(resolverArg), dynamicLookupThunk: __\(getterSymbol))
+                #else
+                private let __\(symbolPrefix)_schema = \(v.pb)MessageSchema(schema: __\(symbolPrefix)_schemaString, reflection: __\(symbolPrefix)_reflectionData, witnessSymbol: "\(witnessSymbol)"\(resolverArg), dynamicLookupThunk: __\(getterSymbol))
+                #endif
+                \(resolverAndMaps)
+
+                \(spiAttribute)
+                @_silgen_name("\(getterSymbol)")
+                @Sendable \(v.visibility) func __\(getterSymbol)(_ out: UnsafeMutableRawPointer) {
+                    out.assumingMemoryBound(to: (\(v.pb)MessageSchema?).self).pointee = __\(symbolPrefix)_schema
+                }
+
+                #if canImport(Darwin)
+                \(spiAttribute)
+                @_silgen_name("\(reflectionSymbol)")
+                @Sendable \(v.visibility) func __\(reflectionSymbol)(_ out: UnsafeMutableRawPointer) {
+                    out.assumingMemoryBound(to: (Swift.StaticString?).self).pointee = __\(symbolPrefix)_reflectionData
+                    _ = __\(symbolPrefix)_schema
+                }
+
+                \(spiAttribute)
+                @section("__TEXT,__pb_refl,regular,pure_instructions+live_support")
+                \(v.visibility) func __\(liveSupportSymbol)(_ out: UnsafeMutableRawPointer) {
+                    out.storeBytes(
+                        of: \(v.pb)_protobuf_resolveReflection(named:),
+                        as: (@convention(thin) @Sendable (Swift.StaticString) -> Swift.StaticString?).self
+                    )
+                    let p = out.assumingMemoryBound(to: \(v.pb)MessageSchema.DynamicLookupThunk.self)
+                    p[1] = __\(reflectionSymbol)
+                    \(liveSupportRefs)
+                }
+                #endif
+                """
             }
         }
-        p.print(
-            "}",
-            "#endif"
-        )
 
         // Nested enums and messages
         for e in enums {
-            p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
-                e.generateSchemaFileContent(printer: &sp)
-            }
+            e.generateSchemaFileContent(printer: &p)
         }
         for m in messages {
             m.generateSchemaFileContent(
@@ -442,98 +439,89 @@ class MessageGenerator {
         }
     }
 
-    private func generateMessageSchema(printer p: inout CodePrinter) {
-        p.print(
-            #"private static let _protobuf_messageSchemaString: Swift.StaticString = "\#(messageSchemaCalculator.schemaLiteral)""#
-        )
-        p.print(
-            #"private static let _protobuf_reflectionData: Swift.StaticString = "\#(compressedReflectionData)""#
-        )
-
+    private func generateMessageSchema(printer p: inout SourcePrinter) {
         let submessageOrEnumFields = messageSchemaCalculator.submessageOrEnumFields
-        p.print()
-        p.print(
-            "\(visibility)static let messageSchema = \(namer.swiftProtobufModulePrefix)MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(namer.swiftProtobufModulePrefix)MessageWitnesses<Self>.perform",
-            newlines: false
-        )
-        if !submessageOrEnumFields.isEmpty {
-            p.print(", submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum", newlines: false)
-        }
-        p.print(")")
-
-        if !submessageOrEnumFields.isEmpty {
-            p.print(
-                "",
-                "private static func _protobuf_resolveSubmessageOrEnum(for token: \(namer.swiftProtobufModulePrefix)SubmessageOrEnumToken) -> \(namer.swiftProtobufModulePrefix)SubmessageOrEnumSchema? {"
-            )
-            p.withIndentation { p in
-                p.print("switch token.index {")
-                for field in submessageOrEnumFields {
-                    generateStrongSubmessageOrEnumResolverCase(for: field, printer: &p)
-                }
-                p.print(
-                    "default: preconditionFailure(\"invalid submessage/enum token; this is a generator bug\")",
-                    "}"
-                )
+        let resolverArg =
+            submessageOrEnumFields.isEmpty ? "" : ", submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum"
+        let resolverAndMaps = p.capture { p in
+            guard !submessageOrEnumFields.isEmpty else { return }
+            let cases = p.captureList(submessageOrEnumFields, style: .lines) { p, field in
+                generateStrongSubmessageOrEnumResolverCase(for: field, printer: &p)
             }
-            p.print(
-                "}"
-            )
-
-            // Generate map entry schemas, if any.
-            for field in submessageOrEnumFields {
-                if case .map(let schemaName, _) = field.kind, let entryGenerator = mapEntries[schemaName] {
-                    p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
-                        entryGenerator.generateSchema(into: &sp)
+            let maps = p.capture { p in
+                for field in submessageOrEnumFields {
+                    if case .map(let schemaName, _) = field.kind, let entryGenerator = mapEntries[schemaName] {
+                        entryGenerator.generateSchema(into: &p)
                     }
                 }
             }
+            p.emit { v in
+                """
+
+                private static func _protobuf_resolveSubmessageOrEnum(for token: \(v.pb)SubmessageOrEnumToken) -> \(v.pb)SubmessageOrEnumSchema? {
+                  switch token.index {
+                  \(cases)
+                  default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
+                  }
+                }
+                \(maps)
+                """
+            }
+        }
+
+        p.emit { v in
+            """
+            private static let _protobuf_messageSchemaString: Swift.StaticString = "\(messageSchemaCalculator.schemaLiteral)"
+            private static let _protobuf_reflectionData: Swift.StaticString = "\(compressedReflectionData)"
+
+            \(v.visibility) static let messageSchema = \(v.pb)MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(v.pb)MessageWitnesses<Self>.perform\(resolverArg))
+            \(resolverAndMaps)
+            """
         }
     }
 
     private func generateStrongSubmessageOrEnumResolverCase(
         for field: SubmessageOrEnumField,
-        printer p: inout CodePrinter
+        printer p: inout SourcePrinter
     ) {
         switch field.kind {
         case .enum(let swiftTypeName, _):
-            p.print("case \(field.index): return .enum(\(swiftTypeName).enumSchema)")
+            p.emit("case \(field.index): return .enum(\(swiftTypeName).enumSchema)")
         case .message(let swiftTypeName, _):
-            p.print("case \(field.index): return .message(\(swiftTypeName).messageSchema)")
+            p.emit("case \(field.index): return .message(\(swiftTypeName).messageSchema)")
         case .map(let schemaName, _):
-            p.print("case \(field.index): return .message(\(schemaName))")
+            p.emit("case \(field.index): return .message(\(schemaName))")
         }
     }
 
     private func generateWeakSubmessageOrEnumResolverCase(
         for field: SubmessageOrEnumField,
         mapNamePrefix: String,
-        printer p: inout CodePrinter
+        printer p: inout SourcePrinter
     ) {
         switch field.kind {
         case .enum(_, let protoFullName):
             let symbol = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getEnumSchema")
-            p.print(
-                "case \(field.index): return \(namer.swiftProtobufModulePrefix)EnumSchema.resolveLazy(named: \"\(symbol)\").map(\(namer.swiftProtobufModulePrefix)SubmessageOrEnumSchema.enum)"
-            )
+            p.emit { v in
+                "case \(field.index): return \(v.pb)EnumSchema.resolveLazy(named: \"\(symbol)\").map(\(v.pb)SubmessageOrEnumSchema.enum)"
+            }
         case .message(_, let protoFullName):
             let symbol = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getMessageSchema")
-            p.print(
-                "case \(field.index): return \(namer.swiftProtobufModulePrefix)MessageSchema.resolveLazy(named: \"\(symbol)\").map(\(namer.swiftProtobufModulePrefix)SubmessageOrEnumSchema.message)"
-            )
+            p.emit { v in
+                "case \(field.index): return \(v.pb)MessageSchema.resolveLazy(named: \"\(symbol)\").map(\(v.pb)SubmessageOrEnumSchema.message)"
+            }
         case .map(let schemaName, let valueKind):
             let fullSchemaName = "\(mapNamePrefix)\(schemaName)"
             switch valueKind {
             case .message, .enum:
-                p.print(
-                    "case \(field.index): return \(fullSchemaName).map(\(namer.swiftProtobufModulePrefix)SubmessageOrEnumSchema.message)"
-                )
+                p.emit { v in
+                    "case \(field.index): return \(fullSchemaName).map(\(v.pb)SubmessageOrEnumSchema.message)"
+                }
             case .other:
-                p.print("case \(field.index): return .message(\(fullSchemaName))")
+                p.emit("case \(field.index): return .message(\(fullSchemaName))")
             }
         }
     }
-
 }
 
 private struct MessageFieldFactory {

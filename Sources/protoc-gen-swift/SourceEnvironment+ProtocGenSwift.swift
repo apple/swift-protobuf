@@ -53,22 +53,3 @@ extension SourceEnvironment {
         pbModule = namer.swiftProtobufModuleName
     }
 }
-
-extension CodePrinter {
-    /// Temporary bridge allowing generators migrated to `SourcePrinter` to emit into an unmigrated `CodePrinter` caller
-    /// while keeping each migration commit independently buildable.
-    mutating func appendFromSourcePrinter(
-        generatorOptions: GeneratorOptions,
-        namer: SwiftProtobufNamer,
-        _ body: (inout SourcePrinter) throws -> Void
-    ) rethrows {
-        var environment = SourceEnvironment()
-        environment.configure(generatorOptions: generatorOptions, namer: namer)
-        var sourcePrinter = SourcePrinter(environment: environment)
-        try body(&sourcePrinter)
-        let content = sourcePrinter.content
-        if !content.isEmpty {
-            self.print(content, newlines: false)
-        }
-    }
-}

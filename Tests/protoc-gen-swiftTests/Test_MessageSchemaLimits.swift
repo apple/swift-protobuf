@@ -289,7 +289,7 @@ struct MessageSchemaLimitsTests: ~Copyable {
             fileDescriptor: try #require(descriptorSet.fileDescriptor(named: file.name)),
             generatorOptions: try GeneratorOptions(parameter: EmptyParameter())
         )
-        var printer = CodePrinter(addNewlines: true)
+        var printer = SourcePrinter()
         var errorString: String? = nil
         generator.generateOutputFile(printer: &printer, errorString: &errorString)
         let error = try #require(errorString)

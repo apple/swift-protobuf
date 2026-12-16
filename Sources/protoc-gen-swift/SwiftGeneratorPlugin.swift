@@ -8,11 +8,9 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// A protoc plugin is a code generator that accepts a protobuf-encoded
-/// request on stdin and writes the protobuf-encoded response to stdout.
-/// When protoc sees a command-line option of the form `--foo_out=<path>`,
-/// it will run a program called `protoc-gen-foo` as the corresponding
-/// plugin.
+/// A protoc plugin is a code generator that accepts a protobuf-encoded request on stdin and writes the protobuf-encoded
+/// response to stdout. When protoc sees a command-line option of the form `--foo_out=<path>`, it will run a program
+/// called `protoc-gen-foo` as the corresponding plugin.
 ///
 // -----------------------------------------------------------------------------
 
@@ -35,7 +33,7 @@ struct SwiftGeneratorPlugin: CodeGenerator {
         var errorString: String? = nil
         for fileDescriptor in files {
             let fileGenerator = FileGenerator(fileDescriptor: fileDescriptor, generatorOptions: options)
-            var printer = CodePrinter(addNewlines: true)
+            var printer = SourcePrinter()
             fileGenerator.generateOutputFile(printer: &printer, errorString: &errorString)
             if let errorString = errorString {
                 // If generating multiple files, scope the message with the file that triggered it.
@@ -48,7 +46,7 @@ struct SwiftGeneratorPlugin: CodeGenerator {
             // to preserve schema information when reflection is used while still stripping the rest
             // of the type definitions.
             if options.experimentalWeakImports {
-                var schemaPrinter = CodePrinter(addNewlines: true)
+                var schemaPrinter = SourcePrinter()
                 try fileGenerator.generateOutputSchemaFile(printer: &schemaPrinter)
                 try generatorOutputs.add(fileName: fileGenerator.outputSchemaFilename, contents: schemaPrinter.content)
             }

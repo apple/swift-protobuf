@@ -143,9 +143,6 @@ package class GeneratorOptions {
     // again, all one can do is lower the limit.
     let maxCasesInSwitch = 500
 
-    /// A string snippet to insert for the visibility
-    let visibilitySourceSnippet: String
-
     /// A string snippet to insert for the @nonexhaustive attribute, or empty if not applicable.
     package var enumAnnotation: String {
         switch enumGeneration {
@@ -293,15 +290,6 @@ package class GeneratorOptions {
         self.outputNaming = outputNaming
         self.enumGeneration = enumGeneration
         self.visibility = visibility
-
-        switch visibility {
-        case .internal:
-            visibilitySourceSnippet = ""
-        case .public:
-            visibilitySourceSnippet = "public "
-        case .package:
-            visibilitySourceSnippet = "package "
-        }
 
         self.experimentalStripNonfunctionalCodegen = experimentalStripNonfunctionalCodegen
         self.experimentalHiddenNames = experimentalHiddenNames
