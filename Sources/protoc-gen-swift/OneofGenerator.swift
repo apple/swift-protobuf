@@ -197,11 +197,13 @@ class OneofGenerator {
 
     func generateMainEnum(printer p: inout SourcePrinter) {
         let enumAnnotation = p.environment.visibility.isEmpty ? "" : generatorOptions.enumAnnotationAttribute
+        let oneofAnnotation = p.annotation(for: oneofDescriptor)
         let cases = p.captureList(fields, style: .lines) { p, f in
+            let fieldAnnotation = p.annotation(for: f.fieldDescriptor)
             p.emit(
                 """
                 \(f.comments)
-                case \(f.swiftName)(\(f.swiftType))
+                case \(f.swiftName, annotatedWith: fieldAnnotation)(\(f.swiftType))
                 """
             )
         }
@@ -217,7 +219,7 @@ class OneofGenerator {
             """
 
             \(comments)
-            \(enumAnnotation) \(v.visibility) nonisolated enum \(swiftRelativeName): Swift.Equatable, Swift.Sendable {
+            \(enumAnnotation) \(v.visibility) nonisolated enum \(swiftRelativeName, annotatedWith: oneofAnnotation): Swift.Equatable, Swift.Sendable {
               \(cases)
               \(weakImportEquality)
             }
@@ -276,11 +278,12 @@ class OneofGenerator {
             p.emit("case .\(f.swiftName)(let value)?: self.\(f.swiftName) = value")
         }
 
+        let oneofAnnotation = p.annotation(for: oneofDescriptor)
         p.emit { v in
             """
 
             \(comments)
-            \(v.visibility) var \(swiftFieldName): \(swiftFullName)? {
+            \(v.visibility) var \(swiftFieldName, annotatedWith: oneofAnnotation): \(swiftFullName)? {
               get {
                 let populatedField = _storage.populatedOneofMember(at: \(Int(oneofOffset)))
                 switch populatedField {
@@ -361,11 +364,12 @@ class OneofGenerator {
         }
 
         // The individual member accessors manipulate the underlying storage directly.
+        let fieldAnnotation = p.annotation(for: field.fieldDescriptor)
         p.emit { v in
             """
 
             \(field.comments)
-            \(v.visibility) var \(field.swiftName): \(field.swiftType) {
+            \(v.visibility) var \(field.swiftName, annotatedWith: fieldAnnotation): \(field.swiftType) {
               get { return _storage.\(getCall) }
               set { _uniqueStorage().\(setCall) }
             }

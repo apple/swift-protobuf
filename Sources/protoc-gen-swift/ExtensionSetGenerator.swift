@@ -179,10 +179,11 @@ class ExtensionSetGenerator {
                 args.append("submessageOrEnumResolver: { \(resolver) }")
             }
 
+            let extAnnotation = p.annotation(for: fieldDescriptor)
             p.emit { v in
                 """
                 \(comments)
-                \(v.visibility) \(nonisolated) \(scope) let \(swiftRelativeExtensionName) = \(schemaType)(
+                \(v.visibility) \(nonisolated) \(scope) let \(swiftRelativeExtensionName, annotatedWith: extAnnotation) = \(schemaType)(
                   \(args, style: .multilineComma)
                 )
                 """
@@ -212,11 +213,12 @@ class ExtensionSetGenerator {
             }
 
             // ExtensionSetGenerator provides the context to write out the properties.
+            let fieldAnnotation = p.annotation(for: fieldDescriptor)
             p.emit { v in
                 """
 
                 \(comments)
-                \(v.visibility) var \(extensionNames.value): \(apiType) {
+                \(v.visibility) var \(extensionNames.value, annotatedWith: fieldAnnotation): \(apiType) {
                   get { _protobuf_extensionStorage().\(getCall) }
                   set { _protobuf_uniqueExtensionStorage().\(setCall) }
                 }
@@ -226,14 +228,15 @@ class ExtensionSetGenerator {
             // Repeated extension fields can use .isEmpty and clear by setting to the empty list.
             // Everything else gets a "has" helper.
             if !fieldDescriptor.isRepeated {
+                let clearAnnotation = p.annotation(for: fieldDescriptor, semantic: .set)
                 p.emit { v in
                     """
                     /// Returns true if extension `\(swiftFullExtensionName)`
                     /// has been explicitly set.
-                    \(v.visibility) var \(extensionNames.has): Bool { _protobuf_extensionStorage().hasValue(for: \(swiftFullExtensionName)) }
+                    \(v.visibility) var \(extensionNames.has, annotatedWith: fieldAnnotation): Bool { _protobuf_extensionStorage().hasValue(for: \(swiftFullExtensionName)) }
                     /// Clears the value of extension `\(swiftFullExtensionName)`.
                     /// Subsequent reads from it will return its default value.
-                    \(v.visibility) mutating func \(extensionNames.clear)() { _protobuf_uniqueExtensionStorage().clearValue(of: \(swiftFullExtensionName)) }
+                    \(v.visibility) mutating func \(extensionNames.clear, annotatedWith: clearAnnotation)() { _protobuf_uniqueExtensionStorage().clearValue(of: \(swiftFullExtensionName)) }
                     """
                 }
             }
@@ -403,14 +406,21 @@ class ExtensionSetGenerator {
 
         // Partition into contiguous groups by containing type so there is one Swift extension
         // per extended Message rather than one per extension field.
-        var typeGroups: [(containingType: String, extensions: [ExtensionGenerator])] = []
+        var typeGroups: [(containingType: String, containingDescriptor: Descriptor, extensions: [ExtensionGenerator])] =
+            []
         for e in grouped {
             if let lastIndex = typeGroups.indices.last,
                 typeGroups[lastIndex].containingType == e.containingTypeSwiftFullName
             {
                 typeGroups[lastIndex].extensions.append(e)
             } else {
-                typeGroups.append((containingType: e.containingTypeSwiftFullName, extensions: [e]))
+                typeGroups.append(
+                    (
+                        containingType: e.containingTypeSwiftFullName,
+                        containingDescriptor: e.fieldDescriptor.containingType,
+                        extensions: [e]
+                    )
+                )
             }
         }
 
@@ -420,10 +430,11 @@ class ExtensionSetGenerator {
                     e.generateInterface(printer: &p)
                 }
             }
+            let typeAnnotation = p.annotation(for: group.containingDescriptor)
             p.emit(
                 """
 
-                nonisolated extension \(group.containingType) {
+                nonisolated extension \(group.containingType, annotatedWith: typeAnnotation) {
                   \(body)
                 """
             )
@@ -483,13 +494,14 @@ class ExtensionSetGenerator {
         for group in scopeGroups {
             if let scope = group.scope {
                 let scopeSwiftFullName = namer.fullName(message: scope)
+                let scopeAnnotation = p.annotation(for: scope)
                 let decls = try p.captureList(group.extensions, style: .blankLineSeparated) { p, ext in
                     try ext.generateProtobufExtensionDeclarations(printer: &p)
                 }
                 p.emit { v in
                     """
 
-                    nonisolated extension \(scopeSwiftFullName) {
+                    nonisolated extension \(scopeSwiftFullName, annotatedWith: scopeAnnotation) {
                       \(v.visibility) enum Extensions {
                         \(decls)
                       }

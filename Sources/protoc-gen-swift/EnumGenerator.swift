@@ -127,6 +127,7 @@ class EnumGenerator {
 
     func generateRuntimeSupport(printer p: inout SourcePrinter) {
         withEffectiveVisibility(in: &p) { p in
+            let enumAnnotation = p.annotation(for: enumDescriptor)
             if generatorOptions.experimentalWeakImports {
                 let getterSymbol = namer.dynamicSymbolName(
                     forProtoFullName: enumDescriptor.fullName,
@@ -146,7 +147,7 @@ class EnumGenerator {
                 p.emit { v in
                     """
 
-                    nonisolated extension \(swiftFullName) {
+                    nonisolated extension \(swiftFullName, annotatedWith: enumAnnotation) {
                       \(v.visibility) static let enumSchema = \(v.pb)EnumSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))
                     }
 
@@ -167,7 +168,7 @@ class EnumGenerator {
                 p.emit { v in
                     """
 
-                    nonisolated extension \(swiftFullName) {
+                    nonisolated extension \(swiftFullName, annotatedWith: enumAnnotation) {
                       private static let _protobuf_enumSchemaString: Swift.StaticString = "\(enumSchemaCalculator.schemaLiteral)"
                       private static let _protobuf_reflectionData: Swift.StaticString = "\(compressedReflectionData)"
                       \(v.visibility) static let enumSchema = \(v.pb)EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(v.pb)EnumWitnesses<Self>.perform)
@@ -263,8 +264,9 @@ class EnumGenerator {
     ) {
         let aliasName = namer.relativeName(enumValue: aliasDescriptor)
         let originalName = namer.relativeName(enumValue: originalDescriptor)
+        let aliasAnnotation = p.annotation(for: aliasDescriptor)
         p.emit { v in
-            "\(v.visibility) static let \(aliasName) = \(originalName)"
+            "\(v.visibility) static let \(aliasName, annotatedWith: aliasAnnotation) = \(originalName)"
         }
     }
 }
@@ -284,11 +286,12 @@ private final class OpenEnumGenerator: EnumGenerator {
                 p.capture { generateCaseIterableConformance(to: &$0) },
             ]
 
+            let declAnnotation = p.annotation(for: enumDescriptor)
             p.emit { v in
                 """
 
                 \(comments)
-                \(enumAnnotation) \(v.visibility) nonisolated enum \(swiftRelativeName): \(v.pb)Enum, \(Self.requiredProtocolConformancesForEnums) {
+                \(enumAnnotation) \(v.visibility) nonisolated enum \(swiftRelativeName, annotatedWith: declAnnotation): \(v.pb)Enum, \(Self.requiredProtocolConformancesForEnums) {
                   \(v.visibility) typealias RawValue = Swift.Int
                   \(cases)
 
@@ -311,7 +314,8 @@ private final class OpenEnumGenerator: EnumGenerator {
 
     override func generateCaseDeclaration(for enumValueDescriptor: EnumValueDescriptor, to p: inout SourcePrinter) {
         let relativeName = namer.relativeName(enumValue: enumValueDescriptor)
-        p.emit("case \(relativeName) // = \(enumValueDescriptor.number)")
+        let valueAnnotation = p.annotation(for: enumValueDescriptor)
+        p.emit("case \(relativeName, annotatedWith: valueAnnotation) // = \(enumValueDescriptor.number)")
     }
 
     /// Generates `init?(rawValue:)` for the enum.
@@ -422,11 +426,12 @@ private final class ClosedEnumGenerator: EnumGenerator {
         withEffectiveVisibility(in: &p) { p in
             let comments = enumDescriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
             let cases = p.capture { generateCaseDeclarations(to: &$0) }
+            let declAnnotation = p.annotation(for: enumDescriptor)
             p.emit { v in
                 """
 
                 \(comments)
-                \(v.visibility) nonisolated enum \(swiftRelativeName): Swift.Int, \(v.pb)Enum, \(Self.requiredProtocolConformancesForEnums) {
+                \(v.visibility) nonisolated enum \(swiftRelativeName, annotatedWith: declAnnotation): Swift.Int, \(v.pb)Enum, \(Self.requiredProtocolConformancesForEnums) {
                   \(cases)
 
                   \(v.visibility) init() {
@@ -441,6 +446,7 @@ private final class ClosedEnumGenerator: EnumGenerator {
 
     override func generateCaseDeclaration(for enumValueDescriptor: EnumValueDescriptor, to p: inout SourcePrinter) {
         let relativeName = namer.relativeName(enumValue: enumValueDescriptor)
-        p.emit("case \(relativeName) = \(enumValueDescriptor.number)")
+        let valueAnnotation = p.annotation(for: enumValueDescriptor)
+        p.emit("case \(relativeName, annotatedWith: valueAnnotation) = \(enumValueDescriptor.number)")
     }
 }

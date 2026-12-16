@@ -197,11 +197,12 @@ class MessageGenerator {
                 }
             }
 
+            let declAnnotation = p.annotation(for: descriptor)
             p.emit { v in
                 """
 
                 \(comments)
-                \(v.visibility) nonisolated struct \(swiftRelativeName): \(conformances, style: .commaSeparated) {
+                \(v.visibility) nonisolated struct \(swiftRelativeName, annotatedWith: declAnnotation): \(conformances, style: .commaSeparated) {
                   // \(v.pbModule).Message conformance is added in an extension below. See the
                   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
                   // methods supported on all messages.
@@ -234,6 +235,7 @@ class MessageGenerator {
 
     func generateRuntimeSupport(printer p: inout SourcePrinter, file: FileGenerator, parent: MessageGenerator?) {
         withEffectiveVisibility(in: &p) { p in
+            let messageAnnotation = p.annotation(for: descriptor)
             if generatorOptions.experimentalWeakImports {
                 let getterSymbol = namer.dynamicSymbolName(
                     forProtoFullName: descriptor.fullName,
@@ -253,7 +255,7 @@ class MessageGenerator {
                 p.emit { v in
                     """
 
-                    nonisolated extension \(swiftFullName): \(v.pb)GeneratedMessage {
+                    nonisolated extension \(swiftFullName, annotatedWith: messageAnnotation): \(v.pb)GeneratedMessage {
                       \(v.visibility) static let messageSchema = \(v.pb)MessageSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))
 
                       \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }
@@ -278,7 +280,7 @@ class MessageGenerator {
                 p.emit { v in
                     """
 
-                    nonisolated extension \(swiftFullName): \(v.pb)GeneratedMessage {
+                    nonisolated extension \(swiftFullName, annotatedWith: messageAnnotation): \(v.pb)GeneratedMessage {
                       \(schema)
 
                       \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }

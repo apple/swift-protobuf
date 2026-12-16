@@ -234,11 +234,12 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
                 "updateValue(\(atLabel): \(storageOffsetOrIndex), to: newValue, \(willBeSetArgument)\(hasBitArgument))"
         }
 
+        let fieldAnnotation = p.annotation(for: fieldDescriptor)
         p.emit { v in
             """
 
             \(comments)
-            \(v.visibility) var \(swiftName): \(swiftType) {
+            \(v.visibility) var \(swiftName, annotatedWith: fieldAnnotation): \(swiftType) {
               get { _storage.\(getCall) }
               set { _uniqueStorage().\(setCall) }
             }
@@ -270,12 +271,13 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             clearCall = "clearValue(\(atLabel): \(storageOffsetOrIndex), type: \(swiftType).self, \(hasBitArgument))"
         }
 
+        let clearAnnotation = p.annotation(for: fieldDescriptor, semantic: .set)
         p.emit { v in
             """
             /// Returns true if `\(swiftName)` has been explicitly set.
-            \(v.visibility) var \(swiftHasName): Swift.Bool { _storage.isPresent(\(hasBitArgument)) }
+            \(v.visibility) var \(swiftHasName, annotatedWith: fieldAnnotation): Swift.Bool { _storage.isPresent(\(hasBitArgument)) }
             /// Clears the value of `\(swiftName)`. Subsequent reads from it will return its default value.
-            \(v.visibility) mutating func \(swiftClearName)() { _uniqueStorage().\(clearCall) }
+            \(v.visibility) mutating func \(swiftClearName, annotatedWith: clearAnnotation)() { _uniqueStorage().\(clearCall) }
             """
         }
     }

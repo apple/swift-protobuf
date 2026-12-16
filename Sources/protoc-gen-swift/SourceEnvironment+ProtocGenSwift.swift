@@ -13,6 +13,7 @@
 ///
 // -----------------------------------------------------------------------------
 
+import SwiftProtobuf
 import SwiftProtobufPluginLibrary
 
 private enum VisibilityKey: SourceVariableKey {
@@ -51,5 +52,17 @@ extension SourceEnvironment {
         visibility = generatorOptions.visibility.keyword
         pb = namer.swiftProtobufModulePrefix
         pbModule = namer.swiftProtobufModuleName
+    }
+}
+
+extension SourcePrinter {
+    /// Returns a `SourceAnnotation` for `descriptor` only when this printer has an active `annotationCollector`,
+    /// avoiding location-path computation when annotations are disabled.
+    func annotation<T: ProvidesLocationPath>(
+        for descriptor: T,
+        semantic: Google_Protobuf_GeneratedCodeInfo.Annotation.Semantic? = nil
+    ) -> SourceAnnotation? {
+        guard annotationCollector != nil else { return nil }
+        return descriptor.sourceAnnotation(semantic: semantic)
     }
 }
