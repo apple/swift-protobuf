@@ -215,9 +215,39 @@ extension Google_Protobuf_Duration {
     ) {
         let secs = duration.components.seconds
         let attos = duration.components.attoseconds
-        let fracNanos =
-            (Double(attos % attosPerNanosecond) / Double(attosPerNanosecond)).rounded(rule)
-        let nanos = attos / attosPerNanosecond &+ Int64(fracNanos)
+        let wholeNanos = attos / attosPerNanosecond
+        let remAttos = attos % attosPerNanosecond
+        let halfNano = attosPerNanosecond / 2
+        let adjustment: Int64
+        switch rule {
+        case .towardZero:
+            adjustment = 0
+        case .awayFromZero:
+            adjustment = remAttos > 0 ? 1 : (remAttos < 0 ? -1 : 0)
+        case .up:
+            adjustment = remAttos > 0 ? 1 : 0
+        case .down:
+            adjustment = remAttos < 0 ? -1 : 0
+        case .toNearestOrAwayFromZero:
+            adjustment = remAttos >= halfNano ? 1 : (remAttos <= -halfNano ? -1 : 0)
+        case .toNearestOrEven:
+            if remAttos > halfNano {
+                adjustment = 1
+            } else if remAttos < -halfNano {
+                adjustment = -1
+            } else if remAttos == halfNano {
+                adjustment = wholeNanos % 2 != 0 ? 1 : 0
+            } else if remAttos == -halfNano {
+                adjustment = wholeNanos % 2 != 0 ? -1 : 0
+            } else {
+                adjustment = 0
+            }
+        @unknown default:
+            let fracNanos =
+                (Double(remAttos) / Double(attosPerNanosecond)).rounded(rule)
+            adjustment = Int64(fracNanos)
+        }
+        let nanos = wholeNanos &+ adjustment
         // Normalize is here incase things round up to a full second worth of nanos.
         let (s, n) = normalizeForDuration(seconds: secs, nanos: nanos)
         self.init(seconds: s, nanos: n)

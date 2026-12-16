@@ -489,6 +489,50 @@ final class Test_Duration: XCTestCase, PBTestHelpers {
             XCTAssertEqual(pd.seconds, -123)
             XCTAssertEqual(pd.nanos, -123_456_790)
         }
+
+        // .toNearestOrEven across even and odd halfway values (positive, negative, and rollover)
+        do {
+            let cases: [(Duration, Int64, Int32)] = [
+                (Duration(secondsComponent: 0, attosecondsComponent: 500_000_000), 0, 0),
+                (Duration(secondsComponent: 0, attosecondsComponent: 1_500_000_000), 0, 2),
+                (Duration(secondsComponent: 0, attosecondsComponent: 2_500_000_000), 0, 2),
+                (Duration(secondsComponent: 0, attosecondsComponent: 3_500_000_000), 0, 4),
+                (Duration(secondsComponent: 0, attosecondsComponent: 999_999_999_500_000_000), 1, 0),
+                (Duration(secondsComponent: 0, attosecondsComponent: 999_999_998_500_000_000), 0, 999_999_998),
+                (.zero - Duration(secondsComponent: 0, attosecondsComponent: 500_000_000), 0, 0),
+                (.zero - Duration(secondsComponent: 0, attosecondsComponent: 1_500_000_000), 0, -2),
+                (.zero - Duration(secondsComponent: 0, attosecondsComponent: 2_500_000_000), 0, -2),
+                (.zero - Duration(secondsComponent: 0, attosecondsComponent: 3_500_000_000), 0, -4),
+                (.zero - Duration(secondsComponent: 0, attosecondsComponent: 999_999_999_500_000_000), -1, 0),
+            ]
+            for (sd, expectedSeconds, expectedNanos) in cases {
+                let pd = Google_Protobuf_Duration(rounding: sd, rule: .toNearestOrEven)
+                XCTAssertEqual(pd.seconds, expectedSeconds, "for \(sd)")
+                XCTAssertEqual(pd.nanos, expectedNanos, "for \(sd)")
+            }
+        }
+
+        // .up and .down on positive and negative fractional durations
+        do {
+            let pos = Duration(secondsComponent: 1, attosecondsComponent: 1_000_000_001)
+            XCTAssertEqual(
+                Google_Protobuf_Duration(rounding: pos, rule: .up),
+                Google_Protobuf_Duration(seconds: 1, nanos: 2)
+            )
+            XCTAssertEqual(
+                Google_Protobuf_Duration(rounding: pos, rule: .down),
+                Google_Protobuf_Duration(seconds: 1, nanos: 1)
+            )
+            let neg = .zero - pos
+            XCTAssertEqual(
+                Google_Protobuf_Duration(rounding: neg, rule: .up),
+                Google_Protobuf_Duration(seconds: -1, nanos: -1)
+            )
+            XCTAssertEqual(
+                Google_Protobuf_Duration(rounding: neg, rule: .down),
+                Google_Protobuf_Duration(seconds: -1, nanos: -2)
+            )
+        }
     }
 
     func testConvertToStdlibDuration() throws {
