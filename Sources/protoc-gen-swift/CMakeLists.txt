@@ -23,6 +23,7 @@ add_executable(protoc-gen-swift
   Range+Extensions.swift
   ReflectionTableCalculator.swift
   SchemaWriter.swift
+  SourceEnvironment+ProtocGenSwift.swift
   StringUtils.swift
   SwiftGeneratorPlugin.swift
   SwiftProtobufNamer+Extensions.swift

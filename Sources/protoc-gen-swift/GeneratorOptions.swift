@@ -57,6 +57,15 @@ package class GeneratorOptions {
         init?(flag: String) {
             self.init(rawValue: flag.lowercased())
         }
+
+        /// The Swift access-control keyword for this visibility (`"public"`, `"package"`, or `""` for internal).
+        var keyword: String {
+            switch self {
+            case .internal: ""
+            case .public: "public"
+            case .package: "package"
+            }
+        }
     }
 
     package enum ImportDirective: Equatable {
@@ -143,6 +152,15 @@ package class GeneratorOptions {
         case .none: return ""
         case .nonexhaustive: return "@nonexhaustive "
         case .nonexhaustiveWarn: return "@nonexhaustive(warn) "
+        }
+    }
+
+    /// The `@nonexhaustive` attribute without trailing whitespace, or empty if not applicable.
+    var enumAnnotationAttribute: String {
+        switch enumGeneration {
+        case .none: ""
+        case .nonexhaustive: "@nonexhaustive"
+        case .nonexhaustiveWarn: "@nonexhaustive(warn)"
         }
     }
 
