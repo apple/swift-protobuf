@@ -49,7 +49,7 @@ private final class LayoutField: FieldGenerator {
         default: return 4
         }
     }
-    func generateInterface(printer: inout CodePrinter) {}
+    func generateInterface(printer: inout SourcePrinter) {}
 }
 
 /// Returns a field mode with only the extension flag set.

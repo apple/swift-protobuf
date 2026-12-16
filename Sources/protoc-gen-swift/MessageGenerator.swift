@@ -171,11 +171,15 @@ class MessageGenerator {
             )
 
             for f in fields {
-                f.generateInterface(printer: &p)
+                p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                    f.generateInterface(printer: &sp)
+                }
             }
 
             for o in oneofs {
-                o.generateMainEnum(printer: &p)
+                p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                    o.generateMainEnum(printer: &sp)
+                }
             }
 
             // Nested enums

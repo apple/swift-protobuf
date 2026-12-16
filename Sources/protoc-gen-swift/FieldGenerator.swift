@@ -8,8 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Code generation for the private storage class used inside copy-on-write
-/// messages.
+/// Code generation for the private storage class used inside copy-on-write messages.
 ///
 // -----------------------------------------------------------------------------
 
@@ -22,15 +21,14 @@ package enum FieldPresence {
     /// The field is not a member of a `oneof` and this is the index of its has-bit.
     case hasBit(UInt16)
 
-    /// The field is a member of a `oneof` and this is the offset of the `UInt32` that records
-    /// the field number of its currently set field.
+    /// The field is a member of a `oneof` and this is the offset of the `UInt32` that records the field number of its
+    /// currently set field.
     case oneofMember(UInt16)
 
-    /// The raw unsigned integer that should be stored as the presence field in the memory layout
-    /// descriptor.
+    /// The raw unsigned integer that should be stored as the presence field in the memory layout descriptor.
     ///
-    /// The schema stores this value in 14 bits, so has-bit indices and `oneof` offsets are both
-    /// limited to `0...0x1FFF`; the inverted `oneof` offset is masked to those 14 bits.
+    /// The schema stores this value in 14 bits, so has-bit indices and `oneof` offsets are both limited to
+    /// `0...0x1FFF`; the inverted `oneof` offset is masked to those 14 bits.
     package var rawPresence: UInt16 {
         switch self {
         case .hasBit(let index):
@@ -64,8 +62,8 @@ package enum SubmessageOrEnumReference: Equatable, Hashable {
 
     /// The field is a map type.
     ///
-    /// The associated values are the name of the schema variable in the containing message that
-    /// represents the `MessageSchema` for the map entries, and the kind of value type in the map.
+    /// The associated values are the name of the schema variable in the containing message that represents the
+    /// `MessageSchema` for the map entries, and the kind of value type in the map.
     case map(schemaName: String, valueKind: MapValueKind)
 }
 
@@ -92,18 +90,16 @@ package protocol FieldGenerator: AnyObject {
     /// The stride (and alignment) in bytes that this stable-size field occupies in storage.
     var stableStride: Int { get }
 
-    /// The index of the `oneof` of which this field is a member, or `nil` if it is not a member of
-    /// a `oneof`.
+    /// The index of the `oneof` of which this field is a member, or `nil` if it is not a member of a `oneof`.
     var oneofIndex: Int? { get }
 
     /// The presence information for this field.
     ///
-    /// This is expected to be populated during an iteration that computes the in-memory layout of
-    /// the message.
+    /// This is expected to be populated during an iteration that computes the in-memory layout of the message.
     var presence: FieldPresence { get set }
 
-    /// The offset in bytes into in-memory storage where this field is stored (stable absolute offset
-    /// or zero-based unstable index).
+    /// The offset in bytes into in-memory storage where this field is stored (stable absolute offset or zero-based
+    /// unstable index).
     var storageOffsetOrIndex: Int { get set }
 
     /// The name of the field as declared in the `.proto` file.
@@ -111,15 +107,14 @@ package protocol FieldGenerator: AnyObject {
 
     /// The text format name of the field.
     ///
-    /// This is the name of the message type for group-like fields and the proto name for all
-    /// other fields.
+    /// This is the name of the message type for group-like fields and the proto name for all other fields.
     var textName: String { get }
 
     /// The JSON name of the field.
     var jsonName: String { get }
 
     /// Generate the interface for this field, this is includes any extra methods (has/clear).
-    func generateInterface(printer: inout CodePrinter)
+    func generateInterface(printer: inout SourcePrinter)
 }
 
 /// Simple base class for FieldGenerators.

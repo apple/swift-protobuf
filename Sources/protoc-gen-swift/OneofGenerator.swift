@@ -8,8 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// This class represents a single Oneof in the proto and generates an efficient
-/// algebraic enum to store it in memory.
+/// This class represents a single Oneof in the proto and generates an efficient algebraic enum to store it in memory.
 ///
 // -----------------------------------------------------------------------------
 import Foundation
@@ -17,8 +16,7 @@ import SwiftProtobuf
 import SwiftProtobufPluginLibrary
 
 class OneofGenerator {
-    /// Custom FieldGenerator that caches come calculated strings, and bridges
-    /// all methods over to the OneofGenerator.
+    /// Custom FieldGenerator that caches come calculated strings, and bridges all methods over to the OneofGenerator.
     class MemberFieldGenerator: FieldGeneratorBase, FieldGenerator {
         private weak var oneof: OneofGenerator!
         private(set) var group: Int
@@ -103,7 +101,7 @@ class OneofGenerator {
 
         // MARK: Forward all the FieldGenerator methods to the OneofGenerator
 
-        func generateInterface(printer p: inout CodePrinter) {
+        func generateInterface(printer p: inout SourcePrinter) {
             oneof.generateInterface(printer: &p, field: self)
         }
     }
@@ -197,42 +195,43 @@ class OneofGenerator {
         fatalError("Can't happen")
     }
 
-    func generateMainEnum(printer p: inout CodePrinter) {
-        let visibility = generatorOptions.visibilitySourceSnippet
-        let enumAnnotation = visibility.isEmpty ? "" : generatorOptions.enumAnnotation
-
-        // Repeat the comment from the oneof to provide some context
-        // to this enum we generated.
-        p.print(
-            "",
-            "\(comments)\(enumAnnotation)\(visibility)nonisolated enum \(swiftRelativeName): Swift.Equatable, Swift.Sendable {"
-        )
-        p.withIndentation { p in
-            // Oneof case for each ivar
-            for f in fields {
-                p.print("\(f.comments)case \(f.swiftName)(\(f.swiftType))")
-            }
-
+    func generateMainEnum(printer p: inout SourcePrinter) {
+        let enumAnnotation = p.environment.visibility.isEmpty ? "" : generatorOptions.enumAnnotationAttribute
+        let cases = p.captureList(fields, style: .lines) { p, f in
+            p.emit(
+                """
+                \(f.comments)
+                case \(f.swiftName)(\(f.swiftType))
+                """
+            )
+        }
+        let weakImportEquality = p.capture { p in
             if generatorOptions.experimentalWeakImports {
                 generateWeakImportEquality(printer: &p)
             }
         }
-        p.print("}")
+
+        // Repeat the comment from the oneof to provide some context
+        // to this enum we generated.
+        p.emit { v in
+            """
+
+            \(comments)
+            \(enumAnnotation) \(v.visibility) nonisolated enum \(swiftRelativeName): Swift.Equatable, Swift.Sendable {
+              \(cases)
+              \(weakImportEquality)
+            }
+            """
+        }
     }
 
-    private func generateWeakImportEquality(printer p: inout CodePrinter) {
+    private func generateWeakImportEquality(printer p: inout SourcePrinter) {
         let parentMessage = namer.fullName(message: oneofDescriptor.containingType)
-        let visibility = generatorOptions.visibilitySourceSnippet
-        p.print(
-            "",
-            "\(visibility)static func == (lhs: \(swiftRelativeName), rhs: \(swiftRelativeName)) -> Bool {"
-        )
-        p.withIndentation { p in
+        let body = p.capture { p in
             if fields.isEmpty {
-                p.print("return true")
+                p.emit("return true")
             } else {
-                p.print("switch (lhs, rhs) {")
-                for f in fields {
+                let switchCases = p.captureList(fields, style: .lines) { p, f in
                     let comparison: String
                     switch f.rawFieldType {
                     case .group, .message:
@@ -244,63 +243,71 @@ class OneofGenerator {
                     default:
                         comparison = "l == r"
                     }
-                    p.print("case (.\(f.swiftName)(let l), .\(f.swiftName)(let r)): return \(comparison)")
+                    p.emit("case (.\(f.swiftName)(let l), .\(f.swiftName)(let r)): return \(comparison)")
                 }
-                if fields.count > 1 {
-                    p.print("default: return false")
-                }
-                p.print("}")
+                p.emit(
+                    """
+                    switch (lhs, rhs) {
+                    \(switchCases)
+                    \(if: fields.count > 1, "default: return false")
+                    }
+                    """
+                )
             }
         }
-        p.print("}")
+
+        p.emit { v in
+            """
+
+            \(v.visibility) static func == (lhs: \(swiftRelativeName), rhs: \(swiftRelativeName)) -> Bool {
+              \(body)
+            }
+            """
+        }
     }
 
-    private func gerenateOneofEnumProperty(printer p: inout CodePrinter, oneofOffset: UInt16) {
-        let visibility = generatorOptions.visibilitySourceSnippet
-        p.print(
-            "",
-            "\(comments)\(visibility)var \(swiftFieldName): \(swiftFullName)? {"
-        )
+    private func generateOneofEnumProperty(printer p: inout SourcePrinter, oneofOffset: UInt16) {
         // TODO: Investigate whether we need to split any of these switches up for very large oneofs
         // (see https://github.com/apple/swift-protobuf/pull/1866 and other related issues).
-        p.withIndentation { p in
-            p.print("get {")
-            p.withIndentation { p in
-                p.print("let populatedField = _storage.populatedOneofMember(at: \(oneofOffset))")
-                p.print("switch populatedField {")
-                p.print("case 0: return nil")
-                for f in fields {
-                    p.print("case \(f.number): return .\(f.swiftName)(\(f.swiftName))")
-                }
-                p.print(
-                    #"default: preconditionFailure("Internal logic error; populated oneof field \(populatedField) is not a member of this oneof")"#
-                )
-                p.print("}")
-            }
-            p.print("}")
-            p.print("set {")
-            p.withIndentation { p in
-                p.print("switch newValue {")
-                p.print("case nil: _uniqueStorage().clearPopulatedOneofMember(at: \(oneofOffset))")
-                for f in fields {
-                    p.print("case .\(f.swiftName)(let value)?: self.\(f.swiftName) = value")
-                }
-                p.print("}")
-            }
-            p.print("}")
+        let getCases = p.captureList(fields, style: .lines) { p, f in
+            p.emit("case \(f.number): return .\(f.swiftName)(\(f.swiftName))")
         }
-        p.print("}")
+        let setCases = p.captureList(fields, style: .lines) { p, f in
+            p.emit("case .\(f.swiftName)(let value)?: self.\(f.swiftName) = value")
+        }
+
+        p.emit { v in
+            """
+
+            \(comments)
+            \(v.visibility) var \(swiftFieldName): \(swiftFullName)? {
+              get {
+                let populatedField = _storage.populatedOneofMember(at: \(Int(oneofOffset)))
+                switch populatedField {
+                case 0: return nil
+                \(getCases)
+                default: preconditionFailure("Internal logic error; populated oneof field \\(populatedField) is not a member of this oneof")
+                }
+              }
+              set {
+                switch newValue {
+                case nil: _uniqueStorage().clearPopulatedOneofMember(at: \(Int(oneofOffset)))
+                \(setCases)
+                }
+              }
+            }
+            """
+        }
     }
 
     // MARK: Things brindged from MemberFieldGenerator
 
-    func generateInterface(printer p: inout CodePrinter, field: MemberFieldGenerator) {
+    func generateInterface(printer p: inout SourcePrinter, field: MemberFieldGenerator) {
         // First field causes the oneof enum to get generated.
         if field === fields.first {
-            gerenateOneofEnumProperty(printer: &p, oneofOffset: field.oneofOffset)
+            generateOneofEnumProperty(printer: &p, oneofOffset: field.oneofOffset)
         }
 
-        let visibility = generatorOptions.visibilitySourceSnippet
         let oneofPresence = "(\(field.oneofOffset), \(field.number))"
 
         // Only generate a default value expression for the getter if the proto contained an
@@ -314,11 +321,6 @@ class OneofGenerator {
             defaultValueArgument = field.hasExplicitDefaultValue ? "default: \(field.swiftDefaultValue), " : ""
         }
 
-        // The individual member accessors manipulate the underlying storage directly.
-        p.print(
-            "",
-            "\(field.comments)\(visibility)var \(field.swiftName): \(field.swiftType) {"
-        )
         let atLabel = field.storageBucket == .stable ? "at" : "atIndex"
         let getCall: String
         let setCall: String
@@ -357,10 +359,17 @@ class OneofGenerator {
             setCall =
                 "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence))"
         }
-        p.printIndented(
-            "get { return _storage.\(getCall) }",
-            "set { _uniqueStorage().\(setCall) }"
-        )
-        p.print("}")
+
+        // The individual member accessors manipulate the underlying storage directly.
+        p.emit { v in
+            """
+
+            \(field.comments)
+            \(v.visibility) var \(field.swiftName): \(field.swiftType) {
+              get { return _storage.\(getCall) }
+              set { _uniqueStorage().\(setCall) }
+            }
+            """
+        }
     }
 }

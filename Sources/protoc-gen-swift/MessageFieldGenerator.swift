@@ -8,8 +8,8 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// This code mostly handles the complex mapping between proto types and
-/// the types provided by the Swift Protobuf Runtime.
+/// This code mostly handles the complex mapping between proto types and the types provided by the Swift Protobuf
+/// Runtime.
 ///
 // -----------------------------------------------------------------------------
 import Foundation
@@ -140,16 +140,11 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
         super.init(descriptor: descriptor)
     }
 
-    func generateInterface(printer p: inout CodePrinter) {
-        let visibility = generatorOptions.visibilitySourceSnippet
-        p.print()
-
+    func generateInterface(printer p: inout SourcePrinter) {
         // Compute the byte offset and mask for the field's has-bit.
         let hasByte = hasBitIndex / 8
         let hasMask = 1 << (hasBitIndex & 7)
         let hasBitArgument = "hasBit: (\(hasByte), \(hasMask))"
-
-        p.print("\(comments)\(visibility)var \(swiftName): \(swiftType) {")
 
         // The `willBeSet` argument to `MessageStorage.updateValue` depends on a variety of
         // factors, such as the field's presence (or lack thereof) or whether it is a repeated
@@ -238,22 +233,19 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             setCall =
                 "updateValue(\(atLabel): \(storageOffsetOrIndex), to: newValue, \(willBeSetArgument)\(hasBitArgument))"
         }
-        p.printIndented(
-            "get { _storage.\(getCall) }",
-            "set { _uniqueStorage().\(setCall) }"
-        )
-        p.print("}")
+
+        p.emit { v in
+            """
+
+            \(comments)
+            \(v.visibility) var \(swiftName): \(swiftType) {
+              get { _storage.\(getCall) }
+              set { _uniqueStorage().\(setCall) }
+            }
+            """
+        }
 
         guard hasFieldPresence else { return }
-
-        p.print(
-            "/// Returns true if `\(swiftName)` has been explicitly set.",
-            "\(visibility)var \(swiftHasName): Swift.Bool { _storage.isPresent(\(hasBitArgument)) }"
-        )
-
-        p.print(
-            "/// Clears the value of `\(swiftName)`. Subsequent reads from it will return its default value."
-        )
 
         let clearCall: String
         switch storageBucket {
@@ -277,8 +269,14 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
         default:
             clearCall = "clearValue(\(atLabel): \(storageOffsetOrIndex), type: \(swiftType).self, \(hasBitArgument))"
         }
-        p.print(
-            "\(visibility)mutating func \(swiftClearName)() { _uniqueStorage().\(clearCall) }"
-        )
+
+        p.emit { v in
+            """
+            /// Returns true if `\(swiftName)` has been explicitly set.
+            \(v.visibility) var \(swiftHasName): Swift.Bool { _storage.isPresent(\(hasBitArgument)) }
+            /// Clears the value of `\(swiftName)`. Subsequent reads from it will return its default value.
+            \(v.visibility) mutating func \(swiftClearName)() { _uniqueStorage().\(clearCall) }
+            """
+        }
     }
 }

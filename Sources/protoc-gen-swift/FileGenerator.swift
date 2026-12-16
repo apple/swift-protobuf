@@ -227,23 +227,25 @@ package class FileGenerator {
                 "// MARK: - Extension support defined in \(filename)."
             )
 
-            // Generate the Swift Extensions on the Messages that provide the api
-            // for using the protobuf extension.
-            extensionSet.generateMessageSwiftExtensions(printer: &p)
+            try p.appendFromSourcePrinter(generatorOptions: generatorOptions, namer: namer) { sp in
+                // Generate the Swift Extensions on the Messages that provide the api
+                // for using the protobuf extension.
+                extensionSet.generateMessageSwiftExtensions(printer: &sp)
 
-            // Generate a registry for the file.
-            extensionSet.generateFileProtobufExtensionRegistry(printer: &p)
+                // Generate a registry for the file.
+                extensionSet.generateFileProtobufExtensionRegistry(printer: &sp)
 
-            // Generate the Extension's declarations (used by the two above things).
-            //
-            // This is done after the other two as the only time developers will need
-            // these symbols is if they are manually building their own ExtensionMap;
-            // so the others are assumed more interesting.
-            try extensionSet.generateProtobufExtensionDeclarations(printer: &p)
+                // Generate the Extension's declarations (used by the two above things).
+                //
+                // This is done after the other two as the only time developers will need
+                // these symbols is if they are manually building their own ExtensionMap;
+                // so the others are assumed more interesting.
+                try extensionSet.generateProtobufExtensionDeclarations(printer: &sp)
 
-            // Keep the schemas of types used by extensions of messages from other files alive
-            // when reflection is used (weak imports only).
-            extensionSet.generateCrossFileExtensionLiveSupport(printer: &p)
+                // Keep the schemas of types used by extensions of messages from other files alive
+                // when reflection is used (weak imports only).
+                extensionSet.generateCrossFileExtensionLiveSupport(printer: &sp)
+            }
         }
 
         if !enums.isEmpty || !messages.isEmpty {
