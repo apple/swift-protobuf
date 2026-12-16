@@ -23,7 +23,7 @@ public struct Version {
     /// Major version.
     public static let major = 1
     /// Minor version.
-    public static let minor = 43
+    public static let minor = 44
     /// Revision number.
     public static let revision = 0
 
