@@ -20,3 +20,7 @@ mined_words.txt
 failing_tests.txt
 nonexistent_tests.txt
 succeeding_tests.txt
+
+# Runtime benchmark build artifacts and generated protos
+Benchmarks/Runtime/.build
+Benchmarks/Runtime/Sources/RuntimeBenchmarkProtos/*.pb.swift
