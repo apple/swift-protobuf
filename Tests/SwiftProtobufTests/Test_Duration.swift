@@ -489,6 +489,90 @@ final class Test_Duration: XCTestCase, PBTestHelpers {
             XCTAssertEqual(pd.seconds, -123)
             XCTAssertEqual(pd.nanos, -123_456_790)
         }
+
+        // All six FloatingPointRoundingRule cases across exact, sub-nanosecond, even/odd halfway,
+        // non-halfway, rollover, and near-second Double-precision boundary durations.
+        do {
+            let allRules: [FloatingPointRoundingRule] = [
+                .towardZero, .awayFromZero, .up, .down, .toNearestOrAwayFromZero, .toNearestOrEven,
+            ]
+            // Exact values are unchanged by every rounding rule.
+            let exactCases: [(Int64, Int64, Int64, Int32)] = [
+                (0, 0, 0, 0),
+                (1, 0, 1, 0),
+                (-1, 0, -1, 0),
+                (0, 1_000_000_000, 0, 1),
+                (0, -1_000_000_000, 0, -1),
+                (0, 2_000_000_000, 0, 2),
+                (0, -2_000_000_000, 0, -2),
+            ]
+            for (s, a, expS, expN) in exactCases {
+                let sd = Duration(secondsComponent: s, attosecondsComponent: a)
+                let expected = Google_Protobuf_Duration(seconds: expS, nanos: expN)
+                for rule in allRules {
+                    XCTAssertEqual(
+                        Google_Protobuf_Duration(rounding: sd, rule: rule),
+                        expected,
+                        "for \(sd) with rule \(rule)"
+                    )
+                }
+            }
+
+            // Strictly positive fractional durations checked as both +sd and -sd across all rules.
+            typealias Parts = (Int64, Int32)
+            typealias FracCase = (s: Int64, a: Int64, lo: Parts, hi: Parts, nearestAway: Parts, nearestEven: Parts)
+            let fractionalCases: [FracCase] = [
+                // Sub-nanosecond (+1 atto) at zero and non-zero seconds
+                (0, 1, (0, 0), (0, 1), (0, 0), (0, 0)),
+                (1, 1, (1, 0), (1, 1), (1, 0), (1, 0)),
+                // Even and odd halfway values (0.5, 1.5, 2.5, 3.5 ns) and non-zero seconds
+                (0, 500_000_000, (0, 0), (0, 1), (0, 1), (0, 0)),
+                (0, 1_500_000_000, (0, 1), (0, 2), (0, 2), (0, 2)),
+                (0, 2_500_000_000, (0, 2), (0, 3), (0, 3), (0, 2)),
+                (0, 3_500_000_000, (0, 3), (0, 4), (0, 4), (0, 4)),
+                (1, 500_000_000, (1, 0), (1, 1), (1, 1), (1, 0)),
+                (1, 1_500_000_000, (1, 1), (1, 2), (1, 2), (1, 2)),
+                // Non-halfway (< 0.5 odd, > 0.5 even) and non-zero seconds + 1 atto
+                (0, 1_499_999_999, (0, 1), (0, 2), (0, 1), (0, 1)),
+                (0, 2_500_000_001, (0, 2), (0, 3), (0, 3), (0, 3)),
+                (1, 1_000_000_001, (1, 1), (1, 2), (1, 1), (1, 1)),
+                // Near-second rollover and Double-precision boundaries
+                (0, 999_999_998_500_000_000, (0, 999_999_998), (0, 999_999_999), (0, 999_999_999), (0, 999_999_998)),
+                (0, 999_999_998_500_000_001, (0, 999_999_998), (0, 999_999_999), (0, 999_999_999), (0, 999_999_999)),
+                (0, 999_999_999_000_000_001, (0, 999_999_999), (1, 0), (0, 999_999_999), (0, 999_999_999)),
+                (0, 999_999_999_499_999_999, (0, 999_999_999), (1, 0), (0, 999_999_999), (0, 999_999_999)),
+                (0, 999_999_999_500_000_000, (0, 999_999_999), (1, 0), (1, 0), (1, 0)),
+                (0, 999_999_999_999_999_999, (0, 999_999_999), (1, 0), (1, 0), (1, 0)),
+            ]
+            for (s, a, lo, hi, nearestAway, nearestEven) in fractionalCases {
+                let sd = Duration(secondsComponent: s, attosecondsComponent: a)
+                let posChecks: [(FloatingPointRoundingRule, Parts)] = [
+                    (.towardZero, lo), (.awayFromZero, hi), (.up, hi), (.down, lo),
+                    (.toNearestOrAwayFromZero, nearestAway), (.toNearestOrEven, nearestEven),
+                ]
+                for (rule, (expS, expN)) in posChecks {
+                    XCTAssertEqual(
+                        Google_Protobuf_Duration(rounding: sd, rule: rule),
+                        Google_Protobuf_Duration(seconds: expS, nanos: expN),
+                        "for \(sd) with rule \(rule)"
+                    )
+                }
+                let neg = .zero - sd
+                let negChecks: [(FloatingPointRoundingRule, Parts)] = [
+                    (.towardZero, (-lo.0, -lo.1)), (.awayFromZero, (-hi.0, -hi.1)),
+                    (.up, (-lo.0, -lo.1)), (.down, (-hi.0, -hi.1)),
+                    (.toNearestOrAwayFromZero, (-nearestAway.0, -nearestAway.1)),
+                    (.toNearestOrEven, (-nearestEven.0, -nearestEven.1)),
+                ]
+                for (rule, (expS, expN)) in negChecks {
+                    XCTAssertEqual(
+                        Google_Protobuf_Duration(rounding: neg, rule: rule),
+                        Google_Protobuf_Duration(seconds: expS, nanos: expN),
+                        "for \(neg) with rule \(rule)"
+                    )
+                }
+            }
+        }
     }
 
     func testConvertToStdlibDuration() throws {
