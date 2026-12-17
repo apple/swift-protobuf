@@ -31,6 +31,9 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 SWIFT="${SWIFT:-swift}"
 PYTHON="${PYTHON:-python3}"
 export PYTHONDONTWRITEBYTECODE=1
+# Disable per-process randomized Swift Hasher seeds so Dictionary iteration
+# order, hash probing, and map sorting remain deterministic across revisions.
+export SWIFT_DETERMINISTIC_HASHING=1
 
 BUILD_ROOT="${SCRIPT_DIR}/.build"
 BASELINES=()
