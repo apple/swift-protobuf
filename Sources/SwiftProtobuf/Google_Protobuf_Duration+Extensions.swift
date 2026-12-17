@@ -217,37 +217,11 @@ extension Google_Protobuf_Duration {
         let attos = duration.components.attoseconds
         let wholeNanos = attos / attosPerNanosecond
         let remAttos = attos % attosPerNanosecond
-        let halfNano = attosPerNanosecond / 2
-        let adjustment: Int64
-        switch rule {
-        case .towardZero:
-            adjustment = 0
-        case .awayFromZero:
-            adjustment = remAttos > 0 ? 1 : (remAttos < 0 ? -1 : 0)
-        case .up:
-            adjustment = remAttos > 0 ? 1 : 0
-        case .down:
-            adjustment = remAttos < 0 ? -1 : 0
-        case .toNearestOrAwayFromZero:
-            adjustment = remAttos >= halfNano ? 1 : (remAttos <= -halfNano ? -1 : 0)
-        case .toNearestOrEven:
-            if remAttos > halfNano {
-                adjustment = 1
-            } else if remAttos < -halfNano {
-                adjustment = -1
-            } else if remAttos == halfNano {
-                adjustment = wholeNanos % 2 != 0 ? 1 : 0
-            } else if remAttos == -halfNano {
-                adjustment = wholeNanos % 2 != 0 ? -1 : 0
-            } else {
-                adjustment = 0
-            }
-        @unknown default:
-            let fracNanos =
-                (Double(remAttos) / Double(attosPerNanosecond)).rounded(rule)
-            adjustment = Int64(fracNanos)
-        }
-        let nanos = wholeNanos &+ adjustment
+        // Round (wholeNanos % 2) + fraction so .toNearestOrEven sees the right parity
+        // without Double losing attosecond precision (1e9 is even).
+        let parity = wholeNanos % 2
+        let rounded = (Double(parity) + Double(remAttos) / Double(attosPerNanosecond)).rounded(rule)
+        let nanos = wholeNanos + (Int64(rounded) - parity)
         // Normalize is here incase things round up to a full second worth of nanos.
         let (s, n) = normalizeForDuration(seconds: secs, nanos: nanos)
         self.init(seconds: s, nanos: n)
