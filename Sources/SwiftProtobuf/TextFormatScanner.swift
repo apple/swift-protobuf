@@ -885,16 +885,22 @@ internal struct TextFormatScanner {
                 asciiUpperE:  // 0...9, ., +, -, e, E
                 p += 1
             case asciiLowerF, asciiUpperF:  // f or F
-                let d = doubleParser.utf8ToDouble(
-                    bytes: UnsafeRawBufferPointer(
-                        start: start,
-                        count: p - start
-                    ),
-                    finiteOnly: false
-                )
+                let count = p - start
                 // Just skip the 'f'/'F'
                 p += 1
                 if isAlphanumericNext() {
+                    p = start
+                    return nil
+                }
+                guard
+                    let d = doubleParser.utf8ToDouble(
+                        bytes: UnsafeRawBufferPointer(
+                            start: start,
+                            count: count
+                        ),
+                        finiteOnly: false
+                    )
+                else {
                     p = start
                     return nil
                 }
@@ -908,13 +914,18 @@ internal struct TextFormatScanner {
             p = start
             return nil
         }
-        let d = doubleParser.utf8ToDouble(
-            bytes: UnsafeRawBufferPointer(
-                start: start,
-                count: p - start
-            ),
-            finiteOnly: false
-        )
+        guard
+            let d = doubleParser.utf8ToDouble(
+                bytes: UnsafeRawBufferPointer(
+                    start: start,
+                    count: p - start
+                ),
+                finiteOnly: false
+            )
+        else {
+            p = start
+            return nil
+        }
         skipWhitespace()
         return d
     }
