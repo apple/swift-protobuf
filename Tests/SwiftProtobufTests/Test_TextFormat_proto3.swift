@@ -506,8 +506,10 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeFails("optional_float: 1.5foptional_int32: 1\n")
         assertTextFormatDecodeFails("optional_float: 1.5f9: 2\n")
         assertTextFormatDecodeFails("optional_float: 1..2 nan\n")
+        assertTextFormatDecodeFails("optional_float: -1..2 nan\n")
         assertTextFormatDecodeFails("optional_float: 1e+ inf\n")
         assertTextFormatDecodeFails("optional_float: 1..2f infinity\n")
+        assertTextFormatDecodeFails("optional_float: 1..2F infinity\n")
         assertTextFormatDecodeSucceeds("optional_float: 1.5f optional_int32: 1\n") { (o: MessageTestType) in
             o.optionalFloat == 1.5 && o.optionalInt32 == 1
         }
@@ -621,8 +623,10 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeFails("optional_double: 1.5Foptional_int32: 1\n")
         assertTextFormatDecodeFails("optional_double: 1.5F9: 2\n")
         assertTextFormatDecodeFails("optional_double: 1..2 nan\n")
+        assertTextFormatDecodeFails("optional_double: -1..2 nan\n")
         assertTextFormatDecodeFails("optional_double: 1e+ inf\n")
         assertTextFormatDecodeFails("optional_double: 1..2f infinity\n")
+        assertTextFormatDecodeFails("optional_double: 1..2F infinity\n")
         assertTextFormatDecodeSucceeds("optional_double: 1e5#comment\noptional_int32: 1\n") { (o: MessageTestType) in
             o.optionalDouble == 100000 && o.optionalInt32 == 1
         }

@@ -418,6 +418,17 @@ final class Test_TextFormatDecodingOptions: XCTestCase {
         assertDecodeIgnoringUnknownsSucceeds("double", "-nan")
         assertDecodeIgnoringUnknownsSucceeds("double", "inf")
         assertDecodeIgnoringUnknownsSucceeds("double", "-inf")
+
+        assertDecodeIgnoringUnknownsFails("float", "1..2 nan")
+        assertDecodeIgnoringUnknownsFails("float", "-1..2 nan")
+        assertDecodeIgnoringUnknownsFails("float", "1e+ inf")
+        assertDecodeIgnoringUnknownsFails("float", "1..2f infinity")
+        assertDecodeIgnoringUnknownsFails("float", "1..2F infinity")
+        assertDecodeIgnoringUnknownsFails("double", "1..2 nan")
+        assertDecodeIgnoringUnknownsFails("double", "-1..2 nan")
+        assertDecodeIgnoringUnknownsFails("double", "1e+ inf")
+        assertDecodeIgnoringUnknownsFails("double", "1..2f infinity")
+        assertDecodeIgnoringUnknownsFails("double", "1..2F infinity")
     }
 
     func testIgnoreUnknown_Messages() {
