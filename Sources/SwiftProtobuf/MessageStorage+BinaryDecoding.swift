@@ -243,14 +243,15 @@ extension MessageStorage {
             if !success && !options.discardUnknownFields {
                 // Re-parse the entire map entry as unknown fields.
                 let fieldTag = FieldTag(fieldNumber: tag.fieldNumber, wireFormat: .lengthDelimited)
-                let bodySize = slice.count
-                let tagAndSizeSize = fieldTag.encodedSize + Varint.encodedSize(of: Int64(bodySize))
-                var tagAndSizeData = Data(count: tagAndSizeSize)
-                tagAndSizeData.withUnsafeMutableBytes { body in
-                    var encoder = BinaryEncoder(forWritingInto: body)
-                    encoder.startField(tag: fieldTag)
-                    encoder.putVarInt(value: UInt64(bodySize))
-                    unknownFields.append(protobufBytes: UnsafeRawBufferPointer(body))
+                let bodySize = UInt64(slice.count)
+                // A field tag (up to 5 bytes) and length varint (up to 10 bytes) always fit in 16 bytes.
+                withUnsafeTemporaryAllocation(byteCount: 16, alignment: 1) { buffer in
+                    let base = buffer.baseAddress!
+                    var ptr = Varint.encode(fieldTag.rawValue, to: base)
+                    ptr = Varint.encode(bodySize, to: ptr)
+                    unknownFields.append(
+                        protobufBytes: UnsafeRawBufferPointer(start: base, count: base.distance(to: ptr))
+                    )
                 }
                 unknownFields.append(protobufBytes: slice)
             }
@@ -828,13 +829,14 @@ extension MessageStorage {
             // ourselves. The `decodeUnknownField` flow assumes that we've only read the tag and
             // are positioned at the beginning of the value.
             let fieldTag = FieldTag(fieldNumber: fieldNumber, wireFormat: .varint)
-            let fieldSize = fieldTag.encodedSize + Varint.encodedSize(of: Int64(rawValue))
-            var field = Data(count: fieldSize)
-            field.withUnsafeMutableBytes { body in
-                var encoder = BinaryEncoder(forWritingInto: body)
-                encoder.startField(tag: fieldTag)
-                encoder.putVarInt(value: Int64(rawValue))
-                unknownFields.append(protobufBytes: UnsafeRawBufferPointer(body))
+            // A field tag (up to 5 bytes) and signed varint value (up to 10 bytes) always fit in 16 bytes.
+            withUnsafeTemporaryAllocation(byteCount: 16, alignment: 1) { buffer in
+                let base = buffer.baseAddress!
+                var ptr = Varint.encode(fieldTag.rawValue, to: base)
+                ptr = Varint.encode(Int64(rawValue), to: ptr)
+                unknownFields.append(
+                    protobufBytes: UnsafeRawBufferPointer(start: base, count: base.distance(to: ptr))
+                )
             }
             return
         }
@@ -900,12 +902,13 @@ extension MessageStorage {
         let fieldSize = fieldTag.encodedSize + Varint.encodedSize(of: Int64(bodySize)) + bodySize
         var field = Data(count: fieldSize)
         field.withUnsafeMutableBytes { body in
-            var encoder = BinaryEncoder(forWritingInto: body)
-            encoder.startField(tag: fieldTag)
-            encoder.putVarInt(value: Int64(bodySize))
+            let base = body.baseAddress!
+            var ptr = Varint.encode(fieldTag.rawValue, to: base)
+            ptr = Varint.encode(Int64(bodySize), to: ptr)
             for value in invalidValues {
-                encoder.putVarInt(value: Int64(value))
+                ptr = Varint.encode(Int64(value), to: ptr)
             }
+            assert(base.distance(to: ptr) == fieldSize)
             unknownFields.append(protobufBytes: UnsafeRawBufferPointer(body))
         }
     }

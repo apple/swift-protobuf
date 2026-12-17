@@ -75,4 +75,41 @@ package enum Varint {
         }
         return ints
     }
+
+    /// Encodes an unsigned 64-bit integer as a varint into the buffer at `pointer`, returning the pointer immediately
+    /// past the last written byte.
+    ///
+    /// - Precondition: `pointer` must have space for at least `Varint.encodedSize(of: value)` bytes (at most 10 bytes).
+    @discardableResult
+    static func encode(_ value: UInt64, to pointer: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+        var v = value
+        var p = pointer
+        while v > 127 {
+            p.storeBytes(of: UInt8(truncatingIfNeeded: v & 0x7f) | 0x80, as: UInt8.self)
+            p += 1
+            v >>= 7
+        }
+        p.storeBytes(of: UInt8(truncatingIfNeeded: v), as: UInt8.self)
+        return p + 1
+    }
+
+    /// Encodes an unsigned 32-bit integer as a varint into the buffer at `pointer`, returning the pointer immediately
+    /// past the last written byte.
+    ///
+    /// - Precondition: `pointer` must have space for at least `Varint.encodedSize(of: value)` bytes (at most 5 bytes).
+    @discardableResult
+    @inline(__always)
+    static func encode(_ value: UInt32, to pointer: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+        encode(UInt64(value), to: pointer)
+    }
+
+    /// Encodes a signed 64-bit integer as a two's-complement varint into the buffer at `pointer`, returning the pointer
+    /// immediately past the last written byte.
+    ///
+    /// - Precondition: `pointer` must have space for at least `Varint.encodedSize(of: value)` bytes (at most 10 bytes).
+    @discardableResult
+    @inline(__always)
+    static func encode(_ value: Int64, to pointer: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+        encode(UInt64(bitPattern: value), to: pointer)
+    }
 }

@@ -81,6 +81,8 @@ add_library(SwiftProtobuf
   MessageStorage+Witnesses.swift
   MessageWitnesses.swift
   PresentFieldValue.swift
+  PresentFieldValue+BinaryEncoding.swift
+  PresentFieldValue+BinarySize.swift
   ProtobufAPIVersionCheck.swift
   ProtobufMapParticipant.swift
   ReflectionTable.swift

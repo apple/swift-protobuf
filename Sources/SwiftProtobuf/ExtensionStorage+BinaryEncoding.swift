@@ -37,9 +37,9 @@ extension ExtensionStorage {
 }
 
 extension ExtensionValueStorage {
-    /// Indicates whether this value is serialized as a MessageSet item, which is the case for
-    /// singular message extensions of a message that uses the MessageSet wire format.
-    var isMessageSetItem: Bool {
+    /// Indicates whether this value is serialized as a MessageSet item, which is the case for singular message
+    /// extensions of a message that uses the MessageSet wire format.
+    fileprivate var isMessageSetItem: Bool {
         let field = schema.field
         return field.fieldMode.cardinality == .scalar && field.rawFieldType == .message
             && schema.extendedMessage.extensibilityMode == .messageSet
@@ -57,12 +57,4 @@ private var messageSetTypeIDTag: FieldTag {
 }
 private var messageSetMessageTag: FieldTag {
     .init(fieldNumber: Int(KnownField.messageSetMessage.number), wireFormat: .lengthDelimited)
-}
-
-// The size of all the tags needed to write out an extension in MessageSet format.
-var messageSetItemTagsEncodedSize: Int {
-    messageSetItemStartTag.encodedSize
-        + messageSetItemEndTag.encodedSize
-        + messageSetTypeIDTag.encodedSize
-        + messageSetMessageTag.encodedSize
 }
