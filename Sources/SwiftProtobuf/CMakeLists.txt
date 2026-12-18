@@ -23,7 +23,6 @@ add_library(SwiftProtobuf
   ExtensionSchema.swift
   ExtensionStorage.swift
   ExtensionStorage+BinaryEncoding.swift
-  ExtensionStorage+BinarySize.swift
   ExtensionStorage+JSONDecoding.swift
   ExtensionStorage+JSONEncoding.swift
   ExtensionStorage+TextDecoding.swift
@@ -70,7 +69,6 @@ add_library(SwiftProtobuf
   MessageStorage.swift
   MessageStorage+BinaryDecoding.swift
   MessageStorage+BinaryEncoding.swift
-  MessageStorage+BinarySize.swift
   MessageStorage+Equality.swift
   MessageStorage+FieldMask.swift
   MessageStorage+Hashing.swift
@@ -82,7 +80,6 @@ add_library(SwiftProtobuf
   MessageWitnesses.swift
   PresentFieldValue.swift
   PresentFieldValue+BinaryEncoding.swift
-  PresentFieldValue+BinarySize.swift
   ProtobufAPIVersionCheck.swift
   ProtobufMapParticipant.swift
   ReflectionTable.swift

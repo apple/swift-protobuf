@@ -9,16 +9,16 @@
 // -----------------------------------------------------------------------------
 ///
 /// Represents an in-memory reference to the value of a single present field, shared by both regular fields and
-/// extension fields for binary size calculation and binary encoding.
+/// extension fields for binary encoding.
 ///
 // -----------------------------------------------------------------------------
 
 /// A reference to the in-memory value of a single present, non-map field.
 ///
 /// Regular fields (stored in a `MessageStorage` buffer) and extension fields (stored in an `ExtensionValueStorage`) use
-/// the same in-memory representation for their values, so the binary size computation and encoding of a single field is
-/// implemented once here and shared by both. The two kinds of storage only differ in where the value lives and how the
-/// schema of a submessage or enum field is resolved.
+/// the same in-memory representation for their values, so the binary encoding of a single field is implemented once
+/// here and shared by both. The two kinds of storage only differ in where the value lives and how the schema of a
+/// submessage or enum field is resolved.
 ///
 /// The pointer is only valid until the storage that owns the value is mutated or destroyed, so a `PresentFieldValue`
 /// must not escape the scope in which it was created.
@@ -89,9 +89,9 @@ struct PresentFieldValue {
     /// Calls the given function with the raw bytes of the elements of the repeated numeric (non-enum) field whose array
     /// is stored at the given pointer, and returns its result.
     ///
-    /// The array is accessed using its actual element type; only the element bytes are passed on, which lets the size
-    /// and encoding loops be shared among types that use the same representation. This is deliberately not generic over
-    /// the result so that it is emitted only once.
+    /// The array is accessed using its actual element type; only the element bytes are passed on, which lets the
+    /// encoding loops be shared among types that use the same representation. This is deliberately not generic over the
+    /// result so that it is emitted only once.
     @inline(never)
     static func withNumericArrayBytes(
         of rawFieldType: RawFieldType,
@@ -130,7 +130,7 @@ struct PresentFieldValue {
     /// varint-encoded numeric type stored at the given pointer.
     ///
     /// Every varint-encoded type (`bool`, `enum`, `int32`, `sint32`, `uint32`, `int64`, `sint64`, and `uint64`) goes
-    /// through this function, so the size computation and the encoder share a single `UInt64` varint core.
+    /// through this function, so the encoder shares a single `UInt64` varint core.
     static func varintWireValue(of rawFieldType: RawFieldType, at pointer: UnsafeRawPointer) -> UInt64 {
         switch rawFieldType {
         case .bool:

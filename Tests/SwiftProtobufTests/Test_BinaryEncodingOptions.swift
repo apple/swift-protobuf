@@ -604,7 +604,7 @@ struct BinaryEncoderVarintTests: ~Copyable {
             var msg = SwiftProtoTesting_TestAllTypes()
             msg.optionalBytes = Data((0..<payloadSize).map { UInt8($0 & 0xff) })
 
-            let expectedSize = msg.storageForRuntime.serializedBytesSize()
+            let expectedSize = 1 + Varint.encodedSize(of: UInt64(payloadSize)) + payloadSize
             let asArray: [UInt8] = try msg.serializedBytes()
             let asData: Data = try msg.serializedBytes()
             #expect(asArray.count == expectedSize)
@@ -671,8 +671,6 @@ struct BinaryEncoderVarintTests: ~Copyable {
         }
 
         let encoded: [UInt8] = try deep.serializedBytes()
-        let expectedDeepSize = deep.storageForRuntime.serializedBytesSize()
-        #expect(encoded.count == expectedDeepSize)
         #expect(encoded.count > 256)
 
         var decodeOptions = BinaryDecodingOptions()
@@ -756,8 +754,6 @@ struct BinaryEncoderVarintTests: ~Copyable {
         packed.packedDouble = [-2.5, 0.0, 3.141592653589793, Double.greatestFiniteMagnitude]
 
         let packedBytes: [UInt8] = try packed.serializedBytes()
-        let expectedPackedSize = packed.storageForRuntime.serializedBytesSize()
-        #expect(packedBytes.count == expectedPackedSize)
         #expect(packedBytes.count > 1024)
         let decodedPacked = try SwiftProtoTesting_TestPackedTypes(serializedBytes: packedBytes)
         #expect(decodedPacked == packed)
@@ -772,8 +768,6 @@ struct BinaryEncoderVarintTests: ~Copyable {
         unpacked.unpackedDouble = [-1.0, 0.5, 42.25]
 
         let unpackedBytes: [UInt8] = try unpacked.serializedBytes()
-        let expectedUnpackedSize = unpacked.storageForRuntime.serializedBytesSize()
-        #expect(unpackedBytes.count == expectedUnpackedSize)
         let decodedUnpacked = try SwiftProtoTesting_TestUnpackedTypes(serializedBytes: unpackedBytes)
         #expect(decodedUnpacked == unpacked)
     }
@@ -790,7 +784,7 @@ struct BinaryEncoderVarintTests: ~Copyable {
             var msg = SwiftProtoTesting_TestAllTypes()
             msg.optionalString = bridged
             let bytes: [UInt8] = try msg.serializedBytes()
-            let expectedStringSize = msg.storageForRuntime.serializedBytesSize()
+            let expectedStringSize = 1 + Varint.encodedSize(of: UInt64(base.utf8.count)) + base.utf8.count
             #expect(bytes.count == expectedStringSize)
             let decoded = try SwiftProtoTesting_TestAllTypes(serializedBytes: bytes)
             #expect(decoded.optionalString == base)
