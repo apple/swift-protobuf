@@ -42,6 +42,14 @@ class MessageGenerator {
         self.descriptor = descriptor
         self.generatorOptions = generatorOptions
         self.namer = namer
+        // `Protos/Sources/SwiftProtobuf/implicit_weak_message.proto` is generated into
+        // `Sources/SwiftProtobuf` alongside the Well-Known Types with `Visibility=Public` so we
+        // don't have to hand-maintain its table-driven schema and reflection data. However,
+        // `SwiftProtobuf_ImplicitWeakMessage` is purely an internal runtime placeholder used when a
+        // weakly-linked message's schema or concrete type is dead-stripped by the linker, and is
+        // never referenced by generated client code; recognizing it here forces `internal`
+        // visibility (keeping it out of `SwiftProtobuf`'s public API) and adds its `init(schema:)`
+        // initializer.
         self.isImplicitWeakMessage = (descriptor.fullName == "swift_protobuf.ImplicitWeakMessage")
         swiftRelativeName = namer.relativeName(message: descriptor)
         swiftFullName = namer.fullName(message: descriptor)

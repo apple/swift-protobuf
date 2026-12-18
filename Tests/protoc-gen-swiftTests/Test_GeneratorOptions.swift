@@ -89,7 +89,7 @@ private struct FakeParameter: CodeGeneratorParameter {
             ])
         )
         #expect(options.enumGeneration == .nonexhaustive)
-        #expect(options.enumAnnotation == "@nonexhaustive ")
+        #expect(options.enumAnnotation == "@nonexhaustive")
     }
     do {
         let options = try GeneratorOptions(
@@ -99,7 +99,7 @@ private struct FakeParameter: CodeGeneratorParameter {
             ])
         )
         #expect(options.enumGeneration == .nonexhaustiveWarn)
-        #expect(options.enumAnnotation == "@nonexhaustive(warn) ")
+        #expect(options.enumAnnotation == "@nonexhaustive(warn)")
     }
     #expect(throws: (any Error).self) {
         try GeneratorOptions(parameter: FakeParameter(pairs: [("EnumGeneration", "NonExhaustive")]))

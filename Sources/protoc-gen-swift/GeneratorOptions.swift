@@ -143,17 +143,8 @@ package class GeneratorOptions {
     // again, all one can do is lower the limit.
     let maxCasesInSwitch = 500
 
-    /// A string snippet to insert for the @nonexhaustive attribute, or empty if not applicable.
+    /// The `@nonexhaustive` attribute to insert on generated open and oneof enums, or empty if not applicable.
     package var enumAnnotation: String {
-        switch enumGeneration {
-        case .none: return ""
-        case .nonexhaustive: return "@nonexhaustive "
-        case .nonexhaustiveWarn: return "@nonexhaustive(warn) "
-        }
-    }
-
-    /// The `@nonexhaustive` attribute without trailing whitespace, or empty if not applicable.
-    var enumAnnotationAttribute: String {
         switch enumGeneration {
         case .none: ""
         case .nonexhaustive: "@nonexhaustive"

@@ -69,6 +69,13 @@ class EnumGenerator {
         self.enumDescriptor = descriptor
         self.generatorOptions = generatorOptions
         self.namer = namer
+        // `Protos/Sources/SwiftProtobuf/implicit_weak_message.proto` is generated into
+        // `Sources/SwiftProtobuf` alongside the Well-Known Types with `Visibility=Public` so we
+        // don't have to hand-maintain its table-driven schema and reflection data. However,
+        // `SwiftProtobuf_ImplicitWeakEnum` is purely an internal runtime placeholder used when a
+        // weakly-linked enum's schema or concrete type is dead-stripped by the linker, and is never
+        // referenced by generated client code; recognizing it here forces `internal` visibility so
+        // it stays out of `SwiftProtobuf`'s public API.
         self.isImplicitWeakEnum = (descriptor.fullName == "swift_protobuf.ImplicitWeakEnum")
 
         aliasInfo = EnumDescriptor.ValueAliasInfo(enumDescriptor: descriptor)
@@ -278,7 +285,7 @@ private final class OpenEnumGenerator: EnumGenerator {
             let comments = enumDescriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
             // `@nonexhaustive` is only valid on `public` or `package` declarations; skip it
             // when visibility is forced internal (e.g. `swift_protobuf.ImplicitWeakEnum`).
-            let enumAnnotation = p.environment.visibility.isEmpty ? "" : generatorOptions.enumAnnotationAttribute
+            let enumAnnotation = p.environment.visibility.isEmpty ? "" : generatorOptions.enumAnnotation
             let cases = p.capture { generateCaseDeclarations(to: &$0) }
             let members = [
                 p.capture { generateInitRawValue(to: &$0) },
