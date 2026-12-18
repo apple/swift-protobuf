@@ -132,6 +132,7 @@ package class GeneratorOptions {
     let experimentalStripNonfunctionalCodegen: Bool
     package let experimentalHiddenNames: ExperimentalHiddenNames
     package let experimentalWeakImports: Bool
+    package let generatedCodeInfoCommentPrefix: String?
 
     // The Swift compiler may fail when checking whether large switch statements
     // are exhaustive. See
@@ -152,6 +153,17 @@ package class GeneratorOptions {
         }
     }
 
+    /// The normalized single-line comment prefix (including leading `//` and trailing space) used when appending
+    /// base64-encoded `Google_Protobuf_GeneratedCodeInfo` metadata to generated `.pb.swift` files, or `nil` when inline
+    /// metadata emission is disabled.
+    package var normalizedGeneratedCodeInfoCommentPrefix: String? {
+        guard let prefix = generatedCodeInfoCommentPrefix else { return nil }
+        if prefix.hasPrefix("//") {
+            return "\(prefix) "
+        }
+        return "// \(prefix) "
+    }
+
     package init(parameter: any CodeGeneratorParameter) throws {
         var outputNaming: OutputNaming = .fullPath
         var enumGeneration: EnumGeneration = .none
@@ -163,6 +175,7 @@ package class GeneratorOptions {
         var experimentalStripNonfunctionalCodegen: Bool = false
         var experimentalHiddenNames: ExperimentalHiddenNames = []
         var experimentalWeakImports: Bool = false
+        var generatedCodeInfoCommentPrefix: String? = nil
 
         for pair in parameter.parsedPairs {
             switch pair.key {
@@ -257,6 +270,21 @@ package class GeneratorOptions {
                         value: pair.value
                     )
                 }
+            case "GeneratedCodeInfoCommentPrefix":
+                if pair.value.unicodeScalars.contains(where: { $0 == "\n" || $0 == "\r" }) {
+                    throw GenerationError.invalidParameterValue(
+                        name: pair.key,
+                        value: pair.value
+                    )
+                }
+                let trimmed = pair.value.trimmingCharacters(in: .whitespaces)
+                if trimmed.isEmpty {
+                    throw GenerationError.invalidParameterValue(
+                        name: pair.key,
+                        value: pair.value
+                    )
+                }
+                generatedCodeInfoCommentPrefix = trimmed
             default:
                 throw GenerationError.unknownParameter(name: pair.key)
             }
@@ -285,6 +313,7 @@ package class GeneratorOptions {
         self.experimentalStripNonfunctionalCodegen = experimentalStripNonfunctionalCodegen
         self.experimentalHiddenNames = experimentalHiddenNames
         self.experimentalWeakImports = experimentalWeakImports
+        self.generatedCodeInfoCommentPrefix = generatedCodeInfoCommentPrefix
 
         switch (implementationOnlyImports, useAccessLevelOnImports) {
         case (false, false): self.importDirective = .plain

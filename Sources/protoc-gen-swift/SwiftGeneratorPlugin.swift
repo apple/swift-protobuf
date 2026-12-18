@@ -19,9 +19,12 @@ import SwiftProtobuf
 import SwiftProtobufPluginLibrary
 
 @main
-struct SwiftGeneratorPlugin: CodeGenerator {
+package struct SwiftGeneratorPlugin: CodeGenerator {
+    private static let generatedCodeInfoBase64LineWidth = 76
 
-    func generate(
+    package init() {}
+
+    package func generate(
         files: [SwiftProtobufPluginLibrary.FileDescriptor],
         parameter: any CodeGeneratorParameter,
         protoCompilerContext: any SwiftProtobufPluginLibrary.ProtoCompilerContext,
@@ -31,16 +34,33 @@ struct SwiftGeneratorPlugin: CodeGenerator {
 
         auditProtoCVersion(context: protoCompilerContext)
         var errorString: String? = nil
+        let annotationCommentPrefix = options.normalizedGeneratedCodeInfoCommentPrefix
         for fileDescriptor in files {
             let fileGenerator = FileGenerator(fileDescriptor: fileDescriptor, generatorOptions: options)
-            var printer = SourcePrinter()
+            var printer = SourcePrinter(
+                annotationCollector: annotationCommentPrefix != nil ? GeneratedCodeInfoAnnotationCollector() : nil
+            )
             fileGenerator.generateOutputFile(printer: &printer, errorString: &errorString)
             if let errorString = errorString {
                 // If generating multiple files, scope the message with the file that triggered it.
                 let fullError = files.count > 1 ? "\(fileDescriptor.name): \(errorString)" : errorString
                 throw GenerationError.message(message: fullError)
             }
-            try generatorOutputs.add(fileName: fileGenerator.outputFilename, contents: printer.content)
+            var contents = printer.content
+            if let annotationCommentPrefix,
+                let collector = printer.annotationCollector as? GeneratedCodeInfoAnnotationCollector
+            {
+                let generatedCodeInfo = collector.generatedCodeInfo
+                if !generatedCodeInfo.annotation.isEmpty {
+                    let serialized: Data = try generatedCodeInfo.serializedBytes()
+                    let base64 = serialized.base64EncodedString()
+                    contents += Self.formatGeneratedCodeInfoComment(
+                        base64: base64,
+                        linePrefix: annotationCommentPrefix
+                    )
+                }
+            }
+            try generatorOutputs.add(fileName: fileGenerator.outputFilename, contents: contents)
 
             // If weak imports are enabled, also generate the `.pbschema.swift` files that allow us
             // to preserve schema information when reflection is used while still stripping the rest
@@ -53,19 +73,40 @@ struct SwiftGeneratorPlugin: CodeGenerator {
         }
     }
 
-    var supportedFeatures: [SwiftProtobufPluginLibrary.Google_Protobuf_Compiler_CodeGeneratorResponse.Feature] = [
-        .proto3Optional, .supportsEditions,
-    ]
+    private static func formatGeneratedCodeInfoComment(
+        base64: String,
+        linePrefix: String
+    ) -> String {
+        guard !base64.isEmpty else { return "" }
+        var lines = [String]()
+        var index = base64.startIndex
+        while index < base64.endIndex {
+            let end =
+                base64.index(
+                    index,
+                    offsetBy: generatedCodeInfoBase64LineWidth,
+                    limitedBy: base64.endIndex
+                ) ?? base64.endIndex
+            lines.append("\(linePrefix)\(base64[index..<end])")
+            index = end
+        }
+        return "\n" + lines.joined(separator: "\n") + "\n"
+    }
 
-    var supportedEditionRange: ClosedRange<Google_Protobuf_Edition> {
+    package var supportedFeatures: [SwiftProtobufPluginLibrary.Google_Protobuf_Compiler_CodeGeneratorResponse.Feature] =
+        [
+            .proto3Optional, .supportsEditions,
+        ]
+
+    package var supportedEditionRange: ClosedRange<Google_Protobuf_Edition> {
         Google_Protobuf_Edition.proto2...Google_Protobuf_Edition.edition2026
     }
 
-    var version: String? { "\(SwiftProtobuf.Version.versionString)" }
-    var copyrightLine: String? { "\(Version.copyright)" }
-    var projectURL: String? { "https://github.com/apple/swift-protobuf" }
+    package var version: String? { "\(SwiftProtobuf.Version.versionString)" }
+    package var copyrightLine: String? { "\(Version.copyright)" }
+    package var projectURL: String? { "https://github.com/apple/swift-protobuf" }
 
-    var customOptionExtensions: [ExtensionSchema] {
+    package var customOptionExtensions: [ExtensionSchema] {
         [Pb_Enumvalue_Extensions_json]
     }
 
@@ -80,7 +121,7 @@ struct SwiftGeneratorPlugin: CodeGenerator {
     }
 
     // Provide an expanded version of help.
-    func printHelp() {
+    package func printHelp() {
         print(
             """
             \(CommandLine.programName): Convert parsed proto definitions into Swift

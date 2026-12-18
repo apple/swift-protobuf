@@ -134,7 +134,7 @@ class EnumGenerator {
 
     func generateRuntimeSupport(printer p: inout SourcePrinter) {
         withEffectiveVisibility(in: &p) { p in
-            let enumAnnotation = p.annotation(for: enumDescriptor)
+            let annotatedFullName = p.annotatedTypeName(swiftFullName, for: enumDescriptor)
             if generatorOptions.experimentalWeakImports {
                 let getterSymbol = namer.dynamicSymbolName(
                     forProtoFullName: enumDescriptor.fullName,
@@ -154,7 +154,7 @@ class EnumGenerator {
                 p.emit { v in
                     """
 
-                    nonisolated extension \(swiftFullName, annotatedWith: enumAnnotation) {
+                    nonisolated extension \(annotatedFullName) {
                       \(v.visibility) static let enumSchema = \(v.pb)EnumSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))
                     }
 
@@ -175,7 +175,7 @@ class EnumGenerator {
                 p.emit { v in
                     """
 
-                    nonisolated extension \(swiftFullName, annotatedWith: enumAnnotation) {
+                    nonisolated extension \(annotatedFullName) {
                       private static let _protobuf_enumSchemaString: Swift.StaticString = "\(enumSchemaCalculator.schemaLiteral)"
                       private static let _protobuf_reflectionData: Swift.StaticString = "\(compressedReflectionData)"
                       \(v.visibility) static let enumSchema = \(v.pb)EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(v.pb)EnumWitnesses<Self>.perform)
