@@ -52,6 +52,21 @@ extension Message {
         from collection: C,
         options: JSONEncodingOptions = JSONEncodingOptions()
     ) throws -> Bytes where C.Iterator.Element == Self {
+        if Self.self is any _CustomJSONCodable.Type {
+            var encoder = JSONEncoder()
+            encoder.startArray()
+            var first = true
+            for message in collection {
+                if !first {
+                    encoder.comma()
+                }
+                first = false
+                let custom = message as! any _CustomJSONCodable
+                encoder.append(text: try custom.encodedJSONString(options: options))
+            }
+            encoder.endArray()
+            return Bytes(encoder.dataResult)
+        }
         var visitor = try JSONEncodingVisitor(type: Self.self, options: options)
         visitor.startArray()
         for message in collection {
