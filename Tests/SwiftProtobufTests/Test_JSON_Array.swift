@@ -161,4 +161,41 @@ final class Test_JSON_Array: XCTestCase, PBTestHelpers {
 
         assertJSONArrayDecodeFails("{\"repeatedNestedMessage\": []}")
     }
+
+    func testWellKnownTypeArrayRoundTrip() throws {
+        let durations = [Google_Protobuf_Duration(seconds: 1), Google_Protobuf_Duration(seconds: 2)]
+        let durationJSON = try Google_Protobuf_Duration.jsonString(from: durations)
+        XCTAssertEqual(durationJSON, "[\"1s\",\"2s\"]")
+        XCTAssertEqual(try Google_Protobuf_Duration.array(fromJSONString: durationJSON), durations)
+
+        let wrappers = [Google_Protobuf_Int32Value(5), Google_Protobuf_Int32Value(6)]
+        let wrapperJSON = try Google_Protobuf_Int32Value.jsonString(from: wrappers)
+        XCTAssertEqual(wrapperJSON, "[5,6]")
+        XCTAssertEqual(try Google_Protobuf_Int32Value.array(fromJSONString: wrapperJSON), wrappers)
+
+        let values = [Google_Protobuf_Value(stringValue: "foo"), Google_Protobuf_Value(numberValue: 1)]
+        let valueJSON = try Google_Protobuf_Value.jsonString(from: values)
+        XCTAssertEqual(valueJSON, "[\"foo\",1]")
+        XCTAssertEqual(try Google_Protobuf_Value.array(fromJSONString: valueJSON), values)
+
+        let anys = [try Google_Protobuf_Any(message: Google_Protobuf_Int32Value(1))]
+        let anyJSON = try Google_Protobuf_Any.jsonString(from: anys)
+        XCTAssertTrue(anyJSON.contains("@type"))
+        XCTAssertEqual(try Google_Protobuf_Any.array(fromJSONString: anyJSON), anys)
+
+        XCTAssertEqual(try Google_Protobuf_Duration.jsonString(from: [Google_Protobuf_Duration]()), "[]")
+    }
+
+    func testWellKnownTypeArrayOptionsAndValidation() throws {
+        var options = JSONEncodingOptions()
+        options.alwaysPrintInt64sAsNumbers = true
+        let wrappers = [Google_Protobuf_Int64Value(5)]
+        XCTAssertEqual(
+            try Google_Protobuf_Int64Value.jsonString(from: wrappers, options: options),
+            "[5]"
+        )
+
+        let invalid = [Google_Protobuf_Duration(seconds: 315_576_000_001)]
+        XCTAssertThrowsError(try Google_Protobuf_Duration.jsonString(from: invalid))
+    }
 }
