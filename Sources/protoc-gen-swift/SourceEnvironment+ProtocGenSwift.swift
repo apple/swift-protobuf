@@ -55,6 +55,24 @@ extension SourceEnvironment {
     }
 }
 
+/// Emits a possibly qualified Swift type name (such as `Outer.Inner` or `Module.Outer.Inner`), attaching a
+/// `SourceAnnotation` only to its trailing simple identifier component (`Inner`).
+struct AnnotatedTypeName: SourceRepresentable, Sendable {
+    let fullName: String
+    let annotation: SourceAnnotation?
+
+    func emitSource(into printer: inout SourcePrinter) {
+        if let dotIndex = fullName.lastIndex(of: ".") {
+            let splitIndex = fullName.index(after: dotIndex)
+            let qualifier = fullName[..<splitIndex]
+            let simpleName = fullName[splitIndex...]
+            printer.emit("\(qualifier)\(simpleName, annotatedWith: annotation)", terminator: "")
+        } else {
+            printer.emit("\(fullName, annotatedWith: annotation)", terminator: "")
+        }
+    }
+}
+
 extension SourcePrinter {
     /// Returns a `SourceAnnotation` for `descriptor` only when this printer has an active `annotationCollector`,
     /// avoiding location-path computation when annotations are disabled.
@@ -64,5 +82,18 @@ extension SourcePrinter {
     ) -> SourceAnnotation? {
         guard annotationCollector != nil else { return nil }
         return descriptor.sourceAnnotation(semantic: semantic)
+    }
+
+    /// Returns an `AnnotatedTypeName` that annotates only the trailing simple identifier of `fullName` when this
+    /// printer has an active `annotationCollector`.
+    func annotatedTypeName<T: ProvidesLocationPath>(
+        _ fullName: String,
+        for descriptor: T,
+        semantic: Google_Protobuf_GeneratedCodeInfo.Annotation.Semantic? = nil
+    ) -> AnnotatedTypeName {
+        AnnotatedTypeName(
+            fullName: fullName,
+            annotation: annotation(for: descriptor, semantic: semantic)
+        )
     }
 }

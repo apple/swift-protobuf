@@ -430,11 +430,14 @@ class ExtensionSetGenerator {
                     e.generateInterface(printer: &p)
                 }
             }
-            let typeAnnotation = p.annotation(for: group.containingDescriptor)
+            let annotatedContainingType = p.annotatedTypeName(
+                group.containingType,
+                for: group.containingDescriptor
+            )
             p.emit(
                 """
 
-                nonisolated extension \(group.containingType, annotatedWith: typeAnnotation) {
+                nonisolated extension \(annotatedContainingType) {
                   \(body)
                 """
             )
@@ -494,14 +497,14 @@ class ExtensionSetGenerator {
         for group in scopeGroups {
             if let scope = group.scope {
                 let scopeSwiftFullName = namer.fullName(message: scope)
-                let scopeAnnotation = p.annotation(for: scope)
+                let annotatedScope = p.annotatedTypeName(scopeSwiftFullName, for: scope)
                 let decls = try p.captureList(group.extensions, style: .blankLineSeparated) { p, ext in
                     try ext.generateProtobufExtensionDeclarations(printer: &p)
                 }
                 p.emit { v in
                     """
 
-                    nonisolated extension \(scopeSwiftFullName, annotatedWith: scopeAnnotation) {
+                    nonisolated extension \(annotatedScope) {
                       \(v.visibility) enum Extensions {
                         \(decls)
                       }

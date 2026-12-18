@@ -213,3 +213,45 @@ private struct FakeParameter: CodeGeneratorParameter {
     #expect(implicitWeakOutput.contains("\nnonisolated enum SwiftProtobuf_ImplicitWeakEnum:"))
     #expect(!implicitWeakOutput.contains("@nonexhaustive"))
 }
+
+@Test func generatedCodeInfoCommentPrefix() throws {
+    do {
+        let options = try GeneratorOptions(parameter: FakeParameter(pairs: []))
+        #expect(options.generatedCodeInfoCommentPrefix == nil)
+        #expect(options.normalizedGeneratedCodeInfoCommentPrefix == nil)
+    }
+    do {
+        let options = try GeneratorOptions(
+            parameter: FakeParameter(pairs: [
+                ("GeneratedCodeInfoCommentPrefix", "google.protobuf.GeneratedCodeInfo:")
+            ])
+        )
+        #expect(options.generatedCodeInfoCommentPrefix == "google.protobuf.GeneratedCodeInfo:")
+        #expect(options.normalizedGeneratedCodeInfoCommentPrefix == "// google.protobuf.GeneratedCodeInfo: ")
+    }
+    do {
+        let options = try GeneratorOptions(
+            parameter: FakeParameter(pairs: [
+                ("GeneratedCodeInfoCommentPrefix", "// google.protobuf.GeneratedCodeInfo:")
+            ])
+        )
+        #expect(options.generatedCodeInfoCommentPrefix == "// google.protobuf.GeneratedCodeInfo:")
+        #expect(options.normalizedGeneratedCodeInfoCommentPrefix == "// google.protobuf.GeneratedCodeInfo: ")
+    }
+    do {
+        let options = try GeneratorOptions(
+            parameter: FakeParameter(pairs: [
+                ("GeneratedCodeInfoCommentPrefix", "  // google.protobuf.GeneratedCodeInfo:  ")
+            ])
+        )
+        #expect(options.generatedCodeInfoCommentPrefix == "// google.protobuf.GeneratedCodeInfo:")
+        #expect(options.normalizedGeneratedCodeInfoCommentPrefix == "// google.protobuf.GeneratedCodeInfo: ")
+    }
+    for invalid in ["", "   ", "prefix\nline2", "prefix\rline2", "prefix\r\nline2", "prefix\n"] {
+        #expect(throws: (any Error).self) {
+            try GeneratorOptions(
+                parameter: FakeParameter(pairs: [("GeneratedCodeInfoCommentPrefix", invalid)])
+            )
+        }
+    }
+}

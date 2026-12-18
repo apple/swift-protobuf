@@ -243,7 +243,7 @@ class MessageGenerator {
 
     func generateRuntimeSupport(printer p: inout SourcePrinter, file: FileGenerator, parent: MessageGenerator?) {
         withEffectiveVisibility(in: &p) { p in
-            let messageAnnotation = p.annotation(for: descriptor)
+            let annotatedFullName = p.annotatedTypeName(swiftFullName, for: descriptor)
             if generatorOptions.experimentalWeakImports {
                 let getterSymbol = namer.dynamicSymbolName(
                     forProtoFullName: descriptor.fullName,
@@ -263,7 +263,7 @@ class MessageGenerator {
                 p.emit { v in
                     """
 
-                    nonisolated extension \(swiftFullName, annotatedWith: messageAnnotation): \(v.pb)GeneratedMessage {
+                    nonisolated extension \(annotatedFullName): \(v.pb)GeneratedMessage {
                       \(v.visibility) static let messageSchema = \(v.pb)MessageSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))
 
                       \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }
@@ -288,7 +288,7 @@ class MessageGenerator {
                 p.emit { v in
                     """
 
-                    nonisolated extension \(swiftFullName, annotatedWith: messageAnnotation): \(v.pb)GeneratedMessage {
+                    nonisolated extension \(annotatedFullName): \(v.pb)GeneratedMessage {
                       \(schema)
 
                       \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }
