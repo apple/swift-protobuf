@@ -50,23 +50,15 @@ public enum BinaryDelimited {
         to stream: OutputStream,
         options: BinaryEncodingOptions = BinaryEncodingOptions()
     ) throws {
-        // TODO: Revisit to avoid the extra buffering when encoding is streamed in general.
-        let serialized: [UInt8] = try message.serializedBytes(options: options)
-        let totalSize = Varint.encodedSize(of: UInt64(serialized.count)) + serialized.count
-        var bytes: [UInt8] = Array(repeating: 0, count: totalSize)
-        bytes.withUnsafeMutableBytes { (body: UnsafeMutableRawBufferPointer) in
-            var encoder = BinaryEncoder(forWritingInto: body)
-            encoder.putBytesValue(value: serialized)
-        }
-
-        var totalWritten: Int = 0
-        var writeError = false
-        bytes.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
-            if let baseAddress = body.baseAddress, body.count > 0 {
-                // This assumingMemoryBound is technically unsafe, but without SR-11078
-                // (https://bugs.swift.org/browse/SR-11087) we don't have another option.
-                // It should be "safe enough".
-                let pointer = baseAddress.assumingMemoryBound(to: UInt8.self)
+        try message.storageForRuntime.withSerializedBytes(
+            options: options,
+            prependLength: true
+        ) { body in
+            let totalSize = body.count
+            var totalWritten: Int = 0
+            var writeError = false
+            if let baseAddress = body.baseAddress, totalSize > 0 {
+                let pointer = baseAddress.bindMemory(to: UInt8.self, capacity: totalSize)
                 // A stream can accept fewer bytes than requested, so keep writing until
                 // everything is written or the stream stops accepting data.
                 while totalWritten < totalSize {
@@ -81,16 +73,16 @@ public enum BinaryDelimited {
                     totalWritten += written
                 }
             }
-        }
 
-        if totalWritten != totalSize {
-            if writeError {
-                if let streamError = stream.streamError {
-                    throw streamError
+            if totalWritten != totalSize {
+                if writeError {
+                    if let streamError = stream.streamError {
+                        throw streamError
+                    }
+                    throw BinaryDelimited.Error.unknownStreamError
                 }
-                throw BinaryDelimited.Error.unknownStreamError
+                throw BinaryDelimited.Error.truncated
             }
-            throw BinaryDelimited.Error.truncated
         }
     }
 

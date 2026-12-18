@@ -262,6 +262,52 @@ final class Test_BinaryDelimited: XCTestCase {
         }
     }
 
+    func testSerializeEmptyStackAndHeapSpilledRoundTrips() throws {
+        // Test empty message, stack-buffer boundary sizes (around 256 B including length prefix),
+        // and multi-grow heap-spilled payloads.
+        let messages: [SwiftProtoTesting_TestAllTypes] = [
+            SwiftProtoTesting_TestAllTypes(),
+            .with { $0.optionalInt32 = 42 },
+            // 252-byte string: 1B tag + 2B length varint + 252B = 255B payload; +2B prefix = 257B (spill on prefix).
+            .with { $0.optionalString = String(repeating: "a", count: 252) },
+            // 251-byte string: 1B tag + 2B length varint + 251B = 254B payload; +2B prefix = 256B (exact stack fit).
+            .with { $0.optionalString = String(repeating: "b", count: 251) },
+            // 250-byte string: 255B total delimited (1 byte slack on stack).
+            .with { $0.optionalString = String(repeating: "c", count: 250) },
+            // Heap-spilled payloads crossing initial heap capacity (1024 B) and multiple growths.
+            .with { $0.optionalBytes = Data(repeating: 0x5a, count: 1024) },
+            .with { $0.optionalString = String(repeating: "d", count: 5000) },
+        ]
+
+        let stream = OutputStream.toMemory()
+        stream.open()
+        for message in messages {
+            try BinaryDelimited.serialize(message: message, to: stream)
+        }
+        stream.close()
+
+        let nsData = stream.property(forKey: .dataWrittenToMemoryStreamKey) as! NSData
+        let istream = openInputStream(Array(Data(referencing: nsData)))
+        for message in messages {
+            assertParse(expected: message, onStream: istream)
+        }
+        assertParseFails(atEndOfStream: istream)
+
+        // Verify heap-spilled delimited serialize cleans up cleanly when the stream fails partway.
+        let failingStream = ChunkedOutputStream(
+            maxBytesPerWrite: 64,
+            failAfter: 128,
+            failureResult: -1,
+            streamError: TestStreamError()
+        )
+        let largeMsg = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBytes = Data(repeating: 0x33, count: 4096)
+        }
+        XCTAssertThrowsError(try BinaryDelimited.serialize(message: largeMsg, to: failingStream)) { error in
+            XCTAssertEqual(error as? TestStreamError, TestStreamError())
+        }
+    }
+
     func testZeroLengthMessageWithRequiredFields() throws {
         XCTAssertThrowsError(
             try BinaryDelimited.parse(

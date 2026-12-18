@@ -156,11 +156,14 @@ public enum MessageWitnessOperation {
     /// Initializes the iterator for a map field at `pointer` into the memory pointed to by `iterator`.
     ///
     /// The memory pointed to by `iterator` must be uninitialized and of a size and alignment appropriate
-    /// to hold the kind of iterator needed based on `useDeterministicOrdering`.
+    /// to hold the kind of iterator needed based on `useDeterministicOrdering`. When
+    /// `useDeterministicOrdering` is `true` and `descending` is `true`, entries are sorted in descending
+    /// key order.
     case mapInitializeIterator(
         pointer: UnsafeMutableRawPointer,
         iterator: UnsafeMutableRawPointer,
-        useDeterministicOrdering: Bool
+        useDeterministicOrdering: Bool,
+        descending: Bool
     )
 
     /// Deinitializes the iterator.

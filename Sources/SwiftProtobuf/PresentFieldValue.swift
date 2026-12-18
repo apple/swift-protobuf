@@ -86,42 +86,6 @@ struct PresentFieldValue {
         return submessageStorage!.takeUnretainedValue()
     }
 
-    /// Calls the given closure with the storage of each submessage held by this value, in order.
-    ///
-    /// - Precondition: The field must be a repeated message or group field.
-    func forEachSubmessageStorage(_ body: (MessageStorage) throws -> Void) rethrows {
-        let submessageSchema = messageSchema
-        var count = 0
-        withUnsafeMutablePointer(to: &count) {
-            submessageSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
-        }
-        for index in 0..<count {
-            var submessageStorage: Unmanaged<MessageStorage>? = nil
-            withUnsafeMutablePointer(to: &submessageStorage) {
-                submessageSchema.invokeWitness(.arrayGetElementStorage(pointer: pointer, index: index, result: $0))
-            }
-            try body(submessageStorage!.takeUnretainedValue())
-        }
-    }
-
-    /// Calls the given closure with each enum raw value held by this value, in order.
-    ///
-    /// - Precondition: The field must be a repeated enum field.
-    func forEachEnumRawValue(_ body: (Int32) throws -> Void) rethrows {
-        let resolvedEnumSchema = enumSchema
-        var count = 0
-        withUnsafeMutablePointer(to: &count) {
-            resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
-        }
-        for index in 0..<count {
-            var rawValue: Int32 = 0
-            withUnsafeMutablePointer(to: &rawValue) {
-                resolvedEnumSchema.invokeWitness(.arrayGetElementRawValue(pointer: pointer, index: index, result: $0))
-            }
-            try body(rawValue)
-        }
-    }
-
     /// Calls the given function with the raw bytes of the elements of the repeated numeric (non-enum) field whose array
     /// is stored at the given pointer, and returns its result.
     ///
@@ -132,24 +96,24 @@ struct PresentFieldValue {
     static func withNumericArrayBytes(
         of rawFieldType: RawFieldType,
         at pointer: UnsafeRawPointer,
-        _ body: (UnsafeRawBufferPointer) -> Int
-    ) -> Int {
+        _ body: (UnsafeRawBufferPointer) throws -> Int
+    ) rethrows -> Int {
         switch rawFieldType {
         case .bool:
-            return pointer.assumingMemoryBound(to: [Bool].self).pointee.withUnsafeBytes(body)
+            return try pointer.assumingMemoryBound(to: [Bool].self).pointee.withUnsafeBytes(body)
         case .int32, .sint32, .sfixed32:
-            return pointer.assumingMemoryBound(to: [Int32].self).pointee.withUnsafeBytes(body)
+            return try pointer.assumingMemoryBound(to: [Int32].self).pointee.withUnsafeBytes(body)
         case .uint32, .fixed32:
-            return pointer.assumingMemoryBound(to: [UInt32].self).pointee.withUnsafeBytes(body)
+            return try pointer.assumingMemoryBound(to: [UInt32].self).pointee.withUnsafeBytes(body)
         case .float:
-            return pointer.assumingMemoryBound(to: [Float].self).pointee.withUnsafeBytes(body)
+            return try pointer.assumingMemoryBound(to: [Float].self).pointee.withUnsafeBytes(body)
         case .int64, .sint64, .sfixed64:
-            return pointer.assumingMemoryBound(to: [Int64].self).pointee.withUnsafeBytes(body)
+            return try pointer.assumingMemoryBound(to: [Int64].self).pointee.withUnsafeBytes(body)
         case .uint64, .fixed64:
-            return pointer.assumingMemoryBound(to: [UInt64].self).pointee.withUnsafeBytes(body)
+            return try pointer.assumingMemoryBound(to: [UInt64].self).pointee.withUnsafeBytes(body)
         default:
             assert(rawFieldType == .double)
-            return pointer.assumingMemoryBound(to: [Double].self).pointee.withUnsafeBytes(body)
+            return try pointer.assumingMemoryBound(to: [Double].self).pointee.withUnsafeBytes(body)
         }
     }
 

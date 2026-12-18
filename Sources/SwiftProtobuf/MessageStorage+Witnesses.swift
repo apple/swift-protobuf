@@ -290,6 +290,8 @@ extension MessageStorage {
     /// - Parameters:
     ///   - field: The map field to iterate over.
     ///   - useDeterministicOrdering: If true, the iteration order is deterministic.
+    ///   - descending: When `useDeterministicOrdering` is true, iterates in descending key order instead of ascending
+    ///     key order.
     ///   - workingSpace: The map-entry-shaped `MessageStorage` that will be used to hold the
     ///     key and value of each entry during the iteration.
     ///   - perform: The closure to perform for each map entry.
@@ -297,6 +299,7 @@ extension MessageStorage {
     func forEachMapEntry(
         in field: MessageSchema.Field,
         useDeterministicOrdering: Bool,
+        descending: Bool = false,
         workingSpace: MessageStorage,
         perform: (MessageStorage) throws -> IterationBehavior
     ) rethrows {
@@ -331,6 +334,7 @@ extension MessageStorage {
                 mapSchema: mapSchema,
                 iterator: iteratorBuffer.baseAddress!,
                 useDeterministicOrdering: useDeterministicOrdering,
+                descending: descending,
                 workingSpace: workingSpace,
                 perform: perform
             )
@@ -346,6 +350,7 @@ extension MessageStorage {
     ///   - iterator: Uninitialized memory, sized and aligned for the map iterator, that will hold the
     ///     iterator during the iteration.
     ///   - useDeterministicOrdering: If true, the iteration order is deterministic.
+    ///   - descending: When `useDeterministicOrdering` is true, iterates in descending key order.
     ///   - workingSpace: The map-entry-shaped `MessageStorage` that will be used to hold the
     ///     key and value of each entry during the iteration.
     ///   - perform: The closure to perform for each map entry.
@@ -354,6 +359,7 @@ extension MessageStorage {
         mapSchema: MessageSchema,
         iterator: UnsafeMutableRawPointer,
         useDeterministicOrdering: Bool,
+        descending: Bool,
         workingSpace: MessageStorage,
         perform: (MessageStorage) throws -> IterationBehavior
     ) rethrows {
@@ -362,7 +368,8 @@ extension MessageStorage {
             .mapInitializeIterator(
                 pointer: pointer,
                 iterator: iterator,
-                useDeterministicOrdering: useDeterministicOrdering
+                useDeterministicOrdering: useDeterministicOrdering,
+                descending: descending
             )
         )
         defer {

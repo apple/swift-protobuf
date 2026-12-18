@@ -16,7 +16,7 @@ import Foundation
 import Testing
 import XCTest
 
-@testable import SwiftProtobuf
+@testable @_spi(ForGeneratedCodeOnly) import SwiftProtobuf
 
 final class Test_BinaryEncodingOptions: XCTestCase {
 
@@ -135,8 +135,8 @@ struct BinaryEncoderVarintTests: ~Copyable {
         exactSize: Int,
         alignmentOffset: Int,
         sourceLocation: SourceLocation = #_sourceLocation,
-        _ encode: (inout BinaryEncoder) -> Void
-    ) -> [UInt8] {
+        _ encode: (inout BinaryEncoder) throws -> Void
+    ) throws -> [UInt8] {
         let trailingCanaryCount = 16
         let leadingSentinel: UInt8 = 0xaa
         let payloadFill: UInt8 = 0x55
@@ -150,15 +150,16 @@ struct BinaryEncoderVarintTests: ~Copyable {
             storage[i] = payloadFill
         }
 
-        storage.withUnsafeMutableBytes { rawBuffer in
+        try storage.withUnsafeMutableBytes { rawBuffer in
             let slice = UnsafeMutableRawBufferPointer(
                 start: rawBuffer.baseAddress! + alignmentOffset,
                 count: exactSize
             )
             var encoder = BinaryEncoder(forWritingInto: slice)
-            encode(&encoder)
-            #expect(encoder.used == exactSize, sourceLocation: sourceLocation)
-            #expect(encoder.remainder.count == 0, sourceLocation: sourceLocation)
+            try encode(&encoder)
+            #expect(encoder.usedCount == exactSize, sourceLocation: sourceLocation)
+            #expect(encoder.available == 0, sourceLocation: sourceLocation)
+            #expect(encoder.bytes.count == exactSize, sourceLocation: sourceLocation)
         }
 
         for i in 0..<alignmentOffset {
@@ -171,40 +172,47 @@ struct BinaryEncoderVarintTests: ~Copyable {
     }
 
     @Test(arguments: Self.varintBoundaries)
-    func `putVarInt matches reference bytes across 1B to 10B boundaries and unaligned offsets`(value: UInt64) {
+    func `prependVarInt matches reference bytes across 1B to 10B boundaries and unaligned offsets`(
+        value: UInt64
+    ) throws {
         let expected = Self.referenceEncodeVarint(value)
         #expect(Varint.encodedSize(of: value) == expected.count)
 
         for offset in Self.alignmentOffsets {
-            let actual = Self.encodeExactWithCanaries(exactSize: expected.count, alignmentOffset: offset) { encoder in
-                encoder.putVarInt(value: value)
+            let actual = try Self.encodeExactWithCanaries(exactSize: expected.count, alignmentOffset: offset) {
+                encoder in
+                try encoder.prependVarInt(value: value)
             }
             #expect(actual == expected)
         }
     }
 
     @Test(arguments: [Int64(0), 1, 127, 128, -1, -2, -128, Int64(Int32.min), Int64(Int32.max), Int64.min, Int64.max])
-    func `putVarInt signed and ZigZag overloads encode exact bytes at unaligned offsets`(value: Int64) {
+    func `prependVarInt signed and ZigZag overloads encode exact bytes at unaligned offsets`(value: Int64) throws {
         let expectedSigned = Self.referenceEncodeVarint(UInt64(bitPattern: value))
         let expectedZigZag = Self.referenceEncodeVarint(UInt64(zigZagEncoded: value))
 
         for offset in Self.alignmentOffsets {
-            let signedActual = Self.encodeExactWithCanaries(exactSize: expectedSigned.count, alignmentOffset: offset) {
-                encoder in
-                encoder.putVarInt(value: value)
+            let signedActual = try Self.encodeExactWithCanaries(
+                exactSize: expectedSigned.count,
+                alignmentOffset: offset
+            ) { encoder in
+                try encoder.prependVarInt(value: value)
             }
             #expect(signedActual == expectedSigned)
 
-            let zigZagActual = Self.encodeExactWithCanaries(exactSize: expectedZigZag.count, alignmentOffset: offset) {
-                encoder in
-                encoder.putZigZagVarInt(value: value)
+            let zigZagActual = try Self.encodeExactWithCanaries(
+                exactSize: expectedZigZag.count,
+                alignmentOffset: offset
+            ) { encoder in
+                try encoder.prependZigZagVarInt(value: value)
             }
             #expect(zigZagActual == expectedZigZag)
         }
     }
 
     @Test(arguments: Self.tagFieldNumbers)
-    func `putFieldVarInt matches reference bytes across all tag and value quadrants`(fieldNumber: Int) {
+    func `prependFieldVarInt matches reference bytes across all tag and value quadrants`(fieldNumber: Int) throws {
         let wireFormats: [WireFormat] = [.varint, .lengthDelimited]
         let sampleValues: [UInt64] = [
             0,
@@ -231,19 +239,19 @@ struct BinaryEncoderVarintTests: ~Copyable {
             for value in sampleValues {
                 let expected = expectedTag + Self.referenceEncodeVarint(value)
                 for offset in Self.alignmentOffsets {
-                    let viaFieldNumber = Self.encodeExactWithCanaries(
+                    let viaFieldNumber = try Self.encodeExactWithCanaries(
                         exactSize: expected.count,
                         alignmentOffset: offset
                     ) { encoder in
-                        encoder.putFieldVarInt(fieldNumber: fieldNumber, wireFormat: wireFormat, value: value)
+                        try encoder.prependFieldVarInt(fieldNumber: fieldNumber, wireFormat: wireFormat, value: value)
                     }
                     #expect(viaFieldNumber == expected)
 
-                    let viaTag = Self.encodeExactWithCanaries(
+                    let viaTag = try Self.encodeExactWithCanaries(
                         exactSize: expected.count,
                         alignmentOffset: offset
                     ) { encoder in
-                        encoder.putFieldVarInt(tag: tag, value: value)
+                        try encoder.prependFieldVarInt(tag: tag, value: value)
                     }
                     #expect(viaTag == expected)
                 }
@@ -251,7 +259,7 @@ struct BinaryEncoderVarintTests: ~Copyable {
         }
     }
 
-    @Test func `putFieldVarInt signed Int64 and Int overloads sign-extend negative values`() {
+    @Test func `prependFieldVarInt signed Int64 and Int overloads sign-extend negative values`() throws {
         let cases: [(Int, Int64)] = [
             (1, -1),
             (15, Int64(Int32.min)),
@@ -270,23 +278,28 @@ struct BinaryEncoderVarintTests: ~Copyable {
                 + Self.referenceEncodeVarint(UInt64(bitPattern: value))
 
             for offset in Self.alignmentOffsets {
-                let actualInt64 = Self.encodeExactWithCanaries(exactSize: expected.count, alignmentOffset: offset) {
-                    encoder in
-                    encoder.putFieldVarInt(fieldNumber: fieldNumber, wireFormat: .varint, value: value)
+                let actualInt64 = try Self.encodeExactWithCanaries(
+                    exactSize: expected.count,
+                    alignmentOffset: offset
+                ) { encoder in
+                    try encoder.prependFieldVarInt(fieldNumber: fieldNumber, wireFormat: .varint, value: value)
                 }
                 #expect(actualInt64 == expected)
 
                 if let intValue = Int(exactly: value) {
-                    let actualInt = Self.encodeExactWithCanaries(exactSize: expected.count, alignmentOffset: offset) {
-                        encoder in
-                        encoder.putFieldVarInt(fieldNumber: fieldNumber, wireFormat: .varint, value: intValue)
+                    let actualInt = try Self.encodeExactWithCanaries(
+                        exactSize: expected.count,
+                        alignmentOffset: offset
+                    ) { encoder in
+                        try encoder.prependFieldVarInt(fieldNumber: fieldNumber, wireFormat: .varint, value: intValue)
                     }
                     #expect(actualInt == expected)
 
-                    let actualTagInt = Self.encodeExactWithCanaries(exactSize: expected.count, alignmentOffset: offset)
-                    {
-                        encoder in
-                        encoder.putFieldVarInt(tag: tag, value: intValue)
+                    let actualTagInt = try Self.encodeExactWithCanaries(
+                        exactSize: expected.count,
+                        alignmentOffset: offset
+                    ) { encoder in
+                        try encoder.prependFieldVarInt(tag: tag, value: intValue)
                     }
                     #expect(actualTagInt == expected)
                 }
@@ -580,5 +593,276 @@ struct BinaryEncoderVarintTests: ~Copyable {
             extensions: SwiftProtoTesting_UnittestMset_Extensions
         )
         #expect(decodedMessageSet == messageSet)
+    }
+
+    @Test func `stack-to-heap spill boundaries and multi-grow produce exact bytes`() throws {
+        // Test exact serialized byte sizes right around the 256 B stack scratch buffer and
+        // 1024 B / 2048 B / 4096 B heap growth thresholds.
+        // For optionalBytes (field 15): 1B tag + 2B length varint (for counts 128...16383) = 3B overhead.
+        let payloadSizes = [0, 1, 127, 128, 252, 253, 254, 1020, 1021, 1022, 2045, 2046, 5000]
+        for payloadSize in payloadSizes {
+            var msg = SwiftProtoTesting_TestAllTypes()
+            msg.optionalBytes = Data((0..<payloadSize).map { UInt8($0 & 0xff) })
+
+            let expectedSize = msg.storageForRuntime.serializedBytesSize()
+            let asArray: [UInt8] = try msg.serializedBytes()
+            let asData: Data = try msg.serializedBytes()
+            #expect(asArray.count == expectedSize)
+            #expect(asData.count == expectedSize)
+            #expect(Array(asData) == asArray)
+
+            let decoded = try SwiftProtoTesting_TestAllTypes(serializedBytes: asArray)
+            #expect(decoded == msg)
+        }
+
+        // Empty message returns empty [UInt8] and empty Data.
+        let empty = SwiftProtoTesting_TestAllTypes()
+        let emptyArray: [UInt8] = try empty.serializedBytes()
+        let emptyData: Data = try empty.serializedBytes()
+        #expect(emptyArray.isEmpty)
+        #expect(emptyData.isEmpty)
+
+        // Direct BinaryEncoder spill from empty and tiny scratch buffers across multiple growths.
+        var emptyEncoder = BinaryEncoder(forWritingInto: UnsafeMutableRawBufferPointer(start: nil, count: 0))
+        try emptyEncoder.prependVarInt(value: 0x1234_5678)
+        #expect(Array(emptyEncoder.bytes) == Self.referenceEncodeVarint(0x1234_5678))
+
+        // Enforce 2 GiB cap and integer overflow protection without allocating 2 GiB.
+        var capEncoder = BinaryEncoder(forWritingInto: UnsafeMutableRawBufferPointer(start: nil, count: 0))
+        try capEncoder.prependVarInt(value: 42)  // Spills to heap first (ownsBuffer = true).
+        #expect(throws: BinaryEncodingError.missingRequiredFields) {
+            try capEncoder.grow(needed: 0x7fff_fffe)  // 1 + 0x7fff_fffe == 0x7fff_ffff >= limit
+        }
+        #expect(throws: BinaryEncodingError.missingRequiredFields) {
+            try capEncoder.grow(needed: Int.max)  // overflow check
+        }
+        // Buffer remains intact after failed grow.
+        #expect(Array(capEncoder.bytes) == [42])
+
+        // Large single-field jump (> initialHeapCapacity) keeps headroom so prepending the tag
+        // and length varint does not trigger an immediate 2x reallocation.
+        var scratch = [UInt8](repeating: 0, count: 256)
+        try scratch.withUnsafeMutableBytes { rawBuffer in
+            var bigEncoder = BinaryEncoder(forWritingInto: rawBuffer)
+            let payload = Data(repeating: 0xab, count: 4096)
+            try bigEncoder.serializeBytesField(payload, for: 15)
+            // Tag (1 B) + length varint (2 B) + 4096 B = 4099 B.
+            #expect(bigEncoder.usedCount == 4099)
+            // Capacity should be 4096 + headroom (64 B), not doubled to 8192 B.
+            #expect(bigEncoder.available == 61)
+            // Prepending a delimited length prefix (2 B) fits in the remaining headroom.
+            try bigEncoder.prependDelimitedLength()
+            #expect(bigEncoder.usedCount == 4101)
+            #expect(bigEncoder.available == 59)
+        }
+    }
+
+    @Test func `deeply nested messages serialize in single pass with exact wire bytes`() throws {
+        // Nest 120 levels deep (exceeds default decode depth limit of 100 and spills out of the
+        // 256 B stack scratch buffer while unwinding length prefixes).
+        let depth = 120
+        var deep = SwiftProtoTesting_TestRecursiveMessage()
+        deep.i = Int32(depth)
+        for level in stride(from: depth - 1, through: 0, by: -1) {
+            var outer = SwiftProtoTesting_TestRecursiveMessage()
+            outer.i = Int32(level)
+            outer.a = deep
+            deep = outer
+        }
+
+        let encoded: [UInt8] = try deep.serializedBytes()
+        let expectedDeepSize = deep.storageForRuntime.serializedBytesSize()
+        #expect(encoded.count == expectedDeepSize)
+        #expect(encoded.count > 256)
+
+        var decodeOptions = BinaryDecodingOptions()
+        decodeOptions.messageDepthLimit = depth + 10
+        let decoded = try SwiftProtoTesting_TestRecursiveMessage(serializedBytes: encoded, options: decodeOptions)
+        #expect(decoded == deep)
+    }
+
+    @Test func `deterministic map encoding emits keys in strictly ascending wire order`() throws {
+        var options = BinaryEncodingOptions()
+        options.useDeterministicOrdering = true
+
+        // String keys (field 14): verify raw wire order is strictly ascending.
+        let stringMapMsg = SwiftProtoTesting_TestMap.with {
+            $0.mapStringString = [
+                "z": "Z",
+                "a": "A",
+                "m": "M",
+                "0": "0",
+                "UPPER": "U",
+                "": "empty",
+            ]
+        }
+        let stringMapBytes: [UInt8] = try stringMapMsg.serializedBytes(options: options)
+        let decodedStringKeys = Self.extractMapEntryStringKeys(from: stringMapBytes, expectedFieldNumber: 14)
+        #expect(decodedStringKeys == ["", "0", "UPPER", "a", "m", "z"])
+
+        // Int32 keys (field 1): verify raw wire order is strictly ascending (including negatives).
+        let intMapMsg = SwiftProtoTesting_TestMap.with {
+            $0.mapInt32Int32 = [100: 1, -50: 2, 0: 3, Int32.min: 4, Int32.max: 5, 7: 6]
+        }
+        let intMapBytes: [UInt8] = try intMapMsg.serializedBytes(options: options)
+        let decodedIntKeys = Self.extractMapEntryVarintKeys(from: intMapBytes, expectedFieldNumber: 1)
+            .map { Int32(truncatingIfNeeded: $0) }
+        #expect(decodedIntKeys == [Int32.min, -50, 0, 7, 100, Int32.max])
+
+        // Bool keys (field 13): false precedes true.
+        let boolMapMsg = SwiftProtoTesting_TestMap.with {
+            $0.mapBoolBool = [true: false, false: true]
+        }
+        let boolMapBytes: [UInt8] = try boolMapMsg.serializedBytes(options: options)
+        let decodedBoolKeys = Self.extractMapEntryVarintKeys(from: boolMapBytes, expectedFieldNumber: 13)
+        #expect(decodedBoolKeys == [0, 1])
+    }
+
+    @Test func `throwing missingRequiredFields after spilling to heap does not leak`() throws {
+        // Place populated repeated messages (encoded first by backwards serialization, forcing
+        // multiple heap spills) alongside an uninitialized optionalMessage (field 1, encoded last
+        // so missingRequiredFields throws after spilling to heap).
+        var msg = SwiftProtoTesting_TestRequiredForeign()
+        var validRequired = SwiftProtoTesting_TestRequired()
+        validRequired.a = 1
+        validRequired.b = 2
+        validRequired.c = 3
+        msg.repeatedMessage = Array(repeating: validRequired, count: 200)
+        msg.optionalMessage = SwiftProtoTesting_TestRequired()  // missing required fields a, b, c
+
+        for _ in 0..<8 {
+            #expect(throws: BinaryEncodingError.missingRequiredFields) {
+                let _: [UInt8] = try msg.serializedBytes()
+            }
+        }
+
+        // Also test uninitialized element at index 0 of repeatedMessage with large valid elements
+        // at higher indices (encoded first in reverse order -> heap spill -> throw on index 0).
+        var repeatedFail = SwiftProtoTesting_TestRequiredForeign()
+        repeatedFail.repeatedMessage = [SwiftProtoTesting_TestRequired()] + Array(repeating: validRequired, count: 200)
+        #expect(throws: BinaryEncodingError.missingRequiredFields) {
+            let _: [UInt8] = try repeatedFail.serializedBytes()
+        }
+    }
+
+    @Test func `packed fixed-width bulk copy and unpacked fixed-width fields round-trip across spills`() throws {
+        var packed = SwiftProtoTesting_TestPackedTypes()
+        packed.packedBool = [true, false, true, true, false]
+        packed.packedFixed32 = (0..<100).map { UInt32($0) * 0x0102_0304 }
+        packed.packedFixed64 = (0..<100).map { UInt64($0) * 0x0102_0304_0506_0708 }
+        packed.packedSfixed32 = (-50..<50).map { Int32($0) * 1000 }
+        packed.packedSfixed64 = (-50..<50).map { Int64($0) * 1_000_000_000 }
+        packed.packedFloat = [-1.5, 0.0, 1.25, Float.pi, Float.greatestFiniteMagnitude]
+        packed.packedDouble = [-2.5, 0.0, 3.141592653589793, Double.greatestFiniteMagnitude]
+
+        let packedBytes: [UInt8] = try packed.serializedBytes()
+        let expectedPackedSize = packed.storageForRuntime.serializedBytesSize()
+        #expect(packedBytes.count == expectedPackedSize)
+        #expect(packedBytes.count > 1024)
+        let decodedPacked = try SwiftProtoTesting_TestPackedTypes(serializedBytes: packedBytes)
+        #expect(decodedPacked == packed)
+
+        var unpacked = SwiftProtoTesting_TestUnpackedTypes()
+        unpacked.unpackedBool = [true, false, true]
+        unpacked.unpackedFixed32 = [0, 1, 0x1234_5678, UInt32.max]
+        unpacked.unpackedFixed64 = [0, 1, 0x0123_4567_89ab_cdef, UInt64.max]
+        unpacked.unpackedSfixed32 = [Int32.min, -1, 0, Int32.max]
+        unpacked.unpackedSfixed64 = [Int64.min, -1, 0, Int64.max]
+        unpacked.unpackedFloat = [-1.0, 0.5, 42.25]
+        unpacked.unpackedDouble = [-1.0, 0.5, 42.25]
+
+        let unpackedBytes: [UInt8] = try unpacked.serializedBytes()
+        let expectedUnpackedSize = unpacked.storageForRuntime.serializedBytesSize()
+        #expect(unpackedBytes.count == expectedUnpackedSize)
+        let decodedUnpacked = try SwiftProtoTesting_TestUnpackedTypes(serializedBytes: unpackedBytes)
+        #expect(decodedUnpacked == unpacked)
+    }
+
+    #if canImport(ObjectiveC)
+    @Test func `non-contiguous bridged UTF-16 NSString serializes cleanly across stack and heap spills`() throws {
+        // Exercise non-contiguous UTF-8 fallback across 256 B stack spill and 1024 B heap growth.
+        for repeatCount in [126, 127, 128, 129, 600] {
+            let base = String(repeating: "é", count: repeatCount)  // 2 * repeatCount UTF-8 bytes
+            let utf16 = Array(base.utf16)
+            let bridged = NSString(characters: utf16, length: utf16.count) as String
+            #expect(bridged.utf8.withContiguousStorageIfAvailable { _ in true } == nil)
+
+            var msg = SwiftProtoTesting_TestAllTypes()
+            msg.optionalString = bridged
+            let bytes: [UInt8] = try msg.serializedBytes()
+            let expectedStringSize = msg.storageForRuntime.serializedBytesSize()
+            #expect(bytes.count == expectedStringSize)
+            let decoded = try SwiftProtoTesting_TestAllTypes(serializedBytes: bytes)
+            #expect(decoded.optionalString == base)
+        }
+    }
+    #endif
+
+    private static func readVarint(from bytes: [UInt8], index: inout Int) -> UInt64 {
+        var result: UInt64 = 0
+        var shift: UInt64 = 0
+        while index < bytes.count {
+            let byte = bytes[index]
+            index += 1
+            result |= UInt64(byte & 0x7f) << shift
+            if byte & 0x80 == 0 {
+                return result
+            }
+            shift += 7
+        }
+        return result
+    }
+
+    private static func extractMapEntryStringKeys(
+        from bytes: [UInt8],
+        expectedFieldNumber: UInt64
+    ) -> [String] {
+        var keys: [String] = []
+        var i = 0
+        while i < bytes.count {
+            let tag = readVarint(from: bytes, index: &i)
+            #expect((tag >> 3) == expectedFieldNumber)
+            #expect((tag & 0x7) == 2)
+            let entryLength = Int(readVarint(from: bytes, index: &i))
+            let entryEnd = i + entryLength
+            var entryKey = ""
+            while i < entryEnd {
+                let subTag = readVarint(from: bytes, index: &i)
+                let subFieldNumber = subTag >> 3
+                let subLen = Int(readVarint(from: bytes, index: &i))
+                if subFieldNumber == 1 {
+                    entryKey = String(decoding: bytes[i..<(i + subLen)], as: UTF8.self)
+                }
+                i += subLen
+            }
+            keys.append(entryKey)
+        }
+        return keys
+    }
+
+    private static func extractMapEntryVarintKeys(
+        from bytes: [UInt8],
+        expectedFieldNumber: UInt64
+    ) -> [UInt64] {
+        var keys: [UInt64] = []
+        var i = 0
+        while i < bytes.count {
+            let tag = readVarint(from: bytes, index: &i)
+            #expect((tag >> 3) == expectedFieldNumber)
+            #expect((tag & 0x7) == 2)
+            let entryLength = Int(readVarint(from: bytes, index: &i))
+            let entryEnd = i + entryLength
+            var entryKey: UInt64 = 0
+            while i < entryEnd {
+                let subTag = readVarint(from: bytes, index: &i)
+                let subFieldNumber = subTag >> 3
+                let val = readVarint(from: bytes, index: &i)
+                if subFieldNumber == 1 {
+                    entryKey = val
+                }
+            }
+            keys.append(entryKey)
+        }
+        return keys
     }
 }
