@@ -196,7 +196,7 @@ class OneofGenerator {
     }
 
     func generateMainEnum(printer p: inout SourcePrinter) {
-        let enumAnnotation = p.environment.visibility.isEmpty ? "" : generatorOptions.enumAnnotationAttribute
+        let enumAnnotation = p.environment.visibility.isEmpty ? "" : generatorOptions.enumAnnotation
         let oneofAnnotation = p.annotation(for: oneofDescriptor)
         let cases = p.captureList(fields, style: .lines) { p, f in
             let fieldAnnotation = p.annotation(for: f.fieldDescriptor)
