@@ -180,10 +180,14 @@ final class Test_JSON_Array: XCTestCase, PBTestHelpers {
 
         let anys = [try Google_Protobuf_Any(message: Google_Protobuf_Int32Value(1))]
         let anyJSON = try Google_Protobuf_Any.jsonString(from: anys)
-        XCTAssertTrue(anyJSON.contains("@type"))
+        XCTAssertEqual(
+            anyJSON,
+            "[{\"@type\":\"type.googleapis.com/google.protobuf.Int32Value\",\"value\":1}]"
+        )
         let decodedAnys = try Google_Protobuf_Any.array(fromJSONString: anyJSON)
         XCTAssertEqual(decodedAnys.count, 1)
         XCTAssertEqual(decodedAnys[0].typeURL, anys[0].typeURL)
+        XCTAssertEqual(try Google_Protobuf_Int32Value(unpackingAny: decodedAnys[0]), Google_Protobuf_Int32Value(1))
         XCTAssertEqual(try Google_Protobuf_Any.jsonString(from: decodedAnys), anyJSON)
 
         XCTAssertEqual(try Google_Protobuf_Duration.jsonString(from: [Google_Protobuf_Duration]()), "[]")

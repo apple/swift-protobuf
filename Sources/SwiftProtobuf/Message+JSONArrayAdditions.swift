@@ -54,17 +54,17 @@ extension Message {
     ) throws -> Bytes where C.Iterator.Element == Self {
         if Self.self is any _CustomJSONCodable.Type {
             var encoder = JSONEncoder()
-            encoder.append(staticText: "[")
+            encoder.startArray()
             var first = true
             for message in collection {
                 if !first {
-                    encoder.append(staticText: ",")
+                    encoder.comma()
                 }
                 first = false
                 let custom = message as! any _CustomJSONCodable
                 encoder.append(text: try custom.encodedJSONString(options: options))
             }
-            encoder.append(staticText: "]")
+            encoder.endArray()
             return Bytes(encoder.dataResult)
         }
         var visitor = try JSONEncodingVisitor(type: Self.self, options: options)
