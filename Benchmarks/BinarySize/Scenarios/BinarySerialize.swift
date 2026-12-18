@@ -10,6 +10,10 @@ import Foundation
 ///
 /// Field values are derived from the command line arguments so that the optimizer cannot constant-fold the
 /// serialization away.
+//
+// Verify that binary size calculation is dead-stripped from serialization-only binaries.
+// HAS-SYMBOL-NOT: {{.*serializedBytesSize.*}}
+// HAS-SYMBOL-NOT: {{.*serializedByteSize.*}}
 @main
 struct BinarySerialize {
     static func main() {

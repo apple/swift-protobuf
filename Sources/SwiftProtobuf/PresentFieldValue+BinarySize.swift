@@ -219,4 +219,40 @@ extension PresentFieldValue {
         // Unpacked: there will be a separate tag for each value.
         return totalEnumsSize + FieldTag.encodedSize(ofTagWithFieldNumber: fieldNumber) * count
     }
+
+    /// Calls the given closure with the storage of each submessage held by this value, in order.
+    ///
+    /// - Precondition: The field must be a repeated message or group field.
+    private func forEachSubmessageStorage(_ body: (MessageStorage) throws -> Void) rethrows {
+        let submessageSchema = messageSchema
+        var count = 0
+        withUnsafeMutablePointer(to: &count) {
+            submessageSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
+        }
+        for index in 0..<count {
+            var submessageStorage: Unmanaged<MessageStorage>? = nil
+            withUnsafeMutablePointer(to: &submessageStorage) {
+                submessageSchema.invokeWitness(.arrayGetElementStorage(pointer: pointer, index: index, result: $0))
+            }
+            try body(submessageStorage!.takeUnretainedValue())
+        }
+    }
+
+    /// Calls the given closure with each enum raw value held by this value, in order.
+    ///
+    /// - Precondition: The field must be a repeated enum field.
+    private func forEachEnumRawValue(_ body: (Int32) throws -> Void) rethrows {
+        let resolvedEnumSchema = enumSchema
+        var count = 0
+        withUnsafeMutablePointer(to: &count) {
+            resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
+        }
+        for index in 0..<count {
+            var rawValue: Int32 = 0
+            withUnsafeMutablePointer(to: &rawValue) {
+                resolvedEnumSchema.invokeWitness(.arrayGetElementRawValue(pointer: pointer, index: index, result: $0))
+            }
+            try body(rawValue)
+        }
+    }
 }

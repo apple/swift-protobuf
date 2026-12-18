@@ -49,12 +49,14 @@ public enum MapEntryWitnesses<K: ProtobufMapKey, V: ProtobufMapParticipant> {
                 ? MemoryLayout<DeterministicIteratorType>.alignment
                 : MemoryLayout<StandardIteratorType>.alignment
 
-        case .mapInitializeIterator(let pointer, let iterator, let useDeterministicOrdering):
+        case .mapInitializeIterator(let pointer, let iterator, let useDeterministicOrdering, let descending):
             let dictionaryPointer = pointer.bindMemory(to: DictType.self, capacity: 1)
             if useDeterministicOrdering {
                 // Copy the elements into a new array, sorted by key.
                 let sortedElements = dictionaryPointer.pointee.sorted {
-                    K.keyLessThan(lhs: $0.0, rhs: $1.0)
+                    descending
+                        ? K.keyLessThan(lhs: $1.0, rhs: $0.0)
+                        : K.keyLessThan(lhs: $0.0, rhs: $1.0)
                 }
                 // `sortedElements` is a local `Array`. It's safe to let this iterator escape here
                 // because Swift iterators hold onto references to their underlying collection. This

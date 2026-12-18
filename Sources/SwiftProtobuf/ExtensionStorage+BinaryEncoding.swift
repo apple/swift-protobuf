@@ -1,6 +1,6 @@
 // Sources/SwiftProtobuf/ExtensionStorage+BinaryEncoding.swift - Binary encoding for extensions
 //
-// Copyright (c) 2014 - 2025 Apple Inc. and the project authors
+// Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See LICENSE.txt for license information:
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Binary encoding support for `ExtensionStorage.`
+/// Binary encoding support for `ExtensionStorage`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -21,17 +21,40 @@ import Foundation
 extension ExtensionStorage {
     /// Serializes the extension fields in the receiver to the given encoder.
     func serializeBytes(into encoder: inout BinaryEncoder, options: BinaryEncodingOptions) throws {
-        try forEachStoredValue { _, value in
+        try forEachStoredValueReversed { _, value in
             if value.isMessageSetItem {
                 let subMessageStorage = value.messageStorageOfSingularMessageField
-                encoder.startField(tag: messageSetItemStartTag)
-                encoder.putFieldVarInt(tag: messageSetTypeIDTag, value: UInt64(value.schema.field.fieldNumber))
-                encoder.putFieldVarInt(tag: messageSetMessageTag, value: subMessageStorage.serializedBytesSize())
+                try encoder.prependTag(messageSetItemEndTag)
+                let mark = encoder.usedCount
                 try subMessageStorage.serializeBytes(into: &encoder, options: options)
-                encoder.startField(tag: messageSetItemEndTag)
+                try encoder.prependFieldVarInt(
+                    tag: messageSetMessageTag,
+                    value: UInt64(encoder.usedCount - mark)
+                )
+                try encoder.prependFieldVarInt(
+                    tag: messageSetTypeIDTag,
+                    value: UInt64(value.schema.field.fieldNumber)
+                )
+                try encoder.prependTag(messageSetItemStartTag)
             } else {
                 try value.withPresentValue { try $0.serializeBytes(into: &encoder, options: options) }
             }
+        }
+    }
+
+    /// Calls the given closure with the field number and value of each stored extension, in descending order by field
+    /// number.
+    ///
+    /// The values are only borrowed for the duration of each call; the storage must not be mutated until the closure
+    /// returns.
+    private func forEachStoredValueReversed(
+        _ body: (UInt32, borrowing ExtensionValueStorage) throws -> Void
+    ) rethrows {
+        guard let entries else { return }
+        var i = entryCount
+        while i > 0 {
+            i &-= 1
+            try body(entries[i].fieldNumber, entries[i].value)
         }
     }
 }

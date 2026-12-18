@@ -28,43 +28,44 @@ extension PresentFieldValue {
             switch field.rawFieldType {
             case .bytes:
                 precondition(!isPacked, "a packed bytes field should not be reachable")
-                for value in value(as: [Data].self) {
-                    encoder.serializeBytesField(value, for: fieldNumber)
+                for value in value(as: [Data].self).reversed() {
+                    try encoder.serializeBytesField(value, for: fieldNumber)
                 }
 
             case .enum:
-                serializeRepeatedEnumField(for: fieldNumber, into: &encoder, isPacked: isPacked)
+                try serializeRepeatedEnumField(for: fieldNumber, into: &encoder, isPacked: isPacked)
 
             case .group:
                 precondition(!isPacked, "a packed group field should not be reachable")
-                try forEachSubmessageStorage { groupStorage in
-                    encoder.startField(fieldNumber: fieldNumber, wireFormat: .startGroup)
+                try forEachSubmessageStorageReversed { groupStorage in
+                    try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
                     try groupStorage.serializeBytes(into: &encoder, options: options)
-                    encoder.startField(fieldNumber: fieldNumber, wireFormat: .endGroup)
+                    try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
                 }
 
             case .message:
                 precondition(!isPacked, "a packed message field should not be reachable")
-                try forEachSubmessageStorage { subMessageStorage in
-                    encoder.putFieldVarInt(
+                try forEachSubmessageStorageReversed { subMessageStorage in
+                    let mark = encoder.usedCount
+                    try subMessageStorage.serializeBytes(into: &encoder, options: options)
+                    try encoder.prependFieldVarInt(
                         fieldNumber: fieldNumber,
                         wireFormat: .lengthDelimited,
-                        value: subMessageStorage.serializedBytesSize()
+                        value: UInt64(encoder.usedCount - mark)
                     )
-                    try subMessageStorage.serializeBytes(into: &encoder, options: options)
                 }
 
             case .string:
                 precondition(!isPacked, "a packed string field should not be reachable")
-                for value in value(as: [String].self) {
-                    encoder.serializeStringField(value, for: fieldNumber)
+                for value in value(as: [String].self).reversed() {
+                    try encoder.serializeStringField(value, for: fieldNumber)
                 }
 
             default:
                 let rawFieldType = field.rawFieldType
                 let wireFormat = field.wireFormat
-                _ = Self.withNumericArrayBytes(of: rawFieldType, at: pointer) { bytes in
-                    Self.serializeNumericElements(
+                _ = try Self.withNumericArrayBytes(of: rawFieldType, at: pointer) { bytes in
+                    try Self.serializeNumericElements(
                         bytes,
                         of: rawFieldType,
                         wireFormat: wireFormat,
@@ -79,24 +80,24 @@ extension PresentFieldValue {
         case .scalar:
             switch field.rawFieldType {
             case .bytes:
-                encoder.serializeBytesField(value(as: Data.self), for: fieldNumber)
+                try encoder.serializeBytesField(value(as: Data.self), for: fieldNumber)
 
             case .group:
-                encoder.startField(fieldNumber: fieldNumber, wireFormat: .startGroup)
+                try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
                 try submessageStorage.serializeBytes(into: &encoder, options: options)
-                encoder.startField(fieldNumber: fieldNumber, wireFormat: .endGroup)
+                try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
 
             case .message:
-                let subMessageStorage = submessageStorage
-                encoder.putFieldVarInt(
+                let mark = encoder.usedCount
+                try submessageStorage.serializeBytes(into: &encoder, options: options)
+                try encoder.prependFieldVarInt(
                     fieldNumber: fieldNumber,
                     wireFormat: .lengthDelimited,
-                    value: subMessageStorage.serializedBytesSize()
+                    value: UInt64(encoder.usedCount - mark)
                 )
-                try subMessageStorage.serializeBytes(into: &encoder, options: options)
 
             case .string:
-                encoder.serializeStringField(value(as: String.self), for: fieldNumber)
+                try encoder.serializeStringField(value(as: String.self), for: fieldNumber)
 
             default:
                 // Types that are identical on the wire share a single path: `fixed32`, `sfixed32`,
@@ -105,11 +106,11 @@ extension PresentFieldValue {
                 // varint.
                 switch field.wireFormat {
                 case .fixed32:
-                    encoder.serializeFixed32Field(trivialValue(as: UInt32.self), for: fieldNumber)
+                    try encoder.serializeFixed32Field(trivialValue(as: UInt32.self), for: fieldNumber)
                 case .fixed64:
-                    encoder.serializeFixed64Field(trivialValue(as: UInt64.self), for: fieldNumber)
+                    try encoder.serializeFixed64Field(trivialValue(as: UInt64.self), for: fieldNumber)
                 default:
-                    encoder.serializeUInt64Field(
+                    try encoder.serializeUInt64Field(
                         Self.varintWireValue(of: field.rawFieldType, at: pointer),
                         for: fieldNumber
                     )
@@ -133,10 +134,10 @@ extension PresentFieldValue {
         fieldNumber: Int,
         isPacked: Bool,
         into encoder: inout BinaryEncoder
-    ) {
+    ) throws {
         switch wireFormat {
         case .fixed32:
-            serializeFixedWidthElements(
+            try serializeFixedWidthElements(
                 bytes,
                 fieldNumber: fieldNumber,
                 elementSize: 4,
@@ -144,7 +145,7 @@ extension PresentFieldValue {
                 into: &encoder
             )
         case .fixed64:
-            serializeFixedWidthElements(
+            try serializeFixedWidthElements(
                 bytes,
                 fieldNumber: fieldNumber,
                 elementSize: 8,
@@ -152,7 +153,7 @@ extension PresentFieldValue {
                 into: &encoder
             )
         default:
-            serializeVarintElements(
+            try serializeVarintElements(
                 bytes,
                 of: rawFieldType,
                 fieldNumber: fieldNumber,
@@ -170,22 +171,43 @@ extension PresentFieldValue {
         elementSize: Int,
         isPacked: Bool,
         into encoder: inout BinaryEncoder
-    ) {
+    ) throws {
+        guard bytes.count > 0 else { return }
         if isPacked {
-            encoder.putFieldVarInt(fieldNumber: fieldNumber, wireFormat: .lengthDelimited, value: bytes.count)
-        }
-        let tag = FieldTag(fieldNumber: fieldNumber, wireFormat: elementSize == 4 ? .fixed32 : .fixed64)
-        var elementOffset = 0
-        while elementOffset < bytes.count {
-            if !isPacked {
-                encoder.startField(tag: tag)
+            #if _endian(little)
+            try encoder.prependRawBytes(bytes)
+            #else
+            var elementOffset = bytes.count
+            while elementOffset > 0 {
+                elementOffset -= elementSize
+                if elementSize == 4 {
+                    try encoder.prependFixedUInt32(value: bytes.load(fromByteOffset: elementOffset, as: UInt32.self))
+                } else {
+                    try encoder.prependFixedUInt64(value: bytes.load(fromByteOffset: elementOffset, as: UInt64.self))
+                }
             }
-            if elementSize == 4 {
-                encoder.putFixedUInt32(value: bytes.load(fromByteOffset: elementOffset, as: UInt32.self))
-            } else {
-                encoder.putFixedUInt64(value: bytes.load(fromByteOffset: elementOffset, as: UInt64.self))
+            #endif
+            try encoder.prependFieldVarInt(
+                fieldNumber: fieldNumber,
+                wireFormat: .lengthDelimited,
+                value: UInt64(bytes.count)
+            )
+        } else {
+            var elementOffset = bytes.count
+            while elementOffset > 0 {
+                elementOffset -= elementSize
+                if elementSize == 4 {
+                    try encoder.serializeFixed32Field(
+                        bytes.load(fromByteOffset: elementOffset, as: UInt32.self),
+                        for: fieldNumber
+                    )
+                } else {
+                    try encoder.serializeFixed64Field(
+                        bytes.load(fromByteOffset: elementOffset, as: UInt64.self),
+                        for: fieldNumber
+                    )
+                }
             }
-            elementOffset += elementSize
         }
     }
 
@@ -197,58 +219,95 @@ extension PresentFieldValue {
         fieldNumber: Int,
         isPacked: Bool,
         into encoder: inout BinaryEncoder
-    ) {
+    ) throws {
+        guard bytes.count > 0, let baseAddress = bytes.baseAddress else { return }
         let width = varintElementWidth(of: rawFieldType)
         if isPacked {
-            // First, iterate over the values to compute the packed length.
-            var length = 0
-            var elementOffset = 0
-            while elementOffset < bytes.count {
-                length += Varint.encodedSize(
-                    of: varintWireValue(of: rawFieldType, at: bytes.baseAddress! + elementOffset)
+            let mark = encoder.usedCount
+            var elementOffset = bytes.count
+            while elementOffset > 0 {
+                elementOffset -= width
+                try encoder.prependVarInt(
+                    value: varintWireValue(of: rawFieldType, at: baseAddress + elementOffset)
                 )
-                elementOffset += width
             }
-            encoder.putFieldVarInt(fieldNumber: fieldNumber, wireFormat: .lengthDelimited, value: length)
-
-            // Then, iterate over them again to encode the actual varints.
-            elementOffset = 0
-            while elementOffset < bytes.count {
-                encoder.putVarInt(value: varintWireValue(of: rawFieldType, at: bytes.baseAddress! + elementOffset))
-                elementOffset += width
-            }
+            try encoder.prependFieldVarInt(
+                fieldNumber: fieldNumber,
+                wireFormat: .lengthDelimited,
+                value: UInt64(encoder.usedCount - mark)
+            )
         } else {
-            var elementOffset = 0
-            while elementOffset < bytes.count {
-                encoder.serializeUInt64Field(
-                    varintWireValue(of: rawFieldType, at: bytes.baseAddress! + elementOffset),
+            var elementOffset = bytes.count
+            while elementOffset > 0 {
+                elementOffset -= width
+                try encoder.serializeUInt64Field(
+                    varintWireValue(of: rawFieldType, at: baseAddress + elementOffset),
                     for: fieldNumber
                 )
-                elementOffset += width
             }
         }
     }
 
     /// Serializes the field tag and values for a repeated (packed or unpacked) `enum` field.
-    private func serializeRepeatedEnumField(for fieldNumber: Int, into encoder: inout BinaryEncoder, isPacked: Bool) {
+    private func serializeRepeatedEnumField(
+        for fieldNumber: Int,
+        into encoder: inout BinaryEncoder,
+        isPacked: Bool
+    ) throws {
         if isPacked {
-            // First, iterate over the values to compute the packed length.
-            var length = 0
-            forEachEnumRawValue { value in
-                length += Varint.encodedSize(of: value)
+            let mark = encoder.usedCount
+            try forEachEnumRawValueReversed { value in
+                try encoder.prependVarInt(value: Int64(value))
             }
-
-            encoder.putFieldVarInt(fieldNumber: fieldNumber, wireFormat: .lengthDelimited, value: length)
-
-            // Then, iterate over them again to encode the actual varints.
-            forEachEnumRawValue { value in
-                encoder.putVarInt(value: Int64(value))
+            let length = encoder.usedCount - mark
+            if length > 0 {
+                try encoder.prependFieldVarInt(
+                    fieldNumber: fieldNumber,
+                    wireFormat: .lengthDelimited,
+                    value: UInt64(length)
+                )
             }
         } else {
-            // Iterate over the raw values and encode each as its own tag and varint.
-            forEachEnumRawValue { value in
-                encoder.putFieldVarInt(fieldNumber: fieldNumber, wireFormat: .varint, value: Int64(value))
+            // Iterate over the raw values in reverse and encode each as its own tag and varint.
+            try forEachEnumRawValueReversed { value in
+                try encoder.prependFieldVarInt(fieldNumber: fieldNumber, wireFormat: .varint, value: Int64(value))
             }
+        }
+    }
+
+    /// Calls the given closure with the storage of each submessage held by this value, in reverse order.
+    ///
+    /// - Precondition: The field must be a repeated message or group field.
+    private func forEachSubmessageStorageReversed(_ body: (MessageStorage) throws -> Void) rethrows {
+        let submessageSchema = messageSchema
+        var count = 0
+        withUnsafeMutablePointer(to: &count) {
+            submessageSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
+        }
+        for index in (0..<count).reversed() {
+            var submessageStorage: Unmanaged<MessageStorage>? = nil
+            withUnsafeMutablePointer(to: &submessageStorage) {
+                submessageSchema.invokeWitness(.arrayGetElementStorage(pointer: pointer, index: index, result: $0))
+            }
+            try body(submessageStorage!.takeUnretainedValue())
+        }
+    }
+
+    /// Calls the given closure with each enum raw value held by this value, in reverse order.
+    ///
+    /// - Precondition: The field must be a repeated enum field.
+    private func forEachEnumRawValueReversed(_ body: (Int32) throws -> Void) rethrows {
+        let resolvedEnumSchema = enumSchema
+        var count = 0
+        withUnsafeMutablePointer(to: &count) {
+            resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
+        }
+        for index in (0..<count).reversed() {
+            var rawValue: Int32 = 0
+            withUnsafeMutablePointer(to: &rawValue) {
+                resolvedEnumSchema.invokeWitness(.arrayGetElementRawValue(pointer: pointer, index: index, result: $0))
+            }
+            try body(rawValue)
         }
     }
 }

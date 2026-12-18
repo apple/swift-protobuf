@@ -147,10 +147,11 @@ fi
 # Compiles, links, and runs one scenario against the runtime and generated
 # modules in an output directory.
 #
-#   build_scenario <output directory> <scenario>
+#   build_scenario <output directory> <scenario> [check_symbols: 1|0]
 build_scenario() {
   local out="$1"
   local scenario="$2"
+  local check_symbols="${3:-1}"
   local source="${SCRIPT_DIR}/Scenarios/${scenario}.swift"
   local binary="${out}/scenarios/${scenario}"
   local map="${out}/scenarios/${scenario}.map"
@@ -172,10 +173,13 @@ build_scenario() {
     "${LINK_FLAGS[@]}" "${map_flags[@]}" \
     -o "${binary}"
 
-  # Make sure the scenario actually runs, and that it doesn't contain symbols
-  # it isn't supposed to.
+  # Make sure the scenario actually runs, and (when measuring the current
+  # revision) that it doesn't contain symbols it isn't supposed to. Baseline
+  # builds are compiled against the current scenario sources for an
+  # apples-to-apples size comparison, so newly added HAS-SYMBOL directives are
+  # only enforced on the current tree.
   "${binary}" > /dev/null
-  if grep -q "HAS-SYMBOL" "${source}"; then
+  if [ "${check_symbols}" = "1" ] && grep -q "HAS-SYMBOL" "${source}"; then
     "${PYTHON}" "${REPO_ROOT}/CompileTests/WeakImports/check_symbols.py" \
       --binary "${binary}" --check-file "${source}"
   fi
@@ -256,6 +260,11 @@ measure() {
   compile_generated_module SizeBenchmarkExtensions size_benchmark_extensions
   compile_generated_module SizeBenchmarkLargeProtos size_benchmark_large
 
+  local check_symbols=1
+  if [ "${source_root}" != "${REPO_ROOT}" ]; then
+    check_symbols=0
+  fi
+
   local scenario
   local pids=()
   for scenario in "${SCENARIOS[@]}"; do
@@ -264,7 +273,7 @@ measure() {
       sleep 0.2
     done
     echo "==> [${revision}] Building ${scenario}..."
-    build_scenario "${out}" "${scenario}" > "${out}/scenarios/${scenario}.log" 2>&1 &
+    build_scenario "${out}" "${scenario}" "${check_symbols}" > "${out}/scenarios/${scenario}.log" 2>&1 &
     pids+=("$!")
   done
 
