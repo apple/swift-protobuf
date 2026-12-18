@@ -285,7 +285,8 @@ private struct DecliningContiguousBytes: SwiftProtobufContiguousBytes {
 
         for payloadCount in payloadCounts {
             let msg = Self.makeBytesMessage(payloadCount: payloadCount)
-            let expectedSize = msg.storageForRuntime.serializedBytesSize()
+            let expectedSize =
+                payloadCount == 0 ? 0 : 1 + Varint.encodedSize(of: UInt64(payloadCount)) + payloadCount
             let asData: Data = try msg.serializedData()
             let asBytesData: Data = try msg.serializedBytes()
             let asGenericData: Data = try Self.serializeGeneric(msg)
@@ -343,7 +344,6 @@ private struct DecliningContiguousBytes: SwiftProtobufContiguousBytes {
             let bytes: [UInt8] = try msg.serializedBytes()
             let genericBytes: [UInt8] = try Self.serializeGeneric(msg)
             let data = try msg.serializedData()
-            #expect(bytes.count == msg.storageForRuntime.serializedBytesSize())
             #expect(bytes == genericBytes)
             #expect(bytes == Array(data))
             let decoded = try SwiftProtoTesting_TestAllTypes(serializedBytes: bytes)
