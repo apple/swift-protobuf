@@ -8,10 +8,9 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Each instance of ExtensionGenerator represents a single Proto2 extension
-/// and contains the logic necessary to emit the various required sources.
-/// Note that this wraps the same FieldDescriptorProto used by MessageFieldGenerator,
-/// even though the Swift source emitted is very, very different.
+/// Each instance of ExtensionGenerator represents a single Proto2 extension and contains the logic necessary to emit
+/// the various required sources. Note that this wraps the same FieldDescriptorProto used by MessageFieldGenerator, even
+/// though the Swift source emitted is very, very different.
 ///
 // -----------------------------------------------------------------------------
 import Foundation
@@ -82,7 +81,7 @@ class ExtensionSetGenerator {
             super.init(descriptor: descriptor)
         }
 
-        var extensionFieldType: String {
+        func extensionFieldType(pbPrefix: String) -> String {
             let label: String
             if fieldDescriptor.isRequired {
                 label = "Required"
@@ -100,10 +99,10 @@ class ExtensionSetGenerator {
             default: modifier = ""
             }
 
-            return "\(namer.swiftProtobufModulePrefix)\(label)\(modifier)ExtensionField"
+            return "\(pbPrefix)\(label)\(modifier)ExtensionField"
         }
 
-        func generateProtobufExtensionDeclarations(printer p: inout CodePrinter) throws {
+        func generateProtobufExtensionDeclarations(printer p: inout SourcePrinter) throws {
             let extensionName: String
             if fieldDescriptor.containingType.useMessageSetWireFormat && fieldDescriptor.type == .message
                 && (!fieldDescriptor.isRepeated && !fieldDescriptor.isRequired)
@@ -120,85 +119,82 @@ class ExtensionSetGenerator {
                 isMessageSetExtension: fieldDescriptor.containingType.useMessageSetWireFormat
             )
             let schemaLiteral = extensionSchemaCalculator.schemaLiteral
-            let visibility = generatorOptions.visibilitySourceSnippet
             let isFileScope = fieldDescriptor.extensionScope == nil
-            let scope = isFileScope ? "" : "static "
+            let scope = isFileScope ? "" : "static"
             // File-scope extension declarations are emitted as top-level `let`s,
             // so they need `nonisolated` directly. When nested in an extension
             // block, the surrounding `nonisolated extension` already covers them.
-            let nonisolated = isFileScope ? "nonisolated " : ""
+            let nonisolated = isFileScope ? "nonisolated" : ""
             let swiftRelativeExtensionName = namer.relativeName(extensionField: fieldDescriptor)
+            let pbPrefix = p.environment.pb
 
             let schemaType: String
             if generatorOptions.experimentalWeakImports {
-                schemaType = "\(namer.swiftProtobufModulePrefix)ExtensionSchema"
+                schemaType = "\(pbPrefix)ExtensionSchema"
             } else {
                 let traitsType = fieldDescriptor.traitsType(namer: namer)
                 schemaType =
-                    "\(namer.swiftProtobufModulePrefix)MessageExtension<\(extensionFieldType)<\(traitsType)>, \(containingTypeSwiftFullName)>"
+                    "\(pbPrefix)MessageExtension<\(extensionFieldType(pbPrefix: pbPrefix))<\(traitsType)>, \(containingTypeSwiftFullName)>"
             }
 
-            p.print(
-                "\(comments)\(visibility)\(nonisolated)\(scope)let \(swiftRelativeExtensionName) = \(schemaType)("
-            )
-            p.withIndentation { p in
-                p.print(#"schema: "\#(schemaLiteral)","#)
-
-                // We generate these as separate functions because it increases the compiler's
-                // ability to do identical function folding. For example, all extension fields that
-                // extend the same message will generate identical `extendedMessageResolver`
-                // closures, and the compiler/linker can merge them.
-                //
-                // Since an extension is just a single field, there will be either zero or one of
-                // these.
-                if let field = extensionSchemaCalculator.submessageOrEnumFields.first {
-                    p.print(#"extendedMessageResolver: { \#(containingTypeSwiftFullName).messageSchema },"#)
-                    let resolver: String
-                    switch field.kind {
-                    case .message(let swiftTypeName, let protoFullName):
-                        if generatorOptions.experimentalWeakImports {
-                            let symbol = namer.dynamicSymbolName(
-                                forProtoFullName: protoFullName,
-                                suffix: "_getMessageSchema"
-                            )
-                            resolver =
-                                "\(namer.swiftProtobufModulePrefix)MessageSchema.resolveLazy(named: \"\(symbol)\").map(\(namer.swiftProtobufModulePrefix)SubmessageOrEnumSchema.message)"
-                        } else {
-                            resolver = ".message(\(swiftTypeName).messageSchema)"
-                        }
-                    case .enum(let swiftTypeName, let protoFullName):
-                        if generatorOptions.experimentalWeakImports {
-                            let symbol = namer.dynamicSymbolName(
-                                forProtoFullName: protoFullName,
-                                suffix: "_getEnumSchema"
-                            )
-                            resolver =
-                                "\(namer.swiftProtobufModulePrefix)EnumSchema.resolveLazy(named: \"\(symbol)\").map(\(namer.swiftProtobufModulePrefix)SubmessageOrEnumSchema.enum)"
-                        } else {
-                            resolver = ".enum(\(swiftTypeName).enumSchema)"
-                        }
-                    case .map:
-                        preconditionFailure("unreachable; extensions cannot be map fields")
+            // We generate these as separate functions because it increases the compiler's
+            // ability to do identical function folding. For example, all extension fields that
+            // extend the same message will generate identical `extendedMessageResolver`
+            // closures, and the compiler/linker can merge them.
+            //
+            // Since an extension is just a single field, there will be either zero or one of
+            // these.
+            var args = [
+                #"schema: "\#(schemaLiteral)""#,
+                "extendedMessageResolver: { \(containingTypeSwiftFullName).messageSchema }",
+            ]
+            if let field = extensionSchemaCalculator.submessageOrEnumFields.first {
+                let resolver: String
+                switch field.kind {
+                case .message(let swiftTypeName, let protoFullName):
+                    if generatorOptions.experimentalWeakImports {
+                        let symbol = namer.dynamicSymbolName(
+                            forProtoFullName: protoFullName,
+                            suffix: "_getMessageSchema"
+                        )
+                        resolver =
+                            "\(pbPrefix)MessageSchema.resolveLazy(named: \"\(symbol)\").map(\(pbPrefix)SubmessageOrEnumSchema.message)"
+                    } else {
+                        resolver = ".message(\(swiftTypeName).messageSchema)"
                     }
-                    p.print("submessageOrEnumResolver: { \(resolver) }")
-                } else {
-                    p.print(#"extendedMessageResolver: { \#(containingTypeSwiftFullName).messageSchema }"#)
+                case .enum(let swiftTypeName, let protoFullName):
+                    if generatorOptions.experimentalWeakImports {
+                        let symbol = namer.dynamicSymbolName(
+                            forProtoFullName: protoFullName,
+                            suffix: "_getEnumSchema"
+                        )
+                        resolver =
+                            "\(pbPrefix)EnumSchema.resolveLazy(named: \"\(symbol)\").map(\(pbPrefix)SubmessageOrEnumSchema.enum)"
+                    } else {
+                        resolver = ".enum(\(swiftTypeName).enumSchema)"
+                    }
+                case .map:
+                    preconditionFailure("unreachable; extensions cannot be map fields")
                 }
+                args.append("submessageOrEnumResolver: { \(resolver) }")
             }
-            p.print(")")
+
+            let extAnnotation = p.annotation(for: fieldDescriptor)
+            p.emit { v in
+                """
+                \(comments)
+                \(v.visibility) \(nonisolated) \(scope) let \(swiftRelativeExtensionName, annotatedWith: extAnnotation) = \(schemaType)(
+                  \(args, style: .multilineComma)
+                )
+                """
+            }
         }
 
-        func generateInterface(printer p: inout CodePrinter) {
-            let visibility = generatorOptions.visibilitySourceSnippet
+        func generateInterface(printer p: inout SourcePrinter) {
             let apiType = fieldDescriptor.swiftType(namer: namer)
             let extensionNames = namer.messagePropertyNames(extensionField: fieldDescriptor)
             let defaultValue = fieldDescriptor.swiftDefaultValue(namer: namer)
 
-            // ExtensionSetGenerator provides the context to write out the properties.
-            p.print(
-                "",
-                "\(comments)\(visibility)var \(extensionNames.value): \(apiType) {"
-            )
             let isSingularMessage =
                 !fieldDescriptor.isRepeated && (fieldDescriptor.type == .message || fieldDescriptor.type == .group)
             let isSingularEnum =
@@ -215,24 +211,34 @@ class ExtensionSetGenerator {
                 getCall = "value(of: \(swiftFullExtensionName), default: \(defaultValue))"
                 setCall = "updateValue(of: \(swiftFullExtensionName), to: newValue)"
             }
-            p.printIndented(
-                "get { _protobuf_extensionStorage().\(getCall) }",
-                "set { _protobuf_uniqueExtensionStorage().\(setCall) }"
-            )
-            p.print("}")
+
+            // ExtensionSetGenerator provides the context to write out the properties.
+            let fieldAnnotation = p.annotation(for: fieldDescriptor)
+            p.emit { v in
+                """
+
+                \(comments)
+                \(v.visibility) var \(extensionNames.value, annotatedWith: fieldAnnotation): \(apiType) {
+                  get { _protobuf_extensionStorage().\(getCall) }
+                  set { _protobuf_uniqueExtensionStorage().\(setCall) }
+                }
+                """
+            }
 
             // Repeated extension fields can use .isEmpty and clear by setting to the empty list.
             // Everything else gets a "has" helper.
             if !fieldDescriptor.isRepeated {
-                p.print(
-                    "/// Returns true if extension `\(swiftFullExtensionName)`\n/// has been explicitly set.",
-                    "\(visibility)var \(extensionNames.has): Bool { _protobuf_extensionStorage().hasValue(for: \(swiftFullExtensionName)) }"
-                )
-                p.print(
-                    "/// Clears the value of extension `\(swiftFullExtensionName)`.",
-                    "/// Subsequent reads from it will return its default value.",
-                    "\(visibility)mutating func \(extensionNames.clear)() { _protobuf_uniqueExtensionStorage().clearValue(of: \(swiftFullExtensionName)) }"
-                )
+                let clearAnnotation = p.annotation(for: fieldDescriptor, semantic: .set)
+                p.emit { v in
+                    """
+                    /// Returns true if extension `\(swiftFullExtensionName)`
+                    /// has been explicitly set.
+                    \(v.visibility) var \(extensionNames.has, annotatedWith: fieldAnnotation): Bool { _protobuf_extensionStorage().hasValue(for: \(swiftFullExtensionName)) }
+                    /// Clears the value of extension `\(swiftFullExtensionName)`.
+                    /// Subsequent reads from it will return its default value.
+                    \(v.visibility) mutating func \(extensionNames.clear, annotatedWith: clearAnnotation)() { _protobuf_uniqueExtensionStorage().clearValue(of: \(swiftFullExtensionName)) }
+                    """
+                }
             }
         }
     }
@@ -268,9 +274,9 @@ class ExtensionSetGenerator {
         }
     }
 
-    /// Returns the proto full names of all submessage and enum types referenced by extension
-    /// fields in this file that extend `containingType`, so `containingType`'s `.pbschema.swift`
-    /// `live_support` stub can retain their reflection and schema symbols when reflection is used.
+    /// Returns the proto full names of all submessage and enum types referenced by extension fields in this file that
+    /// extend `containingType`, so `containingType`'s `.pbschema.swift` `live_support` stub can retain their reflection
+    /// and schema symbols when reflection is used.
     func referencedSubmessageAndEnumProtoFullNames(
         forContainingTypeProtoFullName containingType: String
     ) -> [String] {
@@ -295,7 +301,7 @@ class ExtensionSetGenerator {
     /// The stub is emitted into `.pb.swift` alongside the extension objects so that it is loaded from a static archive
     /// whenever any extension in this file is used, while it is still stripped (along with the payload schemas) when
     /// reflection is never used.
-    func generateCrossFileExtensionLiveSupport(printer p: inout CodePrinter) {
+    func generateCrossFileExtensionLiveSupport(printer p: inout SourcePrinter) {
         guard generatorOptions.experimentalWeakImports else { return }
 
         var firstExtensionFullName: String?
@@ -323,51 +329,55 @@ class ExtensionSetGenerator {
         }
         guard let firstExtensionFullName else { return }
 
-        let visibility = generatorOptions.visibilitySourceSnippet
-        let spiSnippet =
-            !visibility.isEmpty && generatorOptions.visibility == .public ? "@_spi(ForGeneratedCodeOnly)\n" : ""
+        let spiAttribute: String? = p.environment.visibility == "public" ? "@_spi(ForGeneratedCodeOnly)" : nil
         let liveSupportSymbol = namer.dynamicSymbolName(
             forProtoFullName: firstExtensionFullName,
             suffix: "_liveSupport"
         )
-        let modulePrefix = namer.swiftProtobufModulePrefix
 
-        p.print(
-            "",
-            "#if canImport(Darwin)"
-        )
-        for (protoFullName, isDefinedInFile) in referencedTypes where !isDefinedInFile {
-            let targetSym = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getReflection")
-            p.print(
-                "@_silgen_name(\"\(targetSym)\")",
-                "@Sendable private func __extern_\(targetSym)(_ out: UnsafeMutableRawPointer)",
-                ""
-            )
+        let externDecls = p.capture { p in
+            for (protoFullName, isDefinedInFile) in referencedTypes where !isDefinedInFile {
+                let targetSym = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getReflection")
+                p.emit(
+                    """
+                    @_silgen_name("\(targetSym)")
+                    @Sendable private func __extern_\(targetSym)(_ out: UnsafeMutableRawPointer)
+
+                    """
+                )
+            }
         }
-        p.print(
-            "\(spiSnippet)@section(\"__TEXT,__pb_refl,regular,pure_instructions+live_support\")",
-            "\(visibility)func __\(liveSupportSymbol)(_ out: UnsafeMutableRawPointer) {",
-            "    out.storeBytes(",
-            "        of: \(modulePrefix)_protobuf_resolveReflection(named:),",
-            "        as: (@convention(thin) @Sendable (Swift.StaticString) -> Swift.StaticString?).self",
-            "    )",
-            "    let p = out.assumingMemoryBound(to: \(modulePrefix)MessageSchema.DynamicLookupThunk.self)"
-        )
-        for (idx, (protoFullName, isDefinedInFile)) in referencedTypes.enumerated() {
+        let thunkAssignments = p.captureList(referencedTypes.enumerated(), style: .lines) { p, entry in
+            let (idx, (protoFullName, isDefinedInFile)) = entry
             let targetSym = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getReflection")
             let thunk = isDefinedInFile ? "__\(targetSym)" : "__extern_\(targetSym)"
-            p.print("    p[\(idx + 1)] = \(thunk)")
+            p.emit("p[\(idx + 1)] = \(thunk)")
         }
-        p.print(
-            "}",
-            "#endif"
-        )
+
+        p.emit { v in
+            """
+
+            #if canImport(Darwin)
+            \(externDecls)
+            \(spiAttribute)
+            @section("__TEXT,__pb_refl,regular,pure_instructions+live_support")
+            \(v.visibility) func __\(liveSupportSymbol)(_ out: UnsafeMutableRawPointer) {
+                out.storeBytes(
+                    of: \(v.pb)_protobuf_resolveReflection(named:),
+                    as: (@convention(thin) @Sendable (Swift.StaticString) -> Swift.StaticString?).self
+                )
+                let p = out.assumingMemoryBound(to: \(v.pb)MessageSchema.DynamicLookupThunk.self)
+                \(thunkAssignments)
+            }
+            #endif
+            """
+        }
     }
 
-    func generateMessageSwiftExtensions(printer p: inout CodePrinter) {
+    func generateMessageSwiftExtensions(printer p: inout SourcePrinter) {
         guard !extensions.isEmpty else { return }
 
-        p.print(
+        p.emit(
             """
 
             // MARK: - Extension Properties
@@ -394,63 +404,74 @@ class ExtensionSetGenerator {
             $0.element
         }
 
-        // Loop through the group list and each time a new containing type is hit,
-        // generate the Swift Extension block. This way there is only one Swift
-        // Extension for each Message rather then one for every extension.  This make
-        // the file a little easier to navigate.
-        var currentType: String = ""
+        // Partition into contiguous groups by containing type so there is one Swift extension
+        // per extended Message rather than one per extension field.
+        var typeGroups: [(containingType: String, containingDescriptor: Descriptor, extensions: [ExtensionGenerator])] =
+            []
         for e in grouped {
-            if currentType != e.containingTypeSwiftFullName {
-                if !currentType.isEmpty {
-                    p.outdent()
-                    p.print("}")
-                }
-                currentType = e.containingTypeSwiftFullName
-                p.print(
-                    "",
-                    "nonisolated extension \(currentType) {"
+            if let lastIndex = typeGroups.indices.last,
+                typeGroups[lastIndex].containingType == e.containingTypeSwiftFullName
+            {
+                typeGroups[lastIndex].extensions.append(e)
+            } else {
+                typeGroups.append(
+                    (
+                        containingType: e.containingTypeSwiftFullName,
+                        containingDescriptor: e.fieldDescriptor.containingType,
+                        extensions: [e]
+                    )
                 )
-                p.indent()
             }
-            e.generateInterface(printer: &p)
         }
-        p.outdent()
-        p.print(
-            "",
-            "}"
-        )
+
+        for (index, group) in typeGroups.enumerated() {
+            let body = p.capture { p in
+                for e in group.extensions {
+                    e.generateInterface(printer: &p)
+                }
+            }
+            let typeAnnotation = p.annotation(for: group.containingDescriptor)
+            p.emit(
+                """
+
+                nonisolated extension \(group.containingType, annotatedWith: typeAnnotation) {
+                  \(body)
+                """
+            )
+            if index == typeGroups.count - 1 {
+                p.emit()
+            }
+            p.emit("}")
+        }
     }
 
-    func generateFileProtobufExtensionRegistry(printer p: inout CodePrinter) {
+    func generateFileProtobufExtensionRegistry(printer p: inout SourcePrinter) {
         guard !extensions.isEmpty else { return }
 
         let pathParts = NamingUtils.splitPath(pathname: fileDescriptor.name)
         let filenameAsIdentifier = NamingUtils.toUpperCamelCase(pathParts.base)
         let filePrefix = namer.typePrefix(forFile: fileDescriptor)
-        p.print(
+        let extensionNames = extensions.map(\.swiftFullExtensionName)
+
+        p.emit { v in
             """
 
             // MARK: - File's ExtensionMap: \(filePrefix)\(filenameAsIdentifier)_Extensions
 
-            /// A `\(namer.swiftProtobufModulePrefix)SimpleExtensionMap` that includes all of the extensions defined by
+            /// A `\(v.pb)SimpleExtensionMap` that includes all of the extensions defined by
             /// this .proto file. It can be used in parsing, or it can be combined with other
-            /// `\(namer.swiftProtobufModulePrefix)SimpleExtensionMap`s to create a larger `\(namer.swiftProtobufModulePrefix)SimpleExtensionMap`.
-            \(generatorOptions.visibilitySourceSnippet)nonisolated let \(filePrefix)\(filenameAsIdentifier)_Extensions: \(namer.swiftProtobufModulePrefix)SimpleExtensionMap = [
+            /// `\(v.pb)SimpleExtensionMap`s to create a larger `\(v.pb)SimpleExtensionMap`.
+            \(v.visibility) nonisolated let \(filePrefix)\(filenameAsIdentifier)_Extensions: \(v.pb)SimpleExtensionMap = [
+              \(extensionNames, style: .multilineComma)
+            ]
             """
-        )
-        p.withIndentation { p in
-            let lastIndex = extensions.count - 1
-            for (i, e) in extensions.enumerated() {
-                p.print("\(e.swiftFullExtensionName)\(i != lastIndex ? "," : "")")
-            }
         }
-        p.print("]")
     }
 
-    func generateProtobufExtensionDeclarations(printer p: inout CodePrinter) throws {
+    func generateProtobufExtensionDeclarations(printer p: inout SourcePrinter) throws {
         guard !extensions.isEmpty else { return }
 
-        p.print(
+        p.emit(
             """
 
             // Extension Objects - The only reason these might be needed is when manually
@@ -459,38 +480,40 @@ class ExtensionSetGenerator {
             """
         )
 
-        func endScope() {
-            p.outdent()
-            p.print("}")
-            p.outdent()
-            p.print("}")
-        }
-
-        let visibility = generatorOptions.visibilitySourceSnippet
-        var currentScope: Descriptor? = nil
-        var addNewline = true
+        var scopeGroups: [(scope: Descriptor?, extensions: [ExtensionGenerator])] = []
         for e in extensions {
-            if currentScope !== e.fieldDescriptor.extensionScope {
-                if currentScope != nil { endScope() }
-                currentScope = e.fieldDescriptor.extensionScope
-                let scopeSwiftFullName = namer.fullName(message: currentScope!)
-                p.print(
-                    "",
-                    "nonisolated extension \(scopeSwiftFullName) {"
-                )
-                p.indent()
-                p.print("\(visibility)enum Extensions {")
-                p.indent()
-                addNewline = false
-            }
-
-            if addNewline {
-                p.print()
+            if let lastIndex = scopeGroups.indices.last,
+                scopeGroups[lastIndex].scope === e.fieldDescriptor.extensionScope
+            {
+                scopeGroups[lastIndex].extensions.append(e)
             } else {
-                addNewline = true
+                scopeGroups.append((scope: e.fieldDescriptor.extensionScope, extensions: [e]))
             }
-            try e.generateProtobufExtensionDeclarations(printer: &p)
         }
-        if currentScope != nil { endScope() }
+
+        for group in scopeGroups {
+            if let scope = group.scope {
+                let scopeSwiftFullName = namer.fullName(message: scope)
+                let scopeAnnotation = p.annotation(for: scope)
+                let decls = try p.captureList(group.extensions, style: .blankLineSeparated) { p, ext in
+                    try ext.generateProtobufExtensionDeclarations(printer: &p)
+                }
+                p.emit { v in
+                    """
+
+                    nonisolated extension \(scopeSwiftFullName, annotatedWith: scopeAnnotation) {
+                      \(v.visibility) enum Extensions {
+                        \(decls)
+                      }
+                    }
+                    """
+                }
+            } else {
+                for e in group.extensions {
+                    p.emit()
+                    try e.generateProtobufExtensionDeclarations(printer: &p)
+                }
+            }
+        }
     }
 }

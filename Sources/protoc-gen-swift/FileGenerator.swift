@@ -8,10 +8,9 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// This provides the logic for each file that is stored in the plugin request.
-/// In particular, generateOutputFile() actually builds a Swift source file
-/// to represent a single .proto input.  Note that requests typically contain
-/// a number of proto files that are not to be generated.
+/// This provides the logic for each file that is stored in the plugin request. In particular, generateOutputFile()
+/// actually builds a Swift source file to represent a single .proto input. Note that requests typically contain a
+/// number of proto files that are not to be generated.
 ///
 // -----------------------------------------------------------------------------
 import Foundation
@@ -57,8 +56,8 @@ package class FileGenerator {
         )
     }
 
-    private func generateFileHeader(printer p: inout CodePrinter) {
-        p.print(
+    private func generateFileHeader(printer p: inout SourcePrinter) {
+        p.emit(
             """
             // DO NOT EDIT.
             // swift-format-ignore-file
@@ -98,18 +97,25 @@ package class FileGenerator {
                 leadingDetachedPrefix: "//"
             )
             if !comments.isEmpty {
-                // If the was a leading or tailing comment it won't have a blank
-                // line, after it, so ensure there is one.
-                p.print(comments, newlines: !comments.hasSuffix("\n\n"))
+                // If there was a leading or trailing comment it won't have a blank
+                // line after it, so ensure there is one.
+                p.emit("\(comments)")
+                if !comments.hasSuffix("\n\n") {
+                    p.emit()
+                }
             }
         }
     }
 
-    /// Generate, if `errorString` gets filled in, then report error instead of using
-    /// what written into `printer`.
-    package func generateOutputFile(printer p: inout CodePrinter, errorString: inout String?) {
+    /// Generate, if `errorString` gets filled in, then report error instead of using what written into `printer`.
+    package func generateOutputFile(printer p: inout SourcePrinter, errorString: inout String?) {
         do {
-            try generateOutputFileContents(printer: &p, errorString: &errorString)
+            try p.withEnvironment(
+                { $0.configure(generatorOptions: generatorOptions, namer: namer) },
+                body: { p in
+                    try generateOutputFileContents(printer: &p, errorString: &errorString)
+                }
+            )
         } catch let error as GenerationError {
             errorString = error.description
         } catch {
@@ -117,7 +123,7 @@ package class FileGenerator {
         }
     }
 
-    private func generateOutputFileContents(printer p: inout CodePrinter, errorString: inout String?) throws {
+    private func generateOutputFileContents(printer p: inout SourcePrinter, errorString: inout String?) throws {
         guard
             fileDescriptor.options.swiftPrefix.isEmpty
                 || isValidSwiftIdentifier(
@@ -138,7 +144,7 @@ package class FileGenerator {
         var hasImports = false
         if fileDescriptor.needsFoundationImport {
             let importSnippet = generatorOptions.importDirective.snippet
-            p.print(
+            p.emit(
                 """
                 #if canImport(FoundationEssentials)
                 \(importSnippet) FoundationEssentials
@@ -151,14 +157,15 @@ package class FileGenerator {
         }
 
         if fileDescriptor.isBundledProto {
-            p.print(
-                "// 'import \(namer.swiftProtobufModuleName)' suppressed, this proto file is meant to be bundled in the runtime."
-            )
+            p.emit { v in
+                "// 'import \(v.pbModule)' suppressed, this proto file is meant to be bundled in the runtime."
+            }
             hasImports = true
         } else if fileDefinesTypes {
-            p.print(
-                "@_spi(ForGeneratedCodeOnly) \(generatorOptions.importDirective.snippet) \(namer.swiftProtobufModuleName)"
-            )
+            let importSnippet = generatorOptions.importDirective.snippet
+            p.emit { v in
+                "@_spi(ForGeneratedCodeOnly) \(importSnippet) \(v.pbModule)"
+            }
             hasImports = true
         }
 
@@ -170,9 +177,9 @@ package class FileGenerator {
         )
         if !neededImports.isEmpty {
             if hasImports {
-                p.print()
+                p.emit()
             }
-            p.print(neededImports)
+            p.emit("\(neededImports)")
             hasImports = true
         }
 
@@ -180,13 +187,13 @@ package class FileGenerator {
         // there just was one or more services).
         guard fileDefinesTypes else {
             if hasImports {
-                p.print()
+                p.emit()
             }
-            p.print("// This file contained no messages, enums, or extensions.")
+            p.emit("// This file contained no messages, enums, or extensions.")
             return
         }
 
-        p.print()
+        p.emit()
         generateVersionCheck(printer: &p)
 
         let extensionSet =
@@ -222,9 +229,11 @@ package class FileGenerator {
         if !extensionSet.isEmpty {
             let pathParts = NamingUtils.splitPath(pathname: fileDescriptor.name)
             let filename = pathParts.base + pathParts.suffix
-            p.print(
-                "",
-                "// MARK: - Extension support defined in \(filename)."
+            p.emit(
+                """
+
+                // MARK: - Extension support defined in \(filename).
+                """
             )
 
             // Generate the Swift Extensions on the Messages that provide the api
@@ -247,9 +256,11 @@ package class FileGenerator {
         }
 
         if !enums.isEmpty || !messages.isEmpty {
-            p.print(
-                "",
-                "// MARK: - Code below here is support for the SwiftProtobuf runtime."
+            p.emit(
+                """
+
+                // MARK: - Code below here is support for the SwiftProtobuf runtime.
+                """
             )
             for e in enums {
                 e.generateRuntimeSupport(printer: &p)
@@ -260,7 +271,7 @@ package class FileGenerator {
         }
     }
 
-    package func generateOutputSchemaFile(printer p: inout CodePrinter) throws {
+    package func generateOutputSchemaFile(printer p: inout SourcePrinter) throws {
         // IMPORTANT: This file must only contain top-level constants and functions. It must
         // never declare any nominal types or protocol conformances (including
         // `_GeneratedWithProtocGenSwiftVersion`), nor reference the generated Swift types in
@@ -268,107 +279,120 @@ package class FileGenerator {
         // `no_dead_strip` sections (`__swift5_types`, `__swift5_proto`), which would act as
         // linker roots and prevent `-dead_strip` from stripping unused schemas in binary-only
         // builds or pulling in `.pb.o` when only schemas are needed.
-        generateFileHeader(printer: &p)
+        try p.withEnvironment(
+            { $0.configure(generatorOptions: generatorOptions, namer: namer) },
+            body: { p in
+                generateFileHeader(printer: &p)
 
-        let fileDefinesSchemas =
-            !fileDescriptor.enums.isEmpty || !fileDescriptor.messages.isEmpty
+                let fileDefinesSchemas =
+                    !fileDescriptor.enums.isEmpty || !fileDescriptor.messages.isEmpty
 
-        if fileDescriptor.isBundledProto {
-            p.print(
-                "// 'import \(namer.swiftProtobufModuleName)' suppressed, this proto file is meant to be bundled in the runtime."
-            )
-        } else if fileDefinesSchemas {
-            p.print(
-                "@_spi(ForGeneratedCodeOnly) \(generatorOptions.importDirective.snippet) \(namer.swiftProtobufModuleName)"
-            )
-        }
+                if fileDescriptor.isBundledProto {
+                    p.emit { v in
+                        "// 'import \(v.pbModule)' suppressed, this proto file is meant to be bundled in the runtime."
+                    }
+                } else if fileDefinesSchemas {
+                    let importSnippet = generatorOptions.importDirective.snippet
+                    p.emit { v in
+                        "@_spi(ForGeneratedCodeOnly) \(importSnippet) \(v.pbModule)"
+                    }
+                }
 
-        guard fileDefinesSchemas else {
-            p.print("// This file contained no messages or enums.")
-            return
-        }
+                guard fileDefinesSchemas else {
+                    p.emit("// This file contained no messages or enums.")
+                    return
+                }
 
-        let extensionSet =
-            ExtensionSetGenerator(
-                fileDescriptor: fileDescriptor,
-                generatorOptions: generatorOptions,
-                namer: namer
-            )
-        extensionSet.add(extensionFields: fileDescriptor.extensions)
+                let extensionSet =
+                    ExtensionSetGenerator(
+                        fileDescriptor: fileDescriptor,
+                        generatorOptions: generatorOptions,
+                        namer: namer
+                    )
+                extensionSet.add(extensionFields: fileDescriptor.extensions)
 
-        let enums = try fileDescriptor.enums.map {
-            try EnumGenerator.makeEnumGenerator(descriptor: $0, generatorOptions: generatorOptions, namer: namer)
-        }
+                let enums = try fileDescriptor.enums.map {
+                    try EnumGenerator.makeEnumGenerator(
+                        descriptor: $0,
+                        generatorOptions: generatorOptions,
+                        namer: namer
+                    )
+                }
 
-        let messages = try fileDescriptor.messages.map {
-            try MessageGenerator(
-                descriptor: $0,
-                generatorOptions: generatorOptions,
-                namer: namer,
-                extensionSet: extensionSet
-            )
-        }
+                let messages = try fileDescriptor.messages.map {
+                    try MessageGenerator(
+                        descriptor: $0,
+                        generatorOptions: generatorOptions,
+                        namer: namer,
+                        extensionSet: extensionSet
+                    )
+                }
 
-        // Collect all proto full names defined in this file so `live_support` stubs know
-        // whether a referenced submessage/enum reflection thunk is local (`__<sym>`) or
-        // external (`__extern_<sym>`).
-        var definedProtoFullNames = Set<String>()
-        for e in enums {
-            definedProtoFullNames.insert(e.protoFullName)
-        }
-        for m in messages {
-            m.collectDefinedProtoFullNames(into: &definedProtoFullNames)
-        }
+                // Collect all proto full names defined in this file so `live_support` stubs know
+                // whether a referenced submessage/enum reflection thunk is local (`__<sym>`) or
+                // external (`__extern_<sym>`).
+                var definedProtoFullNames = Set<String>()
+                for e in enums {
+                    definedProtoFullNames.insert(e.protoFullName)
+                }
+                for m in messages {
+                    m.collectDefinedProtoFullNames(into: &definedProtoFullNames)
+                }
 
-        var externalReflectionSymbols = Set<String>()
+                var externalReflectionSymbols = Set<String>()
 
-        // Generate schema strings, reflection data strings, `EnumSchema`/`MessageSchema`
-        // instances, and dynamic lookup / `live_support` thunks for all enums and messages.
-        for e in enums {
-            e.generateSchemaFileContent(printer: &p)
-        }
-        for m in messages {
-            m.generateSchemaFileContent(
-                printer: &p,
-                extensionSet: extensionSet,
-                definedProtoFullNames: definedProtoFullNames,
-                externalReflectionSymbols: &externalReflectionSymbols
-            )
-        }
+                // Generate schema strings, reflection data strings, `EnumSchema`/`MessageSchema`
+                // instances, and dynamic lookup / `live_support` thunks for all enums and messages.
+                for e in enums {
+                    e.generateSchemaFileContent(printer: &p)
+                }
+                for m in messages {
+                    m.generateSchemaFileContent(
+                        printer: &p,
+                        extensionSet: extensionSet,
+                        definedProtoFullNames: definedProtoFullNames,
+                        externalReflectionSymbols: &externalReflectionSymbols
+                    )
+                }
 
-        // Emit `@_silgen_name` forward declarations for `_getReflection` thunks of types
-        // defined in other files that are referenced by this file's `live_support` stubs.
-        if !externalReflectionSymbols.isEmpty {
-            p.print(
-                "",
-                "#if canImport(Darwin)"
-            )
-            for sym in externalReflectionSymbols.sorted() {
-                p.print(
-                    "@_silgen_name(\"\(sym)\")",
-                    "@Sendable private func __extern_\(sym)(_ out: UnsafeMutableRawPointer)"
-                )
+                // Emit `@_silgen_name` forward declarations for `_getReflection` thunks of types
+                // defined in other files that are referenced by this file's `live_support` stubs.
+                if !externalReflectionSymbols.isEmpty {
+                    let externs = p.captureList(externalReflectionSymbols.sorted(), style: .lines) { p, sym in
+                        p.emit(
+                            """
+                            @_silgen_name("\(sym)")
+                            @Sendable private func __extern_\(sym)(_ out: UnsafeMutableRawPointer)
+                            """
+                        )
+                    }
+                    p.emit(
+                        """
+
+                        #if canImport(Darwin)
+                        \(externs)
+                        #endif
+                        """
+                    )
+                }
             }
-            p.print("#endif")
-        }
+        )
     }
 
-    private func generateVersionCheck(printer p: inout CodePrinter) {
+    private func generateVersionCheck(printer p: inout SourcePrinter) {
         let v = Version.compatibilityVersion
-        p.print(
+        p.emit { env in
             """
             // If the compiler emits an error on this type, it is because this file
             // was generated by a version of the `protoc` Swift plug-in that is
             // incompatible with the version of SwiftProtobuf to which you are linking.
             // Please ensure that you are building against the same version of the API
             // that was used to generate this file.
-            fileprivate nonisolated struct _GeneratedWithProtocGenSwiftVersion: \(namer.swiftProtobufModulePrefix)ProtobufAPIVersionCheck {
+            fileprivate nonisolated struct _GeneratedWithProtocGenSwiftVersion: \(env.pb)ProtobufAPIVersionCheck {
+              struct _\(v): \(env.pb)ProtobufAPIVersion_\(v) {}
+              typealias Version = _\(v)
+            }
             """
-        )
-        p.printIndented(
-            "struct _\(v): \(namer.swiftProtobufModulePrefix)ProtobufAPIVersion_\(v) {}",
-            "typealias Version = _\(v)"
-        )
-        p.print("}")
+        }
     }
 }

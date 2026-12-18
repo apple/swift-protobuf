@@ -27,7 +27,7 @@ class DummyFieldGenerator: FieldGenerator {
     var presence: FieldPresence = .hasBit(0)
     var storageOffsetOrIndex: Int = 0
     var needsIsInitializedGeneration: Bool { false }
-    func generateInterface(printer: inout CodePrinter) {}
+    func generateInterface(printer: inout SourcePrinter) {}
 }
 
 @Test func messageFields() throws {
@@ -389,8 +389,8 @@ private func makeEnumReflectionTable(
     #expect(table.enumCase(forTextName: "e\u{0301}") == nil)
 }
 
-/// Returns the distinct JSON name and distinct text name counts from the header of the given
-/// uncompressed reflection data.
+/// Returns the distinct JSON name and distinct text name counts from the header of the given uncompressed reflection
+/// data.
 private func distinctNameCounts(_ data: [UInt8]) -> (json: UInt16, text: UInt16) {
     (UInt16(data[4]) | (UInt16(data[5]) << 8), UInt16(data[10]) | (UInt16(data[11]) << 8))
 }

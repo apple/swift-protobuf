@@ -62,8 +62,8 @@ private let customModuleFileText = """
     extension { name: "ext_value" number: 100 label: LABEL_OPTIONAL type: TYPE_INT32 extendee: ".pkg.Outer" json_name: "extValue" }
     """
 
-/// Returns the generated `.pb.swift` source (and the `.pbschema.swift` source when weak imports
-/// are enabled) for `customModuleFileText` using `SwiftProtobufModuleName=CustomProtobuf`.
+/// Returns the generated `.pb.swift` source (and the `.pbschema.swift` source when weak imports are enabled) for
+/// `customModuleFileText` using `SwiftProtobufModuleName=CustomProtobuf`.
 private func generateWithCustomModuleName(weakImports: Bool) throws -> [String] {
     let fileProto = try Google_Protobuf_FileDescriptorProto(textFormatString: customModuleFileText)
     let descriptorSet = DescriptorSet(protos: [fileProto])
@@ -76,14 +76,14 @@ private func generateWithCustomModuleName(weakImports: Bool) throws -> [String] 
     let options = try GeneratorOptions(parameter: ModuleNameParameter(parsedPairs: pairs))
     let generator = FileGenerator(fileDescriptor: file, generatorOptions: options)
 
-    var printer = CodePrinter(addNewlines: true)
+    var printer = SourcePrinter()
     var errorString: String? = nil
     generator.generateOutputFile(printer: &printer, errorString: &errorString)
     #expect(errorString == nil)
     var outputs = [printer.content]
 
     if weakImports {
-        var schemaPrinter = CodePrinter(addNewlines: true)
+        var schemaPrinter = SourcePrinter()
         try generator.generateOutputSchemaFile(printer: &schemaPrinter)
         outputs.append(schemaPrinter.content)
     }

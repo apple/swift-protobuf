@@ -137,7 +137,7 @@ private struct FakeParameter: CodeGeneratorParameter {
         let fileDescriptor = try #require(descriptorSet.files.first)
         let options = try GeneratorOptions(parameter: FakeParameter(pairs: pairs))
         let generator = FileGenerator(fileDescriptor: fileDescriptor, generatorOptions: options)
-        var printer = CodePrinter(addNewlines: true)
+        var printer = SourcePrinter()
         var errorString: String?
         generator.generateOutputFile(printer: &printer, errorString: &errorString)
         #expect(errorString == nil)

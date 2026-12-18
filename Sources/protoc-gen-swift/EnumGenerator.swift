@@ -16,8 +16,8 @@ import Foundation
 import SwiftProtobuf
 import SwiftProtobufPluginLibrary
 
-/// The name of the case used to represent unrecognized values in proto3.
-/// This case has an associated value containing the raw integer value.
+/// The name of the case used to represent unrecognized values in proto3. This case has an associated value containing
+/// the raw integer value.
 private let unrecognizedCaseName = "UNRECOGNIZED"
 
 /// Generates a Swift enum from a protobuf enum descriptor.
@@ -28,7 +28,7 @@ class EnumGenerator {
     fileprivate let enumDescriptor: EnumDescriptor
     fileprivate let generatorOptions: GeneratorOptions
     fileprivate let namer: SwiftProtobufNamer
-    fileprivate let visibility: String
+    fileprivate let isImplicitWeakEnum: Bool
 
     /// The aliasInfo for the values.
     private let aliasInfo: EnumDescriptor.ValueAliasInfo
@@ -69,12 +69,7 @@ class EnumGenerator {
         self.enumDescriptor = descriptor
         self.generatorOptions = generatorOptions
         self.namer = namer
-
-        if descriptor.fullName == "swift_protobuf.ImplicitWeakEnum" {
-            visibility = ""
-        } else {
-            visibility = generatorOptions.visibilitySourceSnippet
-        }
+        self.isImplicitWeakEnum = (descriptor.fullName == "swift_protobuf.ImplicitWeakEnum")
 
         aliasInfo = EnumDescriptor.ValueAliasInfo(enumDescriptor: descriptor)
 
@@ -99,17 +94,30 @@ class EnumGenerator {
         ).stringLiteral()
     }
 
+    /// Runs `body` with `SourceEnvironment.visibility` overridden to internal (`""`) for
+    /// `swift_protobuf.ImplicitWeakEnum`, preserving the ambient visibility for all other enums.
+    fileprivate func withEffectiveVisibility(
+        in printer: inout SourcePrinter,
+        _ body: (inout SourcePrinter) -> Void
+    ) {
+        if isImplicitWeakEnum {
+            printer.withEnvironment({ $0.visibility = "" }, body: body)
+        } else {
+            body(&printer)
+        }
+    }
+
     /// Prints the main Swift type declaration for the protobuf enum.
     ///
     /// This method must be implemented by subclasses.
-    func generateTypeDeclaration(to printer: inout CodePrinter) {
+    func generateTypeDeclaration(to printer: inout SourcePrinter) {
         fatalError("Must be implemented by subclass")
     }
 
     /// Prints the Swift declaration that corresponds to the given protobuf enum case.
     ///
     /// This method must be implemented by subclasses.
-    func generateCaseDeclaration(for valueDescriptor: EnumValueDescriptor, to printer: inout CodePrinter) {
+    func generateCaseDeclaration(for valueDescriptor: EnumValueDescriptor, to printer: inout SourcePrinter) {
         fatalError("Must be implemented by subclass")
     }
 
@@ -117,113 +125,118 @@ class EnumGenerator {
         enumDescriptor.fullName
     }
 
-    func generateRuntimeSupport(printer p: inout CodePrinter) {
-        if generatorOptions.experimentalWeakImports {
-            let getterSymbol = namer.dynamicSymbolName(
-                forProtoFullName: enumDescriptor.fullName,
-                suffix: "_getEnumSchema"
-            )
-            let witnessSymbol = namer.dynamicSymbolName(
-                forProtoFullName: enumDescriptor.fullName,
-                suffix: "_getEnumWitness"
-            )
-            let mapWitnessSymbol = namer.dynamicSymbolName(
-                forProtoFullName: enumDescriptor.fullName,
-                suffix: "_getMapWitness"
-            )
-            let spiSnippet =
-                !visibility.isEmpty && generatorOptions.visibility == .public ? "@_spi(ForGeneratedCodeOnly)\n" : ""
+    func generateRuntimeSupport(printer p: inout SourcePrinter) {
+        withEffectiveVisibility(in: &p) { p in
+            let enumAnnotation = p.annotation(for: enumDescriptor)
+            if generatorOptions.experimentalWeakImports {
+                let getterSymbol = namer.dynamicSymbolName(
+                    forProtoFullName: enumDescriptor.fullName,
+                    suffix: "_getEnumSchema"
+                )
+                let witnessSymbol = namer.dynamicSymbolName(
+                    forProtoFullName: enumDescriptor.fullName,
+                    suffix: "_getEnumWitness"
+                )
+                let mapWitnessSymbol = namer.dynamicSymbolName(
+                    forProtoFullName: enumDescriptor.fullName,
+                    suffix: "_getMapWitness"
+                )
+                let spiAttribute: String? =
+                    p.environment.visibility == "public" ? "@_spi(ForGeneratedCodeOnly)" : nil
 
-            p.print(
-                "",
-                "nonisolated extension \(swiftFullName) {"
-            )
-            p.withIndentation { p in
-                p.print(
-                    "\(visibility)static let enumSchema = \(namer.swiftProtobufModulePrefix)EnumSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))"
-                )
+                p.emit { v in
+                    """
+
+                    nonisolated extension \(swiftFullName, annotatedWith: enumAnnotation) {
+                      \(v.visibility) static let enumSchema = \(v.pb)EnumSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))
+                    }
+
+                    \(spiAttribute)
+                    @_silgen_name("\(witnessSymbol)")
+                    @Sendable \(v.visibility) func __\(witnessSymbol)(_ out: UnsafeMutableRawPointer) {
+                        out.assumingMemoryBound(to: (\(v.pb)EnumSchema.InvokeWitnessFunction?).self).pointee = \(v.pb)EnumWitnesses<\(swiftFullName)>.perform
+                    }
+
+                    \(spiAttribute)
+                    @_silgen_name("\(mapWitnessSymbol)")
+                    @Sendable \(v.visibility) func __\(mapWitnessSymbol)(_ keyKindRaw: UInt8, _ out: UnsafeMutableRawPointer) {
+                        out.assumingMemoryBound(to: (\(v.pb)MessageSchema.InvokeWitnessFunction?).self).pointee = \(swiftFullName)._protobuf_mapWitness(for: \(v.pb)ProtobufMapKeyKind(rawValue: keyKindRaw)!)
+                    }
+                    """
+                }
+            } else {
+                p.emit { v in
+                    """
+
+                    nonisolated extension \(swiftFullName, annotatedWith: enumAnnotation) {
+                      private static let _protobuf_enumSchemaString: Swift.StaticString = "\(enumSchemaCalculator.schemaLiteral)"
+                      private static let _protobuf_reflectionData: Swift.StaticString = "\(compressedReflectionData)"
+                      \(v.visibility) static let enumSchema = \(v.pb)EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(v.pb)EnumWitnesses<Self>.perform)
+                    }
+                    """
+                }
             }
-            p.print(
-                "}",
-                "",
-                "\(spiSnippet)@_silgen_name(\"\(witnessSymbol)\")",
-                "@Sendable \(visibility)func __\(witnessSymbol)(_ out: UnsafeMutableRawPointer) {",
-                "    out.assumingMemoryBound(to: (\(namer.swiftProtobufModulePrefix)EnumSchema.InvokeWitnessFunction?).self).pointee = \(namer.swiftProtobufModulePrefix)EnumWitnesses<\(swiftFullName)>.perform",
-                "}",
-                "",
-                "\(spiSnippet)@_silgen_name(\"\(mapWitnessSymbol)\")",
-                "@Sendable \(visibility)func __\(mapWitnessSymbol)(_ keyKindRaw: UInt8, _ out: UnsafeMutableRawPointer) {",
-                "    out.assumingMemoryBound(to: (\(namer.swiftProtobufModulePrefix)MessageSchema.InvokeWitnessFunction?).self).pointee = \(swiftFullName)._protobuf_mapWitness(for: \(namer.swiftProtobufModulePrefix)ProtobufMapKeyKind(rawValue: keyKindRaw)!)",
-                "}"
-            )
-        } else {
-            p.print(
-                "",
-                "nonisolated extension \(swiftFullName) {"
-            )
-            p.withIndentation { p in
-                p.print(
-                    #"private static let _protobuf_enumSchemaString: Swift.StaticString = "\#(enumSchemaCalculator.schemaLiteral)""#,
-                    #"private static let _protobuf_reflectionData: Swift.StaticString = "\#(compressedReflectionData)""#,
-                    "\(visibility)static let enumSchema = \(namer.swiftProtobufModulePrefix)EnumSchema(schema: _protobuf_enumSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(namer.swiftProtobufModulePrefix)EnumWitnesses<Self>.perform)"
-                )
-            }
-            p.print("}")
         }
     }
 
-    func generateSchemaFileContent(printer p: inout CodePrinter) {
-        let symbolPrefix = namer.dynamicSymbolName(forProtoFullName: enumDescriptor.fullName, suffix: "")
-        let getterSymbol = "\(symbolPrefix)_getEnumSchema"
-        let witnessSymbol = "\(symbolPrefix)_getEnumWitness"
-        let reflectionSymbol = "\(symbolPrefix)_getReflection"
-        let liveSupportSymbol = "\(symbolPrefix)_liveSupport"
-        let spiSnippet =
-            !visibility.isEmpty && generatorOptions.visibility == .public ? "@_spi(ForGeneratedCodeOnly)\n" : ""
+    func generateSchemaFileContent(printer p: inout SourcePrinter) {
+        withEffectiveVisibility(in: &p) { p in
+            let symbolPrefix = namer.dynamicSymbolName(forProtoFullName: enumDescriptor.fullName, suffix: "")
+            let getterSymbol = "\(symbolPrefix)_getEnumSchema"
+            let witnessSymbol = "\(symbolPrefix)_getEnumWitness"
+            let reflectionSymbol = "\(symbolPrefix)_getReflection"
+            let liveSupportSymbol = "\(symbolPrefix)_liveSupport"
+            let spiAttribute: String? =
+                p.environment.visibility == "public" ? "@_spi(ForGeneratedCodeOnly)" : nil
 
-        p.print(
-            "",
-            #"private let __\#(symbolPrefix)_schemaString: Swift.StaticString = "\#(enumSchemaCalculator.schemaLiteral)""#,
-            #"private let __\#(symbolPrefix)_reflectionData: Swift.StaticString = "\#(compressedReflectionData)""#,
-            "",
-            "#if canImport(Darwin)",
-            "private let __\(symbolPrefix)_schema = \(namer.swiftProtobufModulePrefix)EnumSchema(schema: __\(symbolPrefix)_schemaString, reflectionSymbol: \"\(reflectionSymbol)\", witnessSymbol: \"\(witnessSymbol)\", dynamicLookupThunk: __\(getterSymbol))",
-            "#else",
-            "private let __\(symbolPrefix)_schema = \(namer.swiftProtobufModulePrefix)EnumSchema(schema: __\(symbolPrefix)_schemaString, reflection: __\(symbolPrefix)_reflectionData, witnessSymbol: \"\(witnessSymbol)\", dynamicLookupThunk: __\(getterSymbol))",
-            "#endif",
-            "",
-            "\(spiSnippet)@_silgen_name(\"\(getterSymbol)\")",
-            "@Sendable \(visibility)func __\(getterSymbol)(_ out: UnsafeMutableRawPointer) {",
-            "    out.assumingMemoryBound(to: (\(namer.swiftProtobufModulePrefix)EnumSchema?).self).pointee = __\(symbolPrefix)_schema",
-            "}",
-            "",
-            "#if canImport(Darwin)",
-            "\(spiSnippet)@_silgen_name(\"\(reflectionSymbol)\")",
-            "@Sendable \(visibility)func __\(reflectionSymbol)(_ out: UnsafeMutableRawPointer) {",
-            "    out.assumingMemoryBound(to: (Swift.StaticString?).self).pointee = __\(symbolPrefix)_reflectionData",
-            "    _ = __\(symbolPrefix)_schema",
-            "}",
-            "",
-            "\(spiSnippet)@section(\"__TEXT,__pb_refl,regular,pure_instructions+live_support\")",
-            "\(visibility)func __\(liveSupportSymbol)(_ out: UnsafeMutableRawPointer) {",
-            "    out.storeBytes(",
-            "        of: \(namer.swiftProtobufModulePrefix)_protobuf_resolveReflection(named:),",
-            "        as: (@convention(thin) @Sendable (Swift.StaticString) -> Swift.StaticString?).self",
-            "    )",
-            "    let p = out.assumingMemoryBound(to: \(namer.swiftProtobufModulePrefix)EnumSchema.DynamicLookupThunk.self)",
-            "    p[1] = __\(reflectionSymbol)",
-            "}",
-            "#endif"
-        )
+            p.emit { v in
+                """
+
+                private let __\(symbolPrefix)_schemaString: Swift.StaticString = "\(enumSchemaCalculator.schemaLiteral)"
+                private let __\(symbolPrefix)_reflectionData: Swift.StaticString = "\(compressedReflectionData)"
+
+                #if canImport(Darwin)
+                private let __\(symbolPrefix)_schema = \(v.pb)EnumSchema(schema: __\(symbolPrefix)_schemaString, reflectionSymbol: "\(reflectionSymbol)", witnessSymbol: "\(witnessSymbol)", dynamicLookupThunk: __\(getterSymbol))
+                #else
+                private let __\(symbolPrefix)_schema = \(v.pb)EnumSchema(schema: __\(symbolPrefix)_schemaString, reflection: __\(symbolPrefix)_reflectionData, witnessSymbol: "\(witnessSymbol)", dynamicLookupThunk: __\(getterSymbol))
+                #endif
+
+                \(spiAttribute)
+                @_silgen_name("\(getterSymbol)")
+                @Sendable \(v.visibility) func __\(getterSymbol)(_ out: UnsafeMutableRawPointer) {
+                    out.assumingMemoryBound(to: (\(v.pb)EnumSchema?).self).pointee = __\(symbolPrefix)_schema
+                }
+
+                #if canImport(Darwin)
+                \(spiAttribute)
+                @_silgen_name("\(reflectionSymbol)")
+                @Sendable \(v.visibility) func __\(reflectionSymbol)(_ out: UnsafeMutableRawPointer) {
+                    out.assumingMemoryBound(to: (Swift.StaticString?).self).pointee = __\(symbolPrefix)_reflectionData
+                    _ = __\(symbolPrefix)_schema
+                }
+
+                \(spiAttribute)
+                @section("__TEXT,__pb_refl,regular,pure_instructions+live_support")
+                \(v.visibility) func __\(liveSupportSymbol)(_ out: UnsafeMutableRawPointer) {
+                    out.storeBytes(
+                        of: \(v.pb)_protobuf_resolveReflection(named:),
+                        as: (@convention(thin) @Sendable (Swift.StaticString) -> Swift.StaticString?).self
+                    )
+                    let p = out.assumingMemoryBound(to: \(v.pb)EnumSchema.DynamicLookupThunk.self)
+                    p[1] = __\(reflectionSymbol)
+                }
+                #endif
+                """
+            }
+        }
     }
 
-    /// Iterates over the cases in the protobuf enum and generates the appropriate cases or static
-    /// properties.
+    /// Iterates over the cases in the protobuf enum and generates the appropriate cases or static properties.
     ///
-    /// This default implementation simply calls either `generateCaseDeclaration` or
-    /// `generateAliasDeclaration` as appropriate for each case in the enum. Subclasses can override
-    /// this if they wish to print additional code immediately before or after those cases.
-    func generateCaseDeclarations(to p: inout CodePrinter) {
+    /// This default implementation simply calls either `generateCaseDeclaration` or `generateAliasDeclaration` as
+    /// appropriate for each case in the enum. Subclasses can override this if they wish to print additional code
+    /// immediately before or after those cases.
+    func generateCaseDeclarations(to p: inout SourcePrinter) {
         for enumValueDescriptor in namer.uniquelyNamedValues(valueAliasInfo: aliasInfo) {
             printComments(of: enumValueDescriptor, to: &p)
             if let aliasOf = aliasInfo.original(of: enumValueDescriptor) {
@@ -235,131 +248,129 @@ class EnumGenerator {
     }
 
     /// Prints the comments for the given enum value descriptor, if it has any.
-    private func printComments(of valueDescriptor: EnumValueDescriptor, to p: inout CodePrinter) {
+    private func printComments(of valueDescriptor: EnumValueDescriptor, to p: inout SourcePrinter) {
         let comments = valueDescriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
         if !comments.isEmpty {
-            p.print()
+            p.emit()
+            p.emit("\(comments)")
         }
-        // Suppress the final newline because the comment itself will have one.
-        p.print(comments, newlines: false)
     }
 
     /// Prints the static property corresponding to an enum value alias.
     private func generateAliasDeclaration(
         alias aliasDescriptor: EnumValueDescriptor,
         original originalDescriptor: EnumValueDescriptor,
-        to p: inout CodePrinter
+        to p: inout SourcePrinter
     ) {
         let aliasName = namer.relativeName(enumValue: aliasDescriptor)
         let originalName = namer.relativeName(enumValue: originalDescriptor)
-        p.print("\(visibility)static let \(aliasName) = \(originalName)")
+        let aliasAnnotation = p.annotation(for: aliasDescriptor)
+        p.emit { v in
+            "\(v.visibility) static let \(aliasName, annotatedWith: aliasAnnotation) = \(originalName)"
+        }
     }
 }
 
 /// Generates an open protobuf enum as a Swift enum.
 private final class OpenEnumGenerator: EnumGenerator {
-    override func generateTypeDeclaration(to p: inout CodePrinter) {
-        let comments = enumDescriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
-        // `@nonexhaustive` is only valid on `public` or `package` declarations; skip it
-        // when visibility is forced internal (e.g. `swift_protobuf.ImplicitWeakEnum`).
-        let enumAnnotation = visibility.isEmpty ? "" : generatorOptions.enumAnnotation
-        p.print(
-            "",
-            "\(comments)\(enumAnnotation)\(visibility)nonisolated enum \(swiftRelativeName): \(namer.swiftProtobufModulePrefix)Enum, \(Self.requiredProtocolConformancesForEnums) {"
-        )
-        p.withIndentation { p in
-            p.print("\(visibility)typealias RawValue = Swift.Int")
+    override func generateTypeDeclaration(to p: inout SourcePrinter) {
+        withEffectiveVisibility(in: &p) { p in
+            let comments = enumDescriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
+            // `@nonexhaustive` is only valid on `public` or `package` declarations; skip it
+            // when visibility is forced internal (e.g. `swift_protobuf.ImplicitWeakEnum`).
+            let enumAnnotation = p.environment.visibility.isEmpty ? "" : generatorOptions.enumAnnotationAttribute
+            let cases = p.capture { generateCaseDeclarations(to: &$0) }
+            let members = [
+                p.capture { generateInitRawValue(to: &$0) },
+                p.capture { generateRawValueProperty(to: &$0) },
+                p.capture { generateCaseIterableConformance(to: &$0) },
+            ]
 
-            // Cases/aliases
-            generateCaseDeclarations(to: &p)
+            let declAnnotation = p.annotation(for: enumDescriptor)
+            p.emit { v in
+                """
 
-            // Generate the default initializer.
-            p.print(
-                "",
-                "\(visibility)init() {"
-            )
-            p.printIndented("self = \(swiftDefaultValue)")
-            p.print(
-                "}",
-                ""
-            )
+                \(comments)
+                \(enumAnnotation) \(v.visibility) nonisolated enum \(swiftRelativeName, annotatedWith: declAnnotation): \(v.pb)Enum, \(Self.requiredProtocolConformancesForEnums) {
+                  \(v.visibility) typealias RawValue = Swift.Int
+                  \(cases)
 
-            // Since open enums can't be declared with the raw value in their inheritance clause,
-            // we have to generate the `RawRepresentable` initializer and property requirements
-            // ourselves.
-            generateInitRawValue(to: &p)
-            p.print()
-            generateRawValueProperty(to: &p)
-            generateCaseIterableConformance(to: &p)
+                  \(v.visibility) init() {
+                    self = \(swiftDefaultValue)
+                  }
 
+                  \(members, style: .blankLineSeparated)
+
+                }
+                """
+            }
         }
-        p.print(
-            "",
-            "}"
-        )
     }
 
-    override func generateCaseDeclarations(to p: inout CodePrinter) {
+    override func generateCaseDeclarations(to p: inout SourcePrinter) {
         super.generateCaseDeclarations(to: &p)
-        p.print("case \(unrecognizedCaseName)(Swift.Int)")
+        p.emit("case \(unrecognizedCaseName)(Swift.Int)")
     }
 
-    override func generateCaseDeclaration(for enumValueDescriptor: EnumValueDescriptor, to p: inout CodePrinter) {
+    override func generateCaseDeclaration(for enumValueDescriptor: EnumValueDescriptor, to p: inout SourcePrinter) {
         let relativeName = namer.relativeName(enumValue: enumValueDescriptor)
-        p.print("case \(relativeName) // = \(enumValueDescriptor.number)")
+        let valueAnnotation = p.annotation(for: enumValueDescriptor)
+        p.emit("case \(relativeName, annotatedWith: valueAnnotation) // = \(enumValueDescriptor.number)")
     }
 
     /// Generates `init?(rawValue:)` for the enum.
     ///
-    /// - Parameter p: The code printer.
-    private func generateInitRawValue(to p: inout CodePrinter) {
-        p.print("\(visibility)init?(rawValue: Swift.Int) {")
-        p.withIndentation { p in
-            p.print("switch rawValue {")
-            for v in mainEnumValueDescriptorsSorted {
-                let dottedName = namer.dottedRelativeName(enumValue: v)
-                p.print("case \(v.number): self = \(dottedName)")
-            }
-            if !enumDescriptor.isClosed {
-                p.print("default: self = .\(unrecognizedCaseName)(rawValue)")
-            } else {
-                p.print("default: return nil")
-            }
-            p.print("}")
+    /// - Parameter p: The source printer.
+    private func generateInitRawValue(to p: inout SourcePrinter) {
+        let cases = p.captureList(mainEnumValueDescriptorsSorted, style: .lines) { p, value in
+            let dottedName = namer.dottedRelativeName(enumValue: value)
+            p.emit("case \(value.number): self = \(dottedName)")
         }
-        p.print("}")
+        let defaultClause =
+            !enumDescriptor.isClosed ? "self = .\(unrecognizedCaseName)(rawValue)" : "return nil"
+        p.emit { v in
+            """
+            \(v.visibility) init?(rawValue: Swift.Int) {
+              switch rawValue {
+              \(cases)
+              default: \(defaultClause)
+              }
+            }
+            """
+        }
     }
 
     /// Generates the `rawValue` property of the enum.
     ///
-    /// - Parameter p: The code printer.
-    private func generateRawValueProperty(to p: inout CodePrinter) {
+    /// - Parameter p: The source printer.
+    private func generateRawValueProperty(to p: inout SourcePrinter) {
         // See https://github.com/apple/swift-protobuf/issues/904 for full
         // details on why maxCasesInSwitch is necessary.
         let maxCasesInSwitch = generatorOptions.maxCasesInSwitch
         let neededCases = mainEnumValueDescriptorsSorted.count + (enumDescriptor.isClosed ? 0 : 1)
         let useMultipleSwitches = neededCases > maxCasesInSwitch
 
-        p.print("\(visibility)var rawValue: Swift.Int {")
-        p.withIndentation { p in
+        let body = p.capture { p in
             if useMultipleSwitches {
                 for (i, v) in mainEnumValueDescriptorsSorted.enumerated() {
                     if (i % maxCasesInSwitch) == 0 {
                         if i > 0 {
-                            p.print(
-                                "default: break",
-                                "}"
+                            p.emit(
+                                """
+                                default: break
+                                }
+                                """
                             )
                         }
-                        p.print("switch self {")
+                        p.emit("switch self {")
                     }
                     let dottedName = namer.dottedRelativeName(enumValue: v)
-                    p.print("case \(dottedName): return \(v.number)")
+                    p.emit("case \(dottedName): return \(v.number)")
                 }
                 if !enumDescriptor.isClosed {
-                    p.print("case .\(unrecognizedCaseName)(let i): return i")
+                    p.emit("case .\(unrecognizedCaseName)(let i): return i")
                 }
-                p.print(
+                p.emit(
                     """
                     default: break
                     }
@@ -370,68 +381,72 @@ private final class OpenEnumGenerator: EnumGenerator {
                     """
                 )
             } else {
-                p.print("switch self {")
-                for v in mainEnumValueDescriptorsSorted {
-                    let dottedName = namer.dottedRelativeName(enumValue: v)
-                    p.print("case \(dottedName): return \(v.number)")
+                let cases = p.captureList(mainEnumValueDescriptorsSorted, style: .lines) { p, value in
+                    let dottedName = namer.dottedRelativeName(enumValue: value)
+                    p.emit("case \(dottedName): return \(value.number)")
                 }
-                if !enumDescriptor.isClosed {
-                    p.print("case .\(unrecognizedCaseName)(let i): return i")
-                }
-                p.print("}")
+                p.emit(
+                    """
+                    switch self {
+                    \(cases)
+                    \(if: !enumDescriptor.isClosed, "case .\(unrecognizedCaseName)(let i): return i")
+                    }
+                    """
+                )
             }
-
         }
-        p.print("}")
+
+        p.emit { v in
+            """
+            \(v.visibility) var rawValue: Swift.Int {
+              \(body)
+            }
+            """
+        }
     }
 
-    private func generateCaseIterableConformance(to p: inout CodePrinter) {
+    private func generateCaseIterableConformance(to p: inout SourcePrinter) {
         guard !enumDescriptor.isClosed else { return }
 
-        p.print(
-            "",
-            "// The compiler won't synthesize support with the \(unrecognizedCaseName) case.",
-            "\(visibility)static let allCases: [\(swiftFullName)] = ["
-        )
-        p.withIndentation { p in
-            for v in valuesIgnoringAliases {
-                let dottedName = namer.dottedRelativeName(enumValue: v)
-                p.print("\(dottedName),")
-            }
+        let cases = valuesIgnoringAliases.map { namer.dottedRelativeName(enumValue: $0) }
+        p.emit { v in
+            """
+            // The compiler won't synthesize support with the \(unrecognizedCaseName) case.
+            \(v.visibility) static let allCases: [\(swiftFullName)] = [
+              \(cases, style: .multilineCommaTrailing)
+            ]
+            """
         }
-        p.print("]")
     }
-
 }
 
 /// Generates a closed protobuf enum as a Swift enum.
 private final class ClosedEnumGenerator: EnumGenerator {
-    override func generateTypeDeclaration(to p: inout CodePrinter) {
-        p.print(
-            "",
-            "\(enumDescriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions))\(visibility)nonisolated enum \(swiftRelativeName): Swift.Int, \(namer.swiftProtobufModulePrefix)Enum, \(Self.requiredProtocolConformancesForEnums) {"
-        )
-        p.withIndentation { p in
-            // Cases/aliases
-            generateCaseDeclarations(to: &p)
+    override func generateTypeDeclaration(to p: inout SourcePrinter) {
+        withEffectiveVisibility(in: &p) { p in
+            let comments = enumDescriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
+            let cases = p.capture { generateCaseDeclarations(to: &$0) }
+            let declAnnotation = p.annotation(for: enumDescriptor)
+            p.emit { v in
+                """
 
-            // Generate the default initializer.
-            p.print(
-                "",
-                "\(visibility)init() {"
-            )
-            p.printIndented("self = \(swiftDefaultValue)")
-            p.print("}")
+                \(comments)
+                \(v.visibility) nonisolated enum \(swiftRelativeName, annotatedWith: declAnnotation): Swift.Int, \(v.pb)Enum, \(Self.requiredProtocolConformancesForEnums) {
+                  \(cases)
+
+                  \(v.visibility) init() {
+                    self = \(swiftDefaultValue)
+                  }
+
+                }
+                """
+            }
         }
-        p.print(
-            "",
-            "}"
-        )
-
     }
 
-    override func generateCaseDeclaration(for enumValueDescriptor: EnumValueDescriptor, to p: inout CodePrinter) {
+    override func generateCaseDeclaration(for enumValueDescriptor: EnumValueDescriptor, to p: inout SourcePrinter) {
         let relativeName = namer.relativeName(enumValue: enumValueDescriptor)
-        p.print("case \(relativeName) = \(enumValueDescriptor.number)")
+        let valueAnnotation = p.annotation(for: enumValueDescriptor)
+        p.emit("case \(relativeName, annotatedWith: valueAnnotation) = \(enumValueDescriptor.number)")
     }
 }

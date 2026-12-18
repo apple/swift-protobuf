@@ -57,6 +57,15 @@ package class GeneratorOptions {
         init?(flag: String) {
             self.init(rawValue: flag.lowercased())
         }
+
+        /// The Swift access-control keyword for this visibility (`"public"`, `"package"`, or `""` for internal).
+        var keyword: String {
+            switch self {
+            case .internal: ""
+            case .public: "public"
+            case .package: "package"
+            }
+        }
     }
 
     package enum ImportDirective: Equatable {
@@ -134,15 +143,21 @@ package class GeneratorOptions {
     // again, all one can do is lower the limit.
     let maxCasesInSwitch = 500
 
-    /// A string snippet to insert for the visibility
-    let visibilitySourceSnippet: String
-
     /// A string snippet to insert for the @nonexhaustive attribute, or empty if not applicable.
     package var enumAnnotation: String {
         switch enumGeneration {
         case .none: return ""
         case .nonexhaustive: return "@nonexhaustive "
         case .nonexhaustiveWarn: return "@nonexhaustive(warn) "
+        }
+    }
+
+    /// The `@nonexhaustive` attribute without trailing whitespace, or empty if not applicable.
+    var enumAnnotationAttribute: String {
+        switch enumGeneration {
+        case .none: ""
+        case .nonexhaustive: "@nonexhaustive"
+        case .nonexhaustiveWarn: "@nonexhaustive(warn)"
         }
     }
 
@@ -275,15 +290,6 @@ package class GeneratorOptions {
         self.outputNaming = outputNaming
         self.enumGeneration = enumGeneration
         self.visibility = visibility
-
-        switch visibility {
-        case .internal:
-            visibilitySourceSnippet = ""
-        case .public:
-            visibilitySourceSnippet = "public "
-        case .package:
-            visibilitySourceSnippet = "package "
-        }
 
         self.experimentalStripNonfunctionalCodegen = experimentalStripNonfunctionalCodegen
         self.experimentalHiddenNames = experimentalHiddenNames
