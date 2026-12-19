@@ -191,3 +191,39 @@ jobs:
     - uses: actions/checkout@v6
     - name: Build
       run: FuzzTesting/do_build.sh --${{ matrix.swiftpm_config }}-only --run-regressions
+
+  macos-tests:
+    name: macOS/iOS
+    # Self-hosted macOS runners are not available on forks.
+    if: github.repository == 'apple/swift-protobuf'
+    uses: swiftlang/github-workflows/.github/workflows/package_test.yml@0.0.19
+    with:
+      name: macos-tests
+      # macOS Swift versions default to ["current-2", "current-1", "current"].
+      # If the repo is on the pooled Swift Server runners instead of the
+      # un-pooled ones, also set:
+      # macos_runner_pool: ${{ github.event_name == 'pull_request' && 'general' || 'nightly' }}
+      #
+      # Keep the Makefile's default `SWIFT=swift`; the runner script selects
+      # Xcode through `DEVELOPER_DIR`.
+      macos_command: |
+        make build SWIFT_BUILD_TEST_HOOK="-Xswiftc -warnings-as-errors"
+        make test-runtime SWIFT_BUILD_TEST_HOOK="-Xswiftc -warnings-as-errors"
+        make test-plugin
+        make test-spm-plugin
+        make compile-tests
+      # Also build the library for iOS. Use the library scheme rather than
+      # `SwiftProtobuf-Package`, which also includes the C++ `protoc` target.
+      xcode_scheme: SwiftProtobuf
+      xcode_targets: '["iOS"]'
+      # Linux is covered by the jobs above. Everything else is on by default
+      # and has to be turned off explicitly.
+      enable_linux: false
+      enable_macos_swiftly: false
+      enable_windows: false
+      enable_linux_static_sdk_build: false
+      enable_wasm_sdk_build: false
+      enable_embedded_wasm_sdk_build: false
+      enable_android_sdk_build: false
+      enable_cxx_interop: false
+      enable_freebsd: false
