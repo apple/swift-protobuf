@@ -8,6 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 
+import Foundation
 import SwiftProtobufPluginLibrary
 import XCTest
 import protoc_gen_swift
@@ -21,6 +22,72 @@ final class Test_GeneratorOptions: XCTestCase {
             self.parameter = ""
             self.parsedPairs = pairs
         }
+    }
+
+    private func mappingFile(_ contents: String) throws -> String {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try contents.write(to: url, atomically: true, encoding: .utf8)
+        addTeardownBlock { try? FileManager.default.removeItem(at: url) }
+        return url.path
+    }
+
+    private func loadMappings(_ paths: [String], runtime: String? = nil) throws -> ProtoFileToModuleMappings {
+        var pairs = paths.map { ("ProtoPathModuleMappings", $0) }
+        if let runtime = runtime {
+            pairs.append(("SwiftProtobufModuleName", runtime))
+        }
+        return try GeneratorOptions(parameter: FakeParameter(pairs: pairs)).protoToModuleMappings
+    }
+
+    func testRepeatedModuleMappings() throws {
+        let first = try mappingFile(#"mapping { module_name: "One" proto_file_path: "a.proto" }"#)
+        let second = try mappingFile(#"mapping { module_name: "Two" proto_file_path: "b.proto" }"#)
+        let mappings = try loadMappings([first, second])
+        XCTAssertEqual(mappings.mappings["a.proto"], "One")
+        XCTAssertEqual(mappings.mappings["b.proto"], "Two")
+    }
+
+    func testIdenticalModuleMappings() throws {
+        let contents = #"mapping { module_name: "One" proto_file_path: "a.proto" }"#
+        let mappings = try loadMappings([mappingFile(contents), mappingFile(contents)])
+        XCTAssertEqual(mappings.mappings["a.proto"], "One")
+    }
+
+    func testConflictingModuleMappings() throws {
+        let first = try mappingFile(#"mapping { module_name: "One" proto_file_path: "a.proto" }"#)
+        let second = try mappingFile(#"mapping { module_name: "Two" proto_file_path: "a.proto" }"#)
+        XCTAssertThrowsError(try loadMappings([first, second])) { error in
+            let expected = ProtoFileToModuleMappings.LoadError.duplicateProtoPathMapping(
+                path: "a.proto",
+                firstModule: "One",
+                secondModule: "Two"
+            )
+            let message = String(describing: error)
+            XCTAssertTrue(message.contains(first))
+            XCTAssertTrue(message.contains(second))
+            XCTAssertTrue(message.contains(String(describing: expected)))
+        }
+    }
+
+    func testInvalidFirstModuleMapping() throws {
+        let first = try mappingFile("mapping {")
+        let second = try mappingFile(#"mapping { module_name: "Two" proto_file_path: "b.proto" }"#)
+        XCTAssertThrowsError(try loadMappings([first, second])) { error in
+            let message = String(describing: error)
+            XCTAssertTrue(message.contains(first))
+            XCTAssertFalse(message.contains(second))
+        }
+    }
+
+    func testSingleAndEmptyModuleMappings() throws {
+        let path = try mappingFile(#"mapping { module_name: "One" proto_file_path: "a.proto" }"#)
+        let mappings = try loadMappings(["", path, ""], runtime: "CustomRuntime")
+        XCTAssertEqual(mappings.mappings["a.proto"], "One")
+        XCTAssertEqual(mappings.mappings["google/protobuf/timestamp.proto"], "CustomRuntime")
+
+        let empty = try loadMappings([""], runtime: "CustomRuntime")
+        XCTAssertFalse(empty.hasMappings)
+        XCTAssertEqual(empty.mappings["google/protobuf/timestamp.proto"], "CustomRuntime")
     }
 
     func testExperimentalHiddenNames() throws {

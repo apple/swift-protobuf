@@ -58,6 +58,11 @@ public struct ProtoFileToModuleMappings {
     /// Loads and parses the given module mapping from disk.  Raises LoadError
     /// or TextFormatDecodingError.
     public init(path: String, swiftProtobufModuleName: String?) throws {
+        let mappingsProto = try Self.loadMappingsProto(path: path)
+        try self.init(moduleMappingsProto: mappingsProto, swiftProtobufModuleName: swiftProtobufModuleName)
+    }
+
+    package static func loadMappingsProto(path: String) throws -> SwiftProtobuf_GenSwift_ModuleMappings {
         let content: String
         do {
             content = try String(contentsOfFile: path, encoding: String.Encoding.utf8)
@@ -65,8 +70,7 @@ public struct ProtoFileToModuleMappings {
             throw LoadError.failToOpen(path: path)
         }
 
-        let mappingsProto = try SwiftProtobuf_GenSwift_ModuleMappings(textFormatString: content)
-        try self.init(moduleMappingsProto: mappingsProto, swiftProtobufModuleName: swiftProtobufModuleName)
+        return try SwiftProtobuf_GenSwift_ModuleMappings(textFormatString: content)
     }
 
     /// Parses the given module mapping.  Raises LoadError.
