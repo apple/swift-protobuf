@@ -122,6 +122,24 @@ import Foundation
             deinitializeField(field)
         }
     }
+
+    /// Resets this storage instance to its empty initial state so it can be reused without
+    /// reallocating its backing buffer.
+    ///
+    /// This must only be called on a uniquely owned storage instance (such as a temporary map entry
+    /// working space).
+    func resetForReuse() {
+        if schema.firstNontrivialOffset != schema.storageSize {
+            for field in schema.fields {
+                deinitializeField(field)
+            }
+        }
+        buffer.withMemoryRebound(to: UInt8.self) { byteBuffer in
+            byteBuffer.initialize(repeating: 0)
+        }
+        unknownFields.clearKeepingCapacity()
+        extensionStorage = nil
+    }
 }
 
 extension MessageStorage {

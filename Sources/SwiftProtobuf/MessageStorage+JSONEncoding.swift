@@ -111,10 +111,9 @@ extension MessageStorage {
                     encoder.endObject()
                 }
             }
-            var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
             for field in schema.fields {
                 guard isPresent(field) else { continue }
-                try serializeField(field, into: &encoder, mapEntryWorkingSpace: &mapEntryWorkingSpace, options: options)
+                try serializeField(field, into: &encoder, options: options)
             }
             try extensionStorage?.serializeJSON(into: &encoder, options: options)
         }
@@ -124,7 +123,6 @@ extension MessageStorage {
     private func serializeField(
         _ field: MessageSchema.Field,
         into encoder: inout JSONEncoder,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace,
         options: JSONEncodingOptions
     ) throws {
         let fieldNumber = field.fieldNumber
@@ -138,7 +136,7 @@ extension MessageStorage {
             encoder.startObject()
 
             var firstItem = true
-            guard let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) else {
+            guard let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: schema) else {
                 encoder.endObject()
                 return
             }
@@ -517,9 +515,8 @@ extension MessageStorage {
 
         let fieldsField = KnownField.structFields(in: schema)
         if isPresent(fieldsField) {
-            var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
             var firstItem = true
-            if let workingSpace = mapEntryWorkingSpace.storage(for: fieldsField.submessageIndex) {
+            if let workingSpace = MapEntryWorkingSpace.makeStorage(for: fieldsField.submessageIndex, in: schema) {
                 try forEachMapEntry(
                     in: fieldsField,
                     useDeterministicOrdering: options.useDeterministicOrdering,
