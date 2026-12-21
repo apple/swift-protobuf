@@ -89,7 +89,14 @@ extension Message {
     }
 
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.storageForRuntime.isEqual(to: rhs.storageForRuntime)
+        let lhsStorage = lhs._protobuf_messageStorage(accessToken: MessageStorageToken())
+        let rhsStorage = rhs._protobuf_messageStorage(accessToken: MessageStorageToken())
+        if lhsStorage === rhsStorage {
+            return true
+        }
+        return unsafeDowncast(lhsStorage, to: MessageStorage.self).isEqual(
+            to: unsafeDowncast(rhsStorage, to: MessageStorage.self)
+        )
     }
 
     public func hash(into hasher: inout Hasher) {

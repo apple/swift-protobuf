@@ -32,7 +32,9 @@ extension MessageStorage {
         if firstNontrivialStorageOffset != 0 {
             hasher.combine(bytes: .init(rebasing: buffer[..<firstNontrivialStorageOffset]))
         }
-        hasher.combine(unknownFields.data)
+        if !unknownFields.data.isEmpty {
+            hasher.combine(unknownFields.data)
+        }
         // An empty extension storage contributes nothing to the hash, so a message whose extension
         // storage was never allocated hashes the same as one whose storage is allocated but empty.
         extensionStorage?.hash(into: &hasher)
@@ -43,15 +45,13 @@ extension MessageStorage {
         }
 
         for field in schema.fields {
-            guard isPresent(field) else {
-                continue
-            }
-
             switch field.fieldMode.cardinality {
             case .map:
+                guard isPresent(field) else { continue }
                 hashMapField(field, into: &hasher)
 
             case .array:
+                guard isPresent(field) else { continue }
                 switch field.rawFieldType {
                 case .bool:
                     hashField(field, into: &hasher, type: [Bool].self)
@@ -88,17 +88,20 @@ extension MessageStorage {
             case .scalar:
                 switch field.rawFieldType {
                 case .bytes:
+                    guard isPresent(field) else { continue }
                     hashField(field, into: &hasher, type: Data.self)
 
                 case .group, .message:
+                    guard isPresent(field) else { continue }
                     messageStorage(forAssumedPresentSingularMessageField: field).hash(into: &hasher)
 
                 case .string:
+                    guard isPresent(field) else { continue }
                     hashField(field, into: &hasher, type: String.self)
 
                 default:
                     // Do nothing. Trivial fields were hashed above.
-                    break
+                    continue
                 }
 
             default:
