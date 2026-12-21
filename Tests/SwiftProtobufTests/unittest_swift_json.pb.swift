@@ -305,7 +305,7 @@ nonisolated struct SwiftProtoTesting_TestJSONNameCollision: @unchecked Swift.Sen
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_SwiftJSONTest: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0>\u{2}\0\0(\0\0\u{10}\0\0\u{1}\0\u{e}?\u{2}\0\0\u{10}\0\0 \u{1}\0\u{2}\0\u{b}@\u{2}\0\0\u{10}\u{1}\0 \u{2}\0\u{3}\0\u{b}A\u{2}\0\0\u{10}\u{2}\0 \u{3}\0\u{4}\0\u{b}!\0swift_proto_testing.SwiftJSONTest"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{4}\0\0\0\0@\0\0\0\u{1}\0\0\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0>\u{2}\0\0(\0\0\u{10}\0\0\u{1}\0\u{e}?\u{2}\0\0\u{10}\0\0 \u{1}\0\u{2}\0\u{b}@\u{2}\0\0\u{10}\u{1}\0 \u{2}\0\u{3}\0\u{b}A\u{2}\0\0\u{10}\u{2}\0 \u{3}\0\u{4}\0\u{b}!\0swift_proto_testing.SwiftJSONTest"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{2}\0\0\0\u{7f}L\u{2}AZObXGN\u{11}A\u{6}8M_IM3/2\u{3}g<k^0D\u{1e}J7G\u{1d}bN|}.F<[-\u{c}<\u{c}e\u{15}x}\u{15}fd\u{7}miDuBgOo^\u{10}q{wk\u{c}QJ\"k\tw\u{6}.E <G;[\u{e}*s\u{1e}\rz<\u{11}aG{\u{15}\u{1e}%&a\u{b}#\u{4}\u{2}^\u{b}*P4N&m#oy\u{1f},E\u{b}^\u{7}$\u{1d}\u{6}RZc;d\u{8}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -319,11 +319,11 @@ nonisolated extension SwiftProtoTesting_SwiftJSONTest: SwiftProtobuf.GeneratedMe
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_MapStringNullValueEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0\0\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}9\0swift_proto_testing.SwiftJSONTest.MapStringNullValueEntry"
+  private static let _protobuf_mapEntrySchema_MapStringNullValueEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}9\0swift_proto_testing.SwiftJSONTest.MapStringNullValueEntry"
   private static let _protobuf_mapEntrySchema_MapStringNullValueEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringNullValueEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapEnumField<SwiftProtobuf.Google_Protobuf_NullValue>.self)
-  private static let _protobuf_mapEntrySchema_MapStringValueEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}5\0swift_proto_testing.SwiftJSONTest.MapStringValueEntry"
+  private static let _protobuf_mapEntrySchema_MapStringValueEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}5\0swift_proto_testing.SwiftJSONTest.MapStringValueEntry"
   private static let _protobuf_mapEntrySchema_MapStringValueEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringValueEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Value>.self)
-  private static let _protobuf_mapEntrySchema_MapStringListValueEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}9\0swift_proto_testing.SwiftJSONTest.MapStringListValueEntry"
+  private static let _protobuf_mapEntrySchema_MapStringListValueEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}9\0swift_proto_testing.SwiftJSONTest.MapStringListValueEntry"
   private static let _protobuf_mapEntrySchema_MapStringListValueEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringListValueEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_ListValue>.self)
 
   func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
@@ -331,7 +331,7 @@ nonisolated extension SwiftProtoTesting_SwiftJSONTest: SwiftProtobuf.GeneratedMe
 }
 
 nonisolated extension SwiftProtoTesting_SwiftJSONOneofNullTest: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{3}\0\0\0\0\0\0\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{7f}\u{7f}\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{7f}\u{7f}\u{1}\0\u{e}\u{3}\0\0\0\0\0\00\u{7f}\u{7f}\u{2}\0\u{b}*\0swift_proto_testing.SwiftJSONOneofNullTest"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{3}\0\0\0\0@\0\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{7f}\u{7f}\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{7f}\u{7f}\u{1}\0\u{e}\u{3}\0\0\0\0\0\00\u{7f}\u{7f}\u{2}\0\u{b}*\0swift_proto_testing.SwiftJSONOneofNullTest"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\u{1}\0\0 ?)5\u{1d}Zs5&L\u{6}\u{10}al;tE#Cwg>w\u{f}~6\"\u{14}\u{18}6IB\u{10}E03a=XZ@oT\u{3}p2\u{7}@E\u{19}\u{f}g(zZtGOFgMD<\r\u{19}9v7C;\u{19}\u{12}.'F\u{16}_P\u{5}a=B[R\u{17}X\u{11}\\,{Zx\"\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -349,7 +349,7 @@ nonisolated extension SwiftProtoTesting_SwiftJSONOneofNullTest: SwiftProtobuf.Ge
 }
 
 nonisolated extension SwiftProtoTesting_TestMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{9}\0\0\0\0\0\0\0\0\u{a}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0\0\0\u{2}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{10}\0\0\u{2}\0\0\0\u{3}\u{4}\0\0\0\0\u{8}\0\0\u{3}\0\0\0\u{d}\u{5}\0\0\0\0\u{18}\0\0\u{4}\0\0\0\u{4}\u{6}\0\0\0\0\u{c}\0\0\u{5}\0\0\0\u{2}\u{7}\0\0\0\0 \0\0\u{6}\0\0\0\u{1}\u{8}\0\0\0\0\0\0@\u{7}\0\0\0\u{9}\u{9}\0\0\0\0\0\0P\u{8}\0\0\0\u{c}\u{1f}\0swift_proto_testing.TestMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{9}\0\0\0\0@\0\0\0\u{a}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0\0\0\u{2}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{10}\0\0\u{2}\0\0\0\u{3}\u{4}\0\0\0\0\u{8}\0\0\u{3}\0\0\0\u{d}\u{5}\0\0\0\0\u{18}\0\0\u{4}\0\0\0\u{4}\u{6}\0\0\0\0\u{c}\0\0\u{5}\0\0\0\u{2}\u{7}\0\0\0\0 \0\0\u{6}\0\0\0\u{1}\u{8}\0\0\0\0\0\0@\u{7}\0\0\0\u{9}\u{9}\0\0\0\0\0\0P\u{8}\0\0\0\u{c}\u{1f}\0swift_proto_testing.TestMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "@\u{3}\0\00\u{7f}\u{1}Y\t[S:\u{14}\u{10}QLN1,V\"^UB6c5bj\0u\u{7f}4??T1xJ-_G6C\u{7}\"A\u{15}U3G\u{5}@\u{e}6jI\u{1e}N_]\u{12}O91B@_\r\u{14}B\u{1d}U\rk5\u{11}wvVG\u{1e}.~r\u{13}BgBXz\u{7f}n+Da\u{18}\rO\u{f}(z\u{1f}\u{16}.\u{3}hd@E>\u{3}w`=n\u{14}W\u{18}\u{4}\u{6}{\u{1c}V\u{1c}kJS\u{17}t}d[\r$L\u{7}[-x\t\u{16}O9\u{16}Y=\u{8}CMP\u{3}\r\u{f}Pi0ltyH\u{10}\nWA%K&Rnw-$\u{e}@aL#\\\u{15}E\rFj0\u{f}Imk\r\u{5}\u{8}\u{7f}H8\u{b}\u{1a}V'^R\u{7f}&9(OG@2muvtX_g+\u{1}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -359,7 +359,7 @@ nonisolated extension SwiftProtoTesting_TestMessage: SwiftProtobuf.GeneratedMess
 }
 
 nonisolated extension SwiftProtoTesting_TestEvilJson: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{8}\0\0\0\0\0\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{1c}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0 \0\0\u{7}\0\0\0\u{5} \0swift_proto_testing.TestEvilJson"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{8}\0\0\0\0@\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{1c}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0 \0\0\u{7}\0\0\0\u{5} \0swift_proto_testing.TestEvilJson"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{3}\0\0 \u{7f}\n\u{12}A[S\n2w`LN1,V\"^UB6eep\u{14}\u{8}t\u{1c}>\u{2}5\u{18}a['\0DOZO\u{19}(5%\\z\u{2}\u{13}<\u{1e}\u{5}\u{8}QahF\u{11}6R/F8]s|7p\u{12}Xg\u{4}Y\u{18}L8E0\u{11}\"5so\u{1a}\u{e}9G@\\50\u{f}q\t\u{1f}pe6\u{1}\"\nJ)W\u{17}ui56wV2\u{4}b&d\u{13}\u{1}&8\u{4}\\WZDu1B(\u{15}\u{18}\u{10}&j\u{7}0)+L\u{e}n\u{2}(\u{13}A{E\u{13}L$-}\u{7f}\u{1c}\u{15}\tMk8PMvk\u{1}\\?l(\u{e}QR\u{f}TD!\u{1a}24JFCI6P_UD,= \n1\u{6}Y\u{1a}g\u{c}RVk_u?N(H*\u{1d}^xE`\u{7}<JjZ\u{1f}\n\u{17}it3a&qs?\u{1d}q\u{10}m\u{2}At[\u{1e}\u{1d}\u{4}Rv\nU\u{14}jz\u{15}pH\u{1d}d\u{1a}\n\u{1f}>acB\u{19}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -369,7 +369,7 @@ nonisolated extension SwiftProtoTesting_TestEvilJson: SwiftProtobuf.GeneratedMes
 }
 
 nonisolated extension SwiftProtoTesting_TestJSONNameCollision: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{8}\0\0\0\0\0\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{1c}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0 \0\0\u{7}\0\0\0\u{5})\0swift_proto_testing.TestJSONNameCollision"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{8}\0\0\0\0@\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{1c}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0 \0\0\u{7}\0\0\0\u{5})\0swift_proto_testing.TestJSONNameCollision"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{2}\0\0\0\u{7f}L\u{2}AZS:\u{14}\u{10}QLN1,V2\u{7f}w+}0bW\u{6}\n\u{19}n\u{8}oI%J*e\u{15}pk_,\u{1f}p:>!@\u{1}c\u{b}OPCxmz*\nzTL\u{19}\u{f}[)%\u{7}\u{1f})(d\u{3}oErsRDm\u{4}g\u{12}}\u{1a}yvb\u{1c}\u{19}yV9\\e:YuN_\u{1b},0\u{16}BwHrlD>\u{2}{VV *\u{1a} Ly~\u{b}-N4*\u{14}Pch\u{11}b1puV>h6 *.\u{11}\\usw@yb0eRTH\u{2}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

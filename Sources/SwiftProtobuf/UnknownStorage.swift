@@ -47,4 +47,10 @@ public struct UnknownStorage: Equatable, Sendable {
             data.append(pointer, count: buffer.count)
         }
     }
+
+    package mutating func clearKeepingCapacity() {
+        if !data.isEmpty {
+            data.removeAll(keepingCapacity: true)
+        }
+    }
 }

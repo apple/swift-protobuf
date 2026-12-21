@@ -21,16 +21,12 @@ import Foundation
 extension MessageStorage {
     /// Encodes the fields in the receiver into the given text format encoder..
     func serializeText(into encoder: inout TextFormatEncoder, options: TextFormatEncodingOptions) {
-        var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
-
-        switch CustomJSONWKTClassification(messageSchema: schema) {
-        case .any:
-            emitAsAny(into: &encoder, mapEntryWorkingSpace: &mapEntryWorkingSpace, options: options)
-
-        default:
+        if schema.isGoogleProtobufAny {
+            emitAsAny(into: &encoder, options: options)
+        } else {
             for field in schema.fields {
                 guard isPresent(field) else { continue }
-                serializeField(field, into: &encoder, mapEntryWorkingSpace: &mapEntryWorkingSpace, options: options)
+                serializeField(field, into: &encoder, options: options)
             }
         }
 
@@ -54,7 +50,6 @@ extension MessageStorage {
     /// - Precondition: The receiver must be the storage for `google.protobuf.Any`.
     private func emitAsAny(
         into encoder: inout TextFormatEncoder,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace,
         options: TextFormatEncodingOptions
     ) {
         let typeURLField = KnownField.anyTypeURL(in: schema)
@@ -95,7 +90,7 @@ extension MessageStorage {
 
         // Otherwise, emit the fields in their standard form (binary serialized string).
         if isPresent(typeURLField) {
-            serializeField(typeURLField, into: &encoder, mapEntryWorkingSpace: &mapEntryWorkingSpace, options: options)
+            serializeField(typeURLField, into: &encoder, options: options)
         }
         if isPresent(valueField) {
             let bytes = assumedPresentValue(at: valueOffset) as Data
@@ -136,7 +131,6 @@ extension MessageStorage {
     private func serializeField(
         _ field: MessageSchema.Field,
         into encoder: inout TextFormatEncoder,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace,
         options: TextFormatEncodingOptions
     ) {
         let fieldNumber = field.fieldNumber
@@ -145,7 +139,7 @@ extension MessageStorage {
 
         switch field.fieldMode.cardinality {
         case .map:
-            guard let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) else {
+            guard let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: schema) else {
                 return
             }
             forEachMapEntry(
@@ -159,13 +153,11 @@ extension MessageStorage {
                 $0.serializeField(
                     KnownField.mapEntryKey(in: mapEntrySchema),
                     into: &encoder,
-                    mapEntryWorkingSpace: &mapEntryWorkingSpace,
                     options: options
                 )
                 $0.serializeField(
                     KnownField.mapEntryValue(in: mapEntrySchema),
                     into: &encoder,
-                    mapEntryWorkingSpace: &mapEntryWorkingSpace,
                     options: options
                 )
                 encoder.endMessageField()

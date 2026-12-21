@@ -21,7 +21,7 @@ import Foundation
 extension MessageStorage {
     /// Decodes values from the given text format reader into the receiver.
     func merge(byParsingTextFormatFrom reader: inout TextFormatReader) throws {
-        let isAny = CustomJSONWKTClassification(messageSchema: schema) == .any
+        let isAny = schema.isGoogleProtobufAny
         var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
         var seenSingularFields = FieldBitSet()
         while true {

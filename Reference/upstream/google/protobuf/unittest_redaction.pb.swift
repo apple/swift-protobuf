@@ -362,7 +362,7 @@ nonisolated extension Proto2Unittest_MetaAnnotatedEnum {
 }
 
 nonisolated extension Proto2Unittest_TestRedactedNestMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}'\0proto2_unittest.TestRedactedNestMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}'\0proto2_unittest.TestRedactedNestMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}Wps;\u{e}7p-H\u{11}3\u{4}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -372,7 +372,7 @@ nonisolated extension Proto2Unittest_TestRedactedNestMessage: SwiftProtobuf.Gene
 }
 
 nonisolated extension Proto2Unittest_TestRepeatedRedactedNestMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}/\0proto2_unittest.TestRepeatedRedactedNestMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}/\0proto2_unittest.TestRepeatedRedactedNestMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpOc@GN\u{13}dH)\"\u{7}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -382,7 +382,7 @@ nonisolated extension Proto2Unittest_TestRepeatedRedactedNestMessage: SwiftProto
 }
 
 nonisolated extension Proto2Unittest_TestMessageEnum: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{e}\u{1f}\0proto2_unittest.TestMessageEnum"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0@\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\u{1}\0\u{e}\u{1f}\0proto2_unittest.TestMessageEnum"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\0\0\0`nI3ZLIJww:\u{16}+|8_h:\u{6}:\u{1b}iX<}Hud&\u{5}42Q\u{6}|%~OS\u{f}RU\u{1f}\u{16}`\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -399,7 +399,7 @@ nonisolated extension Proto2Unittest_TestMessageEnum: SwiftProtobuf.GeneratedMes
 }
 
 nonisolated extension Proto2Unittest_TestNestedMessageEnum: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{e}\u{2}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{3}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}%\0proto2_unittest.TestNestedMessageEnum"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0@\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{e}\u{2}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{3}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}%\0proto2_unittest.TestNestedMessageEnum"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\u{1}\0\0 ?)5\u{1d}Zs5&L\u{6}\u{10}al;tE#Cwg>w\u{f}~6\"7\u{5}ekTqxRn3`\u{8}Ew\"m{@*\\y#WgA\u{10}FfNIQ9QJGyM~\u{1b}?'M3vs\u{16}:mic\u{13}v\u{15}y8*&\u{1}PFC\u{19}<_'FvKF..\u{c}~\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -417,7 +417,7 @@ nonisolated extension Proto2Unittest_TestNestedMessageEnum: SwiftProtobuf.Genera
 }
 
 nonisolated extension Proto2Unittest_TestRedactedMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{a}\0\0\0\0\0\u{a}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{9}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{8}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{9}\0\0\0\0\u{2}\0@\u{2}\0\0\0\u{9}\u{a}\0\0\0\0\u{3}\0@\u{3}\0\0\0\u{9}\u{11}\0\0\0\0\u{4}\0@\u{4}\0\0\0\u{9}\u{12}\0\0\0\0\0\00\u{5}\0\u{1}\0\u{b}\u{13}\0\0\0\0\u{5}\0@\u{6}\0\0\0\u{9}\u{16}\0\0\0\0\u{6}\0@\u{7}\0\0\0\u{9}\u{17}\0\0\0\0\u{7}\0@\u{8}\0\0\0\u{9}\u{18}\0\0\0\0\u{8}\0@\u{9}\0\0\0\u{9}#\0proto2_unittest.TestRedactedMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{a}\0\0\0\0@\u{a}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{9}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{8}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{9}\0\0\0\0\u{2}\0@\u{2}\0\0\0\u{9}\u{a}\0\0\0\0\u{3}\0@\u{3}\0\0\0\u{9}\u{11}\0\0\0\0\u{4}\0@\u{4}\0\0\0\u{9}\u{12}\0\0\0\0\0\00\u{5}\0\u{1}\0\u{b}\u{13}\0\0\0\0\u{5}\0@\u{6}\0\0\0\u{9}\u{16}\0\0\0\0\u{6}\0@\u{7}\0\0\0\u{9}\u{17}\0\0\0\0\u{7}\0@\u{8}\0\0\0\u{9}\u{18}\0\0\0\0\u{8}\0@\u{9}\0\0\0\u{9}#\0proto2_unittest.TestRedactedMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = ",\u{5}\0\0 \u{1f}nv<9iYV\u{7}?;u[\r(18v.3<<Kd!\u{1d}G\\G?\u{13}^O\u{b}o|w~-z'_tggB01\u{e}P/03*n\u{e}\u{6}\u{16}\u{1f}\u{3}rdU?]i+`G\u{18}<\u{2}PP\u{1d}#^\u{12}=(\u{f}k(0fEg\0U2JvL4vQq?~:%-[\u{12}`\nC\u{19}=Tu\u{b}1+ZQDCLJ(\u{19}@4\u{5}C/=T\u{c}u\0\u{3}A\u{6}YEm\u{b}\u{e}E8,c0* ^5f\u{f}0Pj/'lG\u{5},\u{1c}\u{3}=\u{17}\u{7f}H\u{1f}T\u{1f}cA?O\u{11}\u{1f}&m\u{15}:h1X-]6NjRZ D\u{1d}?bI\u{1c}sV\t\u{e}\u{16}\n\u{b}Z\u{e}i\u{13}06t6,\u{c}?5k+\tc!:]-\u{4}x\t\u{13}}H&D`L+\u{15}\u{11}tWrH1\u{6}A\u{7f}$A^YY\u{16}r}MiMsi05\n\u{7}O\u{17}10cS\u{14}\u{5}%u\u{5}Cx\u{1d}{,!c\u{7}\u{7}\u{c}XCu?\u{b}\t'{Y5?A:J0b1!-i(\"bbO\tu\u{17}O48E~/-ssw\u{b}\u{8}\u{1f}<\u{1}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)

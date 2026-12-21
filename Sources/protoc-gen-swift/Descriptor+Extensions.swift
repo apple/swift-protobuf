@@ -193,6 +193,44 @@ extension Descriptor {
     /// Returns true if the message should use the message set wireformat.
     var useMessageSetWireFormat: Bool { options.messageSetWireFormat }
 
+    /// Returns true if any non-extension field of this message is required or transitively
+    /// references a message that has required fields or extension ranges.
+    ///
+    /// This does not return true solely because `self` itself has extension ranges, because
+    /// runtime initialization checks inspect `self`'s own `extensionStorage` separately. Any
+    /// reachable submessage (including `self` if reachable through a cycle) that has extension
+    /// ranges returns true because an extension on that nested message could be uninitialized.
+    func fieldsMayContainRequiredFields() -> Bool {
+        var visited = Set<ObjectIdentifier>()
+        return fieldsMayContainRequiredFields(visited: &visited)
+    }
+
+    private func mayContainRequiredFields(visited: inout Set<ObjectIdentifier>) -> Bool {
+        guard visited.insert(ObjectIdentifier(self)).inserted else {
+            return false
+        }
+        if useMessageSetWireFormat || !messageExtensionRanges.isEmpty {
+            return true
+        }
+        return fieldsMayContainRequiredFields(visited: &visited)
+    }
+
+    private func fieldsMayContainRequiredFields(visited: inout Set<ObjectIdentifier>) -> Bool {
+        for field in fields {
+            if field.isRequired {
+                return true
+            }
+            if field.type == .message || field.type == .group {
+                if let submessage = field.messageType,
+                    submessage.mayContainRequiredFields(visited: &visited)
+                {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
     /// Returns true if the file will need to import Foundation.
     ///
     /// `bytes` fields are modeled as `Data`, that is currently the only reason

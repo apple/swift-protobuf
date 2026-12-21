@@ -127,9 +127,18 @@ extension MessageStorage {
         inAssumedPresentRepeatedMessageField field: MessageSchema.Field,
         perform: (MessageStorage) throws -> IterationBehavior
     ) rethrows {
-        let count = elementCount(forAssumedPresentRepeatedMessageField: field)
+        let pointer = rawPointer(for: field)
+        let submessageSchema = messageSchema(for: field)
+        var count: Int = 0
+        withUnsafeMutablePointer(to: &count) {
+            submessageSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
+        }
         for i in 0..<count {
-            let behavior = try perform(messageStorage(at: i, inAssumedPresentRepeatedMessageField: field))
+            var submessageStorage: Unmanaged<MessageStorage>? = nil
+            withUnsafeMutablePointer(to: &submessageStorage) {
+                submessageSchema.invokeWitness(.arrayGetElementStorage(pointer: pointer, index: i, result: $0))
+            }
+            let behavior = try perform(submessageStorage!.takeUnretainedValue())
             guard behavior == .continue else { break }
         }
     }
@@ -175,7 +184,7 @@ extension MessageStorage {
         case .hasBit(let hasByteOffset, let hasMask):
             let wasSet = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: false)
             if wasSet {
-                deinitializeField(field)
+                deinitializeFieldForced(field)
                 pointer.withMemoryRebound(to: UInt8.self, capacity: field.scalarStride) { bytes in
                     bytes.initialize(repeating: 0, count: field.scalarStride)
                 }
@@ -199,7 +208,7 @@ extension MessageStorage {
         case .hasBit(let hasByteOffset, let hasMask):
             let wasSet = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: false)
             if wasSet {
-                deinitializeField(field)
+                deinitializeFieldForced(field)
                 // We take advantage of the fact that repeated fields and maps are stored as
                 // `Array` and `Dictionary` respectively, and both of these types are frozen
                 // with a single pointer representation. This avoids having to invoke a
@@ -250,9 +259,18 @@ extension MessageStorage {
         inAssumedPresentRepeatedEnumField field: MessageSchema.Field,
         perform: (Int32) throws -> IterationBehavior
     ) rethrows {
-        let count = elementCount(forAssumedPresentRepeatedEnumField: field)
+        let pointer = rawPointer(for: field)
+        let resolvedEnumSchema = enumSchema(for: field)
+        var count: Int = 0
+        withUnsafeMutablePointer(to: &count) {
+            resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
+        }
         for i in 0..<count {
-            let behavior = try perform(rawValue(at: i, inAssumedPresentRepeatedEnumField: field))
+            var value: Int32 = 0
+            withUnsafeMutablePointer(to: &value) {
+                resolvedEnumSchema.invokeWitness(.arrayGetElementRawValue(pointer: pointer, index: i, result: $0))
+            }
+            let behavior = try perform(value)
             guard behavior == .continue else { break }
         }
     }
@@ -486,8 +504,9 @@ extension MessageStorage {
     /// - Precondition: The field must be present and must be a map field.
     func isMapField(_ field: MessageSchema.Field, equalToSameFieldIn other: MessageStorage) -> Bool {
         let mapSchema = messageSchema(for: field)
-        let pointer = rawPointer(for: field)
-        let otherPointer = other.rawPointer(for: field)
+        let offset = schema.byteOffset(of: field)
+        let pointer = rawPointer(at: offset)
+        let otherPointer = other.rawPointer(at: offset)
         var result: Bool = false
         withUnsafeMutablePointer(to: &result) {
             mapSchema.invokeWitness(.mapCheckEquality(lhs: pointer, rhs: otherPointer, result: $0))

@@ -591,8 +591,7 @@ extension MessageStorage {
             } else {
                 // Insert the map entries from the source into the destination (overwriting any that
                 // have matching keys).
-                var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: self.schema)
-                if let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) {
+                if let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: self.schema) {
                     source.forEachMapEntry(
                         in: field,
                         useDeterministicOrdering: false,

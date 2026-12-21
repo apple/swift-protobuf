@@ -245,6 +245,26 @@ struct MessageSchemaLimitsTests: ~Copyable {
         #expect(Int(~(raw | 0xC000)) == offset)
     }
 
+    @Test func `hasNoTransitiveRequiredFields packs into bit 20 of requiredCount`() throws {
+        let withFlag = try MessageSchemaCalculator(
+            fullyQualifiedName: "pkg.NoReq",
+            fieldsSortedByNumber: [LayoutField(number: 1)],
+            hasNoTransitiveRequiredFields: true
+        ).schemaBytes
+        #expect(withFlag[7] == 0)
+        #expect(withFlag[8] == 0)
+        #expect(withFlag[9] == 0x40)
+
+        let withoutFlag = try MessageSchemaCalculator(
+            fullyQualifiedName: "pkg.MaybeReq",
+            fieldsSortedByNumber: [LayoutField(number: 1)],
+            hasNoTransitiveRequiredFields: false
+        ).schemaBytes
+        #expect(withoutFlag[7] == 0)
+        #expect(withoutFlag[8] == 0)
+        #expect(withoutFlag[9] == 0)
+    }
+
     @Test func `enum names are limited to 14 bits of length`() throws {
         _ = try EnumSchemaCalculator(
             fullyQualifiedName: String(repeating: "E", count: 0x3FFF),

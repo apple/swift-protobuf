@@ -25,19 +25,34 @@
 /// and value into/out of the dictionary. This allows map entry serialization to be implemented in
 /// essentially the same fashion as other types.
 struct MapEntryWorkingSpace {
+    /// Lazily allocated cache box so messages without map fields pay only a single `nil` pointer
+    /// check on the stack.
+    private final class Cache {
+        var cachedIndex: Int
+        var cachedStorage: MessageStorage
+        var overflow: [(index: Int, storage: MessageStorage)] = []
+
+        init(index: Int, storage: MessageStorage) {
+            self.cachedIndex = index
+            self.cachedStorage = storage
+        }
+    }
+
     /// The schema of the message that contains the map field being encoded/decoded.
     private let ownerSchema: MessageSchema
+
+    /// Lazily allocated cache of reusable map-entry `MessageStorage` instances.
+    private var cache: Cache? = nil
 
     /// Creates a new map entry working space for the message with the given schema.
     init(ownerSchema: MessageSchema) {
         self.ownerSchema = ownerSchema
     }
 
-    /// Returns the `MessageStorage` used to encode/decode map entries with the given submessage/enum
-    /// index, creating it if necessary. Returns `nil` if the map entry schema cannot be resolved
-    /// (e.g. if the value type is a weak-imported message/enum that is not linked).
-    mutating func storage(for submessageOrEnumIndex: Int) -> MessageStorage? {
-        // TODO: Sample this and see if it's a hot enough path that we should add the cache back.
+    /// Creates a fresh `MessageStorage` for a map entry without allocating a cache, for callers
+    /// that iterate a map field at most once (such as encoding, FieldMask merging, or
+    /// initialization checks).
+    static func makeStorage(for submessageOrEnumIndex: Int, in ownerSchema: MessageSchema) -> MessageStorage? {
         let token = SubmessageOrEnumToken(index: submessageOrEnumIndex)
         guard let resolved = ownerSchema.submessageOrEnumResolver(token) else {
             return nil
@@ -45,7 +60,34 @@ struct MapEntryWorkingSpace {
         guard case .message(let mapEntrySchema) = resolved else {
             preconditionFailure("map entry should have resolved to a message schema; this is a generator bug")
         }
-        let storage = MessageStorage(schema: mapEntrySchema)
+        return MessageStorage(schema: mapEntrySchema)
+    }
+
+    /// Returns a clean `MessageStorage` used to encode/decode map entries with the given
+    /// submessage/enum index, creating it if necessary or resetting a cached instance for reuse.
+    /// Returns `nil` if the map entry schema cannot be resolved (e.g. if the value type is a
+    /// weak-imported message/enum that is not linked).
+    mutating func storage(for submessageOrEnumIndex: Int) -> MessageStorage? {
+        if let cache {
+            if submessageOrEnumIndex == cache.cachedIndex {
+                cache.cachedStorage.resetForReuse()
+                return cache.cachedStorage
+            }
+            for entry in cache.overflow where entry.index == submessageOrEnumIndex {
+                entry.storage.resetForReuse()
+                return entry.storage
+            }
+            guard let storage = Self.makeStorage(for: submessageOrEnumIndex, in: ownerSchema) else {
+                return nil
+            }
+            cache.overflow.append((index: submessageOrEnumIndex, storage: storage))
+            return storage
+        }
+
+        guard let storage = Self.makeStorage(for: submessageOrEnumIndex, in: ownerSchema) else {
+            return nil
+        }
+        self.cache = Cache(index: submessageOrEnumIndex, storage: storage)
         return storage
     }
 }

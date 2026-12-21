@@ -124,6 +124,15 @@ extension Google_Protobuf_Any {
     ///   else was already registered for the messageName.
     @discardableResult public static func register(messageType: any Message.Type) -> Bool {
         let messageTypeName = messageType.protoMessageName
+        // Fast path: check under a concurrent read before taking an exclusive barrier lock.
+        var existing: (any Message.Type)?
+        execute(flags: .none) {
+            existing = knownTypes.wrappedValue[messageTypeName]
+        }
+        if let existing {
+            return existing == messageType
+        }
+
         var result: Bool = false
         execute(flags: .barrier) {
             if let alreadyRegistered = knownTypes.wrappedValue[messageTypeName] {
@@ -161,10 +170,9 @@ extension Google_Protobuf_Any {
         guard let messageType = self.messageType(forMessageName: messageTypeName) else {
             return nil
         }
-        // Generated messages have a static `messageSchema` property, but there is no protocol
-        // requirement for this property. Create an instance to get the schema.
-        // TODO: Consider dropping the `Message.Type`-based URLs APIs and only support the
-        // schema-based ones.
+        if let generatedType = messageType as? any GeneratedMessage.Type {
+            return generatedType.messageSchema
+        }
         return messageType.init().messageSchema
     }
 }

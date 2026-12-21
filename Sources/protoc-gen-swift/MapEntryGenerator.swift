@@ -63,7 +63,8 @@ class MapEntryGenerator {
         self.entrySchemaCalculator = try MessageSchemaCalculator(
             fullyQualifiedName: generatorOptions.experimentalHiddenNames.contains(.types) ? "" : descriptor.fullName,
             fieldsSortedByNumber: fieldsSortedByNumber,
-            extensibilityMode: .mapEntry
+            extensibilityMode: .mapEntry,
+            hasNoTransitiveRequiredFields: !descriptor.fieldsMayContainRequiredFields()
         )
 
         entrySchemaName = Self.schemaName(for: descriptor)

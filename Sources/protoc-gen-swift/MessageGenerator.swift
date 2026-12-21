@@ -112,7 +112,8 @@ class MessageGenerator {
         self.messageSchemaCalculator = try MessageSchemaCalculator(
             fullyQualifiedName: generatorOptions.experimentalHiddenNames.contains(.types) ? "" : descriptor.fullName,
             fieldsSortedByNumber: fieldsSortedByNumber,
-            extensibilityMode: extensibilityMode
+            extensibilityMode: extensibilityMode,
+            hasNoTransitiveRequiredFields: !descriptor.fieldsMayContainRequiredFields()
         )
         // TODO: Look at using sortAndMergeContinuous like we do for extension ranges to potentially
         // shrink them further.

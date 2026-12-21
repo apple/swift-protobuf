@@ -57,12 +57,16 @@ extension MessageStorage {
         {
             return false
         }
-        if unknownFields.data != other.unknownFields.data {
+        if (!unknownFields.data.isEmpty || !other.unknownFields.data.isEmpty)
+            && unknownFields.data != other.unknownFields.data
+        {
             return false
         }
         // A message whose extension storage was never allocated is equal to one whose extension
         // storage is allocated but empty.
-        if !(extensionStorage ?? .empty).isEqual(to: other.extensionStorage ?? .empty) {
+        if extensionStorage !== other.extensionStorage
+            && !(extensionStorage ?? .empty).isEqual(to: other.extensionStorage ?? .empty)
+        {
             return false
         }
 
@@ -71,85 +75,115 @@ extension MessageStorage {
             return true
         }
 
-        var equalSoFar = true
+        // Because the memcmp above already verified that all has-bits and oneof discriminators
+        // match, every field has identical presence in `self` and `other`.
         for field in schema.fields {
             switch field.fieldMode.cardinality {
             case .map:
-                switch mutualPresence(of: field, withSameFieldIn: other) {
-                case .bothPresent:
-                    equalSoFar = isMapField(field, equalToSameFieldIn: other)
-                case .neitherPresent:
-                    break
-                case .onlyOnePresent:
-                    equalSoFar = false
-                }
+                guard isPresent(field) else { continue }
+                guard isMapField(field, equalToSameFieldIn: other) else { return false }
 
             case .array:
+                guard isPresent(field) else { continue }
                 switch field.rawFieldType {
                 case .bool:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: [Bool].self)
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Bool].self) else {
+                        return false
+                    }
                 case .bytes:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: [Data].self)
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Data].self) else {
+                        return false
+                    }
                 case .double:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: [Double].self)
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Double].self) else {
+                        return false
+                    }
                 case .enum:
-                    switch mutualPresence(of: field, withSameFieldIn: other) {
-                    case .bothPresent:
-                        let lhsCount = elementCount(forAssumedPresentRepeatedEnumField: field)
-                        let rhsCount = other.elementCount(forAssumedPresentRepeatedEnumField: field)
-                        guard lhsCount == rhsCount else {
-                            equalSoFar = false
-                            break
+                    let offset = schema.byteOffset(of: field)
+                    let lhsPointer = rawPointer(at: offset)
+                    let rhsPointer = other.rawPointer(at: offset)
+                    let resolvedEnumSchema = enumSchema(for: field)
+                    var lhsCount = 0
+                    var rhsCount = 0
+                    withUnsafeMutablePointer(to: &lhsCount) {
+                        resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: lhsPointer, result: $0))
+                    }
+                    withUnsafeMutablePointer(to: &rhsCount) {
+                        resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: rhsPointer, result: $0))
+                    }
+                    guard lhsCount == rhsCount else { return false }
+                    for i in 0..<lhsCount {
+                        var lhsValue: Int32 = 0
+                        var rhsValue: Int32 = 0
+                        withUnsafeMutablePointer(to: &lhsValue) {
+                            resolvedEnumSchema.invokeWitness(
+                                .arrayGetElementRawValue(pointer: lhsPointer, index: i, result: $0)
+                            )
                         }
-                        for i in 0..<lhsCount {
-                            let lhsValue = rawValue(at: i, inAssumedPresentRepeatedEnumField: field)
-                            let rhsValue = other.rawValue(at: i, inAssumedPresentRepeatedEnumField: field)
-                            guard lhsValue == rhsValue else {
-                                equalSoFar = false
-                                break
-                            }
+                        withUnsafeMutablePointer(to: &rhsValue) {
+                            resolvedEnumSchema.invokeWitness(
+                                .arrayGetElementRawValue(pointer: rhsPointer, index: i, result: $0)
+                            )
                         }
-                    case .neitherPresent:
-                        break
-                    case .onlyOnePresent:
-                        equalSoFar = false
+                        guard lhsValue == rhsValue else { return false }
                     }
 
                 case .group, .message:
-                    switch mutualPresence(of: field, withSameFieldIn: other) {
-                    case .bothPresent:
-                        let lhsCount = elementCount(forAssumedPresentRepeatedMessageField: field)
-                        let rhsCount = other.elementCount(forAssumedPresentRepeatedMessageField: field)
-                        guard lhsCount == rhsCount else {
-                            equalSoFar = false
-                            break
+                    let offset = schema.byteOffset(of: field)
+                    let lhsPointer = rawPointer(at: offset)
+                    let rhsPointer = other.rawPointer(at: offset)
+                    let submessageSchema = messageSchema(for: field)
+                    var lhsCount = 0
+                    var rhsCount = 0
+                    withUnsafeMutablePointer(to: &lhsCount) {
+                        submessageSchema.invokeWitness(.arrayGetCount(pointer: lhsPointer, result: $0))
+                    }
+                    withUnsafeMutablePointer(to: &rhsCount) {
+                        submessageSchema.invokeWitness(.arrayGetCount(pointer: rhsPointer, result: $0))
+                    }
+                    guard lhsCount == rhsCount else { return false }
+                    for i in 0..<lhsCount {
+                        var lhsStorage: Unmanaged<MessageStorage>? = nil
+                        var rhsStorage: Unmanaged<MessageStorage>? = nil
+                        withUnsafeMutablePointer(to: &lhsStorage) {
+                            submessageSchema.invokeWitness(
+                                .arrayGetElementStorage(pointer: lhsPointer, index: i, result: $0)
+                            )
                         }
-                        for i in 0..<lhsCount {
-                            let lhsValue = messageStorage(at: i, inAssumedPresentRepeatedMessageField: field)
-                            let rhsValue = other.messageStorage(at: i, inAssumedPresentRepeatedMessageField: field)
-                            guard lhsValue.isEqual(to: rhsValue) else {
-                                equalSoFar = false
-                                break
-                            }
+                        withUnsafeMutablePointer(to: &rhsStorage) {
+                            submessageSchema.invokeWitness(
+                                .arrayGetElementStorage(pointer: rhsPointer, index: i, result: $0)
+                            )
                         }
-                    case .neitherPresent:
-                        break
-                    case .onlyOnePresent:
-                        equalSoFar = false
+                        guard lhsStorage!.takeUnretainedValue().isEqual(to: rhsStorage!.takeUnretainedValue()) else {
+                            return false
+                        }
                     }
 
                 case .fixed32, .uint32:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: [UInt32].self)
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [UInt32].self) else {
+                        return false
+                    }
                 case .fixed64, .uint64:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: [UInt64].self)
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [UInt64].self) else {
+                        return false
+                    }
                 case .float:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: [Float].self)
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Float].self) else {
+                        return false
+                    }
                 case .int32, .sfixed32, .sint32:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: [Int32].self)
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Int32].self) else {
+                        return false
+                    }
                 case .int64, .sfixed64, .sint64:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: [Int64].self)
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Int64].self) else {
+                        return false
+                    }
                 case .string:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: [String].self)
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [String].self) else {
+                        return false
+                    }
                 default:
                     preconditionFailure("Unreachable")
                 }
@@ -157,78 +191,59 @@ extension MessageStorage {
             case .scalar:
                 switch field.rawFieldType {
                 case .bytes:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: Data.self)
+                    guard isPresent(field) else { continue }
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: Data.self) else {
+                        return false
+                    }
 
                 case .group, .message:
-                    switch mutualPresence(of: field, withSameFieldIn: other) {
-                    case .bothPresent:
-                        let lhsStorage = messageStorage(forAssumedPresentSingularMessageField: field)
-                        let rhsStorage = other.messageStorage(forAssumedPresentSingularMessageField: field)
-                        equalSoFar = lhsStorage.isEqual(to: rhsStorage)
-                    case .neitherPresent:
-                        break
-                    case .onlyOnePresent:
-                        equalSoFar = false
+                    guard isPresent(field) else { continue }
+                    let offset = schema.byteOffset(of: field)
+                    let submessageSchema = messageSchema(for: field)
+                    var lhsStorage: Unmanaged<MessageStorage>? = nil
+                    var rhsStorage: Unmanaged<MessageStorage>? = nil
+                    withUnsafeMutablePointer(to: &lhsStorage) {
+                        submessageSchema.invokeWitness(
+                            .messageGetStorage(pointer: rawPointer(at: offset), result: $0)
+                        )
+                    }
+                    withUnsafeMutablePointer(to: &rhsStorage) {
+                        submessageSchema.invokeWitness(
+                            .messageGetStorage(pointer: other.rawPointer(at: offset), result: $0)
+                        )
+                    }
+                    guard lhsStorage!.takeUnretainedValue().isEqual(to: rhsStorage!.takeUnretainedValue()) else {
+                        return false
                     }
 
                 case .string:
-                    equalSoFar = isField(field, equalToSameFieldIn: other, type: String.self)
+                    guard isPresent(field) else { continue }
+                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: String.self) else {
+                        return false
+                    }
 
                 default:
                     // Do nothing. The fields were all bitwise-compared above.
-                    break
+                    continue
                 }
 
             default:
                 preconditionFailure("Unreachable")
             }
-
-            guard equalSoFar else {
-                return false
-            }
         }
         return true
     }
 
-    /// Returns whether the given field in the receiver is equal to the same field in the other
-    /// storage, given the expected type of that field.
-    func isField<T: Equatable>(
+    /// Returns whether the given assumed-present field in the receiver is equal to the same field
+    /// in the other storage, given the expected type of that field.
+    private func isAssumedPresentField<T: Equatable>(
         _ field: MessageSchema.Field,
         equalToSameFieldIn other: MessageStorage,
         type: T.Type
     ) -> Bool {
-        switch mutualPresence(of: field, withSameFieldIn: other) {
-        case .onlyOnePresent:
-            return false
-        case .neitherPresent:
-            return true
-        case .bothPresent:
-            let selfPointer = typedPointer(for: field, as: T.self)
-            let otherPointer = other.typedPointer(for: field, as: T.self)
-            return selfPointer.pointee == otherPointer.pointee
-        }
-    }
-
-    /// Describes whether a field is present in both messages, neither message, or only one of them.
-    private enum MutualPresence {
-        case bothPresent
-        case neitherPresent
-        case onlyOnePresent
-    }
-
-    /// Returns whether a field is present in both messages, neither message, or only one of them.
-    private func mutualPresence(
-        of field: MessageSchema.Field,
-        withSameFieldIn other: MessageStorage
-    ) -> MutualPresence {
-        let isSelfPresent = isPresent(field)
-        let isOtherPresent = other.isPresent(field)
-        if isSelfPresent && isOtherPresent {
-            return .bothPresent
-        }
-        if !isSelfPresent && !isOtherPresent {
-            return .neitherPresent
-        }
-        return .onlyOnePresent
+        let offset = schema.byteOffset(of: field)
+        let selfPointer = typedPointer(at: offset, as: T.self)
+        let otherPointer = other.typedPointer(at: offset, as: T.self)
+        return selfPointer.pointee == otherPointer.pointee
     }
 }

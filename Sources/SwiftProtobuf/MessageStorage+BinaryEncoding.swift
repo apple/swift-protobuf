@@ -193,8 +193,11 @@ extension MessageStorage {
 
     /// A recursion helper that serializes the message represented by this storage into the given binary encoder.
     func serializeBytes(into encoder: inout BinaryEncoder, options: BinaryEncodingOptions) throws {
-        if !options.allowPartial && !isMessageInitializedShallow {
-            throw BinaryEncodingError.missingRequiredFields
+        if !options.allowPartial {
+            let requiredCount = schema.requiredCount
+            if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
+                throw BinaryEncodingError.missingRequiredFields
+            }
         }
 
         // Write sections in reverse wire order so the final bytes appear as:
@@ -202,14 +205,12 @@ extension MessageStorage {
         try extensionStorage?.serializeBytes(into: &encoder, options: options)
         try encoder.prependUnknown(data: unknownFields.data)
 
-        var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
         try schema.forEachFieldReversed { field in
             guard isPresent(field) else { return }
             if field.fieldMode.cardinality == .map {
                 try serializeMapField(
                     field,
                     into: &encoder,
-                    mapEntryWorkingSpace: &mapEntryWorkingSpace,
                     options: options
                 )
             } else {
@@ -222,10 +223,9 @@ extension MessageStorage {
     private func serializeMapField(
         _ field: MessageSchema.Field,
         into encoder: inout BinaryEncoder,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace,
         options: BinaryEncodingOptions
     ) throws {
-        guard let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) else {
+        guard let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: schema) else {
             return
         }
         let fieldNumber = Int(field.fieldNumber)

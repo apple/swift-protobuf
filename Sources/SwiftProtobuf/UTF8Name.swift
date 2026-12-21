@@ -95,6 +95,15 @@ extension UTF8Name {
         buffer.elementsEqual(other.utf8)
     }
 
+    /// Returns true if the code units in the receiver are equal to the UTF-8 code units of the
+    /// given static string.
+    package func utf8CodeUnitsEqual(_ other: StaticString) -> Bool {
+        let otherCount = other.utf8CodeUnitCount
+        guard buffer.count == otherCount else { return false }
+        let otherBuffer = UnsafeBufferPointer(start: other.utf8Start, count: otherCount)
+        return buffer.elementsEqual(otherBuffer)
+    }
+
     /// Returns true if the receiver lexicographically precedes the given string.
     ///
     /// This is used when binary searching name tables for arbitrary strings.
