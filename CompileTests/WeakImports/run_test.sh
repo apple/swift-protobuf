@@ -61,6 +61,9 @@ SWIFT_INCLUDES=(-I "${SWIFT_BIN_DIR}")
 if [ -d "${SWIFT_BIN_DIR}/Modules" ]; then
   SWIFT_INCLUDES+=(-I "${SWIFT_BIN_DIR}/Modules")
 fi
+if [ -d "${REPO_ROOT}/Sources/_SwiftProtobufAtomics/include" ]; then
+  SWIFT_INCLUDES+=(-I "${REPO_ROOT}/Sources/_SwiftProtobufAtomics/include")
+fi
 
 SWIFT_FRONTEND_FLAGS=(
   -swift-version 6

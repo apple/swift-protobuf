@@ -1,0 +1,4 @@
+module _SwiftProtobufAtomics {
+  header "_SwiftProtobufAtomics.h"
+  export *
+}

@@ -111,9 +111,32 @@ extension MessageStorage {
                     encoder.endObject()
                 }
             }
-            for field in schema.fields {
-                guard isPresent(field) else { continue }
-                try serializeField(field, into: &encoder, options: options)
+            var fieldIterator = schema.fields.makeIterator()
+            var firstPresentField: MessageSchema.Field? = nil
+            while let candidate = fieldIterator.next() {
+                if isPresent(candidate) {
+                    firstPresentField = candidate
+                    break
+                }
+            }
+            if let firstPresentField {
+                try schema.withReflectionTable { reflectionTable in
+                    try serializeField(
+                        firstPresentField,
+                        reflectionTable: reflectionTable,
+                        into: &encoder,
+                        options: options
+                    )
+                    while let field = fieldIterator.next() {
+                        guard isPresent(field) else { continue }
+                        try serializeField(
+                            field,
+                            reflectionTable: reflectionTable,
+                            into: &encoder,
+                            options: options
+                        )
+                    }
+                }
             }
             try extensionStorage?.serializeJSON(into: &encoder, options: options)
         }
@@ -122,6 +145,7 @@ extension MessageStorage {
     /// Serializes a single field in the storage into the given JSON  encoder.
     private func serializeField(
         _ field: MessageSchema.Field,
+        reflectionTable: borrowing ReflectionTable,
         into encoder: inout JSONEncoder,
         options: JSONEncodingOptions
     ) throws {
@@ -129,7 +153,7 @@ extension MessageStorage {
         let fieldType = field.rawFieldType
         let offset = schema.byteOffset(of: field)
 
-        try emitKey(forFieldNumber: fieldNumber, into: &encoder, options: options)
+        try emitKey(forFieldNumber: fieldNumber, reflectionTable: reflectionTable, into: &encoder, options: options)
 
         switch field.fieldMode.cardinality {
         case .map:
@@ -190,17 +214,34 @@ extension MessageStorage {
             case .enum:
                 let resolvedEnumSchema = enumSchema(for: field)
                 var firstItem = true
-                forEachRawValue(inAssumedPresentRepeatedEnumField: field) { rawValue in
-                    if !firstItem {
-                        encoder.comma()
+                if options.alwaysPrintEnumsAsInts {
+                    forEachRawValue(inAssumedPresentRepeatedEnumField: field) { rawValue in
+                        if !firstItem {
+                            encoder.comma()
+                        }
+                        encoder.putEnumValue(
+                            rawValue: rawValue,
+                            enumSchema: resolvedEnumSchema,
+                            alwaysPrintEnumsAsInts: true
+                        )
+                        firstItem = false
+                        return .continue
                     }
-                    encoder.putEnumValue(
-                        rawValue: rawValue,
-                        enumSchema: resolvedEnumSchema,
-                        alwaysPrintEnumsAsInts: options.alwaysPrintEnumsAsInts
-                    )
-                    firstItem = false
-                    return .continue
+                } else {
+                    resolvedEnumSchema.withReflectionTable { enumTable in
+                        forEachRawValue(inAssumedPresentRepeatedEnumField: field) { rawValue in
+                            if !firstItem {
+                                encoder.comma()
+                            }
+                            encoder.putEnumValue(
+                                rawValue: rawValue,
+                                enumSchema: resolvedEnumSchema,
+                                reflectionTable: enumTable
+                            )
+                            firstItem = false
+                            return .continue
+                        }
+                    }
                 }
 
             case .fixed32, .uint32:
@@ -256,14 +297,15 @@ extension MessageStorage {
     /// error if the field's name isn't found.
     private func emitKey(
         forFieldNumber fieldNumber: UInt32,
+        reflectionTable: borrowing ReflectionTable,
         into encoder: inout JSONEncoder,
         options: JSONEncodingOptions
     ) throws {
         let name: UTF8Name?
         if options.preserveProtoFieldNames {
-            name = schema.protoName(forFieldNumber: fieldNumber)
+            name = reflectionTable.protoName(forFieldNumber: fieldNumber)
         } else {
-            name = schema.jsonName(forFieldNumber: fieldNumber)
+            name = reflectionTable.jsonName(forFieldNumber: fieldNumber)
         }
         if let name {
             encoder.startField(name: name)

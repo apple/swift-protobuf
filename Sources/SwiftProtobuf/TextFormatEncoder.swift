@@ -126,7 +126,13 @@ internal struct TextFormatEncoder {
     }
 
     mutating func putEnumValue(rawValue: Int32, enumSchema: EnumSchema) {
-        if let name = enumSchema.textName(forEnumCase: rawValue) {
+        enumSchema.withReflectionTable { reflectionTable in
+            putEnumValue(rawValue: rawValue, reflectionTable: reflectionTable)
+        }
+    }
+
+    mutating func putEnumValue(rawValue: Int32, reflectionTable: borrowing ReflectionTable) {
+        if let name = reflectionTable.textName(forEnumCase: rawValue) {
             data.append(contentsOf: name.buffer)
         } else {
             appendInt(value: Int64(rawValue))

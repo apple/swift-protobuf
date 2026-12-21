@@ -156,10 +156,16 @@ build_scenario() {
   local binary="${out}/scenarios/${scenario}"
   local map="${out}/scenarios/${scenario}.map"
 
+  local extra_includes=()
+  if [ -d "${out}/runtime/_SwiftProtobufAtomics" ]; then
+    extra_includes+=(-I "${out}/runtime/_SwiftProtobufAtomics")
+  fi
+
   set -x
   "${SWIFTC}" "${SWIFT_FLAGS[@]}" "${CLIENT_FLAGS[@]}" -parse-as-library \
     -module-name "${scenario}" \
     -I "${out}/runtime" -I "${out}/generated" \
+    ${extra_includes[@]+"${extra_includes[@]}"} \
     -c "${source}" -o "${out}/scenarios/${scenario}.o"
   local map_flags=(-Xlinker -Map="${map}")
   if [ "${OS}" = "Darwin" ]; then
@@ -209,9 +215,17 @@ measure() {
   # file, so a client that uses one part of the runtime ends up linking object
   # files, and everything they keep alive, that it otherwise wouldn't need. The
   # `-D` flags enable the package's default traits.
+  local atomics_include_flags=()
+  if [ -d "${source_root}/Sources/_SwiftProtobufAtomics/include" ]; then
+    mkdir -p "${out}/runtime/_SwiftProtobufAtomics"
+    cp "${source_root}/Sources/_SwiftProtobufAtomics/include/_SwiftProtobufAtomics.h" \
+      "${source_root}/Sources/_SwiftProtobufAtomics/include/module.modulemap" \
+      "${out}/runtime/_SwiftProtobufAtomics/"
+    atomics_include_flags=(-I "${out}/runtime/_SwiftProtobufAtomics")
+  fi
   (
     cd "${out}/runtime"
-    "${SWIFTC}" "${SWIFT_FLAGS[@]}" -parse-as-library \
+    "${SWIFTC}" "${SWIFT_FLAGS[@]}" ${atomics_include_flags[@]+"${atomics_include_flags[@]}"} -parse-as-library \
       -enable-batch-mode -j "${JOBS}" \
       -module-name SwiftProtobuf \
       -package-name swift_protobuf \
@@ -250,6 +264,7 @@ measure() {
       "${SWIFTC}" "${SWIFT_FLAGS[@]}" "${CLIENT_FLAGS[@]}" -parse-as-library \
         -module-name "${module}" \
         -I "${out}/runtime" -I "${out}/generated" \
+        ${atomics_include_flags[@]+"${atomics_include_flags[@]}"} \
         -emit-module -emit-module-path "${out}/generated/${module}.swiftmodule" \
         -c "${out}/generated-src/${base}".*.swift
       ar cr "${out}/generated/lib${module}.a" ./*.o
