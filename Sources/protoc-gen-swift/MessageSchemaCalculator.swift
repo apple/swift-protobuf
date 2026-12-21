@@ -51,7 +51,8 @@ package struct MessageSchemaCalculator {
     package init(
         fullyQualifiedName: String,
         fieldsSortedByNumber: [any FieldGenerator],
-        extensibilityMode: ExtensibilityMode = .nonextensible
+        extensibilityMode: ExtensibilityMode = .nonextensible,
+        hasNoTransitiveRequiredFields: Bool = false
     ) throws {
         self.schemaWriter = .init()
 
@@ -236,11 +237,17 @@ package struct MessageSchemaCalculator {
 
         // Now we have all the information we need to generate the schema string. First we write
         // the header, then the fields in order of field number.
+        assert(
+            !hasNoTransitiveRequiredFields || requiredCount == 0,
+            "internal error: a message with required fields cannot set hasNoTransitiveRequiredFields"
+        )
         schemaWriter.writeBase128Int(0, byteWidth: 1)
         let encodedSize = UInt64(stableSize) | (UInt64(extensibilityMode.rawValue) << 14)
         schemaWriter.writeBase128Int(encodedSize, byteWidth: 3)
         schemaWriter.writeBase128Int(UInt64(fieldsSortedByNumber.count), byteWidth: 3)
-        schemaWriter.writeBase128Int(UInt64(requiredCount), byteWidth: 3)
+        let encodedRequiredCount =
+            UInt64(requiredCount) | (hasNoTransitiveRequiredFields && requiredCount == 0 ? (UInt64(0x40) << 14) : 0)
+        schemaWriter.writeBase128Int(encodedRequiredCount, byteWidth: 3)
         schemaWriter.writeBase128Int(UInt64(explicitPresenceCount), byteWidth: 3)
         schemaWriter.writeBase128Int(UInt64(denseBelow), byteWidth: 3)
 

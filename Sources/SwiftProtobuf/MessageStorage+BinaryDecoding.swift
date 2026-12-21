@@ -130,8 +130,11 @@ extension MessageStorage {
         }
         // If partial decoding is not allowed, and we have any missing required fields, the message
         // is not initialized.
-        if !options.allowPartial && flags.contains(.isInitializedShallow) && !isMessageInitializedShallow {
-            flags.remove(.isInitializedShallow)
+        if !options.allowPartial && flags.contains(.isInitializedShallow) {
+            let requiredCount = schema.requiredCount
+            if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
+                flags.remove(.isInitializedShallow)
+            }
         }
     }
 

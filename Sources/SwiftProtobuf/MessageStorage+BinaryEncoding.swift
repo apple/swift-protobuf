@@ -193,8 +193,11 @@ extension MessageStorage {
 
     /// A recursion helper that serializes the message represented by this storage into the given binary encoder.
     func serializeBytes(into encoder: inout BinaryEncoder, options: BinaryEncodingOptions) throws {
-        if !options.allowPartial && !isMessageInitializedShallow {
-            throw BinaryEncodingError.missingRequiredFields
+        if !options.allowPartial {
+            let requiredCount = schema.requiredCount
+            if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
+                throw BinaryEncodingError.missingRequiredFields
+            }
         }
 
         // Write sections in reverse wire order so the final bytes appear as:

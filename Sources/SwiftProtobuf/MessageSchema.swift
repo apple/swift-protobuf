@@ -68,7 +68,10 @@ public final class MessageSchema: @unchecked Sendable {
     ///     65536 is an upper bound imposed in practice by the core protobuf implementation
     ///     (https://github.com/protocolbuffers/protobuf/commit/90824aaa69000452bff5ad8db3240215a3b9a595)
     ///     since larger messages would overflow various data structures.
-    /// *   Bytes 7-9: The number of required fields defined by the message, as a base-128 integer.
+    /// *   Bytes 7-9: The number of required fields defined by the message, as a base-128 integer
+    ///     in bits 0-19. Bit 20 (`0x40` of Byte 9) is set to `1` when neither this message's
+    ///     non-extension fields nor any transitively reachable submessage (or extensible submessage)
+    ///     can contain required fields; `0` means initialization must be checked.
     /// *   Bytes 10-12: The number of fields that are not `oneof` members and have explicit
     ///     presence, as a base-128 integer.
     ///     Note that this will always be greater than or equal to the required count, because
@@ -657,7 +660,13 @@ extension MessageSchema {
     /// Required fields have their has-bits arranged first in storage so that the runtime can
     /// efficiently compute whether the message is definitely not initialized.
     var requiredCount: Int {
-        fixed3ByteBase128(in: schema, atByteOffset: 7)
+        fixed3ByteBase128(in: schema, atByteOffset: 7) & ~hasNoTransitiveRequiredFieldsWordMask
+    }
+
+    /// Whether the message's non-extension fields are guaranteed to contain no required fields
+    /// directly or transitively (including through extensible submessages).
+    package var hasNoTransitiveRequiredFields: Bool {
+        (schema.load(fromByteOffset: 9, as: UInt8.self) & hasNoTransitiveRequiredFieldsBitMask) != 0
     }
 
     /// The number of fields defined by the message that are not `oneof` members and have explicit
@@ -802,6 +811,11 @@ extension MessageSchema {
 
 /// The size, in bytes, of the header the describes the overall message schema.
 private var messageSchemaHeaderSize: Int { 31 }
+
+/// Bit 6 of byte 9 (bit 20 of the 3-byte base-128 integer at bytes 7-9), set when no non-extension
+/// field of the message can directly or transitively be uninitialized.
+private let hasNoTransitiveRequiredFieldsBitMask: UInt8 = 0x40
+private let hasNoTransitiveRequiredFieldsWordMask = Int(hasNoTransitiveRequiredFieldsBitMask) << 14
 
 /// The size, in bytes, of an encoded field schema in the static string representation.
 var fieldSchemaSize: Int { 13 }

@@ -1754,28 +1754,28 @@ extension MessageStorage {
     ///
     /// This is a shallow check; it does not recurse into submessages to check their initialized
     /// state.
-    @inline(never)
     var isMessageInitializedShallow: Bool {
-        // A message with no required fields is trivially considered initialized.
-        guard schema.requiredCount > 0 else { return true }
+        let requiredCount = schema.requiredCount
+        guard requiredCount > 0 else { return true }
+        return isMessageInitializedShallow(requiredCount: requiredCount)
+    }
 
+    @inline(never)
+    func isMessageInitializedShallow(requiredCount: Int) -> Bool {
         // The has-bits for the required fields have been ordered first in storage, so we can
-        // quickly determine whether a message is initialzed using a simple `memcmp` (with at most
-        // one additional masked byte comparison for overflow bits).
-        let requiredByteCount = schema.requiredCount / 8
-        if requiredByteCount > 0 {
-            let requiredBytesAllSet = withUnsafeTemporaryAllocation(of: UInt8.self, capacity: requiredByteCount) {
-                allSetBuffer in
-                allSetBuffer.initialize(repeating: 0xff)
-                return memcmp(buffer.baseAddress!, allSetBuffer.baseAddress!, requiredByteCount) == 0
+        // quickly determine whether a message is initialized by checking full bytes of 0xff
+        // followed by at most one masked trailing byte.
+        let requiredByteCount = requiredCount / 8
+        for i in 0..<requiredByteCount {
+            if buffer[i] != 0xff {
+                return false
             }
-            guard requiredBytesAllSet else { return false }
         }
 
         // If the number of required has-bits is not a multiple of 8, check the remaining bits.
         // These may be followed immediately by has-bits for non-required fields so we need to mask
         // off just the required ones.
-        let remainingBits = UInt8(schema.requiredCount & 7)
+        let remainingBits = UInt8(requiredCount & 7)
         guard remainingBits != 0 else { return true }
 
         let remainingMask: UInt8 = (1 << remainingBits) - 1
@@ -1785,11 +1785,19 @@ extension MessageStorage {
     /// Indicates whether all required fields are present in this message, recursively checking
     /// submessages.
     public var isMessageInitializedRecursive: Bool {
-        // Quickly check all required local fields
-        guard isMessageInitializedShallow else { return false }
+        // Fast path: if no non-extension field can directly or transitively be uninitialized, only
+        // extensions (if any are present) need to be checked.
+        if schema.hasNoTransitiveRequiredFields {
+            return extensionStorage?.allSubmessagesAreInitialized ?? true
+        }
+
+        // Quickly check all required local fields.
+        let requiredCount = schema.requiredCount
+        if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
+            return false
+        }
 
         // Now recurse through any field type that could hold Messages.
-        var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
         for field in schema.fields {
             switch field.rawFieldType {
             case .message, .group:
@@ -1800,9 +1808,17 @@ extension MessageStorage {
                 }
                 switch field.fieldMode.cardinality {
                 case .map:
-                    guard let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) else {
+                    guard
+                        case .message(let mapEntrySchema) = schema.submessageOrEnumResolver(
+                            SubmessageOrEnumToken(index: field.submessageIndex)
+                        )
+                    else {
                         continue
                     }
+                    guard !mapEntrySchema.hasNoTransitiveRequiredFields else {
+                        continue
+                    }
+                    let workingSpace = MessageStorage(schema: mapEntrySchema)
                     var areAllInitialized = true
                     forEachMapEntry(in: field, useDeterministicOrdering: false, workingSpace: workingSpace) {
                         if !$0.isMessageInitializedRecursive {
@@ -1816,21 +1832,42 @@ extension MessageStorage {
                     }
 
                 case .array:
-                    var areAllInitialized = true
-                    forEachMessage(inAssumedPresentRepeatedMessageField: field) {
-                        guard $0.isMessageInitializedRecursive else {
-                            areAllInitialized = false
-                            return .stop
-                        }
-                        return .continue
+                    let submessageSchema = messageSchema(for: field)
+                    if submessageSchema.hasNoTransitiveRequiredFields
+                        && submessageSchema.extensibilityMode == .nonextensible
+                    {
+                        continue
                     }
-                    guard areAllInitialized else {
-                        return false
+                    let pointer = rawPointer(for: field)
+                    var count = 0
+                    withUnsafeMutablePointer(to: &count) {
+                        submessageSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
+                    }
+                    for i in 0..<count {
+                        var submessageStorage: Unmanaged<MessageStorage>? = nil
+                        withUnsafeMutablePointer(to: &submessageStorage) {
+                            submessageSchema.invokeWitness(
+                                .arrayGetElementStorage(pointer: pointer, index: i, result: $0)
+                            )
+                        }
+                        guard submessageStorage!.takeUnretainedValue().isMessageInitializedRecursive else {
+                            return false
+                        }
                     }
 
                 case .scalar:
-                    let storage = messageStorage(forAssumedPresentSingularMessageField: field)
-                    guard storage.isMessageInitializedRecursive else {
+                    let submessageSchema = messageSchema(for: field)
+                    if submessageSchema.hasNoTransitiveRequiredFields
+                        && submessageSchema.extensibilityMode == .nonextensible
+                    {
+                        continue
+                    }
+                    let pointer = rawPointer(for: field)
+                    var submessageStorage: Unmanaged<MessageStorage>? = nil
+                    withUnsafeMutablePointer(to: &submessageStorage) {
+                        submessageSchema.invokeWitness(.messageGetStorage(pointer: pointer, result: $0))
+                    }
+                    guard submessageStorage!.takeUnretainedValue().isMessageInitializedRecursive else {
                         return false
                     }
 
