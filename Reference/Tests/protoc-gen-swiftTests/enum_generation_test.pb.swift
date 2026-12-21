@@ -141,7 +141,7 @@ nonisolated extension OpenEnum {
 }
 
 nonisolated extension EnumGenerationTestMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0@\u{7f}\u{7f}\0\0\u{9}\u{3}\0\0\0\0\0\0P\u{7f}\u{7f}\0\0\u{c}\u{19}\0EnumGenerationTestMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0\u{2}\0\0\0\0@\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0@\u{7f}\u{7f}\0\0\u{9}\u{3}\0\0\0\0\0\0P\u{7f}\u{7f}\0\0\u{c}\u{19}\0EnumGenerationTestMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "<\0\0\0@^O'=Jl1\u{1f}\u{11}\r1h\u{18}(\u{b}|\"\u{1e}\u{17}$[9;Pxa|VKQ/wO7\u{10}\u{13}\u{f}\u{3}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

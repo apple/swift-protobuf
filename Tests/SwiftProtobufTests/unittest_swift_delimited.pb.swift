@@ -200,7 +200,7 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_Delimited_DelimitedNamesMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{5}\0\0\0\0\0\u{5}\0\0\u{6}\0\0\0\0\0\0\0\0\u{5}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{a}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{2}\0\u{a}\u{3}\0\0\0\0\u{2}\00\u{2}\0\u{1}\0\u{a}\u{4}\0\0\0\0\u{3}\00\u{3}\0\u{3}\0\u{a}\u{5}\0\0\0\0\u{4}\00\u{4}\0\u{4}\0\u{a}3\0swift_proto_testing.delimited.DelimitedNamesMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{5}\0\0\0\0@\u{5}\0\0\u{6}\0\0\0\0\0\0\0\0\u{5}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{a}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{2}\0\u{a}\u{3}\0\0\0\0\u{2}\00\u{2}\0\u{1}\0\u{a}\u{4}\0\0\0\0\u{3}\00\u{3}\0\u{3}\0\u{a}\u{5}\0\0\0\0\u{4}\00\u{4}\0\u{4}\0\u{a}3\0swift_proto_testing.delimited.DelimitedNamesMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = " \u{2}\0\0\0?dE)ZO\u{1a}vh!+\u{18}Mh\u{2}\rT\u{2}N]4lC\u{f}blV$<IY\u{1d}8JkEj`\u{1a}\\`0j\u{1f}Ghwz6\u{c}B*sR\u{8}&5Y\u{4}w\u{7}\u{1};OBvS~1\u{3}}Is&Z\u{8}{|%;),v\u{18}>*7\u{8}\u{11}ob\u{5}\u{6}Y`Q^RC\u{1b},jX3XEu9WWj\u{1e}*;\0WGD\u{e}Hgk\u{1b}V\u{18}\u{1}l\\\u{16}_|\u{6}?&zqv~Ex%%I\u{19}SL_\u{16}\0u^@PfIYr~\n\u{2}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -220,7 +220,7 @@ nonisolated extension SwiftProtoTesting_Delimited_DelimitedNamesMessage: SwiftPr
 }
 
 nonisolated extension SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}=\0swift_proto_testing.delimited.DelimitedNamesMessage.GroupLike"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}=\0swift_proto_testing.delimited.DelimitedNamesMessage.GroupLike"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -230,7 +230,7 @@ nonisolated extension SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLik
 }
 
 nonisolated extension SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLikeType: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}A\0swift_proto_testing.delimited.DelimitedNamesMessage.GroupLikeType"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}A\0swift_proto_testing.delimited.DelimitedNamesMessage.GroupLikeType"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -240,7 +240,7 @@ nonisolated extension SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLik
 }
 
 nonisolated extension SwiftProtoTesting_Delimited_DelimitedNamesMessage.Delimited_Group: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}C\0swift_proto_testing.delimited.DelimitedNamesMessage.Delimited_Group"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}C\0swift_proto_testing.delimited.DelimitedNamesMessage.Delimited_Group"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -250,7 +250,7 @@ nonisolated extension SwiftProtoTesting_Delimited_DelimitedNamesMessage.Delimite
 }
 
 nonisolated extension SwiftProtoTesting_Delimited_DelimitedNamesMessage.CustomJson: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}>\0swift_proto_testing.delimited.DelimitedNamesMessage.CustomJson"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}>\0swift_proto_testing.delimited.DelimitedNamesMessage.CustomJson"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

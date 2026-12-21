@@ -233,7 +233,7 @@ nonisolated let Proto2Unittest_ProtoWithManyOptions_Extensions_custom_opt = Swif
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Proto2Unittest_ProtoWithManyOptions_CustomFieldOption: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0\0\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0(\0\0\u{10}\u{2}\0\0\0\u{5}\u{3}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}9\0proto2_unittest.proto_with_many_options.CustomFieldOption"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{3}\0\0\0\0@\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0(\0\0\u{10}\u{2}\0\0\0\u{5}\u{3}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}9\0proto2_unittest.proto_with_many_options.CustomFieldOption"
   private static let _protobuf_reflectionData: Swift.StaticString = "`\0\0\0\u{10}?bsm\u{6}*X$\u{1b}\u{1c}\u{11}|xa\u{15}XB,\0\0]~\u{1c}d\u{1b}\u{18}1\u{7}0nEf\"BEP&&\"\u{1f}pvS|I\u{16}p^X_6!6\"\u{8}*ie\u{c}nhxrK\u{19}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -250,7 +250,7 @@ nonisolated extension Proto2Unittest_ProtoWithManyOptions_CustomFieldOption: Swi
 }
 
 nonisolated extension Proto2Unittest_ProtoWithManyOptions_CustomFieldOption.NestedOption: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}F\0proto2_unittest.proto_with_many_options.CustomFieldOption.NestedOption"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}F\0proto2_unittest.proto_with_many_options.CustomFieldOption.NestedOption"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\0\0\0\0?k,%\u{7}&p\u{1d}-`\u{15}Wp_+n\u{1b}\u{1d}\u{14}!C^\u{1c}v@\u{16}/\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -260,7 +260,7 @@ nonisolated extension Proto2Unittest_ProtoWithManyOptions_CustomFieldOption.Nest
 }
 
 nonisolated extension Proto2Unittest_ProtoWithManyOptions_BenchmarkMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{a}\0\0\0\0\0\u{a}\0\0\u{b}\0\0\0\0\0\0\0\0\0\0\0\u{a}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{3}\0\0\0\0\u{2}\0@\u{2}\0\0\0\u{9}\u{4}\0\0\0\0\u{3}\0@\u{3}\0\0\0\u{9}\u{5}\0\0\0\0\u{4}\0@\u{4}\0\0\0\u{9}\u{6}\0\0\0\0\u{5}\0@\u{5}\0\0\0\u{9}\u{7}\0\0\0\0\u{6}\0@\u{6}\0\0\0\u{9}\u{8}\0\0\0\0\u{7}\0@\u{7}\0\0\0\u{9}\u{9}\0\0\0\0\u{8}\0@\u{8}\0\0\0\u{9}\u{a}\0\0\0\0\u{9}\0@\u{9}\0\0\0\u{9}8\0proto2_unittest.proto_with_many_options.BenchmarkMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{2}\0\0\u{a}\0\0\0\0@\u{a}\0\0\u{b}\0\0\0\0\0\0\0\0\0\0\0\u{a}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{3}\0\0\0\0\u{2}\0@\u{2}\0\0\0\u{9}\u{4}\0\0\0\0\u{3}\0@\u{3}\0\0\0\u{9}\u{5}\0\0\0\0\u{4}\0@\u{4}\0\0\0\u{9}\u{6}\0\0\0\0\u{5}\0@\u{5}\0\0\0\u{9}\u{7}\0\0\0\0\u{6}\0@\u{6}\0\0\0\u{9}\u{8}\0\0\0\0\u{7}\0@\u{7}\0\0\0\u{9}\u{9}\0\0\0\0\u{8}\0@\u{8}\0\0\0\u{9}\u{a}\0\0\0\0\u{9}\0@\u{9}\0\0\0\u{9}8\0proto2_unittest.proto_with_many_options.BenchmarkMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "P\u{3}\0\00_\u{11}[yZSjv(ALN1,V\"^UB6c%P\u{1c}\u{1f}t\u{19}\"SRvc/XbhSvM-{`@~\u{18}`:z\u{3}0q\u{f}0S`B;Q\u{15}W1\u{c}\"NC\nA\u{5}m\u{19}\u{1e}\u{7}@E\u{1f}(sZY.WN.rR*0\u{1d}\rBQ\u{10}])j\u{12}\u{10}q\u{15}\u{10}\u{10}\u{2}\u{e}[Sv.x\u{11}o=}P$%\u{3}v\u{17}tqJ,W#Po\"\u{18}3e\n(-H\u{18}\u{f}6X+1Q9a\u{19}Dg<a|snS~>k0\u{12}9gg\u{19}\u{18}\u{17}\r#-P\u{19}5n\u{17}-bi\r6=C?El\u{5}\r;K\u{13}hT\n9.~G\u{1e}f0+\u{7}K:%M.F\u{12}CgW\u{11}qB_zd'4$/\u{f}!XR4Bo+\u{1c}n\u{6})\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)

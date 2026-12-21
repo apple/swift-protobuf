@@ -134,7 +134,7 @@ nonisolated struct Proto2Unittest_RepeatedStringTrim: @unchecked Swift.Sendable 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Proto2Unittest_RepFieldSortMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}#\0proto2_unittest.RepFieldSortMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}#\0proto2_unittest.RepFieldSortMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "4\0\0\0@\u{1a}o+%Jl1\u{1f}\u{2}d\u{b}!$42nH_\u{13}DO4\u{10}%\u{5}L%\u{19}\u{16}\u{1}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -144,7 +144,7 @@ nonisolated extension Proto2Unittest_RepFieldSortMessage: SwiftProtobuf.Generate
 }
 
 nonisolated extension Proto2Unittest_RepFieldWithBoolForFastOverflow: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\0\0\u{8}/\0proto2_unittest.RepFieldWithBoolForFastOverflow"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0@\0\0\0\u{2}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\0\0\0\0\u{8}/\0proto2_unittest.RepFieldWithBoolForFastOverflow"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpWSb\u{2}N%6c'\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
@@ -154,7 +154,7 @@ nonisolated extension Proto2Unittest_RepFieldWithBoolForFastOverflow: SwiftProto
 }
 
 nonisolated extension Proto2Unittest_RepeatedStringTrim: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{6}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\u{4}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\u{2}\0\0\0\u{9}\u{2}\0\0\0\u{8}\u{1}\0\u{10}\u{3}\0\0\0\u{c}\u{a}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{b}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}\0 \0\0\u{8}\u{2}\0\u{10}\u{4}\0\0\0\u{9}\u{1} \0\0\u{8}\u{3}\0\u{10}\u{5}\0\0\0\u{c}\"\0proto2_unittest.RepeatedStringTrim"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{6}\0\0\0\0@\u{2}\0\0\u{3}\0\0\u{4}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\0\0\u{10}\u{2}\0\0\0\u{9}\u{2}\0\0\0\u{8}\u{1}\0\u{10}\u{3}\0\0\0\u{c}\u{a}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{b}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}\0 \0\0\u{8}\u{2}\0\u{10}\u{4}\0\0\0\u{9}\u{1} \0\0\u{8}\u{3}\0\u{10}\u{5}\0\0\0\u{c}\"\0proto2_unittest.RepeatedStringTrim"
   private static let _protobuf_reflectionData: Swift.StaticString = "p\u{1}\0\00\u{1f}p}U[Of\u{3}\u{4}\t\\\u{15}Td\u{2}B+'mn4y=\u{b}Eig+~77LA\05\0gcsB$l\u{19}S\u{1d}K9o\u{1e}L(2\rRu\u{14}\r*H\u{19}\"=7|$4\u{1e}\u{12}/\r\u{7f}\u{19}_+\u{2}rj{{MK3.0\u{1b}\u{1}\u{12}`d5\u{1a}B/\u{1a}P\u{10}b3%cV:f=/#T_\u{14}44rAx}VL\u{10}3(W/^L\069s\\\u{13}\u{8}\u{f}jrp\u{1}\u{12}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
