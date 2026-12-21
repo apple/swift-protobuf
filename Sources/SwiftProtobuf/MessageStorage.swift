@@ -1301,7 +1301,7 @@ extension MessageStorage {
         let offset = schema.byteOffset(of: field)
         switch field.presence {
         case .hasBit(let hasByteOffset, let hasMask):
-            clearValue(at: offset, type: T.self, hasBit: (hasByteOffset, hasMask))
+            clearEnumValue(at: offset, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
             clearPopulatedOneofMember(at: oneofOffset)
         }

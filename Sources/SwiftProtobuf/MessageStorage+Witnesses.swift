@@ -175,7 +175,7 @@ extension MessageStorage {
         case .hasBit(let hasByteOffset, let hasMask):
             let wasSet = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: false)
             if wasSet {
-                deinitializeField(field)
+                deinitializeFieldForced(field)
                 pointer.withMemoryRebound(to: UInt8.self, capacity: field.scalarStride) { bytes in
                     bytes.initialize(repeating: 0, count: field.scalarStride)
                 }
@@ -199,7 +199,7 @@ extension MessageStorage {
         case .hasBit(let hasByteOffset, let hasMask):
             let wasSet = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: false)
             if wasSet {
-                deinitializeField(field)
+                deinitializeFieldForced(field)
                 // We take advantage of the fact that repeated fields and maps are stored as
                 // `Array` and `Dictionary` respectively, and both of these types are frozen
                 // with a single pointer representation. This avoids having to invoke a
