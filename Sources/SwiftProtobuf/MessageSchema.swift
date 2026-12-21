@@ -161,6 +161,12 @@ public final class MessageSchema: @unchecked Sendable {
     /// The total dynamically computed storage size of the message.
     @usableFromInline let storageSize: Int
 
+    /// Whether this message is declared in the `google.protobuf` package.
+    package let isGoogleProtobufPackage: Bool
+
+    /// Whether this message is `google.protobuf.Any`.
+    package let isGoogleProtobufAny: Bool
+
     /// The strides of the six storage buckets, packed into a single 64-bit integer.
     ///
     /// This can be static because the value will be the same for all schemas. The compiler will
@@ -428,11 +434,19 @@ public final class MessageSchema: @unchecked Sendable {
             schemaBuffer.count >= nameLengthOffset + 2,
             "The schema size in bytes was not consistent with the number of fields; this is a generator bug"
         )
+        let nameLength = fixed2ByteBase128(in: schemaBuffer, atByteOffset: nameLengthOffset)
         assert(
-            schemaBuffer.count >= nameLengthOffset + 2
-                + fixed2ByteBase128(in: schemaBuffer, atByteOffset: nameLengthOffset),
+            schemaBuffer.count >= nameLengthOffset + 2 + nameLength,
             "The schema is too short to contain the message name; this is a generator bug"
         )
+        let messageName = UTF8Name(start: schemaBuffer.baseAddress! + nameLengthOffset + 2, count: nameLength)
+        if let suffix = messageName.consumePrefix("google.protobuf.") {
+            self.isGoogleProtobufPackage = true
+            self.isGoogleProtobufAny = suffix.utf8CodeUnitsEqual("Any" as StaticString)
+        } else {
+            self.isGoogleProtobufPackage = false
+            self.isGoogleProtobufAny = false
+        }
         self.schema = schemaBuffer
         self.reflection = reflection
         #if arch(wasm32) || hasFeature(Embedded)

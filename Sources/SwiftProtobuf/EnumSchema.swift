@@ -84,6 +84,9 @@ public final class EnumSchema: @unchecked Sendable {
     @_spi(ForGeneratedCodeOnly)
     public let invokeWitness: InvokeWitnessFunction
 
+    /// Whether this enum is `google.protobuf.NullValue`.
+    package let isGoogleProtobufNullValue: Bool
+
     /// Creates a new enum schema from the given values.
     @_spi(ForGeneratedCodeOnly)
     public convenience init(
@@ -148,6 +151,7 @@ public final class EnumSchema: @unchecked Sendable {
 
     /// Creates a new enum schema from a raw schema buffer for testing.
     package init(schemaBuffer: UnsafeRawBufferPointer) {
+        Self.validateSchemaBuffer(schemaBuffer)
         self.schema = schemaBuffer
         self.reflection = .uncompressed(ReflectionTable(fieldCount: 0, data: []))
         #if arch(wasm32) || hasFeature(Embedded)
@@ -157,7 +161,8 @@ public final class EnumSchema: @unchecked Sendable {
         #else
         self.invokeWitness = EnumWitnesses<SwiftProtobuf_ImplicitWeakEnum>.perform
         #endif
-        validateSchemaBuffer()
+        self.isGoogleProtobufNullValue =
+            Self.enumName(from: schemaBuffer).utf8CodeUnitsEqual("google.protobuf.NullValue" as StaticString)
     }
 
     private init(
@@ -172,6 +177,7 @@ public final class EnumSchema: @unchecked Sendable {
             "The schema string should have a pointer-based representation; this is a generator bug"
         )
         let schemaBuffer = schema.rawBufferPointer
+        Self.validateSchemaBuffer(schemaBuffer)
         self.schema = schemaBuffer
         self.reflection = reflection
         #if arch(wasm32) || hasFeature(Embedded)
@@ -187,27 +193,48 @@ public final class EnumSchema: @unchecked Sendable {
         // as a layout-compatible stand-in.
         self.invokeWitness = invokeWitness ?? EnumWitnesses<SwiftProtobuf_ImplicitWeakEnum>.perform
         #endif
+        self.isGoogleProtobufNullValue =
+            Self.enumName(from: schemaBuffer).utf8CodeUnitsEqual("google.protobuf.NullValue" as StaticString)
 
         // Referencing the thunks forces them to be retained by the compiler if the schema
         // itself is retained; see the comments in `WeakLinkageSupport.swift` for more details.
         _ = dynamicLookupThunk
         _ = dynamicMapWitnessThunk
-
-        validateSchemaBuffer()
     }
 
-    private func validateSchemaBuffer() {
+    private static func validateSchemaBuffer(_ schema: UnsafeRawBufferPointer) {
         precondition(
             schema.count >= openEnumSchemaHeaderSize + 2,
             "The schema is too small for the values it claims to have; this is a generator bug"
         )
-        precondition(version == 0, "This runtime only supports version 0 enum schemas")
-        if isClosed {
+        precondition(
+            schema.load(fromByteOffset: 0, as: UInt8.self) == 0,
+            "This runtime only supports version 0 enum schemas"
+        )
+        let word = fixed3ByteBase128(in: schema, atByteOffset: 1)
+        if (word & enumIsClosedWordMask) != 0 {
+            let maskBytes = word & ~enumIsClosedWordMask
+            let sparseEntries = fixed3ByteBase128(in: schema, atByteOffset: 4)
             precondition(
-                schema.count >= closedEnumSchemaHeaderSize + maskByteCount + sparseCount * sparseValueSize + 2,
+                schema.count >= closedEnumSchemaHeaderSize + maskBytes + sparseEntries * sparseValueSize + 2,
                 "The schema is too small for the values it claims to have; this is a generator bug"
             )
         }
+    }
+
+    private static func enumName(from schema: UnsafeRawBufferPointer) -> UTF8Name {
+        let word = fixed3ByteBase128(in: schema, atByteOffset: 1)
+        let lengthOffset: Int
+        if (word & enumIsClosedWordMask) != 0 {
+            let maskBytes = word & ~enumIsClosedWordMask
+            let sparseEntries = fixed3ByteBase128(in: schema, atByteOffset: 4)
+            lengthOffset = closedEnumSchemaHeaderSize + maskBytes + sparseEntries * sparseValueSize
+        } else {
+            lengthOffset = openEnumSchemaHeaderSize
+        }
+        let length = fixed2ByteBase128(in: schema, atByteOffset: lengthOffset)
+        let nameStart = lengthOffset + 2
+        return UTF8Name(start: schema.baseAddress! + nameStart, count: length)
     }
 }
 
@@ -218,10 +245,6 @@ private let enumIsClosedBitMask: UInt8 = 0x40
 private let enumIsClosedWordMask = Int(enumIsClosedBitMask) << 14
 
 extension EnumSchema {
-    private var version: UInt8 {
-        schema.load(fromByteOffset: 0, as: UInt8.self)
-    }
-
     /// Whether this enum has closed semantics (unrecognized values are treated as unknown fields)
     /// or open semantics (unrecognized values are preserved in the field).
     package var isClosed: Bool {
@@ -257,18 +280,7 @@ extension EnumSchema {
 
     /// The fully-qualified name of the enum.
     package var enumName: UTF8Name {
-        let word = fixed3ByteBase128(in: schema, atByteOffset: 1)
-        let lengthOffset: Int
-        if (word & enumIsClosedWordMask) != 0 {
-            let maskBytes = word & ~enumIsClosedWordMask
-            let sparseEntries = fixed3ByteBase128(in: schema, atByteOffset: 4)
-            lengthOffset = closedEnumSchemaHeaderSize + maskBytes + sparseEntries * sparseValueSize
-        } else {
-            lengthOffset = openEnumSchemaHeaderSize
-        }
-        let length = fixed2ByteBase128(in: schema, atByteOffset: lengthOffset)
-        let nameStart = lengthOffset + 2
-        return UTF8Name(start: schema.baseAddress! + nameStart, count: length)
+        Self.enumName(from: schema)
     }
 }
 

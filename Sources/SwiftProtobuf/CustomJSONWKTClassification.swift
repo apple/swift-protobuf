@@ -42,49 +42,82 @@ package enum CustomJSONWKTClassification {
 
     /// Classifies the message represented by the given schema.
     package init(messageSchema: MessageSchema) {
-        guard let suffix = messageSchema.messageName.consumePrefix("google.protobuf.") else {
+        guard messageSchema.isGoogleProtobufPackage else {
             self = .notWellKnown
             return
         }
-        if suffix.utf8CodeUnitsEqual("Any") {
+        if messageSchema.isGoogleProtobufAny {
             self = .any
-        } else if suffix.utf8CodeUnitsEqual("BoolValue") {
-            self = .boolValue
-        } else if suffix.utf8CodeUnitsEqual("BytesValue") {
-            self = .bytesValue
-        } else if suffix.utf8CodeUnitsEqual("DoubleValue") {
-            self = .doubleValue
-        } else if suffix.utf8CodeUnitsEqual("Duration") {
-            self = .duration
-        } else if suffix.utf8CodeUnitsEqual("FieldMask") {
-            self = .fieldMask
-        } else if suffix.utf8CodeUnitsEqual("FloatValue") {
-            self = .floatValue
-        } else if suffix.utf8CodeUnitsEqual("Int32Value") {
-            self = .int32Value
-        } else if suffix.utf8CodeUnitsEqual("Int64Value") {
-            self = .int64Value
-        } else if suffix.utf8CodeUnitsEqual("ListValue") {
-            self = .listValue
-        } else if suffix.utf8CodeUnitsEqual("StringValue") {
-            self = .stringValue
-        } else if suffix.utf8CodeUnitsEqual("Struct") {
-            self = .struct
-        } else if suffix.utf8CodeUnitsEqual("Timestamp") {
-            self = .timestamp
-        } else if suffix.utf8CodeUnitsEqual("UInt32Value") {
-            self = .uint32Value
-        } else if suffix.utf8CodeUnitsEqual("UInt64Value") {
-            self = .uint64Value
-        } else if suffix.utf8CodeUnitsEqual("Value") {
-            self = .value
-        } else {
+            return
+        }
+        guard let suffix = messageSchema.messageName.consumePrefix("google.protobuf."),
+            let firstByte = suffix.buffer.first
+        else {
+            self = .notWellKnown
+            return
+        }
+        switch firstByte {
+        case UInt8(ascii: "B"):
+            if suffix.utf8CodeUnitsEqual("BoolValue" as StaticString) {
+                self = .boolValue
+            } else if suffix.utf8CodeUnitsEqual("BytesValue" as StaticString) {
+                self = .bytesValue
+            } else {
+                self = .notWellKnown
+            }
+        case UInt8(ascii: "D"):
+            if suffix.utf8CodeUnitsEqual("DoubleValue" as StaticString) {
+                self = .doubleValue
+            } else if suffix.utf8CodeUnitsEqual("Duration" as StaticString) {
+                self = .duration
+            } else {
+                self = .notWellKnown
+            }
+        case UInt8(ascii: "F"):
+            if suffix.utf8CodeUnitsEqual("FieldMask" as StaticString) {
+                self = .fieldMask
+            } else if suffix.utf8CodeUnitsEqual("FloatValue" as StaticString) {
+                self = .floatValue
+            } else {
+                self = .notWellKnown
+            }
+        case UInt8(ascii: "I"):
+            if suffix.utf8CodeUnitsEqual("Int32Value" as StaticString) {
+                self = .int32Value
+            } else if suffix.utf8CodeUnitsEqual("Int64Value" as StaticString) {
+                self = .int64Value
+            } else {
+                self = .notWellKnown
+            }
+        case UInt8(ascii: "L"):
+            self = suffix.utf8CodeUnitsEqual("ListValue" as StaticString) ? .listValue : .notWellKnown
+        case UInt8(ascii: "S"):
+            if suffix.utf8CodeUnitsEqual("StringValue" as StaticString) {
+                self = .stringValue
+            } else if suffix.utf8CodeUnitsEqual("Struct" as StaticString) {
+                self = .struct
+            } else {
+                self = .notWellKnown
+            }
+        case UInt8(ascii: "T"):
+            self = suffix.utf8CodeUnitsEqual("Timestamp" as StaticString) ? .timestamp : .notWellKnown
+        case UInt8(ascii: "U"):
+            if suffix.utf8CodeUnitsEqual("UInt32Value" as StaticString) {
+                self = .uint32Value
+            } else if suffix.utf8CodeUnitsEqual("UInt64Value" as StaticString) {
+                self = .uint64Value
+            } else {
+                self = .notWellKnown
+            }
+        case UInt8(ascii: "V"):
+            self = suffix.utf8CodeUnitsEqual("Value" as StaticString) ? .value : .notWellKnown
+        default:
             self = .notWellKnown
         }
     }
 
     /// Classifies the enum represented by the given schema.
     package init(enumSchema: EnumSchema) {
-        self = enumSchema.enumName.utf8CodeUnitsEqual("google.protobuf.NullValue") ? .nullValue : .notWellKnown
+        self = enumSchema.isGoogleProtobufNullValue ? .nullValue : .notWellKnown
     }
 }

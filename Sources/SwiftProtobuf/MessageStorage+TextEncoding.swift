@@ -21,11 +21,9 @@ import Foundation
 extension MessageStorage {
     /// Encodes the fields in the receiver into the given text format encoder..
     func serializeText(into encoder: inout TextFormatEncoder, options: TextFormatEncodingOptions) {
-        switch CustomJSONWKTClassification(messageSchema: schema) {
-        case .any:
+        if schema.isGoogleProtobufAny {
             emitAsAny(into: &encoder, options: options)
-
-        default:
+        } else {
             for field in schema.fields {
                 guard isPresent(field) else { continue }
                 serializeField(field, into: &encoder, options: options)

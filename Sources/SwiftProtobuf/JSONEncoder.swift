@@ -240,7 +240,7 @@ internal struct JSONEncoder {
 
     internal mutating func putEnumValue(rawValue: Int32, enumSchema: EnumSchema, alwaysPrintEnumsAsInts: Bool) {
         // When encoding, treat `NULL_VALUE` from the `NullValue` WKT as JSON null.
-        if rawValue == 0 && CustomJSONWKTClassification(enumSchema: enumSchema) == .nullValue {
+        if rawValue == 0 && enumSchema.isGoogleProtobufNullValue {
             putNullValue()
             return
         }
