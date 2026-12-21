@@ -335,6 +335,83 @@ final class Test_Duration: XCTestCase, PBTestHelpers {
         )
     }
 
+    func testArithmeticReportingOverflow() {
+        func assertDuration(
+            _ actual: (partialValue: Google_Protobuf_Duration, overflow: Bool),
+            _ expectedPartialValue: Google_Protobuf_Duration,
+            _ expectedOverflow: Bool,
+            line: UInt = #line
+        ) {
+            XCTAssertEqual(actual.partialValue, expectedPartialValue, line: line)
+            XCTAssertEqual(actual.overflow, expectedOverflow, line: line)
+        }
+
+        // Sums and differences that fit match the trapping operators and don't report overflow.
+        assertDuration(
+            Google_Protobuf_Duration(seconds: 1, nanos: 500_000_000)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: 2, nanos: 600_000_000)),
+            Google_Protobuf_Duration(seconds: 1, nanos: 500_000_000)
+                + Google_Protobuf_Duration(seconds: 2, nanos: 600_000_000),
+            false
+        )
+        assertDuration(
+            Google_Protobuf_Duration(seconds: 3, nanos: 100_000_000)
+                .subtractingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: 500_000_000)),
+            Google_Protobuf_Duration(seconds: 3, nanos: 100_000_000)
+                - Google_Protobuf_Duration(seconds: 1, nanos: 500_000_000),
+            false
+        )
+        assertDuration(
+            Google_Protobuf_Timestamp(seconds: 10, nanos: 0)
+                .subtractingReportingOverflow(Google_Protobuf_Timestamp(seconds: 4, nanos: 250_000_000)),
+            Google_Protobuf_Timestamp(seconds: 10, nanos: 0)
+                - Google_Protobuf_Timestamp(seconds: 4, nanos: 250_000_000),
+            false
+        )
+
+        // The seconds wrap, like `Int64.addingReportingOverflow(_:)` does.
+        assertDuration(
+            Google_Protobuf_Duration(seconds: Int64.max, nanos: 0)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: 0)),
+            Google_Protobuf_Duration(seconds: Int64.min, nanos: 0),
+            true
+        )
+        assertDuration(
+            Google_Protobuf_Duration(seconds: Int64.min, nanos: 0)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: -1, nanos: 0)),
+            Google_Protobuf_Duration(seconds: Int64.max, nanos: 0),
+            true
+        )
+        assertDuration(
+            Google_Protobuf_Duration(seconds: 1, nanos: 0)
+                .subtractingReportingOverflow(Google_Protobuf_Duration(seconds: Int64.min, nanos: 0)),
+            Google_Protobuf_Duration(seconds: Int64.min + 1, nanos: 0),
+            true
+        )
+        assertDuration(
+            Google_Protobuf_Timestamp(seconds: Int64.max, nanos: 0)
+                .subtractingReportingOverflow(Google_Protobuf_Timestamp(seconds: -1, nanos: 0)),
+            Google_Protobuf_Duration(seconds: Int64.min, nanos: 0),
+            true
+        )
+        // Negation is `Duration(0, 0) - operand`, so it wraps the same way `-Int64.min` would.
+        assertDuration(
+            Google_Protobuf_Duration()
+                .subtractingReportingOverflow(Google_Protobuf_Duration(seconds: Int64.min, nanos: 0)),
+            Google_Protobuf_Duration(seconds: Int64.min, nanos: 0),
+            true
+        )
+
+        // Overflow in the whole second carried out of the nanos is reported too, and the
+        // partial value stays in the normalized same-sign form.
+        assertDuration(
+            Google_Protobuf_Duration(seconds: Int64.max, nanos: 999_999_999)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: 0, nanos: 999_999_999)),
+            Google_Protobuf_Duration(seconds: Int64.min + 1, nanos: -2),
+            true
+        )
+    }
+
     func testFloatLiteralConvertible() throws {
         var a: Google_Protobuf_Duration = 1.5
         XCTAssertEqual(a, Google_Protobuf_Duration(seconds: 1, nanos: 500_000_000))

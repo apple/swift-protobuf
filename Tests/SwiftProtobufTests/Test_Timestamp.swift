@@ -523,6 +523,62 @@ final class Test_Timestamp: XCTestCase, PBTestHelpers {
         )
     }
 
+    func testArithmeticReportingOverflow() {
+        func assertTimestamp(
+            _ actual: (partialValue: Google_Protobuf_Timestamp, overflow: Bool),
+            _ expectedPartialValue: Google_Protobuf_Timestamp,
+            _ expectedOverflow: Bool,
+            line: UInt = #line
+        ) {
+            XCTAssertEqual(actual.partialValue, expectedPartialValue, line: line)
+            XCTAssertEqual(actual.overflow, expectedOverflow, line: line)
+        }
+
+        // Sums and differences that fit match the trapping operators and don't report overflow.
+        assertTimestamp(
+            Google_Protobuf_Timestamp(seconds: 5, nanos: 250_000_000)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: 800_000_000)),
+            Google_Protobuf_Timestamp(seconds: 5, nanos: 250_000_000)
+                + Google_Protobuf_Duration(seconds: 1, nanos: 800_000_000),
+            false
+        )
+        assertTimestamp(
+            Google_Protobuf_Timestamp(seconds: 5, nanos: 250_000_000)
+                .subtractingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: 500_000_000)),
+            Google_Protobuf_Timestamp(seconds: 5, nanos: 250_000_000)
+                - Google_Protobuf_Duration(seconds: 1, nanos: 500_000_000),
+            false
+        )
+
+        // The seconds wrap, like `Int64.addingReportingOverflow(_:)` does.
+        assertTimestamp(
+            Google_Protobuf_Timestamp(seconds: Int64.max, nanos: 0)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: 0)),
+            Google_Protobuf_Timestamp(seconds: Int64.min, nanos: 0),
+            true
+        )
+        assertTimestamp(
+            Google_Protobuf_Timestamp(seconds: Int64.min, nanos: 0)
+                .subtractingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: 0)),
+            Google_Protobuf_Timestamp(seconds: Int64.max, nanos: 0),
+            true
+        )
+
+        // Overflow in the whole second carried out of the nanos is reported too.
+        assertTimestamp(
+            Google_Protobuf_Timestamp(seconds: Int64.max, nanos: 999_999_999)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: 0, nanos: 999_999_999)),
+            Google_Protobuf_Timestamp(seconds: Int64.min, nanos: 999_999_998),
+            true
+        )
+        assertTimestamp(
+            Google_Protobuf_Timestamp(seconds: Int64.min, nanos: 0)
+                .subtractingReportingOverflow(Google_Protobuf_Duration(seconds: 0, nanos: 1)),
+            Google_Protobuf_Timestamp(seconds: Int64.max, nanos: 999_999_999),
+            true
+        )
+    }
+
     func testInitializationRoundingTimestamps() throws {
         // Negative timestamp
         let t1 = Google_Protobuf_Timestamp(roundingTimeIntervalSince1970: -123.456)
