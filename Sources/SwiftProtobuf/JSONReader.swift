@@ -436,7 +436,11 @@ struct JSONReader: TextualParser {
             }
         }
 
-        guard options.ignoreUnknownFields && messageSchema.extensibilityMode != .mapEntry else {
+        assert(
+            messageSchema.extensibilityMode != .mapEntry,
+            "JSONReader should not be configured with a map entry schema"
+        )
+        guard options.ignoreUnknownFields else {
             throw valueError()
         }
         return nil
