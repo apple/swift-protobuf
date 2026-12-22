@@ -21,6 +21,7 @@ import Foundation
 extension MessageStorage {
     /// Decodes field values from the given JSON reader into this storage class.
     func merge(byParsingJSONFrom reader: inout JSONReader) throws {
+        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         // Helper function that throws an appropriate error if `null` is encountered as the next
         // value. `null` is disallowed at the top-level but allowed as the value of a keyed field
         // (this is handled in `scanSingularValue`).

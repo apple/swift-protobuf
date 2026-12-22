@@ -294,6 +294,12 @@ extension Message {
         options: BinaryDecodingOptions,
         isNewInstance: Bool
     ) throws {
+        if isNewInstance && body.isEmpty {
+            if !options.allowPartial && !storageForRuntime.isMessageInitializedShallow {
+                throw BinaryDecodingError.missingRequiredFields
+            }
+            return
+        }
         _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
         try storageForRuntime.merge(
             byReadingFrom: body,

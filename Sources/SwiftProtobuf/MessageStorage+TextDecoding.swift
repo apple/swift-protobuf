@@ -21,6 +21,7 @@ import Foundation
 extension MessageStorage {
     /// Decodes values from the given text format reader into the receiver.
     func merge(byParsingTextFormatFrom reader: inout TextFormatReader) throws {
+        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         let isAny = schema.isGoogleProtobufAny
         var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
         var seenSingularFields = FieldBitSet()

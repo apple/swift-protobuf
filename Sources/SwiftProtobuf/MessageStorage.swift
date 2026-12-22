@@ -100,9 +100,27 @@ import Foundation
     /// `allocatedExtensionStorage()` to get storage for mutation.
     public var extensionStorage: ExtensionStorage? = nil
 
+    /// Whether this instance is the shared immutable default storage owned by `schema`.
+    let isDefaultStorage: Bool
+
     /// Creates a new message storage instance for a message with the given layout.
     public init(schema: MessageSchema) {
         self.schema = schema
+        self.isDefaultStorage = false
+        self.buffer = UnsafeMutableRawBufferPointer.allocate(
+            byteCount: schema.storageSize,
+            alignment: MemoryLayout<Int>.alignment
+        )
+        self.buffer.withMemoryRebound(to: UInt8.self) { byteBuffer in
+            byteBuffer.initialize(repeating: 0)
+        }
+        self.unknownFields = UnknownStorage()
+    }
+
+    /// Creates the shared immutable default storage instance for a message with the given layout.
+    init(defaultForSchema schema: MessageSchema) {
+        self.schema = schema
+        self.isDefaultStorage = true
         self.buffer = UnsafeMutableRawBufferPointer.allocate(
             byteCount: schema.storageSize,
             alignment: MemoryLayout<Int>.alignment
@@ -129,6 +147,7 @@ import Foundation
     /// This must only be called on a uniquely owned storage instance (such as a temporary map entry
     /// working space).
     func resetForReuse() {
+        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         if schema.firstNontrivialOffset != schema.storageSize {
             for field in schema.fields {
                 deinitializeField(field)
@@ -148,6 +167,7 @@ extension MessageStorage {
     /// This must only be called when the receiver is about to be mutated (i.e., it is already known
     /// to be uniquely referenced).
     func allocatedExtensionStorage() -> ExtensionStorage {
+        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         if let extensionStorage {
             return extensionStorage
         }
@@ -287,6 +307,9 @@ extension MessageStorage {
     /// This is used to implement copy-on-write behavior.
     @inline(never)
     public func copy() -> MessageStorage {
+        if isDefaultStorage {
+            return MessageStorage(schema: schema)
+        }
         let destination = MessageStorage(schema: schema)
 
         // Copy all of the trivial field values, has-bits, and any oneof tracking in bitwise
@@ -592,15 +615,9 @@ extension MessageStorage {
                     preconditionFailure("Missing schema for field \(fieldNumber)")
                 }
                 let submessageSchema = messageSchema(for: field)
-                var messageStorage: Unmanaged<MessageStorage>?
-                withUnsafeMutablePointer(to: &messageStorage) { storagePtr in
-                    submessageSchema.invokeWitness(
-                        .messageInitialize(
-                            pointer: buffer.baseAddress!,
-                            result: storagePtr
-                        )
-                    )
-                }
+                submessageSchema.invokeWitness(
+                    .messageInitializeDefault(pointer: buffer.baseAddress!)
+                )
                 return buffer.baseAddress!.move()
             }
         }
@@ -1541,15 +1558,9 @@ extension MessageStorage {
                     preconditionFailure("Missing schema for field \(fieldNumber)")
                 }
                 let submessageSchema = messageSchema(for: field)
-                var messageStorage: Unmanaged<MessageStorage>?
-                withUnsafeMutablePointer(to: &messageStorage) { storagePtr in
-                    submessageSchema.invokeWitness(
-                        .messageInitialize(
-                            pointer: buffer.baseAddress!,
-                            result: storagePtr
-                        )
-                    )
-                }
+                submessageSchema.invokeWitness(
+                    .messageInitializeDefault(pointer: buffer.baseAddress!)
+                )
                 return buffer.baseAddress!.move()
             }
         }

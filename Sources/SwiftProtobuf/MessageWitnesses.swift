@@ -24,9 +24,14 @@ public enum MessageWitnesses<T: Message> {
     public static func perform(_ operation: MessageWitnessOperation) {
         switch operation {
         case .messageInitialize(let pointer, let result):
-            let messagePointer = pointer.bindMemory(to: T.self, capacity: 1)
-            messagePointer.initialize(to: T())
-            result.pointee = Unmanaged.passUnretained(messagePointer.pointee.storageForRuntime)
+            var message = T()
+            message._protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
+            let storage = message.storageForRuntime
+            pointer.bindMemory(to: T.self, capacity: 1).initialize(to: message)
+            result.pointee = Unmanaged.passUnretained(storage)
+
+        case .messageInitializeDefault(let pointer):
+            pointer.bindMemory(to: T.self, capacity: 1).initialize(to: T())
 
         case .messageDeinitialize(let pointer):
             pointer.bindMemory(to: T.self, capacity: 1).deinitialize(count: 1)
@@ -68,10 +73,12 @@ public enum MessageWitnesses<T: Message> {
             )
 
         case .arrayAppendNew(let pointer, let result):
+            var message = T()
+            message._protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
+            let storage = message.storageForRuntime
             let arrayPointer = pointer.bindMemory(to: [T].self, capacity: 1)
-            arrayPointer.pointee.append(T())
-            // Since this is a brand new element, it's guaranteed to have unique storage.
-            result.pointee = Unmanaged.passUnretained(arrayPointer.pointee.last!.storageForRuntime)
+            arrayPointer.pointee.append(message)
+            result.pointee = Unmanaged.passUnretained(storage)
 
         default:
             preconditionFailure("Unreachable")
@@ -82,12 +89,16 @@ public enum MessageWitnesses<T: Message> {
 /// The operations that the runtime requests from generated message types.
 @_spi(ForGeneratedCodeOnly)
 public enum MessageWitnessOperation {
-    /// Initializes `pointer` to contain a new, empty instance of the concrete message type and populates
-    /// `result` with an unretained reference to its storage.
+    /// Initializes `pointer` to contain a new, uniquely backed empty instance of the concrete
+    /// message type and populates `result` with an unretained reference to its storage.
     case messageInitialize(
         pointer: UnsafeMutableRawPointer,
         result: UnsafeMutablePointer<Unmanaged<MessageStorage>?>
     )
+
+    /// Initializes `pointer` to contain a default-initialized instance of the concrete message type
+    /// (sharing its schema's default storage).
+    case messageInitializeDefault(pointer: UnsafeMutableRawPointer)
 
     /// Deinitializes a concrete message instance at `pointer`.
     case messageDeinitialize(pointer: UnsafeMutableRawPointer)

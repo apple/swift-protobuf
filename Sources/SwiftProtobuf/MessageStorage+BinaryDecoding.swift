@@ -59,6 +59,7 @@ extension MessageStorage {
         options: BinaryDecodingOptions,
         target: DecodingTarget
     ) throws {
+        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         var reader = WireFormatReader(buffer: buffer, recursionBudget: options.messageDepthLimit)
         switch target {
         case .newInstance:

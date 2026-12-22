@@ -422,16 +422,9 @@ extension ExtensionStorage {
             return value
         }
         return withUnsafeTemporaryAllocation(of: Value.self, capacity: 1) { buffer in
-            let submessageSchema = ext.messageSchema
-            var messageStorage: Unmanaged<MessageStorage>?
-            withUnsafeMutablePointer(to: &messageStorage) { storagePtr in
-                submessageSchema.invokeWitness(
-                    .messageInitialize(
-                        pointer: buffer.baseAddress!,
-                        result: storagePtr
-                    )
-                )
-            }
+            ext.messageSchema.invokeWitness(
+                .messageInitializeDefault(pointer: buffer.baseAddress!)
+            )
             return buffer.baseAddress!.move()
         }
     }
