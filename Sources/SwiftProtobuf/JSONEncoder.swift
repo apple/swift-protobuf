@@ -83,12 +83,6 @@ internal struct JSONEncoder {
         data.append(contentsOf: text.utf8)
     }
 
-    /// Append a raw utf8 in a `[UInt8]` to the JSON text. The text is assumed well formed for
-    /// the current context and so no processing is done.
-    internal mutating func append(utf8Bytes: [UInt8]) {
-        data.append(contentsOf: utf8Bytes)
-    }
-
     /// Begin a new field whose name is given as a `String`.
     internal mutating func startField(name: String) {
         if let s = separator {
@@ -138,17 +132,6 @@ internal struct JSONEncoder {
     /// Append a comma `,` to the JSON.
     internal mutating func comma() {
         data.append(asciiComma)
-    }
-
-    /// Append an open curly brace `{` to the JSON.
-    /// Assumes this object is part of an array of objects.
-    internal mutating func startArrayObject() {
-        if let s = separator {
-            data.append(s)
-        }
-        data.append(asciiOpenCurlyBracket)
-        separator = nil
-        recursionBudget -= 1
     }
 
     /// Append an open curly brace `{` to the JSON.
