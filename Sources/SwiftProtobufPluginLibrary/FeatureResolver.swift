@@ -159,8 +159,8 @@ package class FeatureResolver {
         if edition == .proto3 && options.hasPacked && !options.packed {
             features.repeatedFieldEncoding = .expanded
         }
-        // Now now merge the rest of the inherrited info from the defaults.
-        return resolve(features: features, resolvedParent: defaultFeatureSet)
+        // Now merge any inferred overrides with the resolved parent features.
+        return resolve(features: features, resolvedParent: resolvedParent)
     }
 
     /// Resolve the Features for a given descriptor's options, the resolvedParent

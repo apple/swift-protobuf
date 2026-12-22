@@ -299,4 +299,106 @@ final class Test_FeatureResolver: XCTestCase {
         XCTAssertEqual(merged13.SwiftFeatureTest_test.feature2, .value2)
         XCTAssertEqual(merged13.SwiftFeatureTest_test.feature3, .value4)
     }
+
+    func testResolve_LegacyFieldInheritsResolvedParent() throws {
+        let defaults = try Google_Protobuf_FeatureSetDefaults(
+            textFormatString: """
+                minimum_edition: EDITION_PROTO2
+                maximum_edition: EDITION_2023
+                defaults {
+                    edition: EDITION_PROTO2
+                    overridable_features {
+                        field_presence: EXPLICIT
+                        enum_type: CLOSED
+                        repeated_field_encoding: EXPANDED
+                        utf8_validation: NONE
+                        message_encoding: LENGTH_PREFIXED
+                        json_format: LEGACY_BEST_EFFORT
+                    }
+                }
+                defaults {
+                    edition: EDITION_PROTO3
+                    overridable_features {
+                        field_presence: IMPLICIT
+                        enum_type: OPEN
+                        repeated_field_encoding: PACKED
+                        utf8_validation: VERIFY
+                        message_encoding: LENGTH_PREFIXED
+                        json_format: ALLOW
+                    }
+                }
+                """
+        )
+
+        // Proto2 field should inherit non-default and custom features from resolvedParent.
+        let proto2Resolver = try FeatureResolver(
+            edition: .proto2,
+            featureSetDefaults: defaults,
+            featureExtensions: [SwiftFeatureTest_Extensions_test]
+        )
+        let proto2Parent = Google_Protobuf_FeatureSet.with {
+            $0.fieldPresence = .explicit
+            $0.enumType = .open
+            $0.repeatedFieldEncoding = .expanded
+            $0.utf8Validation = .verify
+            $0.messageEncoding = .lengthPrefixed
+            $0.jsonFormat = .legacyBestEffort
+            $0.SwiftFeatureTest_test.feature1 = .value2
+        }
+
+        let requiredField = Google_Protobuf_FieldDescriptorProto.with {
+            $0.name = "req"
+            $0.label = .required
+            $0.type = .int32
+        }
+        let resolvedRequired = proto2Resolver.resolve(requiredField, resolvedParent: proto2Parent)
+        XCTAssertEqual(resolvedRequired.fieldPresence, .legacyRequired)
+        XCTAssertEqual(resolvedRequired.enumType, .open)
+        XCTAssertEqual(resolvedRequired.utf8Validation, .verify)
+        XCTAssertEqual(resolvedRequired.SwiftFeatureTest_test.feature1, .value2)
+
+        let optionalField = Google_Protobuf_FieldDescriptorProto.with {
+            $0.name = "opt"
+            $0.label = .optional
+            $0.type = .int32
+        }
+        let resolvedOptional = proto2Resolver.resolve(optionalField, resolvedParent: proto2Parent)
+        XCTAssertEqual(resolvedOptional, proto2Parent)
+
+        // Proto3 field should also inherit non-default and custom features from resolvedParent.
+        let proto3Resolver = try FeatureResolver(
+            edition: .proto3,
+            featureSetDefaults: defaults,
+            featureExtensions: [SwiftFeatureTest_Extensions_test]
+        )
+        let proto3Parent = Google_Protobuf_FeatureSet.with {
+            $0.fieldPresence = .implicit
+            $0.enumType = .closed
+            $0.repeatedFieldEncoding = .packed
+            $0.utf8Validation = .verify
+            $0.messageEncoding = .lengthPrefixed
+            $0.jsonFormat = .legacyBestEffort
+            $0.SwiftFeatureTest_test.feature3 = .value3
+        }
+
+        let unpackedField = Google_Protobuf_FieldDescriptorProto.with {
+            $0.name = "unpacked"
+            $0.label = .repeated
+            $0.type = .int32
+            $0.options.packed = false
+        }
+        let resolvedUnpacked = proto3Resolver.resolve(unpackedField, resolvedParent: proto3Parent)
+        XCTAssertEqual(resolvedUnpacked.repeatedFieldEncoding, .expanded)
+        XCTAssertEqual(resolvedUnpacked.enumType, .closed)
+        XCTAssertEqual(resolvedUnpacked.jsonFormat, .legacyBestEffort)
+        XCTAssertEqual(resolvedUnpacked.SwiftFeatureTest_test.feature3, .value3)
+
+        let plainProto3Field = Google_Protobuf_FieldDescriptorProto.with {
+            $0.name = "plain"
+            $0.label = .optional
+            $0.type = .int32
+        }
+        let resolvedPlainProto3 = proto3Resolver.resolve(plainProto3Field, resolvedParent: proto3Parent)
+        XCTAssertEqual(resolvedPlainProto3, proto3Parent)
+    }
 }
