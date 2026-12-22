@@ -509,6 +509,11 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeFails("optional_float: 1e5optional_int32: 1\n")
         assertTextFormatDecodeFails("optional_float: 1.5foptional_int32: 1\n")
         assertTextFormatDecodeFails("optional_float: 1.5f9: 2\n")
+        assertTextFormatDecodeFails("optional_float: 1..2 nan\n")
+        assertTextFormatDecodeFails("optional_float: -1..2 nan\n")
+        assertTextFormatDecodeFails("optional_float: 1e+ inf\n")
+        assertTextFormatDecodeFails("optional_float: 1..2f infinity\n")
+        assertTextFormatDecodeFails("optional_float: 1..2F infinity\n")
         assertTextFormatDecodeSucceeds("optional_float: 1.5f optional_int32: 1\n") { (o: MessageTestType) in
             o.optionalFloat == 1.5 && o.optionalInt32 == 1
         }
@@ -621,6 +626,11 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeFails("optional_double: 1e5optional_int32: 1\n")
         assertTextFormatDecodeFails("optional_double: 1.5Foptional_int32: 1\n")
         assertTextFormatDecodeFails("optional_double: 1.5F9: 2\n")
+        assertTextFormatDecodeFails("optional_double: 1..2 nan\n")
+        assertTextFormatDecodeFails("optional_double: -1..2 nan\n")
+        assertTextFormatDecodeFails("optional_double: 1e+ inf\n")
+        assertTextFormatDecodeFails("optional_double: 1..2f infinity\n")
+        assertTextFormatDecodeFails("optional_double: 1..2F infinity\n")
         assertTextFormatDecodeSucceeds("optional_double: 1e5#comment\noptional_int32: 1\n") { (o: MessageTestType) in
             o.optionalDouble == 100000 && o.optionalInt32 == 1
         }
@@ -1428,6 +1438,38 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
 
     func testInvalidFieldName() {
         assertTextFormatDecodeFails("invalid_field: value\n")
+    }
+
+    func testLeadingUnderscoreFieldNames() throws {
+        var msg = SwiftProtoTesting_Test3_TestAllTypesProto3()
+        msg.fieldName3 = 1
+        msg._FieldName13 = 2
+        msg._FieldName14 = 3
+        let text = msg.textFormatString()
+        XCTAssertEqual(text, "_field_name3: 1\n__field_name13: 2\n__Field_name14: 3\n")
+        let decoded = try SwiftProtoTesting_Test3_TestAllTypesProto3(textFormatString: text)
+        XCTAssertEqual(decoded, msg)
+    }
+
+    func testLeadingUnderscoreIdentifiers() throws {
+        var msg = SwiftProtoTesting_Names_ValidIdentifiers()
+        msg._1Field = 1
+        msg.field = 2
+        msg._3Field3 = 3
+        msg._4 = 4
+        msg.enumField = ._2
+        let text = msg.textFormatString()
+        XCTAssertEqual(text, "_1field: 1\n_field: 2\n_3field_3: 3\n_4: 4\nenum_field: _2\n")
+        let decoded = try SwiftProtoTesting_Names_ValidIdentifiers(textFormatString: text)
+        XCTAssertEqual(decoded, msg)
+
+        var msg2 = SwiftProtoTesting_Names_ValidIdentifiers()
+        msg2._5Field = 5
+        msg2.enumField = ._3Value
+        let text2 = msg2.textFormatString()
+        XCTAssertEqual(text2, "_5field: 5\nenum_field: _3_VALUE\n")
+        let decoded2 = try SwiftProtoTesting_Names_ValidIdentifiers(textFormatString: text2)
+        XCTAssertEqual(decoded2, msg2)
     }
 
     func testInvalidCapitalization() {
