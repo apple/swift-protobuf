@@ -225,16 +225,14 @@ public final class MessageSchema: @unchecked Sendable {
         reflection: StaticString,
         invokeWitness: @escaping InvokeWitnessFunction,
         submessageOrEnumResolver: @escaping SubmessageOrEnumResolver,
-        dynamicLookupThunk: DynamicLookupThunk? = nil,
-        dynamicMapWitnessThunk: DynamicMapWitnessThunk? = nil
+        dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         self.init(
             schema: schema,
             reflection: .compressed(reflection.rawBufferPointer),
             invokeWitness: invokeWitness,
             submessageOrEnumResolver: submessageOrEnumResolver,
-            dynamicLookupThunk: dynamicLookupThunk,
-            dynamicMapWitnessThunk: dynamicMapWitnessThunk
+            dynamicLookupThunk: dynamicLookupThunk
         )
     }
 
@@ -247,8 +245,7 @@ public final class MessageSchema: @unchecked Sendable {
         schema: StaticString,
         reflection: StaticString,
         invokeWitness: @escaping InvokeWitnessFunction,
-        dynamicLookupThunk: DynamicLookupThunk? = nil,
-        dynamicMapWitnessThunk: DynamicMapWitnessThunk? = nil
+        dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         self.init(
             schema: schema,
@@ -257,8 +254,7 @@ public final class MessageSchema: @unchecked Sendable {
             submessageOrEnumResolver: { _ in
                 preconditionFailure("This should have been unreachable; this is a generator bug")
             },
-            dynamicLookupThunk: dynamicLookupThunk,
-            dynamicMapWitnessThunk: dynamicMapWitnessThunk
+            dynamicLookupThunk: dynamicLookupThunk
         )
     }
 
@@ -442,8 +438,7 @@ public final class MessageSchema: @unchecked Sendable {
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
         submessageOrEnumResolver: @escaping SubmessageOrEnumResolver,
-        dynamicLookupThunk: DynamicLookupThunk? = nil,
-        dynamicMapWitnessThunk: DynamicMapWitnessThunk? = nil
+        dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         precondition(
             schema.hasPointerRepresentation,
@@ -454,8 +449,7 @@ public final class MessageSchema: @unchecked Sendable {
             reflection: reflection,
             invokeWitness: invokeWitness,
             submessageOrEnumResolver: submessageOrEnumResolver,
-            dynamicLookupThunk: dynamicLookupThunk,
-            dynamicMapWitnessThunk: dynamicMapWitnessThunk
+            dynamicLookupThunk: dynamicLookupThunk
         )
     }
 
@@ -465,8 +459,7 @@ public final class MessageSchema: @unchecked Sendable {
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
         submessageOrEnumResolver: @escaping SubmessageOrEnumResolver,
-        dynamicLookupThunk: DynamicLookupThunk? = nil,
-        dynamicMapWitnessThunk: DynamicMapWitnessThunk? = nil
+        dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         assert(
             schemaBuffer.count >= messageSchemaHeaderSize,
@@ -510,10 +503,9 @@ public final class MessageSchema: @unchecked Sendable {
         #endif
         self.submessageOrEnumResolver = submessageOrEnumResolver
 
-        // Referencing the thunks forces them to be retained by the compiler if the schema
+        // Referencing the thunk forces it to be retained by the compiler if the schema
         // itself is retained; see the comments in `WeakLinkageSupport.swift` for more details.
         _ = dynamicLookupThunk
-        _ = dynamicMapWitnessThunk
 
         let firstNontrivialOffset =
             fixed3ByteBase128(in: schemaBuffer, atByteOffset: 1) & ~(Int(ExtensibilityMode.bitMask) << 14)

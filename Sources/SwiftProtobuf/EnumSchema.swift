@@ -99,8 +99,7 @@ public final class EnumSchema: @unchecked Sendable {
         schema: StaticString,
         reflection: StaticString,
         invokeWitness: @escaping InvokeWitnessFunction,
-        dynamicLookupThunk: DynamicLookupThunk? = nil,
-        dynamicMapWitnessThunk: DynamicMapWitnessThunk? = nil
+        dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         precondition(
             reflection.hasPointerRepresentation,
@@ -110,8 +109,7 @@ public final class EnumSchema: @unchecked Sendable {
             schema: schema,
             reflection: .compressed(reflection.rawBufferPointer),
             invokeWitness: invokeWitness,
-            dynamicLookupThunk: dynamicLookupThunk,
-            dynamicMapWitnessThunk: dynamicMapWitnessThunk
+            dynamicLookupThunk: dynamicLookupThunk
         )
     }
 
@@ -192,8 +190,7 @@ public final class EnumSchema: @unchecked Sendable {
         schema: StaticString,
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
-        dynamicLookupThunk: DynamicLookupThunk? = nil,
-        dynamicMapWitnessThunk: DynamicMapWitnessThunk? = nil
+        dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         precondition(
             schema.hasPointerRepresentation,
@@ -203,8 +200,7 @@ public final class EnumSchema: @unchecked Sendable {
             schemaBuffer: schema.rawBufferPointer,
             reflection: reflection,
             invokeWitness: invokeWitness,
-            dynamicLookupThunk: dynamicLookupThunk,
-            dynamicMapWitnessThunk: dynamicMapWitnessThunk
+            dynamicLookupThunk: dynamicLookupThunk
         )
     }
 
@@ -212,8 +208,7 @@ public final class EnumSchema: @unchecked Sendable {
         schemaBuffer: UnsafeRawBufferPointer,
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
-        dynamicLookupThunk: DynamicLookupThunk? = nil,
-        dynamicMapWitnessThunk: DynamicMapWitnessThunk? = nil
+        dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         Self.validateSchemaBuffer(schemaBuffer)
         self.schema = schemaBuffer
@@ -235,10 +230,9 @@ public final class EnumSchema: @unchecked Sendable {
         self.isGoogleProtobufNullValue =
             Self.enumName(from: schemaBuffer).utf8CodeUnitsEqual("google.protobuf.NullValue" as StaticString)
 
-        // Referencing the thunks forces them to be retained by the compiler if the schema
+        // Referencing the thunk forces it to be retained by the compiler if the schema
         // itself is retained; see the comments in `WeakLinkageSupport.swift` for more details.
         _ = dynamicLookupThunk
-        _ = dynamicMapWitnessThunk
     }
 
     private static func validateSchemaBuffer(_ schema: UnsafeRawBufferPointer) {
