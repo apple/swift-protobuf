@@ -401,4 +401,69 @@ final class Test_FeatureResolver: XCTestCase {
         let resolvedPlainProto3 = proto3Resolver.resolve(plainProto3Field, resolvedParent: proto3Parent)
         XCTAssertEqual(resolvedPlainProto3, proto3Parent)
     }
+
+    func testResolve_EmptyOverrides() throws {
+        let resolver = simpleResolver(extensions: [SwiftFeatureTest_Extensions_test])
+        let parent = Google_Protobuf_FeatureSet.with {
+            $0.fieldPresence = .explicit
+            $0.enumType = .closed
+            $0.SwiftFeatureTest_test.feature1 = .value2
+        }
+
+        // Nil and empty FeatureSet overrides should both return parent features unchanged.
+        XCTAssertEqual(resolver.resolve(features: nil, resolvedParent: parent), parent)
+        XCTAssertEqual(
+            resolver.resolve(features: Google_Protobuf_FeatureSet(), resolvedParent: parent),
+            parent
+        )
+
+        // Legacy fields with options that produce no overrides should preserve parent features,
+        // while multiple inferred overrides should all apply together on top of parent.
+        let defaults = try Google_Protobuf_FeatureSetDefaults(
+            textFormatString: """
+                minimum_edition: EDITION_PROTO2
+                maximum_edition: EDITION_2023
+                defaults { edition: EDITION_PROTO2 }
+                defaults { edition: EDITION_PROTO3 }
+                """
+        )
+        let proto2Resolver = try FeatureResolver(
+            edition: .proto2,
+            featureSetDefaults: defaults,
+            featureExtensions: [SwiftFeatureTest_Extensions_test]
+        )
+        let proto2UnpackedField = Google_Protobuf_FieldDescriptorProto.with {
+            $0.name = "unpacked"
+            $0.label = .repeated
+            $0.type = .int32
+            $0.options.packed = false
+        }
+        XCTAssertEqual(proto2Resolver.resolve(proto2UnpackedField, resolvedParent: parent), parent)
+
+        let combinedField = Google_Protobuf_FieldDescriptorProto.with {
+            $0.name = "combined"
+            $0.label = .required
+            $0.type = .group
+            $0.options.packed = true
+        }
+        let resolvedCombined = proto2Resolver.resolve(combinedField, resolvedParent: parent)
+        XCTAssertEqual(resolvedCombined.fieldPresence, .legacyRequired)
+        XCTAssertEqual(resolvedCombined.messageEncoding, .delimited)
+        XCTAssertEqual(resolvedCombined.repeatedFieldEncoding, .packed)
+        XCTAssertEqual(resolvedCombined.enumType, .closed)
+        XCTAssertEqual(resolvedCombined.SwiftFeatureTest_test.feature1, .value2)
+
+        let proto3Resolver = try FeatureResolver(
+            edition: .proto3,
+            featureSetDefaults: defaults,
+            featureExtensions: [SwiftFeatureTest_Extensions_test]
+        )
+        let proto3DeprecatedField = Google_Protobuf_FieldDescriptorProto.with {
+            $0.name = "deprecated"
+            $0.label = .optional
+            $0.type = .int32
+            $0.options.deprecated = true
+        }
+        XCTAssertEqual(proto3Resolver.resolve(proto3DeprecatedField, resolvedParent: parent), parent)
+    }
 }
