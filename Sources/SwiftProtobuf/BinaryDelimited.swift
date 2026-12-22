@@ -231,23 +231,50 @@ public enum BinaryDelimited {
         // TODO: Consider doing a version with getBuffer:length: if the InputStream
         // support it and thus avoiding this local copy.
 
-        // Even though the bytes are read in chunks, things can still hard fail if
-        // there isn't enough memory to append to have all the bytes at once for
-        // parsing.
-        var data = [UInt8]()
-        let kChunkSize = 16 * 1024 * 1024
-        var chunk = [UInt8](repeating: 0, count: min(length, kChunkSize))
-        var bytesNeeded = length
-        while bytesNeeded > 0 {
-            let maxLength = min(bytesNeeded, chunk.count)
-            var bytesRead: Int = 0
-            chunk.withUnsafeMutableBytes { (body: UnsafeMutableRawBufferPointer) in
-                if let baseAddress = body.baseAddress, body.count > 0 {
-                    let pointer = baseAddress.assumingMemoryBound(to: UInt8.self)
-                    bytesRead = stream.read(pointer, maxLength: maxLength)
+        // Even though the buffer grows incrementally as bytes arrive, things can
+        // still hard fail if there isn't enough memory to hold the full message
+        // for parsing.
+        let initialBufferSize = 64 * 1024
+        let maxReadSize = 16 * 1024 * 1024
+        var capacity = min(length, initialBufferSize)
+        var buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: capacity)
+        defer { buffer.deallocate() }
+
+        var totalRead = 0
+        while totalRead < length {
+            if totalRead == capacity {
+                // Probe 1 byte before growing so a stream that hits EOF or errors
+                // right on a capacity boundary does not allocate a larger buffer.
+                var nextByte: UInt8 = 0
+                let probeRead = withUnsafeMutablePointer(to: &nextByte) {
+                    stream.read($0, maxLength: 1)
                 }
+                if probeRead < 0 {
+                    if let streamError = stream.streamError {
+                        throw streamError
+                    }
+                    throw BinaryDelimited.Error.unknownStreamError
+                }
+                if probeRead == 0 {
+                    // Hit the end of the stream
+                    throw BinaryDelimited.Error.truncated
+                }
+                precondition(probeRead == 1, "InputStream.read returned more bytes than requested")
+
+                let remaining = length - capacity
+                let newCapacity = capacity + min(remaining, min(capacity, maxReadSize))
+                let newBuffer = UnsafeMutablePointer<UInt8>.allocate(capacity: newCapacity)
+                newBuffer.initialize(from: buffer, count: totalRead)
+                newBuffer.advanced(by: totalRead).initialize(to: nextByte)
+                buffer.deallocate()
+                buffer = newBuffer
+                capacity = newCapacity
+                totalRead += 1
+                continue
             }
-            if bytesRead == -1 {
+            let maxLength = min(capacity - totalRead, maxReadSize)
+            let bytesRead = stream.read(buffer.advanced(by: totalRead), maxLength: maxLength)
+            if bytesRead < 0 {
                 if let streamError = stream.streamError {
                     throw streamError
                 }
@@ -257,18 +284,15 @@ public enum BinaryDelimited {
                 // Hit the end of the stream
                 throw BinaryDelimited.Error.truncated
             }
-            if bytesRead < chunk.count {
-                data += chunk[0..<bytesRead]
-            } else {
-                data += chunk
-            }
-            bytesNeeded -= bytesRead
+            precondition(bytesRead <= maxLength, "InputStream.read returned more bytes than requested")
+            totalRead += bytesRead
         }
 
-        try message.merge(
-            serializedBytes: data,
+        try message._decode(
+            rawBuffer: UnsafeRawBufferPointer(start: buffer, count: length),
             extensions: extensions,
-            options: options
+            options: options,
+            isNewInstance: false
         )
     }
 
@@ -320,16 +344,14 @@ public enum BinaryDelimited {
 // as that should provide a more direct way to do this. This is basically
 // a rewrite of BinaryDecoder.decodeVarint().
 internal func decodeVarint(_ stream: InputStream) throws -> UInt64 {
-
-    // Buffer to reuse within nextByte.
-    let readBuffer = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
-    defer { readBuffer.deallocate() }
-
     func nextByte() throws -> UInt8? {
-        let bytesRead = stream.read(readBuffer, maxLength: 1)
+        var byte: UInt8 = 0
+        let bytesRead = withUnsafeMutablePointer(to: &byte) {
+            stream.read($0, maxLength: 1)
+        }
         switch bytesRead {
         case 1:
-            return readBuffer[0]
+            return byte
         case 0:
             return nil
         default:
