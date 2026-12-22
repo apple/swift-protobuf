@@ -19,14 +19,6 @@ import Foundation
 #endif
 
 private let asciiZero = UInt8(ascii: "0")
-private let asciiOne = UInt8(ascii: "1")
-private let asciiTwo = UInt8(ascii: "2")
-private let asciiThree = UInt8(ascii: "3")
-private let asciiFour = UInt8(ascii: "4")
-private let asciiFive = UInt8(ascii: "5")
-private let asciiSix = UInt8(ascii: "6")
-private let asciiSeven = UInt8(ascii: "7")
-private let asciiEight = UInt8(ascii: "8")
 private let asciiNine = UInt8(ascii: "9")
 private let asciiMinus = UInt8(ascii: "-")
 private let asciiPlus = UInt8(ascii: "+")
@@ -34,17 +26,12 @@ private let asciiEquals = UInt8(ascii: "=")
 private let asciiColon = UInt8(ascii: ":")
 private let asciiComma = UInt8(ascii: ",")
 private let asciiDoubleQuote = UInt8(ascii: "\"")
-private let asciiBackslash = UInt8(ascii: "\\")
 private let asciiForwardSlash = UInt8(ascii: "/")
 private let asciiOpenSquareBracket = UInt8(ascii: "[")
 private let asciiCloseSquareBracket = UInt8(ascii: "]")
 private let asciiOpenCurlyBracket = UInt8(ascii: "{")
 private let asciiCloseCurlyBracket = UInt8(ascii: "}")
 private let asciiUpperA = UInt8(ascii: "A")
-private let asciiUpperB = UInt8(ascii: "B")
-private let asciiUpperC = UInt8(ascii: "C")
-private let asciiUpperD = UInt8(ascii: "D")
-private let asciiUpperE = UInt8(ascii: "E")
 private let asciiUpperF = UInt8(ascii: "F")
 private let asciiUpperZ = UInt8(ascii: "Z")
 private let asciiLowerA = UInt8(ascii: "a")
@@ -96,12 +83,6 @@ internal struct JSONEncoder {
         data.append(contentsOf: text.utf8)
     }
 
-    /// Append a raw utf8 in a `[UInt8]` to the JSON text. The text is assumed well formed for
-    /// the current context and so no processing is done.
-    internal mutating func append(utf8Bytes: [UInt8]) {
-        data.append(contentsOf: utf8Bytes)
-    }
-
     /// Begin a new field whose name is given as a `String`.
     internal mutating func startField(name: String) {
         if let s = separator {
@@ -151,17 +132,6 @@ internal struct JSONEncoder {
     /// Append a comma `,` to the JSON.
     internal mutating func comma() {
         data.append(asciiComma)
-    }
-
-    /// Append an open curly brace `{` to the JSON.
-    /// Assumes this object is part of an array of objects.
-    internal mutating func startArrayObject() {
-        if let s = separator {
-            data.append(s)
-        }
-        data.append(asciiOpenCurlyBracket)
-        separator = nil
-        recursionBudget -= 1
     }
 
     /// Append an open curly brace `{` to the JSON.
@@ -378,7 +348,7 @@ internal struct JSONEncoder {
                 append(staticText: "\\u00")
                 data.append(hexDigits[Int(c.value / 16)])
                 data.append(hexDigits[Int(c.value & 15)])
-            case 23...126:
+            case 32...126:
                 data.append(UInt8(truncatingIfNeeded: c.value))
             case 0x80...0x7ff:
                 data.append(0xc0 + UInt8(truncatingIfNeeded: c.value >> 6))

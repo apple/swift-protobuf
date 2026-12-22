@@ -34,24 +34,6 @@ import Foundation
         to newValue: Base,
         hasBit: MessageStorage.HasBit
     )
-
-    /// Clears the value of the field based on the given offset and presence information.
-    static func clearValue(
-        at offset: Int,
-        in storage: MessageStorage,
-        hasBit: MessageStorage.HasBit
-    )
-}
-
-extension ProtobufMapParticipant {
-    public static func clearValue(
-        at offset: Int,
-        in storage: MessageStorage,
-        hasBit: MessageStorage.HasBit
-    ) {
-        // This implementation is suitable for all types but enums; see below.
-        storage.clearValue(at: offset, type: Base.self, hasBit: hasBit)
-    }
 }
 
 /// An enumeration of the valid key types for protobuf maps.
@@ -148,17 +130,6 @@ extension ProtobufMapKey where Base: Comparable {
         hasBit: MessageStorage.HasBit
     ) {
         storage.updateValue(at: offset, to: newValue, willBeSet: true, hasBit: hasBit)
-    }
-
-    public static func clearValue(
-        at offset: Int,
-        in storage: MessageStorage,
-        hasBit: MessageStorage.HasBit
-    ) {
-        // We must re-implement this here where the compiler has the additional context that
-        // `Base: Enum` to ensure that the correct specialization of `MessageStorage.clearValue`
-        // is called.
-        storage.clearValue(at: offset, type: Base.self, hasBit: hasBit)
     }
 }
 

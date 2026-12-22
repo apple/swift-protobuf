@@ -19,14 +19,12 @@ class OneofGenerator {
     /// Custom FieldGenerator that caches come calculated strings, and bridges all methods over to the OneofGenerator.
     class MemberFieldGenerator: FieldGeneratorBase, FieldGenerator {
         private weak var oneof: OneofGenerator!
-        private(set) var group: Int
 
         let swiftName: String
         let dottedSwiftName: String
         let swiftType: String
         let hasExplicitDefaultValue: Bool
         let swiftDefaultValue: String
-        let protoGenericType: String
         let comments: String
 
         var presence: FieldPresence = .oneofMember(0)
@@ -42,18 +40,6 @@ class OneofGenerator {
 
         var oneofIndex: Int? { oneof.oneofDescriptor.index }
 
-        var isGroupOrMessage: Bool {
-            switch fieldDescriptor.type {
-            case .group, .message:
-                return true
-            default:
-                return false
-            }
-        }
-
-        // Only valid on message fields.
-        var messageType: Descriptor? { fieldDescriptor.messageType }
-
         let submessageOrEnumReference: SubmessageOrEnumReference?
 
         init(descriptor: FieldDescriptor, generatorOptions: GeneratorOptions, namer: SwiftProtobufNamer) {
@@ -61,7 +47,6 @@ class OneofGenerator {
 
             // Set after creation.
             oneof = nil
-            group = -1
 
             let names = namer.messagePropertyNames(
                 field: descriptor,
@@ -73,7 +58,6 @@ class OneofGenerator {
             swiftType = descriptor.swiftType(namer: namer)
             hasExplicitDefaultValue = descriptor.defaultValue != nil
             swiftDefaultValue = descriptor.swiftDefaultValue(namer: namer)
-            protoGenericType = descriptor.protoGenericType
             comments = descriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
 
             switch descriptor.type {
@@ -94,9 +78,8 @@ class OneofGenerator {
             super.init(descriptor: descriptor)
         }
 
-        func setParent(_ oneof: OneofGenerator, group: Int) {
+        func setParent(_ oneof: OneofGenerator) {
             self.oneof = oneof
-            self.group = group
         }
 
         // MARK: Forward all the FieldGenerator methods to the OneofGenerator
@@ -111,9 +94,6 @@ class OneofGenerator {
     private let namer: SwiftProtobufNamer
 
     private let fields: [MemberFieldGenerator]
-    private let fieldsSortedByNumber: [MemberFieldGenerator]
-    // The fields in number order and group into ranges as they are grouped in the parent.
-    private let fieldSortedGrouped: [[MemberFieldGenerator]]
     private let swiftRelativeName: String
     private let swiftFullName: String
     private let comments: String
@@ -143,46 +123,9 @@ class OneofGenerator {
                 namer: namer
             )
         }
-        fieldsSortedByNumber = fields.sorted { $0.number < $1.number }
-
-        // Bucked these fields in continuous chunks based on the other fields
-        // in the parent and the parent's extension ranges. Insert the `start`
-        // from each extension range as an easy way to check for them being
-        // mixed in between the fields.
-        var parentNumbers = descriptor.containingType.fields.map { Int($0.number) }
-        parentNumbers.append(
-            contentsOf: descriptor.containingType._normalizedExtensionRanges.map { Int($0.lowerBound) }
-        )
-        var parentNumbersIterator = parentNumbers.sorted(by: { $0 < $1 }).makeIterator()
-        var nextParentFieldNumber = parentNumbersIterator.next()
-        var grouped = [[MemberFieldGenerator]]()
-        var currentGroup = [MemberFieldGenerator]()
-        for f in fieldsSortedByNumber {
-            let nextFieldNumber = f.number
-            if nextParentFieldNumber != nextFieldNumber {
-                if !currentGroup.isEmpty {
-                    grouped.append(currentGroup)
-                    currentGroup.removeAll()
-                }
-                while nextParentFieldNumber != nextFieldNumber {
-                    nextParentFieldNumber = parentNumbersIterator.next()
-                }
-            }
-            currentGroup.append(f)
-            nextParentFieldNumber = parentNumbersIterator.next()
-        }
-        if !currentGroup.isEmpty {
-            grouped.append(currentGroup)
-        }
-        self.fieldSortedGrouped = grouped
-
         // Now that self is fully initialized, set the parent references.
-        var group = 0
-        for g in fieldSortedGrouped {
-            for f in g {
-                f.setParent(self, group: group)
-            }
-            group += 1
+        for f in fields {
+            f.setParent(self)
         }
     }
 

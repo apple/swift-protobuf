@@ -19,14 +19,10 @@ import Foundation
 #endif
 
 private let asciiSpace = UInt8(ascii: " ")
-private let asciiColon = UInt8(ascii: ":")
-private let asciiComma = UInt8(ascii: ",")
 private let asciiMinus = UInt8(ascii: "-")
 private let asciiBackslash = UInt8(ascii: "\\")
 private let asciiDoubleQuote = UInt8(ascii: "\"")
 private let asciiZero = UInt8(ascii: "0")
-private let asciiOpenCurlyBracket = UInt8(ascii: "{")
-private let asciiCloseCurlyBracket = UInt8(ascii: "}")
 private let asciiOpenSquareBracket = UInt8(ascii: "[")
 private let asciiCloseSquareBracket = UInt8(ascii: "]")
 private let asciiNewline = UInt8(ascii: "\n")
@@ -50,10 +46,6 @@ internal struct TextFormatEncoder {
     internal mutating func append(staticText: StaticString) {
         let buff = UnsafeBufferPointer(start: staticText.utf8Start, count: staticText.utf8CodeUnitCount)
         data.append(contentsOf: buff)
-    }
-
-    internal mutating func append(bytes: [UInt8]) {
-        data.append(contentsOf: bytes)
     }
 
     private mutating func append(text: String) {

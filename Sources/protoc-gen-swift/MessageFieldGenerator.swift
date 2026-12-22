@@ -22,12 +22,9 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
 
     private let hasFieldPresence: Bool
     private let swiftName: String
-    private let underscoreSwiftName: String
-    private let storedProperty: String
     private let swiftHasName: String
     private let swiftClearName: String
     private let swiftType: String
-    private let swiftStorageType: String
     private let swiftDefaultValue: String
     private let comments: String
 
@@ -57,18 +54,8 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             return false
         }
     }
-    private var isPacked: Bool { fieldDescriptor.isPacked }
-
     // Note: this could still be a map (since those are repeated message fields
     private var isRepeated: Bool { fieldDescriptor.isRepeated }
-    private var isGroupOrMessage: Bool {
-        switch fieldDescriptor.type {
-        case .group, .message:
-            return true
-        default:
-            return false
-        }
-    }
 
     let submessageOrEnumReference: SubmessageOrEnumReference?
 
@@ -89,15 +76,11 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             includeHasAndClear: hasFieldPresence
         )
         swiftName = names.name
-        underscoreSwiftName = names.prefixed
         swiftHasName = names.has
         swiftClearName = names.clear
         swiftType = descriptor.swiftType(namer: namer)
-        swiftStorageType = descriptor.swiftStorageType(namer: namer)
         swiftDefaultValue = descriptor.swiftDefaultValue(namer: namer)
         comments = descriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
-
-        storedProperty = "self.\(hasFieldPresence ? underscoreSwiftName : swiftName)"
 
         switch descriptor.type {
         case .group:
