@@ -280,6 +280,15 @@ class EnumGenerator {
 
 /// Generates an open protobuf enum as a Swift enum.
 private final class OpenEnumGenerator: EnumGenerator {
+    fileprivate override init(
+        descriptor: EnumDescriptor,
+        generatorOptions: GeneratorOptions,
+        namer: SwiftProtobufNamer
+    ) throws {
+        assert(!descriptor.isClosed, "OpenEnumGenerator should only be created for open enums")
+        try super.init(descriptor: descriptor, generatorOptions: generatorOptions, namer: namer)
+    }
+
     override func generateTypeDeclaration(to p: inout SourcePrinter) {
         withEffectiveVisibility(in: &p) { p in
             let comments = enumDescriptor.protoSourceCommentsWithDeprecation(generatorOptions: generatorOptions)
@@ -333,14 +342,12 @@ private final class OpenEnumGenerator: EnumGenerator {
             let dottedName = namer.dottedRelativeName(enumValue: value)
             p.emit("case \(value.number): self = \(dottedName)")
         }
-        let defaultClause =
-            !enumDescriptor.isClosed ? "self = .\(unrecognizedCaseName)(rawValue)" : "return nil"
         p.emit { v in
             """
             \(v.visibility) init?(rawValue: Swift.Int) {
               switch rawValue {
               \(cases)
-              default: \(defaultClause)
+              default: self = .\(unrecognizedCaseName)(rawValue)
               }
             }
             """
@@ -354,7 +361,7 @@ private final class OpenEnumGenerator: EnumGenerator {
         // See https://github.com/apple/swift-protobuf/issues/904 for full
         // details on why maxCasesInSwitch is necessary.
         let maxCasesInSwitch = generatorOptions.maxCasesInSwitch
-        let neededCases = mainEnumValueDescriptorsSorted.count + (enumDescriptor.isClosed ? 0 : 1)
+        let neededCases = mainEnumValueDescriptorsSorted.count + 1
         let useMultipleSwitches = neededCases > maxCasesInSwitch
 
         let body = p.capture { p in
@@ -374,9 +381,7 @@ private final class OpenEnumGenerator: EnumGenerator {
                     let dottedName = namer.dottedRelativeName(enumValue: v)
                     p.emit("case \(dottedName): return \(v.number)")
                 }
-                if !enumDescriptor.isClosed {
-                    p.emit("case .\(unrecognizedCaseName)(let i): return i")
-                }
+                p.emit("case .\(unrecognizedCaseName)(let i): return i")
                 p.emit(
                     """
                     default: break
@@ -396,7 +401,7 @@ private final class OpenEnumGenerator: EnumGenerator {
                     """
                     switch self {
                     \(cases)
-                    \(if: !enumDescriptor.isClosed, "case .\(unrecognizedCaseName)(let i): return i")
+                    case .\(unrecognizedCaseName)(let i): return i
                     }
                     """
                 )
@@ -413,7 +418,6 @@ private final class OpenEnumGenerator: EnumGenerator {
     }
 
     private func generateCaseIterableConformance(to p: inout SourcePrinter) {
-        guard !enumDescriptor.isClosed else { return }
 
         let cases = valuesIgnoringAliases.map { namer.dottedRelativeName(enumValue: $0) }
         p.emit { v in
