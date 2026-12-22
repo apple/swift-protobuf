@@ -9,7 +9,7 @@
 // -----------------------------------------------------------------------------
 ///
 /// Client-inlined take/finish helpers called by generated `_modify` accessors for repeated and singular submessage
-/// extensions.
+/// extensions (and their `ExtensionValueStorage` move helpers).
 ///
 /// Generated `_modify` accessors call these plain non-coroutine helpers rather than delegating to a nested `_modify`
 /// subscript on `ExtensionStorage`, avoiding Swift's 40-byte nested coroutine frame heap allocation.
@@ -18,6 +18,40 @@
 /// archive builds never pull unused weak-ODR definitions into binaries that don't use them.
 ///
 // -----------------------------------------------------------------------------
+
+extension ExtensionValueStorage {
+    /// Moves the stored value out of storage without altering its reference count, leaving the value slot logically
+    /// uninitialized (while preserving any fallback heap allocation).
+    ///
+    /// The caller must store a valid value of type `Value` back via `putValue(_:)` before this `ExtensionValueStorage`
+    /// is read again or destroyed.
+    @_alwaysEmitIntoClient @inline(__always)
+    mutating func takeValue<Value>(as type: Value.Type) -> Value {
+        if Self.isStoredInline(Value.self) {
+            return withUnsafeMutableBytes(of: &storage) { bytes in
+                let rebound = bytes.bindMemory(to: Value.self)
+                defer { _ = bytes.bindMemory(to: InlineStorage.self) }
+                return rebound.baseAddress!.move()
+            }
+        } else {
+            return Self.unpackHeapPointer(from: storage).assumingMemoryBound(to: Value.self).move()
+        }
+    }
+
+    /// Stores `value` into a logically uninitialized value slot.
+    @_alwaysEmitIntoClient @inline(__always)
+    mutating func putValue<Value>(_ value: Value) {
+        if Self.isStoredInline(Value.self) {
+            withUnsafeMutableBytes(of: &storage) { bytes in
+                let rebound = bytes.bindMemory(to: Value.self)
+                defer { _ = bytes.bindMemory(to: InlineStorage.self) }
+                rebound.baseAddress!.initialize(to: value)
+            }
+        } else {
+            Self.unpackHeapPointer(from: storage).assumingMemoryBound(to: Value.self).initialize(to: value)
+        }
+    }
+}
 
 extension ExtensionStorage {
     /// Moves an existing repeated extension value out of `slot` without altering its reference count, or returns `[]`
@@ -28,7 +62,7 @@ extension ExtensionStorage {
         as type: [Element].Type = [Element].self
     ) -> [Element] {
         guard slot >= 0 else { return [] }
-        return entries.unsafelyUnwrapped[slot].value.unsafeMutablePointerToValue(as: [Element].self).move()
+        return entries.unsafelyUnwrapped[slot].value.takeValue(as: [Element].self)
     }
 
     /// Stores a modified repeated extension value back into `slot`, inserting an entry if absent and non-empty or
@@ -41,16 +75,14 @@ extension ExtensionStorage {
     ) {
         if value.isEmpty {
             if slot >= 0 {
-                entries.unsafelyUnwrapped[slot].value.unsafeMutablePointerToValue(as: [Element].self)
-                    .initialize(to: value)
+                entries.unsafelyUnwrapped[slot].value.putValue(value)
                 removeEntry(at: slot)
             }
         } else if slot >= 0 {
-            entries.unsafelyUnwrapped[slot].value.unsafeMutablePointerToValue(as: [Element].self)
-                .initialize(to: value)
+            entries.unsafelyUnwrapped[slot].value.putValue(value)
         } else {
             insertEntry(
-                Entry(fieldNumber: ext.field.fieldNumber, value: ExtensionValueStorage(schema: ext, value: value)),
+                Entry(fieldNumber: ext.cachedFieldNumber, value: ExtensionValueStorage(schema: ext, value: value)),
                 at: ~slot
             )
         }
@@ -64,7 +96,7 @@ extension ExtensionStorage {
         as type: Value.Type = Value.self
     ) -> Value {
         guard slot >= 0 else { return Value() }
-        return entries.unsafelyUnwrapped[slot].value.unsafeMutablePointerToValue(as: Value.self).move()
+        return entries.unsafelyUnwrapped[slot].value.takeValue(as: Value.self)
     }
 
     /// Stores a modified singular message extension value back into `slot`, inserting an entry if absent.
@@ -75,11 +107,10 @@ extension ExtensionStorage {
         slot: Int
     ) {
         if slot >= 0 {
-            entries.unsafelyUnwrapped[slot].value.unsafeMutablePointerToValue(as: Value.self)
-                .initialize(to: value)
+            entries.unsafelyUnwrapped[slot].value.putValue(value)
         } else {
             insertEntry(
-                Entry(fieldNumber: ext.field.fieldNumber, value: ExtensionValueStorage(schema: ext, value: value)),
+                Entry(fieldNumber: ext.cachedFieldNumber, value: ExtensionValueStorage(schema: ext, value: value)),
                 at: ~slot
             )
         }
@@ -91,7 +122,7 @@ extension ExtensionStorage {
         at slot: Int,
         as type: Value.Type = Value.self
     ) -> Value {
-        entries.unsafelyUnwrapped[slot].value.unsafeMutablePointerToValue(as: Value.self).move()
+        entries.unsafelyUnwrapped[slot].value.takeValue(as: Value.self)
     }
 
     /// Stores a modified weakly-imported singular message extension value back into `slot`.
@@ -100,7 +131,6 @@ extension ExtensionStorage {
         _ value: Value,
         at slot: Int
     ) {
-        entries.unsafelyUnwrapped[slot].value.unsafeMutablePointerToValue(as: Value.self)
-            .initialize(to: value)
+        entries.unsafelyUnwrapped[slot].value.putValue(value)
     }
 }

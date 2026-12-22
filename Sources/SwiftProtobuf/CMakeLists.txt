@@ -31,6 +31,7 @@ add_library(SwiftProtobuf
   ExtensionStorage+TextEncoding.swift
   ExtensionStorage+Witnesses.swift
   ExtensionValueStorage.swift
+  ExtensionValueStorage+Testing.swift
   field_mask.pb.swift
   FieldBitSet.swift
   FieldTag.swift

@@ -45,7 +45,7 @@ extension MessageStorage {
                     try decodeNextFieldValue(from: &reader, field: field, mapEntryWorkingSpace: &mapEntryWorkingSpace)
                 case .extension(let ext):
                     if ext.field.fieldMode.cardinality == .scalar {
-                        guard seenSingularFields.insert(extensionFieldNumber: ext.field.fieldNumber) else {
+                        guard seenSingularFields.insert(extensionFieldNumber: ext.cachedFieldNumber) else {
                             throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
                         }
                     }
@@ -190,8 +190,8 @@ extension MessageStorage {
         }
     }
 
-    /// Parses the next object from the input and interprets it as the expanded form of the
-    /// well-known type `Any` containing a message with the given type URL.
+    /// Parses the next object from the input and interprets it as the expanded form of the well-known type `Any`
+    /// containing a message with the given type URL.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Any`.
     private func parseAsExpandedAny(

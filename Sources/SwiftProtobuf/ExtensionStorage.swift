@@ -131,22 +131,31 @@ public final class ExtensionStorage {
         return try body(entries.unsafelyUnwrapped[index].value)
     }
 
-    /// Calls the given closure with the stored value for the given extension and returns its result, first storing the
-    /// value returned by `makeValue` if no value is stored yet.
-    ///
-    /// The value is only borrowed for the duration of the call; the storage must not be mutated until the closure
-    /// returns.
-    func withStoredValue<Result>(
+    /// Calls the given closure with mutable access to the stored value for the given field number and returns its
+    /// result, or returns nil without calling it if no value is stored for that field number.
+    func withMutableStoredValue<Result>(
+        forFieldNumber fieldNumber: UInt32,
+        _ body: (inout ExtensionValueStorage) throws -> Result
+    ) rethrows -> Result? {
+        assert(self !== ExtensionStorage.empty, "The shared empty extension storage must not be mutated")
+        let (index, found) = index(forFieldNumber: fieldNumber)
+        guard found else { return nil }
+        return try body(&entries.unsafelyUnwrapped[index].value)
+    }
+
+    /// Calls the given closure with mutable access to the stored value for the given extension and returns its result,
+    /// first storing the value returned by `makeValue` if no value is stored yet.
+    func withMutableStoredValue<Result>(
         for ext: ExtensionSchema,
         insertingIfAbsent makeValue: () -> ExtensionValueStorage,
-        body: (borrowing ExtensionValueStorage) throws -> Result
+        body: (inout ExtensionValueStorage) throws -> Result
     ) rethrows -> Result {
-        let fieldNumber = ext.field.fieldNumber
+        let fieldNumber = ext.cachedFieldNumber
         let (index, found) = index(forFieldNumber: fieldNumber)
         if !found {
             insertEntry(Entry(fieldNumber: fieldNumber, value: makeValue()), at: index)
         }
-        return try body(entries.unsafelyUnwrapped[index].value)
+        return try body(&entries.unsafelyUnwrapped[index].value)
     }
 
     /// Calls the given closure with the field number and value of each stored extension, in ascending order by field
@@ -166,7 +175,7 @@ public final class ExtensionStorage {
     /// If a value is already stored for the same field number, it is replaced and deinitialized.
     @usableFromInline
     func setStoredValue(_ newValue: consuming ExtensionValueStorage) {
-        let fieldNumber = newValue.schema.field.fieldNumber
+        let fieldNumber = newValue.schema.cachedFieldNumber
         // Fast path: fields are most often set in increasing field number order.
         if entryCount == 0 || entries.unsafelyUnwrapped[entryCount &- 1].fieldNumber < fieldNumber {
             insertEntry(Entry(fieldNumber: fieldNumber, value: newValue), at: entryCount)
@@ -260,21 +269,21 @@ public final class ExtensionStorage {
                 case .double:
                     destinationValue = ExtensionValueStorage(schema: ext, value: value.value(as: [Double].self))
                 case .enum:
-                    destinationValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-                    ext.enumSchema.invokeWitness(
-                        .arrayCopyInitialize(
-                            source: value.unsafeRawPointer,
-                            destination: destinationValue.unsafeMutableRawPointer
-                        )
-                    )
+                    destinationValue = ExtensionValueStorage(initializingSchema: ext) { destPtr in
+                        value.withUnsafeStoragePointer { srcPtr in
+                            ext.enumSchema.invokeWitness(
+                                .arrayCopyInitialize(source: srcPtr, destination: destPtr)
+                            )
+                        }
+                    }
                 case .group, .message:
-                    destinationValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-                    ext.messageSchema.invokeWitness(
-                        .arrayCopyInitialize(
-                            source: value.unsafeRawPointer,
-                            destination: destinationValue.unsafeMutableRawPointer
-                        )
-                    )
+                    destinationValue = ExtensionValueStorage(initializingSchema: ext) { destPtr in
+                        value.withUnsafeStoragePointer { srcPtr in
+                            ext.messageSchema.invokeWitness(
+                                .arrayCopyInitialize(source: srcPtr, destination: destPtr)
+                            )
+                        }
+                    }
                 case .fixed32, .uint32:
                     destinationValue = ExtensionValueStorage(schema: ext, value: value.value(as: [UInt32].self))
                 case .fixed64, .uint64:
@@ -297,13 +306,13 @@ public final class ExtensionStorage {
                     destinationValue = ExtensionValueStorage(schema: ext, value: value.value(as: Data.self))
 
                 case .group, .message:
-                    destinationValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-                    ext.messageSchema.invokeWitness(
-                        .messageCopyInitialize(
-                            source: value.unsafeRawPointer,
-                            destination: destinationValue.unsafeMutableRawPointer
-                        )
-                    )
+                    destinationValue = ExtensionValueStorage(initializingSchema: ext) { destPtr in
+                        value.withUnsafeStoragePointer { srcPtr in
+                            ext.messageSchema.invokeWitness(
+                                .messageCopyInitialize(source: srcPtr, destination: destPtr)
+                            )
+                        }
+                    }
 
                 case .string:
                     destinationValue = ExtensionValueStorage(schema: ext, value: value.value(as: String.self))
@@ -334,26 +343,34 @@ public final class ExtensionStorage {
             let ext = entries.unsafelyUnwrapped[i].value.schema
             let field = ext.field
             if field.rawFieldType == .message || field.rawFieldType == .group {
+                let submessageSchema = ext.messageSchema
+                if submessageSchema.hasNoTransitiveRequiredFields
+                    && submessageSchema.extensibilityMode == .nonextensible
+                {
+                    continue
+                }
                 switch field.fieldMode.cardinality {
                 case .map:
                     preconditionFailure("Unreachable")
 
                 case .array:
-                    var areAllInitialized = true
-                    forEachMessage(inAssumedPresentRepeatedMessageField: ext) {
-                        guard $0.isMessageInitializedRecursive else {
-                            areAllInitialized = false
-                            return .stop
+                    let count = entries.unsafelyUnwrapped[i].value.elementCountOfRepeatedMessageField
+                    for j in 0..<count {
+                        guard
+                            entries.unsafelyUnwrapped[i].value
+                                .messageStorage(atRepeatedMessageFieldIndex: j)
+                                .isMessageInitializedRecursive
+                        else {
+                            return false
                         }
-                        return .continue
-                    }
-                    guard areAllInitialized else {
-                        return false
                     }
 
                 case .scalar:
-                    let storage = messageStorage(forAssumedPresentSingularMessageField: ext)
-                    guard storage.isMessageInitializedRecursive else {
+                    guard
+                        entries.unsafelyUnwrapped[i].value
+                            .messageStorageOfSingularMessageField
+                            .isMessageInitializedRecursive
+                    else {
                         return false
                     }
 
@@ -369,32 +386,44 @@ public final class ExtensionStorage {
 extension ExtensionStorage {
     /// Returns the value of the given message extension, or the default value if it is not set.
     @_alwaysEmitIntoClient @inline(__always)
-    public func value<Value: BitwiseCopyable>(of ext: ExtensionSchema, default: Value) -> Value {
-        withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: Value.self) } ?? `default`
+    public func value<Value: BitwiseCopyable>(
+        of ext: ExtensionSchema,
+        default: @autoclosure () -> Value
+    ) -> Value {
+        withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: Value.self) } ?? `default`()
     }
 
     /// Returns the protobuf enum value of the given message extension, or the default value if it is not set.
     @_alwaysEmitIntoClient @inline(__always)
-    public func value<Value: Enum>(of ext: ExtensionSchema, default: Value) -> Value {
-        guard let rawValue = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) }) else {
-            return `default`
+    public func value<Value: Enum>(
+        of ext: ExtensionSchema,
+        default: @autoclosure () -> Value
+    ) -> Value {
+        guard let rawValue = withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Int32.self) }) else {
+            return `default`()
         }
         return Value(rawValue: Int(rawValue))!
     }
 
     /// Returns the protobuf enum value of the given message extension, or the default value if it is not set.
     @_alwaysEmitIntoClient @inline(__always)
-    public func value<Value: Enum & BitwiseCopyable>(of ext: ExtensionSchema, default: Value) -> Value {
-        guard let rawValue = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) }) else {
-            return `default`
+    public func value<Value: Enum & BitwiseCopyable>(
+        of ext: ExtensionSchema,
+        default: @autoclosure () -> Value
+    ) -> Value {
+        guard let rawValue = withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Int32.self) }) else {
+            return `default`()
         }
         return Value(rawValue: Int(rawValue))!
     }
 
     /// Returns the value of the given message extension, or the default value if it is not set.
     @_alwaysEmitIntoClient @inline(__always)
-    public func value<Value>(of ext: ExtensionSchema, default: Value) -> Value {
-        withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: Value.self) } ?? `default`
+    public func value<Value>(
+        of ext: ExtensionSchema,
+        default: @autoclosure () -> Value
+    ) -> Value {
+        withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: Value.self) } ?? `default`()
     }
 
     /// Returns the protobuf enum value of the given message extension, or the default value if it is not set.
@@ -402,9 +431,12 @@ extension ExtensionStorage {
     /// This overload is used when weak imports are enabled; it initializes the enum using its witness table rather than
     /// calling `Value(rawValue:)` directly, avoiding strong references to weakly imported enum types.
     @_alwaysEmitIntoClient @inline(__always)
-    public func enumValue<Value: Enum>(of ext: ExtensionSchema, default defaultValue: Value) -> Value {
-        guard let rawValue = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) }) else {
-            return defaultValue
+    public func enumValue<Value: Enum>(
+        of ext: ExtensionSchema,
+        default defaultValue: @autoclosure () -> Value
+    ) -> Value {
+        guard let rawValue = withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Int32.self) }) else {
+            return defaultValue()
         }
         return withUnsafeTemporaryAllocation(of: Value.self, capacity: 1) { buffer in
             ext.enumSchema.invokeWitness(
@@ -420,7 +452,7 @@ extension ExtensionStorage {
     /// schema rather than calling `Value()` directly, avoiding strong references to weakly imported message types.
     @_alwaysEmitIntoClient @inline(__always)
     public func messageValue<Value: Message>(of ext: ExtensionSchema) -> Value {
-        if let value = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Value.self) }) {
+        if let value = withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Value.self) }) {
             return value
         }
         return withUnsafeTemporaryAllocation(of: Value.self, capacity: 1) { buffer in
@@ -434,7 +466,7 @@ extension ExtensionStorage {
     /// Returns a value indicating whether the given message extension is set.
     @_alwaysEmitIntoClient @inline(__always)
     public func hasValue(for ext: ExtensionSchema) -> Bool {
-        index(forFieldNumber: ext.field.fieldNumber).found
+        index(forFieldNumber: ext.cachedFieldNumber).found
     }
 
     /// Updates the value of the given message extension.
@@ -500,24 +532,27 @@ extension ExtensionStorage {
 
     @usableFromInline @inline(never)
     func insertDefaultMessageEntry(for ext: ExtensionSchema, at index: Int) {
-        let value = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-        ext.messageSchema.invokeWitness(.messageInitializeDefault(pointer: value.unsafeMutableRawPointer))
-        insertEntry(Entry(fieldNumber: ext.field.fieldNumber, value: value), at: index)
+        let value = ExtensionValueStorage(initializingSchema: ext) { pointer in
+            ext.messageSchema.invokeWitness(.messageInitializeDefault(pointer: pointer))
+        }
+        insertEntry(Entry(fieldNumber: ext.cachedFieldNumber, value: value), at: index)
     }
 
     /// Clears the value of the given message extension.
     @_alwaysEmitIntoClient @inline(__always)
     public func clearValue(of ext: ExtensionSchema) {
-        removeStoredValue(forFieldNumber: ext.field.fieldNumber)
+        removeStoredValue(forFieldNumber: ext.cachedFieldNumber)
     }
 
     /// Appends the given value to the array-typed value of the message extension, creating a new array if it is not
     /// already present.
     func appendValue<Value>(_ value: Value, to ext: ExtensionSchema) {
-        withStoredValue(
+        withMutableStoredValue(
             for: ext,
             insertingIfAbsent: { ExtensionValueStorage(schema: ext, value: [Value]()) },
-            body: { $0.unsafeMutablePointerToValue(as: [Value].self).pointee.append(value) }
+            body: { stored in
+                stored.withUnsafeMutablePointerToValue(as: [Value].self) { $0.pointee.append(value) }
+            }
         )
     }
 }
@@ -622,7 +657,7 @@ extension ExtensionStorage {
         }
     }
 
-    @_alwaysEmitIntoClient @inline(__always)
+    @inline(__always)
     private static func isExtensionValue<T: BitwiseCopyable & Equatable>(
         _ lhs: borrowing ExtensionValueStorage,
         equalTo rhs: borrowing ExtensionValueStorage,
@@ -631,7 +666,7 @@ extension ExtensionStorage {
         lhs.value(as: T.self) == rhs.value(as: T.self)
     }
 
-    @_alwaysEmitIntoClient @inline(__always)
+    @inline(never)
     private static func isExtensionValue<T: Equatable>(
         _ lhs: borrowing ExtensionValueStorage,
         equalTo rhs: borrowing ExtensionValueStorage,
@@ -642,6 +677,15 @@ extension ExtensionStorage {
 }
 
 extension ExtensionStorage {
+    @inline(never)
+    private static func hashExtensionValue<T: Hashable>(
+        _ value: borrowing ExtensionValueStorage,
+        type: T.Type,
+        into hasher: inout Hasher
+    ) {
+        hasher.combine(value.value(as: T.self))
+    }
+
     @inline(never)
     func hash(into hasher: inout Hasher) {
         // `entries` is sorted by field number, so equal storages always hash their entries in the
@@ -656,9 +700,9 @@ extension ExtensionStorage {
 
             case .array:
                 switch field.rawFieldType {
-                case .bool: hasher.combine(value.value(as: [Bool].self))
-                case .bytes: hasher.combine(value.value(as: [Data].self))
-                case .double: hasher.combine(value.value(as: [Double].self))
+                case .bool: Self.hashExtensionValue(value, type: [Bool].self, into: &hasher)
+                case .bytes: Self.hashExtensionValue(value, type: [Data].self, into: &hasher)
+                case .double: Self.hashExtensionValue(value, type: [Double].self, into: &hasher)
                 case .enum:
                     let count = value.elementCountOfRepeatedEnumField
                     hasher.combine(count)
@@ -671,19 +715,19 @@ extension ExtensionStorage {
                     for i in 0..<count {
                         value.messageStorage(atRepeatedMessageFieldIndex: i).hash(into: &hasher)
                     }
-                case .fixed32, .uint32: hasher.combine(value.value(as: [UInt32].self))
-                case .fixed64, .uint64: hasher.combine(value.value(as: [UInt64].self))
-                case .float: hasher.combine(value.value(as: [Float].self))
-                case .int32, .sfixed32, .sint32: hasher.combine(value.value(as: [Int32].self))
-                case .int64, .sfixed64, .sint64: hasher.combine(value.value(as: [Int64].self))
-                case .string: hasher.combine(value.value(as: [String].self))
+                case .fixed32, .uint32: Self.hashExtensionValue(value, type: [UInt32].self, into: &hasher)
+                case .fixed64, .uint64: Self.hashExtensionValue(value, type: [UInt64].self, into: &hasher)
+                case .float: Self.hashExtensionValue(value, type: [Float].self, into: &hasher)
+                case .int32, .sfixed32, .sint32: Self.hashExtensionValue(value, type: [Int32].self, into: &hasher)
+                case .int64, .sfixed64, .sint64: Self.hashExtensionValue(value, type: [Int64].self, into: &hasher)
+                case .string: Self.hashExtensionValue(value, type: [String].self, into: &hasher)
                 default: preconditionFailure("Unreachable")
                 }
 
             case .scalar:
                 switch field.rawFieldType {
                 case .bool: hasher.combine(value.value(as: Bool.self))
-                case .bytes: hasher.combine(value.value(as: Data.self))
+                case .bytes: Self.hashExtensionValue(value, type: Data.self, into: &hasher)
                 case .double: hasher.combine(value.value(as: Double.self))
                 case .enum:
                     // Singular enum fields are stored as their raw value.
@@ -695,7 +739,7 @@ extension ExtensionStorage {
                 case .float: hasher.combine(value.value(as: Float.self))
                 case .int32, .sfixed32, .sint32: hasher.combine(value.value(as: Int32.self))
                 case .int64, .sfixed64, .sint64: hasher.combine(value.value(as: Int64.self))
-                case .string: hasher.combine(value.value(as: String.self))
+                case .string: Self.hashExtensionValue(value, type: String.self, into: &hasher)
                 default: preconditionFailure("Unreachable")
                 }
 

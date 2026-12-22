@@ -33,7 +33,7 @@ extension ExtensionStorage {
                 )
                 try encoder.prependFieldVarInt(
                     tag: messageSetTypeIDTag,
-                    value: UInt64(value.schema.field.fieldNumber)
+                    value: UInt64(value.schema.cachedFieldNumber)
                 )
                 try encoder.prependTag(messageSetItemStartTag)
             } else {

@@ -17,14 +17,14 @@ extension ExtensionStorage {
     /// Looks up the entry slot for `ext`, returning its non-negative index if present or `~insertionIndex` if absent.
     @inline(never)
     public func lookupModifySlot(for ext: ExtensionSchema) -> Int {
-        let (index, found) = index(forFieldNumber: ext.field.fieldNumber)
+        let (index, found) = index(forFieldNumber: ext.cachedFieldNumber)
         return found ? index : ~index
     }
 
     /// Ensures an entry exists for the weakly-imported singular message extension `ext` and returns its entry index.
     @inline(never)
     public func ensureWeakMessageModifySlot(for ext: ExtensionSchema) -> Int {
-        let (index, found) = index(forFieldNumber: ext.field.fieldNumber)
+        let (index, found) = index(forFieldNumber: ext.cachedFieldNumber)
         if !found {
             insertDefaultMessageEntry(for: ext, at: index)
         }

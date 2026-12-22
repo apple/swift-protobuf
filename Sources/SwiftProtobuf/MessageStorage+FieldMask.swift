@@ -326,8 +326,7 @@ internal struct FieldMaskTrie {
 }
 
 extension MessageStorage {
-    /// Merges fields specified by a validated `FieldMaskTrie` from another message storage
-    /// into this one.
+    /// Merges fields specified by a validated `FieldMaskTrie` from another message storage into this one.
     ///
     /// - Parameters:
     ///   - source: The message storage to merge from.
@@ -517,8 +516,8 @@ extension MessageStorage {
         return changed
     }
 
-    /// Iteratively merges all present fields, extensions, and unknown fields for each
-    /// `(dest, source)` message pair on `stack`, matching C++ `Message::MergeFrom` semantics.
+    /// Iteratively merges all present fields, extensions, and unknown fields for each `(dest, source)` message pair on
+    /// `stack`, matching C++ `Message::MergeFrom` semantics.
     private static func drainPendingSubmessageMerges(
         _ stack: inout [(dest: MessageStorage, source: MessageStorage)]
     ) {
@@ -725,8 +724,8 @@ extension MessageStorage {
         }
     }
 
-    /// Replaces a singular message or group field in this storage with a CoW copy of the present
-    /// field in `source`, properly deinitializing any previously set field or oneof member.
+    /// Replaces a singular message or group field in this storage with a CoW copy of the present field in `source`,
+    /// properly deinitializing any previously set field or oneof member.
     private func copySingularMessageField(_ field: MessageSchema.Field, from source: MessageStorage) {
         switch field.presence {
         case .hasBit:
@@ -751,8 +750,8 @@ extension MessageStorage {
     /// - Parameters:
     ///   - field: The field to merge.
     ///   - source: The source message storage.
-    ///   - replace: If true, the elements in the destination should be replaced; otherwise, they
-    ///     should be appended to the existing values.
+    ///   - replace: If true, the elements in the destination should be replaced; otherwise, they should be appended to
+    ///     the existing values.
     ///   - type: The array type of the repeated field.
     private func mergeRepeatedField<T>(
         _ field: MessageSchema.Field,
@@ -819,8 +818,7 @@ extension MessageStorage {
 }
 
 extension ExtensionStorage {
-    /// Merges all extension values from `source` into this storage, matching C++
-    /// `ExtensionSet::MergeFrom` semantics.
+    /// Merges all extension values from `source` into this storage, matching C++ `ExtensionSet::MergeFrom` semantics.
     internal func mergeAllPresentExtensions(
         from source: ExtensionStorage,
         pendingSubmessages: inout [(dest: MessageStorage, source: MessageStorage)]
@@ -847,62 +845,66 @@ extension ExtensionStorage {
                     let count = srcValue.elementCountOfRepeatedEnumField
                     guard count > 0 else { return }
                     let appended: Bool =
-                        withStoredValue(forFieldNumber: fieldNumber) { destValue in
+                        withMutableStoredValue(forFieldNumber: fieldNumber) { destValue in
                             guard Self.schemasAreCompatible(destValue.schema, ext) else {
                                 return false
                             }
-                            for i in 0..<count {
-                                ext.enumSchema.invokeWitness(
-                                    .arrayAppendRawValue(
-                                        pointer: destValue.unsafeMutableRawPointer,
-                                        rawValue: srcValue.rawValue(atRepeatedEnumFieldIndex: i)
+                            destValue.withUnsafeMutableStoragePointer { destPtr in
+                                for i in 0..<count {
+                                    ext.enumSchema.invokeWitness(
+                                        .arrayAppendRawValue(
+                                            pointer: destPtr,
+                                            rawValue: srcValue.rawValue(atRepeatedEnumFieldIndex: i)
+                                        )
                                     )
-                                )
+                                }
                             }
                             return true
                         } ?? false
                     if !appended {
-                        let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-                        ext.enumSchema.invokeWitness(
-                            .arrayCopyInitialize(
-                                source: srcValue.unsafeRawPointer,
-                                destination: destValue.unsafeMutableRawPointer
-                            )
-                        )
+                        let destValue = ExtensionValueStorage(initializingSchema: ext) { destPtr in
+                            srcValue.withUnsafeStoragePointer { srcPtr in
+                                ext.enumSchema.invokeWitness(
+                                    .arrayCopyInitialize(source: srcPtr, destination: destPtr)
+                                )
+                            }
+                        }
                         setStoredValue(destValue)
                     }
                 case .group, .message:
                     let count = srcValue.elementCountOfRepeatedMessageField
                     guard count > 0 else { return }
                     let appended: Bool =
-                        withStoredValue(forFieldNumber: fieldNumber) { destValue in
+                        withMutableStoredValue(forFieldNumber: fieldNumber) { destValue in
                             guard Self.schemasAreCompatible(destValue.schema, ext) else {
                                 return false
                             }
-                            for i in 0..<count {
-                                var submessageStorage: Unmanaged<MessageStorage>? = nil
-                                withUnsafeMutablePointer(to: &submessageStorage) { submessageStoragePointer in
-                                    ext.messageSchema.invokeWitness(
-                                        .arrayAppendNew(
-                                            pointer: destValue.unsafeMutableRawPointer,
-                                            result: submessageStoragePointer
+                            destValue.withUnsafeMutableStoragePointer { destPtr in
+                                for i in 0..<count {
+                                    var submessageStorage: Unmanaged<MessageStorage>? = nil
+                                    withUnsafeMutablePointer(to: &submessageStorage) { submessageStoragePointer in
+                                        ext.messageSchema.invokeWitness(
+                                            .arrayAppendNew(
+                                                pointer: destPtr,
+                                                result: submessageStoragePointer
+                                            )
                                         )
-                                    )
+                                    }
+                                    let destStorage = submessageStorage!.takeUnretainedValue()
+                                    let srcStorage = srcValue.messageStorage(atRepeatedMessageFieldIndex: i)
+                                    pendingSubmessages.append((dest: destStorage, source: srcStorage))
                                 }
-                                let destStorage = submessageStorage!.takeUnretainedValue()
-                                let srcStorage = srcValue.messageStorage(atRepeatedMessageFieldIndex: i)
-                                pendingSubmessages.append((dest: destStorage, source: srcStorage))
                             }
                             return true
                         } ?? false
                     if !appended {
-                        let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-                        ext.messageSchema.invokeWitness(
-                            .arrayCopyInitialize(
-                                source: srcValue.unsafeRawPointer,
-                                destination: destValue.unsafeMutableRawPointer
-                            )
-                        )
+                        let destValue = ExtensionValueStorage(initializingSchema: ext) { destPtr in
+                            srcValue.withUnsafeStoragePointer { srcPtr in
+                                ext.messageSchema.invokeWitness(
+                                    .arrayCopyInitialize(source: srcPtr, destination: destPtr)
+                                )
+                            }
+                        }
                         setStoredValue(destValue)
                     }
                 case .fixed32, .uint32:
@@ -928,18 +930,20 @@ extension ExtensionStorage {
 
                 case .group, .message:
                     let merged: Bool =
-                        withStoredValue(forFieldNumber: fieldNumber) { destValue in
+                        withMutableStoredValue(forFieldNumber: fieldNumber) { destValue in
                             guard Self.schemasAreCompatible(destValue.schema, ext) else {
                                 return false
                             }
                             var destStorageRef: Unmanaged<MessageStorage>? = nil
-                            withUnsafeMutablePointer(to: &destStorageRef) { destStoragePointer in
-                                ext.messageSchema.invokeWitness(
-                                    .messageGetUniqueStorage(
-                                        pointer: destValue.unsafeMutableRawPointer,
-                                        result: destStoragePointer
+                            destValue.withUnsafeMutableStoragePointer { destPtr in
+                                withUnsafeMutablePointer(to: &destStorageRef) { destStoragePointer in
+                                    ext.messageSchema.invokeWitness(
+                                        .messageGetUniqueStorage(
+                                            pointer: destPtr,
+                                            result: destStoragePointer
+                                        )
                                     )
-                                )
+                                }
                             }
                             let destStorage = destStorageRef!.takeUnretainedValue()
                             let srcStorage = srcValue.messageStorageOfSingularMessageField
@@ -947,13 +951,13 @@ extension ExtensionStorage {
                             return true
                         } ?? false
                     if !merged {
-                        let destValue = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-                        ext.messageSchema.invokeWitness(
-                            .messageCopyInitialize(
-                                source: srcValue.unsafeRawPointer,
-                                destination: destValue.unsafeMutableRawPointer
-                            )
-                        )
+                        let destValue = ExtensionValueStorage(initializingSchema: ext) { destPtr in
+                            srcValue.withUnsafeStoragePointer { srcPtr in
+                                ext.messageSchema.invokeWitness(
+                                    .messageCopyInitialize(source: srcPtr, destination: destPtr)
+                                )
+                            }
+                        }
                         setStoredValue(destValue)
                     }
 
@@ -1004,11 +1008,11 @@ extension ExtensionStorage {
         let srcArray = srcValue.value(as: [T].self)
         guard !srcArray.isEmpty else { return }
         let appended: Bool =
-            withStoredValue(forFieldNumber: ext.field.fieldNumber) { existing in
+            withMutableStoredValue(forFieldNumber: ext.cachedFieldNumber) { existing in
                 guard Self.schemasAreCompatible(existing.schema, ext) else {
                     return false
                 }
-                existing.unsafeMutablePointerToValue(as: [T].self).pointee.append(contentsOf: srcArray)
+                existing.withUnsafeMutablePointerToValue(as: [T].self) { $0.pointee.append(contentsOf: srcArray) }
                 return true
             } ?? false
         if !appended {

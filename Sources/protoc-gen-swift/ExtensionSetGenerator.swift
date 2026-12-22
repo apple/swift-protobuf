@@ -270,7 +270,7 @@ class ExtensionSetGenerator {
                     \(v.visibility) var \(extensionNames.has, annotatedWith: fieldAnnotation): Bool { _protobuf_extensionStorage().hasValue(for: \(swiftFullExtensionName)) }
                     /// Clears the value of extension `\(swiftFullExtensionName)`.
                     /// Subsequent reads from it will return its default value.
-                    \(v.visibility) mutating func \(extensionNames.clear, annotatedWith: clearAnnotation)() { _protobuf_uniqueExtensionStorage().clearValue(of: \(swiftFullExtensionName)) }
+                    \(v.visibility) mutating func \(extensionNames.clear, annotatedWith: clearAnnotation)() { _protobuf_clearExtensionValue(of: \(swiftFullExtensionName)) }
                     """
                 }
             }

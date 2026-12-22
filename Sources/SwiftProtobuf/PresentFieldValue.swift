@@ -100,20 +100,20 @@ struct PresentFieldValue {
     ) rethrows -> Int {
         switch rawFieldType {
         case .bool:
-            return try pointer.assumingMemoryBound(to: [Bool].self).pointee.withUnsafeBytes(body)
+            return try pointer.bindMemory(to: [Bool].self, capacity: 1).pointee.withUnsafeBytes(body)
         case .int32, .sint32, .sfixed32:
-            return try pointer.assumingMemoryBound(to: [Int32].self).pointee.withUnsafeBytes(body)
+            return try pointer.bindMemory(to: [Int32].self, capacity: 1).pointee.withUnsafeBytes(body)
         case .uint32, .fixed32:
-            return try pointer.assumingMemoryBound(to: [UInt32].self).pointee.withUnsafeBytes(body)
+            return try pointer.bindMemory(to: [UInt32].self, capacity: 1).pointee.withUnsafeBytes(body)
         case .float:
-            return try pointer.assumingMemoryBound(to: [Float].self).pointee.withUnsafeBytes(body)
+            return try pointer.bindMemory(to: [Float].self, capacity: 1).pointee.withUnsafeBytes(body)
         case .int64, .sint64, .sfixed64:
-            return try pointer.assumingMemoryBound(to: [Int64].self).pointee.withUnsafeBytes(body)
+            return try pointer.bindMemory(to: [Int64].self, capacity: 1).pointee.withUnsafeBytes(body)
         case .uint64, .fixed64:
-            return try pointer.assumingMemoryBound(to: [UInt64].self).pointee.withUnsafeBytes(body)
+            return try pointer.bindMemory(to: [UInt64].self, capacity: 1).pointee.withUnsafeBytes(body)
         default:
             assert(rawFieldType == .double)
-            return try pointer.assumingMemoryBound(to: [Double].self).pointee.withUnsafeBytes(body)
+            return try pointer.bindMemory(to: [Double].self, capacity: 1).pointee.withUnsafeBytes(body)
         }
     }
 
@@ -167,32 +167,13 @@ extension MessageStorage {
 
 extension ExtensionValueStorage {
     /// Calls the given closure with a reference to the value of this extension field and returns its result.
-    ///
-    /// Trivial singular values (POD types and enum raw values) are stored inline in `storage` instead of in heap
-    /// storage, so for those the closure is given a pointer to a copy of the inline bits. All other values are
-    /// referenced in place.
     func withPresentValue<Result>(_ body: (PresentFieldValue) throws -> Result) rethrows -> Result {
         let ext = schema
         let field = ext.field
-        if field.fieldMode.cardinality == .scalar {
-            switch field.rawFieldType {
-            case .bytes, .group, .message, .string:
-                break
-            default:
-                var inlineValue = storage
-                return try withUnsafeBytes(of: &inlineValue) { inlineBytes in
-                    try body(
-                        PresentFieldValue(
-                            field: field,
-                            pointer: inlineBytes.baseAddress!,
-                            subschemaSource: .extensionField(ext)
-                        )
-                    )
-                }
-            }
+        return try withUnsafeStoragePointer { pointer in
+            try body(
+                PresentFieldValue(field: field, pointer: pointer, subschemaSource: .extensionField(ext))
+            )
         }
-        return try body(
-            PresentFieldValue(field: field, pointer: unsafeRawPointer, subschemaSource: .extensionField(ext))
-        )
     }
 }

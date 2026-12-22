@@ -8,14 +8,15 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Tests that extension values are kept sorted by field number and that extension storage is only
-/// allocated once an extension is set or decoded.
+/// Tests that extension values are kept sorted by field number and that extension storage is only allocated once an
+/// extension is set or decoded.
 ///
 // -----------------------------------------------------------------------------
 
 import Foundation
-@_spi(ForGeneratedCodeOnly) import SwiftProtobuf
 import Testing
+
+@testable @_spi(ForGeneratedCodeOnly) import SwiftProtobuf
 
 private typealias MessageType = SwiftProtoTesting_TestAllExtensions
 
@@ -24,8 +25,8 @@ private func storedFieldNumbers(_ message: MessageType) -> [UInt32] {
     message._protobuf_extensionStorage().fieldNumbers
 }
 
-/// Returns a value indicating whether the given message still uses the shared empty extension
-/// storage (i.e., it has never allocated its own).
+/// Returns a value indicating whether the given message still uses the shared empty extension storage (i.e., it has
+/// never allocated its own).
 private func usesSharedEmptyExtensionStorage(_ message: MessageType) -> Bool {
     message._protobuf_extensionStorage() === MessageType()._protobuf_extensionStorage()
 }
@@ -338,5 +339,245 @@ private func usesSharedEmptyExtensionStorage(_ message: MessageType) -> Bool {
         #expect(storedFieldNumbers(dest) == [1, 7, 14, 31])
         #expect(dest.SwiftProtoTesting_repeatedInt32Extension == [1, 2])
         #expect(dest.SwiftProtoTesting_optionalInt32Extension == 5)
+    }
+
+    @Test func clearingUnsetExtensionDoesNotAllocateStorageOrCopy() {
+        var fresh = MessageType()
+        let initialStorage = fresh._protobuf_messageStorage(accessToken: MessageStorageToken())
+        #expect(usesSharedEmptyExtensionStorage(fresh))
+
+        // Clearing an unset extension leaves both default MessageStorage and shared empty
+        // ExtensionStorage untouched.
+        fresh.clearSwiftProtoTesting_optionalInt32Extension()
+        fresh.clearSwiftProtoTesting_optionalStringExtension()
+        fresh.clearSwiftProtoTesting_optionalNestedMessageExtension()
+        #expect(
+            ObjectIdentifier(fresh._protobuf_messageStorage(accessToken: MessageStorageToken()))
+                == ObjectIdentifier(initialStorage)
+        )
+        #expect(usesSharedEmptyExtensionStorage(fresh))
+
+        // Clearing an unset extension on a shared message with another extension set avoids CoW.
+        var populated = MessageType()
+        populated.SwiftProtoTesting_optionalInt32Extension = 42
+        let populatedStorage = populated._protobuf_messageStorage(accessToken: MessageStorageToken())
+        var sharedCopy = populated
+        sharedCopy.clearSwiftProtoTesting_optionalStringExtension()
+        #expect(
+            ObjectIdentifier(sharedCopy._protobuf_messageStorage(accessToken: MessageStorageToken()))
+                == ObjectIdentifier(populatedStorage)
+        )
+        #expect(sharedCopy.SwiftProtoTesting_optionalInt32Extension == 42)
+
+        // Clearing an actually-set extension triggers CoW and removes only from the copy.
+        sharedCopy.clearSwiftProtoTesting_optionalInt32Extension()
+        #expect(
+            ObjectIdentifier(sharedCopy._protobuf_messageStorage(accessToken: MessageStorageToken()))
+                != ObjectIdentifier(populatedStorage)
+        )
+        #expect(!sharedCopy.hasSwiftProtoTesting_optionalInt32Extension)
+        #expect(populated.SwiftProtoTesting_optionalInt32Extension == 42)
+    }
+
+    @Test func autoclosureDefaultIsNotEvaluatedWhenExtensionIsSet() {
+        var message = MessageType()
+        message.SwiftProtoTesting_optionalStringExtension = "present"
+        message.SwiftProtoTesting_optionalInt32Extension = 7
+        message.SwiftProtoTesting_optionalNestedEnumExtension = .bar
+        message.SwiftProtoTesting_optionalNestedMessageExtension = .with { $0.bb = 99 }
+
+        let storage = message._protobuf_extensionStorage()
+        var evalCount = 0
+
+        let str = storage.value(
+            of: SwiftProtoTesting_Extensions_optional_string_extension,
+            default: {
+                evalCount += 1
+                return "fallback"
+            }()
+        )
+        let intVal = storage.value(
+            of: SwiftProtoTesting_Extensions_optional_int32_extension,
+            default: {
+                evalCount += 1
+                return Int32(-1)
+            }()
+        )
+        let enumVal: SwiftProtoTesting_TestAllTypes.NestedEnum = storage.value(
+            of: SwiftProtoTesting_Extensions_optional_nested_enum_extension,
+            default: {
+                evalCount += 1
+                return .foo
+            }()
+        )
+        let msgVal: SwiftProtoTesting_TestAllTypes.NestedMessage = storage.value(
+            of: SwiftProtoTesting_Extensions_optional_nested_message_extension,
+            default: {
+                evalCount += 1
+                return SwiftProtoTesting_TestAllTypes.NestedMessage()
+            }()
+        )
+        #expect(str == "present")
+        #expect(intVal == 7)
+        #expect(enumVal == .bar)
+        #expect(msgVal.bb == 99)
+        #expect(evalCount == 0)
+
+        // Unset extension evaluates the default closure exactly once.
+        let unsetVal = storage.value(
+            of: SwiftProtoTesting_Extensions_optional_bytes_extension,
+            default: {
+                evalCount += 1
+                return Data([0xAA])
+            }()
+        )
+        #expect(unsetVal == Data([0xAA]))
+        #expect(evalCount == 1)
+    }
+
+    @Test func inlineStorageHandlesHeapAllocatedStringsDataMessagesAndArrays() throws {
+        let longString = String(repeating: "SwiftProtobufInlineStorage!", count: 10)
+        let longData = Data(repeating: 0x5A, count: 128)
+
+        var message = MessageType()
+        message.SwiftProtoTesting_optionalStringExtension = longString
+        message.SwiftProtoTesting_optionalBytesExtension = longData
+        message.SwiftProtoTesting_optionalNestedMessageExtension.bb = 123
+        message.SwiftProtoTesting_repeatedInt32Extension.append(contentsOf: [10, 20, 30])
+        message.SwiftProtoTesting_repeatedStringExtension.append(longString)
+        message.SwiftProtoTesting_repeatedBytesExtension.append(longData)
+        message.SwiftProtoTesting_repeatedNestedMessageExtension.append(.with { $0.bb = 456 })
+        message.SwiftProtoTesting_repeatedNestedEnumExtension.append(.baz)
+
+        // Mutate in place via `_modify` after inline storage.
+        message.SwiftProtoTesting_optionalStringExtension.append("!")
+        message.SwiftProtoTesting_optionalBytesExtension.append(0xFF)
+        message.SwiftProtoTesting_optionalNestedMessageExtension.bb = 124
+
+        let bytes: [UInt8] = try message.serializedBytes()
+        let decoded = try MessageType(serializedBytes: bytes, extensions: SwiftProtoTesting_Unittest_Extensions)
+        #expect(decoded == message)
+        #expect(decoded.SwiftProtoTesting_optionalStringExtension == longString + "!")
+        #expect(decoded.SwiftProtoTesting_optionalBytesExtension == longData + Data([0xFF]))
+        #expect(decoded.SwiftProtoTesting_optionalNestedMessageExtension.bb == 124)
+        #expect(decoded.SwiftProtoTesting_repeatedInt32Extension == [10, 20, 30])
+        #expect(decoded.SwiftProtoTesting_repeatedStringExtension == [longString])
+        #expect(decoded.SwiftProtoTesting_repeatedBytesExtension == [longData])
+        #expect(decoded.SwiftProtoTesting_repeatedNestedMessageExtension.map(\.bb) == [456])
+        #expect(decoded.SwiftProtoTesting_repeatedNestedEnumExtension == [.baz])
+    }
+
+    @Test func allSubmessagesAreInitializedChecksRequiredExtensions() {
+        var message = MessageType()
+        // Non-required submessage extension keeps the message initialized.
+        message.SwiftProtoTesting_optionalNestedMessageExtension = .with { $0.bb = 1 }
+        #expect(message.isInitialized)
+
+        // Uninitialized singular required submessage extension fails `isInitialized`.
+        message.SwiftProtoTesting_TestRequired_single = SwiftProtoTesting_TestRequired()
+        #expect(!message.isInitialized)
+
+        message.SwiftProtoTesting_TestRequired_single = .with {
+            $0.a = 1
+            $0.b = 2
+            $0.c = 3
+        }
+        #expect(message.isInitialized)
+
+        // Uninitialized element in repeated required submessage extension fails `isInitialized`.
+        message.SwiftProtoTesting_TestRequired_multi = [
+            .with {
+                $0.a = 1
+                $0.b = 2
+                $0.c = 3
+            },
+            SwiftProtoTesting_TestRequired(),
+        ]
+        #expect(!message.isInitialized)
+
+        message.SwiftProtoTesting_TestRequired_multi[1] = .with {
+            $0.a = 4
+            $0.b = 5
+            $0.c = 6
+        }
+        #expect(message.isInitialized)
+    }
+
+    @Test func heapFallbackHandlesOversizedNonPODAndPODValues() {
+        final class DeinitTracker {
+            let onDeinit: () -> Void
+            init(onDeinit: @escaping () -> Void) { self.onDeinit = onDeinit }
+            deinit { onDeinit() }
+        }
+
+        struct OversizedNonPOD {
+            var a: String
+            var b: String
+            var tracker: DeinitTracker
+        }
+
+        struct OversizedPOD: BitwiseCopyable, Equatable {
+            var a: UInt64
+            var b: UInt64
+            var c: UInt64
+            var d: UInt64
+        }
+
+        // Pointer storage must always fit within `InlineStorage` on both 32-bit and 64-bit targets.
+        #expect(MemoryLayout<UnsafeMutableRawPointer>.size <= MemoryLayout<ExtensionValueStorage.InlineStorage>.size)
+        #expect(
+            MemoryLayout<UnsafeMutableRawPointer>.alignment
+                <= MemoryLayout<ExtensionValueStorage.InlineStorage>.alignment
+        )
+
+        // Standard protobuf extension value types fit inline; oversized types take the heap fallback.
+        #expect(ExtensionValueStorage.isStoredInline(Int64.self))
+        #expect(ExtensionValueStorage.isStoredInline(String.self))
+        #expect(ExtensionValueStorage.isStoredInline(Data.self))
+        #expect(ExtensionValueStorage.isStoredInline([Int32].self))
+        #expect(ExtensionValueStorage.isStoredInline(SwiftProtoTesting_TestAllTypes.self))
+        #expect(!ExtensionValueStorage.isStoredInline(OversizedNonPOD.self))
+        #expect(!ExtensionValueStorage.isStoredInline(OversizedPOD.self))
+
+        let schema = SwiftProtoTesting_Extensions_optional_int32_extension
+
+        // Exercise POD oversized value through init, read, and clean deallocation.
+        let podInput = OversizedPOD(a: 1, b: 2, c: 3, d: 4)
+        var podBox = ExtensionValueStorage(schema: schema, value: podInput)
+        #expect(podBox.value(as: OversizedPOD.self) == podInput)
+        let podTaken = podBox.takeAndDeallocateForTesting(as: OversizedPOD.self)
+        #expect(podTaken == podInput)
+
+        // Exercise non-POD oversized value through init, read, in-place mutation, take/put, and ARC cleanup.
+        var tracker1Freed = false
+        var tracker2Freed = false
+        do {
+            var box = ExtensionValueStorage(
+                schema: schema,
+                value: OversizedNonPOD(
+                    a: String(repeating: "alpha", count: 8),
+                    b: String(repeating: "beta", count: 8),
+                    tracker: DeinitTracker { tracker1Freed = true }
+                )
+            )
+            #expect(box.value(as: OversizedNonPOD.self).a == String(repeating: "alpha", count: 8))
+            box.withUnsafeMutablePointerToValue(as: OversizedNonPOD.self) { ptr in
+                ptr.pointee.a.append("!")
+            }
+            #expect(box.value(as: OversizedNonPOD.self).a == String(repeating: "alpha", count: 8) + "!")
+
+            var moved = box.takeValue(as: OversizedNonPOD.self)
+            #expect(!tracker1Freed)
+            moved.b.append("?")
+            moved.tracker = DeinitTracker { tracker2Freed = true }
+            #expect(tracker1Freed)
+            box.putValue(moved)
+
+            let final = box.takeAndDeallocateForTesting(as: OversizedNonPOD.self)
+            #expect(final.a == String(repeating: "alpha", count: 8) + "!")
+            #expect(final.b == String(repeating: "beta", count: 8) + "?")
+            #expect(!tracker2Freed)
+        }
+        #expect(tracker2Freed)
     }
 }
