@@ -261,6 +261,26 @@ func expectThrowsError<T>(
         ErrorCase(input: "\"a\u{00}b\"", expectedError: "1:3: Unescaped control character in JSON string", mode: .json),
         ErrorCase(input: "\"a\tb\"", expectedError: "1:3: Unescaped control character in JSON string", mode: .json),
         ErrorCase(input: "\"a\u{1f}b\"", expectedError: "1:3: Unescaped control character in JSON string", mode: .json),
+        ErrorCase(input: "\"a\u{00}b\"", expectedError: "1:3: Unexpected NUL character in string"),
+        ErrorCase(input: "'a\u{00}b'", expectedError: "1:3: Unexpected NUL character in string"),
+        ErrorCase(input: "\"\u{00}\"", expectedError: "1:2: Unexpected NUL character in string"),
+        ErrorCase(input: "'\u{00}'", expectedError: "1:2: Unexpected NUL character in string"),
+        ErrorCase(
+            input: "# comment\u{00}more\nfoo",
+            expectedError: "1:10: Invalid control characters encountered in text"
+        ),
+        ErrorCase(
+            input: "# comment\u{00}",
+            expectedError: "1:10: Invalid control characters encountered in text"
+        ),
+        ErrorCase(
+            input: "#\u{00}",
+            expectedError: "1:2: Invalid control characters encountered in text"
+        ),
+        ErrorCase(
+            input: "foo # bar\u{00}baz",
+            expectedError: "1:10: Invalid control characters encountered in text"
+        ),
         ErrorCase(input: "\u{8} foo", expectedError: "1:1: Invalid control characters encountered in text"),
         ErrorCase(input: "\u{C0}foo", expectedError: "1:1: Non-UTF-8 code unit 195"),
     ])
@@ -386,6 +406,12 @@ func expectThrowsError<T>(
     @Test(arguments: [
         StringTestCase(input: "\"hello\"", expected: "hello"),
         StringTestCase(input: "\"\\n\"", expected: "\n"),
+        StringTestCase(input: "\"\\0\"", expected: "\u{00}"),
+        StringTestCase(input: "\"\\000\"", expected: "\u{00}"),
+        StringTestCase(input: "'\\0'", expected: "\u{00}"),
+        StringTestCase(input: "'\\000'", expected: "\u{00}"),
+        StringTestCase(input: "\"a\\0b\"", expected: "a\u{00}b"),
+        StringTestCase(input: "\"a\\000b\"", expected: "a\u{00}b"),
         StringTestCase(input: "\"\\x41\"", expected: "A"),
         StringTestCase(input: "\"\\u0041\"", expected: "A"),
         StringTestCase(input: "'\\101'", expected: "A"),
