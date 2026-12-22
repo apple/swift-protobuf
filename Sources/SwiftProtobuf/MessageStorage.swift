@@ -1795,13 +1795,7 @@ extension MessageStorage {
                 }
                 switch field.fieldMode.cardinality {
                 case .map:
-                    guard
-                        case .message(let mapEntrySchema) = schema.submessageOrEnumResolver(
-                            SubmessageOrEnumToken(index: field.submessageIndex)
-                        )
-                    else {
-                        continue
-                    }
+                    let mapEntrySchema = messageSchema(for: field)
                     guard !mapEntrySchema.hasNoTransitiveRequiredFields else {
                         continue
                     }

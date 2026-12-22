@@ -294,6 +294,10 @@ public final class MessageSchema: @unchecked Sendable {
         }
     }
 
+    /// Optional per-schema lock-free cache of resolved submessage/enum schemas, enabled for
+    /// weak-import schemas so repeated field lookups avoid `DynamicSymbolCache.shared.lock`.
+    private let subschemaCache: ResolvedSubschemaCache?
+
     /// A key that can be used to uniquely identify a message schema in a hashed collection.
     var key: Key {
         Key(value: schema.baseAddress!)
@@ -354,6 +358,7 @@ public final class MessageSchema: @unchecked Sendable {
             reflection: .compressed(reflection.rawBufferPointer),
             invokeWitness: Self.resolveLazyWitness(named: witnessSymbol),
             submessageOrEnumResolver: submessageOrEnumResolver,
+            cacheSubschemas: true,
             dynamicLookupThunk: dynamicLookupThunk
         )
     }
@@ -394,6 +399,7 @@ public final class MessageSchema: @unchecked Sendable {
             reflection: .unloaded(reflectionSymbol),
             invokeWitness: Self.resolveLazyWitness(named: witnessSymbol),
             submessageOrEnumResolver: submessageOrEnumResolver,
+            cacheSubschemas: true,
             dynamicLookupThunk: dynamicLookupThunk
         )
     }
@@ -519,6 +525,7 @@ public final class MessageSchema: @unchecked Sendable {
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
         submessageOrEnumResolver: @escaping SubmessageOrEnumResolver,
+        cacheSubschemas: Bool = false,
         dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         precondition(
@@ -530,16 +537,19 @@ public final class MessageSchema: @unchecked Sendable {
             reflection: reflection,
             invokeWitness: invokeWitness,
             submessageOrEnumResolver: submessageOrEnumResolver,
+            cacheSubschemas: cacheSubschemas,
             dynamicLookupThunk: dynamicLookupThunk
         )
     }
 
     /// Creates a new message schema and submessage operations from a raw schema buffer.
+    @inline(never)
     private init(
         schemaBuffer: UnsafeRawBufferPointer,
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
         submessageOrEnumResolver: @escaping SubmessageOrEnumResolver,
+        cacheSubschemas: Bool = false,
         dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         assert(
@@ -600,6 +610,21 @@ public final class MessageSchema: @unchecked Sendable {
         self.invokeWitness = invokeWitness ?? { _ in }
         #endif
         self.submessageOrEnumResolver = submessageOrEnumResolver
+        if cacheSubschemas {
+            var maxSubmessageIndex = 0
+            let totalFields = Self.fieldCount(from: schemaBuffer)
+            for i in 0..<totalFields {
+                let fieldOffset = messageSchemaHeaderSize + i * fieldSchemaSize
+                let field = Field(start: schemaBuffer.baseAddress! + fieldOffset, count: fieldSchemaSize)
+                let idx = field.submessageIndex
+                if idx > maxSubmessageIndex {
+                    maxSubmessageIndex = idx
+                }
+            }
+            self.subschemaCache = maxSubmessageIndex > 0 ? ResolvedSubschemaCache(count: maxSubmessageIndex) : nil
+        } else {
+            self.subschemaCache = nil
+        }
 
         // Referencing the thunk forces it to be retained by the compiler if the schema
         // itself is retained; see the comments in `WeakLinkageSupport.swift` for more details.
@@ -1065,7 +1090,17 @@ extension MessageSchema {
     /// - Precondition: The field must be a message, group, or map field.
     @usableFromInline
     package func messageSchema(for field: Field) -> MessageSchema {
-        switch submessageOrEnumResolver(SubmessageOrEnumToken(index: field.submessageIndex)) {
+        let index = field.submessageIndex
+        if let subschemaCache {
+            return subschemaCache.messageSchema(at: index) {
+                resolveMessageSchema(forSubmessageIndex: index)
+            }
+        }
+        return resolveMessageSchema(forSubmessageIndex: index)
+    }
+
+    private func resolveMessageSchema(forSubmessageIndex index: Int) -> MessageSchema {
+        switch submessageOrEnumResolver(SubmessageOrEnumToken(index: index)) {
         case nil:
             #if arch(wasm32) || hasFeature(Embedded)
             preconditionFailure(
@@ -1091,7 +1126,17 @@ extension MessageSchema {
     /// - Precondition: The field must be an enum field.
     @usableFromInline
     func enumSchema(for field: Field) -> EnumSchema {
-        switch submessageOrEnumResolver(SubmessageOrEnumToken(index: field.submessageIndex)) {
+        let index = field.submessageIndex
+        if let subschemaCache {
+            return subschemaCache.enumSchema(at: index) {
+                resolveEnumSchema(forSubmessageIndex: index)
+            }
+        }
+        return resolveEnumSchema(forSubmessageIndex: index)
+    }
+
+    private func resolveEnumSchema(forSubmessageIndex index: Int) -> EnumSchema {
+        switch submessageOrEnumResolver(SubmessageOrEnumToken(index: index)) {
         case nil:
             #if arch(wasm32) || hasFeature(Embedded)
             preconditionFailure(

@@ -13,8 +13,9 @@
 // -----------------------------------------------------------------------------
 
 import Foundation
-@_spi(ForGeneratedCodeOnly) import SwiftProtobuf
 import XCTest
+
+@testable @_spi(ForGeneratedCodeOnly) import SwiftProtobuf
 
 final class Test_WeakLinkageSupport: XCTestCase {
 
@@ -182,5 +183,143 @@ final class Test_WeakLinkageSupport: XCTestCase {
         }
 
         XCTAssertEqual(DynamicSymbolCache.shared.countForTesting, 2)
+    }
+
+    func testPerMessageSchemaSubschemaCaching() {
+        // Build a synthetic schema matching a message with two fields:
+        //   field 1: singular message (submessageIndex = 1)
+        //   field 2: singular enum (submessageIndex = 2)
+        //   field 3: singular message (submessageIndex = 3, resolves to nil -> ImplicitWeakMessage)
+        // swift-format-ignore: LineLength
+        let schemaString: StaticString =
+            "\0\u{8}\0\0\u{3}\0\0\0\0\0\u{3}\0\0\u{4}\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\u{30}\0\0\u{1}\0\u{b}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{2}\0\u{e}\u{3}\0\0\0\0\u{1}\0\u{30}\u{2}\0\u{3}\0\u{b}\u{4}\0Test"
+        let reflectionString: StaticString = "\u{10}\0\0\0\0_Si=ArYy^\u{15}d\0\0\0"
+
+        let lock = NSLock()
+        nonisolated(unsafe) var resolveCounts: [Int: Int] = [:]
+        let schema = MessageSchema(
+            schema: schemaString,
+            reflection: reflectionString,
+            witnessSymbol: "",
+            submessageOrEnumResolver: { token in
+                lock.lock()
+                resolveCounts[token.index, default: 0] += 1
+                lock.unlock()
+                switch token.index {
+                case 1: return .message(Google_Protobuf_Empty.messageSchema)
+                case 2: return .enum(Google_Protobuf_Syntax.enumSchema)
+                case 3: return nil
+                default: return nil
+                }
+            }
+        )
+
+        // First resolution populates the per-schema cache; subsequent calls bypass the resolver.
+        XCTAssertTrue(schema.submessageSchema(for: 1) === Google_Protobuf_Empty.messageSchema)
+        XCTAssertTrue(schema.submessageSchema(for: 1) === Google_Protobuf_Empty.messageSchema)
+        XCTAssertTrue(schema.enumSchema(for: 2) === Google_Protobuf_Syntax.enumSchema)
+        XCTAssertTrue(schema.enumSchema(for: 2) === Google_Protobuf_Syntax.enumSchema)
+
+        // Missing weak schemas cache the ImplicitWeakMessage fallback too.
+        let fallback1 = schema.submessageSchema(for: 3)
+        let fallback2 = schema.submessageSchema(for: 3)
+        XCTAssertTrue(fallback1 === fallback2)
+
+        lock.lock()
+        XCTAssertEqual(resolveCounts[1], 1)
+        XCTAssertEqual(resolveCounts[2], 1)
+        XCTAssertEqual(resolveCounts[3], 1)
+        lock.unlock()
+
+        // Concurrent lookups remain consistent and do not re-invoke the resolver.
+        DispatchQueue.concurrentPerform(iterations: 200) { i in
+            switch i % 3 {
+            case 0:
+                XCTAssertTrue(schema.submessageSchema(for: 1) === Google_Protobuf_Empty.messageSchema)
+            case 1:
+                XCTAssertTrue(schema.enumSchema(for: 2) === Google_Protobuf_Syntax.enumSchema)
+            default:
+                XCTAssertTrue(schema.submessageSchema(for: 3) === fallback1)
+            }
+        }
+        lock.lock()
+        XCTAssertEqual(resolveCounts[1], 1)
+        XCTAssertEqual(resolveCounts[2], 1)
+        XCTAssertEqual(resolveCounts[3], 1)
+        lock.unlock()
+    }
+
+    func testLazyMapEntryCapturesResolvedSchema() {
+        let messageThunk: MessageSchema.DynamicLookupThunk = { out in
+            out.assumingMemoryBound(to: (MessageSchema?).self).pointee = Google_Protobuf_Empty.messageSchema
+        }
+        let lock = NSLock()
+        nonisolated(unsafe) var providerCallCount = 0
+        DynamicSymbolCache.shared.resetForTesting { symbolName in
+            lock.lock()
+            providerCallCount += 1
+            lock.unlock()
+            if symbolName == "test_lazy_map_value_schema" {
+                return unsafeBitCast(messageThunk, to: UnsafeMutableRawPointer.self)
+            }
+            return nil
+        }
+
+        // Minimal map entry schema with field 1 = int32 key, field 2 = message value (submessageIndex = 1).
+        // swift-format-ignore: LineLength
+        let mapSchemaString: StaticString =
+            "\0\u{8}\0\u{40}\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0\u{30}\u{1}\0\u{1}\0\u{b}\u{3}\0Map"
+
+        let mapSchema = MessageSchema.forLazyMapEntry(
+            schema: mapSchemaString,
+            keyKind: .int32,
+            mapWitnessNamed: "test_lazy_map_missing_witness",
+            messageSchemaNamed: "test_lazy_map_value_schema"
+        )
+        XCTAssertNotNil(mapSchema)
+        lock.lock()
+        XCTAssertEqual(providerCallCount, 2)
+        lock.unlock()
+
+        // Reset the global cache after creating the map entry schema; lookups must still return the
+        // captured value schema without hitting DynamicSymbolCache again.
+        DynamicSymbolCache.shared.resetForTesting { _ in
+            XCTFail("forLazyMapEntry should not re-query DynamicSymbolCache on lookup")
+            return nil
+        }
+        XCTAssertTrue(mapSchema?.submessageSchema(for: 2) === Google_Protobuf_Empty.messageSchema)
+        XCTAssertTrue(mapSchema?.submessageSchema(for: 2) === Google_Protobuf_Empty.messageSchema)
+    }
+
+    func testExtensionSchemaSubschemaCaching() {
+        let extSchemaString: StaticString = "\0\u{64}\0\0\0\u{40}\0\0\0\0\0\0\0\u{b}\u{3}\0ext"
+        let lock = NSLock()
+        nonisolated(unsafe) var resolveCount = 0
+        let ext = ExtensionSchema(
+            schema: extSchemaString,
+            extendedMessageResolver: { Google_Protobuf_Empty.messageSchema },
+            submessageOrEnumResolver: {
+                lock.lock()
+                resolveCount += 1
+                lock.unlock()
+                return .message(Google_Protobuf_Empty.messageSchema)
+            }
+        )
+
+        // Repeated and concurrent accesses invoke the resolver once.
+        let resolved1 = ext.messageSchema
+        let resolved2 = ext.messageSchema
+        XCTAssertTrue(resolved1 === Google_Protobuf_Empty.messageSchema)
+        XCTAssertTrue(resolved2 === Google_Protobuf_Empty.messageSchema)
+        lock.lock()
+        XCTAssertEqual(resolveCount, 1)
+        lock.unlock()
+
+        DispatchQueue.concurrentPerform(iterations: 100) { _ in
+            XCTAssertTrue(ext.messageSchema === Google_Protobuf_Empty.messageSchema)
+        }
+        lock.lock()
+        XCTAssertEqual(resolveCount, 1)
+        lock.unlock()
     }
 }

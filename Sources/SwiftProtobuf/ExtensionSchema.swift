@@ -63,6 +63,10 @@ public class ExtensionSchema: @unchecked Sendable {
     /// The function that is invoked to retrieve the schema for a submessage or enum field.
     let submessageOrEnumResolver: SubmessageOrEnumResolver
 
+    /// Lock-free cache for the resolved submessage or enum schema (allocated only for message,
+    /// group, and enum extensions).
+    private let subschemaCache: ResolvedSubschemaCache?
+
     /// Creates a new extension schema for an extension field that is not a message or enum field.
     @_spi(ForGeneratedCodeOnly)
     public convenience init(schema: StaticString, extendedMessageResolver: @escaping ExtendedMessageResolver) {
@@ -89,6 +93,13 @@ public class ExtensionSchema: @unchecked Sendable {
         self.schema = UnsafeRawBufferPointer(start: schema.utf8Start, count: schema.utf8CodeUnitCount)
         self.extendedMessageResolver = extendedMessageResolver
         self.submessageOrEnumResolver = submessageOrEnumResolver
+        let rawFieldType = MessageSchema.Field(slice: self.schema[1..<(1 + fieldSchemaSize)]).rawFieldType
+        switch rawFieldType {
+        case .message, .group, .enum:
+            self.subschemaCache = ResolvedSubschemaCache(count: 1)
+        default:
+            self.subschemaCache = nil
+        }
     }
 }
 
@@ -136,6 +147,13 @@ extension ExtensionSchema {
     /// - Precondition: The extension field must be a message or group field.
     @usableFromInline
     var messageSchema: MessageSchema {
+        if let subschemaCache {
+            return subschemaCache.messageSchema(at: 1) { resolveMessageSchema() }
+        }
+        return resolveMessageSchema()
+    }
+
+    private func resolveMessageSchema() -> MessageSchema {
         switch submessageOrEnumResolver() {
         case nil:
             #if arch(wasm32) || hasFeature(Embedded)
@@ -157,6 +175,13 @@ extension ExtensionSchema {
     /// - Precondition: The extension field must be an enum field.
     @usableFromInline
     var enumSchema: EnumSchema {
+        if let subschemaCache {
+            return subschemaCache.enumSchema(at: 1) { resolveEnumSchema() }
+        }
+        return resolveEnumSchema()
+    }
+
+    private func resolveEnumSchema() -> EnumSchema {
         switch submessageOrEnumResolver() {
         case nil:
             #if arch(wasm32) || hasFeature(Embedded)
