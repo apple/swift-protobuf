@@ -229,4 +229,34 @@ private struct TestMutationError: Error {}
         msg.SwiftProtoTesting_optionalStringExtension.append("bar")
         #expect(msg.SwiftProtoTesting_optionalStringExtension == "foobar")
     }
+
+    @Test func oneofSameCaseOverwriteAndTrivialSwitchingMaintainEquality() {
+        var a = SwiftProtoTesting_TestAllTypes()
+        a.oneofUint32 = 10
+        a.oneofUint32 = 20
+        #expect(a.oneofUint32 == 20)
+
+        // Switching from a trivial oneof case to a non-trivial one must still zero the old trivial
+        // slot so bitwise equality and hashing match a message that only set the non-trivial case.
+        a.oneofString = "switched"
+        var b = SwiftProtoTesting_TestAllTypes()
+        b.oneofString = "switched"
+        #expect(a == b)
+        #expect(a.hashValue == b.hashValue)
+
+        // Overwriting the same string case updates cleanly without losing equality.
+        a.oneofString = "updated"
+        b.oneofString = "updated"
+        #expect(a == b)
+        #expect(a.hashValue == b.hashValue)
+
+        // Clearing an already-unset field or nil oneof on a shared message does not trigger a copy.
+        var empty = SwiftProtoTesting_TestAllTypes()
+        let beforeClear = empty._protobuf_messageStorage(accessToken: MessageStorageToken())
+        empty.clearOptionalInt32()
+        empty.clearOptionalString()
+        empty.oneofField = nil
+        let afterClear = empty._protobuf_messageStorage(accessToken: MessageStorageToken())
+        #expect(ObjectIdentifier(beforeClear) == ObjectIdentifier(afterClear))
+    }
 }

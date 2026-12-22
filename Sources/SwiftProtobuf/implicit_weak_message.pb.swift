@@ -74,11 +74,7 @@ nonisolated struct SwiftProtobuf_ImplicitWeakMessage: @unchecked Swift.Sendable 
   init(defaultStorageFor schema: MessageSchema) { self._storage = schema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

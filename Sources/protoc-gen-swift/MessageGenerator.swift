@@ -224,11 +224,7 @@ class MessageGenerator {
                   \(implicitWeakInit)
 
                   private var _storage: \(v.pb)MessageStorage
-                  private mutating func _uniqueStorage() -> \(v.pb)MessageStorage {
-                    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-                    return _storage
-                  }
-                  \(v.visibility) mutating func _protobuf_ensureUniqueStorage(accessToken: \(v.pb)MessageStorageToken) { _ = _uniqueStorage() }
+                  \(v.visibility) mutating func _protobuf_ensureUniqueStorage(accessToken: \(v.pb)MessageStorageToken) { \(v.pb)MessageStorage.ensureUnique(&_storage) }
                 }
                 """
             }

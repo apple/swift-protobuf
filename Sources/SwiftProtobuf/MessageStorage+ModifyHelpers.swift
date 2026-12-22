@@ -128,7 +128,7 @@ extension MessageStorage {
         let oldFieldNumber = storage.updatePopulatedOneofMember(oneofPresence)
         let needsInit = oldFieldNumber != oneofPresence.fieldNumber
         if needsInit && oldFieldNumber != 0 {
-            storage.deinitializeOneofMember(storage.schema[fieldNumber: oldFieldNumber]!)
+            storage.clearPreviousOneofMember(fieldNumber: oldFieldNumber)
         }
         return (storage.rawPointer(at: offset), needsInit)
     }
@@ -150,7 +150,7 @@ extension MessageStorage {
         let oldFieldNumber = storage.updatePopulatedOneofMember(oneofPresence)
         if oldFieldNumber != oneofPresence.fieldNumber {
             if oldFieldNumber != 0 {
-                storage.deinitializeOneofMember(storage.schema[fieldNumber: oldFieldNumber]!)
+                storage.clearPreviousOneofMember(fieldNumber: oldFieldNumber)
             }
             storage.messageSchema(for: field).invokeWitness(.messageInitializeDefault(pointer: pointer))
         }

@@ -296,7 +296,10 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             \(comments)
             \(v.visibility) var \(swiftName, annotatedWith: fieldAnnotation): \(swiftType) {
               get { _storage.\(getCall) }
-              set { _uniqueStorage().\(setCall) }
+              set {
+                \(v.pb)MessageStorage.ensureUnique(&_storage)
+                _storage.\(setCall)
+              }
               \(modifyAccessor)
             }
             """
@@ -333,7 +336,11 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             /// Returns true if `\(swiftName)` has been explicitly set.
             \(v.visibility) var \(swiftHasName, annotatedWith: fieldAnnotation): Swift.Bool { _storage.isPresent(\(hasBitArgument)) }
             /// Clears the value of `\(swiftName)`. Subsequent reads from it will return its default value.
-            \(v.visibility) mutating func \(swiftClearName, annotatedWith: clearAnnotation)() { _uniqueStorage().\(clearCall) }
+            \(v.visibility) mutating func \(swiftClearName, annotatedWith: clearAnnotation)() {
+              guard _storage.isPresent(\(hasBitArgument)) else { return }
+              \(v.pb)MessageStorage.ensureUnique(&_storage)
+              _storage.\(clearCall)
+            }
             """
         }
     }

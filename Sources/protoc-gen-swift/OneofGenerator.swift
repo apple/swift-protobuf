@@ -237,7 +237,11 @@ class OneofGenerator {
               }
               set {
                 switch newValue {
-                case nil: _uniqueStorage().clearPopulatedOneofMember(at: \(Int(oneofOffset)))
+                case nil:
+                  if _storage.populatedOneofMember(at: \(Int(oneofOffset))) != 0 {
+                    \(v.pb)MessageStorage.ensureUnique(&_storage)
+                    _storage.clearPopulatedOneofMember(at: \(Int(oneofOffset)))
+                  }
                 \(setCases)
                 }
               }
@@ -343,7 +347,10 @@ class OneofGenerator {
             \(field.comments)
             \(v.visibility) var \(field.swiftName, annotatedWith: fieldAnnotation): \(field.swiftType) {
               get { return _storage.\(getCall) }
-              set { _uniqueStorage().\(setCall) }
+              set {
+                \(v.pb)MessageStorage.ensureUnique(&_storage)
+                _storage.\(setCall)
+              }
               \(modifyAccessor)
             }
             """
