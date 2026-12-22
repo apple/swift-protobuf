@@ -57,15 +57,6 @@ internal func nineDigit(_ value: Int32) -> String {
     formatZeroPaddedInt(value, digits: 9)
 }
 
-// Wrapper that takes a buffer and start/end offsets
-internal func utf8ToString(
-    bytes: UnsafeRawBufferPointer,
-    start: UnsafeRawBufferPointer.Index,
-    end: UnsafeRawBufferPointer.Index
-) -> String? {
-    utf8ToString(bytes: bytes.baseAddress! + start, count: end - start)
-}
-
 internal func isValidUTF8(bytes: UnsafeRawBufferPointer) -> Bool {
     var parser = Unicode.UTF8.ForwardParser()
     var iterator = bytes.makeIterator()
@@ -110,17 +101,6 @@ internal func utf8ToString(bytes: UnsafeRawPointer, count: Int) -> String? {
     // This initializer is fast but does not reject broken
     // UTF-8 (which is why we validate the UTF-8 above).
     return String(decoding: codeUnits, as: Unicode.UTF8.self)
-}
-
-extension Unicode.Scalar {
-    /// Assuming the given scalar is ASCII, this is the uppercased equivalent (unchanged if it is
-    /// not a lowercase alphabetic character).
-    var uppercasedAssumingASCII: Unicode.Scalar {
-        guard "a" <= self && self <= "z" else {
-            return self
-        }
-        return Self(value & 0x5f)!
-    }
 }
 
 // True if the string only contains printable (non-control)
