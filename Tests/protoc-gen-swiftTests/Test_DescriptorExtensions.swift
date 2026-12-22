@@ -506,6 +506,195 @@ final class Test_DescriptorExtensions: XCTestCase {
             XCTAssertEqual(expected, result, message, file: file, line: line)
         }
     }
+
+    func testFieldSwiftDefaultValue() throws {
+        let fileProto = try FileDescriptorProto(
+            textFormatString: """
+                name: "defaults.proto"
+                syntax: "proto2"
+                message_type {
+                  name: "FloatDefaults"
+                  field {
+                    name: "neg_zero_float"
+                    number: 1
+                    label: LABEL_OPTIONAL
+                    type: TYPE_FLOAT
+                    default_value: "-0"
+                    json_name: "negZeroFloat"
+                  }
+                  field {
+                    name: "neg_zero_double"
+                    number: 2
+                    label: LABEL_OPTIONAL
+                    type: TYPE_DOUBLE
+                    default_value: "-0"
+                    json_name: "negZeroDouble"
+                  }
+                  field {
+                    name: "neg_zero_float_decimal"
+                    number: 3
+                    label: LABEL_OPTIONAL
+                    type: TYPE_FLOAT
+                    default_value: "-0.0"
+                    json_name: "negZeroFloatDecimal"
+                  }
+                  field {
+                    name: "neg_zero_double_decimal"
+                    number: 4
+                    label: LABEL_OPTIONAL
+                    type: TYPE_DOUBLE
+                    default_value: "-0.0"
+                    json_name: "negZeroDoubleDecimal"
+                  }
+                  field {
+                    name: "zero_float"
+                    number: 5
+                    label: LABEL_OPTIONAL
+                    type: TYPE_FLOAT
+                    default_value: "0"
+                    json_name: "zeroFloat"
+                  }
+                  field {
+                    name: "zero_double"
+                    number: 6
+                    label: LABEL_OPTIONAL
+                    type: TYPE_DOUBLE
+                    default_value: "0"
+                    json_name: "zeroDouble"
+                  }
+                  field {
+                    name: "inf_float"
+                    number: 7
+                    label: LABEL_OPTIONAL
+                    type: TYPE_FLOAT
+                    default_value: "inf"
+                    json_name: "infFloat"
+                  }
+                  field {
+                    name: "neg_inf_float"
+                    number: 8
+                    label: LABEL_OPTIONAL
+                    type: TYPE_FLOAT
+                    default_value: "-inf"
+                    json_name: "negInfFloat"
+                  }
+                  field {
+                    name: "nan_float"
+                    number: 9
+                    label: LABEL_OPTIONAL
+                    type: TYPE_FLOAT
+                    default_value: "nan"
+                    json_name: "nanFloat"
+                  }
+                  field {
+                    name: "neg_nan_float"
+                    number: 10
+                    label: LABEL_OPTIONAL
+                    type: TYPE_FLOAT
+                    default_value: "-nan"
+                    json_name: "negNanFloat"
+                  }
+                  field {
+                    name: "inf_double"
+                    number: 11
+                    label: LABEL_OPTIONAL
+                    type: TYPE_DOUBLE
+                    default_value: "inf"
+                    json_name: "infDouble"
+                  }
+                  field {
+                    name: "neg_inf_double"
+                    number: 12
+                    label: LABEL_OPTIONAL
+                    type: TYPE_DOUBLE
+                    default_value: "-inf"
+                    json_name: "negInfDouble"
+                  }
+                  field {
+                    name: "nan_double"
+                    number: 13
+                    label: LABEL_OPTIONAL
+                    type: TYPE_DOUBLE
+                    default_value: "nan"
+                    json_name: "nanDouble"
+                  }
+                  field {
+                    name: "neg_nan_double"
+                    number: 14
+                    label: LABEL_OPTIONAL
+                    type: TYPE_DOUBLE
+                    default_value: "-nan"
+                    json_name: "negNanDouble"
+                  }
+                  field {
+                    name: "non_zero_float"
+                    number: 15
+                    label: LABEL_OPTIONAL
+                    type: TYPE_FLOAT
+                    default_value: "1.5"
+                    json_name: "nonZeroFloat"
+                  }
+                  field {
+                    name: "non_zero_double"
+                    number: 16
+                    label: LABEL_OPTIONAL
+                    type: TYPE_DOUBLE
+                    default_value: "-2.5"
+                    json_name: "nonZeroDouble"
+                  }
+                  field {
+                    name: "unset_default_float"
+                    number: 17
+                    label: LABEL_OPTIONAL
+                    type: TYPE_FLOAT
+                    json_name: "unsetDefaultFloat"
+                  }
+                  field {
+                    name: "unset_default_double"
+                    number: 18
+                    label: LABEL_OPTIONAL
+                    type: TYPE_DOUBLE
+                    json_name: "unsetDefaultDouble"
+                  }
+                }
+                """
+        )
+
+        let descriptorSet = DescriptorSet(protos: [fileProto])
+        let fileDesc = descriptorSet.fileDescriptor(named: "defaults.proto")!
+        let namer = SwiftProtobufNamer(
+            currentFile: fileDesc,
+            protoFileToModuleMappings: ProtoFileToModuleMappings()
+        )
+        let msgDesc = descriptorSet.descriptor(named: "FloatDefaults")!
+
+        let expected: [(String, String)] = [
+            ("neg_zero_float", "-0.0"),
+            ("neg_zero_double", "-0.0"),
+            ("neg_zero_float_decimal", "-0.0"),
+            ("neg_zero_double_decimal", "-0.0"),
+            ("zero_float", "0"),
+            ("zero_double", "0"),
+            ("inf_float", "Float.infinity"),
+            ("neg_inf_float", "-Float.infinity"),
+            ("nan_float", "Float.nan"),
+            ("neg_nan_float", "Float.nan"),
+            ("inf_double", "Double.infinity"),
+            ("neg_inf_double", "-Double.infinity"),
+            ("nan_double", "Double.nan"),
+            ("neg_nan_double", "Double.nan"),
+            ("non_zero_float", "1.5"),
+            ("non_zero_double", "-2.5"),
+            ("unset_default_float", "0"),
+            ("unset_default_double", "0"),
+        ]
+
+        XCTAssertEqual(msgDesc.fields.count, expected.count)
+        for (field, (name, expectedDefault)) in zip(msgDesc.fields, expected) {
+            XCTAssertEqual(field.name, name)
+            XCTAssertEqual(field.swiftDefaultValue(namer: namer), expectedDefault, "Mismatch for \(name)")
+        }
+    }
 }
 
 extension FileDescriptor {
