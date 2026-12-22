@@ -1556,14 +1556,6 @@ extension MessageStorage {
         return typedPointer(at: offset, as: T.self).pointee
     }
 
-    /// Returns the submessage value at the given zero-based index in the message bucket if it is the
-    /// currently populated member of its containing oneof, or the default value otherwise.
-    @_alwaysEmitIntoClient @inline(__always)
-    public func value<T: Message>(atIndex index: Int, default defaultValue: T, oneofPresence: OneofPresence) -> T {
-        let offset = schema.byteOffset(ofMessageFieldAtIndex: index)
-        return value(at: offset, default: defaultValue, oneofPresence: oneofPresence)
-    }
-
     /// Updates the `Bool` value at the given offset in the storage, along with its presence.
     @_alwaysEmitIntoClient @inline(__always)
     public func updateValue(at offset: Int, to newValue: Bool, oneofPresence: OneofPresence) {
