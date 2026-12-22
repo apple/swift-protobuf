@@ -31,6432 +31,10280 @@ nonisolated struct SwiftProtoTesting_Generated_GeneratedSwiftReservedFields: @un
 
   var accessToken: Int32 {
     get { _storage.value(at: 164, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 164, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 164, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1))
+    }
   }
 
   var addPath: Int32 {
     get { _storage.value(at: 168, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 168, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 168, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2))
+    }
   }
 
   var adjusted: Int32 {
     get { _storage.value(at: 172, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 172, to: newValue, willBeSet: newValue != 0, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 172, to: newValue, willBeSet: newValue != 0, hasBit: (0, 4))
+    }
   }
 
   var advance: Int32 {
     get { _storage.value(at: 176, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 176, to: newValue, willBeSet: newValue != 0, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 176, to: newValue, willBeSet: newValue != 0, hasBit: (0, 8))
+    }
   }
 
   var aggregateValue: Int32 {
     get { _storage.value(at: 180, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 180, to: newValue, willBeSet: newValue != 0, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 180, to: newValue, willBeSet: newValue != 0, hasBit: (0, 16))
+    }
   }
 
   var allCases: Int32 {
     get { _storage.value(at: 184, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 184, to: newValue, willBeSet: newValue != 0, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 184, to: newValue, willBeSet: newValue != 0, hasBit: (0, 32))
+    }
   }
 
   var allExtensions: Int32 {
     get { _storage.value(at: 188, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 188, to: newValue, willBeSet: newValue != 0, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 188, to: newValue, willBeSet: newValue != 0, hasBit: (0, 64))
+    }
   }
 
   var allowAlias: Int32 {
     get { _storage.value(at: 192, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 192, to: newValue, willBeSet: newValue != 0, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 192, to: newValue, willBeSet: newValue != 0, hasBit: (0, 128))
+    }
   }
 
   var allowPartial: Int32 {
     get { _storage.value(at: 196, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 196, to: newValue, willBeSet: newValue != 0, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 196, to: newValue, willBeSet: newValue != 0, hasBit: (1, 1))
+    }
   }
 
   var allowSurrogates: Int32 {
     get { _storage.value(at: 200, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(at: 200, to: newValue, willBeSet: newValue != 0, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 200, to: newValue, willBeSet: newValue != 0, hasBit: (1, 2))
+    }
   }
 
   var allowUrlcharacters: Int32 {
     get { _storage.value(at: 204, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(at: 204, to: newValue, willBeSet: newValue != 0, hasBit: (1, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 204, to: newValue, willBeSet: newValue != 0, hasBit: (1, 4))
+    }
   }
 
   var allSubmessagesAreInitialized: Int32 {
     get { _storage.value(at: 208, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(at: 208, to: newValue, willBeSet: newValue != 0, hasBit: (1, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 208, to: newValue, willBeSet: newValue != 0, hasBit: (1, 8))
+    }
   }
 
   var alwaysPrintEnumsAsInts: Int32 {
     get { _storage.value(at: 212, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(at: 212, to: newValue, willBeSet: newValue != 0, hasBit: (1, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 212, to: newValue, willBeSet: newValue != 0, hasBit: (1, 16))
+    }
   }
 
   var alwaysPrintInt64SAsNumbers: Int32 {
     get { _storage.value(at: 216, hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(at: 216, to: newValue, willBeSet: newValue != 0, hasBit: (1, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 216, to: newValue, willBeSet: newValue != 0, hasBit: (1, 32))
+    }
   }
 
   var annotation: Int32 {
     get { _storage.value(at: 220, hasBit: (1, 64)) }
-    set { _uniqueStorage().updateValue(at: 220, to: newValue, willBeSet: newValue != 0, hasBit: (1, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 220, to: newValue, willBeSet: newValue != 0, hasBit: (1, 64))
+    }
   }
 
   var any: Int32 {
     get { _storage.value(at: 224, hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(at: 224, to: newValue, willBeSet: newValue != 0, hasBit: (1, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 224, to: newValue, willBeSet: newValue != 0, hasBit: (1, 128))
+    }
   }
 
   var anyExtensionField: Int32 {
     get { _storage.value(at: 228, hasBit: (2, 1)) }
-    set { _uniqueStorage().updateValue(at: 228, to: newValue, willBeSet: newValue != 0, hasBit: (2, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 228, to: newValue, willBeSet: newValue != 0, hasBit: (2, 1))
+    }
   }
 
   var anyHashable: Int32 {
     get { _storage.value(at: 232, hasBit: (2, 2)) }
-    set { _uniqueStorage().updateValue(at: 232, to: newValue, willBeSet: newValue != 0, hasBit: (2, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 232, to: newValue, willBeSet: newValue != 0, hasBit: (2, 2))
+    }
   }
 
   var anyMessageExtension: Int32 {
     get { _storage.value(at: 236, hasBit: (2, 4)) }
-    set { _uniqueStorage().updateValue(at: 236, to: newValue, willBeSet: newValue != 0, hasBit: (2, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 236, to: newValue, willBeSet: newValue != 0, hasBit: (2, 4))
+    }
   }
 
   var anyObject: Int32 {
     get { _storage.value(at: 240, hasBit: (2, 8)) }
-    set { _uniqueStorage().updateValue(at: 240, to: newValue, willBeSet: newValue != 0, hasBit: (2, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 240, to: newValue, willBeSet: newValue != 0, hasBit: (2, 8))
+    }
   }
 
   var anyOf: Int32 {
     get { _storage.value(at: 244, hasBit: (2, 16)) }
-    set { _uniqueStorage().updateValue(at: 244, to: newValue, willBeSet: newValue != 0, hasBit: (2, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 244, to: newValue, willBeSet: newValue != 0, hasBit: (2, 16))
+    }
   }
 
   var anyTypeURL: Int32 {
     get { _storage.value(at: 248, hasBit: (2, 32)) }
-    set { _uniqueStorage().updateValue(at: 248, to: newValue, willBeSet: newValue != 0, hasBit: (2, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 248, to: newValue, willBeSet: newValue != 0, hasBit: (2, 32))
+    }
   }
 
   var anyUnpackError: Int32 {
     get { _storage.value(at: 252, hasBit: (2, 64)) }
-    set { _uniqueStorage().updateValue(at: 252, to: newValue, willBeSet: newValue != 0, hasBit: (2, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 252, to: newValue, willBeSet: newValue != 0, hasBit: (2, 64))
+    }
   }
 
   var anyValue: Int32 {
     get { _storage.value(at: 256, hasBit: (2, 128)) }
-    set { _uniqueStorage().updateValue(at: 256, to: newValue, willBeSet: newValue != 0, hasBit: (2, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 256, to: newValue, willBeSet: newValue != 0, hasBit: (2, 128))
+    }
   }
 
   var append: Int32 {
     get { _storage.value(at: 260, hasBit: (3, 1)) }
-    set { _uniqueStorage().updateValue(at: 260, to: newValue, willBeSet: newValue != 0, hasBit: (3, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 260, to: newValue, willBeSet: newValue != 0, hasBit: (3, 1))
+    }
   }
 
   var appendEnumValue: Int32 {
     get { _storage.value(at: 264, hasBit: (3, 2)) }
-    set { _uniqueStorage().updateValue(at: 264, to: newValue, willBeSet: newValue != 0, hasBit: (3, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 264, to: newValue, willBeSet: newValue != 0, hasBit: (3, 2))
+    }
   }
 
   var appendInterpolation: Int32 {
     get { _storage.value(at: 268, hasBit: (3, 4)) }
-    set { _uniqueStorage().updateValue(at: 268, to: newValue, willBeSet: newValue != 0, hasBit: (3, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 268, to: newValue, willBeSet: newValue != 0, hasBit: (3, 4))
+    }
   }
 
   var appendUintHex: Int32 {
     get { _storage.value(at: 272, hasBit: (3, 8)) }
-    set { _uniqueStorage().updateValue(at: 272, to: newValue, willBeSet: newValue != 0, hasBit: (3, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 272, to: newValue, willBeSet: newValue != 0, hasBit: (3, 8))
+    }
   }
 
   var appendUnknown: Int32 {
     get { _storage.value(at: 276, hasBit: (3, 16)) }
-    set { _uniqueStorage().updateValue(at: 276, to: newValue, willBeSet: newValue != 0, hasBit: (3, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 276, to: newValue, willBeSet: newValue != 0, hasBit: (3, 16))
+    }
   }
 
   var appendValue: Int32 {
     get { _storage.value(at: 280, hasBit: (3, 32)) }
-    set { _uniqueStorage().updateValue(at: 280, to: newValue, willBeSet: newValue != 0, hasBit: (3, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 280, to: newValue, willBeSet: newValue != 0, hasBit: (3, 32))
+    }
   }
 
   var areAllInitialized: Int32 {
     get { _storage.value(at: 284, hasBit: (3, 64)) }
-    set { _uniqueStorage().updateValue(at: 284, to: newValue, willBeSet: newValue != 0, hasBit: (3, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 284, to: newValue, willBeSet: newValue != 0, hasBit: (3, 64))
+    }
   }
 
   var areEqual: Int32 {
     get { _storage.value(at: 288, hasBit: (3, 128)) }
-    set { _uniqueStorage().updateValue(at: 288, to: newValue, willBeSet: newValue != 0, hasBit: (3, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 288, to: newValue, willBeSet: newValue != 0, hasBit: (3, 128))
+    }
   }
 
   var array: Int32 {
     get { _storage.value(at: 292, hasBit: (4, 1)) }
-    set { _uniqueStorage().updateValue(at: 292, to: newValue, willBeSet: newValue != 0, hasBit: (4, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 292, to: newValue, willBeSet: newValue != 0, hasBit: (4, 1))
+    }
   }
 
   var arrayLiteral: Int32 {
     get { _storage.value(at: 296, hasBit: (4, 2)) }
-    set { _uniqueStorage().updateValue(at: 296, to: newValue, willBeSet: newValue != 0, hasBit: (4, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 296, to: newValue, willBeSet: newValue != 0, hasBit: (4, 2))
+    }
   }
 
   var arraySeparator: Int32 {
     get { _storage.value(at: 300, hasBit: (4, 4)) }
-    set { _uniqueStorage().updateValue(at: 300, to: newValue, willBeSet: newValue != 0, hasBit: (4, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 300, to: newValue, willBeSet: newValue != 0, hasBit: (4, 4))
+    }
   }
 
   var `as`: Int32 {
     get { _storage.value(at: 304, hasBit: (4, 8)) }
-    set { _uniqueStorage().updateValue(at: 304, to: newValue, willBeSet: newValue != 0, hasBit: (4, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 304, to: newValue, willBeSet: newValue != 0, hasBit: (4, 8))
+    }
   }
 
   var asciiValue: Int32 {
     get { _storage.value(at: 308, hasBit: (4, 16)) }
-    set { _uniqueStorage().updateValue(at: 308, to: newValue, willBeSet: newValue != 0, hasBit: (4, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 308, to: newValue, willBeSet: newValue != 0, hasBit: (4, 16))
+    }
   }
 
   var asQuotedString: Int32 {
     get { _storage.value(at: 312, hasBit: (4, 32)) }
-    set { _uniqueStorage().updateValue(at: 312, to: newValue, willBeSet: newValue != 0, hasBit: (4, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 312, to: newValue, willBeSet: newValue != 0, hasBit: (4, 32))
+    }
   }
 
   var assertValidAlignment: Int32 {
     get { _storage.value(at: 316, hasBit: (4, 64)) }
-    set { _uniqueStorage().updateValue(at: 316, to: newValue, willBeSet: newValue != 0, hasBit: (4, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 316, to: newValue, willBeSet: newValue != 0, hasBit: (4, 64))
+    }
   }
 
   var assumedPresentValue: Int32 {
     get { _storage.value(at: 320, hasBit: (4, 128)) }
-    set { _uniqueStorage().updateValue(at: 320, to: newValue, willBeSet: newValue != 0, hasBit: (4, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 320, to: newValue, willBeSet: newValue != 0, hasBit: (4, 128))
+    }
   }
 
   var async: Int32 {
     get { _storage.value(at: 324, hasBit: (5, 1)) }
-    set { _uniqueStorage().updateValue(at: 324, to: newValue, willBeSet: newValue != 0, hasBit: (5, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 324, to: newValue, willBeSet: newValue != 0, hasBit: (5, 1))
+    }
   }
 
   var asyncIterator: Int32 {
     get { _storage.value(at: 328, hasBit: (5, 2)) }
-    set { _uniqueStorage().updateValue(at: 328, to: newValue, willBeSet: newValue != 0, hasBit: (5, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 328, to: newValue, willBeSet: newValue != 0, hasBit: (5, 2))
+    }
   }
 
   var asyncIteratorProtocol: Int32 {
     get { _storage.value(at: 332, hasBit: (5, 4)) }
-    set { _uniqueStorage().updateValue(at: 332, to: newValue, willBeSet: newValue != 0, hasBit: (5, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 332, to: newValue, willBeSet: newValue != 0, hasBit: (5, 4))
+    }
   }
 
   var asyncMessageSequence: Int32 {
     get { _storage.value(at: 336, hasBit: (5, 8)) }
-    set { _uniqueStorage().updateValue(at: 336, to: newValue, willBeSet: newValue != 0, hasBit: (5, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 336, to: newValue, willBeSet: newValue != 0, hasBit: (5, 8))
+    }
   }
 
   var at: Int32 {
     get { _storage.value(at: 340, hasBit: (5, 16)) }
-    set { _uniqueStorage().updateValue(at: 340, to: newValue, willBeSet: newValue != 0, hasBit: (5, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 340, to: newValue, willBeSet: newValue != 0, hasBit: (5, 16))
+    }
   }
 
   var atByteOffset: Int32 {
     get { _storage.value(at: 344, hasBit: (5, 32)) }
-    set { _uniqueStorage().updateValue(at: 344, to: newValue, willBeSet: newValue != 0, hasBit: (5, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 344, to: newValue, willBeSet: newValue != 0, hasBit: (5, 32))
+    }
   }
 
   var atIndex: Int32 {
     get { _storage.value(at: 348, hasBit: (5, 64)) }
-    set { _uniqueStorage().updateValue(at: 348, to: newValue, willBeSet: newValue != 0, hasBit: (5, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 348, to: newValue, willBeSet: newValue != 0, hasBit: (5, 64))
+    }
   }
 
   var attr: Int32 {
     get { _storage.value(at: 352, hasBit: (5, 128)) }
-    set { _uniqueStorage().updateValue(at: 352, to: newValue, willBeSet: newValue != 0, hasBit: (5, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 352, to: newValue, willBeSet: newValue != 0, hasBit: (5, 128))
+    }
   }
 
   var available: Int32 {
     get { _storage.value(at: 356, hasBit: (6, 1)) }
-    set { _uniqueStorage().updateValue(at: 356, to: newValue, willBeSet: newValue != 0, hasBit: (6, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 356, to: newValue, willBeSet: newValue != 0, hasBit: (6, 1))
+    }
   }
 
   var base: Int32 {
     get { _storage.value(at: 360, hasBit: (6, 2)) }
-    set { _uniqueStorage().updateValue(at: 360, to: newValue, willBeSet: newValue != 0, hasBit: (6, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 360, to: newValue, willBeSet: newValue != 0, hasBit: (6, 2))
+    }
   }
 
   var baseAddress: Int32 {
     get { _storage.value(at: 364, hasBit: (6, 4)) }
-    set { _uniqueStorage().updateValue(at: 364, to: newValue, willBeSet: newValue != 0, hasBit: (6, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 364, to: newValue, willBeSet: newValue != 0, hasBit: (6, 4))
+    }
   }
 
   var baseType: Int32 {
     get { _storage.value(at: 368, hasBit: (6, 8)) }
-    set { _uniqueStorage().updateValue(at: 368, to: newValue, willBeSet: newValue != 0, hasBit: (6, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 368, to: newValue, willBeSet: newValue != 0, hasBit: (6, 8))
+    }
   }
 
   var begin: Int32 {
     get { _storage.value(at: 372, hasBit: (6, 16)) }
-    set { _uniqueStorage().updateValue(at: 372, to: newValue, willBeSet: newValue != 0, hasBit: (6, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 372, to: newValue, willBeSet: newValue != 0, hasBit: (6, 16))
+    }
   }
 
   var binaryDecoding: Int32 {
     get { _storage.value(at: 376, hasBit: (6, 32)) }
-    set { _uniqueStorage().updateValue(at: 376, to: newValue, willBeSet: newValue != 0, hasBit: (6, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 376, to: newValue, willBeSet: newValue != 0, hasBit: (6, 32))
+    }
   }
 
   var binaryDecodingError: Int32 {
     get { _storage.value(at: 380, hasBit: (6, 64)) }
-    set { _uniqueStorage().updateValue(at: 380, to: newValue, willBeSet: newValue != 0, hasBit: (6, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 380, to: newValue, willBeSet: newValue != 0, hasBit: (6, 64))
+    }
   }
 
   var binaryDecodingOptions: Int32 {
     get { _storage.value(at: 384, hasBit: (6, 128)) }
-    set { _uniqueStorage().updateValue(at: 384, to: newValue, willBeSet: newValue != 0, hasBit: (6, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 384, to: newValue, willBeSet: newValue != 0, hasBit: (6, 128))
+    }
   }
 
   var binaryDelimited: Int32 {
     get { _storage.value(at: 388, hasBit: (7, 1)) }
-    set { _uniqueStorage().updateValue(at: 388, to: newValue, willBeSet: newValue != 0, hasBit: (7, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 388, to: newValue, willBeSet: newValue != 0, hasBit: (7, 1))
+    }
   }
 
   var binaryEncoder: Int32 {
     get { _storage.value(at: 392, hasBit: (7, 2)) }
-    set { _uniqueStorage().updateValue(at: 392, to: newValue, willBeSet: newValue != 0, hasBit: (7, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 392, to: newValue, willBeSet: newValue != 0, hasBit: (7, 2))
+    }
   }
 
   var binaryEncodingError: Int32 {
     get { _storage.value(at: 396, hasBit: (7, 4)) }
-    set { _uniqueStorage().updateValue(at: 396, to: newValue, willBeSet: newValue != 0, hasBit: (7, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 396, to: newValue, willBeSet: newValue != 0, hasBit: (7, 4))
+    }
   }
 
   var binaryEncodingOptions: Int32 {
     get { _storage.value(at: 400, hasBit: (7, 8)) }
-    set { _uniqueStorage().updateValue(at: 400, to: newValue, willBeSet: newValue != 0, hasBit: (7, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 400, to: newValue, willBeSet: newValue != 0, hasBit: (7, 8))
+    }
   }
 
   var binaryProtobufDelimitedMessages: Int32 {
     get { _storage.value(at: 404, hasBit: (7, 16)) }
-    set { _uniqueStorage().updateValue(at: 404, to: newValue, willBeSet: newValue != 0, hasBit: (7, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 404, to: newValue, willBeSet: newValue != 0, hasBit: (7, 16))
+    }
   }
 
   var binaryStreamDecoding: Int32 {
     get { _storage.value(at: 408, hasBit: (7, 32)) }
-    set { _uniqueStorage().updateValue(at: 408, to: newValue, willBeSet: newValue != 0, hasBit: (7, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 408, to: newValue, willBeSet: newValue != 0, hasBit: (7, 32))
+    }
   }
 
   var binaryStreamDecodingError: Int32 {
     get { _storage.value(at: 412, hasBit: (7, 64)) }
-    set { _uniqueStorage().updateValue(at: 412, to: newValue, willBeSet: newValue != 0, hasBit: (7, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 412, to: newValue, willBeSet: newValue != 0, hasBit: (7, 64))
+    }
   }
 
   var bit7Reader: Int32 {
     get { _storage.value(at: 416, hasBit: (7, 128)) }
-    set { _uniqueStorage().updateValue(at: 416, to: newValue, willBeSet: newValue != 0, hasBit: (7, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 416, to: newValue, willBeSet: newValue != 0, hasBit: (7, 128))
+    }
   }
 
   var bitCount: Int32 {
     get { _storage.value(at: 420, hasBit: (8, 1)) }
-    set { _uniqueStorage().updateValue(at: 420, to: newValue, willBeSet: newValue != 0, hasBit: (8, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 420, to: newValue, willBeSet: newValue != 0, hasBit: (8, 1))
+    }
   }
 
   var bitMask: Int32 {
     get { _storage.value(at: 424, hasBit: (8, 2)) }
-    set { _uniqueStorage().updateValue(at: 424, to: newValue, willBeSet: newValue != 0, hasBit: (8, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 424, to: newValue, willBeSet: newValue != 0, hasBit: (8, 2))
+    }
   }
 
   var bitPattern: Int32 {
     get { _storage.value(at: 428, hasBit: (8, 4)) }
-    set { _uniqueStorage().updateValue(at: 428, to: newValue, willBeSet: newValue != 0, hasBit: (8, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 428, to: newValue, willBeSet: newValue != 0, hasBit: (8, 4))
+    }
   }
 
   var bitwiseCopyable: Int32 {
     get { _storage.value(at: 432, hasBit: (8, 8)) }
-    set { _uniqueStorage().updateValue(at: 432, to: newValue, willBeSet: newValue != 0, hasBit: (8, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 432, to: newValue, willBeSet: newValue != 0, hasBit: (8, 8))
+    }
   }
 
   var body: Int32 {
     get { _storage.value(at: 436, hasBit: (8, 16)) }
-    set { _uniqueStorage().updateValue(at: 436, to: newValue, willBeSet: newValue != 0, hasBit: (8, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 436, to: newValue, willBeSet: newValue != 0, hasBit: (8, 16))
+    }
   }
 
   var bool: Int32 {
     get { _storage.value(at: 440, hasBit: (8, 32)) }
-    set { _uniqueStorage().updateValue(at: 440, to: newValue, willBeSet: newValue != 0, hasBit: (8, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 440, to: newValue, willBeSet: newValue != 0, hasBit: (8, 32))
+    }
   }
 
   var booleanLiteral: Int32 {
     get { _storage.value(at: 444, hasBit: (8, 64)) }
-    set { _uniqueStorage().updateValue(at: 444, to: newValue, willBeSet: newValue != 0, hasBit: (8, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 444, to: newValue, willBeSet: newValue != 0, hasBit: (8, 64))
+    }
   }
 
   var booleanLiteralType: Int32 {
     get { _storage.value(at: 448, hasBit: (8, 128)) }
-    set { _uniqueStorage().updateValue(at: 448, to: newValue, willBeSet: newValue != 0, hasBit: (8, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 448, to: newValue, willBeSet: newValue != 0, hasBit: (8, 128))
+    }
   }
 
   var boolValue: Int32 {
     get { _storage.value(at: 452, hasBit: (9, 1)) }
-    set { _uniqueStorage().updateValue(at: 452, to: newValue, willBeSet: newValue != 0, hasBit: (9, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 452, to: newValue, willBeSet: newValue != 0, hasBit: (9, 1))
+    }
   }
 
   var boolValueValue: Int32 {
     get { _storage.value(at: 456, hasBit: (9, 2)) }
-    set { _uniqueStorage().updateValue(at: 456, to: newValue, willBeSet: newValue != 0, hasBit: (9, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 456, to: newValue, willBeSet: newValue != 0, hasBit: (9, 2))
+    }
   }
 
   var borrowing: Int32 {
     get { _storage.value(at: 460, hasBit: (9, 4)) }
-    set { _uniqueStorage().updateValue(at: 460, to: newValue, willBeSet: newValue != 0, hasBit: (9, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 460, to: newValue, willBeSet: newValue != 0, hasBit: (9, 4))
+    }
   }
 
   var buffer: Int32 {
     get { _storage.value(at: 464, hasBit: (9, 8)) }
-    set { _uniqueStorage().updateValue(at: 464, to: newValue, willBeSet: newValue != 0, hasBit: (9, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 464, to: newValue, willBeSet: newValue != 0, hasBit: (9, 8))
+    }
   }
 
   var byParsingJsonfrom: Int32 {
     get { _storage.value(at: 468, hasBit: (9, 16)) }
-    set { _uniqueStorage().updateValue(at: 468, to: newValue, willBeSet: newValue != 0, hasBit: (9, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 468, to: newValue, willBeSet: newValue != 0, hasBit: (9, 16))
+    }
   }
 
   var byParsingTextFormatFrom: Int32 {
     get { _storage.value(at: 472, hasBit: (9, 32)) }
-    set { _uniqueStorage().updateValue(at: 472, to: newValue, willBeSet: newValue != 0, hasBit: (9, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 472, to: newValue, willBeSet: newValue != 0, hasBit: (9, 32))
+    }
   }
 
   var byte: Int32 {
     get { _storage.value(at: 476, hasBit: (9, 64)) }
-    set { _uniqueStorage().updateValue(at: 476, to: newValue, willBeSet: newValue != 0, hasBit: (9, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 476, to: newValue, willBeSet: newValue != 0, hasBit: (9, 64))
+    }
   }
 
   var byteOffset: Int32 {
     get { _storage.value(at: 480, hasBit: (9, 128)) }
-    set { _uniqueStorage().updateValue(at: 480, to: newValue, willBeSet: newValue != 0, hasBit: (9, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 480, to: newValue, willBeSet: newValue != 0, hasBit: (9, 128))
+    }
   }
 
   var bytes: Int32 {
     get { _storage.value(at: 484, hasBit: (10, 1)) }
-    set { _uniqueStorage().updateValue(at: 484, to: newValue, willBeSet: newValue != 0, hasBit: (10, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 484, to: newValue, willBeSet: newValue != 0, hasBit: (10, 1))
+    }
   }
 
   var bytesInGroup: Int32 {
     get { _storage.value(at: 488, hasBit: (10, 2)) }
-    set { _uniqueStorage().updateValue(at: 488, to: newValue, willBeSet: newValue != 0, hasBit: (10, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 488, to: newValue, willBeSet: newValue != 0, hasBit: (10, 2))
+    }
   }
 
   var bytesNeeded: Int32 {
     get { _storage.value(at: 492, hasBit: (10, 4)) }
-    set { _uniqueStorage().updateValue(at: 492, to: newValue, willBeSet: newValue != 0, hasBit: (10, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 492, to: newValue, willBeSet: newValue != 0, hasBit: (10, 4))
+    }
   }
 
   var bytesRead: Int32 {
     get { _storage.value(at: 496, hasBit: (10, 8)) }
-    set { _uniqueStorage().updateValue(at: 496, to: newValue, willBeSet: newValue != 0, hasBit: (10, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 496, to: newValue, willBeSet: newValue != 0, hasBit: (10, 8))
+    }
   }
 
   var bytesValue: Int32 {
     get { _storage.value(at: 500, hasBit: (10, 16)) }
-    set { _uniqueStorage().updateValue(at: 500, to: newValue, willBeSet: newValue != 0, hasBit: (10, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 500, to: newValue, willBeSet: newValue != 0, hasBit: (10, 16))
+    }
   }
 
   var bytesValueValue: Int32 {
     get { _storage.value(at: 504, hasBit: (10, 32)) }
-    set { _uniqueStorage().updateValue(at: 504, to: newValue, willBeSet: newValue != 0, hasBit: (10, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 504, to: newValue, willBeSet: newValue != 0, hasBit: (10, 32))
+    }
   }
 
   var c: Int32 {
     get { _storage.value(at: 508, hasBit: (10, 64)) }
-    set { _uniqueStorage().updateValue(at: 508, to: newValue, willBeSet: newValue != 0, hasBit: (10, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 508, to: newValue, willBeSet: newValue != 0, hasBit: (10, 64))
+    }
   }
 
   var callAsFunction: Int32 {
     get { _storage.value(at: 512, hasBit: (10, 128)) }
-    set { _uniqueStorage().updateValue(at: 512, to: newValue, willBeSet: newValue != 0, hasBit: (10, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 512, to: newValue, willBeSet: newValue != 0, hasBit: (10, 128))
+    }
   }
 
   var canonical: Int32 {
     get { _storage.value(at: 516, hasBit: (11, 1)) }
-    set { _uniqueStorage().updateValue(at: 516, to: newValue, willBeSet: newValue != 0, hasBit: (11, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 516, to: newValue, willBeSet: newValue != 0, hasBit: (11, 1))
+    }
   }
 
   var cardinality: Int32 {
     get { _storage.value(at: 520, hasBit: (11, 2)) }
-    set { _uniqueStorage().updateValue(at: 520, to: newValue, willBeSet: newValue != 0, hasBit: (11, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 520, to: newValue, willBeSet: newValue != 0, hasBit: (11, 2))
+    }
   }
 
   var caseIterable: Int32 {
     get { _storage.value(at: 524, hasBit: (11, 4)) }
-    set { _uniqueStorage().updateValue(at: 524, to: newValue, willBeSet: newValue != 0, hasBit: (11, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 524, to: newValue, willBeSet: newValue != 0, hasBit: (11, 4))
+    }
   }
 
   var ccEnableArenas: Int32 {
     get { _storage.value(at: 528, hasBit: (11, 8)) }
-    set { _uniqueStorage().updateValue(at: 528, to: newValue, willBeSet: newValue != 0, hasBit: (11, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 528, to: newValue, willBeSet: newValue != 0, hasBit: (11, 8))
+    }
   }
 
   var ccGenericServices: Int32 {
     get { _storage.value(at: 532, hasBit: (11, 16)) }
-    set { _uniqueStorage().updateValue(at: 532, to: newValue, willBeSet: newValue != 0, hasBit: (11, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 532, to: newValue, willBeSet: newValue != 0, hasBit: (11, 16))
+    }
   }
 
   var changed: Int32 {
     get { _storage.value(at: 536, hasBit: (11, 32)) }
-    set { _uniqueStorage().updateValue(at: 536, to: newValue, willBeSet: newValue != 0, hasBit: (11, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 536, to: newValue, willBeSet: newValue != 0, hasBit: (11, 32))
+    }
   }
 
   var character: Int32 {
     get { _storage.value(at: 540, hasBit: (11, 64)) }
-    set { _uniqueStorage().updateValue(at: 540, to: newValue, willBeSet: newValue != 0, hasBit: (11, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 540, to: newValue, willBeSet: newValue != 0, hasBit: (11, 64))
+    }
   }
 
   var chars: Int32 {
     get { _storage.value(at: 544, hasBit: (11, 128)) }
-    set { _uniqueStorage().updateValue(at: 544, to: newValue, willBeSet: newValue != 0, hasBit: (11, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 544, to: newValue, willBeSet: newValue != 0, hasBit: (11, 128))
+    }
   }
 
   var children: Int32 {
     get { _storage.value(at: 548, hasBit: (12, 1)) }
-    set { _uniqueStorage().updateValue(at: 548, to: newValue, willBeSet: newValue != 0, hasBit: (12, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 548, to: newValue, willBeSet: newValue != 0, hasBit: (12, 1))
+    }
   }
 
   var chunk: Int32 {
     get { _storage.value(at: 552, hasBit: (12, 2)) }
-    set { _uniqueStorage().updateValue(at: 552, to: newValue, willBeSet: newValue != 0, hasBit: (12, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 552, to: newValue, willBeSet: newValue != 0, hasBit: (12, 2))
+    }
   }
 
   var `class`: Int32 {
     get { _storage.value(at: 556, hasBit: (12, 4)) }
-    set { _uniqueStorage().updateValue(at: 556, to: newValue, willBeSet: newValue != 0, hasBit: (12, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 556, to: newValue, willBeSet: newValue != 0, hasBit: (12, 4))
+    }
   }
 
   var clearAggregateValue_p: Int32 {
     get { _storage.value(at: 560, hasBit: (12, 8)) }
-    set { _uniqueStorage().updateValue(at: 560, to: newValue, willBeSet: newValue != 0, hasBit: (12, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 560, to: newValue, willBeSet: newValue != 0, hasBit: (12, 8))
+    }
   }
 
   var clearAllowAlias_p: Int32 {
     get { _storage.value(at: 564, hasBit: (12, 16)) }
-    set { _uniqueStorage().updateValue(at: 564, to: newValue, willBeSet: newValue != 0, hasBit: (12, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 564, to: newValue, willBeSet: newValue != 0, hasBit: (12, 16))
+    }
   }
 
   var clearBegin_p: Int32 {
     get { _storage.value(at: 568, hasBit: (12, 32)) }
-    set { _uniqueStorage().updateValue(at: 568, to: newValue, willBeSet: newValue != 0, hasBit: (12, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 568, to: newValue, willBeSet: newValue != 0, hasBit: (12, 32))
+    }
   }
 
   var clearCcEnableArenas_p: Int32 {
     get { _storage.value(at: 572, hasBit: (12, 64)) }
-    set { _uniqueStorage().updateValue(at: 572, to: newValue, willBeSet: newValue != 0, hasBit: (12, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 572, to: newValue, willBeSet: newValue != 0, hasBit: (12, 64))
+    }
   }
 
   var clearCcGenericServices_p: Int32 {
     get { _storage.value(at: 576, hasBit: (12, 128)) }
-    set { _uniqueStorage().updateValue(at: 576, to: newValue, willBeSet: newValue != 0, hasBit: (12, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 576, to: newValue, willBeSet: newValue != 0, hasBit: (12, 128))
+    }
   }
 
   var clearClientStreaming_p: Int32 {
     get { _storage.value(at: 580, hasBit: (13, 1)) }
-    set { _uniqueStorage().updateValue(at: 580, to: newValue, willBeSet: newValue != 0, hasBit: (13, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 580, to: newValue, willBeSet: newValue != 0, hasBit: (13, 1))
+    }
   }
 
   var clearCsharpNamespace_p: Int32 {
     get { _storage.value(at: 584, hasBit: (13, 2)) }
-    set { _uniqueStorage().updateValue(at: 584, to: newValue, willBeSet: newValue != 0, hasBit: (13, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 584, to: newValue, willBeSet: newValue != 0, hasBit: (13, 2))
+    }
   }
 
   var clearCtype_p: Int32 {
     get { _storage.value(at: 588, hasBit: (13, 4)) }
-    set { _uniqueStorage().updateValue(at: 588, to: newValue, willBeSet: newValue != 0, hasBit: (13, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 588, to: newValue, willBeSet: newValue != 0, hasBit: (13, 4))
+    }
   }
 
   var clearDebugRedact_p: Int32 {
     get { _storage.value(at: 592, hasBit: (13, 8)) }
-    set { _uniqueStorage().updateValue(at: 592, to: newValue, willBeSet: newValue != 0, hasBit: (13, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 592, to: newValue, willBeSet: newValue != 0, hasBit: (13, 8))
+    }
   }
 
   var clearDefaultSymbolVisibility_p: Int32 {
     get { _storage.value(at: 596, hasBit: (13, 16)) }
-    set { _uniqueStorage().updateValue(at: 596, to: newValue, willBeSet: newValue != 0, hasBit: (13, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 596, to: newValue, willBeSet: newValue != 0, hasBit: (13, 16))
+    }
   }
 
   var clearDefaultValue_p: Int32 {
     get { _storage.value(at: 600, hasBit: (13, 32)) }
-    set { _uniqueStorage().updateValue(at: 600, to: newValue, willBeSet: newValue != 0, hasBit: (13, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 600, to: newValue, willBeSet: newValue != 0, hasBit: (13, 32))
+    }
   }
 
   var clearDeprecated_p: Int32 {
     get { _storage.value(at: 604, hasBit: (13, 64)) }
-    set { _uniqueStorage().updateValue(at: 604, to: newValue, willBeSet: newValue != 0, hasBit: (13, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 604, to: newValue, willBeSet: newValue != 0, hasBit: (13, 64))
+    }
   }
 
   var clearDeprecatedLegacyJsonFieldConflicts_p: Int32 {
     get { _storage.value(at: 608, hasBit: (13, 128)) }
-    set { _uniqueStorage().updateValue(at: 608, to: newValue, willBeSet: newValue != 0, hasBit: (13, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 608, to: newValue, willBeSet: newValue != 0, hasBit: (13, 128))
+    }
   }
 
   var clearDeprecationWarning_p: Int32 {
     get { _storage.value(at: 612, hasBit: (14, 1)) }
-    set { _uniqueStorage().updateValue(at: 612, to: newValue, willBeSet: newValue != 0, hasBit: (14, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 612, to: newValue, willBeSet: newValue != 0, hasBit: (14, 1))
+    }
   }
 
   var clearDoubleValue_p: Int32 {
     get { _storage.value(at: 616, hasBit: (14, 2)) }
-    set { _uniqueStorage().updateValue(at: 616, to: newValue, willBeSet: newValue != 0, hasBit: (14, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 616, to: newValue, willBeSet: newValue != 0, hasBit: (14, 2))
+    }
   }
 
   var clearEdition_p: Int32 {
     get { _storage.value(at: 620, hasBit: (14, 4)) }
-    set { _uniqueStorage().updateValue(at: 620, to: newValue, willBeSet: newValue != 0, hasBit: (14, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 620, to: newValue, willBeSet: newValue != 0, hasBit: (14, 4))
+    }
   }
 
   var clearEditionDeprecated_p: Int32 {
     get { _storage.value(at: 624, hasBit: (14, 8)) }
-    set { _uniqueStorage().updateValue(at: 624, to: newValue, willBeSet: newValue != 0, hasBit: (14, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 624, to: newValue, willBeSet: newValue != 0, hasBit: (14, 8))
+    }
   }
 
   var clearEditionIntroduced_p: Int32 {
     get { _storage.value(at: 628, hasBit: (14, 16)) }
-    set { _uniqueStorage().updateValue(at: 628, to: newValue, willBeSet: newValue != 0, hasBit: (14, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 628, to: newValue, willBeSet: newValue != 0, hasBit: (14, 16))
+    }
   }
 
   var clearEditionRemoved_p: Int32 {
     get { _storage.value(at: 632, hasBit: (14, 32)) }
-    set { _uniqueStorage().updateValue(at: 632, to: newValue, willBeSet: newValue != 0, hasBit: (14, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 632, to: newValue, willBeSet: newValue != 0, hasBit: (14, 32))
+    }
   }
 
   var clearEnd_p: Int32 {
     get { _storage.value(at: 636, hasBit: (14, 64)) }
-    set { _uniqueStorage().updateValue(at: 636, to: newValue, willBeSet: newValue != 0, hasBit: (14, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 636, to: newValue, willBeSet: newValue != 0, hasBit: (14, 64))
+    }
   }
 
   var clearEnforceNamingStyle_p: Int32 {
     get { _storage.value(at: 640, hasBit: (14, 128)) }
-    set { _uniqueStorage().updateValue(at: 640, to: newValue, willBeSet: newValue != 0, hasBit: (14, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 640, to: newValue, willBeSet: newValue != 0, hasBit: (14, 128))
+    }
   }
 
   var clearEnforceProtoLimits_p: Int32 {
     get { _storage.value(at: 644, hasBit: (15, 1)) }
-    set { _uniqueStorage().updateValue(at: 644, to: newValue, willBeSet: newValue != 0, hasBit: (15, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 644, to: newValue, willBeSet: newValue != 0, hasBit: (15, 1))
+    }
   }
 
   var clearEnumType_p: Int32 {
     get { _storage.value(at: 648, hasBit: (15, 2)) }
-    set { _uniqueStorage().updateValue(at: 648, to: newValue, willBeSet: newValue != 0, hasBit: (15, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 648, to: newValue, willBeSet: newValue != 0, hasBit: (15, 2))
+    }
   }
 
   var clearEnumValue_p: Int32 {
     get { _storage.value(at: 652, hasBit: (15, 4)) }
-    set { _uniqueStorage().updateValue(at: 652, to: newValue, willBeSet: newValue != 0, hasBit: (15, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 652, to: newValue, willBeSet: newValue != 0, hasBit: (15, 4))
+    }
   }
 
   var clearExtendee_p: Int32 {
     get { _storage.value(at: 656, hasBit: (15, 8)) }
-    set { _uniqueStorage().updateValue(at: 656, to: newValue, willBeSet: newValue != 0, hasBit: (15, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 656, to: newValue, willBeSet: newValue != 0, hasBit: (15, 8))
+    }
   }
 
   var clearExtensionValue_p: Int32 {
     get { _storage.value(at: 660, hasBit: (15, 16)) }
-    set { _uniqueStorage().updateValue(at: 660, to: newValue, willBeSet: newValue != 0, hasBit: (15, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 660, to: newValue, willBeSet: newValue != 0, hasBit: (15, 16))
+    }
   }
 
   var clearFeatures_p: Int32 {
     get { _storage.value(at: 664, hasBit: (15, 32)) }
-    set { _uniqueStorage().updateValue(at: 664, to: newValue, willBeSet: newValue != 0, hasBit: (15, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 664, to: newValue, willBeSet: newValue != 0, hasBit: (15, 32))
+    }
   }
 
   var clearFeatureSupport_p: Int32 {
     get { _storage.value(at: 668, hasBit: (15, 64)) }
-    set { _uniqueStorage().updateValue(at: 668, to: newValue, willBeSet: newValue != 0, hasBit: (15, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 668, to: newValue, willBeSet: newValue != 0, hasBit: (15, 64))
+    }
   }
 
   var clearFieldPresence_p: Int32 {
     get { _storage.value(at: 672, hasBit: (15, 128)) }
-    set { _uniqueStorage().updateValue(at: 672, to: newValue, willBeSet: newValue != 0, hasBit: (15, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 672, to: newValue, willBeSet: newValue != 0, hasBit: (15, 128))
+    }
   }
 
   var clearFixedFeatures_p: Int32 {
     get { _storage.value(at: 676, hasBit: (16, 1)) }
-    set { _uniqueStorage().updateValue(at: 676, to: newValue, willBeSet: newValue != 0, hasBit: (16, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 676, to: newValue, willBeSet: newValue != 0, hasBit: (16, 1))
+    }
   }
 
   var clearFullName_p: Int32 {
     get { _storage.value(at: 680, hasBit: (16, 2)) }
-    set { _uniqueStorage().updateValue(at: 680, to: newValue, willBeSet: newValue != 0, hasBit: (16, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 680, to: newValue, willBeSet: newValue != 0, hasBit: (16, 2))
+    }
   }
 
   var clearGoPackage_p: Int32 {
     get { _storage.value(at: 684, hasBit: (16, 4)) }
-    set { _uniqueStorage().updateValue(at: 684, to: newValue, willBeSet: newValue != 0, hasBit: (16, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 684, to: newValue, willBeSet: newValue != 0, hasBit: (16, 4))
+    }
   }
 
   var clearIdempotencyLevel_p: Int32 {
     get { _storage.value(at: 688, hasBit: (16, 8)) }
-    set { _uniqueStorage().updateValue(at: 688, to: newValue, willBeSet: newValue != 0, hasBit: (16, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 688, to: newValue, willBeSet: newValue != 0, hasBit: (16, 8))
+    }
   }
 
   var clearIdentifierValue_p: Int32 {
     get { _storage.value(at: 692, hasBit: (16, 16)) }
-    set { _uniqueStorage().updateValue(at: 692, to: newValue, willBeSet: newValue != 0, hasBit: (16, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 692, to: newValue, willBeSet: newValue != 0, hasBit: (16, 16))
+    }
   }
 
   var clearInputType_p: Int32 {
     get { _storage.value(at: 696, hasBit: (16, 32)) }
-    set { _uniqueStorage().updateValue(at: 696, to: newValue, willBeSet: newValue != 0, hasBit: (16, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 696, to: newValue, willBeSet: newValue != 0, hasBit: (16, 32))
+    }
   }
 
   var clearIsExtension_p: Int32 {
     get { _storage.value(at: 700, hasBit: (16, 64)) }
-    set { _uniqueStorage().updateValue(at: 700, to: newValue, willBeSet: newValue != 0, hasBit: (16, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 700, to: newValue, willBeSet: newValue != 0, hasBit: (16, 64))
+    }
   }
 
   var clearJavaGenerateEqualsAndHash_p: Int32 {
     get { _storage.value(at: 704, hasBit: (16, 128)) }
-    set { _uniqueStorage().updateValue(at: 704, to: newValue, willBeSet: newValue != 0, hasBit: (16, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 704, to: newValue, willBeSet: newValue != 0, hasBit: (16, 128))
+    }
   }
 
   var clearJavaGenericServices_p: Int32 {
     get { _storage.value(at: 708, hasBit: (17, 1)) }
-    set { _uniqueStorage().updateValue(at: 708, to: newValue, willBeSet: newValue != 0, hasBit: (17, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 708, to: newValue, willBeSet: newValue != 0, hasBit: (17, 1))
+    }
   }
 
   var clearJavaMultipleFiles_p: Int32 {
     get { _storage.value(at: 712, hasBit: (17, 2)) }
-    set { _uniqueStorage().updateValue(at: 712, to: newValue, willBeSet: newValue != 0, hasBit: (17, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 712, to: newValue, willBeSet: newValue != 0, hasBit: (17, 2))
+    }
   }
 
   var clearJavaOuterClassname_p: Int32 {
     get { _storage.value(at: 716, hasBit: (17, 4)) }
-    set { _uniqueStorage().updateValue(at: 716, to: newValue, willBeSet: newValue != 0, hasBit: (17, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 716, to: newValue, willBeSet: newValue != 0, hasBit: (17, 4))
+    }
   }
 
   var clearJavaPackage_p: Int32 {
     get { _storage.value(at: 720, hasBit: (17, 8)) }
-    set { _uniqueStorage().updateValue(at: 720, to: newValue, willBeSet: newValue != 0, hasBit: (17, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 720, to: newValue, willBeSet: newValue != 0, hasBit: (17, 8))
+    }
   }
 
   var clearJavaStringCheckUtf8_p: Int32 {
     get { _storage.value(at: 724, hasBit: (17, 16)) }
-    set { _uniqueStorage().updateValue(at: 724, to: newValue, willBeSet: newValue != 0, hasBit: (17, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 724, to: newValue, willBeSet: newValue != 0, hasBit: (17, 16))
+    }
   }
 
   var clearJsonFormat_p: Int32 {
     get { _storage.value(at: 728, hasBit: (17, 32)) }
-    set { _uniqueStorage().updateValue(at: 728, to: newValue, willBeSet: newValue != 0, hasBit: (17, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 728, to: newValue, willBeSet: newValue != 0, hasBit: (17, 32))
+    }
   }
 
   var clearJsonName_p: Int32 {
     get { _storage.value(at: 732, hasBit: (17, 64)) }
-    set { _uniqueStorage().updateValue(at: 732, to: newValue, willBeSet: newValue != 0, hasBit: (17, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 732, to: newValue, willBeSet: newValue != 0, hasBit: (17, 64))
+    }
   }
 
   var clearJstype_p: Int32 {
     get { _storage.value(at: 736, hasBit: (17, 128)) }
-    set { _uniqueStorage().updateValue(at: 736, to: newValue, willBeSet: newValue != 0, hasBit: (17, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 736, to: newValue, willBeSet: newValue != 0, hasBit: (17, 128))
+    }
   }
 
   var clearLabel_p: Int32 {
     get { _storage.value(at: 740, hasBit: (18, 1)) }
-    set { _uniqueStorage().updateValue(at: 740, to: newValue, willBeSet: newValue != 0, hasBit: (18, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 740, to: newValue, willBeSet: newValue != 0, hasBit: (18, 1))
+    }
   }
 
   var clearLazy_p: Int32 {
     get { _storage.value(at: 744, hasBit: (18, 2)) }
-    set { _uniqueStorage().updateValue(at: 744, to: newValue, willBeSet: newValue != 0, hasBit: (18, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 744, to: newValue, willBeSet: newValue != 0, hasBit: (18, 2))
+    }
   }
 
   var clearLeadingComments_p: Int32 {
     get { _storage.value(at: 748, hasBit: (18, 4)) }
-    set { _uniqueStorage().updateValue(at: 748, to: newValue, willBeSet: newValue != 0, hasBit: (18, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 748, to: newValue, willBeSet: newValue != 0, hasBit: (18, 4))
+    }
   }
 
   var clearMapEntry_p: Int32 {
     get { _storage.value(at: 752, hasBit: (18, 8)) }
-    set { _uniqueStorage().updateValue(at: 752, to: newValue, willBeSet: newValue != 0, hasBit: (18, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 752, to: newValue, willBeSet: newValue != 0, hasBit: (18, 8))
+    }
   }
 
   var clearMaximumEdition_p: Int32 {
     get { _storage.value(at: 756, hasBit: (18, 16)) }
-    set { _uniqueStorage().updateValue(at: 756, to: newValue, willBeSet: newValue != 0, hasBit: (18, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 756, to: newValue, willBeSet: newValue != 0, hasBit: (18, 16))
+    }
   }
 
   var clearMessageEncoding_p: Int32 {
     get { _storage.value(at: 760, hasBit: (18, 32)) }
-    set { _uniqueStorage().updateValue(at: 760, to: newValue, willBeSet: newValue != 0, hasBit: (18, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 760, to: newValue, willBeSet: newValue != 0, hasBit: (18, 32))
+    }
   }
 
   var clearMessageSetWireFormat_p: Int32 {
     get { _storage.value(at: 764, hasBit: (18, 64)) }
-    set { _uniqueStorage().updateValue(at: 764, to: newValue, willBeSet: newValue != 0, hasBit: (18, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 764, to: newValue, willBeSet: newValue != 0, hasBit: (18, 64))
+    }
   }
 
   var clearMessageValue_p: Int32 {
     get { _storage.value(at: 768, hasBit: (18, 128)) }
-    set { _uniqueStorage().updateValue(at: 768, to: newValue, willBeSet: newValue != 0, hasBit: (18, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 768, to: newValue, willBeSet: newValue != 0, hasBit: (18, 128))
+    }
   }
 
   var clearMinimumEdition_p: Int32 {
     get { _storage.value(at: 772, hasBit: (19, 1)) }
-    set { _uniqueStorage().updateValue(at: 772, to: newValue, willBeSet: newValue != 0, hasBit: (19, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 772, to: newValue, willBeSet: newValue != 0, hasBit: (19, 1))
+    }
   }
 
   var clearName_p: Int32 {
     get { _storage.value(at: 776, hasBit: (19, 2)) }
-    set { _uniqueStorage().updateValue(at: 776, to: newValue, willBeSet: newValue != 0, hasBit: (19, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 776, to: newValue, willBeSet: newValue != 0, hasBit: (19, 2))
+    }
   }
 
   var clearNamePart_p: Int32 {
     get { _storage.value(at: 780, hasBit: (19, 4)) }
-    set { _uniqueStorage().updateValue(at: 780, to: newValue, willBeSet: newValue != 0, hasBit: (19, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 780, to: newValue, willBeSet: newValue != 0, hasBit: (19, 4))
+    }
   }
 
   var clearNegativeIntValue_p: Int32 {
     get { _storage.value(at: 784, hasBit: (19, 8)) }
-    set { _uniqueStorage().updateValue(at: 784, to: newValue, willBeSet: newValue != 0, hasBit: (19, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 784, to: newValue, willBeSet: newValue != 0, hasBit: (19, 8))
+    }
   }
 
   var clearNoStandardDescriptorAccessor_p: Int32 {
     get { _storage.value(at: 788, hasBit: (19, 16)) }
-    set { _uniqueStorage().updateValue(at: 788, to: newValue, willBeSet: newValue != 0, hasBit: (19, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 788, to: newValue, willBeSet: newValue != 0, hasBit: (19, 16))
+    }
   }
 
   var clearNumber_p: Int32 {
     get { _storage.value(at: 792, hasBit: (19, 32)) }
-    set { _uniqueStorage().updateValue(at: 792, to: newValue, willBeSet: newValue != 0, hasBit: (19, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 792, to: newValue, willBeSet: newValue != 0, hasBit: (19, 32))
+    }
   }
 
   var clearObjcClassPrefix_p: Int32 {
     get { _storage.value(at: 796, hasBit: (19, 64)) }
-    set { _uniqueStorage().updateValue(at: 796, to: newValue, willBeSet: newValue != 0, hasBit: (19, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 796, to: newValue, willBeSet: newValue != 0, hasBit: (19, 64))
+    }
   }
 
   var clearOneofIndex_p: Int32 {
     get { _storage.value(at: 800, hasBit: (19, 128)) }
-    set { _uniqueStorage().updateValue(at: 800, to: newValue, willBeSet: newValue != 0, hasBit: (19, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 800, to: newValue, willBeSet: newValue != 0, hasBit: (19, 128))
+    }
   }
 
   var clearOptimizeFor_p: Int32 {
     get { _storage.value(at: 804, hasBit: (20, 1)) }
-    set { _uniqueStorage().updateValue(at: 804, to: newValue, willBeSet: newValue != 0, hasBit: (20, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 804, to: newValue, willBeSet: newValue != 0, hasBit: (20, 1))
+    }
   }
 
   var clearOptions_p: Int32 {
     get { _storage.value(at: 808, hasBit: (20, 2)) }
-    set { _uniqueStorage().updateValue(at: 808, to: newValue, willBeSet: newValue != 0, hasBit: (20, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 808, to: newValue, willBeSet: newValue != 0, hasBit: (20, 2))
+    }
   }
 
   var clearOutputType_p: Int32 {
     get { _storage.value(at: 812, hasBit: (20, 4)) }
-    set { _uniqueStorage().updateValue(at: 812, to: newValue, willBeSet: newValue != 0, hasBit: (20, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 812, to: newValue, willBeSet: newValue != 0, hasBit: (20, 4))
+    }
   }
 
   var clearOverridableFeatures_p: Int32 {
     get { _storage.value(at: 816, hasBit: (20, 8)) }
-    set { _uniqueStorage().updateValue(at: 816, to: newValue, willBeSet: newValue != 0, hasBit: (20, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 816, to: newValue, willBeSet: newValue != 0, hasBit: (20, 8))
+    }
   }
 
   var clearPackage_p: Int32 {
     get { _storage.value(at: 820, hasBit: (20, 16)) }
-    set { _uniqueStorage().updateValue(at: 820, to: newValue, willBeSet: newValue != 0, hasBit: (20, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 820, to: newValue, willBeSet: newValue != 0, hasBit: (20, 16))
+    }
   }
 
   var clearPacked_p: Int32 {
     get { _storage.value(at: 824, hasBit: (20, 32)) }
-    set { _uniqueStorage().updateValue(at: 824, to: newValue, willBeSet: newValue != 0, hasBit: (20, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 824, to: newValue, willBeSet: newValue != 0, hasBit: (20, 32))
+    }
   }
 
   var clearPhpClassPrefix_p: Int32 {
     get { _storage.value(at: 828, hasBit: (20, 64)) }
-    set { _uniqueStorage().updateValue(at: 828, to: newValue, willBeSet: newValue != 0, hasBit: (20, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 828, to: newValue, willBeSet: newValue != 0, hasBit: (20, 64))
+    }
   }
 
   var clearPhpMetadataNamespace_p: Int32 {
     get { _storage.value(at: 832, hasBit: (20, 128)) }
-    set { _uniqueStorage().updateValue(at: 832, to: newValue, willBeSet: newValue != 0, hasBit: (20, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 832, to: newValue, willBeSet: newValue != 0, hasBit: (20, 128))
+    }
   }
 
   var clearPhpNamespace_p: Int32 {
     get { _storage.value(at: 836, hasBit: (21, 1)) }
-    set { _uniqueStorage().updateValue(at: 836, to: newValue, willBeSet: newValue != 0, hasBit: (21, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 836, to: newValue, willBeSet: newValue != 0, hasBit: (21, 1))
+    }
   }
 
   var clearPopulatedOneofMember_p: Int32 {
     get { _storage.value(at: 840, hasBit: (21, 2)) }
-    set { _uniqueStorage().updateValue(at: 840, to: newValue, willBeSet: newValue != 0, hasBit: (21, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 840, to: newValue, willBeSet: newValue != 0, hasBit: (21, 2))
+    }
   }
 
   var clearPositiveIntValue_p: Int32 {
     get { _storage.value(at: 844, hasBit: (21, 4)) }
-    set { _uniqueStorage().updateValue(at: 844, to: newValue, willBeSet: newValue != 0, hasBit: (21, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 844, to: newValue, willBeSet: newValue != 0, hasBit: (21, 4))
+    }
   }
 
   var clearProto3Optional_p: Int32 {
     get { _storage.value(at: 848, hasBit: (21, 8)) }
-    set { _uniqueStorage().updateValue(at: 848, to: newValue, willBeSet: newValue != 0, hasBit: (21, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 848, to: newValue, willBeSet: newValue != 0, hasBit: (21, 8))
+    }
   }
 
   var clearPyGenericServices_p: Int32 {
     get { _storage.value(at: 852, hasBit: (21, 16)) }
-    set { _uniqueStorage().updateValue(at: 852, to: newValue, willBeSet: newValue != 0, hasBit: (21, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 852, to: newValue, willBeSet: newValue != 0, hasBit: (21, 16))
+    }
   }
 
   var clearRemovalError_p: Int32 {
     get { _storage.value(at: 856, hasBit: (21, 32)) }
-    set { _uniqueStorage().updateValue(at: 856, to: newValue, willBeSet: newValue != 0, hasBit: (21, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 856, to: newValue, willBeSet: newValue != 0, hasBit: (21, 32))
+    }
   }
 
   var clearRepeated_p: Int32 {
     get { _storage.value(at: 860, hasBit: (21, 64)) }
-    set { _uniqueStorage().updateValue(at: 860, to: newValue, willBeSet: newValue != 0, hasBit: (21, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 860, to: newValue, willBeSet: newValue != 0, hasBit: (21, 64))
+    }
   }
 
   var clearRepeatedFieldEncoding_p: Int32 {
     get { _storage.value(at: 864, hasBit: (21, 128)) }
-    set { _uniqueStorage().updateValue(at: 864, to: newValue, willBeSet: newValue != 0, hasBit: (21, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 864, to: newValue, willBeSet: newValue != 0, hasBit: (21, 128))
+    }
   }
 
   var clearRepeatedOrMapField_p: Int32 {
     get { _storage.value(at: 868, hasBit: (22, 1)) }
-    set { _uniqueStorage().updateValue(at: 868, to: newValue, willBeSet: newValue != 0, hasBit: (22, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 868, to: newValue, willBeSet: newValue != 0, hasBit: (22, 1))
+    }
   }
 
   var clearReserved_p: Int32 {
     get { _storage.value(at: 872, hasBit: (22, 2)) }
-    set { _uniqueStorage().updateValue(at: 872, to: newValue, willBeSet: newValue != 0, hasBit: (22, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 872, to: newValue, willBeSet: newValue != 0, hasBit: (22, 2))
+    }
   }
 
   var clearRetention_p: Int32 {
     get { _storage.value(at: 876, hasBit: (22, 4)) }
-    set { _uniqueStorage().updateValue(at: 876, to: newValue, willBeSet: newValue != 0, hasBit: (22, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 876, to: newValue, willBeSet: newValue != 0, hasBit: (22, 4))
+    }
   }
 
   var clearRubyPackage_p: Int32 {
     get { _storage.value(at: 880, hasBit: (22, 8)) }
-    set { _uniqueStorage().updateValue(at: 880, to: newValue, willBeSet: newValue != 0, hasBit: (22, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 880, to: newValue, willBeSet: newValue != 0, hasBit: (22, 8))
+    }
   }
 
   var clearSemantic_p: Int32 {
     get { _storage.value(at: 884, hasBit: (22, 16)) }
-    set { _uniqueStorage().updateValue(at: 884, to: newValue, willBeSet: newValue != 0, hasBit: (22, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 884, to: newValue, willBeSet: newValue != 0, hasBit: (22, 16))
+    }
   }
 
   var clearServerStreaming_p: Int32 {
     get { _storage.value(at: 888, hasBit: (22, 32)) }
-    set { _uniqueStorage().updateValue(at: 888, to: newValue, willBeSet: newValue != 0, hasBit: (22, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 888, to: newValue, willBeSet: newValue != 0, hasBit: (22, 32))
+    }
   }
 
   var clearSingularMessageField_p: Int32 {
     get { _storage.value(at: 892, hasBit: (22, 64)) }
-    set { _uniqueStorage().updateValue(at: 892, to: newValue, willBeSet: newValue != 0, hasBit: (22, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 892, to: newValue, willBeSet: newValue != 0, hasBit: (22, 64))
+    }
   }
 
   var clearSourceCodeInfo_p: Int32 {
     get { _storage.value(at: 896, hasBit: (22, 128)) }
-    set { _uniqueStorage().updateValue(at: 896, to: newValue, willBeSet: newValue != 0, hasBit: (22, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 896, to: newValue, willBeSet: newValue != 0, hasBit: (22, 128))
+    }
   }
 
   var clearSourceContext_p: Int32 {
     get { _storage.value(at: 900, hasBit: (23, 1)) }
-    set { _uniqueStorage().updateValue(at: 900, to: newValue, willBeSet: newValue != 0, hasBit: (23, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 900, to: newValue, willBeSet: newValue != 0, hasBit: (23, 1))
+    }
   }
 
   var clearSourceFile_p: Int32 {
     get { _storage.value(at: 904, hasBit: (23, 2)) }
-    set { _uniqueStorage().updateValue(at: 904, to: newValue, willBeSet: newValue != 0, hasBit: (23, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 904, to: newValue, willBeSet: newValue != 0, hasBit: (23, 2))
+    }
   }
 
   var clearStart_p: Int32 {
     get { _storage.value(at: 908, hasBit: (23, 4)) }
-    set { _uniqueStorage().updateValue(at: 908, to: newValue, willBeSet: newValue != 0, hasBit: (23, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 908, to: newValue, willBeSet: newValue != 0, hasBit: (23, 4))
+    }
   }
 
   var clearStringValue_p: Int32 {
     get { _storage.value(at: 912, hasBit: (23, 8)) }
-    set { _uniqueStorage().updateValue(at: 912, to: newValue, willBeSet: newValue != 0, hasBit: (23, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 912, to: newValue, willBeSet: newValue != 0, hasBit: (23, 8))
+    }
   }
 
   var clearSwiftPrefix_p: Int32 {
     get { _storage.value(at: 916, hasBit: (23, 16)) }
-    set { _uniqueStorage().updateValue(at: 916, to: newValue, willBeSet: newValue != 0, hasBit: (23, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 916, to: newValue, willBeSet: newValue != 0, hasBit: (23, 16))
+    }
   }
 
   var clearSyntax_p: Int32 {
     get { _storage.value(at: 920, hasBit: (23, 32)) }
-    set { _uniqueStorage().updateValue(at: 920, to: newValue, willBeSet: newValue != 0, hasBit: (23, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 920, to: newValue, willBeSet: newValue != 0, hasBit: (23, 32))
+    }
   }
 
   var clearTrailingComments_p: Int32 {
     get { _storage.value(at: 924, hasBit: (23, 64)) }
-    set { _uniqueStorage().updateValue(at: 924, to: newValue, willBeSet: newValue != 0, hasBit: (23, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 924, to: newValue, willBeSet: newValue != 0, hasBit: (23, 64))
+    }
   }
 
   var clearType_p: Int32 {
     get { _storage.value(at: 928, hasBit: (23, 128)) }
-    set { _uniqueStorage().updateValue(at: 928, to: newValue, willBeSet: newValue != 0, hasBit: (23, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 928, to: newValue, willBeSet: newValue != 0, hasBit: (23, 128))
+    }
   }
 
   var clearTypeName_p: Int32 {
     get { _storage.value(at: 932, hasBit: (24, 1)) }
-    set { _uniqueStorage().updateValue(at: 932, to: newValue, willBeSet: newValue != 0, hasBit: (24, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 932, to: newValue, willBeSet: newValue != 0, hasBit: (24, 1))
+    }
   }
 
   var clearUnverifiedLazy_p: Int32 {
     get { _storage.value(at: 936, hasBit: (24, 2)) }
-    set { _uniqueStorage().updateValue(at: 936, to: newValue, willBeSet: newValue != 0, hasBit: (24, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 936, to: newValue, willBeSet: newValue != 0, hasBit: (24, 2))
+    }
   }
 
   var clearUtf8Validation_p: Int32 {
     get { _storage.value(at: 940, hasBit: (24, 4)) }
-    set { _uniqueStorage().updateValue(at: 940, to: newValue, willBeSet: newValue != 0, hasBit: (24, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 940, to: newValue, willBeSet: newValue != 0, hasBit: (24, 4))
+    }
   }
 
   var clearValue_p: Int32 {
     get { _storage.value(at: 944, hasBit: (24, 8)) }
-    set { _uniqueStorage().updateValue(at: 944, to: newValue, willBeSet: newValue != 0, hasBit: (24, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 944, to: newValue, willBeSet: newValue != 0, hasBit: (24, 8))
+    }
   }
 
   var clearVerification_p: Int32 {
     get { _storage.value(at: 948, hasBit: (24, 16)) }
-    set { _uniqueStorage().updateValue(at: 948, to: newValue, willBeSet: newValue != 0, hasBit: (24, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 948, to: newValue, willBeSet: newValue != 0, hasBit: (24, 16))
+    }
   }
 
   var clearVisibility_p: Int32 {
     get { _storage.value(at: 952, hasBit: (24, 32)) }
-    set { _uniqueStorage().updateValue(at: 952, to: newValue, willBeSet: newValue != 0, hasBit: (24, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 952, to: newValue, willBeSet: newValue != 0, hasBit: (24, 32))
+    }
   }
 
   var clearWeak_p: Int32 {
     get { _storage.value(at: 956, hasBit: (24, 64)) }
-    set { _uniqueStorage().updateValue(at: 956, to: newValue, willBeSet: newValue != 0, hasBit: (24, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 956, to: newValue, willBeSet: newValue != 0, hasBit: (24, 64))
+    }
   }
 
   var clientStreaming: Int32 {
     get { _storage.value(at: 960, hasBit: (24, 128)) }
-    set { _uniqueStorage().updateValue(at: 960, to: newValue, willBeSet: newValue != 0, hasBit: (24, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 960, to: newValue, willBeSet: newValue != 0, hasBit: (24, 128))
+    }
   }
 
   var code: Int32 {
     get { _storage.value(at: 964, hasBit: (25, 1)) }
-    set { _uniqueStorage().updateValue(at: 964, to: newValue, willBeSet: newValue != 0, hasBit: (25, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 964, to: newValue, willBeSet: newValue != 0, hasBit: (25, 1))
+    }
   }
 
   var codeUnits: Int32 {
     get { _storage.value(at: 968, hasBit: (25, 2)) }
-    set { _uniqueStorage().updateValue(at: 968, to: newValue, willBeSet: newValue != 0, hasBit: (25, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 968, to: newValue, willBeSet: newValue != 0, hasBit: (25, 2))
+    }
   }
 
   var collection: Int32 {
     get { _storage.value(at: 972, hasBit: (25, 4)) }
-    set { _uniqueStorage().updateValue(at: 972, to: newValue, willBeSet: newValue != 0, hasBit: (25, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 972, to: newValue, willBeSet: newValue != 0, hasBit: (25, 4))
+    }
   }
 
   var complete: Int32 {
     get { _storage.value(at: 976, hasBit: (25, 8)) }
-    set { _uniqueStorage().updateValue(at: 976, to: newValue, willBeSet: newValue != 0, hasBit: (25, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 976, to: newValue, willBeSet: newValue != 0, hasBit: (25, 8))
+    }
   }
 
   var compressed: Int32 {
     get { _storage.value(at: 980, hasBit: (25, 16)) }
-    set { _uniqueStorage().updateValue(at: 980, to: newValue, willBeSet: newValue != 0, hasBit: (25, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 980, to: newValue, willBeSet: newValue != 0, hasBit: (25, 16))
+    }
   }
 
   var computedSize: Int32 {
     get { _storage.value(at: 984, hasBit: (25, 32)) }
-    set { _uniqueStorage().updateValue(at: 984, to: newValue, willBeSet: newValue != 0, hasBit: (25, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 984, to: newValue, willBeSet: newValue != 0, hasBit: (25, 32))
+    }
   }
 
   var consume: Int32 {
     get { _storage.value(at: 988, hasBit: (25, 64)) }
-    set { _uniqueStorage().updateValue(at: 988, to: newValue, willBeSet: newValue != 0, hasBit: (25, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 988, to: newValue, willBeSet: newValue != 0, hasBit: (25, 64))
+    }
   }
 
   var consumeAnyTypeUrlorExtensionName: Int32 {
     get { _storage.value(at: 992, hasBit: (25, 128)) }
-    set { _uniqueStorage().updateValue(at: 992, to: newValue, willBeSet: newValue != 0, hasBit: (25, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 992, to: newValue, willBeSet: newValue != 0, hasBit: (25, 128))
+    }
   }
 
   var consumeArray: Int32 {
     get { _storage.value(at: 996, hasBit: (26, 1)) }
-    set { _uniqueStorage().updateValue(at: 996, to: newValue, willBeSet: newValue != 0, hasBit: (26, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 996, to: newValue, willBeSet: newValue != 0, hasBit: (26, 1))
+    }
   }
 
   var consumeBool: Int32 {
     get { _storage.value(at: 1000, hasBit: (26, 2)) }
-    set { _uniqueStorage().updateValue(at: 1000, to: newValue, willBeSet: newValue != 0, hasBit: (26, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1000, to: newValue, willBeSet: newValue != 0, hasBit: (26, 2))
+    }
   }
 
   var consumeBytes: Int32 {
     get { _storage.value(at: 1004, hasBit: (26, 4)) }
-    set { _uniqueStorage().updateValue(at: 1004, to: newValue, willBeSet: newValue != 0, hasBit: (26, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1004, to: newValue, willBeSet: newValue != 0, hasBit: (26, 4))
+    }
   }
 
   var consumedBytes: Int32 {
     get { _storage.value(at: 1008, hasBit: (26, 8)) }
-    set { _uniqueStorage().updateValue(at: 1008, to: newValue, willBeSet: newValue != 0, hasBit: (26, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1008, to: newValue, willBeSet: newValue != 0, hasBit: (26, 8))
+    }
   }
 
   var consumeDouble: Int32 {
     get { _storage.value(at: 1012, hasBit: (26, 16)) }
-    set { _uniqueStorage().updateValue(at: 1012, to: newValue, willBeSet: newValue != 0, hasBit: (26, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1012, to: newValue, willBeSet: newValue != 0, hasBit: (26, 16))
+    }
   }
 
   var consumeEnumValue: Int32 {
     get { _storage.value(at: 1016, hasBit: (26, 32)) }
-    set { _uniqueStorage().updateValue(at: 1016, to: newValue, willBeSet: newValue != 0, hasBit: (26, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1016, to: newValue, willBeSet: newValue != 0, hasBit: (26, 32))
+    }
   }
 
   var consumeFieldOrExtension: Int32 {
     get { _storage.value(at: 1020, hasBit: (26, 64)) }
-    set { _uniqueStorage().updateValue(at: 1020, to: newValue, willBeSet: newValue != 0, hasBit: (26, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1020, to: newValue, willBeSet: newValue != 0, hasBit: (26, 64))
+    }
   }
 
   var consumeFieldOrExtensionIfPresent: Int32 {
     get { _storage.value(at: 1024, hasBit: (26, 128)) }
-    set { _uniqueStorage().updateValue(at: 1024, to: newValue, willBeSet: newValue != 0, hasBit: (26, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1024, to: newValue, willBeSet: newValue != 0, hasBit: (26, 128))
+    }
   }
 
   var consumeFieldSeparatorIfPresent: Int32 {
     get { _storage.value(at: 1028, hasBit: (27, 1)) }
-    set { _uniqueStorage().updateValue(at: 1028, to: newValue, willBeSet: newValue != 0, hasBit: (27, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1028, to: newValue, willBeSet: newValue != 0, hasBit: (27, 1))
+    }
   }
 
   var consumeFloat: Int32 {
     get { _storage.value(at: 1032, hasBit: (27, 2)) }
-    set { _uniqueStorage().updateValue(at: 1032, to: newValue, willBeSet: newValue != 0, hasBit: (27, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1032, to: newValue, willBeSet: newValue != 0, hasBit: (27, 2))
+    }
   }
 
   var consumeIdentifier: Int32 {
     get { _storage.value(at: 1036, hasBit: (27, 4)) }
-    set { _uniqueStorage().updateValue(at: 1036, to: newValue, willBeSet: newValue != 0, hasBit: (27, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1036, to: newValue, willBeSet: newValue != 0, hasBit: (27, 4))
+    }
   }
 
   var consumeIfPresent: Int32 {
     get { _storage.value(at: 1040, hasBit: (27, 8)) }
-    set { _uniqueStorage().updateValue(at: 1040, to: newValue, willBeSet: newValue != 0, hasBit: (27, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1040, to: newValue, willBeSet: newValue != 0, hasBit: (27, 8))
+    }
   }
 
   var consumeLineComment: Int32 {
     get { _storage.value(at: 1044, hasBit: (27, 16)) }
-    set { _uniqueStorage().updateValue(at: 1044, to: newValue, willBeSet: newValue != 0, hasBit: (27, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1044, to: newValue, willBeSet: newValue != 0, hasBit: (27, 16))
+    }
   }
 
   var consumeNullIfPresent: Int32 {
     get { _storage.value(at: 1048, hasBit: (27, 32)) }
-    set { _uniqueStorage().updateValue(at: 1048, to: newValue, willBeSet: newValue != 0, hasBit: (27, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1048, to: newValue, willBeSet: newValue != 0, hasBit: (27, 32))
+    }
   }
 
   var consumeObject: Int32 {
     get { _storage.value(at: 1052, hasBit: (27, 64)) }
-    set { _uniqueStorage().updateValue(at: 1052, to: newValue, willBeSet: newValue != 0, hasBit: (27, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1052, to: newValue, willBeSet: newValue != 0, hasBit: (27, 64))
+    }
   }
 
   var consumePossibleArray: Int32 {
     get { _storage.value(at: 1056, hasBit: (27, 128)) }
-    set { _uniqueStorage().updateValue(at: 1056, to: newValue, willBeSet: newValue != 0, hasBit: (27, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1056, to: newValue, willBeSet: newValue != 0, hasBit: (27, 128))
+    }
   }
 
   var consumePrefix: Int32 {
     get { _storage.value(at: 1060, hasBit: (28, 1)) }
-    set { _uniqueStorage().updateValue(at: 1060, to: newValue, willBeSet: newValue != 0, hasBit: (28, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1060, to: newValue, willBeSet: newValue != 0, hasBit: (28, 1))
+    }
   }
 
   var consumeSignedInteger: Int32 {
     get { _storage.value(at: 1064, hasBit: (28, 2)) }
-    set { _uniqueStorage().updateValue(at: 1064, to: newValue, willBeSet: newValue != 0, hasBit: (28, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1064, to: newValue, willBeSet: newValue != 0, hasBit: (28, 2))
+    }
   }
 
   var consumeString: Int32 {
     get { _storage.value(at: 1068, hasBit: (28, 4)) }
-    set { _uniqueStorage().updateValue(at: 1068, to: newValue, willBeSet: newValue != 0, hasBit: (28, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1068, to: newValue, willBeSet: newValue != 0, hasBit: (28, 4))
+    }
   }
 
   var consumeUnsignedDecimalAsDouble: Int32 {
     get { _storage.value(at: 1072, hasBit: (28, 8)) }
-    set { _uniqueStorage().updateValue(at: 1072, to: newValue, willBeSet: newValue != 0, hasBit: (28, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1072, to: newValue, willBeSet: newValue != 0, hasBit: (28, 8))
+    }
   }
 
   var consumeUnsignedInteger: Int32 {
     get { _storage.value(at: 1076, hasBit: (28, 16)) }
-    set { _uniqueStorage().updateValue(at: 1076, to: newValue, willBeSet: newValue != 0, hasBit: (28, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1076, to: newValue, willBeSet: newValue != 0, hasBit: (28, 16))
+    }
   }
 
   var contains: Int32 {
     get { _storage.value(at: 1080, hasBit: (28, 32)) }
-    set { _uniqueStorage().updateValue(at: 1080, to: newValue, willBeSet: newValue != 0, hasBit: (28, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1080, to: newValue, willBeSet: newValue != 0, hasBit: (28, 32))
+    }
   }
 
   var contentsOf: Int32 {
     get { _storage.value(at: 1084, hasBit: (28, 64)) }
-    set { _uniqueStorage().updateValue(at: 1084, to: newValue, willBeSet: newValue != 0, hasBit: (28, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1084, to: newValue, willBeSet: newValue != 0, hasBit: (28, 64))
+    }
   }
 
   var context: Int32 {
     get { _storage.value(at: 1088, hasBit: (28, 128)) }
-    set { _uniqueStorage().updateValue(at: 1088, to: newValue, willBeSet: newValue != 0, hasBit: (28, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1088, to: newValue, willBeSet: newValue != 0, hasBit: (28, 128))
+    }
   }
 
   var contiguousBytes: Int32 {
     get { _storage.value(at: 1092, hasBit: (29, 1)) }
-    set { _uniqueStorage().updateValue(at: 1092, to: newValue, willBeSet: newValue != 0, hasBit: (29, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1092, to: newValue, willBeSet: newValue != 0, hasBit: (29, 1))
+    }
   }
 
   var convenience: Int32 {
     get { _storage.value(at: 1096, hasBit: (29, 2)) }
-    set { _uniqueStorage().updateValue(at: 1096, to: newValue, willBeSet: newValue != 0, hasBit: (29, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1096, to: newValue, willBeSet: newValue != 0, hasBit: (29, 2))
+    }
   }
 
   var convention: Int32 {
     get { _storage.value(at: 1100, hasBit: (29, 4)) }
-    set { _uniqueStorage().updateValue(at: 1100, to: newValue, willBeSet: newValue != 0, hasBit: (29, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1100, to: newValue, willBeSet: newValue != 0, hasBit: (29, 4))
+    }
   }
 
   var copy: Int32 {
     get { _storage.value(at: 1104, hasBit: (29, 8)) }
-    set { _uniqueStorage().updateValue(at: 1104, to: newValue, willBeSet: newValue != 0, hasBit: (29, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1104, to: newValue, willBeSet: newValue != 0, hasBit: (29, 8))
+    }
   }
 
   var count: Int32 {
     get { _storage.value(at: 1108, hasBit: (29, 16)) }
-    set { _uniqueStorage().updateValue(at: 1108, to: newValue, willBeSet: newValue != 0, hasBit: (29, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1108, to: newValue, willBeSet: newValue != 0, hasBit: (29, 16))
+    }
   }
 
   var countForTesting: Int32 {
     get { _storage.value(at: 1112, hasBit: (29, 32)) }
-    set { _uniqueStorage().updateValue(at: 1112, to: newValue, willBeSet: newValue != 0, hasBit: (29, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1112, to: newValue, willBeSet: newValue != 0, hasBit: (29, 32))
+    }
   }
 
   var countVarintsInBuffer: Int32 {
     get { _storage.value(at: 1116, hasBit: (29, 64)) }
-    set { _uniqueStorage().updateValue(at: 1116, to: newValue, willBeSet: newValue != 0, hasBit: (29, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1116, to: newValue, willBeSet: newValue != 0, hasBit: (29, 64))
+    }
   }
 
   var create: Int32 {
     get { _storage.value(at: 1120, hasBit: (29, 128)) }
-    set { _uniqueStorage().updateValue(at: 1120, to: newValue, willBeSet: newValue != 0, hasBit: (29, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1120, to: newValue, willBeSet: newValue != 0, hasBit: (29, 128))
+    }
   }
 
   var csharpNamespace: Int32 {
     get { _storage.value(at: 1124, hasBit: (30, 1)) }
-    set { _uniqueStorage().updateValue(at: 1124, to: newValue, willBeSet: newValue != 0, hasBit: (30, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1124, to: newValue, willBeSet: newValue != 0, hasBit: (30, 1))
+    }
   }
 
   var ctype: Int32 {
     get { _storage.value(at: 1128, hasBit: (30, 2)) }
-    set { _uniqueStorage().updateValue(at: 1128, to: newValue, willBeSet: newValue != 0, hasBit: (30, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1128, to: newValue, willBeSet: newValue != 0, hasBit: (30, 2))
+    }
   }
 
   var cumulative: Int32 {
     get { _storage.value(at: 1132, hasBit: (30, 4)) }
-    set { _uniqueStorage().updateValue(at: 1132, to: newValue, willBeSet: newValue != 0, hasBit: (30, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1132, to: newValue, willBeSet: newValue != 0, hasBit: (30, 4))
+    }
   }
 
   var cumulativeFrequency: Int32 {
     get { _storage.value(at: 1136, hasBit: (30, 8)) }
-    set { _uniqueStorage().updateValue(at: 1136, to: newValue, willBeSet: newValue != 0, hasBit: (30, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1136, to: newValue, willBeSet: newValue != 0, hasBit: (30, 8))
+    }
   }
 
   var current: Int32 {
     get { _storage.value(at: 1140, hasBit: (30, 16)) }
-    set { _uniqueStorage().updateValue(at: 1140, to: newValue, willBeSet: newValue != 0, hasBit: (30, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1140, to: newValue, willBeSet: newValue != 0, hasBit: (30, 16))
+    }
   }
 
   var currentOffset: Int32 {
     get { _storage.value(at: 1144, hasBit: (30, 32)) }
-    set { _uniqueStorage().updateValue(at: 1144, to: newValue, willBeSet: newValue != 0, hasBit: (30, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1144, to: newValue, willBeSet: newValue != 0, hasBit: (30, 32))
+    }
   }
 
   var currentSchema: Int32 {
     get { _storage.value(at: 1148, hasBit: (30, 64)) }
-    set { _uniqueStorage().updateValue(at: 1148, to: newValue, willBeSet: newValue != 0, hasBit: (30, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1148, to: newValue, willBeSet: newValue != 0, hasBit: (30, 64))
+    }
   }
 
   var currentSum: Int32 {
     get { _storage.value(at: 1152, hasBit: (30, 128)) }
-    set { _uniqueStorage().updateValue(at: 1152, to: newValue, willBeSet: newValue != 0, hasBit: (30, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1152, to: newValue, willBeSet: newValue != 0, hasBit: (30, 128))
+    }
   }
 
   var cursor: Int32 {
     get { _storage.value(at: 1156, hasBit: (31, 1)) }
-    set { _uniqueStorage().updateValue(at: 1156, to: newValue, willBeSet: newValue != 0, hasBit: (31, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1156, to: newValue, willBeSet: newValue != 0, hasBit: (31, 1))
+    }
   }
 
   var customDebugStringConvertible: Int32 {
     get { _storage.value(at: 1160, hasBit: (31, 2)) }
-    set { _uniqueStorage().updateValue(at: 1160, to: newValue, willBeSet: newValue != 0, hasBit: (31, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1160, to: newValue, willBeSet: newValue != 0, hasBit: (31, 2))
+    }
   }
 
   var customStringConvertible: Int32 {
     get { _storage.value(at: 1164, hasBit: (31, 4)) }
-    set { _uniqueStorage().updateValue(at: 1164, to: newValue, willBeSet: newValue != 0, hasBit: (31, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1164, to: newValue, willBeSet: newValue != 0, hasBit: (31, 4))
+    }
   }
 
   var data: Int32 {
     get { _storage.value(at: 1168, hasBit: (31, 8)) }
-    set { _uniqueStorage().updateValue(at: 1168, to: newValue, willBeSet: newValue != 0, hasBit: (31, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1168, to: newValue, willBeSet: newValue != 0, hasBit: (31, 8))
+    }
   }
 
   var date: Int32 {
     get { _storage.value(at: 1172, hasBit: (31, 16)) }
-    set { _uniqueStorage().updateValue(at: 1172, to: newValue, willBeSet: newValue != 0, hasBit: (31, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1172, to: newValue, willBeSet: newValue != 0, hasBit: (31, 16))
+    }
   }
 
   var daySec: Int32 {
     get { _storage.value(at: 1176, hasBit: (31, 32)) }
-    set { _uniqueStorage().updateValue(at: 1176, to: newValue, willBeSet: newValue != 0, hasBit: (31, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1176, to: newValue, willBeSet: newValue != 0, hasBit: (31, 32))
+    }
   }
 
   var daysSinceEpoch: Int32 {
     get { _storage.value(at: 1180, hasBit: (31, 64)) }
-    set { _uniqueStorage().updateValue(at: 1180, to: newValue, willBeSet: newValue != 0, hasBit: (31, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1180, to: newValue, willBeSet: newValue != 0, hasBit: (31, 64))
+    }
   }
 
   var debugDescription_p: Int32 {
     get { _storage.value(at: 1184, hasBit: (31, 128)) }
-    set { _uniqueStorage().updateValue(at: 1184, to: newValue, willBeSet: newValue != 0, hasBit: (31, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1184, to: newValue, willBeSet: newValue != 0, hasBit: (31, 128))
+    }
   }
 
   var debugRedact: Int32 {
     get { _storage.value(at: 1188, hasBit: (32, 1)) }
-    set { _uniqueStorage().updateValue(at: 1188, to: newValue, willBeSet: newValue != 0, hasBit: (32, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1188, to: newValue, willBeSet: newValue != 0, hasBit: (32, 1))
+    }
   }
 
   var declaration: Int32 {
     get { _storage.value(at: 1192, hasBit: (32, 2)) }
-    set { _uniqueStorage().updateValue(at: 1192, to: newValue, willBeSet: newValue != 0, hasBit: (32, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1192, to: newValue, willBeSet: newValue != 0, hasBit: (32, 2))
+    }
   }
 
   var decode: Int32 {
     get { _storage.value(at: 1196, hasBit: (32, 4)) }
-    set { _uniqueStorage().updateValue(at: 1196, to: newValue, willBeSet: newValue != 0, hasBit: (32, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1196, to: newValue, willBeSet: newValue != 0, hasBit: (32, 4))
+    }
   }
 
   var decodeNextExtension: Int32 {
     get { _storage.value(at: 1200, hasBit: (32, 8)) }
-    set { _uniqueStorage().updateValue(at: 1200, to: newValue, willBeSet: newValue != 0, hasBit: (32, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1200, to: newValue, willBeSet: newValue != 0, hasBit: (32, 8))
+    }
   }
 
   var decodingOptions: Int32 {
     get { _storage.value(at: 1204, hasBit: (32, 16)) }
-    set { _uniqueStorage().updateValue(at: 1204, to: newValue, willBeSet: newValue != 0, hasBit: (32, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1204, to: newValue, willBeSet: newValue != 0, hasBit: (32, 16))
+    }
   }
 
   var decompress: Int32 {
     get { _storage.value(at: 1208, hasBit: (32, 32)) }
-    set { _uniqueStorage().updateValue(at: 1208, to: newValue, willBeSet: newValue != 0, hasBit: (32, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1208, to: newValue, willBeSet: newValue != 0, hasBit: (32, 32))
+    }
   }
 
   var decompressingIfNeeded: Int32 {
     get { _storage.value(at: 1212, hasBit: (32, 64)) }
-    set { _uniqueStorage().updateValue(at: 1212, to: newValue, willBeSet: newValue != 0, hasBit: (32, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1212, to: newValue, willBeSet: newValue != 0, hasBit: (32, 64))
+    }
   }
 
   var decrementRecursionBudget: Int32 {
     get { _storage.value(at: 1216, hasBit: (32, 128)) }
-    set { _uniqueStorage().updateValue(at: 1216, to: newValue, willBeSet: newValue != 0, hasBit: (32, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1216, to: newValue, willBeSet: newValue != 0, hasBit: (32, 128))
+    }
   }
 
   var `default`: Int32 {
     get { _storage.value(at: 1220, hasBit: (33, 1)) }
-    set { _uniqueStorage().updateValue(at: 1220, to: newValue, willBeSet: newValue != 0, hasBit: (33, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1220, to: newValue, willBeSet: newValue != 0, hasBit: (33, 1))
+    }
   }
 
   var defaultAnyTypeUrlprefix: Int32 {
     get { _storage.value(at: 1224, hasBit: (33, 2)) }
-    set { _uniqueStorage().updateValue(at: 1224, to: newValue, willBeSet: newValue != 0, hasBit: (33, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1224, to: newValue, willBeSet: newValue != 0, hasBit: (33, 2))
+    }
   }
 
   var defaults: Int32 {
     get { _storage.value(at: 1228, hasBit: (33, 4)) }
-    set { _uniqueStorage().updateValue(at: 1228, to: newValue, willBeSet: newValue != 0, hasBit: (33, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1228, to: newValue, willBeSet: newValue != 0, hasBit: (33, 4))
+    }
   }
 
   var defaultSymbolVisibility: Int32 {
     get { _storage.value(at: 1232, hasBit: (33, 8)) }
-    set { _uniqueStorage().updateValue(at: 1232, to: newValue, willBeSet: newValue != 0, hasBit: (33, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1232, to: newValue, willBeSet: newValue != 0, hasBit: (33, 8))
+    }
   }
 
   var defaultValue: Int32 {
     get { _storage.value(at: 1236, hasBit: (33, 16)) }
-    set { _uniqueStorage().updateValue(at: 1236, to: newValue, willBeSet: newValue != 0, hasBit: (33, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1236, to: newValue, willBeSet: newValue != 0, hasBit: (33, 16))
+    }
   }
 
   var deinitializeField: Int32 {
     get { _storage.value(at: 1240, hasBit: (33, 32)) }
-    set { _uniqueStorage().updateValue(at: 1240, to: newValue, willBeSet: newValue != 0, hasBit: (33, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1240, to: newValue, willBeSet: newValue != 0, hasBit: (33, 32))
+    }
   }
 
   var deinitializeFieldForced: Int32 {
     get { _storage.value(at: 1244, hasBit: (33, 64)) }
-    set { _uniqueStorage().updateValue(at: 1244, to: newValue, willBeSet: newValue != 0, hasBit: (33, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1244, to: newValue, willBeSet: newValue != 0, hasBit: (33, 64))
+    }
   }
 
   var deinitializeSubmessage: Int32 {
     get { _storage.value(at: 1248, hasBit: (33, 128)) }
-    set { _uniqueStorage().updateValue(at: 1248, to: newValue, willBeSet: newValue != 0, hasBit: (33, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1248, to: newValue, willBeSet: newValue != 0, hasBit: (33, 128))
+    }
   }
 
   var delimiter: Int32 {
     get { _storage.value(at: 1252, hasBit: (34, 1)) }
-    set { _uniqueStorage().updateValue(at: 1252, to: newValue, willBeSet: newValue != 0, hasBit: (34, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1252, to: newValue, willBeSet: newValue != 0, hasBit: (34, 1))
+    }
   }
 
   var denseBelow: Int32 {
     get { _storage.value(at: 1256, hasBit: (34, 2)) }
-    set { _uniqueStorage().updateValue(at: 1256, to: newValue, willBeSet: newValue != 0, hasBit: (34, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1256, to: newValue, willBeSet: newValue != 0, hasBit: (34, 2))
+    }
   }
 
   var dependency: Int32 {
     get { _storage.value(at: 1260, hasBit: (34, 4)) }
-    set { _uniqueStorage().updateValue(at: 1260, to: newValue, willBeSet: newValue != 0, hasBit: (34, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1260, to: newValue, willBeSet: newValue != 0, hasBit: (34, 4))
+    }
   }
 
   var deprecated: Int32 {
     get { _storage.value(at: 1264, hasBit: (34, 8)) }
-    set { _uniqueStorage().updateValue(at: 1264, to: newValue, willBeSet: newValue != 0, hasBit: (34, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1264, to: newValue, willBeSet: newValue != 0, hasBit: (34, 8))
+    }
   }
 
   var deprecatedLegacyJsonFieldConflicts: Int32 {
     get { _storage.value(at: 1268, hasBit: (34, 16)) }
-    set { _uniqueStorage().updateValue(at: 1268, to: newValue, willBeSet: newValue != 0, hasBit: (34, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1268, to: newValue, willBeSet: newValue != 0, hasBit: (34, 16))
+    }
   }
 
   var deprecationWarning: Int32 {
     get { _storage.value(at: 1272, hasBit: (34, 32)) }
-    set { _uniqueStorage().updateValue(at: 1272, to: newValue, willBeSet: newValue != 0, hasBit: (34, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1272, to: newValue, willBeSet: newValue != 0, hasBit: (34, 32))
+    }
   }
 
   var description_p: Int32 {
     get { _storage.value(at: 1276, hasBit: (34, 64)) }
-    set { _uniqueStorage().updateValue(at: 1276, to: newValue, willBeSet: newValue != 0, hasBit: (34, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1276, to: newValue, willBeSet: newValue != 0, hasBit: (34, 64))
+    }
   }
 
   var dest: Int32 {
     get { _storage.value(at: 1280, hasBit: (34, 128)) }
-    set { _uniqueStorage().updateValue(at: 1280, to: newValue, willBeSet: newValue != 0, hasBit: (34, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1280, to: newValue, willBeSet: newValue != 0, hasBit: (34, 128))
+    }
   }
 
   var destroy: Int32 {
     get { _storage.value(at: 1284, hasBit: (35, 1)) }
-    set { _uniqueStorage().updateValue(at: 1284, to: newValue, willBeSet: newValue != 0, hasBit: (35, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1284, to: newValue, willBeSet: newValue != 0, hasBit: (35, 1))
+    }
   }
 
   var dictionaryLiteral: Int32 {
     get { _storage.value(at: 1288, hasBit: (35, 2)) }
-    set { _uniqueStorage().updateValue(at: 1288, to: newValue, willBeSet: newValue != 0, hasBit: (35, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1288, to: newValue, willBeSet: newValue != 0, hasBit: (35, 2))
+    }
   }
 
   var digit0: Int32 {
     get { _storage.value(at: 1292, hasBit: (35, 4)) }
-    set { _uniqueStorage().updateValue(at: 1292, to: newValue, willBeSet: newValue != 0, hasBit: (35, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1292, to: newValue, willBeSet: newValue != 0, hasBit: (35, 4))
+    }
   }
 
   var digit1: Int32 {
     get { _storage.value(at: 1296, hasBit: (35, 8)) }
-    set { _uniqueStorage().updateValue(at: 1296, to: newValue, willBeSet: newValue != 0, hasBit: (35, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1296, to: newValue, willBeSet: newValue != 0, hasBit: (35, 8))
+    }
   }
 
   var digitCount: Int32 {
     get { _storage.value(at: 1300, hasBit: (35, 16)) }
-    set { _uniqueStorage().updateValue(at: 1300, to: newValue, willBeSet: newValue != 0, hasBit: (35, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1300, to: newValue, willBeSet: newValue != 0, hasBit: (35, 16))
+    }
   }
 
   var digits: Int32 {
     get { _storage.value(at: 1304, hasBit: (35, 32)) }
-    set { _uniqueStorage().updateValue(at: 1304, to: newValue, willBeSet: newValue != 0, hasBit: (35, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1304, to: newValue, willBeSet: newValue != 0, hasBit: (35, 32))
+    }
   }
 
   var digitValue: Int32 {
     get { _storage.value(at: 1308, hasBit: (35, 64)) }
-    set { _uniqueStorage().updateValue(at: 1308, to: newValue, willBeSet: newValue != 0, hasBit: (35, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1308, to: newValue, willBeSet: newValue != 0, hasBit: (35, 64))
+    }
   }
 
   var discardableResult: Int32 {
     get { _storage.value(at: 1312, hasBit: (35, 128)) }
-    set { _uniqueStorage().updateValue(at: 1312, to: newValue, willBeSet: newValue != 0, hasBit: (35, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1312, to: newValue, willBeSet: newValue != 0, hasBit: (35, 128))
+    }
   }
 
   var discardUnknownFields: Int32 {
     get { _storage.value(at: 1316, hasBit: (36, 1)) }
-    set { _uniqueStorage().updateValue(at: 1316, to: newValue, willBeSet: newValue != 0, hasBit: (36, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1316, to: newValue, willBeSet: newValue != 0, hasBit: (36, 1))
+    }
   }
 
   var double: Int32 {
     get { _storage.value(at: 1320, hasBit: (36, 2)) }
-    set { _uniqueStorage().updateValue(at: 1320, to: newValue, willBeSet: newValue != 0, hasBit: (36, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1320, to: newValue, willBeSet: newValue != 0, hasBit: (36, 2))
+    }
   }
 
   var doubleValue: Int32 {
     get { _storage.value(at: 1324, hasBit: (36, 4)) }
-    set { _uniqueStorage().updateValue(at: 1324, to: newValue, willBeSet: newValue != 0, hasBit: (36, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1324, to: newValue, willBeSet: newValue != 0, hasBit: (36, 4))
+    }
   }
 
   var doubleValueValue: Int32 {
     get { _storage.value(at: 1328, hasBit: (36, 8)) }
-    set { _uniqueStorage().updateValue(at: 1328, to: newValue, willBeSet: newValue != 0, hasBit: (36, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1328, to: newValue, willBeSet: newValue != 0, hasBit: (36, 8))
+    }
   }
 
   var duplicateAnyTypeURL: Int32 {
     get { _storage.value(at: 1332, hasBit: (36, 16)) }
-    set { _uniqueStorage().updateValue(at: 1332, to: newValue, willBeSet: newValue != 0, hasBit: (36, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1332, to: newValue, willBeSet: newValue != 0, hasBit: (36, 16))
+    }
   }
 
   var duplicateSingularField: Int32 {
     get { _storage.value(at: 1336, hasBit: (36, 32)) }
-    set { _uniqueStorage().updateValue(at: 1336, to: newValue, willBeSet: newValue != 0, hasBit: (36, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1336, to: newValue, willBeSet: newValue != 0, hasBit: (36, 32))
+    }
   }
 
   var duration: Int32 {
     get { _storage.value(at: 1340, hasBit: (36, 64)) }
-    set { _uniqueStorage().updateValue(at: 1340, to: newValue, willBeSet: newValue != 0, hasBit: (36, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1340, to: newValue, willBeSet: newValue != 0, hasBit: (36, 64))
+    }
   }
 
   var durationNanos: Int32 {
     get { _storage.value(at: 1344, hasBit: (36, 128)) }
-    set { _uniqueStorage().updateValue(at: 1344, to: newValue, willBeSet: newValue != 0, hasBit: (36, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1344, to: newValue, willBeSet: newValue != 0, hasBit: (36, 128))
+    }
   }
 
   var durationSeconds: Int32 {
     get { _storage.value(at: 1348, hasBit: (37, 1)) }
-    set { _uniqueStorage().updateValue(at: 1348, to: newValue, willBeSet: newValue != 0, hasBit: (37, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1348, to: newValue, willBeSet: newValue != 0, hasBit: (37, 1))
+    }
   }
 
   var dynamicLookupThunk: Int32 {
     get { _storage.value(at: 1352, hasBit: (37, 2)) }
-    set { _uniqueStorage().updateValue(at: 1352, to: newValue, willBeSet: newValue != 0, hasBit: (37, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1352, to: newValue, willBeSet: newValue != 0, hasBit: (37, 2))
+    }
   }
 
   var dynamicMapWitnessThunk: Int32 {
     get { _storage.value(at: 1356, hasBit: (37, 4)) }
-    set { _uniqueStorage().updateValue(at: 1356, to: newValue, willBeSet: newValue != 0, hasBit: (37, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1356, to: newValue, willBeSet: newValue != 0, hasBit: (37, 4))
+    }
   }
 
   var e: Int32 {
     get { _storage.value(at: 1360, hasBit: (37, 8)) }
-    set { _uniqueStorage().updateValue(at: 1360, to: newValue, willBeSet: newValue != 0, hasBit: (37, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1360, to: newValue, willBeSet: newValue != 0, hasBit: (37, 8))
+    }
   }
 
   var edition: Int32 {
     get { _storage.value(at: 1364, hasBit: (37, 16)) }
-    set { _uniqueStorage().updateValue(at: 1364, to: newValue, willBeSet: newValue != 0, hasBit: (37, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1364, to: newValue, willBeSet: newValue != 0, hasBit: (37, 16))
+    }
   }
 
   var editionDefault: Int32 {
     get { _storage.value(at: 1368, hasBit: (37, 32)) }
-    set { _uniqueStorage().updateValue(at: 1368, to: newValue, willBeSet: newValue != 0, hasBit: (37, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1368, to: newValue, willBeSet: newValue != 0, hasBit: (37, 32))
+    }
   }
 
   var editionDefaults: Int32 {
     get { _storage.value(at: 1372, hasBit: (37, 64)) }
-    set { _uniqueStorage().updateValue(at: 1372, to: newValue, willBeSet: newValue != 0, hasBit: (37, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1372, to: newValue, willBeSet: newValue != 0, hasBit: (37, 64))
+    }
   }
 
   var editionDeprecated: Int32 {
     get { _storage.value(at: 1376, hasBit: (37, 128)) }
-    set { _uniqueStorage().updateValue(at: 1376, to: newValue, willBeSet: newValue != 0, hasBit: (37, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1376, to: newValue, willBeSet: newValue != 0, hasBit: (37, 128))
+    }
   }
 
   var editionIntroduced: Int32 {
     get { _storage.value(at: 1380, hasBit: (38, 1)) }
-    set { _uniqueStorage().updateValue(at: 1380, to: newValue, willBeSet: newValue != 0, hasBit: (38, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1380, to: newValue, willBeSet: newValue != 0, hasBit: (38, 1))
+    }
   }
 
   var editionRemoved: Int32 {
     get { _storage.value(at: 1384, hasBit: (38, 2)) }
-    set { _uniqueStorage().updateValue(at: 1384, to: newValue, willBeSet: newValue != 0, hasBit: (38, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1384, to: newValue, willBeSet: newValue != 0, hasBit: (38, 2))
+    }
   }
 
   var element: Int32 {
     get { _storage.value(at: 1388, hasBit: (38, 4)) }
-    set { _uniqueStorage().updateValue(at: 1388, to: newValue, willBeSet: newValue != 0, hasBit: (38, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1388, to: newValue, willBeSet: newValue != 0, hasBit: (38, 4))
+    }
   }
 
   var elementCount: Int32 {
     get { _storage.value(at: 1392, hasBit: (38, 8)) }
-    set { _uniqueStorage().updateValue(at: 1392, to: newValue, willBeSet: newValue != 0, hasBit: (38, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1392, to: newValue, willBeSet: newValue != 0, hasBit: (38, 8))
+    }
   }
 
   var elements: Int32 {
     get { _storage.value(at: 1396, hasBit: (38, 16)) }
-    set { _uniqueStorage().updateValue(at: 1396, to: newValue, willBeSet: newValue != 0, hasBit: (38, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1396, to: newValue, willBeSet: newValue != 0, hasBit: (38, 16))
+    }
   }
 
   var elementsBuffer: Int32 {
     get { _storage.value(at: 1400, hasBit: (38, 32)) }
-    set { _uniqueStorage().updateValue(at: 1400, to: newValue, willBeSet: newValue != 0, hasBit: (38, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1400, to: newValue, willBeSet: newValue != 0, hasBit: (38, 32))
+    }
   }
 
   var elementsReader: Int32 {
     get { _storage.value(at: 1404, hasBit: (38, 64)) }
-    set { _uniqueStorage().updateValue(at: 1404, to: newValue, willBeSet: newValue != 0, hasBit: (38, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1404, to: newValue, willBeSet: newValue != 0, hasBit: (38, 64))
+    }
   }
 
   var `else`: Int32 {
     get { _storage.value(at: 1408, hasBit: (38, 128)) }
-    set { _uniqueStorage().updateValue(at: 1408, to: newValue, willBeSet: newValue != 0, hasBit: (38, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1408, to: newValue, willBeSet: newValue != 0, hasBit: (38, 128))
+    }
   }
 
   var emitExtensionFieldName: Int32 {
     get { _storage.value(at: 1412, hasBit: (39, 1)) }
-    set { _uniqueStorage().updateValue(at: 1412, to: newValue, willBeSet: newValue != 0, hasBit: (39, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1412, to: newValue, willBeSet: newValue != 0, hasBit: (39, 1))
+    }
   }
 
   var emitFieldName: Int32 {
     get { _storage.value(at: 1416, hasBit: (39, 2)) }
-    set { _uniqueStorage().updateValue(at: 1416, to: newValue, willBeSet: newValue != 0, hasBit: (39, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1416, to: newValue, willBeSet: newValue != 0, hasBit: (39, 2))
+    }
   }
 
   var emitFieldNumber: Int32 {
     get { _storage.value(at: 1420, hasBit: (39, 4)) }
-    set { _uniqueStorage().updateValue(at: 1420, to: newValue, willBeSet: newValue != 0, hasBit: (39, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1420, to: newValue, willBeSet: newValue != 0, hasBit: (39, 4))
+    }
   }
 
   var emitRepeatedField: Int32 {
     get { _storage.value(at: 1424, hasBit: (39, 8)) }
-    set { _uniqueStorage().updateValue(at: 1424, to: newValue, willBeSet: newValue != 0, hasBit: (39, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1424, to: newValue, willBeSet: newValue != 0, hasBit: (39, 8))
+    }
   }
 
   var emitValue: Int32 {
     get { _storage.value(at: 1428, hasBit: (39, 16)) }
-    set { _uniqueStorage().updateValue(at: 1428, to: newValue, willBeSet: newValue != 0, hasBit: (39, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1428, to: newValue, willBeSet: newValue != 0, hasBit: (39, 16))
+    }
   }
 
   var emptyAnyTypeURL: Int32 {
     get { _storage.value(at: 1432, hasBit: (39, 32)) }
-    set { _uniqueStorage().updateValue(at: 1432, to: newValue, willBeSet: newValue != 0, hasBit: (39, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1432, to: newValue, willBeSet: newValue != 0, hasBit: (39, 32))
+    }
   }
 
   var encodeAsBytes: Int32 {
     get { _storage.value(at: 1436, hasBit: (39, 64)) }
-    set { _uniqueStorage().updateValue(at: 1436, to: newValue, willBeSet: newValue != 0, hasBit: (39, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1436, to: newValue, willBeSet: newValue != 0, hasBit: (39, 64))
+    }
   }
 
   var encodedSize: Int32 {
     get { _storage.value(at: 1440, hasBit: (39, 128)) }
-    set { _uniqueStorage().updateValue(at: 1440, to: newValue, willBeSet: newValue != 0, hasBit: (39, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1440, to: newValue, willBeSet: newValue != 0, hasBit: (39, 128))
+    }
   }
 
   var encoder: Int32 {
     get { _storage.value(at: 1444, hasBit: (40, 1)) }
-    set { _uniqueStorage().updateValue(at: 1444, to: newValue, willBeSet: newValue != 0, hasBit: (40, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1444, to: newValue, willBeSet: newValue != 0, hasBit: (40, 1))
+    }
   }
 
   var end: Int32 {
     get { _storage.value(at: 1448, hasBit: (40, 2)) }
-    set { _uniqueStorage().updateValue(at: 1448, to: newValue, willBeSet: newValue != 0, hasBit: (40, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1448, to: newValue, willBeSet: newValue != 0, hasBit: (40, 2))
+    }
   }
 
   var endArray: Int32 {
     get { _storage.value(at: 1452, hasBit: (40, 4)) }
-    set { _uniqueStorage().updateValue(at: 1452, to: newValue, willBeSet: newValue != 0, hasBit: (40, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1452, to: newValue, willBeSet: newValue != 0, hasBit: (40, 4))
+    }
   }
 
   var endMessageField: Int32 {
     get { _storage.value(at: 1456, hasBit: (40, 8)) }
-    set { _uniqueStorage().updateValue(at: 1456, to: newValue, willBeSet: newValue != 0, hasBit: (40, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1456, to: newValue, willBeSet: newValue != 0, hasBit: (40, 8))
+    }
   }
 
   var endRegularField: Int32 {
     get { _storage.value(at: 1460, hasBit: (40, 16)) }
-    set { _uniqueStorage().updateValue(at: 1460, to: newValue, willBeSet: newValue != 0, hasBit: (40, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1460, to: newValue, willBeSet: newValue != 0, hasBit: (40, 16))
+    }
   }
 
   var enforceNamingStyle: Int32 {
     get { _storage.value(at: 1464, hasBit: (40, 32)) }
-    set { _uniqueStorage().updateValue(at: 1464, to: newValue, willBeSet: newValue != 0, hasBit: (40, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1464, to: newValue, willBeSet: newValue != 0, hasBit: (40, 32))
+    }
   }
 
   var enforceProtoLimits: Int32 {
     get { _storage.value(at: 1468, hasBit: (40, 64)) }
-    set { _uniqueStorage().updateValue(at: 1468, to: newValue, willBeSet: newValue != 0, hasBit: (40, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1468, to: newValue, willBeSet: newValue != 0, hasBit: (40, 64))
+    }
   }
 
   var `enum`: Int32 {
     get { _storage.value(at: 1472, hasBit: (40, 128)) }
-    set { _uniqueStorage().updateValue(at: 1472, to: newValue, willBeSet: newValue != 0, hasBit: (40, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1472, to: newValue, willBeSet: newValue != 0, hasBit: (40, 128))
+    }
   }
 
   var enumCase: Int32 {
     get { _storage.value(at: 1476, hasBit: (41, 1)) }
-    set { _uniqueStorage().updateValue(at: 1476, to: newValue, willBeSet: newValue != 0, hasBit: (41, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1476, to: newValue, willBeSet: newValue != 0, hasBit: (41, 1))
+    }
   }
 
   var enumName: Int32 {
     get { _storage.value(at: 1480, hasBit: (41, 2)) }
-    set { _uniqueStorage().updateValue(at: 1480, to: newValue, willBeSet: newValue != 0, hasBit: (41, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1480, to: newValue, willBeSet: newValue != 0, hasBit: (41, 2))
+    }
   }
 
   var enumReservedRange: Int32 {
     get { _storage.value(at: 1484, hasBit: (41, 4)) }
-    set { _uniqueStorage().updateValue(at: 1484, to: newValue, willBeSet: newValue != 0, hasBit: (41, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1484, to: newValue, willBeSet: newValue != 0, hasBit: (41, 4))
+    }
   }
 
   var enumSchema: Int32 {
     get { _storage.value(at: 1488, hasBit: (41, 8)) }
-    set { _uniqueStorage().updateValue(at: 1488, to: newValue, willBeSet: newValue != 0, hasBit: (41, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1488, to: newValue, willBeSet: newValue != 0, hasBit: (41, 8))
+    }
   }
 
   var enumType: Int32 {
     get { _storage.value(at: 1492, hasBit: (41, 16)) }
-    set { _uniqueStorage().updateValue(at: 1492, to: newValue, willBeSet: newValue != 0, hasBit: (41, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1492, to: newValue, willBeSet: newValue != 0, hasBit: (41, 16))
+    }
   }
 
   var enumValue: Int32 {
     get { _storage.value(at: 1496, hasBit: (41, 32)) }
-    set { _uniqueStorage().updateValue(at: 1496, to: newValue, willBeSet: newValue != 0, hasBit: (41, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1496, to: newValue, willBeSet: newValue != 0, hasBit: (41, 32))
+    }
   }
 
   var enumWitnesses: Int32 {
     get { _storage.value(at: 1500, hasBit: (41, 64)) }
-    set { _uniqueStorage().updateValue(at: 1500, to: newValue, willBeSet: newValue != 0, hasBit: (41, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1500, to: newValue, willBeSet: newValue != 0, hasBit: (41, 64))
+    }
   }
 
   var enumWitnessOperation: Int32 {
     get { _storage.value(at: 1504, hasBit: (41, 128)) }
-    set { _uniqueStorage().updateValue(at: 1504, to: newValue, willBeSet: newValue != 0, hasBit: (41, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1504, to: newValue, willBeSet: newValue != 0, hasBit: (41, 128))
+    }
   }
 
   var equalSoFar: Int32 {
     get { _storage.value(at: 1508, hasBit: (42, 1)) }
-    set { _uniqueStorage().updateValue(at: 1508, to: newValue, willBeSet: newValue != 0, hasBit: (42, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1508, to: newValue, willBeSet: newValue != 0, hasBit: (42, 1))
+    }
   }
 
   var equalToSameFieldIn: Int32 {
     get { _storage.value(at: 1512, hasBit: (42, 2)) }
-    set { _uniqueStorage().updateValue(at: 1512, to: newValue, willBeSet: newValue != 0, hasBit: (42, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1512, to: newValue, willBeSet: newValue != 0, hasBit: (42, 2))
+    }
   }
 
   var equatable: Int32 {
     get { _storage.value(at: 1516, hasBit: (42, 4)) }
-    set { _uniqueStorage().updateValue(at: 1516, to: newValue, willBeSet: newValue != 0, hasBit: (42, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1516, to: newValue, willBeSet: newValue != 0, hasBit: (42, 4))
+    }
   }
 
   var error: Int32 {
     get { _storage.value(at: 1520, hasBit: (42, 8)) }
-    set { _uniqueStorage().updateValue(at: 1520, to: newValue, willBeSet: newValue != 0, hasBit: (42, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1520, to: newValue, willBeSet: newValue != 0, hasBit: (42, 8))
+    }
   }
 
   var errorCode: Int32 {
     get { _storage.value(at: 1524, hasBit: (42, 16)) }
-    set { _uniqueStorage().updateValue(at: 1524, to: newValue, willBeSet: newValue != 0, hasBit: (42, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1524, to: newValue, willBeSet: newValue != 0, hasBit: (42, 16))
+    }
   }
 
   var errorDescription: Int32 {
     get { _storage.value(at: 1528, hasBit: (42, 32)) }
-    set { _uniqueStorage().updateValue(at: 1528, to: newValue, willBeSet: newValue != 0, hasBit: (42, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1528, to: newValue, willBeSet: newValue != 0, hasBit: (42, 32))
+    }
   }
 
   var escapeCode: Int32 {
     get { _storage.value(at: 1532, hasBit: (42, 64)) }
-    set { _uniqueStorage().updateValue(at: 1532, to: newValue, willBeSet: newValue != 0, hasBit: (42, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1532, to: newValue, willBeSet: newValue != 0, hasBit: (42, 64))
+    }
   }
 
   var escapeModel: Int32 {
     get { _storage.value(at: 1536, hasBit: (42, 128)) }
-    set { _uniqueStorage().updateValue(at: 1536, to: newValue, willBeSet: newValue != 0, hasBit: (42, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1536, to: newValue, willBeSet: newValue != 0, hasBit: (42, 128))
+    }
   }
 
   var escaping: Int32 {
     get { _storage.value(at: 1540, hasBit: (43, 1)) }
-    set { _uniqueStorage().updateValue(at: 1540, to: newValue, willBeSet: newValue != 0, hasBit: (43, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1540, to: newValue, willBeSet: newValue != 0, hasBit: (43, 1))
+    }
   }
 
   var exactString: Int32 {
     get { _storage.value(at: 1544, hasBit: (43, 2)) }
-    set { _uniqueStorage().updateValue(at: 1544, to: newValue, willBeSet: newValue != 0, hasBit: (43, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1544, to: newValue, willBeSet: newValue != 0, hasBit: (43, 2))
+    }
   }
 
   var expected: Int32 {
     get { _storage.value(at: 1548, hasBit: (43, 4)) }
-    set { _uniqueStorage().updateValue(at: 1548, to: newValue, willBeSet: newValue != 0, hasBit: (43, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1548, to: newValue, willBeSet: newValue != 0, hasBit: (43, 4))
+    }
   }
 
   var explicitPresenceCount: Int32 {
     get { _storage.value(at: 1552, hasBit: (43, 8)) }
-    set { _uniqueStorage().updateValue(at: 1552, to: newValue, willBeSet: newValue != 0, hasBit: (43, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1552, to: newValue, willBeSet: newValue != 0, hasBit: (43, 8))
+    }
   }
 
   var expressibleByArrayLiteral: Int32 {
     get { _storage.value(at: 1556, hasBit: (43, 16)) }
-    set { _uniqueStorage().updateValue(at: 1556, to: newValue, willBeSet: newValue != 0, hasBit: (43, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1556, to: newValue, willBeSet: newValue != 0, hasBit: (43, 16))
+    }
   }
 
   var ext: Int32 {
     get { _storage.value(at: 1560, hasBit: (43, 32)) }
-    set { _uniqueStorage().updateValue(at: 1560, to: newValue, willBeSet: newValue != 0, hasBit: (43, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1560, to: newValue, willBeSet: newValue != 0, hasBit: (43, 32))
+    }
   }
 
   var extendedGraphemeClusterLiteral: Int32 {
     get { _storage.value(at: 1564, hasBit: (43, 64)) }
-    set { _uniqueStorage().updateValue(at: 1564, to: newValue, willBeSet: newValue != 0, hasBit: (43, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1564, to: newValue, willBeSet: newValue != 0, hasBit: (43, 64))
+    }
   }
 
   var extendedGraphemeClusterLiteralType: Int32 {
     get { _storage.value(at: 1568, hasBit: (43, 128)) }
-    set { _uniqueStorage().updateValue(at: 1568, to: newValue, willBeSet: newValue != 0, hasBit: (43, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1568, to: newValue, willBeSet: newValue != 0, hasBit: (43, 128))
+    }
   }
 
   var extendedMessage: Int32 {
     get { _storage.value(at: 1572, hasBit: (44, 1)) }
-    set { _uniqueStorage().updateValue(at: 1572, to: newValue, willBeSet: newValue != 0, hasBit: (44, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1572, to: newValue, willBeSet: newValue != 0, hasBit: (44, 1))
+    }
   }
 
   var extendedMessageResolver: Int32 {
     get { _storage.value(at: 1576, hasBit: (44, 2)) }
-    set { _uniqueStorage().updateValue(at: 1576, to: newValue, willBeSet: newValue != 0, hasBit: (44, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1576, to: newValue, willBeSet: newValue != 0, hasBit: (44, 2))
+    }
   }
 
   var extendee: Int32 {
     get { _storage.value(at: 1580, hasBit: (44, 4)) }
-    set { _uniqueStorage().updateValue(at: 1580, to: newValue, willBeSet: newValue != 0, hasBit: (44, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1580, to: newValue, willBeSet: newValue != 0, hasBit: (44, 4))
+    }
   }
 
   var extensibilityMode: Int32 {
     get { _storage.value(at: 1584, hasBit: (44, 8)) }
-    set { _uniqueStorage().updateValue(at: 1584, to: newValue, willBeSet: newValue != 0, hasBit: (44, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1584, to: newValue, willBeSet: newValue != 0, hasBit: (44, 8))
+    }
   }
 
   var extensible: Int32 {
     get { _storage.value(at: 1588, hasBit: (44, 16)) }
-    set { _uniqueStorage().updateValue(at: 1588, to: newValue, willBeSet: newValue != 0, hasBit: (44, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1588, to: newValue, willBeSet: newValue != 0, hasBit: (44, 16))
+    }
   }
 
   var extensibleMessage: Int32 {
     get { _storage.value(at: 1592, hasBit: (44, 32)) }
-    set { _uniqueStorage().updateValue(at: 1592, to: newValue, willBeSet: newValue != 0, hasBit: (44, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1592, to: newValue, willBeSet: newValue != 0, hasBit: (44, 32))
+    }
   }
 
   var `extension`: Int32 {
     get { _storage.value(at: 1596, hasBit: (44, 64)) }
-    set { _uniqueStorage().updateValue(at: 1596, to: newValue, willBeSet: newValue != 0, hasBit: (44, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1596, to: newValue, willBeSet: newValue != 0, hasBit: (44, 64))
+    }
   }
 
   var extensionField: Int32 {
     get { _storage.value(at: 1600, hasBit: (44, 128)) }
-    set { _uniqueStorage().updateValue(at: 1600, to: newValue, willBeSet: newValue != 0, hasBit: (44, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1600, to: newValue, willBeSet: newValue != 0, hasBit: (44, 128))
+    }
   }
 
   var extensionFieldNumber: Int32 {
     get { _storage.value(at: 1604, hasBit: (45, 1)) }
-    set { _uniqueStorage().updateValue(at: 1604, to: newValue, willBeSet: newValue != 0, hasBit: (45, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1604, to: newValue, willBeSet: newValue != 0, hasBit: (45, 1))
+    }
   }
 
   var extensionMap: Int32 {
     get { _storage.value(at: 1608, hasBit: (45, 2)) }
-    set { _uniqueStorage().updateValue(at: 1608, to: newValue, willBeSet: newValue != 0, hasBit: (45, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1608, to: newValue, willBeSet: newValue != 0, hasBit: (45, 2))
+    }
   }
 
   var extensionRange: Int32 {
     get { _storage.value(at: 1612, hasBit: (45, 4)) }
-    set { _uniqueStorage().updateValue(at: 1612, to: newValue, willBeSet: newValue != 0, hasBit: (45, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1612, to: newValue, willBeSet: newValue != 0, hasBit: (45, 4))
+    }
   }
 
   var extensions: Int32 {
     get { _storage.value(at: 1616, hasBit: (45, 8)) }
-    set { _uniqueStorage().updateValue(at: 1616, to: newValue, willBeSet: newValue != 0, hasBit: (45, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1616, to: newValue, willBeSet: newValue != 0, hasBit: (45, 8))
+    }
   }
 
   var extensionSchema: Int32 {
     get { _storage.value(at: 1620, hasBit: (45, 16)) }
-    set { _uniqueStorage().updateValue(at: 1620, to: newValue, willBeSet: newValue != 0, hasBit: (45, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1620, to: newValue, willBeSet: newValue != 0, hasBit: (45, 16))
+    }
   }
 
   var extensionStorage: Int32 {
     get { _storage.value(at: 1624, hasBit: (45, 32)) }
-    set { _uniqueStorage().updateValue(at: 1624, to: newValue, willBeSet: newValue != 0, hasBit: (45, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1624, to: newValue, willBeSet: newValue != 0, hasBit: (45, 32))
+    }
   }
 
   var extensionValueStorage: Int32 {
     get { _storage.value(at: 1628, hasBit: (45, 64)) }
-    set { _uniqueStorage().updateValue(at: 1628, to: newValue, willBeSet: newValue != 0, hasBit: (45, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1628, to: newValue, willBeSet: newValue != 0, hasBit: (45, 64))
+    }
   }
 
   var f: Int32 {
     get { _storage.value(at: 1632, hasBit: (45, 128)) }
-    set { _uniqueStorage().updateValue(at: 1632, to: newValue, willBeSet: newValue != 0, hasBit: (45, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1632, to: newValue, willBeSet: newValue != 0, hasBit: (45, 128))
+    }
   }
 
   var `false`: Int32 {
     get { _storage.value(at: 1636, hasBit: (46, 1)) }
-    set { _uniqueStorage().updateValue(at: 1636, to: newValue, willBeSet: newValue != 0, hasBit: (46, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1636, to: newValue, willBeSet: newValue != 0, hasBit: (46, 1))
+    }
   }
 
   var features: Int32 {
     get { _storage.value(at: 1640, hasBit: (46, 2)) }
-    set { _uniqueStorage().updateValue(at: 1640, to: newValue, willBeSet: newValue != 0, hasBit: (46, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1640, to: newValue, willBeSet: newValue != 0, hasBit: (46, 2))
+    }
   }
 
   var featureSetEditionDefault: Int32 {
     get { _storage.value(at: 1644, hasBit: (46, 4)) }
-    set { _uniqueStorage().updateValue(at: 1644, to: newValue, willBeSet: newValue != 0, hasBit: (46, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1644, to: newValue, willBeSet: newValue != 0, hasBit: (46, 4))
+    }
   }
 
   var featureSupport: Int32 {
     get { _storage.value(at: 1648, hasBit: (46, 8)) }
-    set { _uniqueStorage().updateValue(at: 1648, to: newValue, willBeSet: newValue != 0, hasBit: (46, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1648, to: newValue, willBeSet: newValue != 0, hasBit: (46, 8))
+    }
   }
 
   var field: Int32 {
     get { _storage.value(at: 1652, hasBit: (46, 16)) }
-    set { _uniqueStorage().updateValue(at: 1652, to: newValue, willBeSet: newValue != 0, hasBit: (46, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1652, to: newValue, willBeSet: newValue != 0, hasBit: (46, 16))
+    }
   }
 
   var fieldBitSet: Int32 {
     get { _storage.value(at: 1656, hasBit: (46, 32)) }
-    set { _uniqueStorage().updateValue(at: 1656, to: newValue, willBeSet: newValue != 0, hasBit: (46, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1656, to: newValue, willBeSet: newValue != 0, hasBit: (46, 32))
+    }
   }
 
   var fieldCount: Int32 {
     get { _storage.value(at: 1660, hasBit: (46, 64)) }
-    set { _uniqueStorage().updateValue(at: 1660, to: newValue, willBeSet: newValue != 0, hasBit: (46, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1660, to: newValue, willBeSet: newValue != 0, hasBit: (46, 64))
+    }
   }
 
   var fieldHasPresence: Int32 {
     get { _storage.value(at: 1664, hasBit: (46, 128)) }
-    set { _uniqueStorage().updateValue(at: 1664, to: newValue, willBeSet: newValue != 0, hasBit: (46, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1664, to: newValue, willBeSet: newValue != 0, hasBit: (46, 128))
+    }
   }
 
   var fieldIndex: Int32 {
     get { _storage.value(at: 1668, hasBit: (47, 1)) }
-    set { _uniqueStorage().updateValue(at: 1668, to: newValue, willBeSet: newValue != 0, hasBit: (47, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1668, to: newValue, willBeSet: newValue != 0, hasBit: (47, 1))
+    }
   }
 
   var fieldMask: Int32 {
     get { _storage.value(at: 1672, hasBit: (47, 2)) }
-    set { _uniqueStorage().updateValue(at: 1672, to: newValue, willBeSet: newValue != 0, hasBit: (47, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1672, to: newValue, willBeSet: newValue != 0, hasBit: (47, 2))
+    }
   }
 
   var fieldMaskError: Int32 {
     get { _storage.value(at: 1676, hasBit: (47, 4)) }
-    set { _uniqueStorage().updateValue(at: 1676, to: newValue, willBeSet: newValue != 0, hasBit: (47, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1676, to: newValue, willBeSet: newValue != 0, hasBit: (47, 4))
+    }
   }
 
   var fieldMaskPaths: Int32 {
     get { _storage.value(at: 1680, hasBit: (47, 8)) }
-    set { _uniqueStorage().updateValue(at: 1680, to: newValue, willBeSet: newValue != 0, hasBit: (47, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1680, to: newValue, willBeSet: newValue != 0, hasBit: (47, 8))
+    }
   }
 
   var fieldMode: Int32 {
     get { _storage.value(at: 1684, hasBit: (47, 16)) }
-    set { _uniqueStorage().updateValue(at: 1684, to: newValue, willBeSet: newValue != 0, hasBit: (47, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1684, to: newValue, willBeSet: newValue != 0, hasBit: (47, 16))
+    }
   }
 
   var fieldName: Int32 {
     get { _storage.value(at: 1688, hasBit: (47, 32)) }
-    set { _uniqueStorage().updateValue(at: 1688, to: newValue, willBeSet: newValue != 0, hasBit: (47, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1688, to: newValue, willBeSet: newValue != 0, hasBit: (47, 32))
+    }
   }
 
   var fieldNameCount: Int32 {
     get { _storage.value(at: 1692, hasBit: (47, 64)) }
-    set { _uniqueStorage().updateValue(at: 1692, to: newValue, willBeSet: newValue != 0, hasBit: (47, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1692, to: newValue, willBeSet: newValue != 0, hasBit: (47, 64))
+    }
   }
 
   var fieldNumber: Int32 {
     get { _storage.value(at: 1696, hasBit: (47, 128)) }
-    set { _uniqueStorage().updateValue(at: 1696, to: newValue, willBeSet: newValue != 0, hasBit: (47, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1696, to: newValue, willBeSet: newValue != 0, hasBit: (47, 128))
+    }
   }
 
   var fieldNumberForProto: Int32 {
     get { _storage.value(at: 1700, hasBit: (48, 1)) }
-    set { _uniqueStorage().updateValue(at: 1700, to: newValue, willBeSet: newValue != 0, hasBit: (48, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1700, to: newValue, willBeSet: newValue != 0, hasBit: (48, 1))
+    }
   }
 
   var fieldOrExtensionSchema: Int32 {
     get { _storage.value(at: 1704, hasBit: (48, 2)) }
-    set { _uniqueStorage().updateValue(at: 1704, to: newValue, willBeSet: newValue != 0, hasBit: (48, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1704, to: newValue, willBeSet: newValue != 0, hasBit: (48, 2))
+    }
   }
 
   var fieldPresence: Int32 {
     get { _storage.value(at: 1708, hasBit: (48, 4)) }
-    set { _uniqueStorage().updateValue(at: 1708, to: newValue, willBeSet: newValue != 0, hasBit: (48, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1708, to: newValue, willBeSet: newValue != 0, hasBit: (48, 4))
+    }
   }
 
   var fields: Int32 {
     get { _storage.value(at: 1712, hasBit: (48, 8)) }
-    set { _uniqueStorage().updateValue(at: 1712, to: newValue, willBeSet: newValue != 0, hasBit: (48, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1712, to: newValue, willBeSet: newValue != 0, hasBit: (48, 8))
+    }
   }
 
   var fieldSchemaSize: Int32 {
     get { _storage.value(at: 1716, hasBit: (48, 16)) }
-    set { _uniqueStorage().updateValue(at: 1716, to: newValue, willBeSet: newValue != 0, hasBit: (48, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1716, to: newValue, willBeSet: newValue != 0, hasBit: (48, 16))
+    }
   }
 
   var fieldSize: Int32 {
     get { _storage.value(at: 1720, hasBit: (48, 32)) }
-    set { _uniqueStorage().updateValue(at: 1720, to: newValue, willBeSet: newValue != 0, hasBit: (48, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1720, to: newValue, willBeSet: newValue != 0, hasBit: (48, 32))
+    }
   }
 
   var fieldTag: Int32 {
     get { _storage.value(at: 1724, hasBit: (48, 64)) }
-    set { _uniqueStorage().updateValue(at: 1724, to: newValue, willBeSet: newValue != 0, hasBit: (48, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1724, to: newValue, willBeSet: newValue != 0, hasBit: (48, 64))
+    }
   }
 
   var fieldType: Int32 {
     get { _storage.value(at: 1728, hasBit: (48, 128)) }
-    set { _uniqueStorage().updateValue(at: 1728, to: newValue, willBeSet: newValue != 0, hasBit: (48, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1728, to: newValue, willBeSet: newValue != 0, hasBit: (48, 128))
+    }
   }
 
   var file: Int32 {
     get { _storage.value(at: 1732, hasBit: (49, 1)) }
-    set { _uniqueStorage().updateValue(at: 1732, to: newValue, willBeSet: newValue != 0, hasBit: (49, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1732, to: newValue, willBeSet: newValue != 0, hasBit: (49, 1))
+    }
   }
 
   var fileName: Int32 {
     get { _storage.value(at: 1736, hasBit: (49, 2)) }
-    set { _uniqueStorage().updateValue(at: 1736, to: newValue, willBeSet: newValue != 0, hasBit: (49, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1736, to: newValue, willBeSet: newValue != 0, hasBit: (49, 2))
+    }
   }
 
   var final: Int32 {
     get { _storage.value(at: 1740, hasBit: (49, 4)) }
-    set { _uniqueStorage().updateValue(at: 1740, to: newValue, willBeSet: newValue != 0, hasBit: (49, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1740, to: newValue, willBeSet: newValue != 0, hasBit: (49, 4))
+    }
   }
 
   var firstItem: Int32 {
     get { _storage.value(at: 1744, hasBit: (49, 8)) }
-    set { _uniqueStorage().updateValue(at: 1744, to: newValue, willBeSet: newValue != 0, hasBit: (49, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1744, to: newValue, willBeSet: newValue != 0, hasBit: (49, 8))
+    }
   }
 
   var firstNontrivialOffset: Int32 {
     get { _storage.value(at: 1748, hasBit: (49, 16)) }
-    set { _uniqueStorage().updateValue(at: 1748, to: newValue, willBeSet: newValue != 0, hasBit: (49, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1748, to: newValue, willBeSet: newValue != 0, hasBit: (49, 16))
+    }
   }
 
   var fixed2ByteBase128: Int32 {
     get { _storage.value(at: 1752, hasBit: (49, 32)) }
-    set { _uniqueStorage().updateValue(at: 1752, to: newValue, willBeSet: newValue != 0, hasBit: (49, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1752, to: newValue, willBeSet: newValue != 0, hasBit: (49, 32))
+    }
   }
 
   var fixed32: Int32 {
     get { _storage.value(at: 1756, hasBit: (49, 64)) }
-    set { _uniqueStorage().updateValue(at: 1756, to: newValue, willBeSet: newValue != 0, hasBit: (49, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1756, to: newValue, willBeSet: newValue != 0, hasBit: (49, 64))
+    }
   }
 
   var fixed3ByteBase128: Int32 {
     get { _storage.value(at: 1760, hasBit: (49, 128)) }
-    set { _uniqueStorage().updateValue(at: 1760, to: newValue, willBeSet: newValue != 0, hasBit: (49, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1760, to: newValue, willBeSet: newValue != 0, hasBit: (49, 128))
+    }
   }
 
   var fixed5ByteBase128: Int32 {
     get { _storage.value(at: 1764, hasBit: (50, 1)) }
-    set { _uniqueStorage().updateValue(at: 1764, to: newValue, willBeSet: newValue != 0, hasBit: (50, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1764, to: newValue, willBeSet: newValue != 0, hasBit: (50, 1))
+    }
   }
 
   var fixed64: Int32 {
     get { _storage.value(at: 1768, hasBit: (50, 2)) }
-    set { _uniqueStorage().updateValue(at: 1768, to: newValue, willBeSet: newValue != 0, hasBit: (50, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1768, to: newValue, willBeSet: newValue != 0, hasBit: (50, 2))
+    }
   }
 
   var fixedFeatures: Int32 {
     get { _storage.value(at: 1772, hasBit: (50, 4)) }
-    set { _uniqueStorage().updateValue(at: 1772, to: newValue, willBeSet: newValue != 0, hasBit: (50, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1772, to: newValue, willBeSet: newValue != 0, hasBit: (50, 4))
+    }
   }
 
   var float: Int32 {
     get { _storage.value(at: 1776, hasBit: (50, 8)) }
-    set { _uniqueStorage().updateValue(at: 1776, to: newValue, willBeSet: newValue != 0, hasBit: (50, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1776, to: newValue, willBeSet: newValue != 0, hasBit: (50, 8))
+    }
   }
 
   var floatLiteral: Int32 {
     get { _storage.value(at: 1780, hasBit: (50, 16)) }
-    set { _uniqueStorage().updateValue(at: 1780, to: newValue, willBeSet: newValue != 0, hasBit: (50, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1780, to: newValue, willBeSet: newValue != 0, hasBit: (50, 16))
+    }
   }
 
   var floatLiteralType: Int32 {
     get { _storage.value(at: 1784, hasBit: (50, 32)) }
-    set { _uniqueStorage().updateValue(at: 1784, to: newValue, willBeSet: newValue != 0, hasBit: (50, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1784, to: newValue, willBeSet: newValue != 0, hasBit: (50, 32))
+    }
   }
 
   var floatValue: Int32 {
     get { _storage.value(at: 1788, hasBit: (50, 64)) }
-    set { _uniqueStorage().updateValue(at: 1788, to: newValue, willBeSet: newValue != 0, hasBit: (50, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1788, to: newValue, willBeSet: newValue != 0, hasBit: (50, 64))
+    }
   }
 
   var floatValueValue: Int32 {
     get { _storage.value(at: 1792, hasBit: (50, 128)) }
-    set { _uniqueStorage().updateValue(at: 1792, to: newValue, willBeSet: newValue != 0, hasBit: (50, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1792, to: newValue, willBeSet: newValue != 0, hasBit: (50, 128))
+    }
   }
 
   var `for`: Int32 {
     get { _storage.value(at: 1796, hasBit: (51, 1)) }
-    set { _uniqueStorage().updateValue(at: 1796, to: newValue, willBeSet: newValue != 0, hasBit: (51, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1796, to: newValue, willBeSet: newValue != 0, hasBit: (51, 1))
+    }
   }
 
   var forAssumedPresentRepeatedEnumField: Int32 {
     get { _storage.value(at: 1800, hasBit: (51, 2)) }
-    set { _uniqueStorage().updateValue(at: 1800, to: newValue, willBeSet: newValue != 0, hasBit: (51, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1800, to: newValue, willBeSet: newValue != 0, hasBit: (51, 2))
+    }
   }
 
   var forAssumedPresentRepeatedMessageField: Int32 {
     get { _storage.value(at: 1804, hasBit: (51, 4)) }
-    set { _uniqueStorage().updateValue(at: 1804, to: newValue, willBeSet: newValue != 0, hasBit: (51, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1804, to: newValue, willBeSet: newValue != 0, hasBit: (51, 4))
+    }
   }
 
   var forAssumedPresentSingularMessageField: Int32 {
     get { _storage.value(at: 1808, hasBit: (51, 8)) }
-    set { _uniqueStorage().updateValue(at: 1808, to: newValue, willBeSet: newValue != 0, hasBit: (51, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1808, to: newValue, willBeSet: newValue != 0, hasBit: (51, 8))
+    }
   }
 
   var forCumulativeFrequency: Int32 {
     get { _storage.value(at: 1812, hasBit: (51, 16)) }
-    set { _uniqueStorage().updateValue(at: 1812, to: newValue, willBeSet: newValue != 0, hasBit: (51, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1812, to: newValue, willBeSet: newValue != 0, hasBit: (51, 16))
+    }
   }
 
   var forEachMapEntry: Int32 {
     get { _storage.value(at: 1816, hasBit: (51, 32)) }
-    set { _uniqueStorage().updateValue(at: 1816, to: newValue, willBeSet: newValue != 0, hasBit: (51, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1816, to: newValue, willBeSet: newValue != 0, hasBit: (51, 32))
+    }
   }
 
   var forEachMessage: Int32 {
     get { _storage.value(at: 1820, hasBit: (51, 64)) }
-    set { _uniqueStorage().updateValue(at: 1820, to: newValue, willBeSet: newValue != 0, hasBit: (51, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1820, to: newValue, willBeSet: newValue != 0, hasBit: (51, 64))
+    }
   }
 
   var forEachRawValue: Int32 {
     get { _storage.value(at: 1824, hasBit: (51, 128)) }
-    set { _uniqueStorage().updateValue(at: 1824, to: newValue, willBeSet: newValue != 0, hasBit: (51, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1824, to: newValue, willBeSet: newValue != 0, hasBit: (51, 128))
+    }
   }
 
   var forEnumCase: Int32 {
     get { _storage.value(at: 1828, hasBit: (52, 1)) }
-    set { _uniqueStorage().updateValue(at: 1828, to: newValue, willBeSet: newValue != 0, hasBit: (52, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1828, to: newValue, willBeSet: newValue != 0, hasBit: (52, 1))
+    }
   }
 
   var forFieldNumber: Int32 {
     get { _storage.value(at: 1832, hasBit: (52, 2)) }
-    set { _uniqueStorage().updateValue(at: 1832, to: newValue, willBeSet: newValue != 0, hasBit: (52, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1832, to: newValue, willBeSet: newValue != 0, hasBit: (52, 2))
+    }
   }
 
   var forGeneratedCodeOnly: Int32 {
     get { _storage.value(at: 1836, hasBit: (52, 4)) }
-    set { _uniqueStorage().updateValue(at: 1836, to: newValue, willBeSet: newValue != 0, hasBit: (52, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1836, to: newValue, willBeSet: newValue != 0, hasBit: (52, 4))
+    }
   }
 
   var forJsonname: Int32 {
     get { _storage.value(at: 1840, hasBit: (52, 8)) }
-    set { _uniqueStorage().updateValue(at: 1840, to: newValue, willBeSet: newValue != 0, hasBit: (52, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1840, to: newValue, willBeSet: newValue != 0, hasBit: (52, 8))
+    }
   }
 
   var forLazyMapEntry: Int32 {
     get { _storage.value(at: 1844, hasBit: (52, 16)) }
-    set { _uniqueStorage().updateValue(at: 1844, to: newValue, willBeSet: newValue != 0, hasBit: (52, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1844, to: newValue, willBeSet: newValue != 0, hasBit: (52, 16))
+    }
   }
 
   var forMapEntry: Int32 {
     get { _storage.value(at: 1848, hasBit: (52, 32)) }
-    set { _uniqueStorage().updateValue(at: 1848, to: newValue, willBeSet: newValue != 0, hasBit: (52, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1848, to: newValue, willBeSet: newValue != 0, hasBit: (52, 32))
+    }
   }
 
   var formatDuration: Int32 {
     get { _storage.value(at: 1852, hasBit: (52, 64)) }
-    set { _uniqueStorage().updateValue(at: 1852, to: newValue, willBeSet: newValue != 0, hasBit: (52, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1852, to: newValue, willBeSet: newValue != 0, hasBit: (52, 64))
+    }
   }
 
   var formatTimestamp: Int32 {
     get { _storage.value(at: 1856, hasBit: (52, 128)) }
-    set { _uniqueStorage().updateValue(at: 1856, to: newValue, willBeSet: newValue != 0, hasBit: (52, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1856, to: newValue, willBeSet: newValue != 0, hasBit: (52, 128))
+    }
   }
 
   var forMessageName: Int32 {
     get { _storage.value(at: 1860, hasBit: (53, 1)) }
-    set { _uniqueStorage().updateValue(at: 1860, to: newValue, willBeSet: newValue != 0, hasBit: (53, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1860, to: newValue, willBeSet: newValue != 0, hasBit: (53, 1))
+    }
   }
 
   var formUnion: Int32 {
     get { _storage.value(at: 1864, hasBit: (53, 2)) }
-    set { _uniqueStorage().updateValue(at: 1864, to: newValue, willBeSet: newValue != 0, hasBit: (53, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1864, to: newValue, willBeSet: newValue != 0, hasBit: (53, 2))
+    }
   }
 
   var forNewlyAppendedElementOfRepeatedMessageField: Int32 {
     get { _storage.value(at: 1868, hasBit: (53, 4)) }
-    set { _uniqueStorage().updateValue(at: 1868, to: newValue, willBeSet: newValue != 0, hasBit: (53, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1868, to: newValue, willBeSet: newValue != 0, hasBit: (53, 4))
+    }
   }
 
   var forProtoName: Int32 {
     get { _storage.value(at: 1872, hasBit: (53, 8)) }
-    set { _uniqueStorage().updateValue(at: 1872, to: newValue, willBeSet: newValue != 0, hasBit: (53, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1872, to: newValue, willBeSet: newValue != 0, hasBit: (53, 8))
+    }
   }
 
   var forSingularMessageField: Int32 {
     get { _storage.value(at: 1876, hasBit: (53, 16)) }
-    set { _uniqueStorage().updateValue(at: 1876, to: newValue, willBeSet: newValue != 0, hasBit: (53, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1876, to: newValue, willBeSet: newValue != 0, hasBit: (53, 16))
+    }
   }
 
   var forTextName: Int32 {
     get { _storage.value(at: 1880, hasBit: (53, 32)) }
-    set { _uniqueStorage().updateValue(at: 1880, to: newValue, willBeSet: newValue != 0, hasBit: (53, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1880, to: newValue, willBeSet: newValue != 0, hasBit: (53, 32))
+    }
   }
 
   var forTypeURL: Int32 {
     get { _storage.value(at: 1884, hasBit: (53, 64)) }
-    set { _uniqueStorage().updateValue(at: 1884, to: newValue, willBeSet: newValue != 0, hasBit: (53, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1884, to: newValue, willBeSet: newValue != 0, hasBit: (53, 64))
+    }
   }
 
   var forwardParser: Int32 {
     get { _storage.value(at: 1888, hasBit: (53, 128)) }
-    set { _uniqueStorage().updateValue(at: 1888, to: newValue, willBeSet: newValue != 0, hasBit: (53, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1888, to: newValue, willBeSet: newValue != 0, hasBit: (53, 128))
+    }
   }
 
   var forWritingInto: Int32 {
     get { _storage.value(at: 1892, hasBit: (54, 1)) }
-    set { _uniqueStorage().updateValue(at: 1892, to: newValue, willBeSet: newValue != 0, hasBit: (54, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1892, to: newValue, willBeSet: newValue != 0, hasBit: (54, 1))
+    }
   }
 
   var fractionalDigits: Int32 {
     get { _storage.value(at: 1896, hasBit: (54, 2)) }
-    set { _uniqueStorage().updateValue(at: 1896, to: newValue, willBeSet: newValue != 0, hasBit: (54, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1896, to: newValue, willBeSet: newValue != 0, hasBit: (54, 2))
+    }
   }
 
   var frame: Int32 {
     get { _storage.value(at: 1900, hasBit: (54, 4)) }
-    set { _uniqueStorage().updateValue(at: 1900, to: newValue, willBeSet: newValue != 0, hasBit: (54, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1900, to: newValue, willBeSet: newValue != 0, hasBit: (54, 4))
+    }
   }
 
   var frequencies: Int32 {
     get { _storage.value(at: 1904, hasBit: (54, 8)) }
-    set { _uniqueStorage().updateValue(at: 1904, to: newValue, willBeSet: newValue != 0, hasBit: (54, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1904, to: newValue, willBeSet: newValue != 0, hasBit: (54, 8))
+    }
   }
 
   var frequency: Int32 {
     get { _storage.value(at: 1908, hasBit: (54, 16)) }
-    set { _uniqueStorage().updateValue(at: 1908, to: newValue, willBeSet: newValue != 0, hasBit: (54, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1908, to: newValue, willBeSet: newValue != 0, hasBit: (54, 16))
+    }
   }
 
   var frequencyModel: Int32 {
     get { _storage.value(at: 1912, hasBit: (54, 32)) }
-    set { _uniqueStorage().updateValue(at: 1912, to: newValue, willBeSet: newValue != 0, hasBit: (54, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1912, to: newValue, willBeSet: newValue != 0, hasBit: (54, 32))
+    }
   }
 
   var frequencyRange: Int32 {
     get { _storage.value(at: 1916, hasBit: (54, 64)) }
-    set { _uniqueStorage().updateValue(at: 1916, to: newValue, willBeSet: newValue != 0, hasBit: (54, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1916, to: newValue, willBeSet: newValue != 0, hasBit: (54, 64))
+    }
   }
 
   var from: Int32 {
     get { _storage.value(at: 1920, hasBit: (54, 128)) }
-    set { _uniqueStorage().updateValue(at: 1920, to: newValue, willBeSet: newValue != 0, hasBit: (54, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1920, to: newValue, willBeSet: newValue != 0, hasBit: (54, 128))
+    }
   }
 
   var fromAscii2: Int32 {
     get { _storage.value(at: 1924, hasBit: (55, 1)) }
-    set { _uniqueStorage().updateValue(at: 1924, to: newValue, willBeSet: newValue != 0, hasBit: (55, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1924, to: newValue, willBeSet: newValue != 0, hasBit: (55, 1))
+    }
   }
 
   var fromAscii4: Int32 {
     get { _storage.value(at: 1928, hasBit: (55, 2)) }
-    set { _uniqueStorage().updateValue(at: 1928, to: newValue, willBeSet: newValue != 0, hasBit: (55, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1928, to: newValue, willBeSet: newValue != 0, hasBit: (55, 2))
+    }
   }
 
   var fromByteOffset: Int32 {
     get { _storage.value(at: 1932, hasBit: (55, 4)) }
-    set { _uniqueStorage().updateValue(at: 1932, to: newValue, willBeSet: newValue != 0, hasBit: (55, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1932, to: newValue, willBeSet: newValue != 0, hasBit: (55, 4))
+    }
   }
 
   var fullName: Int32 {
     get { _storage.value(at: 1936, hasBit: (55, 8)) }
-    set { _uniqueStorage().updateValue(at: 1936, to: newValue, willBeSet: newValue != 0, hasBit: (55, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1936, to: newValue, willBeSet: newValue != 0, hasBit: (55, 8))
+    }
   }
 
   var `func`: Int32 {
     get { _storage.value(at: 1940, hasBit: (55, 16)) }
-    set { _uniqueStorage().updateValue(at: 1940, to: newValue, willBeSet: newValue != 0, hasBit: (55, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1940, to: newValue, willBeSet: newValue != 0, hasBit: (55, 16))
+    }
   }
 
   var function: Int32 {
     get { _storage.value(at: 1944, hasBit: (55, 32)) }
-    set { _uniqueStorage().updateValue(at: 1944, to: newValue, willBeSet: newValue != 0, hasBit: (55, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1944, to: newValue, willBeSet: newValue != 0, hasBit: (55, 32))
+    }
   }
 
   var g: Int32 {
     get { _storage.value(at: 1948, hasBit: (55, 64)) }
-    set { _uniqueStorage().updateValue(at: 1948, to: newValue, willBeSet: newValue != 0, hasBit: (55, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1948, to: newValue, willBeSet: newValue != 0, hasBit: (55, 64))
+    }
   }
 
   var generatedMessage: Int32 {
     get { _storage.value(at: 1952, hasBit: (55, 128)) }
-    set { _uniqueStorage().updateValue(at: 1952, to: newValue, willBeSet: newValue != 0, hasBit: (55, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1952, to: newValue, willBeSet: newValue != 0, hasBit: (55, 128))
+    }
   }
 
   var get: Int32 {
     get { _storage.value(at: 1956, hasBit: (56, 1)) }
-    set { _uniqueStorage().updateValue(at: 1956, to: newValue, willBeSet: newValue != 0, hasBit: (56, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1956, to: newValue, willBeSet: newValue != 0, hasBit: (56, 1))
+    }
   }
 
   var getExtensionValue: Int32 {
     get { _storage.value(at: 1960, hasBit: (56, 2)) }
-    set { _uniqueStorage().updateValue(at: 1960, to: newValue, willBeSet: newValue != 0, hasBit: (56, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1960, to: newValue, willBeSet: newValue != 0, hasBit: (56, 2))
+    }
   }
 
   var googleProtobufAny: Int32 {
     get { _storage.value(at: 1964, hasBit: (56, 4)) }
-    set { _uniqueStorage().updateValue(at: 1964, to: newValue, willBeSet: newValue != 0, hasBit: (56, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1964, to: newValue, willBeSet: newValue != 0, hasBit: (56, 4))
+    }
   }
 
   var googleProtobufApi: Int32 {
     get { _storage.value(at: 1968, hasBit: (56, 8)) }
-    set { _uniqueStorage().updateValue(at: 1968, to: newValue, willBeSet: newValue != 0, hasBit: (56, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1968, to: newValue, willBeSet: newValue != 0, hasBit: (56, 8))
+    }
   }
 
   var googleProtobufBoolValue: Int32 {
     get { _storage.value(at: 1972, hasBit: (56, 16)) }
-    set { _uniqueStorage().updateValue(at: 1972, to: newValue, willBeSet: newValue != 0, hasBit: (56, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1972, to: newValue, willBeSet: newValue != 0, hasBit: (56, 16))
+    }
   }
 
   var googleProtobufBytesValue: Int32 {
     get { _storage.value(at: 1976, hasBit: (56, 32)) }
-    set { _uniqueStorage().updateValue(at: 1976, to: newValue, willBeSet: newValue != 0, hasBit: (56, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1976, to: newValue, willBeSet: newValue != 0, hasBit: (56, 32))
+    }
   }
 
   var googleProtobufDescriptorProto: Int32 {
     get { _storage.value(at: 1980, hasBit: (56, 64)) }
-    set { _uniqueStorage().updateValue(at: 1980, to: newValue, willBeSet: newValue != 0, hasBit: (56, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1980, to: newValue, willBeSet: newValue != 0, hasBit: (56, 64))
+    }
   }
 
   var googleProtobufDoubleValue: Int32 {
     get { _storage.value(at: 1984, hasBit: (56, 128)) }
-    set { _uniqueStorage().updateValue(at: 1984, to: newValue, willBeSet: newValue != 0, hasBit: (56, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1984, to: newValue, willBeSet: newValue != 0, hasBit: (56, 128))
+    }
   }
 
   var googleProtobufDuration: Int32 {
     get { _storage.value(at: 1988, hasBit: (57, 1)) }
-    set { _uniqueStorage().updateValue(at: 1988, to: newValue, willBeSet: newValue != 0, hasBit: (57, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1988, to: newValue, willBeSet: newValue != 0, hasBit: (57, 1))
+    }
   }
 
   var googleProtobufEdition: Int32 {
     get { _storage.value(at: 1992, hasBit: (57, 2)) }
-    set { _uniqueStorage().updateValue(at: 1992, to: newValue, willBeSet: newValue != 0, hasBit: (57, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1992, to: newValue, willBeSet: newValue != 0, hasBit: (57, 2))
+    }
   }
 
   var googleProtobufEmpty: Int32 {
     get { _storage.value(at: 1996, hasBit: (57, 4)) }
-    set { _uniqueStorage().updateValue(at: 1996, to: newValue, willBeSet: newValue != 0, hasBit: (57, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1996, to: newValue, willBeSet: newValue != 0, hasBit: (57, 4))
+    }
   }
 
   var googleProtobufEnum: Int32 {
     get { _storage.value(at: 2000, hasBit: (57, 8)) }
-    set { _uniqueStorage().updateValue(at: 2000, to: newValue, willBeSet: newValue != 0, hasBit: (57, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2000, to: newValue, willBeSet: newValue != 0, hasBit: (57, 8))
+    }
   }
 
   var googleProtobufEnumDescriptorProto: Int32 {
     get { _storage.value(at: 2004, hasBit: (57, 16)) }
-    set { _uniqueStorage().updateValue(at: 2004, to: newValue, willBeSet: newValue != 0, hasBit: (57, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2004, to: newValue, willBeSet: newValue != 0, hasBit: (57, 16))
+    }
   }
 
   var googleProtobufEnumOptions: Int32 {
     get { _storage.value(at: 2008, hasBit: (57, 32)) }
-    set { _uniqueStorage().updateValue(at: 2008, to: newValue, willBeSet: newValue != 0, hasBit: (57, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2008, to: newValue, willBeSet: newValue != 0, hasBit: (57, 32))
+    }
   }
 
   var googleProtobufEnumValue: Int32 {
     get { _storage.value(at: 2012, hasBit: (57, 64)) }
-    set { _uniqueStorage().updateValue(at: 2012, to: newValue, willBeSet: newValue != 0, hasBit: (57, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2012, to: newValue, willBeSet: newValue != 0, hasBit: (57, 64))
+    }
   }
 
   var googleProtobufEnumValueDescriptorProto: Int32 {
     get { _storage.value(at: 2016, hasBit: (57, 128)) }
-    set { _uniqueStorage().updateValue(at: 2016, to: newValue, willBeSet: newValue != 0, hasBit: (57, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2016, to: newValue, willBeSet: newValue != 0, hasBit: (57, 128))
+    }
   }
 
   var googleProtobufEnumValueOptions: Int32 {
     get { _storage.value(at: 2020, hasBit: (58, 1)) }
-    set { _uniqueStorage().updateValue(at: 2020, to: newValue, willBeSet: newValue != 0, hasBit: (58, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2020, to: newValue, willBeSet: newValue != 0, hasBit: (58, 1))
+    }
   }
 
   var googleProtobufExtensionRangeOptions: Int32 {
     get { _storage.value(at: 2024, hasBit: (58, 2)) }
-    set { _uniqueStorage().updateValue(at: 2024, to: newValue, willBeSet: newValue != 0, hasBit: (58, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2024, to: newValue, willBeSet: newValue != 0, hasBit: (58, 2))
+    }
   }
 
   var googleProtobufFeatureSet: Int32 {
     get { _storage.value(at: 2028, hasBit: (58, 4)) }
-    set { _uniqueStorage().updateValue(at: 2028, to: newValue, willBeSet: newValue != 0, hasBit: (58, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2028, to: newValue, willBeSet: newValue != 0, hasBit: (58, 4))
+    }
   }
 
   var googleProtobufFeatureSetDefaults: Int32 {
     get { _storage.value(at: 2032, hasBit: (58, 8)) }
-    set { _uniqueStorage().updateValue(at: 2032, to: newValue, willBeSet: newValue != 0, hasBit: (58, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2032, to: newValue, willBeSet: newValue != 0, hasBit: (58, 8))
+    }
   }
 
   var googleProtobufField: Int32 {
     get { _storage.value(at: 2036, hasBit: (58, 16)) }
-    set { _uniqueStorage().updateValue(at: 2036, to: newValue, willBeSet: newValue != 0, hasBit: (58, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2036, to: newValue, willBeSet: newValue != 0, hasBit: (58, 16))
+    }
   }
 
   var googleProtobufFieldDescriptorProto: Int32 {
     get { _storage.value(at: 2040, hasBit: (58, 32)) }
-    set { _uniqueStorage().updateValue(at: 2040, to: newValue, willBeSet: newValue != 0, hasBit: (58, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2040, to: newValue, willBeSet: newValue != 0, hasBit: (58, 32))
+    }
   }
 
   var googleProtobufFieldMask: Int32 {
     get { _storage.value(at: 2044, hasBit: (58, 64)) }
-    set { _uniqueStorage().updateValue(at: 2044, to: newValue, willBeSet: newValue != 0, hasBit: (58, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2044, to: newValue, willBeSet: newValue != 0, hasBit: (58, 64))
+    }
   }
 
   var googleProtobufFieldOptions: Int32 {
     get { _storage.value(at: 2048, hasBit: (58, 128)) }
-    set { _uniqueStorage().updateValue(at: 2048, to: newValue, willBeSet: newValue != 0, hasBit: (58, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2048, to: newValue, willBeSet: newValue != 0, hasBit: (58, 128))
+    }
   }
 
   var googleProtobufFileDescriptorProto: Int32 {
     get { _storage.value(at: 2052, hasBit: (59, 1)) }
-    set { _uniqueStorage().updateValue(at: 2052, to: newValue, willBeSet: newValue != 0, hasBit: (59, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2052, to: newValue, willBeSet: newValue != 0, hasBit: (59, 1))
+    }
   }
 
   var googleProtobufFileDescriptorSet: Int32 {
     get { _storage.value(at: 2056, hasBit: (59, 2)) }
-    set { _uniqueStorage().updateValue(at: 2056, to: newValue, willBeSet: newValue != 0, hasBit: (59, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2056, to: newValue, willBeSet: newValue != 0, hasBit: (59, 2))
+    }
   }
 
   var googleProtobufFileOptions: Int32 {
     get { _storage.value(at: 2060, hasBit: (59, 4)) }
-    set { _uniqueStorage().updateValue(at: 2060, to: newValue, willBeSet: newValue != 0, hasBit: (59, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2060, to: newValue, willBeSet: newValue != 0, hasBit: (59, 4))
+    }
   }
 
   var googleProtobufFloatValue: Int32 {
     get { _storage.value(at: 2064, hasBit: (59, 8)) }
-    set { _uniqueStorage().updateValue(at: 2064, to: newValue, willBeSet: newValue != 0, hasBit: (59, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2064, to: newValue, willBeSet: newValue != 0, hasBit: (59, 8))
+    }
   }
 
   var googleProtobufGeneratedCodeInfo: Int32 {
     get { _storage.value(at: 2068, hasBit: (59, 16)) }
-    set { _uniqueStorage().updateValue(at: 2068, to: newValue, willBeSet: newValue != 0, hasBit: (59, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2068, to: newValue, willBeSet: newValue != 0, hasBit: (59, 16))
+    }
   }
 
   var googleProtobufInt32Value: Int32 {
     get { _storage.value(at: 2072, hasBit: (59, 32)) }
-    set { _uniqueStorage().updateValue(at: 2072, to: newValue, willBeSet: newValue != 0, hasBit: (59, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2072, to: newValue, willBeSet: newValue != 0, hasBit: (59, 32))
+    }
   }
 
   var googleProtobufInt64Value: Int32 {
     get { _storage.value(at: 2076, hasBit: (59, 64)) }
-    set { _uniqueStorage().updateValue(at: 2076, to: newValue, willBeSet: newValue != 0, hasBit: (59, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2076, to: newValue, willBeSet: newValue != 0, hasBit: (59, 64))
+    }
   }
 
   var googleProtobufListValue: Int32 {
     get { _storage.value(at: 2080, hasBit: (59, 128)) }
-    set { _uniqueStorage().updateValue(at: 2080, to: newValue, willBeSet: newValue != 0, hasBit: (59, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2080, to: newValue, willBeSet: newValue != 0, hasBit: (59, 128))
+    }
   }
 
   var googleProtobufMessageOptions: Int32 {
     get { _storage.value(at: 2084, hasBit: (60, 1)) }
-    set { _uniqueStorage().updateValue(at: 2084, to: newValue, willBeSet: newValue != 0, hasBit: (60, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2084, to: newValue, willBeSet: newValue != 0, hasBit: (60, 1))
+    }
   }
 
   var googleProtobufMethod: Int32 {
     get { _storage.value(at: 2088, hasBit: (60, 2)) }
-    set { _uniqueStorage().updateValue(at: 2088, to: newValue, willBeSet: newValue != 0, hasBit: (60, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2088, to: newValue, willBeSet: newValue != 0, hasBit: (60, 2))
+    }
   }
 
   var googleProtobufMethodDescriptorProto: Int32 {
     get { _storage.value(at: 2092, hasBit: (60, 4)) }
-    set { _uniqueStorage().updateValue(at: 2092, to: newValue, willBeSet: newValue != 0, hasBit: (60, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2092, to: newValue, willBeSet: newValue != 0, hasBit: (60, 4))
+    }
   }
 
   var googleProtobufMethodOptions: Int32 {
     get { _storage.value(at: 2096, hasBit: (60, 8)) }
-    set { _uniqueStorage().updateValue(at: 2096, to: newValue, willBeSet: newValue != 0, hasBit: (60, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2096, to: newValue, willBeSet: newValue != 0, hasBit: (60, 8))
+    }
   }
 
   var googleProtobufMixin: Int32 {
     get { _storage.value(at: 2100, hasBit: (60, 16)) }
-    set { _uniqueStorage().updateValue(at: 2100, to: newValue, willBeSet: newValue != 0, hasBit: (60, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2100, to: newValue, willBeSet: newValue != 0, hasBit: (60, 16))
+    }
   }
 
   var googleProtobufNullValue: Int32 {
     get { _storage.value(at: 2104, hasBit: (60, 32)) }
-    set { _uniqueStorage().updateValue(at: 2104, to: newValue, willBeSet: newValue != 0, hasBit: (60, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2104, to: newValue, willBeSet: newValue != 0, hasBit: (60, 32))
+    }
   }
 
   var googleProtobufOneofDescriptorProto: Int32 {
     get { _storage.value(at: 2108, hasBit: (60, 64)) }
-    set { _uniqueStorage().updateValue(at: 2108, to: newValue, willBeSet: newValue != 0, hasBit: (60, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2108, to: newValue, willBeSet: newValue != 0, hasBit: (60, 64))
+    }
   }
 
   var googleProtobufOneofOptions: Int32 {
     get { _storage.value(at: 2112, hasBit: (60, 128)) }
-    set { _uniqueStorage().updateValue(at: 2112, to: newValue, willBeSet: newValue != 0, hasBit: (60, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2112, to: newValue, willBeSet: newValue != 0, hasBit: (60, 128))
+    }
   }
 
   var googleProtobufOption: Int32 {
     get { _storage.value(at: 2116, hasBit: (61, 1)) }
-    set { _uniqueStorage().updateValue(at: 2116, to: newValue, willBeSet: newValue != 0, hasBit: (61, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2116, to: newValue, willBeSet: newValue != 0, hasBit: (61, 1))
+    }
   }
 
   var googleProtobufServiceDescriptorProto: Int32 {
     get { _storage.value(at: 2120, hasBit: (61, 2)) }
-    set { _uniqueStorage().updateValue(at: 2120, to: newValue, willBeSet: newValue != 0, hasBit: (61, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2120, to: newValue, willBeSet: newValue != 0, hasBit: (61, 2))
+    }
   }
 
   var googleProtobufServiceOptions: Int32 {
     get { _storage.value(at: 2124, hasBit: (61, 4)) }
-    set { _uniqueStorage().updateValue(at: 2124, to: newValue, willBeSet: newValue != 0, hasBit: (61, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2124, to: newValue, willBeSet: newValue != 0, hasBit: (61, 4))
+    }
   }
 
   var googleProtobufSourceCodeInfo: Int32 {
     get { _storage.value(at: 2128, hasBit: (61, 8)) }
-    set { _uniqueStorage().updateValue(at: 2128, to: newValue, willBeSet: newValue != 0, hasBit: (61, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2128, to: newValue, willBeSet: newValue != 0, hasBit: (61, 8))
+    }
   }
 
   var googleProtobufSourceContext: Int32 {
     get { _storage.value(at: 2132, hasBit: (61, 16)) }
-    set { _uniqueStorage().updateValue(at: 2132, to: newValue, willBeSet: newValue != 0, hasBit: (61, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2132, to: newValue, willBeSet: newValue != 0, hasBit: (61, 16))
+    }
   }
 
   var googleProtobufStringValue: Int32 {
     get { _storage.value(at: 2136, hasBit: (61, 32)) }
-    set { _uniqueStorage().updateValue(at: 2136, to: newValue, willBeSet: newValue != 0, hasBit: (61, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2136, to: newValue, willBeSet: newValue != 0, hasBit: (61, 32))
+    }
   }
 
   var googleProtobufStruct: Int32 {
     get { _storage.value(at: 2140, hasBit: (61, 64)) }
-    set { _uniqueStorage().updateValue(at: 2140, to: newValue, willBeSet: newValue != 0, hasBit: (61, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2140, to: newValue, willBeSet: newValue != 0, hasBit: (61, 64))
+    }
   }
 
   var googleProtobufSymbolVisibility: Int32 {
     get { _storage.value(at: 2144, hasBit: (61, 128)) }
-    set { _uniqueStorage().updateValue(at: 2144, to: newValue, willBeSet: newValue != 0, hasBit: (61, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2144, to: newValue, willBeSet: newValue != 0, hasBit: (61, 128))
+    }
   }
 
   var googleProtobufSyntax: Int32 {
     get { _storage.value(at: 2148, hasBit: (62, 1)) }
-    set { _uniqueStorage().updateValue(at: 2148, to: newValue, willBeSet: newValue != 0, hasBit: (62, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2148, to: newValue, willBeSet: newValue != 0, hasBit: (62, 1))
+    }
   }
 
   var googleProtobufTimestamp: Int32 {
     get { _storage.value(at: 2152, hasBit: (62, 2)) }
-    set { _uniqueStorage().updateValue(at: 2152, to: newValue, willBeSet: newValue != 0, hasBit: (62, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2152, to: newValue, willBeSet: newValue != 0, hasBit: (62, 2))
+    }
   }
 
   var googleProtobufType: Int32 {
     get { _storage.value(at: 2156, hasBit: (62, 4)) }
-    set { _uniqueStorage().updateValue(at: 2156, to: newValue, willBeSet: newValue != 0, hasBit: (62, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2156, to: newValue, willBeSet: newValue != 0, hasBit: (62, 4))
+    }
   }
 
   var googleProtobufUint32Value: Int32 {
     get { _storage.value(at: 2160, hasBit: (62, 8)) }
-    set { _uniqueStorage().updateValue(at: 2160, to: newValue, willBeSet: newValue != 0, hasBit: (62, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2160, to: newValue, willBeSet: newValue != 0, hasBit: (62, 8))
+    }
   }
 
   var googleProtobufUint64Value: Int32 {
     get { _storage.value(at: 2164, hasBit: (62, 16)) }
-    set { _uniqueStorage().updateValue(at: 2164, to: newValue, willBeSet: newValue != 0, hasBit: (62, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2164, to: newValue, willBeSet: newValue != 0, hasBit: (62, 16))
+    }
   }
 
   var googleProtobufUninterpretedOption: Int32 {
     get { _storage.value(at: 2168, hasBit: (62, 32)) }
-    set { _uniqueStorage().updateValue(at: 2168, to: newValue, willBeSet: newValue != 0, hasBit: (62, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2168, to: newValue, willBeSet: newValue != 0, hasBit: (62, 32))
+    }
   }
 
   var googleProtobufValue: Int32 {
     get { _storage.value(at: 2172, hasBit: (62, 64)) }
-    set { _uniqueStorage().updateValue(at: 2172, to: newValue, willBeSet: newValue != 0, hasBit: (62, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2172, to: newValue, willBeSet: newValue != 0, hasBit: (62, 64))
+    }
   }
 
   var goPackage: Int32 {
     get { _storage.value(at: 2176, hasBit: (62, 128)) }
-    set { _uniqueStorage().updateValue(at: 2176, to: newValue, willBeSet: newValue != 0, hasBit: (62, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2176, to: newValue, willBeSet: newValue != 0, hasBit: (62, 128))
+    }
   }
 
   var gotNextElement: Int32 {
     get { _storage.value(at: 2180, hasBit: (63, 1)) }
-    set { _uniqueStorage().updateValue(at: 2180, to: newValue, willBeSet: newValue != 0, hasBit: (63, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2180, to: newValue, willBeSet: newValue != 0, hasBit: (63, 1))
+    }
   }
 
   var group: Int32 {
     get { _storage.value(at: 2184, hasBit: (63, 2)) }
-    set { _uniqueStorage().updateValue(at: 2184, to: newValue, willBeSet: newValue != 0, hasBit: (63, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2184, to: newValue, willBeSet: newValue != 0, hasBit: (63, 2))
+    }
   }
 
   var groupFieldNumberStack: Int32 {
     get { _storage.value(at: 2188, hasBit: (63, 4)) }
-    set { _uniqueStorage().updateValue(at: 2188, to: newValue, willBeSet: newValue != 0, hasBit: (63, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2188, to: newValue, willBeSet: newValue != 0, hasBit: (63, 4))
+    }
   }
 
   var `guard`: Int32 {
     get { _storage.value(at: 2192, hasBit: (63, 8)) }
-    set { _uniqueStorage().updateValue(at: 2192, to: newValue, willBeSet: newValue != 0, hasBit: (63, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2192, to: newValue, willBeSet: newValue != 0, hasBit: (63, 8))
+    }
   }
 
   var hasAggregateValue_p: Int32 {
     get { _storage.value(at: 2196, hasBit: (63, 16)) }
-    set { _uniqueStorage().updateValue(at: 2196, to: newValue, willBeSet: newValue != 0, hasBit: (63, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2196, to: newValue, willBeSet: newValue != 0, hasBit: (63, 16))
+    }
   }
 
   var hasAllowAlias_p: Int32 {
     get { _storage.value(at: 2200, hasBit: (63, 32)) }
-    set { _uniqueStorage().updateValue(at: 2200, to: newValue, willBeSet: newValue != 0, hasBit: (63, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2200, to: newValue, willBeSet: newValue != 0, hasBit: (63, 32))
+    }
   }
 
   var hasAvailableData_p: Int32 {
     get { _storage.value(at: 2204, hasBit: (63, 64)) }
-    set { _uniqueStorage().updateValue(at: 2204, to: newValue, willBeSet: newValue != 0, hasBit: (63, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2204, to: newValue, willBeSet: newValue != 0, hasBit: (63, 64))
+    }
   }
 
   var hasBegin_p: Int32 {
     get { _storage.value(at: 2208, hasBit: (63, 128)) }
-    set { _uniqueStorage().updateValue(at: 2208, to: newValue, willBeSet: newValue != 0, hasBit: (63, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2208, to: newValue, willBeSet: newValue != 0, hasBit: (63, 128))
+    }
   }
 
   var hasBit_p: Int32 {
     get { _storage.value(at: 2212, hasBit: (64, 1)) }
-    set { _uniqueStorage().updateValue(at: 2212, to: newValue, willBeSet: newValue != 0, hasBit: (64, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2212, to: newValue, willBeSet: newValue != 0, hasBit: (64, 1))
+    }
   }
 
   var hasCcEnableArenas_p: Int32 {
     get { _storage.value(at: 2216, hasBit: (64, 2)) }
-    set { _uniqueStorage().updateValue(at: 2216, to: newValue, willBeSet: newValue != 0, hasBit: (64, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2216, to: newValue, willBeSet: newValue != 0, hasBit: (64, 2))
+    }
   }
 
   var hasCcGenericServices_p: Int32 {
     get { _storage.value(at: 2220, hasBit: (64, 4)) }
-    set { _uniqueStorage().updateValue(at: 2220, to: newValue, willBeSet: newValue != 0, hasBit: (64, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2220, to: newValue, willBeSet: newValue != 0, hasBit: (64, 4))
+    }
   }
 
   var hasClientStreaming_p: Int32 {
     get { _storage.value(at: 2224, hasBit: (64, 8)) }
-    set { _uniqueStorage().updateValue(at: 2224, to: newValue, willBeSet: newValue != 0, hasBit: (64, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2224, to: newValue, willBeSet: newValue != 0, hasBit: (64, 8))
+    }
   }
 
   var hasCsharpNamespace_p: Int32 {
     get { _storage.value(at: 2228, hasBit: (64, 16)) }
-    set { _uniqueStorage().updateValue(at: 2228, to: newValue, willBeSet: newValue != 0, hasBit: (64, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2228, to: newValue, willBeSet: newValue != 0, hasBit: (64, 16))
+    }
   }
 
   var hasCtype_p: Int32 {
     get { _storage.value(at: 2232, hasBit: (64, 32)) }
-    set { _uniqueStorage().updateValue(at: 2232, to: newValue, willBeSet: newValue != 0, hasBit: (64, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2232, to: newValue, willBeSet: newValue != 0, hasBit: (64, 32))
+    }
   }
 
   var hasDebugRedact_p: Int32 {
     get { _storage.value(at: 2236, hasBit: (64, 64)) }
-    set { _uniqueStorage().updateValue(at: 2236, to: newValue, willBeSet: newValue != 0, hasBit: (64, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2236, to: newValue, willBeSet: newValue != 0, hasBit: (64, 64))
+    }
   }
 
   var hasDefaultSymbolVisibility_p: Int32 {
     get { _storage.value(at: 2240, hasBit: (64, 128)) }
-    set { _uniqueStorage().updateValue(at: 2240, to: newValue, willBeSet: newValue != 0, hasBit: (64, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2240, to: newValue, willBeSet: newValue != 0, hasBit: (64, 128))
+    }
   }
 
   var hasDefaultValue_p: Int32 {
     get { _storage.value(at: 2244, hasBit: (65, 1)) }
-    set { _uniqueStorage().updateValue(at: 2244, to: newValue, willBeSet: newValue != 0, hasBit: (65, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2244, to: newValue, willBeSet: newValue != 0, hasBit: (65, 1))
+    }
   }
 
   var hasDeprecated_p: Int32 {
     get { _storage.value(at: 2248, hasBit: (65, 2)) }
-    set { _uniqueStorage().updateValue(at: 2248, to: newValue, willBeSet: newValue != 0, hasBit: (65, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2248, to: newValue, willBeSet: newValue != 0, hasBit: (65, 2))
+    }
   }
 
   var hasDeprecatedLegacyJsonFieldConflicts_p: Int32 {
     get { _storage.value(at: 2252, hasBit: (65, 4)) }
-    set { _uniqueStorage().updateValue(at: 2252, to: newValue, willBeSet: newValue != 0, hasBit: (65, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2252, to: newValue, willBeSet: newValue != 0, hasBit: (65, 4))
+    }
   }
 
   var hasDeprecationWarning_p: Int32 {
     get { _storage.value(at: 2256, hasBit: (65, 8)) }
-    set { _uniqueStorage().updateValue(at: 2256, to: newValue, willBeSet: newValue != 0, hasBit: (65, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2256, to: newValue, willBeSet: newValue != 0, hasBit: (65, 8))
+    }
   }
 
   var hasDoubleValue_p: Int32 {
     get { _storage.value(at: 2260, hasBit: (65, 16)) }
-    set { _uniqueStorage().updateValue(at: 2260, to: newValue, willBeSet: newValue != 0, hasBit: (65, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2260, to: newValue, willBeSet: newValue != 0, hasBit: (65, 16))
+    }
   }
 
   var hasEdition_p: Int32 {
     get { _storage.value(at: 2264, hasBit: (65, 32)) }
-    set { _uniqueStorage().updateValue(at: 2264, to: newValue, willBeSet: newValue != 0, hasBit: (65, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2264, to: newValue, willBeSet: newValue != 0, hasBit: (65, 32))
+    }
   }
 
   var hasEditionDeprecated_p: Int32 {
     get { _storage.value(at: 2268, hasBit: (65, 64)) }
-    set { _uniqueStorage().updateValue(at: 2268, to: newValue, willBeSet: newValue != 0, hasBit: (65, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2268, to: newValue, willBeSet: newValue != 0, hasBit: (65, 64))
+    }
   }
 
   var hasEditionIntroduced_p: Int32 {
     get { _storage.value(at: 2272, hasBit: (65, 128)) }
-    set { _uniqueStorage().updateValue(at: 2272, to: newValue, willBeSet: newValue != 0, hasBit: (65, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2272, to: newValue, willBeSet: newValue != 0, hasBit: (65, 128))
+    }
   }
 
   var hasEditionRemoved_p: Int32 {
     get { _storage.value(at: 2276, hasBit: (66, 1)) }
-    set { _uniqueStorage().updateValue(at: 2276, to: newValue, willBeSet: newValue != 0, hasBit: (66, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2276, to: newValue, willBeSet: newValue != 0, hasBit: (66, 1))
+    }
   }
 
   var hasEnd_p: Int32 {
     get { _storage.value(at: 2280, hasBit: (66, 2)) }
-    set { _uniqueStorage().updateValue(at: 2280, to: newValue, willBeSet: newValue != 0, hasBit: (66, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2280, to: newValue, willBeSet: newValue != 0, hasBit: (66, 2))
+    }
   }
 
   var hasEnforceNamingStyle_p: Int32 {
     get { _storage.value(at: 2284, hasBit: (66, 4)) }
-    set { _uniqueStorage().updateValue(at: 2284, to: newValue, willBeSet: newValue != 0, hasBit: (66, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2284, to: newValue, willBeSet: newValue != 0, hasBit: (66, 4))
+    }
   }
 
   var hasEnforceProtoLimits_p: Int32 {
     get { _storage.value(at: 2288, hasBit: (66, 8)) }
-    set { _uniqueStorage().updateValue(at: 2288, to: newValue, willBeSet: newValue != 0, hasBit: (66, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2288, to: newValue, willBeSet: newValue != 0, hasBit: (66, 8))
+    }
   }
 
   var hasEnumType_p: Int32 {
     get { _storage.value(at: 2292, hasBit: (66, 16)) }
-    set { _uniqueStorage().updateValue(at: 2292, to: newValue, willBeSet: newValue != 0, hasBit: (66, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2292, to: newValue, willBeSet: newValue != 0, hasBit: (66, 16))
+    }
   }
 
   var hasEscapes_p: Int32 {
     get { _storage.value(at: 2296, hasBit: (66, 32)) }
-    set { _uniqueStorage().updateValue(at: 2296, to: newValue, willBeSet: newValue != 0, hasBit: (66, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2296, to: newValue, willBeSet: newValue != 0, hasBit: (66, 32))
+    }
   }
 
   var hasExtendee_p: Int32 {
     get { _storage.value(at: 2300, hasBit: (66, 64)) }
-    set { _uniqueStorage().updateValue(at: 2300, to: newValue, willBeSet: newValue != 0, hasBit: (66, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2300, to: newValue, willBeSet: newValue != 0, hasBit: (66, 64))
+    }
   }
 
   var hasExtensionStorageForTesting_p: Int32 {
     get { _storage.value(at: 2304, hasBit: (66, 128)) }
-    set { _uniqueStorage().updateValue(at: 2304, to: newValue, willBeSet: newValue != 0, hasBit: (66, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2304, to: newValue, willBeSet: newValue != 0, hasBit: (66, 128))
+    }
   }
 
   var hasExtensionValue_p: Int32 {
     get { _storage.value(at: 2308, hasBit: (67, 1)) }
-    set { _uniqueStorage().updateValue(at: 2308, to: newValue, willBeSet: newValue != 0, hasBit: (67, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2308, to: newValue, willBeSet: newValue != 0, hasBit: (67, 1))
+    }
   }
 
   var hasFeatures_p: Int32 {
     get { _storage.value(at: 2312, hasBit: (67, 2)) }
-    set { _uniqueStorage().updateValue(at: 2312, to: newValue, willBeSet: newValue != 0, hasBit: (67, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2312, to: newValue, willBeSet: newValue != 0, hasBit: (67, 2))
+    }
   }
 
   var hasFeatureSupport_p: Int32 {
     get { _storage.value(at: 2316, hasBit: (67, 4)) }
-    set { _uniqueStorage().updateValue(at: 2316, to: newValue, willBeSet: newValue != 0, hasBit: (67, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2316, to: newValue, willBeSet: newValue != 0, hasBit: (67, 4))
+    }
   }
 
   var hasFieldPresence_p: Int32 {
     get { _storage.value(at: 2320, hasBit: (67, 8)) }
-    set { _uniqueStorage().updateValue(at: 2320, to: newValue, willBeSet: newValue != 0, hasBit: (67, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2320, to: newValue, willBeSet: newValue != 0, hasBit: (67, 8))
+    }
   }
 
   var hasFixedFeatures_p: Int32 {
     get { _storage.value(at: 2324, hasBit: (67, 16)) }
-    set { _uniqueStorage().updateValue(at: 2324, to: newValue, willBeSet: newValue != 0, hasBit: (67, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2324, to: newValue, willBeSet: newValue != 0, hasBit: (67, 16))
+    }
   }
 
   var hasFullName_p: Int32 {
     get { _storage.value(at: 2328, hasBit: (67, 32)) }
-    set { _uniqueStorage().updateValue(at: 2328, to: newValue, willBeSet: newValue != 0, hasBit: (67, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2328, to: newValue, willBeSet: newValue != 0, hasBit: (67, 32))
+    }
   }
 
   var hasGoPackage_p: Int32 {
     get { _storage.value(at: 2332, hasBit: (67, 64)) }
-    set { _uniqueStorage().updateValue(at: 2332, to: newValue, willBeSet: newValue != 0, hasBit: (67, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2332, to: newValue, willBeSet: newValue != 0, hasBit: (67, 64))
+    }
   }
 
   var hash: Int32 {
     get { _storage.value(at: 2336, hasBit: (67, 128)) }
-    set { _uniqueStorage().updateValue(at: 2336, to: newValue, willBeSet: newValue != 0, hasBit: (67, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2336, to: newValue, willBeSet: newValue != 0, hasBit: (67, 128))
+    }
   }
 
   var hashable: Int32 {
     get { _storage.value(at: 2340, hasBit: (68, 1)) }
-    set { _uniqueStorage().updateValue(at: 2340, to: newValue, willBeSet: newValue != 0, hasBit: (68, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2340, to: newValue, willBeSet: newValue != 0, hasBit: (68, 1))
+    }
   }
 
   var hasher: Int32 {
     get { _storage.value(at: 2344, hasBit: (68, 2)) }
-    set { _uniqueStorage().updateValue(at: 2344, to: newValue, willBeSet: newValue != 0, hasBit: (68, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2344, to: newValue, willBeSet: newValue != 0, hasBit: (68, 2))
+    }
   }
 
   var hasIdempotencyLevel_p: Int32 {
     get { _storage.value(at: 2348, hasBit: (68, 4)) }
-    set { _uniqueStorage().updateValue(at: 2348, to: newValue, willBeSet: newValue != 0, hasBit: (68, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2348, to: newValue, willBeSet: newValue != 0, hasBit: (68, 4))
+    }
   }
 
   var hasIdentifierValue_p: Int32 {
     get { _storage.value(at: 2352, hasBit: (68, 8)) }
-    set { _uniqueStorage().updateValue(at: 2352, to: newValue, willBeSet: newValue != 0, hasBit: (68, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2352, to: newValue, willBeSet: newValue != 0, hasBit: (68, 8))
+    }
   }
 
   var hasInputType_p: Int32 {
     get { _storage.value(at: 2356, hasBit: (68, 16)) }
-    set { _uniqueStorage().updateValue(at: 2356, to: newValue, willBeSet: newValue != 0, hasBit: (68, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2356, to: newValue, willBeSet: newValue != 0, hasBit: (68, 16))
+    }
   }
 
   var hasIsExtension_p: Int32 {
     get { _storage.value(at: 2360, hasBit: (68, 32)) }
-    set { _uniqueStorage().updateValue(at: 2360, to: newValue, willBeSet: newValue != 0, hasBit: (68, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2360, to: newValue, willBeSet: newValue != 0, hasBit: (68, 32))
+    }
   }
 
   var hasJavaGenerateEqualsAndHash_p: Int32 {
     get { _storage.value(at: 2364, hasBit: (68, 64)) }
-    set { _uniqueStorage().updateValue(at: 2364, to: newValue, willBeSet: newValue != 0, hasBit: (68, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2364, to: newValue, willBeSet: newValue != 0, hasBit: (68, 64))
+    }
   }
 
   var hasJavaGenericServices_p: Int32 {
     get { _storage.value(at: 2368, hasBit: (68, 128)) }
-    set { _uniqueStorage().updateValue(at: 2368, to: newValue, willBeSet: newValue != 0, hasBit: (68, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2368, to: newValue, willBeSet: newValue != 0, hasBit: (68, 128))
+    }
   }
 
   var hasJavaMultipleFiles_p: Int32 {
     get { _storage.value(at: 2372, hasBit: (69, 1)) }
-    set { _uniqueStorage().updateValue(at: 2372, to: newValue, willBeSet: newValue != 0, hasBit: (69, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2372, to: newValue, willBeSet: newValue != 0, hasBit: (69, 1))
+    }
   }
 
   var hasJavaOuterClassname_p: Int32 {
     get { _storage.value(at: 2376, hasBit: (69, 2)) }
-    set { _uniqueStorage().updateValue(at: 2376, to: newValue, willBeSet: newValue != 0, hasBit: (69, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2376, to: newValue, willBeSet: newValue != 0, hasBit: (69, 2))
+    }
   }
 
   var hasJavaPackage_p: Int32 {
     get { _storage.value(at: 2380, hasBit: (69, 4)) }
-    set { _uniqueStorage().updateValue(at: 2380, to: newValue, willBeSet: newValue != 0, hasBit: (69, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2380, to: newValue, willBeSet: newValue != 0, hasBit: (69, 4))
+    }
   }
 
   var hasJavaStringCheckUtf8_p: Int32 {
     get { _storage.value(at: 2384, hasBit: (69, 8)) }
-    set { _uniqueStorage().updateValue(at: 2384, to: newValue, willBeSet: newValue != 0, hasBit: (69, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2384, to: newValue, willBeSet: newValue != 0, hasBit: (69, 8))
+    }
   }
 
   var hasJsonFormat_p: Int32 {
     get { _storage.value(at: 2388, hasBit: (69, 16)) }
-    set { _uniqueStorage().updateValue(at: 2388, to: newValue, willBeSet: newValue != 0, hasBit: (69, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2388, to: newValue, willBeSet: newValue != 0, hasBit: (69, 16))
+    }
   }
 
   var hasJsonName_p: Int32 {
     get { _storage.value(at: 2392, hasBit: (69, 32)) }
-    set { _uniqueStorage().updateValue(at: 2392, to: newValue, willBeSet: newValue != 0, hasBit: (69, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2392, to: newValue, willBeSet: newValue != 0, hasBit: (69, 32))
+    }
   }
 
   var hasJstype_p: Int32 {
     get { _storage.value(at: 2396, hasBit: (69, 64)) }
-    set { _uniqueStorage().updateValue(at: 2396, to: newValue, willBeSet: newValue != 0, hasBit: (69, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2396, to: newValue, willBeSet: newValue != 0, hasBit: (69, 64))
+    }
   }
 
   var hasLabel_p: Int32 {
     get { _storage.value(at: 2400, hasBit: (69, 128)) }
-    set { _uniqueStorage().updateValue(at: 2400, to: newValue, willBeSet: newValue != 0, hasBit: (69, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2400, to: newValue, willBeSet: newValue != 0, hasBit: (69, 128))
+    }
   }
 
   var hasLazy_p: Int32 {
     get { _storage.value(at: 2404, hasBit: (70, 1)) }
-    set { _uniqueStorage().updateValue(at: 2404, to: newValue, willBeSet: newValue != 0, hasBit: (70, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2404, to: newValue, willBeSet: newValue != 0, hasBit: (70, 1))
+    }
   }
 
   var hasLeadingComments_p: Int32 {
     get { _storage.value(at: 2408, hasBit: (70, 2)) }
-    set { _uniqueStorage().updateValue(at: 2408, to: newValue, willBeSet: newValue != 0, hasBit: (70, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2408, to: newValue, willBeSet: newValue != 0, hasBit: (70, 2))
+    }
   }
 
   var hasMapEntry_p: Int32 {
     get { _storage.value(at: 2412, hasBit: (70, 4)) }
-    set { _uniqueStorage().updateValue(at: 2412, to: newValue, willBeSet: newValue != 0, hasBit: (70, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2412, to: newValue, willBeSet: newValue != 0, hasBit: (70, 4))
+    }
   }
 
   var hasMaximumEdition_p: Int32 {
     get { _storage.value(at: 2416, hasBit: (70, 8)) }
-    set { _uniqueStorage().updateValue(at: 2416, to: newValue, willBeSet: newValue != 0, hasBit: (70, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2416, to: newValue, willBeSet: newValue != 0, hasBit: (70, 8))
+    }
   }
 
   var hasMessageEncoding_p: Int32 {
     get { _storage.value(at: 2420, hasBit: (70, 16)) }
-    set { _uniqueStorage().updateValue(at: 2420, to: newValue, willBeSet: newValue != 0, hasBit: (70, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2420, to: newValue, willBeSet: newValue != 0, hasBit: (70, 16))
+    }
   }
 
   var hasMessageSetWireFormat_p: Int32 {
     get { _storage.value(at: 2424, hasBit: (70, 32)) }
-    set { _uniqueStorage().updateValue(at: 2424, to: newValue, willBeSet: newValue != 0, hasBit: (70, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2424, to: newValue, willBeSet: newValue != 0, hasBit: (70, 32))
+    }
   }
 
   var hasMinimumEdition_p: Int32 {
     get { _storage.value(at: 2428, hasBit: (70, 64)) }
-    set { _uniqueStorage().updateValue(at: 2428, to: newValue, willBeSet: newValue != 0, hasBit: (70, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2428, to: newValue, willBeSet: newValue != 0, hasBit: (70, 64))
+    }
   }
 
   var hasName_p: Int32 {
     get { _storage.value(at: 2432, hasBit: (70, 128)) }
-    set { _uniqueStorage().updateValue(at: 2432, to: newValue, willBeSet: newValue != 0, hasBit: (70, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2432, to: newValue, willBeSet: newValue != 0, hasBit: (70, 128))
+    }
   }
 
   var hasNamePart_p: Int32 {
     get { _storage.value(at: 2436, hasBit: (71, 1)) }
-    set { _uniqueStorage().updateValue(at: 2436, to: newValue, willBeSet: newValue != 0, hasBit: (71, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2436, to: newValue, willBeSet: newValue != 0, hasBit: (71, 1))
+    }
   }
 
   var hasNegativeIntValue_p: Int32 {
     get { _storage.value(at: 2440, hasBit: (71, 2)) }
-    set { _uniqueStorage().updateValue(at: 2440, to: newValue, willBeSet: newValue != 0, hasBit: (71, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2440, to: newValue, willBeSet: newValue != 0, hasBit: (71, 2))
+    }
   }
 
   var hasNonEmptyNullRepresentation_p: Int32 {
     get { _storage.value(at: 2444, hasBit: (71, 4)) }
-    set { _uniqueStorage().updateValue(at: 2444, to: newValue, willBeSet: newValue != 0, hasBit: (71, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2444, to: newValue, willBeSet: newValue != 0, hasBit: (71, 4))
+    }
   }
 
   var hasNoStandardDescriptorAccessor_p: Int32 {
     get { _storage.value(at: 2448, hasBit: (71, 8)) }
-    set { _uniqueStorage().updateValue(at: 2448, to: newValue, willBeSet: newValue != 0, hasBit: (71, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2448, to: newValue, willBeSet: newValue != 0, hasBit: (71, 8))
+    }
   }
 
   var hasNumber_p: Int32 {
     get { _storage.value(at: 2452, hasBit: (71, 16)) }
-    set { _uniqueStorage().updateValue(at: 2452, to: newValue, willBeSet: newValue != 0, hasBit: (71, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2452, to: newValue, willBeSet: newValue != 0, hasBit: (71, 16))
+    }
   }
 
   var hasObjcClassPrefix_p: Int32 {
     get { _storage.value(at: 2456, hasBit: (71, 32)) }
-    set { _uniqueStorage().updateValue(at: 2456, to: newValue, willBeSet: newValue != 0, hasBit: (71, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2456, to: newValue, willBeSet: newValue != 0, hasBit: (71, 32))
+    }
   }
 
   var hasOneofIndex_p: Int32 {
     get { _storage.value(at: 2460, hasBit: (71, 64)) }
-    set { _uniqueStorage().updateValue(at: 2460, to: newValue, willBeSet: newValue != 0, hasBit: (71, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2460, to: newValue, willBeSet: newValue != 0, hasBit: (71, 64))
+    }
   }
 
   var hasOptimizeFor_p: Int32 {
     get { _storage.value(at: 2464, hasBit: (71, 128)) }
-    set { _uniqueStorage().updateValue(at: 2464, to: newValue, willBeSet: newValue != 0, hasBit: (71, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2464, to: newValue, willBeSet: newValue != 0, hasBit: (71, 128))
+    }
   }
 
   var hasOptions_p: Int32 {
     get { _storage.value(at: 2468, hasBit: (72, 1)) }
-    set { _uniqueStorage().updateValue(at: 2468, to: newValue, willBeSet: newValue != 0, hasBit: (72, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2468, to: newValue, willBeSet: newValue != 0, hasBit: (72, 1))
+    }
   }
 
   var hasOutputType_p: Int32 {
     get { _storage.value(at: 2472, hasBit: (72, 2)) }
-    set { _uniqueStorage().updateValue(at: 2472, to: newValue, willBeSet: newValue != 0, hasBit: (72, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2472, to: newValue, willBeSet: newValue != 0, hasBit: (72, 2))
+    }
   }
 
   var hasOverflowStorageForTesting_p: Int32 {
     get { _storage.value(at: 2476, hasBit: (72, 4)) }
-    set { _uniqueStorage().updateValue(at: 2476, to: newValue, willBeSet: newValue != 0, hasBit: (72, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2476, to: newValue, willBeSet: newValue != 0, hasBit: (72, 4))
+    }
   }
 
   var hasOverridableFeatures_p: Int32 {
     get { _storage.value(at: 2480, hasBit: (72, 8)) }
-    set { _uniqueStorage().updateValue(at: 2480, to: newValue, willBeSet: newValue != 0, hasBit: (72, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2480, to: newValue, willBeSet: newValue != 0, hasBit: (72, 8))
+    }
   }
 
   var hasPackage_p: Int32 {
     get { _storage.value(at: 2484, hasBit: (72, 16)) }
-    set { _uniqueStorage().updateValue(at: 2484, to: newValue, willBeSet: newValue != 0, hasBit: (72, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2484, to: newValue, willBeSet: newValue != 0, hasBit: (72, 16))
+    }
   }
 
   var hasPacked_p: Int32 {
     get { _storage.value(at: 2488, hasBit: (72, 32)) }
-    set { _uniqueStorage().updateValue(at: 2488, to: newValue, willBeSet: newValue != 0, hasBit: (72, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2488, to: newValue, willBeSet: newValue != 0, hasBit: (72, 32))
+    }
   }
 
   var hasPhpClassPrefix_p: Int32 {
     get { _storage.value(at: 2492, hasBit: (72, 64)) }
-    set { _uniqueStorage().updateValue(at: 2492, to: newValue, willBeSet: newValue != 0, hasBit: (72, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2492, to: newValue, willBeSet: newValue != 0, hasBit: (72, 64))
+    }
   }
 
   var hasPhpMetadataNamespace_p: Int32 {
     get { _storage.value(at: 2496, hasBit: (72, 128)) }
-    set { _uniqueStorage().updateValue(at: 2496, to: newValue, willBeSet: newValue != 0, hasBit: (72, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2496, to: newValue, willBeSet: newValue != 0, hasBit: (72, 128))
+    }
   }
 
   var hasPhpNamespace_p: Int32 {
     get { _storage.value(at: 2500, hasBit: (73, 1)) }
-    set { _uniqueStorage().updateValue(at: 2500, to: newValue, willBeSet: newValue != 0, hasBit: (73, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2500, to: newValue, willBeSet: newValue != 0, hasBit: (73, 1))
+    }
   }
 
   var hasPositiveIntValue_p: Int32 {
     get { _storage.value(at: 2504, hasBit: (73, 2)) }
-    set { _uniqueStorage().updateValue(at: 2504, to: newValue, willBeSet: newValue != 0, hasBit: (73, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2504, to: newValue, willBeSet: newValue != 0, hasBit: (73, 2))
+    }
   }
 
   var hasProto3Optional_p: Int32 {
     get { _storage.value(at: 2508, hasBit: (73, 4)) }
-    set { _uniqueStorage().updateValue(at: 2508, to: newValue, willBeSet: newValue != 0, hasBit: (73, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2508, to: newValue, willBeSet: newValue != 0, hasBit: (73, 4))
+    }
   }
 
   var hasPyGenericServices_p: Int32 {
     get { _storage.value(at: 2512, hasBit: (73, 8)) }
-    set { _uniqueStorage().updateValue(at: 2512, to: newValue, willBeSet: newValue != 0, hasBit: (73, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2512, to: newValue, willBeSet: newValue != 0, hasBit: (73, 8))
+    }
   }
 
   var hasRemovalError_p: Int32 {
     get { _storage.value(at: 2516, hasBit: (73, 16)) }
-    set { _uniqueStorage().updateValue(at: 2516, to: newValue, willBeSet: newValue != 0, hasBit: (73, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2516, to: newValue, willBeSet: newValue != 0, hasBit: (73, 16))
+    }
   }
 
   var hasRepeated_p: Int32 {
     get { _storage.value(at: 2520, hasBit: (73, 32)) }
-    set { _uniqueStorage().updateValue(at: 2520, to: newValue, willBeSet: newValue != 0, hasBit: (73, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2520, to: newValue, willBeSet: newValue != 0, hasBit: (73, 32))
+    }
   }
 
   var hasRepeatedFieldEncoding_p: Int32 {
     get { _storage.value(at: 2524, hasBit: (73, 64)) }
-    set { _uniqueStorage().updateValue(at: 2524, to: newValue, willBeSet: newValue != 0, hasBit: (73, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2524, to: newValue, willBeSet: newValue != 0, hasBit: (73, 64))
+    }
   }
 
   var hasReserved_p: Int32 {
     get { _storage.value(at: 2528, hasBit: (73, 128)) }
-    set { _uniqueStorage().updateValue(at: 2528, to: newValue, willBeSet: newValue != 0, hasBit: (73, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2528, to: newValue, willBeSet: newValue != 0, hasBit: (73, 128))
+    }
   }
 
   var hasRetention_p: Int32 {
     get { _storage.value(at: 2532, hasBit: (74, 1)) }
-    set { _uniqueStorage().updateValue(at: 2532, to: newValue, willBeSet: newValue != 0, hasBit: (74, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2532, to: newValue, willBeSet: newValue != 0, hasBit: (74, 1))
+    }
   }
 
   var hasRubyPackage_p: Int32 {
     get { _storage.value(at: 2536, hasBit: (74, 2)) }
-    set { _uniqueStorage().updateValue(at: 2536, to: newValue, willBeSet: newValue != 0, hasBit: (74, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2536, to: newValue, willBeSet: newValue != 0, hasBit: (74, 2))
+    }
   }
 
   var hasSemantic_p: Int32 {
     get { _storage.value(at: 2540, hasBit: (74, 4)) }
-    set { _uniqueStorage().updateValue(at: 2540, to: newValue, willBeSet: newValue != 0, hasBit: (74, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2540, to: newValue, willBeSet: newValue != 0, hasBit: (74, 4))
+    }
   }
 
   var hasServerStreaming_p: Int32 {
     get { _storage.value(at: 2544, hasBit: (74, 8)) }
-    set { _uniqueStorage().updateValue(at: 2544, to: newValue, willBeSet: newValue != 0, hasBit: (74, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2544, to: newValue, willBeSet: newValue != 0, hasBit: (74, 8))
+    }
   }
 
   var hasSourceCodeInfo_p: Int32 {
     get { _storage.value(at: 2548, hasBit: (74, 16)) }
-    set { _uniqueStorage().updateValue(at: 2548, to: newValue, willBeSet: newValue != 0, hasBit: (74, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2548, to: newValue, willBeSet: newValue != 0, hasBit: (74, 16))
+    }
   }
 
   var hasSourceContext_p: Int32 {
     get { _storage.value(at: 2552, hasBit: (74, 32)) }
-    set { _uniqueStorage().updateValue(at: 2552, to: newValue, willBeSet: newValue != 0, hasBit: (74, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2552, to: newValue, willBeSet: newValue != 0, hasBit: (74, 32))
+    }
   }
 
   var hasSourceFile_p: Int32 {
     get { _storage.value(at: 2556, hasBit: (74, 64)) }
-    set { _uniqueStorage().updateValue(at: 2556, to: newValue, willBeSet: newValue != 0, hasBit: (74, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2556, to: newValue, willBeSet: newValue != 0, hasBit: (74, 64))
+    }
   }
 
   var hasStart_p: Int32 {
     get { _storage.value(at: 2560, hasBit: (74, 128)) }
-    set { _uniqueStorage().updateValue(at: 2560, to: newValue, willBeSet: newValue != 0, hasBit: (74, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2560, to: newValue, willBeSet: newValue != 0, hasBit: (74, 128))
+    }
   }
 
   var hasStringValue_p: Int32 {
     get { _storage.value(at: 2564, hasBit: (75, 1)) }
-    set { _uniqueStorage().updateValue(at: 2564, to: newValue, willBeSet: newValue != 0, hasBit: (75, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2564, to: newValue, willBeSet: newValue != 0, hasBit: (75, 1))
+    }
   }
 
   var hasSwiftPrefix_p: Int32 {
     get { _storage.value(at: 2568, hasBit: (75, 2)) }
-    set { _uniqueStorage().updateValue(at: 2568, to: newValue, willBeSet: newValue != 0, hasBit: (75, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2568, to: newValue, willBeSet: newValue != 0, hasBit: (75, 2))
+    }
   }
 
   var hasSyntax_p: Int32 {
     get { _storage.value(at: 2572, hasBit: (75, 4)) }
-    set { _uniqueStorage().updateValue(at: 2572, to: newValue, willBeSet: newValue != 0, hasBit: (75, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2572, to: newValue, willBeSet: newValue != 0, hasBit: (75, 4))
+    }
   }
 
   var hasTrailingComments_p: Int32 {
     get { _storage.value(at: 2576, hasBit: (75, 8)) }
-    set { _uniqueStorage().updateValue(at: 2576, to: newValue, willBeSet: newValue != 0, hasBit: (75, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2576, to: newValue, willBeSet: newValue != 0, hasBit: (75, 8))
+    }
   }
 
   var hasType_p: Int32 {
     get { _storage.value(at: 2580, hasBit: (75, 16)) }
-    set { _uniqueStorage().updateValue(at: 2580, to: newValue, willBeSet: newValue != 0, hasBit: (75, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2580, to: newValue, willBeSet: newValue != 0, hasBit: (75, 16))
+    }
   }
 
   var hasTypeName_p: Int32 {
     get { _storage.value(at: 2584, hasBit: (75, 32)) }
-    set { _uniqueStorage().updateValue(at: 2584, to: newValue, willBeSet: newValue != 0, hasBit: (75, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2584, to: newValue, willBeSet: newValue != 0, hasBit: (75, 32))
+    }
   }
 
   var hasUnverifiedLazy_p: Int32 {
     get { _storage.value(at: 2588, hasBit: (75, 64)) }
-    set { _uniqueStorage().updateValue(at: 2588, to: newValue, willBeSet: newValue != 0, hasBit: (75, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2588, to: newValue, willBeSet: newValue != 0, hasBit: (75, 64))
+    }
   }
 
   var hasUtf8Validation_p: Int32 {
     get { _storage.value(at: 2592, hasBit: (75, 128)) }
-    set { _uniqueStorage().updateValue(at: 2592, to: newValue, willBeSet: newValue != 0, hasBit: (75, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2592, to: newValue, willBeSet: newValue != 0, hasBit: (75, 128))
+    }
   }
 
   var hasValue_p: Int32 {
     get { _storage.value(at: 2596, hasBit: (76, 1)) }
-    set { _uniqueStorage().updateValue(at: 2596, to: newValue, willBeSet: newValue != 0, hasBit: (76, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2596, to: newValue, willBeSet: newValue != 0, hasBit: (76, 1))
+    }
   }
 
   var hasVerification_p: Int32 {
     get { _storage.value(at: 2600, hasBit: (76, 2)) }
-    set { _uniqueStorage().updateValue(at: 2600, to: newValue, willBeSet: newValue != 0, hasBit: (76, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2600, to: newValue, willBeSet: newValue != 0, hasBit: (76, 2))
+    }
   }
 
   var hasVisibility_p: Int32 {
     get { _storage.value(at: 2604, hasBit: (76, 4)) }
-    set { _uniqueStorage().updateValue(at: 2604, to: newValue, willBeSet: newValue != 0, hasBit: (76, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2604, to: newValue, willBeSet: newValue != 0, hasBit: (76, 4))
+    }
   }
 
   var hasWeak_p: Int32 {
     get { _storage.value(at: 2608, hasBit: (76, 8)) }
-    set { _uniqueStorage().updateValue(at: 2608, to: newValue, willBeSet: newValue != 0, hasBit: (76, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2608, to: newValue, willBeSet: newValue != 0, hasBit: (76, 8))
+    }
   }
 
   var high: Int32 {
     get { _storage.value(at: 2612, hasBit: (76, 16)) }
-    set { _uniqueStorage().updateValue(at: 2612, to: newValue, willBeSet: newValue != 0, hasBit: (76, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2612, to: newValue, willBeSet: newValue != 0, hasBit: (76, 16))
+    }
   }
 
   var highSurrogate: Int32 {
     get { _storage.value(at: 2616, hasBit: (76, 32)) }
-    set { _uniqueStorage().updateValue(at: 2616, to: newValue, willBeSet: newValue != 0, hasBit: (76, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2616, to: newValue, willBeSet: newValue != 0, hasBit: (76, 32))
+    }
   }
 
   var hour: Int32 {
     get { _storage.value(at: 2620, hasBit: (76, 64)) }
-    set { _uniqueStorage().updateValue(at: 2620, to: newValue, willBeSet: newValue != 0, hasBit: (76, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2620, to: newValue, willBeSet: newValue != 0, hasBit: (76, 64))
+    }
   }
 
   var i: Int32 {
     get { _storage.value(at: 2624, hasBit: (76, 128)) }
-    set { _uniqueStorage().updateValue(at: 2624, to: newValue, willBeSet: newValue != 0, hasBit: (76, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2624, to: newValue, willBeSet: newValue != 0, hasBit: (76, 128))
+    }
   }
 
   var idempotencyLevel: Int32 {
     get { _storage.value(at: 2628, hasBit: (77, 1)) }
-    set { _uniqueStorage().updateValue(at: 2628, to: newValue, willBeSet: newValue != 0, hasBit: (77, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2628, to: newValue, willBeSet: newValue != 0, hasBit: (77, 1))
+    }
   }
 
   var identifierValue: Int32 {
     get { _storage.value(at: 2632, hasBit: (77, 2)) }
-    set { _uniqueStorage().updateValue(at: 2632, to: newValue, willBeSet: newValue != 0, hasBit: (77, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2632, to: newValue, willBeSet: newValue != 0, hasBit: (77, 2))
+    }
   }
 
   var idx: Int32 {
     get { _storage.value(at: 2636, hasBit: (77, 4)) }
-    set { _uniqueStorage().updateValue(at: 2636, to: newValue, willBeSet: newValue != 0, hasBit: (77, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2636, to: newValue, willBeSet: newValue != 0, hasBit: (77, 4))
+    }
   }
 
   var `if`: Int32 {
     get { _storage.value(at: 2640, hasBit: (77, 8)) }
-    set { _uniqueStorage().updateValue(at: 2640, to: newValue, willBeSet: newValue != 0, hasBit: (77, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2640, to: newValue, willBeSet: newValue != 0, hasBit: (77, 8))
+    }
   }
 
   var ignored: Int32 {
     get { _storage.value(at: 2644, hasBit: (77, 16)) }
-    set { _uniqueStorage().updateValue(at: 2644, to: newValue, willBeSet: newValue != 0, hasBit: (77, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2644, to: newValue, willBeSet: newValue != 0, hasBit: (77, 16))
+    }
   }
 
   var ignoredEnumKeys: Int32 {
     get { _storage.value(at: 2648, hasBit: (77, 32)) }
-    set { _uniqueStorage().updateValue(at: 2648, to: newValue, willBeSet: newValue != 0, hasBit: (77, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2648, to: newValue, willBeSet: newValue != 0, hasBit: (77, 32))
+    }
   }
 
   var ignoreUnknownExtensionFields: Int32 {
     get { _storage.value(at: 2652, hasBit: (77, 64)) }
-    set { _uniqueStorage().updateValue(at: 2652, to: newValue, willBeSet: newValue != 0, hasBit: (77, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2652, to: newValue, willBeSet: newValue != 0, hasBit: (77, 64))
+    }
   }
 
   var ignoreUnknownFields: Int32 {
     get { _storage.value(at: 2656, hasBit: (77, 128)) }
-    set { _uniqueStorage().updateValue(at: 2656, to: newValue, willBeSet: newValue != 0, hasBit: (77, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2656, to: newValue, willBeSet: newValue != 0, hasBit: (77, 128))
+    }
   }
 
   var `in`: Int32 {
     get { _storage.value(at: 2660, hasBit: (78, 1)) }
-    set { _uniqueStorage().updateValue(at: 2660, to: newValue, willBeSet: newValue != 0, hasBit: (78, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2660, to: newValue, willBeSet: newValue != 0, hasBit: (78, 1))
+    }
   }
 
   var inAssumedPresentRepeatedEnumField: Int32 {
     get { _storage.value(at: 2664, hasBit: (78, 2)) }
-    set { _uniqueStorage().updateValue(at: 2664, to: newValue, willBeSet: newValue != 0, hasBit: (78, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2664, to: newValue, willBeSet: newValue != 0, hasBit: (78, 2))
+    }
   }
 
   var incrementFrequency: Int32 {
     get { _storage.value(at: 2668, hasBit: (78, 4)) }
-    set { _uniqueStorage().updateValue(at: 2668, to: newValue, willBeSet: newValue != 0, hasBit: (78, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2668, to: newValue, willBeSet: newValue != 0, hasBit: (78, 4))
+    }
   }
 
   var incrementRecursionBudget: Int32 {
     get { _storage.value(at: 2672, hasBit: (78, 8)) }
-    set { _uniqueStorage().updateValue(at: 2672, to: newValue, willBeSet: newValue != 0, hasBit: (78, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2672, to: newValue, willBeSet: newValue != 0, hasBit: (78, 8))
+    }
   }
 
   var index: Int32 {
     get { _storage.value(at: 2676, hasBit: (78, 16)) }
-    set { _uniqueStorage().updateValue(at: 2676, to: newValue, willBeSet: newValue != 0, hasBit: (78, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2676, to: newValue, willBeSet: newValue != 0, hasBit: (78, 16))
+    }
   }
 
   var init_p: Int32 {
     get { _storage.value(at: 2680, hasBit: (78, 32)) }
-    set { _uniqueStorage().updateValue(at: 2680, to: newValue, willBeSet: newValue != 0, hasBit: (78, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2680, to: newValue, willBeSet: newValue != 0, hasBit: (78, 32))
+    }
   }
 
   var `inout`: Int32 {
     get { _storage.value(at: 2684, hasBit: (78, 64)) }
-    set { _uniqueStorage().updateValue(at: 2684, to: newValue, willBeSet: newValue != 0, hasBit: (78, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2684, to: newValue, willBeSet: newValue != 0, hasBit: (78, 64))
+    }
   }
 
   var input: Int32 {
     get { _storage.value(at: 2688, hasBit: (78, 128)) }
-    set { _uniqueStorage().updateValue(at: 2688, to: newValue, willBeSet: newValue != 0, hasBit: (78, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2688, to: newValue, willBeSet: newValue != 0, hasBit: (78, 128))
+    }
   }
 
   var inputType: Int32 {
     get { _storage.value(at: 2692, hasBit: (79, 1)) }
-    set { _uniqueStorage().updateValue(at: 2692, to: newValue, willBeSet: newValue != 0, hasBit: (79, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2692, to: newValue, willBeSet: newValue != 0, hasBit: (79, 1))
+    }
   }
 
   var insert: Int32 {
     get { _storage.value(at: 2696, hasBit: (79, 2)) }
-    set { _uniqueStorage().updateValue(at: 2696, to: newValue, willBeSet: newValue != 0, hasBit: (79, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2696, to: newValue, willBeSet: newValue != 0, hasBit: (79, 2))
+    }
   }
 
   var insertMapEntry: Int32 {
     get { _storage.value(at: 2700, hasBit: (79, 4)) }
-    set { _uniqueStorage().updateValue(at: 2700, to: newValue, willBeSet: newValue != 0, hasBit: (79, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2700, to: newValue, willBeSet: newValue != 0, hasBit: (79, 4))
+    }
   }
 
   var int: Int32 {
     get { _storage.value(at: 2704, hasBit: (79, 8)) }
-    set { _uniqueStorage().updateValue(at: 2704, to: newValue, willBeSet: newValue != 0, hasBit: (79, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2704, to: newValue, willBeSet: newValue != 0, hasBit: (79, 8))
+    }
   }
 
   var int32: Int32 {
     get { _storage.value(at: 2708, hasBit: (79, 16)) }
-    set { _uniqueStorage().updateValue(at: 2708, to: newValue, willBeSet: newValue != 0, hasBit: (79, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2708, to: newValue, willBeSet: newValue != 0, hasBit: (79, 16))
+    }
   }
 
   var int32ValueValue: Int32 {
     get { _storage.value(at: 2712, hasBit: (79, 32)) }
-    set { _uniqueStorage().updateValue(at: 2712, to: newValue, willBeSet: newValue != 0, hasBit: (79, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2712, to: newValue, willBeSet: newValue != 0, hasBit: (79, 32))
+    }
   }
 
   var int64: Int32 {
     get { _storage.value(at: 2716, hasBit: (79, 64)) }
-    set { _uniqueStorage().updateValue(at: 2716, to: newValue, willBeSet: newValue != 0, hasBit: (79, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2716, to: newValue, willBeSet: newValue != 0, hasBit: (79, 64))
+    }
   }
 
   var int64ValueValue: Int32 {
     get { _storage.value(at: 2720, hasBit: (79, 128)) }
-    set { _uniqueStorage().updateValue(at: 2720, to: newValue, willBeSet: newValue != 0, hasBit: (79, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2720, to: newValue, willBeSet: newValue != 0, hasBit: (79, 128))
+    }
   }
 
   var integerLiteral: Int32 {
     get { _storage.value(at: 2724, hasBit: (80, 1)) }
-    set { _uniqueStorage().updateValue(at: 2724, to: newValue, willBeSet: newValue != 0, hasBit: (80, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2724, to: newValue, willBeSet: newValue != 0, hasBit: (80, 1))
+    }
   }
 
   var integerLiteralType: Int32 {
     get { _storage.value(at: 2728, hasBit: (80, 2)) }
-    set { _uniqueStorage().updateValue(at: 2728, to: newValue, willBeSet: newValue != 0, hasBit: (80, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2728, to: newValue, willBeSet: newValue != 0, hasBit: (80, 2))
+    }
   }
 
   var integerValue: Int32 {
     get { _storage.value(at: 2732, hasBit: (80, 4)) }
-    set { _uniqueStorage().updateValue(at: 2732, to: newValue, willBeSet: newValue != 0, hasBit: (80, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2732, to: newValue, willBeSet: newValue != 0, hasBit: (80, 4))
+    }
   }
 
   var intersect: Int32 {
     get { _storage.value(at: 2736, hasBit: (80, 8)) }
-    set { _uniqueStorage().updateValue(at: 2736, to: newValue, willBeSet: newValue != 0, hasBit: (80, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2736, to: newValue, willBeSet: newValue != 0, hasBit: (80, 8))
+    }
   }
 
   var into: Int32 {
     get { _storage.value(at: 2740, hasBit: (80, 16)) }
-    set { _uniqueStorage().updateValue(at: 2740, to: newValue, willBeSet: newValue != 0, hasBit: (80, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2740, to: newValue, willBeSet: newValue != 0, hasBit: (80, 16))
+    }
   }
 
   var ints: Int32 {
     get { _storage.value(at: 2744, hasBit: (80, 32)) }
-    set { _uniqueStorage().updateValue(at: 2744, to: newValue, willBeSet: newValue != 0, hasBit: (80, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2744, to: newValue, willBeSet: newValue != 0, hasBit: (80, 32))
+    }
   }
 
   var invalidAnyTypeURL: Int32 {
     get { _storage.value(at: 2748, hasBit: (80, 64)) }
-    set { _uniqueStorage().updateValue(at: 2748, to: newValue, willBeSet: newValue != 0, hasBit: (80, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2748, to: newValue, willBeSet: newValue != 0, hasBit: (80, 64))
+    }
   }
 
   var invalidValues: Int32 {
     get { _storage.value(at: 2752, hasBit: (80, 128)) }
-    set { _uniqueStorage().updateValue(at: 2752, to: newValue, willBeSet: newValue != 0, hasBit: (80, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2752, to: newValue, willBeSet: newValue != 0, hasBit: (80, 128))
+    }
   }
 
   var invokeWitness: Int32 {
     get { _storage.value(at: 2756, hasBit: (81, 1)) }
-    set { _uniqueStorage().updateValue(at: 2756, to: newValue, willBeSet: newValue != 0, hasBit: (81, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2756, to: newValue, willBeSet: newValue != 0, hasBit: (81, 1))
+    }
   }
 
   var invokeWitnessFunction: Int32 {
     get { _storage.value(at: 2760, hasBit: (81, 2)) }
-    set { _uniqueStorage().updateValue(at: 2760, to: newValue, willBeSet: newValue != 0, hasBit: (81, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2760, to: newValue, willBeSet: newValue != 0, hasBit: (81, 2))
+    }
   }
 
   var isA: Int32 {
     get { _storage.value(at: 2764, hasBit: (81, 4)) }
-    set { _uniqueStorage().updateValue(at: 2764, to: newValue, willBeSet: newValue != 0, hasBit: (81, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2764, to: newValue, willBeSet: newValue != 0, hasBit: (81, 4))
+    }
   }
 
   var isAlphanumeric: Int32 {
     get { _storage.value(at: 2768, hasBit: (81, 8)) }
-    set { _uniqueStorage().updateValue(at: 2768, to: newValue, willBeSet: newValue != 0, hasBit: (81, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2768, to: newValue, willBeSet: newValue != 0, hasBit: (81, 8))
+    }
   }
 
   var isClosed: Int32 {
     get { _storage.value(at: 2772, hasBit: (81, 16)) }
-    set { _uniqueStorage().updateValue(at: 2772, to: newValue, willBeSet: newValue != 0, hasBit: (81, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2772, to: newValue, willBeSet: newValue != 0, hasBit: (81, 16))
+    }
   }
 
   var isDigit: Int32 {
     get { _storage.value(at: 2776, hasBit: (81, 32)) }
-    set { _uniqueStorage().updateValue(at: 2776, to: newValue, willBeSet: newValue != 0, hasBit: (81, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2776, to: newValue, willBeSet: newValue != 0, hasBit: (81, 32))
+    }
   }
 
   var isEqual: Int32 {
     get { _storage.value(at: 2780, hasBit: (81, 64)) }
-    set { _uniqueStorage().updateValue(at: 2780, to: newValue, willBeSet: newValue != 0, hasBit: (81, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2780, to: newValue, willBeSet: newValue != 0, hasBit: (81, 64))
+    }
   }
 
   var isEqualTo: Int32 {
     get { _storage.value(at: 2784, hasBit: (81, 128)) }
-    set { _uniqueStorage().updateValue(at: 2784, to: newValue, willBeSet: newValue != 0, hasBit: (81, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2784, to: newValue, willBeSet: newValue != 0, hasBit: (81, 128))
+    }
   }
 
   var isEscape: Int32 {
     get { _storage.value(at: 2788, hasBit: (82, 1)) }
-    set { _uniqueStorage().updateValue(at: 2788, to: newValue, willBeSet: newValue != 0, hasBit: (82, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2788, to: newValue, willBeSet: newValue != 0, hasBit: (82, 1))
+    }
   }
 
   var isExtension: Int32 {
     get { _storage.value(at: 2792, hasBit: (82, 2)) }
-    set { _uniqueStorage().updateValue(at: 2792, to: newValue, willBeSet: newValue != 0, hasBit: (82, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2792, to: newValue, willBeSet: newValue != 0, hasBit: (82, 2))
+    }
   }
 
   var isField: Int32 {
     get { _storage.value(at: 2796, hasBit: (82, 4)) }
-    set { _uniqueStorage().updateValue(at: 2796, to: newValue, willBeSet: newValue != 0, hasBit: (82, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2796, to: newValue, willBeSet: newValue != 0, hasBit: (82, 4))
+    }
   }
 
   var isFieldNameReserved: Int32 {
     get { _storage.value(at: 2800, hasBit: (82, 8)) }
-    set { _uniqueStorage().updateValue(at: 2800, to: newValue, willBeSet: newValue != 0, hasBit: (82, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2800, to: newValue, willBeSet: newValue != 0, hasBit: (82, 8))
+    }
   }
 
   var isFieldNumberReserved: Int32 {
     get { _storage.value(at: 2804, hasBit: (82, 16)) }
-    set { _uniqueStorage().updateValue(at: 2804, to: newValue, willBeSet: newValue != 0, hasBit: (82, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2804, to: newValue, willBeSet: newValue != 0, hasBit: (82, 16))
+    }
   }
 
   var isFloat: Int32 {
     get { _storage.value(at: 2808, hasBit: (82, 32)) }
-    set { _uniqueStorage().updateValue(at: 2808, to: newValue, willBeSet: newValue != 0, hasBit: (82, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2808, to: newValue, willBeSet: newValue != 0, hasBit: (82, 32))
+    }
   }
 
   var isHexDigit: Int32 {
     get { _storage.value(at: 2812, hasBit: (82, 64)) }
-    set { _uniqueStorage().updateValue(at: 2812, to: newValue, willBeSet: newValue != 0, hasBit: (82, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2812, to: newValue, willBeSet: newValue != 0, hasBit: (82, 64))
+    }
   }
 
   var isHexNumber: Int32 {
     get { _storage.value(at: 2816, hasBit: (82, 128)) }
-    set { _uniqueStorage().updateValue(at: 2816, to: newValue, willBeSet: newValue != 0, hasBit: (82, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2816, to: newValue, willBeSet: newValue != 0, hasBit: (82, 128))
+    }
   }
 
   var isIdentifier: Int32 {
     get { _storage.value(at: 2820, hasBit: (83, 1)) }
-    set { _uniqueStorage().updateValue(at: 2820, to: newValue, willBeSet: newValue != 0, hasBit: (83, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2820, to: newValue, willBeSet: newValue != 0, hasBit: (83, 1))
+    }
   }
 
   var isInitialized_p: Int32 {
     get { _storage.value(at: 2824, hasBit: (83, 2)) }
-    set { _uniqueStorage().updateValue(at: 2824, to: newValue, willBeSet: newValue != 0, hasBit: (83, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2824, to: newValue, willBeSet: newValue != 0, hasBit: (83, 2))
+    }
   }
 
   var isJsonescape: Int32 {
     get { _storage.value(at: 2828, hasBit: (83, 4)) }
-    set { _uniqueStorage().updateValue(at: 2828, to: newValue, willBeSet: newValue != 0, hasBit: (83, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2828, to: newValue, willBeSet: newValue != 0, hasBit: (83, 4))
+    }
   }
 
   var isJsonsymbol: Int32 {
     get { _storage.value(at: 2832, hasBit: (83, 8)) }
-    set { _uniqueStorage().updateValue(at: 2832, to: newValue, willBeSet: newValue != 0, hasBit: (83, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2832, to: newValue, willBeSet: newValue != 0, hasBit: (83, 8))
+    }
   }
 
   var isLetter: Int32 {
     get { _storage.value(at: 2836, hasBit: (83, 16)) }
-    set { _uniqueStorage().updateValue(at: 2836, to: newValue, willBeSet: newValue != 0, hasBit: (83, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2836, to: newValue, willBeSet: newValue != 0, hasBit: (83, 16))
+    }
   }
 
   var isMapField: Int32 {
     get { _storage.value(at: 2840, hasBit: (83, 32)) }
-    set { _uniqueStorage().updateValue(at: 2840, to: newValue, willBeSet: newValue != 0, hasBit: (83, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2840, to: newValue, willBeSet: newValue != 0, hasBit: (83, 32))
+    }
   }
 
   var isMessageInitializedRecursive: Int32 {
     get { _storage.value(at: 2844, hasBit: (83, 64)) }
-    set { _uniqueStorage().updateValue(at: 2844, to: newValue, willBeSet: newValue != 0, hasBit: (83, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2844, to: newValue, willBeSet: newValue != 0, hasBit: (83, 64))
+    }
   }
 
   var isMessageInitializedShallow: Int32 {
     get { _storage.value(at: 2848, hasBit: (83, 128)) }
-    set { _uniqueStorage().updateValue(at: 2848, to: newValue, willBeSet: newValue != 0, hasBit: (83, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2848, to: newValue, willBeSet: newValue != 0, hasBit: (83, 128))
+    }
   }
 
   var isNameReserved: Int32 {
     get { _storage.value(at: 2852, hasBit: (84, 1)) }
-    set { _uniqueStorage().updateValue(at: 2852, to: newValue, willBeSet: newValue != 0, hasBit: (84, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2852, to: newValue, willBeSet: newValue != 0, hasBit: (84, 1))
+    }
   }
 
   var isNegative: Int32 {
     get { _storage.value(at: 2856, hasBit: (84, 2)) }
-    set { _uniqueStorage().updateValue(at: 2856, to: newValue, willBeSet: newValue != 0, hasBit: (84, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2856, to: newValue, willBeSet: newValue != 0, hasBit: (84, 2))
+    }
   }
 
   var isNumberReserved: Int32 {
     get { _storage.value(at: 2860, hasBit: (84, 4)) }
-    set { _uniqueStorage().updateValue(at: 2860, to: newValue, willBeSet: newValue != 0, hasBit: (84, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2860, to: newValue, willBeSet: newValue != 0, hasBit: (84, 4))
+    }
   }
 
   var isOctalDigit: Int32 {
     get { _storage.value(at: 2864, hasBit: (84, 8)) }
-    set { _uniqueStorage().updateValue(at: 2864, to: newValue, willBeSet: newValue != 0, hasBit: (84, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2864, to: newValue, willBeSet: newValue != 0, hasBit: (84, 8))
+    }
   }
 
   var isOctalNumber: Int32 {
     get { _storage.value(at: 2868, hasBit: (84, 16)) }
-    set { _uniqueStorage().updateValue(at: 2868, to: newValue, willBeSet: newValue != 0, hasBit: (84, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2868, to: newValue, willBeSet: newValue != 0, hasBit: (84, 16))
+    }
   }
 
   var isPacked: Int32 {
     get { _storage.value(at: 2872, hasBit: (84, 32)) }
-    set { _uniqueStorage().updateValue(at: 2872, to: newValue, willBeSet: newValue != 0, hasBit: (84, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2872, to: newValue, willBeSet: newValue != 0, hasBit: (84, 32))
+    }
   }
 
   var isPathValid: Int32 {
     get { _storage.value(at: 2876, hasBit: (84, 64)) }
-    set { _uniqueStorage().updateValue(at: 2876, to: newValue, willBeSet: newValue != 0, hasBit: (84, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2876, to: newValue, willBeSet: newValue != 0, hasBit: (84, 64))
+    }
   }
 
   var isPresent: Int32 {
     get { _storage.value(at: 2880, hasBit: (84, 128)) }
-    set { _uniqueStorage().updateValue(at: 2880, to: newValue, willBeSet: newValue != 0, hasBit: (84, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2880, to: newValue, willBeSet: newValue != 0, hasBit: (84, 128))
+    }
   }
 
   var isPrintableAscii: Int32 {
     get { _storage.value(at: 2884, hasBit: (85, 1)) }
-    set { _uniqueStorage().updateValue(at: 2884, to: newValue, willBeSet: newValue != 0, hasBit: (85, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2884, to: newValue, willBeSet: newValue != 0, hasBit: (85, 1))
+    }
   }
 
   var isShallowInitCheckPassed: Int32 {
     get { _storage.value(at: 2888, hasBit: (85, 2)) }
-    set { _uniqueStorage().updateValue(at: 2888, to: newValue, willBeSet: newValue != 0, hasBit: (85, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2888, to: newValue, willBeSet: newValue != 0, hasBit: (85, 2))
+    }
   }
 
   var isTrackingGroup: Int32 {
     get { _storage.value(at: 2892, hasBit: (85, 4)) }
-    set { _uniqueStorage().updateValue(at: 2892, to: newValue, willBeSet: newValue != 0, hasBit: (85, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2892, to: newValue, willBeSet: newValue != 0, hasBit: (85, 4))
+    }
   }
 
   var isTypeUrlvalid: Int32 {
     get { _storage.value(at: 2896, hasBit: (85, 8)) }
-    set { _uniqueStorage().updateValue(at: 2896, to: newValue, willBeSet: newValue != 0, hasBit: (85, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2896, to: newValue, willBeSet: newValue != 0, hasBit: (85, 8))
+    }
   }
 
   var isUnprintable: Int32 {
     get { _storage.value(at: 2900, hasBit: (85, 16)) }
-    set { _uniqueStorage().updateValue(at: 2900, to: newValue, willBeSet: newValue != 0, hasBit: (85, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2900, to: newValue, willBeSet: newValue != 0, hasBit: (85, 16))
+    }
   }
 
   var isUrlcharacter: Int32 {
     get { _storage.value(at: 2904, hasBit: (85, 32)) }
-    set { _uniqueStorage().updateValue(at: 2904, to: newValue, willBeSet: newValue != 0, hasBit: (85, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2904, to: newValue, willBeSet: newValue != 0, hasBit: (85, 32))
+    }
   }
 
   var isValid: Int32 {
     get { _storage.value(at: 2908, hasBit: (85, 64)) }
-    set { _uniqueStorage().updateValue(at: 2908, to: newValue, willBeSet: newValue != 0, hasBit: (85, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2908, to: newValue, willBeSet: newValue != 0, hasBit: (85, 64))
+    }
   }
 
   var isValidValue: Int32 {
     get { _storage.value(at: 2912, hasBit: (85, 128)) }
-    set { _uniqueStorage().updateValue(at: 2912, to: newValue, willBeSet: newValue != 0, hasBit: (85, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2912, to: newValue, willBeSet: newValue != 0, hasBit: (85, 128))
+    }
   }
 
   var isWhitespace: Int32 {
     get { _storage.value(at: 2916, hasBit: (86, 1)) }
-    set { _uniqueStorage().updateValue(at: 2916, to: newValue, willBeSet: newValue != 0, hasBit: (86, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2916, to: newValue, willBeSet: newValue != 0, hasBit: (86, 1))
+    }
   }
 
   var iterator: Int32 {
     get { _storage.value(at: 2920, hasBit: (86, 2)) }
-    set { _uniqueStorage().updateValue(at: 2920, to: newValue, willBeSet: newValue != 0, hasBit: (86, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2920, to: newValue, willBeSet: newValue != 0, hasBit: (86, 2))
+    }
   }
 
   var iteratorAlignment: Int32 {
     get { _storage.value(at: 2924, hasBit: (86, 4)) }
-    set { _uniqueStorage().updateValue(at: 2924, to: newValue, willBeSet: newValue != 0, hasBit: (86, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2924, to: newValue, willBeSet: newValue != 0, hasBit: (86, 4))
+    }
   }
 
   var iteratorSize: Int32 {
     get { _storage.value(at: 2928, hasBit: (86, 8)) }
-    set { _uniqueStorage().updateValue(at: 2928, to: newValue, willBeSet: newValue != 0, hasBit: (86, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2928, to: newValue, willBeSet: newValue != 0, hasBit: (86, 8))
+    }
   }
 
   var javaGenerateEqualsAndHash: Int32 {
     get { _storage.value(at: 2932, hasBit: (86, 16)) }
-    set { _uniqueStorage().updateValue(at: 2932, to: newValue, willBeSet: newValue != 0, hasBit: (86, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2932, to: newValue, willBeSet: newValue != 0, hasBit: (86, 16))
+    }
   }
 
   var javaGenericServices: Int32 {
     get { _storage.value(at: 2936, hasBit: (86, 32)) }
-    set { _uniqueStorage().updateValue(at: 2936, to: newValue, willBeSet: newValue != 0, hasBit: (86, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2936, to: newValue, willBeSet: newValue != 0, hasBit: (86, 32))
+    }
   }
 
   var javaMultipleFiles: Int32 {
     get { _storage.value(at: 2940, hasBit: (86, 64)) }
-    set { _uniqueStorage().updateValue(at: 2940, to: newValue, willBeSet: newValue != 0, hasBit: (86, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2940, to: newValue, willBeSet: newValue != 0, hasBit: (86, 64))
+    }
   }
 
   var javaOuterClassname: Int32 {
     get { _storage.value(at: 2944, hasBit: (86, 128)) }
-    set { _uniqueStorage().updateValue(at: 2944, to: newValue, willBeSet: newValue != 0, hasBit: (86, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2944, to: newValue, willBeSet: newValue != 0, hasBit: (86, 128))
+    }
   }
 
   var javaPackage: Int32 {
     get { _storage.value(at: 2948, hasBit: (87, 1)) }
-    set { _uniqueStorage().updateValue(at: 2948, to: newValue, willBeSet: newValue != 0, hasBit: (87, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2948, to: newValue, willBeSet: newValue != 0, hasBit: (87, 1))
+    }
   }
 
   var javaStringCheckUtf8: Int32 {
     get { _storage.value(at: 2952, hasBit: (87, 2)) }
-    set { _uniqueStorage().updateValue(at: 2952, to: newValue, willBeSet: newValue != 0, hasBit: (87, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2952, to: newValue, willBeSet: newValue != 0, hasBit: (87, 2))
+    }
   }
 
   var json: Int32 {
     get { _storage.value(at: 2956, hasBit: (87, 4)) }
-    set { _uniqueStorage().updateValue(at: 2956, to: newValue, willBeSet: newValue != 0, hasBit: (87, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2956, to: newValue, willBeSet: newValue != 0, hasBit: (87, 4))
+    }
   }
 
   var jsondecoding: Int32 {
     get { _storage.value(at: 2960, hasBit: (87, 8)) }
-    set { _uniqueStorage().updateValue(at: 2960, to: newValue, willBeSet: newValue != 0, hasBit: (87, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2960, to: newValue, willBeSet: newValue != 0, hasBit: (87, 8))
+    }
   }
 
   var jsondecodingError: Int32 {
     get { _storage.value(at: 2964, hasBit: (87, 16)) }
-    set { _uniqueStorage().updateValue(at: 2964, to: newValue, willBeSet: newValue != 0, hasBit: (87, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2964, to: newValue, willBeSet: newValue != 0, hasBit: (87, 16))
+    }
   }
 
   var jsondecodingOptions: Int32 {
     get { _storage.value(at: 2968, hasBit: (87, 32)) }
-    set { _uniqueStorage().updateValue(at: 2968, to: newValue, willBeSet: newValue != 0, hasBit: (87, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2968, to: newValue, willBeSet: newValue != 0, hasBit: (87, 32))
+    }
   }
 
   var jsonencoder: Int32 {
     get { _storage.value(at: 2972, hasBit: (87, 64)) }
-    set { _uniqueStorage().updateValue(at: 2972, to: newValue, willBeSet: newValue != 0, hasBit: (87, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2972, to: newValue, willBeSet: newValue != 0, hasBit: (87, 64))
+    }
   }
 
   var jsonencoding: Int32 {
     get { _storage.value(at: 2976, hasBit: (87, 128)) }
-    set { _uniqueStorage().updateValue(at: 2976, to: newValue, willBeSet: newValue != 0, hasBit: (87, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2976, to: newValue, willBeSet: newValue != 0, hasBit: (87, 128))
+    }
   }
 
   var jsonencodingError: Int32 {
     get { _storage.value(at: 2980, hasBit: (88, 1)) }
-    set { _uniqueStorage().updateValue(at: 2980, to: newValue, willBeSet: newValue != 0, hasBit: (88, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2980, to: newValue, willBeSet: newValue != 0, hasBit: (88, 1))
+    }
   }
 
   var jsonencodingOptions: Int32 {
     get { _storage.value(at: 2984, hasBit: (88, 2)) }
-    set { _uniqueStorage().updateValue(at: 2984, to: newValue, willBeSet: newValue != 0, hasBit: (88, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2984, to: newValue, willBeSet: newValue != 0, hasBit: (88, 2))
+    }
   }
 
   var jsonFormat: Int32 {
     get { _storage.value(at: 2988, hasBit: (88, 4)) }
-    set { _uniqueStorage().updateValue(at: 2988, to: newValue, willBeSet: newValue != 0, hasBit: (88, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2988, to: newValue, willBeSet: newValue != 0, hasBit: (88, 4))
+    }
   }
 
   var jsonName: Int32 {
     get { _storage.value(at: 2992, hasBit: (88, 8)) }
-    set { _uniqueStorage().updateValue(at: 2992, to: newValue, willBeSet: newValue != 0, hasBit: (88, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2992, to: newValue, willBeSet: newValue != 0, hasBit: (88, 8))
+    }
   }
 
   var jsonPath: Int32 {
     get { _storage.value(at: 2996, hasBit: (88, 16)) }
-    set { _uniqueStorage().updateValue(at: 2996, to: newValue, willBeSet: newValue != 0, hasBit: (88, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2996, to: newValue, willBeSet: newValue != 0, hasBit: (88, 16))
+    }
   }
 
   var jsonPaths: Int32 {
     get { _storage.value(at: 3000, hasBit: (88, 32)) }
-    set { _uniqueStorage().updateValue(at: 3000, to: newValue, willBeSet: newValue != 0, hasBit: (88, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3000, to: newValue, willBeSet: newValue != 0, hasBit: (88, 32))
+    }
   }
 
   var jsonreader: Int32 {
     get { _storage.value(at: 3004, hasBit: (88, 64)) }
-    set { _uniqueStorage().updateValue(at: 3004, to: newValue, willBeSet: newValue != 0, hasBit: (88, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3004, to: newValue, willBeSet: newValue != 0, hasBit: (88, 64))
+    }
   }
 
   var jsonString: Int32 {
     get { _storage.value(at: 3008, hasBit: (88, 128)) }
-    set { _uniqueStorage().updateValue(at: 3008, to: newValue, willBeSet: newValue != 0, hasBit: (88, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3008, to: newValue, willBeSet: newValue != 0, hasBit: (88, 128))
+    }
   }
 
   var jsonUtf8Bytes: Int32 {
     get { _storage.value(at: 3012, hasBit: (89, 1)) }
-    set { _uniqueStorage().updateValue(at: 3012, to: newValue, willBeSet: newValue != 0, hasBit: (89, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3012, to: newValue, willBeSet: newValue != 0, hasBit: (89, 1))
+    }
   }
 
   var jsonUtf8Data: Int32 {
     get { _storage.value(at: 3016, hasBit: (89, 2)) }
-    set { _uniqueStorage().updateValue(at: 3016, to: newValue, willBeSet: newValue != 0, hasBit: (89, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3016, to: newValue, willBeSet: newValue != 0, hasBit: (89, 2))
+    }
   }
 
   var jstype: Int32 {
     get { _storage.value(at: 3020, hasBit: (89, 4)) }
-    set { _uniqueStorage().updateValue(at: 3020, to: newValue, willBeSet: newValue != 0, hasBit: (89, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3020, to: newValue, willBeSet: newValue != 0, hasBit: (89, 4))
+    }
   }
 
   var k: Int32 {
     get { _storage.value(at: 3024, hasBit: (89, 8)) }
-    set { _uniqueStorage().updateValue(at: 3024, to: newValue, willBeSet: newValue != 0, hasBit: (89, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3024, to: newValue, willBeSet: newValue != 0, hasBit: (89, 8))
+    }
   }
 
   var kChunkSize: Int32 {
     get { _storage.value(at: 3028, hasBit: (89, 16)) }
-    set { _uniqueStorage().updateValue(at: 3028, to: newValue, willBeSet: newValue != 0, hasBit: (89, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3028, to: newValue, willBeSet: newValue != 0, hasBit: (89, 16))
+    }
   }
 
   var keeping: Int32 {
     get { _storage.value(at: 3032, hasBit: (89, 32)) }
-    set { _uniqueStorage().updateValue(at: 3032, to: newValue, willBeSet: newValue != 0, hasBit: (89, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3032, to: newValue, willBeSet: newValue != 0, hasBit: (89, 32))
+    }
   }
 
   var key: Int32 {
     get { _storage.value(at: 3036, hasBit: (89, 64)) }
-    set { _uniqueStorage().updateValue(at: 3036, to: newValue, willBeSet: newValue != 0, hasBit: (89, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3036, to: newValue, willBeSet: newValue != 0, hasBit: (89, 64))
+    }
   }
 
   var keyLessThan: Int32 {
     get { _storage.value(at: 3040, hasBit: (89, 128)) }
-    set { _uniqueStorage().updateValue(at: 3040, to: newValue, willBeSet: newValue != 0, hasBit: (89, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3040, to: newValue, willBeSet: newValue != 0, hasBit: (89, 128))
+    }
   }
 
   var kind: Int32 {
     get { _storage.value(at: 3044, hasBit: (90, 1)) }
-    set { _uniqueStorage().updateValue(at: 3044, to: newValue, willBeSet: newValue != 0, hasBit: (90, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3044, to: newValue, willBeSet: newValue != 0, hasBit: (90, 1))
+    }
   }
 
   var kinds: Int32 {
     get { _storage.value(at: 3048, hasBit: (90, 2)) }
-    set { _uniqueStorage().updateValue(at: 3048, to: newValue, willBeSet: newValue != 0, hasBit: (90, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3048, to: newValue, willBeSet: newValue != 0, hasBit: (90, 2))
+    }
   }
 
   var label: Int32 {
     get { _storage.value(at: 3052, hasBit: (90, 4)) }
-    set { _uniqueStorage().updateValue(at: 3052, to: newValue, willBeSet: newValue != 0, hasBit: (90, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3052, to: newValue, willBeSet: newValue != 0, hasBit: (90, 4))
+    }
   }
 
   var lastSlash: Int32 {
     get { _storage.value(at: 3056, hasBit: (90, 8)) }
-    set { _uniqueStorage().updateValue(at: 3056, to: newValue, willBeSet: newValue != 0, hasBit: (90, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3056, to: newValue, willBeSet: newValue != 0, hasBit: (90, 8))
+    }
   }
 
   var lazy: Int32 {
     get { _storage.value(at: 3060, hasBit: (90, 16)) }
-    set { _uniqueStorage().updateValue(at: 3060, to: newValue, willBeSet: newValue != 0, hasBit: (90, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3060, to: newValue, willBeSet: newValue != 0, hasBit: (90, 16))
+    }
   }
 
   var leadingComments: Int32 {
     get { _storage.value(at: 3064, hasBit: (90, 32)) }
-    set { _uniqueStorage().updateValue(at: 3064, to: newValue, willBeSet: newValue != 0, hasBit: (90, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3064, to: newValue, willBeSet: newValue != 0, hasBit: (90, 32))
+    }
   }
 
   var leadingDetachedComments: Int32 {
     get { _storage.value(at: 3068, hasBit: (90, 64)) }
-    set { _uniqueStorage().updateValue(at: 3068, to: newValue, willBeSet: newValue != 0, hasBit: (90, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3068, to: newValue, willBeSet: newValue != 0, hasBit: (90, 64))
+    }
   }
 
   var leadingZeroBitCount: Int32 {
     get { _storage.value(at: 3072, hasBit: (90, 128)) }
-    set { _uniqueStorage().updateValue(at: 3072, to: newValue, willBeSet: newValue != 0, hasBit: (90, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3072, to: newValue, willBeSet: newValue != 0, hasBit: (90, 128))
+    }
   }
 
   var length: Int32 {
     get { _storage.value(at: 3076, hasBit: (91, 1)) }
-    set { _uniqueStorage().updateValue(at: 3076, to: newValue, willBeSet: newValue != 0, hasBit: (91, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3076, to: newValue, willBeSet: newValue != 0, hasBit: (91, 1))
+    }
   }
 
   var lengthBits: Int32 {
     get { _storage.value(at: 3080, hasBit: (91, 2)) }
-    set { _uniqueStorage().updateValue(at: 3080, to: newValue, willBeSet: newValue != 0, hasBit: (91, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3080, to: newValue, willBeSet: newValue != 0, hasBit: (91, 2))
+    }
   }
 
   var lengthModel: Int32 {
     get { _storage.value(at: 3084, hasBit: (91, 4)) }
-    set { _uniqueStorage().updateValue(at: 3084, to: newValue, willBeSet: newValue != 0, hasBit: (91, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3084, to: newValue, willBeSet: newValue != 0, hasBit: (91, 4))
+    }
   }
 
   var `let`: Int32 {
     get { _storage.value(at: 3088, hasBit: (91, 8)) }
-    set { _uniqueStorage().updateValue(at: 3088, to: newValue, willBeSet: newValue != 0, hasBit: (91, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3088, to: newValue, willBeSet: newValue != 0, hasBit: (91, 8))
+    }
   }
 
   var lexicographicallyPrecedes: Int32 {
     get { _storage.value(at: 3092, hasBit: (91, 16)) }
-    set { _uniqueStorage().updateValue(at: 3092, to: newValue, willBeSet: newValue != 0, hasBit: (91, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3092, to: newValue, willBeSet: newValue != 0, hasBit: (91, 16))
+    }
   }
 
   var lhs: Int32 {
     get { _storage.value(at: 3096, hasBit: (91, 32)) }
-    set { _uniqueStorage().updateValue(at: 3096, to: newValue, willBeSet: newValue != 0, hasBit: (91, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3096, to: newValue, willBeSet: newValue != 0, hasBit: (91, 32))
+    }
   }
 
   var lhsIter: Int32 {
     get { _storage.value(at: 3100, hasBit: (91, 64)) }
-    set { _uniqueStorage().updateValue(at: 3100, to: newValue, willBeSet: newValue != 0, hasBit: (91, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3100, to: newValue, willBeSet: newValue != 0, hasBit: (91, 64))
+    }
   }
 
   var line: Int32 {
     get { _storage.value(at: 3104, hasBit: (91, 128)) }
-    set { _uniqueStorage().updateValue(at: 3104, to: newValue, willBeSet: newValue != 0, hasBit: (91, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3104, to: newValue, willBeSet: newValue != 0, hasBit: (91, 128))
+    }
   }
 
   var listValue: Int32 {
     get { _storage.value(at: 3108, hasBit: (92, 1)) }
-    set { _uniqueStorage().updateValue(at: 3108, to: newValue, willBeSet: newValue != 0, hasBit: (92, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3108, to: newValue, willBeSet: newValue != 0, hasBit: (92, 1))
+    }
   }
 
   var listValueValues: Int32 {
     get { _storage.value(at: 3112, hasBit: (92, 2)) }
-    set { _uniqueStorage().updateValue(at: 3112, to: newValue, willBeSet: newValue != 0, hasBit: (92, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3112, to: newValue, willBeSet: newValue != 0, hasBit: (92, 2))
+    }
   }
 
   var littleEndian: Int32 {
     get { _storage.value(at: 3116, hasBit: (92, 4)) }
-    set { _uniqueStorage().updateValue(at: 3116, to: newValue, willBeSet: newValue != 0, hasBit: (92, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3116, to: newValue, willBeSet: newValue != 0, hasBit: (92, 4))
+    }
   }
 
   var load: Int32 {
     get { _storage.value(at: 3120, hasBit: (92, 8)) }
-    set { _uniqueStorage().updateValue(at: 3120, to: newValue, willBeSet: newValue != 0, hasBit: (92, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3120, to: newValue, willBeSet: newValue != 0, hasBit: (92, 8))
+    }
   }
 
   var localHasher: Int32 {
     get { _storage.value(at: 3124, hasBit: (92, 16)) }
-    set { _uniqueStorage().updateValue(at: 3124, to: newValue, willBeSet: newValue != 0, hasBit: (92, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3124, to: newValue, willBeSet: newValue != 0, hasBit: (92, 16))
+    }
   }
 
   var location: Int32 {
     get { _storage.value(at: 3128, hasBit: (92, 32)) }
-    set { _uniqueStorage().updateValue(at: 3128, to: newValue, willBeSet: newValue != 0, hasBit: (92, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3128, to: newValue, willBeSet: newValue != 0, hasBit: (92, 32))
+    }
   }
 
   var lock: Int32 {
     get { _storage.value(at: 3132, hasBit: (92, 64)) }
-    set { _uniqueStorage().updateValue(at: 3132, to: newValue, willBeSet: newValue != 0, hasBit: (92, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3132, to: newValue, willBeSet: newValue != 0, hasBit: (92, 64))
+    }
   }
 
   var lockPrimitive: Int32 {
     get { _storage.value(at: 3136, hasBit: (92, 128)) }
-    set { _uniqueStorage().updateValue(at: 3136, to: newValue, willBeSet: newValue != 0, hasBit: (92, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3136, to: newValue, willBeSet: newValue != 0, hasBit: (92, 128))
+    }
   }
 
   var lookup: Int32 {
     get { _storage.value(at: 3140, hasBit: (93, 1)) }
-    set { _uniqueStorage().updateValue(at: 3140, to: newValue, willBeSet: newValue != 0, hasBit: (93, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3140, to: newValue, willBeSet: newValue != 0, hasBit: (93, 1))
+    }
   }
 
   var low: Int32 {
     get { _storage.value(at: 3144, hasBit: (93, 2)) }
-    set { _uniqueStorage().updateValue(at: 3144, to: newValue, willBeSet: newValue != 0, hasBit: (93, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3144, to: newValue, willBeSet: newValue != 0, hasBit: (93, 2))
+    }
   }
 
   var m: Int32 {
     get { _storage.value(at: 3148, hasBit: (93, 4)) }
-    set { _uniqueStorage().updateValue(at: 3148, to: newValue, willBeSet: newValue != 0, hasBit: (93, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3148, to: newValue, willBeSet: newValue != 0, hasBit: (93, 4))
+    }
   }
 
   var mainModel: Int32 {
     get { _storage.value(at: 3152, hasBit: (93, 8)) }
-    set { _uniqueStorage().updateValue(at: 3152, to: newValue, willBeSet: newValue != 0, hasBit: (93, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3152, to: newValue, willBeSet: newValue != 0, hasBit: (93, 8))
+    }
   }
 
   var mainModelSize: Int32 {
     get { _storage.value(at: 3156, hasBit: (93, 16)) }
-    set { _uniqueStorage().updateValue(at: 3156, to: newValue, willBeSet: newValue != 0, hasBit: (93, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3156, to: newValue, willBeSet: newValue != 0, hasBit: (93, 16))
+    }
   }
 
   var major: Int32 {
     get { _storage.value(at: 3160, hasBit: (93, 32)) }
-    set { _uniqueStorage().updateValue(at: 3160, to: newValue, willBeSet: newValue != 0, hasBit: (93, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3160, to: newValue, willBeSet: newValue != 0, hasBit: (93, 32))
+    }
   }
 
   var makeAsyncIterator: Int32 {
     get { _storage.value(at: 3164, hasBit: (93, 64)) }
-    set { _uniqueStorage().updateValue(at: 3164, to: newValue, willBeSet: newValue != 0, hasBit: (93, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3164, to: newValue, willBeSet: newValue != 0, hasBit: (93, 64))
+    }
   }
 
   var makeError: Int32 {
     get { _storage.value(at: 3168, hasBit: (93, 128)) }
-    set { _uniqueStorage().updateValue(at: 3168, to: newValue, willBeSet: newValue != 0, hasBit: (93, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3168, to: newValue, willBeSet: newValue != 0, hasBit: (93, 128))
+    }
   }
 
   var makeIterator: Int32 {
     get { _storage.value(at: 3172, hasBit: (94, 1)) }
-    set { _uniqueStorage().updateValue(at: 3172, to: newValue, willBeSet: newValue != 0, hasBit: (94, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3172, to: newValue, willBeSet: newValue != 0, hasBit: (94, 1))
+    }
   }
 
   var malformedLength: Int32 {
     get { _storage.value(at: 3176, hasBit: (94, 2)) }
-    set { _uniqueStorage().updateValue(at: 3176, to: newValue, willBeSet: newValue != 0, hasBit: (94, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3176, to: newValue, willBeSet: newValue != 0, hasBit: (94, 2))
+    }
   }
 
   var map: Int32 {
     get { _storage.value(at: 3180, hasBit: (94, 4)) }
-    set { _uniqueStorage().updateValue(at: 3180, to: newValue, willBeSet: newValue != 0, hasBit: (94, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3180, to: newValue, willBeSet: newValue != 0, hasBit: (94, 4))
+    }
   }
 
   var mapEntry: Int32 {
     get { _storage.value(at: 3184, hasBit: (94, 8)) }
-    set { _uniqueStorage().updateValue(at: 3184, to: newValue, willBeSet: newValue != 0, hasBit: (94, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3184, to: newValue, willBeSet: newValue != 0, hasBit: (94, 8))
+    }
   }
 
   var mapEntryKey: Int32 {
     get { _storage.value(at: 3188, hasBit: (94, 16)) }
-    set { _uniqueStorage().updateValue(at: 3188, to: newValue, willBeSet: newValue != 0, hasBit: (94, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3188, to: newValue, willBeSet: newValue != 0, hasBit: (94, 16))
+    }
   }
 
   var mapEntryValue: Int32 {
     get { _storage.value(at: 3192, hasBit: (94, 32)) }
-    set { _uniqueStorage().updateValue(at: 3192, to: newValue, willBeSet: newValue != 0, hasBit: (94, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3192, to: newValue, willBeSet: newValue != 0, hasBit: (94, 32))
+    }
   }
 
   var mapEntryWitnesses: Int32 {
     get { _storage.value(at: 3196, hasBit: (94, 64)) }
-    set { _uniqueStorage().updateValue(at: 3196, to: newValue, willBeSet: newValue != 0, hasBit: (94, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3196, to: newValue, willBeSet: newValue != 0, hasBit: (94, 64))
+    }
   }
 
   var mapEntryWorkingSpace: Int32 {
     get { _storage.value(at: 3200, hasBit: (94, 128)) }
-    set { _uniqueStorage().updateValue(at: 3200, to: newValue, willBeSet: newValue != 0, hasBit: (94, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3200, to: newValue, willBeSet: newValue != 0, hasBit: (94, 128))
+    }
   }
 
   var mapValue: Int32 {
     get { _storage.value(at: 3204, hasBit: (95, 1)) }
-    set { _uniqueStorage().updateValue(at: 3204, to: newValue, willBeSet: newValue != 0, hasBit: (95, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3204, to: newValue, willBeSet: newValue != 0, hasBit: (95, 1))
+    }
   }
 
   var mask: Int32 {
     get { _storage.value(at: 3208, hasBit: (95, 2)) }
-    set { _uniqueStorage().updateValue(at: 3208, to: newValue, willBeSet: newValue != 0, hasBit: (95, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3208, to: newValue, willBeSet: newValue != 0, hasBit: (95, 2))
+    }
   }
 
   var maskByteCount: Int32 {
     get { _storage.value(at: 3212, hasBit: (95, 4)) }
-    set { _uniqueStorage().updateValue(at: 3212, to: newValue, willBeSet: newValue != 0, hasBit: (95, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3212, to: newValue, willBeSet: newValue != 0, hasBit: (95, 4))
+    }
   }
 
   var matchCode: Int32 {
     get { _storage.value(at: 3216, hasBit: (95, 8)) }
-    set { _uniqueStorage().updateValue(at: 3216, to: newValue, willBeSet: newValue != 0, hasBit: (95, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3216, to: newValue, willBeSet: newValue != 0, hasBit: (95, 8))
+    }
   }
 
   var maximumEdition: Int32 {
     get { _storage.value(at: 3220, hasBit: (95, 16)) }
-    set { _uniqueStorage().updateValue(at: 3220, to: newValue, willBeSet: newValue != 0, hasBit: (95, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3220, to: newValue, willBeSet: newValue != 0, hasBit: (95, 16))
+    }
   }
 
   var maxMatchLength: Int32 {
     get { _storage.value(at: 3224, hasBit: (95, 32)) }
-    set { _uniqueStorage().updateValue(at: 3224, to: newValue, willBeSet: newValue != 0, hasBit: (95, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3224, to: newValue, willBeSet: newValue != 0, hasBit: (95, 32))
+    }
   }
 
   var mdayStart: Int32 {
     get { _storage.value(at: 3228, hasBit: (95, 64)) }
-    set { _uniqueStorage().updateValue(at: 3228, to: newValue, willBeSet: newValue != 0, hasBit: (95, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3228, to: newValue, willBeSet: newValue != 0, hasBit: (95, 64))
+    }
   }
 
   var merge: Int32 {
     get { _storage.value(at: 3232, hasBit: (95, 128)) }
-    set { _uniqueStorage().updateValue(at: 3232, to: newValue, willBeSet: newValue != 0, hasBit: (95, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3232, to: newValue, willBeSet: newValue != 0, hasBit: (95, 128))
+    }
   }
 
   var mergeOptions: Int32 {
     get { _storage.value(at: 3236, hasBit: (96, 1)) }
-    set { _uniqueStorage().updateValue(at: 3236, to: newValue, willBeSet: newValue != 0, hasBit: (96, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3236, to: newValue, willBeSet: newValue != 0, hasBit: (96, 1))
+    }
   }
 
   var message: Int32 {
     get { _storage.value(at: 3240, hasBit: (96, 2)) }
-    set { _uniqueStorage().updateValue(at: 3240, to: newValue, willBeSet: newValue != 0, hasBit: (96, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3240, to: newValue, willBeSet: newValue != 0, hasBit: (96, 2))
+    }
   }
 
   var messageBytes: Int32 {
     get { _storage.value(at: 3244, hasBit: (96, 4)) }
-    set { _uniqueStorage().updateValue(at: 3244, to: newValue, willBeSet: newValue != 0, hasBit: (96, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3244, to: newValue, willBeSet: newValue != 0, hasBit: (96, 4))
+    }
   }
 
   var messageDepthLimit: Int32 {
     get { _storage.value(at: 3248, hasBit: (96, 8)) }
-    set { _uniqueStorage().updateValue(at: 3248, to: newValue, willBeSet: newValue != 0, hasBit: (96, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3248, to: newValue, willBeSet: newValue != 0, hasBit: (96, 8))
+    }
   }
 
   var messageEncoding: Int32 {
     get { _storage.value(at: 3252, hasBit: (96, 16)) }
-    set { _uniqueStorage().updateValue(at: 3252, to: newValue, willBeSet: newValue != 0, hasBit: (96, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3252, to: newValue, willBeSet: newValue != 0, hasBit: (96, 16))
+    }
   }
 
   var messageExtension: Int32 {
     get { _storage.value(at: 3256, hasBit: (96, 32)) }
-    set { _uniqueStorage().updateValue(at: 3256, to: newValue, willBeSet: newValue != 0, hasBit: (96, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3256, to: newValue, willBeSet: newValue != 0, hasBit: (96, 32))
+    }
   }
 
   var messageName: Int32 {
     get { _storage.value(at: 3260, hasBit: (96, 64)) }
-    set { _uniqueStorage().updateValue(at: 3260, to: newValue, willBeSet: newValue != 0, hasBit: (96, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3260, to: newValue, willBeSet: newValue != 0, hasBit: (96, 64))
+    }
   }
 
   var messageSchema_p: Int32 {
     get { _storage.value(at: 3264, hasBit: (96, 128)) }
-    set { _uniqueStorage().updateValue(at: 3264, to: newValue, willBeSet: newValue != 0, hasBit: (96, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3264, to: newValue, willBeSet: newValue != 0, hasBit: (96, 128))
+    }
   }
 
   var messageSet: Int32 {
     get { _storage.value(at: 3268, hasBit: (97, 1)) }
-    set { _uniqueStorage().updateValue(at: 3268, to: newValue, willBeSet: newValue != 0, hasBit: (97, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3268, to: newValue, willBeSet: newValue != 0, hasBit: (97, 1))
+    }
   }
 
   var messageSetItem: Int32 {
     get { _storage.value(at: 3272, hasBit: (97, 2)) }
-    set { _uniqueStorage().updateValue(at: 3272, to: newValue, willBeSet: newValue != 0, hasBit: (97, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3272, to: newValue, willBeSet: newValue != 0, hasBit: (97, 2))
+    }
   }
 
   var messageSetItemTagsEncodedSize: Int32 {
     get { _storage.value(at: 3276, hasBit: (97, 4)) }
-    set { _uniqueStorage().updateValue(at: 3276, to: newValue, willBeSet: newValue != 0, hasBit: (97, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3276, to: newValue, willBeSet: newValue != 0, hasBit: (97, 4))
+    }
   }
 
   var messageSetMessage: Int32 {
     get { _storage.value(at: 3280, hasBit: (97, 8)) }
-    set { _uniqueStorage().updateValue(at: 3280, to: newValue, willBeSet: newValue != 0, hasBit: (97, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3280, to: newValue, willBeSet: newValue != 0, hasBit: (97, 8))
+    }
   }
 
   var messageSetTypeID: Int32 {
     get { _storage.value(at: 3284, hasBit: (97, 16)) }
-    set { _uniqueStorage().updateValue(at: 3284, to: newValue, willBeSet: newValue != 0, hasBit: (97, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3284, to: newValue, willBeSet: newValue != 0, hasBit: (97, 16))
+    }
   }
 
   var messageSetWireFormat: Int32 {
     get { _storage.value(at: 3288, hasBit: (97, 32)) }
-    set { _uniqueStorage().updateValue(at: 3288, to: newValue, willBeSet: newValue != 0, hasBit: (97, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3288, to: newValue, willBeSet: newValue != 0, hasBit: (97, 32))
+    }
   }
 
   var messageSize: Int32 {
     get { _storage.value(at: 3292, hasBit: (97, 64)) }
-    set { _uniqueStorage().updateValue(at: 3292, to: newValue, willBeSet: newValue != 0, hasBit: (97, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3292, to: newValue, willBeSet: newValue != 0, hasBit: (97, 64))
+    }
   }
 
   var messageStorage: Int32 {
     get { _storage.value(at: 3296, hasBit: (97, 128)) }
-    set { _uniqueStorage().updateValue(at: 3296, to: newValue, willBeSet: newValue != 0, hasBit: (97, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3296, to: newValue, willBeSet: newValue != 0, hasBit: (97, 128))
+    }
   }
 
   var messageStorageToken: Int32 {
     get { _storage.value(at: 3300, hasBit: (98, 1)) }
-    set { _uniqueStorage().updateValue(at: 3300, to: newValue, willBeSet: newValue != 0, hasBit: (98, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3300, to: newValue, willBeSet: newValue != 0, hasBit: (98, 1))
+    }
   }
 
   var messageType: Int32 {
     get { _storage.value(at: 3304, hasBit: (98, 2)) }
-    set { _uniqueStorage().updateValue(at: 3304, to: newValue, willBeSet: newValue != 0, hasBit: (98, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3304, to: newValue, willBeSet: newValue != 0, hasBit: (98, 2))
+    }
   }
 
   var messageValue: Int32 {
     get { _storage.value(at: 3308, hasBit: (98, 4)) }
-    set { _uniqueStorage().updateValue(at: 3308, to: newValue, willBeSet: newValue != 0, hasBit: (98, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3308, to: newValue, willBeSet: newValue != 0, hasBit: (98, 4))
+    }
   }
 
   var messageWitnesses: Int32 {
     get { _storage.value(at: 3312, hasBit: (98, 8)) }
-    set { _uniqueStorage().updateValue(at: 3312, to: newValue, willBeSet: newValue != 0, hasBit: (98, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3312, to: newValue, willBeSet: newValue != 0, hasBit: (98, 8))
+    }
   }
 
   var messageWitnessOperation: Int32 {
     get { _storage.value(at: 3316, hasBit: (98, 16)) }
-    set { _uniqueStorage().updateValue(at: 3316, to: newValue, willBeSet: newValue != 0, hasBit: (98, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3316, to: newValue, willBeSet: newValue != 0, hasBit: (98, 16))
+    }
   }
 
   var method: Int32 {
     get { _storage.value(at: 3320, hasBit: (98, 32)) }
-    set { _uniqueStorage().updateValue(at: 3320, to: newValue, willBeSet: newValue != 0, hasBit: (98, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3320, to: newValue, willBeSet: newValue != 0, hasBit: (98, 32))
+    }
   }
 
   var methods: Int32 {
     get { _storage.value(at: 3324, hasBit: (98, 64)) }
-    set { _uniqueStorage().updateValue(at: 3324, to: newValue, willBeSet: newValue != 0, hasBit: (98, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3324, to: newValue, willBeSet: newValue != 0, hasBit: (98, 64))
+    }
   }
 
   var min: Int32 {
     get { _storage.value(at: 3328, hasBit: (98, 128)) }
-    set { _uniqueStorage().updateValue(at: 3328, to: newValue, willBeSet: newValue != 0, hasBit: (98, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3328, to: newValue, willBeSet: newValue != 0, hasBit: (98, 128))
+    }
   }
 
   var minimumCapacity: Int32 {
     get { _storage.value(at: 3332, hasBit: (99, 1)) }
-    set { _uniqueStorage().updateValue(at: 3332, to: newValue, willBeSet: newValue != 0, hasBit: (99, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3332, to: newValue, willBeSet: newValue != 0, hasBit: (99, 1))
+    }
   }
 
   var minimumEdition: Int32 {
     get { _storage.value(at: 3336, hasBit: (99, 2)) }
-    set { _uniqueStorage().updateValue(at: 3336, to: newValue, willBeSet: newValue != 0, hasBit: (99, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3336, to: newValue, willBeSet: newValue != 0, hasBit: (99, 2))
+    }
   }
 
   var minMatchLength: Int32 {
     get { _storage.value(at: 3340, hasBit: (99, 4)) }
-    set { _uniqueStorage().updateValue(at: 3340, to: newValue, willBeSet: newValue != 0, hasBit: (99, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3340, to: newValue, willBeSet: newValue != 0, hasBit: (99, 4))
+    }
   }
 
   var minor: Int32 {
     get { _storage.value(at: 3344, hasBit: (99, 8)) }
-    set { _uniqueStorage().updateValue(at: 3344, to: newValue, willBeSet: newValue != 0, hasBit: (99, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3344, to: newValue, willBeSet: newValue != 0, hasBit: (99, 8))
+    }
   }
 
   var mixins: Int32 {
     get { _storage.value(at: 3348, hasBit: (99, 16)) }
-    set { _uniqueStorage().updateValue(at: 3348, to: newValue, willBeSet: newValue != 0, hasBit: (99, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3348, to: newValue, willBeSet: newValue != 0, hasBit: (99, 16))
+    }
   }
 
   var mode: Int32 {
     get { _storage.value(at: 3352, hasBit: (99, 32)) }
-    set { _uniqueStorage().updateValue(at: 3352, to: newValue, willBeSet: newValue != 0, hasBit: (99, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3352, to: newValue, willBeSet: newValue != 0, hasBit: (99, 32))
+    }
   }
 
   var month: Int32 {
     get { _storage.value(at: 3356, hasBit: (99, 64)) }
-    set { _uniqueStorage().updateValue(at: 3356, to: newValue, willBeSet: newValue != 0, hasBit: (99, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3356, to: newValue, willBeSet: newValue != 0, hasBit: (99, 64))
+    }
   }
 
   var mutating: Int32 {
     get { _storage.value(at: 3360, hasBit: (99, 128)) }
-    set { _uniqueStorage().updateValue(at: 3360, to: newValue, willBeSet: newValue != 0, hasBit: (99, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3360, to: newValue, willBeSet: newValue != 0, hasBit: (99, 128))
+    }
   }
 
   var mutex: Int32 {
     get { _storage.value(at: 3364, hasBit: (100, 1)) }
-    set { _uniqueStorage().updateValue(at: 3364, to: newValue, willBeSet: newValue != 0, hasBit: (100, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3364, to: newValue, willBeSet: newValue != 0, hasBit: (100, 1))
+    }
   }
 
   var n: Int32 {
     get { _storage.value(at: 3368, hasBit: (100, 2)) }
-    set { _uniqueStorage().updateValue(at: 3368, to: newValue, willBeSet: newValue != 0, hasBit: (100, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3368, to: newValue, willBeSet: newValue != 0, hasBit: (100, 2))
+    }
   }
 
   var name: Int32 {
     get { _storage.value(at: 3372, hasBit: (100, 4)) }
-    set { _uniqueStorage().updateValue(at: 3372, to: newValue, willBeSet: newValue != 0, hasBit: (100, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3372, to: newValue, willBeSet: newValue != 0, hasBit: (100, 4))
+    }
   }
 
   var named: Int32 {
     get { _storage.value(at: 3376, hasBit: (100, 8)) }
-    set { _uniqueStorage().updateValue(at: 3376, to: newValue, willBeSet: newValue != 0, hasBit: (100, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3376, to: newValue, willBeSet: newValue != 0, hasBit: (100, 8))
+    }
   }
 
   var namePart: Int32 {
     get { _storage.value(at: 3380, hasBit: (100, 16)) }
-    set { _uniqueStorage().updateValue(at: 3380, to: newValue, willBeSet: newValue != 0, hasBit: (100, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3380, to: newValue, willBeSet: newValue != 0, hasBit: (100, 16))
+    }
   }
 
   var nanos: Int32 {
     get { _storage.value(at: 3384, hasBit: (100, 32)) }
-    set { _uniqueStorage().updateValue(at: 3384, to: newValue, willBeSet: newValue != 0, hasBit: (100, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3384, to: newValue, willBeSet: newValue != 0, hasBit: (100, 32))
+    }
   }
 
   var negative: Int32 {
     get { _storage.value(at: 3388, hasBit: (100, 64)) }
-    set { _uniqueStorage().updateValue(at: 3388, to: newValue, willBeSet: newValue != 0, hasBit: (100, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3388, to: newValue, willBeSet: newValue != 0, hasBit: (100, 64))
+    }
   }
 
   var negativeIntValue: Int32 {
     get { _storage.value(at: 3392, hasBit: (100, 128)) }
-    set { _uniqueStorage().updateValue(at: 3392, to: newValue, willBeSet: newValue != 0, hasBit: (100, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3392, to: newValue, willBeSet: newValue != 0, hasBit: (100, 128))
+    }
   }
 
   var nestedType: Int32 {
     get { _storage.value(at: 3396, hasBit: (101, 1)) }
-    set { _uniqueStorage().updateValue(at: 3396, to: newValue, willBeSet: newValue != 0, hasBit: (101, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3396, to: newValue, willBeSet: newValue != 0, hasBit: (101, 1))
+    }
   }
 
   var newTotal: Int32 {
     get { _storage.value(at: 3400, hasBit: (101, 2)) }
-    set { _uniqueStorage().updateValue(at: 3400, to: newValue, willBeSet: newValue != 0, hasBit: (101, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3400, to: newValue, willBeSet: newValue != 0, hasBit: (101, 2))
+    }
   }
 
   var newValue: Int32 {
     get { _storage.value(at: 3404, hasBit: (101, 4)) }
-    set { _uniqueStorage().updateValue(at: 3404, to: newValue, willBeSet: newValue != 0, hasBit: (101, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3404, to: newValue, willBeSet: newValue != 0, hasBit: (101, 4))
+    }
   }
 
   var next: Int32 {
     get { _storage.value(at: 3408, hasBit: (101, 8)) }
-    set { _uniqueStorage().updateValue(at: 3408, to: newValue, willBeSet: newValue != 0, hasBit: (101, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3408, to: newValue, willBeSet: newValue != 0, hasBit: (101, 8))
+    }
   }
 
   var nextByte: Int32 {
     get { _storage.value(at: 3412, hasBit: (101, 16)) }
-    set { _uniqueStorage().updateValue(at: 3412, to: newValue, willBeSet: newValue != 0, hasBit: (101, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3412, to: newValue, willBeSet: newValue != 0, hasBit: (101, 16))
+    }
   }
 
   var nextChildIndex: Int32 {
     get { _storage.value(at: 3416, hasBit: (101, 32)) }
-    set { _uniqueStorage().updateValue(at: 3416, to: newValue, willBeSet: newValue != 0, hasBit: (101, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3416, to: newValue, willBeSet: newValue != 0, hasBit: (101, 32))
+    }
   }
 
   var nextLengthDelimitedSlice: Int32 {
     get { _storage.value(at: 3420, hasBit: (101, 64)) }
-    set { _uniqueStorage().updateValue(at: 3420, to: newValue, willBeSet: newValue != 0, hasBit: (101, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3420, to: newValue, willBeSet: newValue != 0, hasBit: (101, 64))
+    }
   }
 
   var nextLittleEndianUint32: Int32 {
     get { _storage.value(at: 3424, hasBit: (101, 128)) }
-    set { _uniqueStorage().updateValue(at: 3424, to: newValue, willBeSet: newValue != 0, hasBit: (101, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3424, to: newValue, willBeSet: newValue != 0, hasBit: (101, 128))
+    }
   }
 
   var nextLittleEndianUint64: Int32 {
     get { _storage.value(at: 3428, hasBit: (102, 1)) }
-    set { _uniqueStorage().updateValue(at: 3428, to: newValue, willBeSet: newValue != 0, hasBit: (102, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3428, to: newValue, willBeSet: newValue != 0, hasBit: (102, 1))
+    }
   }
 
   var nextTag: Int32 {
     get { _storage.value(at: 3432, hasBit: (102, 2)) }
-    set { _uniqueStorage().updateValue(at: 3432, to: newValue, willBeSet: newValue != 0, hasBit: (102, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3432, to: newValue, willBeSet: newValue != 0, hasBit: (102, 2))
+    }
   }
 
   var nextVarInt: Int32 {
     get { _storage.value(at: 3436, hasBit: (102, 4)) }
-    set { _uniqueStorage().updateValue(at: 3436, to: newValue, willBeSet: newValue != 0, hasBit: (102, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3436, to: newValue, willBeSet: newValue != 0, hasBit: (102, 4))
+    }
   }
 
   var nextVarintAsValidatedDelimitedLength: Int32 {
     get { _storage.value(at: 3440, hasBit: (102, 8)) }
-    set { _uniqueStorage().updateValue(at: 3440, to: newValue, willBeSet: newValue != 0, hasBit: (102, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3440, to: newValue, willBeSet: newValue != 0, hasBit: (102, 8))
+    }
   }
 
   var `nil`: Int32 {
     get { _storage.value(at: 3444, hasBit: (102, 16)) }
-    set { _uniqueStorage().updateValue(at: 3444, to: newValue, willBeSet: newValue != 0, hasBit: (102, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3444, to: newValue, willBeSet: newValue != 0, hasBit: (102, 16))
+    }
   }
 
   var nilLiteral: Int32 {
     get { _storage.value(at: 3448, hasBit: (102, 32)) }
-    set { _uniqueStorage().updateValue(at: 3448, to: newValue, willBeSet: newValue != 0, hasBit: (102, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3448, to: newValue, willBeSet: newValue != 0, hasBit: (102, 32))
+    }
   }
 
   var noBytesAvailable: Int32 {
     get { _storage.value(at: 3452, hasBit: (102, 64)) }
-    set { _uniqueStorage().updateValue(at: 3452, to: newValue, willBeSet: newValue != 0, hasBit: (102, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3452, to: newValue, willBeSet: newValue != 0, hasBit: (102, 64))
+    }
   }
 
   var nodeIndex: Int32 {
     get { _storage.value(at: 3456, hasBit: (102, 128)) }
-    set { _uniqueStorage().updateValue(at: 3456, to: newValue, willBeSet: newValue != 0, hasBit: (102, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3456, to: newValue, willBeSet: newValue != 0, hasBit: (102, 128))
+    }
   }
 
   var nodes: Int32 {
     get { _storage.value(at: 3460, hasBit: (103, 1)) }
-    set { _uniqueStorage().updateValue(at: 3460, to: newValue, willBeSet: newValue != 0, hasBit: (103, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3460, to: newValue, willBeSet: newValue != 0, hasBit: (103, 1))
+    }
   }
 
   var nonextensible: Int32 {
     get { _storage.value(at: 3464, hasBit: (103, 2)) }
-    set { _uniqueStorage().updateValue(at: 3464, to: newValue, willBeSet: newValue != 0, hasBit: (103, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3464, to: newValue, willBeSet: newValue != 0, hasBit: (103, 2))
+    }
   }
 
   var nonisolated: Int32 {
     get { _storage.value(at: 3468, hasBit: (103, 4)) }
-    set { _uniqueStorage().updateValue(at: 3468, to: newValue, willBeSet: newValue != 0, hasBit: (103, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3468, to: newValue, willBeSet: newValue != 0, hasBit: (103, 4))
+    }
   }
 
   var noStandardDescriptorAccessor: Int32 {
     get { _storage.value(at: 3472, hasBit: (103, 8)) }
-    set { _uniqueStorage().updateValue(at: 3472, to: newValue, willBeSet: newValue != 0, hasBit: (103, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3472, to: newValue, willBeSet: newValue != 0, hasBit: (103, 8))
+    }
   }
 
   var nullValue: Int32 {
     get { _storage.value(at: 3476, hasBit: (103, 16)) }
-    set { _uniqueStorage().updateValue(at: 3476, to: newValue, willBeSet: newValue != 0, hasBit: (103, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3476, to: newValue, willBeSet: newValue != 0, hasBit: (103, 16))
+    }
   }
 
   var number: Int32 {
     get { _storage.value(at: 3480, hasBit: (103, 32)) }
-    set { _uniqueStorage().updateValue(at: 3480, to: newValue, willBeSet: newValue != 0, hasBit: (103, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3480, to: newValue, willBeSet: newValue != 0, hasBit: (103, 32))
+    }
   }
 
   var numberValue: Int32 {
     get { _storage.value(at: 3484, hasBit: (103, 64)) }
-    set { _uniqueStorage().updateValue(at: 3484, to: newValue, willBeSet: newValue != 0, hasBit: (103, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3484, to: newValue, willBeSet: newValue != 0, hasBit: (103, 64))
+    }
   }
 
   var objcClassPrefix: Int32 {
     get { _storage.value(at: 3488, hasBit: (103, 128)) }
-    set { _uniqueStorage().updateValue(at: 3488, to: newValue, willBeSet: newValue != 0, hasBit: (103, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3488, to: newValue, willBeSet: newValue != 0, hasBit: (103, 128))
+    }
   }
 
   var of: Int32 {
     get { _storage.value(at: 3492, hasBit: (104, 1)) }
-    set { _uniqueStorage().updateValue(at: 3492, to: newValue, willBeSet: newValue != 0, hasBit: (104, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3492, to: newValue, willBeSet: newValue != 0, hasBit: (104, 1))
+    }
   }
 
   var ofBytesFieldAtIndex: Int32 {
     get { _storage.value(at: 3496, hasBit: (104, 2)) }
-    set { _uniqueStorage().updateValue(at: 3496, to: newValue, willBeSet: newValue != 0, hasBit: (104, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3496, to: newValue, willBeSet: newValue != 0, hasBit: (104, 2))
+    }
   }
 
   var offset: Int32 {
     get { _storage.value(at: 3500, hasBit: (104, 4)) }
-    set { _uniqueStorage().updateValue(at: 3500, to: newValue, willBeSet: newValue != 0, hasBit: (104, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3500, to: newValue, willBeSet: newValue != 0, hasBit: (104, 4))
+    }
   }
 
   var offsetModel: Int32 {
     get { _storage.value(at: 3504, hasBit: (104, 8)) }
-    set { _uniqueStorage().updateValue(at: 3504, to: newValue, willBeSet: newValue != 0, hasBit: (104, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3504, to: newValue, willBeSet: newValue != 0, hasBit: (104, 8))
+    }
   }
 
   var offsetOrIndexValue: Int32 {
     get { _storage.value(at: 3508, hasBit: (104, 16)) }
-    set { _uniqueStorage().updateValue(at: 3508, to: newValue, willBeSet: newValue != 0, hasBit: (104, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3508, to: newValue, willBeSet: newValue != 0, hasBit: (104, 16))
+    }
   }
 
   var ofMapFieldAtIndex: Int32 {
     get { _storage.value(at: 3512, hasBit: (104, 32)) }
-    set { _uniqueStorage().updateValue(at: 3512, to: newValue, willBeSet: newValue != 0, hasBit: (104, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3512, to: newValue, willBeSet: newValue != 0, hasBit: (104, 32))
+    }
   }
 
   var ofMessageFieldAtIndex: Int32 {
     get { _storage.value(at: 3516, hasBit: (104, 64)) }
-    set { _uniqueStorage().updateValue(at: 3516, to: newValue, willBeSet: newValue != 0, hasBit: (104, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3516, to: newValue, willBeSet: newValue != 0, hasBit: (104, 64))
+    }
   }
 
   var ofRepeatedFieldAtIndex: Int32 {
     get { _storage.value(at: 3520, hasBit: (104, 128)) }
-    set { _uniqueStorage().updateValue(at: 3520, to: newValue, willBeSet: newValue != 0, hasBit: (104, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3520, to: newValue, willBeSet: newValue != 0, hasBit: (104, 128))
+    }
   }
 
   var ofStringFieldAtIndex: Int32 {
     get { _storage.value(at: 3524, hasBit: (105, 1)) }
-    set { _uniqueStorage().updateValue(at: 3524, to: newValue, willBeSet: newValue != 0, hasBit: (105, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3524, to: newValue, willBeSet: newValue != 0, hasBit: (105, 1))
+    }
   }
 
   var ofTagWithFieldNumber: Int32 {
     get { _storage.value(at: 3528, hasBit: (105, 2)) }
-    set { _uniqueStorage().updateValue(at: 3528, to: newValue, willBeSet: newValue != 0, hasBit: (105, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3528, to: newValue, willBeSet: newValue != 0, hasBit: (105, 2))
+    }
   }
 
   var oneOfKind: Int32 {
     get { _storage.value(at: 3532, hasBit: (105, 4)) }
-    set { _uniqueStorage().updateValue(at: 3532, to: newValue, willBeSet: newValue != 0, hasBit: (105, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3532, to: newValue, willBeSet: newValue != 0, hasBit: (105, 4))
+    }
   }
 
   var oneofDecl: Int32 {
     get { _storage.value(at: 3536, hasBit: (105, 8)) }
-    set { _uniqueStorage().updateValue(at: 3536, to: newValue, willBeSet: newValue != 0, hasBit: (105, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3536, to: newValue, willBeSet: newValue != 0, hasBit: (105, 8))
+    }
   }
 
   var oneofIndex: Int32 {
     get { _storage.value(at: 3540, hasBit: (105, 16)) }
-    set { _uniqueStorage().updateValue(at: 3540, to: newValue, willBeSet: newValue != 0, hasBit: (105, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3540, to: newValue, willBeSet: newValue != 0, hasBit: (105, 16))
+    }
   }
 
   var oneofOffset: Int32 {
     get { _storage.value(at: 3544, hasBit: (105, 32)) }
-    set { _uniqueStorage().updateValue(at: 3544, to: newValue, willBeSet: newValue != 0, hasBit: (105, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3544, to: newValue, willBeSet: newValue != 0, hasBit: (105, 32))
+    }
   }
 
   var oneofPresence: Int32 {
     get { _storage.value(at: 3548, hasBit: (105, 64)) }
-    set { _uniqueStorage().updateValue(at: 3548, to: newValue, willBeSet: newValue != 0, hasBit: (105, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3548, to: newValue, willBeSet: newValue != 0, hasBit: (105, 64))
+    }
   }
 
   var oneofs: Int32 {
     get { _storage.value(at: 3552, hasBit: (105, 128)) }
-    set { _uniqueStorage().updateValue(at: 3552, to: newValue, willBeSet: newValue != 0, hasBit: (105, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3552, to: newValue, willBeSet: newValue != 0, hasBit: (105, 128))
+    }
   }
 
   var operation: Int32 {
     get { _storage.value(at: 3556, hasBit: (106, 1)) }
-    set { _uniqueStorage().updateValue(at: 3556, to: newValue, willBeSet: newValue != 0, hasBit: (106, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3556, to: newValue, willBeSet: newValue != 0, hasBit: (106, 1))
+    }
   }
 
   var optimizeFor: Int32 {
     get { _storage.value(at: 3560, hasBit: (106, 2)) }
-    set { _uniqueStorage().updateValue(at: 3560, to: newValue, willBeSet: newValue != 0, hasBit: (106, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3560, to: newValue, willBeSet: newValue != 0, hasBit: (106, 2))
+    }
   }
 
   var optimizeMode: Int32 {
     get { _storage.value(at: 3564, hasBit: (106, 4)) }
-    set { _uniqueStorage().updateValue(at: 3564, to: newValue, willBeSet: newValue != 0, hasBit: (106, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3564, to: newValue, willBeSet: newValue != 0, hasBit: (106, 4))
+    }
   }
 
   var optional: Int32 {
     get { _storage.value(at: 3568, hasBit: (106, 8)) }
-    set { _uniqueStorage().updateValue(at: 3568, to: newValue, willBeSet: newValue != 0, hasBit: (106, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3568, to: newValue, willBeSet: newValue != 0, hasBit: (106, 8))
+    }
   }
 
   var optionalEnumExtensionField: Int32 {
     get { _storage.value(at: 3572, hasBit: (106, 16)) }
-    set { _uniqueStorage().updateValue(at: 3572, to: newValue, willBeSet: newValue != 0, hasBit: (106, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3572, to: newValue, willBeSet: newValue != 0, hasBit: (106, 16))
+    }
   }
 
   var optionalExtensionField: Int32 {
     get { _storage.value(at: 3576, hasBit: (106, 32)) }
-    set { _uniqueStorage().updateValue(at: 3576, to: newValue, willBeSet: newValue != 0, hasBit: (106, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3576, to: newValue, willBeSet: newValue != 0, hasBit: (106, 32))
+    }
   }
 
   var optionalGroupExtensionField: Int32 {
     get { _storage.value(at: 3580, hasBit: (106, 64)) }
-    set { _uniqueStorage().updateValue(at: 3580, to: newValue, willBeSet: newValue != 0, hasBit: (106, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3580, to: newValue, willBeSet: newValue != 0, hasBit: (106, 64))
+    }
   }
 
   var optionalMessageExtensionField: Int32 {
     get { _storage.value(at: 3584, hasBit: (106, 128)) }
-    set { _uniqueStorage().updateValue(at: 3584, to: newValue, willBeSet: newValue != 0, hasBit: (106, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3584, to: newValue, willBeSet: newValue != 0, hasBit: (106, 128))
+    }
   }
 
   var optionDependency: Int32 {
     get { _storage.value(at: 3588, hasBit: (107, 1)) }
-    set { _uniqueStorage().updateValue(at: 3588, to: newValue, willBeSet: newValue != 0, hasBit: (107, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3588, to: newValue, willBeSet: newValue != 0, hasBit: (107, 1))
+    }
   }
 
   var optionRetention: Int32 {
     get { _storage.value(at: 3592, hasBit: (107, 2)) }
-    set { _uniqueStorage().updateValue(at: 3592, to: newValue, willBeSet: newValue != 0, hasBit: (107, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3592, to: newValue, willBeSet: newValue != 0, hasBit: (107, 2))
+    }
   }
 
   var options: Int32 {
     get { _storage.value(at: 3596, hasBit: (107, 4)) }
-    set { _uniqueStorage().updateValue(at: 3596, to: newValue, willBeSet: newValue != 0, hasBit: (107, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3596, to: newValue, willBeSet: newValue != 0, hasBit: (107, 4))
+    }
   }
 
   var optionTargetType: Int32 {
     get { _storage.value(at: 3600, hasBit: (107, 8)) }
-    set { _uniqueStorage().updateValue(at: 3600, to: newValue, willBeSet: newValue != 0, hasBit: (107, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3600, to: newValue, willBeSet: newValue != 0, hasBit: (107, 8))
+    }
   }
 
   var other: Int32 {
     get { _storage.value(at: 3604, hasBit: (107, 16)) }
-    set { _uniqueStorage().updateValue(at: 3604, to: newValue, willBeSet: newValue != 0, hasBit: (107, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3604, to: newValue, willBeSet: newValue != 0, hasBit: (107, 16))
+    }
   }
 
   var others: Int32 {
     get { _storage.value(at: 3608, hasBit: (107, 32)) }
-    set { _uniqueStorage().updateValue(at: 3608, to: newValue, willBeSet: newValue != 0, hasBit: (107, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3608, to: newValue, willBeSet: newValue != 0, hasBit: (107, 32))
+    }
   }
 
   var output: Int32 {
     get { _storage.value(at: 3612, hasBit: (107, 64)) }
-    set { _uniqueStorage().updateValue(at: 3612, to: newValue, willBeSet: newValue != 0, hasBit: (107, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3612, to: newValue, willBeSet: newValue != 0, hasBit: (107, 64))
+    }
   }
 
   var outputBytes: Int32 {
     get { _storage.value(at: 3616, hasBit: (107, 128)) }
-    set { _uniqueStorage().updateValue(at: 3616, to: newValue, willBeSet: newValue != 0, hasBit: (107, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3616, to: newValue, willBeSet: newValue != 0, hasBit: (107, 128))
+    }
   }
 
   var outputType: Int32 {
     get { _storage.value(at: 3620, hasBit: (108, 1)) }
-    set { _uniqueStorage().updateValue(at: 3620, to: newValue, willBeSet: newValue != 0, hasBit: (108, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3620, to: newValue, willBeSet: newValue != 0, hasBit: (108, 1))
+    }
   }
 
   var overflowBits: Int32 {
     get { _storage.value(at: 3624, hasBit: (108, 2)) }
-    set { _uniqueStorage().updateValue(at: 3624, to: newValue, willBeSet: newValue != 0, hasBit: (108, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3624, to: newValue, willBeSet: newValue != 0, hasBit: (108, 2))
+    }
   }
 
   var overridableFeatures: Int32 {
     get { _storage.value(at: 3628, hasBit: (108, 4)) }
-    set { _uniqueStorage().updateValue(at: 3628, to: newValue, willBeSet: newValue != 0, hasBit: (108, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3628, to: newValue, willBeSet: newValue != 0, hasBit: (108, 4))
+    }
   }
 
   var ownerSchema: Int32 {
     get { _storage.value(at: 3632, hasBit: (108, 8)) }
-    set { _uniqueStorage().updateValue(at: 3632, to: newValue, willBeSet: newValue != 0, hasBit: (108, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3632, to: newValue, willBeSet: newValue != 0, hasBit: (108, 8))
+    }
   }
 
   var p: Int32 {
     get { _storage.value(at: 3636, hasBit: (108, 16)) }
-    set { _uniqueStorage().updateValue(at: 3636, to: newValue, willBeSet: newValue != 0, hasBit: (108, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3636, to: newValue, willBeSet: newValue != 0, hasBit: (108, 16))
+    }
   }
 
   var package: Int32 {
     get { _storage.value(at: 3640, hasBit: (108, 32)) }
-    set { _uniqueStorage().updateValue(at: 3640, to: newValue, willBeSet: newValue != 0, hasBit: (108, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3640, to: newValue, willBeSet: newValue != 0, hasBit: (108, 32))
+    }
   }
 
   var packed: Int32 {
     get { _storage.value(at: 3644, hasBit: (108, 64)) }
-    set { _uniqueStorage().updateValue(at: 3644, to: newValue, willBeSet: newValue != 0, hasBit: (108, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3644, to: newValue, willBeSet: newValue != 0, hasBit: (108, 64))
+    }
   }
 
   var packedBucketOffsetsHi: Int32 {
     get { _storage.value(at: 3648, hasBit: (108, 128)) }
-    set { _uniqueStorage().updateValue(at: 3648, to: newValue, willBeSet: newValue != 0, hasBit: (108, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3648, to: newValue, willBeSet: newValue != 0, hasBit: (108, 128))
+    }
   }
 
   var packedBucketOffsetsLo: Int32 {
     get { _storage.value(at: 3652, hasBit: (109, 1)) }
-    set { _uniqueStorage().updateValue(at: 3652, to: newValue, willBeSet: newValue != 0, hasBit: (109, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3652, to: newValue, willBeSet: newValue != 0, hasBit: (109, 1))
+    }
   }
 
   var packedBucketStrides: Int32 {
     get { _storage.value(at: 3656, hasBit: (109, 2)) }
-    set { _uniqueStorage().updateValue(at: 3656, to: newValue, willBeSet: newValue != 0, hasBit: (109, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3656, to: newValue, willBeSet: newValue != 0, hasBit: (109, 2))
+    }
   }
 
   var packedEnumExtensionField: Int32 {
     get { _storage.value(at: 3660, hasBit: (109, 4)) }
-    set { _uniqueStorage().updateValue(at: 3660, to: newValue, willBeSet: newValue != 0, hasBit: (109, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3660, to: newValue, willBeSet: newValue != 0, hasBit: (109, 4))
+    }
   }
 
   var packedExtensionField: Int32 {
     get { _storage.value(at: 3664, hasBit: (109, 8)) }
-    set { _uniqueStorage().updateValue(at: 3664, to: newValue, willBeSet: newValue != 0, hasBit: (109, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3664, to: newValue, willBeSet: newValue != 0, hasBit: (109, 8))
+    }
   }
 
   var padding: Int32 {
     get { _storage.value(at: 3668, hasBit: (109, 16)) }
-    set { _uniqueStorage().updateValue(at: 3668, to: newValue, willBeSet: newValue != 0, hasBit: (109, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3668, to: newValue, willBeSet: newValue != 0, hasBit: (109, 16))
+    }
   }
 
   var parentIndex: Int32 {
     get { _storage.value(at: 3672, hasBit: (109, 32)) }
-    set { _uniqueStorage().updateValue(at: 3672, to: newValue, willBeSet: newValue != 0, hasBit: (109, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3672, to: newValue, willBeSet: newValue != 0, hasBit: (109, 32))
+    }
   }
 
   var parse: Int32 {
     get { _storage.value(at: 3676, hasBit: (109, 64)) }
-    set { _uniqueStorage().updateValue(at: 3676, to: newValue, willBeSet: newValue != 0, hasBit: (109, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3676, to: newValue, willBeSet: newValue != 0, hasBit: (109, 64))
+    }
   }
 
   var parseDuration: Int32 {
     get { _storage.value(at: 3680, hasBit: (109, 128)) }
-    set { _uniqueStorage().updateValue(at: 3680, to: newValue, willBeSet: newValue != 0, hasBit: (109, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3680, to: newValue, willBeSet: newValue != 0, hasBit: (109, 128))
+    }
   }
 
   var parseTimestamp: Int32 {
     get { _storage.value(at: 3684, hasBit: (110, 1)) }
-    set { _uniqueStorage().updateValue(at: 3684, to: newValue, willBeSet: newValue != 0, hasBit: (110, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3684, to: newValue, willBeSet: newValue != 0, hasBit: (110, 1))
+    }
   }
 
   var parsingError: Int32 {
     get { _storage.value(at: 3688, hasBit: (110, 2)) }
-    set { _uniqueStorage().updateValue(at: 3688, to: newValue, willBeSet: newValue != 0, hasBit: (110, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3688, to: newValue, willBeSet: newValue != 0, hasBit: (110, 2))
+    }
   }
 
   var partial: Int32 {
     get { _storage.value(at: 3692, hasBit: (110, 4)) }
-    set { _uniqueStorage().updateValue(at: 3692, to: newValue, willBeSet: newValue != 0, hasBit: (110, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3692, to: newValue, willBeSet: newValue != 0, hasBit: (110, 4))
+    }
   }
 
   var path: Int32 {
     get { _storage.value(at: 3696, hasBit: (110, 8)) }
-    set { _uniqueStorage().updateValue(at: 3696, to: newValue, willBeSet: newValue != 0, hasBit: (110, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3696, to: newValue, willBeSet: newValue != 0, hasBit: (110, 8))
+    }
   }
 
   var paths: Int32 {
     get { _storage.value(at: 3700, hasBit: (110, 16)) }
-    set { _uniqueStorage().updateValue(at: 3700, to: newValue, willBeSet: newValue != 0, hasBit: (110, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3700, to: newValue, willBeSet: newValue != 0, hasBit: (110, 16))
+    }
   }
 
   var pendingSubmessages: Int32 {
     get { _storage.value(at: 3704, hasBit: (110, 32)) }
-    set { _uniqueStorage().updateValue(at: 3704, to: newValue, willBeSet: newValue != 0, hasBit: (110, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3704, to: newValue, willBeSet: newValue != 0, hasBit: (110, 32))
+    }
   }
 
   var perform: Int32 {
     get { _storage.value(at: 3708, hasBit: (110, 64)) }
-    set { _uniqueStorage().updateValue(at: 3708, to: newValue, willBeSet: newValue != 0, hasBit: (110, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3708, to: newValue, willBeSet: newValue != 0, hasBit: (110, 64))
+    }
   }
 
   var phpClassPrefix: Int32 {
     get { _storage.value(at: 3712, hasBit: (110, 128)) }
-    set { _uniqueStorage().updateValue(at: 3712, to: newValue, willBeSet: newValue != 0, hasBit: (110, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3712, to: newValue, willBeSet: newValue != 0, hasBit: (110, 128))
+    }
   }
 
   var phpMetadataNamespace: Int32 {
     get { _storage.value(at: 3716, hasBit: (111, 1)) }
-    set { _uniqueStorage().updateValue(at: 3716, to: newValue, willBeSet: newValue != 0, hasBit: (111, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3716, to: newValue, willBeSet: newValue != 0, hasBit: (111, 1))
+    }
   }
 
   var phpNamespace: Int32 {
     get { _storage.value(at: 3720, hasBit: (111, 2)) }
-    set { _uniqueStorage().updateValue(at: 3720, to: newValue, willBeSet: newValue != 0, hasBit: (111, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3720, to: newValue, willBeSet: newValue != 0, hasBit: (111, 2))
+    }
   }
 
   var pointer: Int32 {
     get { _storage.value(at: 3724, hasBit: (111, 4)) }
-    set { _uniqueStorage().updateValue(at: 3724, to: newValue, willBeSet: newValue != 0, hasBit: (111, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3724, to: newValue, willBeSet: newValue != 0, hasBit: (111, 4))
+    }
   }
 
   var populatedOneofMember: Int32 {
     get { _storage.value(at: 3728, hasBit: (111, 8)) }
-    set { _uniqueStorage().updateValue(at: 3728, to: newValue, willBeSet: newValue != 0, hasBit: (111, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3728, to: newValue, willBeSet: newValue != 0, hasBit: (111, 8))
+    }
   }
 
   var pos: Int32 {
     get { _storage.value(at: 3732, hasBit: (111, 16)) }
-    set { _uniqueStorage().updateValue(at: 3732, to: newValue, willBeSet: newValue != 0, hasBit: (111, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3732, to: newValue, willBeSet: newValue != 0, hasBit: (111, 16))
+    }
   }
 
   var positiveIntValue: Int32 {
     get { _storage.value(at: 3736, hasBit: (111, 32)) }
-    set { _uniqueStorage().updateValue(at: 3736, to: newValue, willBeSet: newValue != 0, hasBit: (111, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3736, to: newValue, willBeSet: newValue != 0, hasBit: (111, 32))
+    }
   }
 
   var prefix: Int32 {
     get { _storage.value(at: 3740, hasBit: (111, 64)) }
-    set { _uniqueStorage().updateValue(at: 3740, to: newValue, willBeSet: newValue != 0, hasBit: (111, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3740, to: newValue, willBeSet: newValue != 0, hasBit: (111, 64))
+    }
   }
 
   var presence: Int32 {
     get { _storage.value(at: 3744, hasBit: (111, 128)) }
-    set { _uniqueStorage().updateValue(at: 3744, to: newValue, willBeSet: newValue != 0, hasBit: (111, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3744, to: newValue, willBeSet: newValue != 0, hasBit: (111, 128))
+    }
   }
 
   var preserveProtoFieldNames: Int32 {
     get { _storage.value(at: 3748, hasBit: (112, 1)) }
-    set { _uniqueStorage().updateValue(at: 3748, to: newValue, willBeSet: newValue != 0, hasBit: (112, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3748, to: newValue, willBeSet: newValue != 0, hasBit: (112, 1))
+    }
   }
 
   var preTypeEndOffset: Int32 {
     get { _storage.value(at: 3752, hasBit: (112, 2)) }
-    set { _uniqueStorage().updateValue(at: 3752, to: newValue, willBeSet: newValue != 0, hasBit: (112, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3752, to: newValue, willBeSet: newValue != 0, hasBit: (112, 2))
+    }
   }
 
   var preTypeStartTokenizer: Int32 {
     get { _storage.value(at: 3756, hasBit: (112, 4)) }
-    set { _uniqueStorage().updateValue(at: 3756, to: newValue, willBeSet: newValue != 0, hasBit: (112, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3756, to: newValue, willBeSet: newValue != 0, hasBit: (112, 4))
+    }
   }
 
   var printUnknownFields: Int32 {
     get { _storage.value(at: 3760, hasBit: (112, 8)) }
-    set { _uniqueStorage().updateValue(at: 3760, to: newValue, willBeSet: newValue != 0, hasBit: (112, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3760, to: newValue, willBeSet: newValue != 0, hasBit: (112, 8))
+    }
   }
 
   var proto3DefaultValue: Int32 {
     get { _storage.value(at: 3764, hasBit: (112, 16)) }
-    set { _uniqueStorage().updateValue(at: 3764, to: newValue, willBeSet: newValue != 0, hasBit: (112, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3764, to: newValue, willBeSet: newValue != 0, hasBit: (112, 16))
+    }
   }
 
   var proto3Optional: Int32 {
     get { _storage.value(at: 3768, hasBit: (112, 32)) }
-    set { _uniqueStorage().updateValue(at: 3768, to: newValue, willBeSet: newValue != 0, hasBit: (112, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3768, to: newValue, willBeSet: newValue != 0, hasBit: (112, 32))
+    }
   }
 
   var protobufEnsureUniqueStorage: Int32 {
     get { _storage.value(at: 3772, hasBit: (112, 64)) }
-    set { _uniqueStorage().updateValue(at: 3772, to: newValue, willBeSet: newValue != 0, hasBit: (112, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3772, to: newValue, willBeSet: newValue != 0, hasBit: (112, 64))
+    }
   }
 
   var protobufEnumSchemaString: Int32 {
     get { _storage.value(at: 3776, hasBit: (112, 128)) }
-    set { _uniqueStorage().updateValue(at: 3776, to: newValue, willBeSet: newValue != 0, hasBit: (112, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3776, to: newValue, willBeSet: newValue != 0, hasBit: (112, 128))
+    }
   }
 
   var protobufExtensionStorage: Int32 {
     get { _storage.value(at: 3780, hasBit: (113, 1)) }
-    set { _uniqueStorage().updateValue(at: 3780, to: newValue, willBeSet: newValue != 0, hasBit: (113, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3780, to: newValue, willBeSet: newValue != 0, hasBit: (113, 1))
+    }
   }
 
   var protobufGet: Int32 {
     get { _storage.value(at: 3784, hasBit: (113, 2)) }
-    set { _uniqueStorage().updateValue(at: 3784, to: newValue, willBeSet: newValue != 0, hasBit: (113, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3784, to: newValue, willBeSet: newValue != 0, hasBit: (113, 2))
+    }
   }
 
   var protobufGetSingular: Int32 {
     get { _storage.value(at: 3788, hasBit: (113, 4)) }
-    set { _uniqueStorage().updateValue(at: 3788, to: newValue, willBeSet: newValue != 0, hasBit: (113, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3788, to: newValue, willBeSet: newValue != 0, hasBit: (113, 4))
+    }
   }
 
   var protobufMapWitness: Int32 {
     get { _storage.value(at: 3792, hasBit: (113, 8)) }
-    set { _uniqueStorage().updateValue(at: 3792, to: newValue, willBeSet: newValue != 0, hasBit: (113, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3792, to: newValue, willBeSet: newValue != 0, hasBit: (113, 8))
+    }
   }
 
   var protobufMessageSchemaString: Int32 {
     get { _storage.value(at: 3796, hasBit: (113, 16)) }
-    set { _uniqueStorage().updateValue(at: 3796, to: newValue, willBeSet: newValue != 0, hasBit: (113, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3796, to: newValue, willBeSet: newValue != 0, hasBit: (113, 16))
+    }
   }
 
   var protobufMessageStorage: Int32 {
     get { _storage.value(at: 3800, hasBit: (113, 32)) }
-    set { _uniqueStorage().updateValue(at: 3800, to: newValue, willBeSet: newValue != 0, hasBit: (113, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3800, to: newValue, willBeSet: newValue != 0, hasBit: (113, 32))
+    }
   }
 
   var protobufReflectionData: Int32 {
     get { _storage.value(at: 3804, hasBit: (113, 64)) }
-    set { _uniqueStorage().updateValue(at: 3804, to: newValue, willBeSet: newValue != 0, hasBit: (113, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3804, to: newValue, willBeSet: newValue != 0, hasBit: (113, 64))
+    }
   }
 
   var protobufResolveReflection: Int32 {
     get { _storage.value(at: 3808, hasBit: (113, 128)) }
-    set { _uniqueStorage().updateValue(at: 3808, to: newValue, willBeSet: newValue != 0, hasBit: (113, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3808, to: newValue, willBeSet: newValue != 0, hasBit: (113, 128))
+    }
   }
 
   var protobufResolveSubmessageOrEnum: Int32 {
     get { _storage.value(at: 3812, hasBit: (114, 1)) }
-    set { _uniqueStorage().updateValue(at: 3812, to: newValue, willBeSet: newValue != 0, hasBit: (114, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3812, to: newValue, willBeSet: newValue != 0, hasBit: (114, 1))
+    }
   }
 
   var protobufSet: Int32 {
     get { _storage.value(at: 3816, hasBit: (114, 2)) }
-    set { _uniqueStorage().updateValue(at: 3816, to: newValue, willBeSet: newValue != 0, hasBit: (114, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3816, to: newValue, willBeSet: newValue != 0, hasBit: (114, 2))
+    }
   }
 
   var protobufSetSingular: Int32 {
     get { _storage.value(at: 3820, hasBit: (114, 4)) }
-    set { _uniqueStorage().updateValue(at: 3820, to: newValue, willBeSet: newValue != 0, hasBit: (114, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3820, to: newValue, willBeSet: newValue != 0, hasBit: (114, 4))
+    }
   }
 
   var protobufUniqueExtensionStorage: Int32 {
     get { _storage.value(at: 3824, hasBit: (114, 8)) }
-    set { _uniqueStorage().updateValue(at: 3824, to: newValue, willBeSet: newValue != 0, hasBit: (114, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3824, to: newValue, willBeSet: newValue != 0, hasBit: (114, 8))
+    }
   }
 
   var protobufApiversion2: Int32 {
     get { _storage.value(at: 3828, hasBit: (114, 16)) }
-    set { _uniqueStorage().updateValue(at: 3828, to: newValue, willBeSet: newValue != 0, hasBit: (114, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3828, to: newValue, willBeSet: newValue != 0, hasBit: (114, 16))
+    }
   }
 
   var protobufApiversionCheck: Int32 {
     get { _storage.value(at: 3832, hasBit: (114, 32)) }
-    set { _uniqueStorage().updateValue(at: 3832, to: newValue, willBeSet: newValue != 0, hasBit: (114, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3832, to: newValue, willBeSet: newValue != 0, hasBit: (114, 32))
+    }
   }
 
   var protobufBool: Int32 {
     get { _storage.value(at: 3836, hasBit: (114, 64)) }
-    set { _uniqueStorage().updateValue(at: 3836, to: newValue, willBeSet: newValue != 0, hasBit: (114, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3836, to: newValue, willBeSet: newValue != 0, hasBit: (114, 64))
+    }
   }
 
   var protobufBytes: Int32 {
     get { _storage.value(at: 3840, hasBit: (114, 128)) }
-    set { _uniqueStorage().updateValue(at: 3840, to: newValue, willBeSet: newValue != 0, hasBit: (114, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3840, to: newValue, willBeSet: newValue != 0, hasBit: (114, 128))
+    }
   }
 
   var protobufData: Int32 {
     get { _storage.value(at: 3844, hasBit: (115, 1)) }
-    set { _uniqueStorage().updateValue(at: 3844, to: newValue, willBeSet: newValue != 0, hasBit: (115, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3844, to: newValue, willBeSet: newValue != 0, hasBit: (115, 1))
+    }
   }
 
   var protobufDouble: Int32 {
     get { _storage.value(at: 3848, hasBit: (115, 2)) }
-    set { _uniqueStorage().updateValue(at: 3848, to: newValue, willBeSet: newValue != 0, hasBit: (115, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3848, to: newValue, willBeSet: newValue != 0, hasBit: (115, 2))
+    }
   }
 
   var protobufExtension: Int32 {
     get { _storage.value(at: 3852, hasBit: (115, 4)) }
-    set { _uniqueStorage().updateValue(at: 3852, to: newValue, willBeSet: newValue != 0, hasBit: (115, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3852, to: newValue, willBeSet: newValue != 0, hasBit: (115, 4))
+    }
   }
 
   var protobufFixed32: Int32 {
     get { _storage.value(at: 3856, hasBit: (115, 8)) }
-    set { _uniqueStorage().updateValue(at: 3856, to: newValue, willBeSet: newValue != 0, hasBit: (115, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3856, to: newValue, willBeSet: newValue != 0, hasBit: (115, 8))
+    }
   }
 
   var protobufFixed64: Int32 {
     get { _storage.value(at: 3860, hasBit: (115, 16)) }
-    set { _uniqueStorage().updateValue(at: 3860, to: newValue, willBeSet: newValue != 0, hasBit: (115, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3860, to: newValue, willBeSet: newValue != 0, hasBit: (115, 16))
+    }
   }
 
   var protobufFloat: Int32 {
     get { _storage.value(at: 3864, hasBit: (115, 32)) }
-    set { _uniqueStorage().updateValue(at: 3864, to: newValue, willBeSet: newValue != 0, hasBit: (115, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3864, to: newValue, willBeSet: newValue != 0, hasBit: (115, 32))
+    }
   }
 
   var protobufInt32: Int32 {
     get { _storage.value(at: 3868, hasBit: (115, 64)) }
-    set { _uniqueStorage().updateValue(at: 3868, to: newValue, willBeSet: newValue != 0, hasBit: (115, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3868, to: newValue, willBeSet: newValue != 0, hasBit: (115, 64))
+    }
   }
 
   var protobufInt64: Int32 {
     get { _storage.value(at: 3872, hasBit: (115, 128)) }
-    set { _uniqueStorage().updateValue(at: 3872, to: newValue, willBeSet: newValue != 0, hasBit: (115, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3872, to: newValue, willBeSet: newValue != 0, hasBit: (115, 128))
+    }
   }
 
   var protobufMapBoolField: Int32 {
     get { _storage.value(at: 3876, hasBit: (116, 1)) }
-    set { _uniqueStorage().updateValue(at: 3876, to: newValue, willBeSet: newValue != 0, hasBit: (116, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3876, to: newValue, willBeSet: newValue != 0, hasBit: (116, 1))
+    }
   }
 
   var protobufMapDataField: Int32 {
     get { _storage.value(at: 3880, hasBit: (116, 2)) }
-    set { _uniqueStorage().updateValue(at: 3880, to: newValue, willBeSet: newValue != 0, hasBit: (116, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3880, to: newValue, willBeSet: newValue != 0, hasBit: (116, 2))
+    }
   }
 
   var protobufMapDoubleField: Int32 {
     get { _storage.value(at: 3884, hasBit: (116, 4)) }
-    set { _uniqueStorage().updateValue(at: 3884, to: newValue, willBeSet: newValue != 0, hasBit: (116, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3884, to: newValue, willBeSet: newValue != 0, hasBit: (116, 4))
+    }
   }
 
   var protobufMapEnumField: Int32 {
     get { _storage.value(at: 3888, hasBit: (116, 8)) }
-    set { _uniqueStorage().updateValue(at: 3888, to: newValue, willBeSet: newValue != 0, hasBit: (116, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3888, to: newValue, willBeSet: newValue != 0, hasBit: (116, 8))
+    }
   }
 
   var protobufMapFloatField: Int32 {
     get { _storage.value(at: 3892, hasBit: (116, 16)) }
-    set { _uniqueStorage().updateValue(at: 3892, to: newValue, willBeSet: newValue != 0, hasBit: (116, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3892, to: newValue, willBeSet: newValue != 0, hasBit: (116, 16))
+    }
   }
 
   var protobufMapInt32Field: Int32 {
     get { _storage.value(at: 3896, hasBit: (116, 32)) }
-    set { _uniqueStorage().updateValue(at: 3896, to: newValue, willBeSet: newValue != 0, hasBit: (116, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3896, to: newValue, willBeSet: newValue != 0, hasBit: (116, 32))
+    }
   }
 
   var protobufMapInt64Field: Int32 {
     get { _storage.value(at: 3900, hasBit: (116, 64)) }
-    set { _uniqueStorage().updateValue(at: 3900, to: newValue, willBeSet: newValue != 0, hasBit: (116, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3900, to: newValue, willBeSet: newValue != 0, hasBit: (116, 64))
+    }
   }
 
   var protobufMapKey: Int32 {
     get { _storage.value(at: 3904, hasBit: (116, 128)) }
-    set { _uniqueStorage().updateValue(at: 3904, to: newValue, willBeSet: newValue != 0, hasBit: (116, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3904, to: newValue, willBeSet: newValue != 0, hasBit: (116, 128))
+    }
   }
 
   var protobufMapKeyKind: Int32 {
     get { _storage.value(at: 3908, hasBit: (117, 1)) }
-    set { _uniqueStorage().updateValue(at: 3908, to: newValue, willBeSet: newValue != 0, hasBit: (117, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3908, to: newValue, willBeSet: newValue != 0, hasBit: (117, 1))
+    }
   }
 
   var protobufMapMessageField: Int32 {
     get { _storage.value(at: 3912, hasBit: (117, 2)) }
-    set { _uniqueStorage().updateValue(at: 3912, to: newValue, willBeSet: newValue != 0, hasBit: (117, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3912, to: newValue, willBeSet: newValue != 0, hasBit: (117, 2))
+    }
   }
 
   var protobufMapParticipant: Int32 {
     get { _storage.value(at: 3916, hasBit: (117, 4)) }
-    set { _uniqueStorage().updateValue(at: 3916, to: newValue, willBeSet: newValue != 0, hasBit: (117, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3916, to: newValue, willBeSet: newValue != 0, hasBit: (117, 4))
+    }
   }
 
   var protobufMapStringField: Int32 {
     get { _storage.value(at: 3920, hasBit: (117, 8)) }
-    set { _uniqueStorage().updateValue(at: 3920, to: newValue, willBeSet: newValue != 0, hasBit: (117, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3920, to: newValue, willBeSet: newValue != 0, hasBit: (117, 8))
+    }
   }
 
   var protobufMapUint32Field: Int32 {
     get { _storage.value(at: 3924, hasBit: (117, 16)) }
-    set { _uniqueStorage().updateValue(at: 3924, to: newValue, willBeSet: newValue != 0, hasBit: (117, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3924, to: newValue, willBeSet: newValue != 0, hasBit: (117, 16))
+    }
   }
 
   var protobufMapUint64Field: Int32 {
     get { _storage.value(at: 3928, hasBit: (117, 32)) }
-    set { _uniqueStorage().updateValue(at: 3928, to: newValue, willBeSet: newValue != 0, hasBit: (117, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3928, to: newValue, willBeSet: newValue != 0, hasBit: (117, 32))
+    }
   }
 
   var protobufSfixed32: Int32 {
     get { _storage.value(at: 3932, hasBit: (117, 64)) }
-    set { _uniqueStorage().updateValue(at: 3932, to: newValue, willBeSet: newValue != 0, hasBit: (117, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3932, to: newValue, willBeSet: newValue != 0, hasBit: (117, 64))
+    }
   }
 
   var protobufSfixed64: Int32 {
     get { _storage.value(at: 3936, hasBit: (117, 128)) }
-    set { _uniqueStorage().updateValue(at: 3936, to: newValue, willBeSet: newValue != 0, hasBit: (117, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3936, to: newValue, willBeSet: newValue != 0, hasBit: (117, 128))
+    }
   }
 
   var protobufSint32: Int32 {
     get { _storage.value(at: 3940, hasBit: (118, 1)) }
-    set { _uniqueStorage().updateValue(at: 3940, to: newValue, willBeSet: newValue != 0, hasBit: (118, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3940, to: newValue, willBeSet: newValue != 0, hasBit: (118, 1))
+    }
   }
 
   var protobufSint64: Int32 {
     get { _storage.value(at: 3944, hasBit: (118, 2)) }
-    set { _uniqueStorage().updateValue(at: 3944, to: newValue, willBeSet: newValue != 0, hasBit: (118, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3944, to: newValue, willBeSet: newValue != 0, hasBit: (118, 2))
+    }
   }
 
   var protobufString: Int32 {
     get { _storage.value(at: 3948, hasBit: (118, 4)) }
-    set { _uniqueStorage().updateValue(at: 3948, to: newValue, willBeSet: newValue != 0, hasBit: (118, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3948, to: newValue, willBeSet: newValue != 0, hasBit: (118, 4))
+    }
   }
 
   var protobufUint32: Int32 {
     get { _storage.value(at: 3952, hasBit: (118, 8)) }
-    set { _uniqueStorage().updateValue(at: 3952, to: newValue, willBeSet: newValue != 0, hasBit: (118, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3952, to: newValue, willBeSet: newValue != 0, hasBit: (118, 8))
+    }
   }
 
   var protobufUint64: Int32 {
     get { _storage.value(at: 3956, hasBit: (118, 16)) }
-    set { _uniqueStorage().updateValue(at: 3956, to: newValue, willBeSet: newValue != 0, hasBit: (118, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3956, to: newValue, willBeSet: newValue != 0, hasBit: (118, 16))
+    }
   }
 
   var `protocol`: Int32 {
     get { _storage.value(at: 3960, hasBit: (118, 32)) }
-    set { _uniqueStorage().updateValue(at: 3960, to: newValue, willBeSet: newValue != 0, hasBit: (118, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3960, to: newValue, willBeSet: newValue != 0, hasBit: (118, 32))
+    }
   }
 
   var protoLimitsFeature: Int32 {
     get { _storage.value(at: 3964, hasBit: (118, 64)) }
-    set { _uniqueStorage().updateValue(at: 3964, to: newValue, willBeSet: newValue != 0, hasBit: (118, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3964, to: newValue, willBeSet: newValue != 0, hasBit: (118, 64))
+    }
   }
 
   var protoMessageName: Int32 {
     get { _storage.value(at: 3968, hasBit: (118, 128)) }
-    set { _uniqueStorage().updateValue(at: 3968, to: newValue, willBeSet: newValue != 0, hasBit: (118, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3968, to: newValue, willBeSet: newValue != 0, hasBit: (118, 128))
+    }
   }
 
   var protoName: Int32 {
     get { _storage.value(at: 3972, hasBit: (119, 1)) }
-    set { _uniqueStorage().updateValue(at: 3972, to: newValue, willBeSet: newValue != 0, hasBit: (119, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3972, to: newValue, willBeSet: newValue != 0, hasBit: (119, 1))
+    }
   }
 
   var protoPaths: Int32 {
     get { _storage.value(at: 3976, hasBit: (119, 2)) }
-    set { _uniqueStorage().updateValue(at: 3976, to: newValue, willBeSet: newValue != 0, hasBit: (119, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3976, to: newValue, willBeSet: newValue != 0, hasBit: (119, 2))
+    }
   }
 
   var pthreadMutexattrT: Int32 {
     get { _storage.value(at: 3980, hasBit: (119, 4)) }
-    set { _uniqueStorage().updateValue(at: 3980, to: newValue, willBeSet: newValue != 0, hasBit: (119, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3980, to: newValue, willBeSet: newValue != 0, hasBit: (119, 4))
+    }
   }
 
   var `public`: Int32 {
     get { _storage.value(at: 3984, hasBit: (119, 8)) }
-    set { _uniqueStorage().updateValue(at: 3984, to: newValue, willBeSet: newValue != 0, hasBit: (119, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3984, to: newValue, willBeSet: newValue != 0, hasBit: (119, 8))
+    }
   }
 
   var publicDependency: Int32 {
     get { _storage.value(at: 3988, hasBit: (119, 16)) }
-    set { _uniqueStorage().updateValue(at: 3988, to: newValue, willBeSet: newValue != 0, hasBit: (119, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3988, to: newValue, willBeSet: newValue != 0, hasBit: (119, 16))
+    }
   }
 
   var putBoolValue: Int32 {
     get { _storage.value(at: 3992, hasBit: (119, 32)) }
-    set { _uniqueStorage().updateValue(at: 3992, to: newValue, willBeSet: newValue != 0, hasBit: (119, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3992, to: newValue, willBeSet: newValue != 0, hasBit: (119, 32))
+    }
   }
 
   var putBytesValue: Int32 {
     get { _storage.value(at: 3996, hasBit: (119, 64)) }
-    set { _uniqueStorage().updateValue(at: 3996, to: newValue, willBeSet: newValue != 0, hasBit: (119, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3996, to: newValue, willBeSet: newValue != 0, hasBit: (119, 64))
+    }
   }
 
   var putDoubleValue: Int32 {
     get { _storage.value(at: 4000, hasBit: (119, 128)) }
-    set { _uniqueStorage().updateValue(at: 4000, to: newValue, willBeSet: newValue != 0, hasBit: (119, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4000, to: newValue, willBeSet: newValue != 0, hasBit: (119, 128))
+    }
   }
 
   var putEnumValue: Int32 {
     get { _storage.value(at: 4004, hasBit: (120, 1)) }
-    set { _uniqueStorage().updateValue(at: 4004, to: newValue, willBeSet: newValue != 0, hasBit: (120, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4004, to: newValue, willBeSet: newValue != 0, hasBit: (120, 1))
+    }
   }
 
   var putFixedUint32: Int32 {
     get { _storage.value(at: 4008, hasBit: (120, 2)) }
-    set { _uniqueStorage().updateValue(at: 4008, to: newValue, willBeSet: newValue != 0, hasBit: (120, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4008, to: newValue, willBeSet: newValue != 0, hasBit: (120, 2))
+    }
   }
 
   var putFixedUint64: Int32 {
     get { _storage.value(at: 4012, hasBit: (120, 4)) }
-    set { _uniqueStorage().updateValue(at: 4012, to: newValue, willBeSet: newValue != 0, hasBit: (120, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4012, to: newValue, willBeSet: newValue != 0, hasBit: (120, 4))
+    }
   }
 
   var putFloatValue: Int32 {
     get { _storage.value(at: 4016, hasBit: (120, 8)) }
-    set { _uniqueStorage().updateValue(at: 4016, to: newValue, willBeSet: newValue != 0, hasBit: (120, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4016, to: newValue, willBeSet: newValue != 0, hasBit: (120, 8))
+    }
   }
 
   var putInt64: Int32 {
     get { _storage.value(at: 4020, hasBit: (120, 16)) }
-    set { _uniqueStorage().updateValue(at: 4020, to: newValue, willBeSet: newValue != 0, hasBit: (120, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4020, to: newValue, willBeSet: newValue != 0, hasBit: (120, 16))
+    }
   }
 
   var putStringValue: Int32 {
     get { _storage.value(at: 4024, hasBit: (120, 32)) }
-    set { _uniqueStorage().updateValue(at: 4024, to: newValue, willBeSet: newValue != 0, hasBit: (120, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4024, to: newValue, willBeSet: newValue != 0, hasBit: (120, 32))
+    }
   }
 
   var putUint64: Int32 {
     get { _storage.value(at: 4028, hasBit: (120, 64)) }
-    set { _uniqueStorage().updateValue(at: 4028, to: newValue, willBeSet: newValue != 0, hasBit: (120, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4028, to: newValue, willBeSet: newValue != 0, hasBit: (120, 64))
+    }
   }
 
   var putUint64Hex: Int32 {
     get { _storage.value(at: 4032, hasBit: (120, 128)) }
-    set { _uniqueStorage().updateValue(at: 4032, to: newValue, willBeSet: newValue != 0, hasBit: (120, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4032, to: newValue, willBeSet: newValue != 0, hasBit: (120, 128))
+    }
   }
 
   var putVarInt: Int32 {
     get { _storage.value(at: 4036, hasBit: (121, 1)) }
-    set { _uniqueStorage().updateValue(at: 4036, to: newValue, willBeSet: newValue != 0, hasBit: (121, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4036, to: newValue, willBeSet: newValue != 0, hasBit: (121, 1))
+    }
   }
 
   var putZigZagVarInt: Int32 {
     get { _storage.value(at: 4040, hasBit: (121, 2)) }
-    set { _uniqueStorage().updateValue(at: 4040, to: newValue, willBeSet: newValue != 0, hasBit: (121, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4040, to: newValue, willBeSet: newValue != 0, hasBit: (121, 2))
+    }
   }
 
   var pyGenericServices: Int32 {
     get { _storage.value(at: 4044, hasBit: (121, 4)) }
-    set { _uniqueStorage().updateValue(at: 4044, to: newValue, willBeSet: newValue != 0, hasBit: (121, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4044, to: newValue, willBeSet: newValue != 0, hasBit: (121, 4))
+    }
   }
 
   var r: Int32 {
     get { _storage.value(at: 4048, hasBit: (121, 8)) }
-    set { _uniqueStorage().updateValue(at: 4048, to: newValue, willBeSet: newValue != 0, hasBit: (121, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4048, to: newValue, willBeSet: newValue != 0, hasBit: (121, 8))
+    }
   }
 
   var radix: Int32 {
     get { _storage.value(at: 4052, hasBit: (121, 16)) }
-    set { _uniqueStorage().updateValue(at: 4052, to: newValue, willBeSet: newValue != 0, hasBit: (121, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4052, to: newValue, willBeSet: newValue != 0, hasBit: (121, 16))
+    }
   }
 
   var rangeDecoder: Int32 {
     get { _storage.value(at: 4056, hasBit: (121, 32)) }
-    set { _uniqueStorage().updateValue(at: 4056, to: newValue, willBeSet: newValue != 0, hasBit: (121, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4056, to: newValue, willBeSet: newValue != 0, hasBit: (121, 32))
+    }
   }
 
   var rawBufferPointer: Int32 {
     get { _storage.value(at: 4060, hasBit: (121, 64)) }
-    set { _uniqueStorage().updateValue(at: 4060, to: newValue, willBeSet: newValue != 0, hasBit: (121, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4060, to: newValue, willBeSet: newValue != 0, hasBit: (121, 64))
+    }
   }
 
   var rawChars: Int32 {
     get { _storage.value(at: 4064, hasBit: (121, 128)) }
-    set { _uniqueStorage().updateValue(at: 4064, to: newValue, willBeSet: newValue != 0, hasBit: (121, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4064, to: newValue, willBeSet: newValue != 0, hasBit: (121, 128))
+    }
   }
 
   var rawFieldType: Int32 {
     get { _storage.value(at: 4068, hasBit: (122, 1)) }
-    set { _uniqueStorage().updateValue(at: 4068, to: newValue, willBeSet: newValue != 0, hasBit: (122, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4068, to: newValue, willBeSet: newValue != 0, hasBit: (122, 1))
+    }
   }
 
   var rawPointer: Int32 {
     get { _storage.value(at: 4072, hasBit: (122, 2)) }
-    set { _uniqueStorage().updateValue(at: 4072, to: newValue, willBeSet: newValue != 0, hasBit: (122, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4072, to: newValue, willBeSet: newValue != 0, hasBit: (122, 2))
+    }
   }
 
   var rawPresence: Int32 {
     get { _storage.value(at: 4076, hasBit: (122, 4)) }
-    set { _uniqueStorage().updateValue(at: 4076, to: newValue, willBeSet: newValue != 0, hasBit: (122, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4076, to: newValue, willBeSet: newValue != 0, hasBit: (122, 4))
+    }
   }
 
   var rawRepresentable: Int32 {
     get { _storage.value(at: 4080, hasBit: (122, 8)) }
-    set { _uniqueStorage().updateValue(at: 4080, to: newValue, willBeSet: newValue != 0, hasBit: (122, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4080, to: newValue, willBeSet: newValue != 0, hasBit: (122, 8))
+    }
   }
 
   var rawValue: Int32 {
     get { _storage.value(at: 4084, hasBit: (122, 16)) }
-    set { _uniqueStorage().updateValue(at: 4084, to: newValue, willBeSet: newValue != 0, hasBit: (122, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4084, to: newValue, willBeSet: newValue != 0, hasBit: (122, 16))
+    }
   }
 
   var readBytes: Int32 {
     get { _storage.value(at: 4088, hasBit: (122, 32)) }
-    set { _uniqueStorage().updateValue(at: 4088, to: newValue, willBeSet: newValue != 0, hasBit: (122, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4088, to: newValue, willBeSet: newValue != 0, hasBit: (122, 32))
+    }
   }
 
   var reader: Int32 {
     get { _storage.value(at: 4092, hasBit: (122, 64)) }
-    set { _uniqueStorage().updateValue(at: 4092, to: newValue, willBeSet: newValue != 0, hasBit: (122, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4092, to: newValue, willBeSet: newValue != 0, hasBit: (122, 64))
+    }
   }
 
   var reason: Int32 {
     get { _storage.value(at: 4096, hasBit: (122, 128)) }
-    set { _uniqueStorage().updateValue(at: 4096, to: newValue, willBeSet: newValue != 0, hasBit: (122, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4096, to: newValue, willBeSet: newValue != 0, hasBit: (122, 128))
+    }
   }
 
   var recursionBudget: Int32 {
     get { _storage.value(at: 4100, hasBit: (123, 1)) }
-    set { _uniqueStorage().updateValue(at: 4100, to: newValue, willBeSet: newValue != 0, hasBit: (123, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4100, to: newValue, willBeSet: newValue != 0, hasBit: (123, 1))
+    }
   }
 
   var reflection: Int32 {
     get { _storage.value(at: 4104, hasBit: (123, 2)) }
-    set { _uniqueStorage().updateValue(at: 4104, to: newValue, willBeSet: newValue != 0, hasBit: (123, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4104, to: newValue, willBeSet: newValue != 0, hasBit: (123, 2))
+    }
   }
 
   var reflectionTable: Int32 {
     get { _storage.value(at: 4108, hasBit: (123, 4)) }
-    set { _uniqueStorage().updateValue(at: 4108, to: newValue, willBeSet: newValue != 0, hasBit: (123, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4108, to: newValue, willBeSet: newValue != 0, hasBit: (123, 4))
+    }
   }
 
   var register: Int32 {
     get { _storage.value(at: 4112, hasBit: (123, 8)) }
-    set { _uniqueStorage().updateValue(at: 4112, to: newValue, willBeSet: newValue != 0, hasBit: (123, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4112, to: newValue, willBeSet: newValue != 0, hasBit: (123, 8))
+    }
   }
 
   var release: Int32 {
     get { _storage.value(at: 4116, hasBit: (123, 16)) }
-    set { _uniqueStorage().updateValue(at: 4116, to: newValue, willBeSet: newValue != 0, hasBit: (123, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4116, to: newValue, willBeSet: newValue != 0, hasBit: (123, 16))
+    }
   }
 
   var remaining: Int32 {
     get { _storage.value(at: 4120, hasBit: (123, 32)) }
-    set { _uniqueStorage().updateValue(at: 4120, to: newValue, willBeSet: newValue != 0, hasBit: (123, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4120, to: newValue, willBeSet: newValue != 0, hasBit: (123, 32))
+    }
   }
 
   var removalError: Int32 {
     get { _storage.value(at: 4124, hasBit: (123, 64)) }
-    set { _uniqueStorage().updateValue(at: 4124, to: newValue, willBeSet: newValue != 0, hasBit: (123, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4124, to: newValue, willBeSet: newValue != 0, hasBit: (123, 64))
+    }
   }
 
   var remove: Int32 {
     get { _storage.value(at: 4128, hasBit: (123, 128)) }
-    set { _uniqueStorage().updateValue(at: 4128, to: newValue, willBeSet: newValue != 0, hasBit: (123, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4128, to: newValue, willBeSet: newValue != 0, hasBit: (123, 128))
+    }
   }
 
   var repeated: Int32 {
     get { _storage.value(at: 4132, hasBit: (124, 1)) }
-    set { _uniqueStorage().updateValue(at: 4132, to: newValue, willBeSet: newValue != 0, hasBit: (124, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4132, to: newValue, willBeSet: newValue != 0, hasBit: (124, 1))
+    }
   }
 
   var repeatedEnumExtensionField: Int32 {
     get { _storage.value(at: 4136, hasBit: (124, 2)) }
-    set { _uniqueStorage().updateValue(at: 4136, to: newValue, willBeSet: newValue != 0, hasBit: (124, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4136, to: newValue, willBeSet: newValue != 0, hasBit: (124, 2))
+    }
   }
 
   var repeatedExtensionField: Int32 {
     get { _storage.value(at: 4140, hasBit: (124, 4)) }
-    set { _uniqueStorage().updateValue(at: 4140, to: newValue, willBeSet: newValue != 0, hasBit: (124, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4140, to: newValue, willBeSet: newValue != 0, hasBit: (124, 4))
+    }
   }
 
   var repeatedFieldEncoding: Int32 {
     get { _storage.value(at: 4144, hasBit: (124, 8)) }
-    set { _uniqueStorage().updateValue(at: 4144, to: newValue, willBeSet: newValue != 0, hasBit: (124, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4144, to: newValue, willBeSet: newValue != 0, hasBit: (124, 8))
+    }
   }
 
   var repeatedGroupExtensionField: Int32 {
     get { _storage.value(at: 4148, hasBit: (124, 16)) }
-    set { _uniqueStorage().updateValue(at: 4148, to: newValue, willBeSet: newValue != 0, hasBit: (124, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4148, to: newValue, willBeSet: newValue != 0, hasBit: (124, 16))
+    }
   }
 
   var repeatedMessageExtensionField: Int32 {
     get { _storage.value(at: 4152, hasBit: (124, 32)) }
-    set { _uniqueStorage().updateValue(at: 4152, to: newValue, willBeSet: newValue != 0, hasBit: (124, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4152, to: newValue, willBeSet: newValue != 0, hasBit: (124, 32))
+    }
   }
 
   var repeating: Int32 {
     get { _storage.value(at: 4156, hasBit: (124, 64)) }
-    set { _uniqueStorage().updateValue(at: 4156, to: newValue, willBeSet: newValue != 0, hasBit: (124, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4156, to: newValue, willBeSet: newValue != 0, hasBit: (124, 64))
+    }
   }
 
   var replaceMessageFields: Int32 {
     get { _storage.value(at: 4160, hasBit: (124, 128)) }
-    set { _uniqueStorage().updateValue(at: 4160, to: newValue, willBeSet: newValue != 0, hasBit: (124, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4160, to: newValue, willBeSet: newValue != 0, hasBit: (124, 128))
+    }
   }
 
   var replaceRepeatedFields: Int32 {
     get { _storage.value(at: 4164, hasBit: (125, 1)) }
-    set { _uniqueStorage().updateValue(at: 4164, to: newValue, willBeSet: newValue != 0, hasBit: (125, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4164, to: newValue, willBeSet: newValue != 0, hasBit: (125, 1))
+    }
   }
 
   var reportingUrlcharacters: Int32 {
     get { _storage.value(at: 4168, hasBit: (125, 2)) }
-    set { _uniqueStorage().updateValue(at: 4168, to: newValue, willBeSet: newValue != 0, hasBit: (125, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4168, to: newValue, willBeSet: newValue != 0, hasBit: (125, 2))
+    }
   }
 
   var requestStreaming: Int32 {
     get { _storage.value(at: 4172, hasBit: (125, 4)) }
-    set { _uniqueStorage().updateValue(at: 4172, to: newValue, willBeSet: newValue != 0, hasBit: (125, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4172, to: newValue, willBeSet: newValue != 0, hasBit: (125, 4))
+    }
   }
 
   var requestTypeURL: Int32 {
     get { _storage.value(at: 4176, hasBit: (125, 8)) }
-    set { _uniqueStorage().updateValue(at: 4176, to: newValue, willBeSet: newValue != 0, hasBit: (125, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4176, to: newValue, willBeSet: newValue != 0, hasBit: (125, 8))
+    }
   }
 
   var requiredCount: Int32 {
     get { _storage.value(at: 4180, hasBit: (125, 16)) }
-    set { _uniqueStorage().updateValue(at: 4180, to: newValue, willBeSet: newValue != 0, hasBit: (125, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4180, to: newValue, willBeSet: newValue != 0, hasBit: (125, 16))
+    }
   }
 
   var requiredSize: Int32 {
     get { _storage.value(at: 4184, hasBit: (125, 32)) }
-    set { _uniqueStorage().updateValue(at: 4184, to: newValue, willBeSet: newValue != 0, hasBit: (125, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4184, to: newValue, willBeSet: newValue != 0, hasBit: (125, 32))
+    }
   }
 
   var resetForTesting: Int32 {
     get { _storage.value(at: 4188, hasBit: (125, 64)) }
-    set { _uniqueStorage().updateValue(at: 4188, to: newValue, willBeSet: newValue != 0, hasBit: (125, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4188, to: newValue, willBeSet: newValue != 0, hasBit: (125, 64))
+    }
   }
 
   var resolved: Int32 {
     get { _storage.value(at: 4192, hasBit: (125, 128)) }
-    set { _uniqueStorage().updateValue(at: 4192, to: newValue, willBeSet: newValue != 0, hasBit: (125, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4192, to: newValue, willBeSet: newValue != 0, hasBit: (125, 128))
+    }
   }
 
   var resolveGenerated: Int32 {
     get { _storage.value(at: 4196, hasBit: (126, 1)) }
-    set { _uniqueStorage().updateValue(at: 4196, to: newValue, willBeSet: newValue != 0, hasBit: (126, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4196, to: newValue, willBeSet: newValue != 0, hasBit: (126, 1))
+    }
   }
 
   var resolveLazy: Int32 {
     get { _storage.value(at: 4200, hasBit: (126, 2)) }
-    set { _uniqueStorage().updateValue(at: 4200, to: newValue, willBeSet: newValue != 0, hasBit: (126, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4200, to: newValue, willBeSet: newValue != 0, hasBit: (126, 2))
+    }
   }
 
   var resolveLazyMapWitness: Int32 {
     get { _storage.value(at: 4204, hasBit: (126, 4)) }
-    set { _uniqueStorage().updateValue(at: 4204, to: newValue, willBeSet: newValue != 0, hasBit: (126, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4204, to: newValue, willBeSet: newValue != 0, hasBit: (126, 4))
+    }
   }
 
   var resolveLazyWitness: Int32 {
     get { _storage.value(at: 4208, hasBit: (126, 8)) }
-    set { _uniqueStorage().updateValue(at: 4208, to: newValue, willBeSet: newValue != 0, hasBit: (126, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4208, to: newValue, willBeSet: newValue != 0, hasBit: (126, 8))
+    }
   }
 
   var responseStreaming: Int32 {
     get { _storage.value(at: 4212, hasBit: (126, 16)) }
-    set { _uniqueStorage().updateValue(at: 4212, to: newValue, willBeSet: newValue != 0, hasBit: (126, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4212, to: newValue, willBeSet: newValue != 0, hasBit: (126, 16))
+    }
   }
 
   var responseTypeURL: Int32 {
     get { _storage.value(at: 4216, hasBit: (126, 32)) }
-    set { _uniqueStorage().updateValue(at: 4216, to: newValue, willBeSet: newValue != 0, hasBit: (126, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4216, to: newValue, willBeSet: newValue != 0, hasBit: (126, 32))
+    }
   }
 
   var result: Int32 {
     get { _storage.value(at: 4220, hasBit: (126, 64)) }
-    set { _uniqueStorage().updateValue(at: 4220, to: newValue, willBeSet: newValue != 0, hasBit: (126, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4220, to: newValue, willBeSet: newValue != 0, hasBit: (126, 64))
+    }
   }
 
   var retention: Int32 {
     get { _storage.value(at: 4224, hasBit: (126, 128)) }
-    set { _uniqueStorage().updateValue(at: 4224, to: newValue, willBeSet: newValue != 0, hasBit: (126, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4224, to: newValue, willBeSet: newValue != 0, hasBit: (126, 128))
+    }
   }
 
   var `rethrows`: Int32 {
     get { _storage.value(at: 4228, hasBit: (127, 1)) }
-    set { _uniqueStorage().updateValue(at: 4228, to: newValue, willBeSet: newValue != 0, hasBit: (127, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4228, to: newValue, willBeSet: newValue != 0, hasBit: (127, 1))
+    }
   }
 
   var revision: Int32 {
     get { _storage.value(at: 4232, hasBit: (127, 2)) }
-    set { _uniqueStorage().updateValue(at: 4232, to: newValue, willBeSet: newValue != 0, hasBit: (127, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4232, to: newValue, willBeSet: newValue != 0, hasBit: (127, 2))
+    }
   }
 
   var rhs: Int32 {
     get { _storage.value(at: 4236, hasBit: (127, 4)) }
-    set { _uniqueStorage().updateValue(at: 4236, to: newValue, willBeSet: newValue != 0, hasBit: (127, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4236, to: newValue, willBeSet: newValue != 0, hasBit: (127, 4))
+    }
   }
 
   var rhsIter: Int32 {
     get { _storage.value(at: 4240, hasBit: (127, 8)) }
-    set { _uniqueStorage().updateValue(at: 4240, to: newValue, willBeSet: newValue != 0, hasBit: (127, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4240, to: newValue, willBeSet: newValue != 0, hasBit: (127, 8))
+    }
   }
 
   var root: Int32 {
     get { _storage.value(at: 4244, hasBit: (127, 16)) }
-    set { _uniqueStorage().updateValue(at: 4244, to: newValue, willBeSet: newValue != 0, hasBit: (127, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4244, to: newValue, willBeSet: newValue != 0, hasBit: (127, 16))
+    }
   }
 
   var rootSchema: Int32 {
     get { _storage.value(at: 4248, hasBit: (127, 32)) }
-    set { _uniqueStorage().updateValue(at: 4248, to: newValue, willBeSet: newValue != 0, hasBit: (127, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4248, to: newValue, willBeSet: newValue != 0, hasBit: (127, 32))
+    }
   }
 
   var rubyPackage: Int32 {
     get { _storage.value(at: 4252, hasBit: (127, 64)) }
-    set { _uniqueStorage().updateValue(at: 4252, to: newValue, willBeSet: newValue != 0, hasBit: (127, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4252, to: newValue, willBeSet: newValue != 0, hasBit: (127, 64))
+    }
   }
 
   var s: Int32 {
     get { _storage.value(at: 4256, hasBit: (127, 128)) }
-    set { _uniqueStorage().updateValue(at: 4256, to: newValue, willBeSet: newValue != 0, hasBit: (127, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4256, to: newValue, willBeSet: newValue != 0, hasBit: (127, 128))
+    }
   }
 
   var sawEndGroup: Int32 {
     get { _storage.value(at: 4260, hasBit: (128, 1)) }
-    set { _uniqueStorage().updateValue(at: 4260, to: newValue, willBeSet: newValue != 0, hasBit: (128, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4260, to: newValue, willBeSet: newValue != 0, hasBit: (128, 1))
+    }
   }
 
   var sawSection4Characters: Int32 {
     get { _storage.value(at: 4264, hasBit: (128, 2)) }
-    set { _uniqueStorage().updateValue(at: 4264, to: newValue, willBeSet: newValue != 0, hasBit: (128, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4264, to: newValue, willBeSet: newValue != 0, hasBit: (128, 2))
+    }
   }
 
   var sawSection5Characters: Int32 {
     get { _storage.value(at: 4268, hasBit: (128, 4)) }
-    set { _uniqueStorage().updateValue(at: 4268, to: newValue, willBeSet: newValue != 0, hasBit: (128, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4268, to: newValue, willBeSet: newValue != 0, hasBit: (128, 4))
+    }
   }
 
   var sawValueKey: Int32 {
     get { _storage.value(at: 4272, hasBit: (128, 8)) }
-    set { _uniqueStorage().updateValue(at: 4272, to: newValue, willBeSet: newValue != 0, hasBit: (128, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4272, to: newValue, willBeSet: newValue != 0, hasBit: (128, 8))
+    }
   }
 
   var scalar: Int32 {
     get { _storage.value(at: 4276, hasBit: (128, 16)) }
-    set { _uniqueStorage().updateValue(at: 4276, to: newValue, willBeSet: newValue != 0, hasBit: (128, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4276, to: newValue, willBeSet: newValue != 0, hasBit: (128, 16))
+    }
   }
 
   var scalarStride: Int32 {
     get { _storage.value(at: 4280, hasBit: (128, 32)) }
-    set { _uniqueStorage().updateValue(at: 4280, to: newValue, willBeSet: newValue != 0, hasBit: (128, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4280, to: newValue, willBeSet: newValue != 0, hasBit: (128, 32))
+    }
   }
 
   var schema: Int32 {
     get { _storage.value(at: 4284, hasBit: (128, 64)) }
-    set { _uniqueStorage().updateValue(at: 4284, to: newValue, willBeSet: newValue != 0, hasBit: (128, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4284, to: newValue, willBeSet: newValue != 0, hasBit: (128, 64))
+    }
   }
 
   var schemas: Int32 {
     get { _storage.value(at: 4288, hasBit: (128, 128)) }
-    set { _uniqueStorage().updateValue(at: 4288, to: newValue, willBeSet: newValue != 0, hasBit: (128, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4288, to: newValue, willBeSet: newValue != 0, hasBit: (128, 128))
+    }
   }
 
   var seconds: Int32 {
     get { _storage.value(at: 4292, hasBit: (129, 1)) }
-    set { _uniqueStorage().updateValue(at: 4292, to: newValue, willBeSet: newValue != 0, hasBit: (129, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4292, to: newValue, willBeSet: newValue != 0, hasBit: (129, 1))
+    }
   }
 
   var seenExtensions: Int32 {
     get { _storage.value(at: 4296, hasBit: (129, 2)) }
-    set { _uniqueStorage().updateValue(at: 4296, to: newValue, willBeSet: newValue != 0, hasBit: (129, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4296, to: newValue, willBeSet: newValue != 0, hasBit: (129, 2))
+    }
   }
 
   var seenFields: Int32 {
     get { _storage.value(at: 4300, hasBit: (129, 4)) }
-    set { _uniqueStorage().updateValue(at: 4300, to: newValue, willBeSet: newValue != 0, hasBit: (129, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4300, to: newValue, willBeSet: newValue != 0, hasBit: (129, 4))
+    }
   }
 
   var seenSingularFields: Int32 {
     get { _storage.value(at: 4304, hasBit: (129, 8)) }
-    set { _uniqueStorage().updateValue(at: 4304, to: newValue, willBeSet: newValue != 0, hasBit: (129, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4304, to: newValue, willBeSet: newValue != 0, hasBit: (129, 8))
+    }
   }
 
   var self_p: Int32 {
     get { _storage.value(at: 4308, hasBit: (129, 16)) }
-    set { _uniqueStorage().updateValue(at: 4308, to: newValue, willBeSet: newValue != 0, hasBit: (129, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4308, to: newValue, willBeSet: newValue != 0, hasBit: (129, 16))
+    }
   }
 
   var semantic: Int32 {
     get { _storage.value(at: 4312, hasBit: (129, 32)) }
-    set { _uniqueStorage().updateValue(at: 4312, to: newValue, willBeSet: newValue != 0, hasBit: (129, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4312, to: newValue, willBeSet: newValue != 0, hasBit: (129, 32))
+    }
   }
 
   var sendable: Int32 {
     get { _storage.value(at: 4316, hasBit: (129, 64)) }
-    set { _uniqueStorage().updateValue(at: 4316, to: newValue, willBeSet: newValue != 0, hasBit: (129, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4316, to: newValue, willBeSet: newValue != 0, hasBit: (129, 64))
+    }
   }
 
   var sequence: Int32 {
     get { _storage.value(at: 4320, hasBit: (129, 128)) }
-    set { _uniqueStorage().updateValue(at: 4320, to: newValue, willBeSet: newValue != 0, hasBit: (129, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4320, to: newValue, willBeSet: newValue != 0, hasBit: (129, 128))
+    }
   }
 
   var serialize: Int32 {
     get { _storage.value(at: 4324, hasBit: (130, 1)) }
-    set { _uniqueStorage().updateValue(at: 4324, to: newValue, willBeSet: newValue != 0, hasBit: (130, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4324, to: newValue, willBeSet: newValue != 0, hasBit: (130, 1))
+    }
   }
 
   var serializeBoolField: Int32 {
     get { _storage.value(at: 4328, hasBit: (130, 2)) }
-    set { _uniqueStorage().updateValue(at: 4328, to: newValue, willBeSet: newValue != 0, hasBit: (130, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4328, to: newValue, willBeSet: newValue != 0, hasBit: (130, 2))
+    }
   }
 
   var serializeBytes: Int32 {
     get { _storage.value(at: 4332, hasBit: (130, 4)) }
-    set { _uniqueStorage().updateValue(at: 4332, to: newValue, willBeSet: newValue != 0, hasBit: (130, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4332, to: newValue, willBeSet: newValue != 0, hasBit: (130, 4))
+    }
   }
 
   var serializeBytesField: Int32 {
     get { _storage.value(at: 4336, hasBit: (130, 8)) }
-    set { _uniqueStorage().updateValue(at: 4336, to: newValue, willBeSet: newValue != 0, hasBit: (130, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4336, to: newValue, willBeSet: newValue != 0, hasBit: (130, 8))
+    }
   }
 
   var serializedBytes: Int32 {
     get { _storage.value(at: 4340, hasBit: (130, 16)) }
-    set { _uniqueStorage().updateValue(at: 4340, to: newValue, willBeSet: newValue != 0, hasBit: (130, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4340, to: newValue, willBeSet: newValue != 0, hasBit: (130, 16))
+    }
   }
 
   var serializedBytesSize: Int32 {
     get { _storage.value(at: 4344, hasBit: (130, 32)) }
-    set { _uniqueStorage().updateValue(at: 4344, to: newValue, willBeSet: newValue != 0, hasBit: (130, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4344, to: newValue, willBeSet: newValue != 0, hasBit: (130, 32))
+    }
   }
 
   var serializedData: Int32 {
     get { _storage.value(at: 4348, hasBit: (130, 64)) }
-    set { _uniqueStorage().updateValue(at: 4348, to: newValue, willBeSet: newValue != 0, hasBit: (130, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4348, to: newValue, willBeSet: newValue != 0, hasBit: (130, 64))
+    }
   }
 
   var serializeDoubleField: Int32 {
     get { _storage.value(at: 4352, hasBit: (130, 128)) }
-    set { _uniqueStorage().updateValue(at: 4352, to: newValue, willBeSet: newValue != 0, hasBit: (130, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4352, to: newValue, willBeSet: newValue != 0, hasBit: (130, 128))
+    }
   }
 
   var serializedSize: Int32 {
     get { _storage.value(at: 4356, hasBit: (131, 1)) }
-    set { _uniqueStorage().updateValue(at: 4356, to: newValue, willBeSet: newValue != 0, hasBit: (131, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4356, to: newValue, willBeSet: newValue != 0, hasBit: (131, 1))
+    }
   }
 
   var serializeFixed32Field: Int32 {
     get { _storage.value(at: 4360, hasBit: (131, 2)) }
-    set { _uniqueStorage().updateValue(at: 4360, to: newValue, willBeSet: newValue != 0, hasBit: (131, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4360, to: newValue, willBeSet: newValue != 0, hasBit: (131, 2))
+    }
   }
 
   var serializeFixed64Field: Int32 {
     get { _storage.value(at: 4364, hasBit: (131, 4)) }
-    set { _uniqueStorage().updateValue(at: 4364, to: newValue, willBeSet: newValue != 0, hasBit: (131, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4364, to: newValue, willBeSet: newValue != 0, hasBit: (131, 4))
+    }
   }
 
   var serializeFloatField: Int32 {
     get { _storage.value(at: 4368, hasBit: (131, 8)) }
-    set { _uniqueStorage().updateValue(at: 4368, to: newValue, willBeSet: newValue != 0, hasBit: (131, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4368, to: newValue, willBeSet: newValue != 0, hasBit: (131, 8))
+    }
   }
 
   var serializeInt32Field: Int32 {
     get { _storage.value(at: 4372, hasBit: (131, 16)) }
-    set { _uniqueStorage().updateValue(at: 4372, to: newValue, willBeSet: newValue != 0, hasBit: (131, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4372, to: newValue, willBeSet: newValue != 0, hasBit: (131, 16))
+    }
   }
 
   var serializeInt64Field: Int32 {
     get { _storage.value(at: 4376, hasBit: (131, 32)) }
-    set { _uniqueStorage().updateValue(at: 4376, to: newValue, willBeSet: newValue != 0, hasBit: (131, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4376, to: newValue, willBeSet: newValue != 0, hasBit: (131, 32))
+    }
   }
 
   var serializeJson: Int32 {
     get { _storage.value(at: 4380, hasBit: (131, 64)) }
-    set { _uniqueStorage().updateValue(at: 4380, to: newValue, willBeSet: newValue != 0, hasBit: (131, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4380, to: newValue, willBeSet: newValue != 0, hasBit: (131, 64))
+    }
   }
 
   var serializePackedFixedField: Int32 {
     get { _storage.value(at: 4384, hasBit: (131, 128)) }
-    set { _uniqueStorage().updateValue(at: 4384, to: newValue, willBeSet: newValue != 0, hasBit: (131, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4384, to: newValue, willBeSet: newValue != 0, hasBit: (131, 128))
+    }
   }
 
   var serializePackedVarintsField: Int32 {
     get { _storage.value(at: 4388, hasBit: (132, 1)) }
-    set { _uniqueStorage().updateValue(at: 4388, to: newValue, willBeSet: newValue != 0, hasBit: (132, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4388, to: newValue, willBeSet: newValue != 0, hasBit: (132, 1))
+    }
   }
 
   var serializeSfixed32Field: Int32 {
     get { _storage.value(at: 4392, hasBit: (132, 2)) }
-    set { _uniqueStorage().updateValue(at: 4392, to: newValue, willBeSet: newValue != 0, hasBit: (132, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4392, to: newValue, willBeSet: newValue != 0, hasBit: (132, 2))
+    }
   }
 
   var serializeSfixed64Field: Int32 {
     get { _storage.value(at: 4396, hasBit: (132, 4)) }
-    set { _uniqueStorage().updateValue(at: 4396, to: newValue, willBeSet: newValue != 0, hasBit: (132, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4396, to: newValue, willBeSet: newValue != 0, hasBit: (132, 4))
+    }
   }
 
   var serializeSint32Field: Int32 {
     get { _storage.value(at: 4400, hasBit: (132, 8)) }
-    set { _uniqueStorage().updateValue(at: 4400, to: newValue, willBeSet: newValue != 0, hasBit: (132, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4400, to: newValue, willBeSet: newValue != 0, hasBit: (132, 8))
+    }
   }
 
   var serializeSint64Field: Int32 {
     get { _storage.value(at: 4404, hasBit: (132, 16)) }
-    set { _uniqueStorage().updateValue(at: 4404, to: newValue, willBeSet: newValue != 0, hasBit: (132, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4404, to: newValue, willBeSet: newValue != 0, hasBit: (132, 16))
+    }
   }
 
   var serializeStringField: Int32 {
     get { _storage.value(at: 4408, hasBit: (132, 32)) }
-    set { _uniqueStorage().updateValue(at: 4408, to: newValue, willBeSet: newValue != 0, hasBit: (132, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4408, to: newValue, willBeSet: newValue != 0, hasBit: (132, 32))
+    }
   }
 
   var serializeText: Int32 {
     get { _storage.value(at: 4412, hasBit: (132, 64)) }
-    set { _uniqueStorage().updateValue(at: 4412, to: newValue, willBeSet: newValue != 0, hasBit: (132, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4412, to: newValue, willBeSet: newValue != 0, hasBit: (132, 64))
+    }
   }
 
   var serializeUint32Field: Int32 {
     get { _storage.value(at: 4416, hasBit: (132, 128)) }
-    set { _uniqueStorage().updateValue(at: 4416, to: newValue, willBeSet: newValue != 0, hasBit: (132, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4416, to: newValue, willBeSet: newValue != 0, hasBit: (132, 128))
+    }
   }
 
   var serializeUint64Field: Int32 {
     get { _storage.value(at: 4420, hasBit: (133, 1)) }
-    set { _uniqueStorage().updateValue(at: 4420, to: newValue, willBeSet: newValue != 0, hasBit: (133, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4420, to: newValue, willBeSet: newValue != 0, hasBit: (133, 1))
+    }
   }
 
   var serverStreaming: Int32 {
     get { _storage.value(at: 4424, hasBit: (133, 2)) }
-    set { _uniqueStorage().updateValue(at: 4424, to: newValue, willBeSet: newValue != 0, hasBit: (133, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4424, to: newValue, willBeSet: newValue != 0, hasBit: (133, 2))
+    }
   }
 
   var service: Int32 {
     get { _storage.value(at: 4428, hasBit: (133, 4)) }
-    set { _uniqueStorage().updateValue(at: 4428, to: newValue, willBeSet: newValue != 0, hasBit: (133, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4428, to: newValue, willBeSet: newValue != 0, hasBit: (133, 4))
+    }
   }
 
   var set: Int32 {
     get { _storage.value(at: 4432, hasBit: (133, 8)) }
-    set { _uniqueStorage().updateValue(at: 4432, to: newValue, willBeSet: newValue != 0, hasBit: (133, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4432, to: newValue, willBeSet: newValue != 0, hasBit: (133, 8))
+    }
   }
 
   var setExtensionValue: Int32 {
     get { _storage.value(at: 4436, hasBit: (133, 16)) }
-    set { _uniqueStorage().updateValue(at: 4436, to: newValue, willBeSet: newValue != 0, hasBit: (133, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4436, to: newValue, willBeSet: newValue != 0, hasBit: (133, 16))
+    }
   }
 
   var sfixed32: Int32 {
     get { _storage.value(at: 4440, hasBit: (133, 32)) }
-    set { _uniqueStorage().updateValue(at: 4440, to: newValue, willBeSet: newValue != 0, hasBit: (133, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4440, to: newValue, willBeSet: newValue != 0, hasBit: (133, 32))
+    }
   }
 
   var sfixed64: Int32 {
     get { _storage.value(at: 4444, hasBit: (133, 64)) }
-    set { _uniqueStorage().updateValue(at: 4444, to: newValue, willBeSet: newValue != 0, hasBit: (133, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4444, to: newValue, willBeSet: newValue != 0, hasBit: (133, 64))
+    }
   }
 
   var shift: Int32 {
     get { _storage.value(at: 4448, hasBit: (133, 128)) }
-    set { _uniqueStorage().updateValue(at: 4448, to: newValue, willBeSet: newValue != 0, hasBit: (133, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4448, to: newValue, willBeSet: newValue != 0, hasBit: (133, 128))
+    }
   }
 
   var simpleExtensionMap: Int32 {
     get { _storage.value(at: 4452, hasBit: (134, 1)) }
-    set { _uniqueStorage().updateValue(at: 4452, to: newValue, willBeSet: newValue != 0, hasBit: (134, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4452, to: newValue, willBeSet: newValue != 0, hasBit: (134, 1))
+    }
   }
 
   var sint32: Int32 {
     get { _storage.value(at: 4456, hasBit: (134, 2)) }
-    set { _uniqueStorage().updateValue(at: 4456, to: newValue, willBeSet: newValue != 0, hasBit: (134, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4456, to: newValue, willBeSet: newValue != 0, hasBit: (134, 2))
+    }
   }
 
   var sint64: Int32 {
     get { _storage.value(at: 4460, hasBit: (134, 4)) }
-    set { _uniqueStorage().updateValue(at: 4460, to: newValue, willBeSet: newValue != 0, hasBit: (134, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4460, to: newValue, willBeSet: newValue != 0, hasBit: (134, 4))
+    }
   }
 
   var size: Int32 {
     get { _storage.value(at: 4464, hasBit: (134, 8)) }
-    set { _uniqueStorage().updateValue(at: 4464, to: newValue, willBeSet: newValue != 0, hasBit: (134, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4464, to: newValue, willBeSet: newValue != 0, hasBit: (134, 8))
+    }
   }
 
   var skipField: Int32 {
     get { _storage.value(at: 4468, hasBit: (134, 16)) }
-    set { _uniqueStorage().updateValue(at: 4468, to: newValue, willBeSet: newValue != 0, hasBit: (134, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4468, to: newValue, willBeSet: newValue != 0, hasBit: (134, 16))
+    }
   }
 
   var skipFieldMessage: Int32 {
     get { _storage.value(at: 4472, hasBit: (134, 32)) }
-    set { _uniqueStorage().updateValue(at: 4472, to: newValue, willBeSet: newValue != 0, hasBit: (134, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4472, to: newValue, willBeSet: newValue != 0, hasBit: (134, 32))
+    }
   }
 
   var skipFieldValue: Int32 {
     get { _storage.value(at: 4476, hasBit: (134, 64)) }
-    set { _uniqueStorage().updateValue(at: 4476, to: newValue, willBeSet: newValue != 0, hasBit: (134, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4476, to: newValue, willBeSet: newValue != 0, hasBit: (134, 64))
+    }
   }
 
   var slice: Int32 {
     get { _storage.value(at: 4480, hasBit: (134, 128)) }
-    set { _uniqueStorage().updateValue(at: 4480, to: newValue, willBeSet: newValue != 0, hasBit: (134, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4480, to: newValue, willBeSet: newValue != 0, hasBit: (134, 128))
+    }
   }
 
   var sliceBySkippingField: Int32 {
     get { _storage.value(at: 4484, hasBit: (135, 1)) }
-    set { _uniqueStorage().updateValue(at: 4484, to: newValue, willBeSet: newValue != 0, hasBit: (135, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4484, to: newValue, willBeSet: newValue != 0, hasBit: (135, 1))
+    }
   }
 
   var some: Int32 {
     get { _storage.value(at: 4488, hasBit: (135, 2)) }
-    set { _uniqueStorage().updateValue(at: 4488, to: newValue, willBeSet: newValue != 0, hasBit: (135, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4488, to: newValue, willBeSet: newValue != 0, hasBit: (135, 2))
+    }
   }
 
   var source: Int32 {
     get { _storage.value(at: 4492, hasBit: (135, 4)) }
-    set { _uniqueStorage().updateValue(at: 4492, to: newValue, willBeSet: newValue != 0, hasBit: (135, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4492, to: newValue, willBeSet: newValue != 0, hasBit: (135, 4))
+    }
   }
 
   var sourceCodeInfo: Int32 {
     get { _storage.value(at: 4496, hasBit: (135, 8)) }
-    set { _uniqueStorage().updateValue(at: 4496, to: newValue, willBeSet: newValue != 0, hasBit: (135, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4496, to: newValue, willBeSet: newValue != 0, hasBit: (135, 8))
+    }
   }
 
   var sourceContext: Int32 {
     get { _storage.value(at: 4500, hasBit: (135, 16)) }
-    set { _uniqueStorage().updateValue(at: 4500, to: newValue, willBeSet: newValue != 0, hasBit: (135, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4500, to: newValue, willBeSet: newValue != 0, hasBit: (135, 16))
+    }
   }
 
   var sourceEncoding: Int32 {
     get { _storage.value(at: 4504, hasBit: (135, 32)) }
-    set { _uniqueStorage().updateValue(at: 4504, to: newValue, willBeSet: newValue != 0, hasBit: (135, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4504, to: newValue, willBeSet: newValue != 0, hasBit: (135, 32))
+    }
   }
 
   var sourceFile: Int32 {
     get { _storage.value(at: 4508, hasBit: (135, 64)) }
-    set { _uniqueStorage().updateValue(at: 4508, to: newValue, willBeSet: newValue != 0, hasBit: (135, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4508, to: newValue, willBeSet: newValue != 0, hasBit: (135, 64))
+    }
   }
 
   var sourceLocation: Int32 {
     get { _storage.value(at: 4512, hasBit: (135, 128)) }
-    set { _uniqueStorage().updateValue(at: 4512, to: newValue, willBeSet: newValue != 0, hasBit: (135, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4512, to: newValue, willBeSet: newValue != 0, hasBit: (135, 128))
+    }
   }
 
   var span: Int32 {
     get { _storage.value(at: 4516, hasBit: (136, 1)) }
-    set { _uniqueStorage().updateValue(at: 4516, to: newValue, willBeSet: newValue != 0, hasBit: (136, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4516, to: newValue, willBeSet: newValue != 0, hasBit: (136, 1))
+    }
   }
 
   var sparseCount: Int32 {
     get { _storage.value(at: 4520, hasBit: (136, 2)) }
-    set { _uniqueStorage().updateValue(at: 4520, to: newValue, willBeSet: newValue != 0, hasBit: (136, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4520, to: newValue, willBeSet: newValue != 0, hasBit: (136, 2))
+    }
   }
 
   var spi: Int32 {
     get { _storage.value(at: 4524, hasBit: (136, 4)) }
-    set { _uniqueStorage().updateValue(at: 4524, to: newValue, willBeSet: newValue != 0, hasBit: (136, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4524, to: newValue, willBeSet: newValue != 0, hasBit: (136, 4))
+    }
   }
 
   var stable: Int32 {
     get { _storage.value(at: 4528, hasBit: (136, 8)) }
-    set { _uniqueStorage().updateValue(at: 4528, to: newValue, willBeSet: newValue != 0, hasBit: (136, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4528, to: newValue, willBeSet: newValue != 0, hasBit: (136, 8))
+    }
   }
 
   var stack: Int32 {
     get { _storage.value(at: 4532, hasBit: (136, 16)) }
-    set { _uniqueStorage().updateValue(at: 4532, to: newValue, willBeSet: newValue != 0, hasBit: (136, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4532, to: newValue, willBeSet: newValue != 0, hasBit: (136, 16))
+    }
   }
 
   var start: Int32 {
     get { _storage.value(at: 4536, hasBit: (136, 32)) }
-    set { _uniqueStorage().updateValue(at: 4536, to: newValue, willBeSet: newValue != 0, hasBit: (136, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4536, to: newValue, willBeSet: newValue != 0, hasBit: (136, 32))
+    }
   }
 
   var startArray: Int32 {
     get { _storage.value(at: 4540, hasBit: (136, 64)) }
-    set { _uniqueStorage().updateValue(at: 4540, to: newValue, willBeSet: newValue != 0, hasBit: (136, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4540, to: newValue, willBeSet: newValue != 0, hasBit: (136, 64))
+    }
   }
 
   var startField: Int32 {
     get { _storage.value(at: 4544, hasBit: (136, 128)) }
-    set { _uniqueStorage().updateValue(at: 4544, to: newValue, willBeSet: newValue != 0, hasBit: (136, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4544, to: newValue, willBeSet: newValue != 0, hasBit: (136, 128))
+    }
   }
 
   var startIndex: Int32 {
     get { _storage.value(at: 4548, hasBit: (137, 1)) }
-    set { _uniqueStorage().updateValue(at: 4548, to: newValue, willBeSet: newValue != 0, hasBit: (137, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4548, to: newValue, willBeSet: newValue != 0, hasBit: (137, 1))
+    }
   }
 
   var startMessageField: Int32 {
     get { _storage.value(at: 4552, hasBit: (137, 2)) }
-    set { _uniqueStorage().updateValue(at: 4552, to: newValue, willBeSet: newValue != 0, hasBit: (137, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4552, to: newValue, willBeSet: newValue != 0, hasBit: (137, 2))
+    }
   }
 
   var startRegularField: Int32 {
     get { _storage.value(at: 4556, hasBit: (137, 4)) }
-    set { _uniqueStorage().updateValue(at: 4556, to: newValue, willBeSet: newValue != 0, hasBit: (137, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4556, to: newValue, willBeSet: newValue != 0, hasBit: (137, 4))
+    }
   }
 
   var `static`: Int32 {
     get { _storage.value(at: 4560, hasBit: (137, 8)) }
-    set { _uniqueStorage().updateValue(at: 4560, to: newValue, willBeSet: newValue != 0, hasBit: (137, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4560, to: newValue, willBeSet: newValue != 0, hasBit: (137, 8))
+    }
   }
 
   var staticString: Int32 {
     get { _storage.value(at: 4564, hasBit: (137, 16)) }
-    set { _uniqueStorage().updateValue(at: 4564, to: newValue, willBeSet: newValue != 0, hasBit: (137, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4564, to: newValue, willBeSet: newValue != 0, hasBit: (137, 16))
+    }
   }
 
   var storage: Int32 {
     get { _storage.value(at: 4568, hasBit: (137, 32)) }
-    set { _uniqueStorage().updateValue(at: 4568, to: newValue, willBeSet: newValue != 0, hasBit: (137, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4568, to: newValue, willBeSet: newValue != 0, hasBit: (137, 32))
+    }
   }
 
   var storageBucket: Int32 {
     get { _storage.value(at: 4572, hasBit: (137, 64)) }
-    set { _uniqueStorage().updateValue(at: 4572, to: newValue, willBeSet: newValue != 0, hasBit: (137, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4572, to: newValue, willBeSet: newValue != 0, hasBit: (137, 64))
+    }
   }
 
   var string: Int32 {
     get { _storage.value(at: 4576, hasBit: (137, 128)) }
-    set { _uniqueStorage().updateValue(at: 4576, to: newValue, willBeSet: newValue != 0, hasBit: (137, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4576, to: newValue, willBeSet: newValue != 0, hasBit: (137, 128))
+    }
   }
 
   var stringLiteral: Int32 {
     get { _storage.value(at: 4580, hasBit: (138, 1)) }
-    set { _uniqueStorage().updateValue(at: 4580, to: newValue, willBeSet: newValue != 0, hasBit: (138, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4580, to: newValue, willBeSet: newValue != 0, hasBit: (138, 1))
+    }
   }
 
   var stringLiteralType: Int32 {
     get { _storage.value(at: 4584, hasBit: (138, 2)) }
-    set { _uniqueStorage().updateValue(at: 4584, to: newValue, willBeSet: newValue != 0, hasBit: (138, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4584, to: newValue, willBeSet: newValue != 0, hasBit: (138, 2))
+    }
   }
 
   var stringProtocol: Int32 {
     get { _storage.value(at: 4588, hasBit: (138, 4)) }
-    set { _uniqueStorage().updateValue(at: 4588, to: newValue, willBeSet: newValue != 0, hasBit: (138, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4588, to: newValue, willBeSet: newValue != 0, hasBit: (138, 4))
+    }
   }
 
   var stringResult: Int32 {
     get { _storage.value(at: 4592, hasBit: (138, 8)) }
-    set { _uniqueStorage().updateValue(at: 4592, to: newValue, willBeSet: newValue != 0, hasBit: (138, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4592, to: newValue, willBeSet: newValue != 0, hasBit: (138, 8))
+    }
   }
 
   var stringValue: Int32 {
     get { _storage.value(at: 4596, hasBit: (138, 16)) }
-    set { _uniqueStorage().updateValue(at: 4596, to: newValue, willBeSet: newValue != 0, hasBit: (138, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4596, to: newValue, willBeSet: newValue != 0, hasBit: (138, 16))
+    }
   }
 
   var stringValueValue: Int32 {
     get { _storage.value(at: 4600, hasBit: (138, 32)) }
-    set { _uniqueStorage().updateValue(at: 4600, to: newValue, willBeSet: newValue != 0, hasBit: (138, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4600, to: newValue, willBeSet: newValue != 0, hasBit: (138, 32))
+    }
   }
 
   var `struct`: Int32 {
     get { _storage.value(at: 4604, hasBit: (138, 64)) }
-    set { _uniqueStorage().updateValue(at: 4604, to: newValue, willBeSet: newValue != 0, hasBit: (138, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4604, to: newValue, willBeSet: newValue != 0, hasBit: (138, 64))
+    }
   }
 
   var structFields: Int32 {
     get { _storage.value(at: 4608, hasBit: (138, 128)) }
-    set { _uniqueStorage().updateValue(at: 4608, to: newValue, willBeSet: newValue != 0, hasBit: (138, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4608, to: newValue, willBeSet: newValue != 0, hasBit: (138, 128))
+    }
   }
 
   var structValue: Int32 {
     get { _storage.value(at: 4612, hasBit: (139, 1)) }
-    set { _uniqueStorage().updateValue(at: 4612, to: newValue, willBeSet: newValue != 0, hasBit: (139, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4612, to: newValue, willBeSet: newValue != 0, hasBit: (139, 1))
+    }
   }
 
   var submessageIndex: Int32 {
     get { _storage.value(at: 4616, hasBit: (139, 2)) }
-    set { _uniqueStorage().updateValue(at: 4616, to: newValue, willBeSet: newValue != 0, hasBit: (139, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4616, to: newValue, willBeSet: newValue != 0, hasBit: (139, 2))
+    }
   }
 
   var submessageOrEnumIndex: Int32 {
     get { _storage.value(at: 4620, hasBit: (139, 4)) }
-    set { _uniqueStorage().updateValue(at: 4620, to: newValue, willBeSet: newValue != 0, hasBit: (139, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4620, to: newValue, willBeSet: newValue != 0, hasBit: (139, 4))
+    }
   }
 
   var submessageOrEnumResolver: Int32 {
     get { _storage.value(at: 4624, hasBit: (139, 8)) }
-    set { _uniqueStorage().updateValue(at: 4624, to: newValue, willBeSet: newValue != 0, hasBit: (139, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4624, to: newValue, willBeSet: newValue != 0, hasBit: (139, 8))
+    }
   }
 
   var submessageOrEnumSchema: Int32 {
     get { _storage.value(at: 4628, hasBit: (139, 16)) }
-    set { _uniqueStorage().updateValue(at: 4628, to: newValue, willBeSet: newValue != 0, hasBit: (139, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4628, to: newValue, willBeSet: newValue != 0, hasBit: (139, 16))
+    }
   }
 
   var submessageOrEnumToken: Int32 {
     get { _storage.value(at: 4632, hasBit: (139, 32)) }
-    set { _uniqueStorage().updateValue(at: 4632, to: newValue, willBeSet: newValue != 0, hasBit: (139, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4632, to: newValue, willBeSet: newValue != 0, hasBit: (139, 32))
+    }
   }
 
   var submessageSchema: Int32 {
     get { _storage.value(at: 4636, hasBit: (139, 64)) }
-    set { _uniqueStorage().updateValue(at: 4636, to: newValue, willBeSet: newValue != 0, hasBit: (139, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4636, to: newValue, willBeSet: newValue != 0, hasBit: (139, 64))
+    }
   }
 
   var submessageStorage: Int32 {
     get { _storage.value(at: 4640, hasBit: (139, 128)) }
-    set { _uniqueStorage().updateValue(at: 4640, to: newValue, willBeSet: newValue != 0, hasBit: (139, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4640, to: newValue, willBeSet: newValue != 0, hasBit: (139, 128))
+    }
   }
 
   var subOptions: Int32 {
     get { _storage.value(at: 4644, hasBit: (140, 1)) }
-    set { _uniqueStorage().updateValue(at: 4644, to: newValue, willBeSet: newValue != 0, hasBit: (140, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4644, to: newValue, willBeSet: newValue != 0, hasBit: (140, 1))
+    }
   }
 
   var subReader: Int32 {
     get { _storage.value(at: 4648, hasBit: (140, 2)) }
-    set { _uniqueStorage().updateValue(at: 4648, to: newValue, willBeSet: newValue != 0, hasBit: (140, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4648, to: newValue, willBeSet: newValue != 0, hasBit: (140, 2))
+    }
   }
 
   var `subscript`: Int32 {
     get { _storage.value(at: 4652, hasBit: (140, 4)) }
-    set { _uniqueStorage().updateValue(at: 4652, to: newValue, willBeSet: newValue != 0, hasBit: (140, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4652, to: newValue, willBeSet: newValue != 0, hasBit: (140, 4))
+    }
   }
 
   var subTokenizer: Int32 {
     get { _storage.value(at: 4656, hasBit: (140, 8)) }
-    set { _uniqueStorage().updateValue(at: 4656, to: newValue, willBeSet: newValue != 0, hasBit: (140, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4656, to: newValue, willBeSet: newValue != 0, hasBit: (140, 8))
+    }
   }
 
   var subtract: Int32 {
     get { _storage.value(at: 4660, hasBit: (140, 16)) }
-    set { _uniqueStorage().updateValue(at: 4660, to: newValue, willBeSet: newValue != 0, hasBit: (140, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4660, to: newValue, willBeSet: newValue != 0, hasBit: (140, 16))
+    }
   }
 
   var success: Int32 {
     get { _storage.value(at: 4664, hasBit: (140, 32)) }
-    set { _uniqueStorage().updateValue(at: 4664, to: newValue, willBeSet: newValue != 0, hasBit: (140, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4664, to: newValue, willBeSet: newValue != 0, hasBit: (140, 32))
+    }
   }
 
   var sum: Int32 {
     get { _storage.value(at: 4668, hasBit: (140, 64)) }
-    set { _uniqueStorage().updateValue(at: 4668, to: newValue, willBeSet: newValue != 0, hasBit: (140, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4668, to: newValue, willBeSet: newValue != 0, hasBit: (140, 64))
+    }
   }
 
   var swift: Int32 {
     get { _storage.value(at: 4672, hasBit: (140, 128)) }
-    set { _uniqueStorage().updateValue(at: 4672, to: newValue, willBeSet: newValue != 0, hasBit: (140, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4672, to: newValue, willBeSet: newValue != 0, hasBit: (140, 128))
+    }
   }
 
   var swiftPrefix: Int32 {
     get { _storage.value(at: 4676, hasBit: (141, 1)) }
-    set { _uniqueStorage().updateValue(at: 4676, to: newValue, willBeSet: newValue != 0, hasBit: (141, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4676, to: newValue, willBeSet: newValue != 0, hasBit: (141, 1))
+    }
   }
 
   var swiftProtobuf: Int32 {
     get { _storage.value(at: 4680, hasBit: (141, 2)) }
-    set { _uniqueStorage().updateValue(at: 4680, to: newValue, willBeSet: newValue != 0, hasBit: (141, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4680, to: newValue, willBeSet: newValue != 0, hasBit: (141, 2))
+    }
   }
 
   var swiftProtobufContiguousBytes: Int32 {
     get { _storage.value(at: 4684, hasBit: (141, 4)) }
-    set { _uniqueStorage().updateValue(at: 4684, to: newValue, willBeSet: newValue != 0, hasBit: (141, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4684, to: newValue, willBeSet: newValue != 0, hasBit: (141, 4))
+    }
   }
 
   var swiftProtobufError: Int32 {
     get { _storage.value(at: 4688, hasBit: (141, 8)) }
-    set { _uniqueStorage().updateValue(at: 4688, to: newValue, willBeSet: newValue != 0, hasBit: (141, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4688, to: newValue, willBeSet: newValue != 0, hasBit: (141, 8))
+    }
   }
 
   var symbol: Int32 {
     get { _storage.value(at: 4692, hasBit: (141, 16)) }
-    set { _uniqueStorage().updateValue(at: 4692, to: newValue, willBeSet: newValue != 0, hasBit: (141, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4692, to: newValue, willBeSet: newValue != 0, hasBit: (141, 16))
+    }
   }
 
   var symbolName: Int32 {
     get { _storage.value(at: 4696, hasBit: (141, 32)) }
-    set { _uniqueStorage().updateValue(at: 4696, to: newValue, willBeSet: newValue != 0, hasBit: (141, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4696, to: newValue, willBeSet: newValue != 0, hasBit: (141, 32))
+    }
   }
 
   var symbolProvider: Int32 {
     get { _storage.value(at: 4700, hasBit: (141, 64)) }
-    set { _uniqueStorage().updateValue(at: 4700, to: newValue, willBeSet: newValue != 0, hasBit: (141, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4700, to: newValue, willBeSet: newValue != 0, hasBit: (141, 64))
+    }
   }
 
   var syntax: Int32 {
     get { _storage.value(at: 4704, hasBit: (141, 128)) }
-    set { _uniqueStorage().updateValue(at: 4704, to: newValue, willBeSet: newValue != 0, hasBit: (141, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4704, to: newValue, willBeSet: newValue != 0, hasBit: (141, 128))
+    }
   }
 
   var t: Int32 {
     get { _storage.value(at: 4708, hasBit: (142, 1)) }
-    set { _uniqueStorage().updateValue(at: 4708, to: newValue, willBeSet: newValue != 0, hasBit: (142, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4708, to: newValue, willBeSet: newValue != 0, hasBit: (142, 1))
+    }
   }
 
   var tag: Int32 {
     get { _storage.value(at: 4712, hasBit: (142, 2)) }
-    set { _uniqueStorage().updateValue(at: 4712, to: newValue, willBeSet: newValue != 0, hasBit: (142, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4712, to: newValue, willBeSet: newValue != 0, hasBit: (142, 2))
+    }
   }
 
   var tagAndSizeData: Int32 {
     get { _storage.value(at: 4716, hasBit: (142, 4)) }
-    set { _uniqueStorage().updateValue(at: 4716, to: newValue, willBeSet: newValue != 0, hasBit: (142, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4716, to: newValue, willBeSet: newValue != 0, hasBit: (142, 4))
+    }
   }
 
   var tagAndSizeSize: Int32 {
     get { _storage.value(at: 4720, hasBit: (142, 8)) }
-    set { _uniqueStorage().updateValue(at: 4720, to: newValue, willBeSet: newValue != 0, hasBit: (142, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4720, to: newValue, willBeSet: newValue != 0, hasBit: (142, 8))
+    }
   }
 
   var target: Int32 {
     get { _storage.value(at: 4724, hasBit: (142, 16)) }
-    set { _uniqueStorage().updateValue(at: 4724, to: newValue, willBeSet: newValue != 0, hasBit: (142, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4724, to: newValue, willBeSet: newValue != 0, hasBit: (142, 16))
+    }
   }
 
   var targets: Int32 {
     get { _storage.value(at: 4728, hasBit: (142, 32)) }
-    set { _uniqueStorage().updateValue(at: 4728, to: newValue, willBeSet: newValue != 0, hasBit: (142, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4728, to: newValue, willBeSet: newValue != 0, hasBit: (142, 32))
+    }
   }
 
   var testReader: Int32 {
     get { _storage.value(at: 4732, hasBit: (142, 64)) }
-    set { _uniqueStorage().updateValue(at: 4732, to: newValue, willBeSet: newValue != 0, hasBit: (142, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4732, to: newValue, willBeSet: newValue != 0, hasBit: (142, 64))
+    }
   }
 
   var text: Int32 {
     get { _storage.value(at: 4736, hasBit: (142, 128)) }
-    set { _uniqueStorage().updateValue(at: 4736, to: newValue, willBeSet: newValue != 0, hasBit: (142, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4736, to: newValue, willBeSet: newValue != 0, hasBit: (142, 128))
+    }
   }
 
   var textFormat: Int32 {
     get { _storage.value(at: 4740, hasBit: (143, 1)) }
-    set { _uniqueStorage().updateValue(at: 4740, to: newValue, willBeSet: newValue != 0, hasBit: (143, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4740, to: newValue, willBeSet: newValue != 0, hasBit: (143, 1))
+    }
   }
 
   var textFormatDecoding: Int32 {
     get { _storage.value(at: 4744, hasBit: (143, 2)) }
-    set { _uniqueStorage().updateValue(at: 4744, to: newValue, willBeSet: newValue != 0, hasBit: (143, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4744, to: newValue, willBeSet: newValue != 0, hasBit: (143, 2))
+    }
   }
 
   var textFormatDecodingError: Int32 {
     get { _storage.value(at: 4748, hasBit: (143, 4)) }
-    set { _uniqueStorage().updateValue(at: 4748, to: newValue, willBeSet: newValue != 0, hasBit: (143, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4748, to: newValue, willBeSet: newValue != 0, hasBit: (143, 4))
+    }
   }
 
   var textFormatDecodingOptions: Int32 {
     get { _storage.value(at: 4752, hasBit: (143, 8)) }
-    set { _uniqueStorage().updateValue(at: 4752, to: newValue, willBeSet: newValue != 0, hasBit: (143, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4752, to: newValue, willBeSet: newValue != 0, hasBit: (143, 8))
+    }
   }
 
   var textFormatEncoder: Int32 {
     get { _storage.value(at: 4756, hasBit: (143, 16)) }
-    set { _uniqueStorage().updateValue(at: 4756, to: newValue, willBeSet: newValue != 0, hasBit: (143, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4756, to: newValue, willBeSet: newValue != 0, hasBit: (143, 16))
+    }
   }
 
   var textFormatEncodingOptions: Int32 {
     get { _storage.value(at: 4760, hasBit: (143, 32)) }
-    set { _uniqueStorage().updateValue(at: 4760, to: newValue, willBeSet: newValue != 0, hasBit: (143, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4760, to: newValue, willBeSet: newValue != 0, hasBit: (143, 32))
+    }
   }
 
   var textFormatName: Int32 {
     get { _storage.value(at: 4764, hasBit: (143, 64)) }
-    set { _uniqueStorage().updateValue(at: 4764, to: newValue, willBeSet: newValue != 0, hasBit: (143, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4764, to: newValue, willBeSet: newValue != 0, hasBit: (143, 64))
+    }
   }
 
   var textFormatReader: Int32 {
     get { _storage.value(at: 4768, hasBit: (143, 128)) }
-    set { _uniqueStorage().updateValue(at: 4768, to: newValue, willBeSet: newValue != 0, hasBit: (143, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4768, to: newValue, willBeSet: newValue != 0, hasBit: (143, 128))
+    }
   }
 
   var textFormatString: Int32 {
     get { _storage.value(at: 4772, hasBit: (144, 1)) }
-    set { _uniqueStorage().updateValue(at: 4772, to: newValue, willBeSet: newValue != 0, hasBit: (144, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4772, to: newValue, willBeSet: newValue != 0, hasBit: (144, 1))
+    }
   }
 
   var textName: Int32 {
     get { _storage.value(at: 4776, hasBit: (144, 2)) }
-    set { _uniqueStorage().updateValue(at: 4776, to: newValue, willBeSet: newValue != 0, hasBit: (144, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4776, to: newValue, willBeSet: newValue != 0, hasBit: (144, 2))
+    }
   }
 
   var thin: Int32 {
     get { _storage.value(at: 4780, hasBit: (144, 4)) }
-    set { _uniqueStorage().updateValue(at: 4780, to: newValue, willBeSet: newValue != 0, hasBit: (144, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4780, to: newValue, willBeSet: newValue != 0, hasBit: (144, 4))
+    }
   }
 
   var `throws`: Int32 {
     get { _storage.value(at: 4784, hasBit: (144, 8)) }
-    set { _uniqueStorage().updateValue(at: 4784, to: newValue, willBeSet: newValue != 0, hasBit: (144, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4784, to: newValue, willBeSet: newValue != 0, hasBit: (144, 8))
+    }
   }
 
   var timeInterval: Int32 {
     get { _storage.value(at: 4788, hasBit: (144, 16)) }
-    set { _uniqueStorage().updateValue(at: 4788, to: newValue, willBeSet: newValue != 0, hasBit: (144, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4788, to: newValue, willBeSet: newValue != 0, hasBit: (144, 16))
+    }
   }
 
   var timeIntervalSince1970: Int32 {
     get { _storage.value(at: 4792, hasBit: (144, 32)) }
-    set { _uniqueStorage().updateValue(at: 4792, to: newValue, willBeSet: newValue != 0, hasBit: (144, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4792, to: newValue, willBeSet: newValue != 0, hasBit: (144, 32))
+    }
   }
 
   var timeIntervalSinceReferenceDate: Int32 {
     get { _storage.value(at: 4796, hasBit: (144, 64)) }
-    set { _uniqueStorage().updateValue(at: 4796, to: newValue, willBeSet: newValue != 0, hasBit: (144, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4796, to: newValue, willBeSet: newValue != 0, hasBit: (144, 64))
+    }
   }
 
   var timestampNanos: Int32 {
     get { _storage.value(at: 4800, hasBit: (144, 128)) }
-    set { _uniqueStorage().updateValue(at: 4800, to: newValue, willBeSet: newValue != 0, hasBit: (144, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4800, to: newValue, willBeSet: newValue != 0, hasBit: (144, 128))
+    }
   }
 
   var timestampSeconds: Int32 {
     get { _storage.value(at: 4804, hasBit: (145, 1)) }
-    set { _uniqueStorage().updateValue(at: 4804, to: newValue, willBeSet: newValue != 0, hasBit: (145, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4804, to: newValue, willBeSet: newValue != 0, hasBit: (145, 1))
+    }
   }
 
   var to: Int32 {
     get { _storage.value(at: 4808, hasBit: (145, 2)) }
-    set { _uniqueStorage().updateValue(at: 4808, to: newValue, willBeSet: newValue != 0, hasBit: (145, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4808, to: newValue, willBeSet: newValue != 0, hasBit: (145, 2))
+    }
   }
 
   var token: Int32 {
     get { _storage.value(at: 4812, hasBit: (145, 4)) }
-    set { _uniqueStorage().updateValue(at: 4812, to: newValue, willBeSet: newValue != 0, hasBit: (145, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4812, to: newValue, willBeSet: newValue != 0, hasBit: (145, 4))
+    }
   }
 
   var tokenizer: Int32 {
     get { _storage.value(at: 4816, hasBit: (145, 8)) }
-    set { _uniqueStorage().updateValue(at: 4816, to: newValue, willBeSet: newValue != 0, hasBit: (145, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4816, to: newValue, willBeSet: newValue != 0, hasBit: (145, 8))
+    }
   }
 
   var tokenType: Int32 {
     get { _storage.value(at: 4820, hasBit: (145, 16)) }
-    set { _uniqueStorage().updateValue(at: 4820, to: newValue, willBeSet: newValue != 0, hasBit: (145, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4820, to: newValue, willBeSet: newValue != 0, hasBit: (145, 16))
+    }
   }
 
   var tooLarge: Int32 {
     get { _storage.value(at: 4824, hasBit: (145, 32)) }
-    set { _uniqueStorage().updateValue(at: 4824, to: newValue, willBeSet: newValue != 0, hasBit: (145, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4824, to: newValue, willBeSet: newValue != 0, hasBit: (145, 32))
+    }
   }
 
   var toRepeatedEnumField: Int32 {
     get { _storage.value(at: 4828, hasBit: (145, 64)) }
-    set { _uniqueStorage().updateValue(at: 4828, to: newValue, willBeSet: newValue != 0, hasBit: (145, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4828, to: newValue, willBeSet: newValue != 0, hasBit: (145, 64))
+    }
   }
 
   var total: Int32 {
     get { _storage.value(at: 4832, hasBit: (145, 128)) }
-    set { _uniqueStorage().updateValue(at: 4832, to: newValue, willBeSet: newValue != 0, hasBit: (145, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4832, to: newValue, willBeSet: newValue != 0, hasBit: (145, 128))
+    }
   }
 
   var totalEntriesSize: Int32 {
     get { _storage.value(at: 4836, hasBit: (146, 1)) }
-    set { _uniqueStorage().updateValue(at: 4836, to: newValue, willBeSet: newValue != 0, hasBit: (146, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4836, to: newValue, willBeSet: newValue != 0, hasBit: (146, 1))
+    }
   }
 
   var totalEnumsSize: Int32 {
     get { _storage.value(at: 4840, hasBit: (146, 2)) }
-    set { _uniqueStorage().updateValue(at: 4840, to: newValue, willBeSet: newValue != 0, hasBit: (146, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4840, to: newValue, willBeSet: newValue != 0, hasBit: (146, 2))
+    }
   }
 
   var totalSize: Int32 {
     get { _storage.value(at: 4844, hasBit: (146, 4)) }
-    set { _uniqueStorage().updateValue(at: 4844, to: newValue, willBeSet: newValue != 0, hasBit: (146, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4844, to: newValue, willBeSet: newValue != 0, hasBit: (146, 4))
+    }
   }
 
   var trailingComments: Int32 {
     get { _storage.value(at: 4848, hasBit: (146, 8)) }
-    set { _uniqueStorage().updateValue(at: 4848, to: newValue, willBeSet: newValue != 0, hasBit: (146, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4848, to: newValue, willBeSet: newValue != 0, hasBit: (146, 8))
+    }
   }
 
   var trim: Int32 {
     get { _storage.value(at: 4852, hasBit: (146, 16)) }
-    set { _uniqueStorage().updateValue(at: 4852, to: newValue, willBeSet: newValue != 0, hasBit: (146, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4852, to: newValue, willBeSet: newValue != 0, hasBit: (146, 16))
+    }
   }
 
   var `true`: Int32 {
     get { _storage.value(at: 4856, hasBit: (146, 32)) }
-    set { _uniqueStorage().updateValue(at: 4856, to: newValue, willBeSet: newValue != 0, hasBit: (146, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4856, to: newValue, willBeSet: newValue != 0, hasBit: (146, 32))
+    }
   }
 
   var `try`: Int32 {
     get { _storage.value(at: 4860, hasBit: (146, 64)) }
-    set { _uniqueStorage().updateValue(at: 4860, to: newValue, willBeSet: newValue != 0, hasBit: (146, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4860, to: newValue, willBeSet: newValue != 0, hasBit: (146, 64))
+    }
   }
 
   var tryConsumeComment: Int32 {
     get { _storage.value(at: 4864, hasBit: (146, 128)) }
-    set { _uniqueStorage().updateValue(at: 4864, to: newValue, willBeSet: newValue != 0, hasBit: (146, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4864, to: newValue, willBeSet: newValue != 0, hasBit: (146, 128))
+    }
   }
 
   var tryConsumeWhitespace: Int32 {
     get { _storage.value(at: 4868, hasBit: (147, 1)) }
-    set { _uniqueStorage().updateValue(at: 4868, to: newValue, willBeSet: newValue != 0, hasBit: (147, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4868, to: newValue, willBeSet: newValue != 0, hasBit: (147, 1))
+    }
   }
 
   var type: Int32 {
     get { _storage.value(at: 4872, hasBit: (147, 2)) }
-    set { _uniqueStorage().updateValue(at: 4872, to: newValue, willBeSet: newValue != 0, hasBit: (147, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4872, to: newValue, willBeSet: newValue != 0, hasBit: (147, 2))
+    }
   }
 
   var `typealias`: Int32 {
     get { _storage.value(at: 4876, hasBit: (147, 4)) }
-    set { _uniqueStorage().updateValue(at: 4876, to: newValue, willBeSet: newValue != 0, hasBit: (147, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4876, to: newValue, willBeSet: newValue != 0, hasBit: (147, 4))
+    }
   }
 
   var typedPointer: Int32 {
     get { _storage.value(at: 4880, hasBit: (147, 8)) }
-    set { _uniqueStorage().updateValue(at: 4880, to: newValue, willBeSet: newValue != 0, hasBit: (147, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4880, to: newValue, willBeSet: newValue != 0, hasBit: (147, 8))
+    }
   }
 
   var typeEnum: Int32 {
     get { _storage.value(at: 4884, hasBit: (147, 16)) }
-    set { _uniqueStorage().updateValue(at: 4884, to: newValue, willBeSet: newValue != 0, hasBit: (147, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4884, to: newValue, willBeSet: newValue != 0, hasBit: (147, 16))
+    }
   }
 
   var typeName: Int32 {
     get { _storage.value(at: 4888, hasBit: (147, 32)) }
-    set { _uniqueStorage().updateValue(at: 4888, to: newValue, willBeSet: newValue != 0, hasBit: (147, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4888, to: newValue, willBeSet: newValue != 0, hasBit: (147, 32))
+    }
   }
 
   var typePrefix: Int32 {
     get { _storage.value(at: 4892, hasBit: (147, 64)) }
-    set { _uniqueStorage().updateValue(at: 4892, to: newValue, willBeSet: newValue != 0, hasBit: (147, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4892, to: newValue, willBeSet: newValue != 0, hasBit: (147, 64))
+    }
   }
 
   var typeStart: Int32 {
     get { _storage.value(at: 4896, hasBit: (147, 128)) }
-    set { _uniqueStorage().updateValue(at: 4896, to: newValue, willBeSet: newValue != 0, hasBit: (147, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4896, to: newValue, willBeSet: newValue != 0, hasBit: (147, 128))
+    }
   }
 
   var typeURL: Int32 {
     get { _storage.value(at: 4900, hasBit: (148, 1)) }
-    set { _uniqueStorage().updateValue(at: 4900, to: newValue, willBeSet: newValue != 0, hasBit: (148, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4900, to: newValue, willBeSet: newValue != 0, hasBit: (148, 1))
+    }
   }
 
   var uint16: Int32 {
     get { _storage.value(at: 4904, hasBit: (148, 2)) }
-    set { _uniqueStorage().updateValue(at: 4904, to: newValue, willBeSet: newValue != 0, hasBit: (148, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4904, to: newValue, willBeSet: newValue != 0, hasBit: (148, 2))
+    }
   }
 
   var uint32: Int32 {
     get { _storage.value(at: 4908, hasBit: (148, 4)) }
-    set { _uniqueStorage().updateValue(at: 4908, to: newValue, willBeSet: newValue != 0, hasBit: (148, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4908, to: newValue, willBeSet: newValue != 0, hasBit: (148, 4))
+    }
   }
 
   var uint32ValueValue: Int32 {
     get { _storage.value(at: 4912, hasBit: (148, 8)) }
-    set { _uniqueStorage().updateValue(at: 4912, to: newValue, willBeSet: newValue != 0, hasBit: (148, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4912, to: newValue, willBeSet: newValue != 0, hasBit: (148, 8))
+    }
   }
 
   var uint64: Int32 {
     get { _storage.value(at: 4916, hasBit: (148, 16)) }
-    set { _uniqueStorage().updateValue(at: 4916, to: newValue, willBeSet: newValue != 0, hasBit: (148, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4916, to: newValue, willBeSet: newValue != 0, hasBit: (148, 16))
+    }
   }
 
   var uint64ValueValue: Int32 {
     get { _storage.value(at: 4920, hasBit: (148, 32)) }
-    set { _uniqueStorage().updateValue(at: 4920, to: newValue, willBeSet: newValue != 0, hasBit: (148, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4920, to: newValue, willBeSet: newValue != 0, hasBit: (148, 32))
+    }
   }
 
   var uint8: Int32 {
     get { _storage.value(at: 4924, hasBit: (148, 64)) }
-    set { _uniqueStorage().updateValue(at: 4924, to: newValue, willBeSet: newValue != 0, hasBit: (148, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4924, to: newValue, willBeSet: newValue != 0, hasBit: (148, 64))
+    }
   }
 
   var unchecked: Int32 {
     get { _storage.value(at: 4928, hasBit: (148, 128)) }
-    set { _uniqueStorage().updateValue(at: 4928, to: newValue, willBeSet: newValue != 0, hasBit: (148, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4928, to: newValue, willBeSet: newValue != 0, hasBit: (148, 128))
+    }
   }
 
   var unicode: Int32 {
     get { _storage.value(at: 4932, hasBit: (149, 1)) }
-    set { _uniqueStorage().updateValue(at: 4932, to: newValue, willBeSet: newValue != 0, hasBit: (149, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4932, to: newValue, willBeSet: newValue != 0, hasBit: (149, 1))
+    }
   }
 
   var unicodeScalarLiteral: Int32 {
     get { _storage.value(at: 4936, hasBit: (149, 2)) }
-    set { _uniqueStorage().updateValue(at: 4936, to: newValue, willBeSet: newValue != 0, hasBit: (149, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4936, to: newValue, willBeSet: newValue != 0, hasBit: (149, 2))
+    }
   }
 
   var unicodeScalarLiteralType: Int32 {
     get { _storage.value(at: 4940, hasBit: (149, 4)) }
-    set { _uniqueStorage().updateValue(at: 4940, to: newValue, willBeSet: newValue != 0, hasBit: (149, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4940, to: newValue, willBeSet: newValue != 0, hasBit: (149, 4))
+    }
   }
 
   var uninterpretedOption: Int32 {
     get { _storage.value(at: 4944, hasBit: (149, 8)) }
-    set { _uniqueStorage().updateValue(at: 4944, to: newValue, willBeSet: newValue != 0, hasBit: (149, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4944, to: newValue, willBeSet: newValue != 0, hasBit: (149, 8))
+    }
   }
 
   var union: Int32 {
     get { _storage.value(at: 4948, hasBit: (149, 16)) }
-    set { _uniqueStorage().updateValue(at: 4948, to: newValue, willBeSet: newValue != 0, hasBit: (149, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4948, to: newValue, willBeSet: newValue != 0, hasBit: (149, 16))
+    }
   }
 
   var uniqueMessageStorage: Int32 {
     get { _storage.value(at: 4952, hasBit: (149, 32)) }
-    set { _uniqueStorage().updateValue(at: 4952, to: newValue, willBeSet: newValue != 0, hasBit: (149, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4952, to: newValue, willBeSet: newValue != 0, hasBit: (149, 32))
+    }
   }
 
   var uniqueStorage: Int32 {
     get { _storage.value(at: 4956, hasBit: (149, 64)) }
-    set { _uniqueStorage().updateValue(at: 4956, to: newValue, willBeSet: newValue != 0, hasBit: (149, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4956, to: newValue, willBeSet: newValue != 0, hasBit: (149, 64))
+    }
   }
 
   var unknownAnyTypeURL: Int32 {
     get { _storage.value(at: 4960, hasBit: (149, 128)) }
-    set { _uniqueStorage().updateValue(at: 4960, to: newValue, willBeSet: newValue != 0, hasBit: (149, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4960, to: newValue, willBeSet: newValue != 0, hasBit: (149, 128))
+    }
   }
 
   var unknownFields_p: Int32 {
     get { _storage.value(at: 4964, hasBit: (150, 1)) }
-    set { _uniqueStorage().updateValue(at: 4964, to: newValue, willBeSet: newValue != 0, hasBit: (150, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4964, to: newValue, willBeSet: newValue != 0, hasBit: (150, 1))
+    }
   }
 
   var unknownStorage: Int32 {
     get { _storage.value(at: 4968, hasBit: (150, 2)) }
-    set { _uniqueStorage().updateValue(at: 4968, to: newValue, willBeSet: newValue != 0, hasBit: (150, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4968, to: newValue, willBeSet: newValue != 0, hasBit: (150, 2))
+    }
   }
 
   var unlock: Int32 {
     get { _storage.value(at: 4972, hasBit: (150, 4)) }
-    set { _uniqueStorage().updateValue(at: 4972, to: newValue, willBeSet: newValue != 0, hasBit: (150, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4972, to: newValue, willBeSet: newValue != 0, hasBit: (150, 4))
+    }
   }
 
   var unmanaged: Int32 {
     get { _storage.value(at: 4976, hasBit: (150, 8)) }
-    set { _uniqueStorage().updateValue(at: 4976, to: newValue, willBeSet: newValue != 0, hasBit: (150, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4976, to: newValue, willBeSet: newValue != 0, hasBit: (150, 8))
+    }
   }
 
   var unsafeMutablePointer: Int32 {
     get { _storage.value(at: 4980, hasBit: (150, 16)) }
-    set { _uniqueStorage().updateValue(at: 4980, to: newValue, willBeSet: newValue != 0, hasBit: (150, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4980, to: newValue, willBeSet: newValue != 0, hasBit: (150, 16))
+    }
   }
 
   var unsafeMutablePointerToValue: Int32 {
     get { _storage.value(at: 4984, hasBit: (150, 32)) }
-    set { _uniqueStorage().updateValue(at: 4984, to: newValue, willBeSet: newValue != 0, hasBit: (150, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4984, to: newValue, willBeSet: newValue != 0, hasBit: (150, 32))
+    }
   }
 
   var unsafeMutableRawBufferPointer: Int32 {
     get { _storage.value(at: 4988, hasBit: (150, 64)) }
-    set { _uniqueStorage().updateValue(at: 4988, to: newValue, willBeSet: newValue != 0, hasBit: (150, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4988, to: newValue, willBeSet: newValue != 0, hasBit: (150, 64))
+    }
   }
 
   var unsafeMutableRawPointer: Int32 {
     get { _storage.value(at: 4992, hasBit: (150, 128)) }
-    set { _uniqueStorage().updateValue(at: 4992, to: newValue, willBeSet: newValue != 0, hasBit: (150, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4992, to: newValue, willBeSet: newValue != 0, hasBit: (150, 128))
+    }
   }
 
   var unsafeRawBufferPointer: Int32 {
     get { _storage.value(at: 4996, hasBit: (151, 1)) }
-    set { _uniqueStorage().updateValue(at: 4996, to: newValue, willBeSet: newValue != 0, hasBit: (151, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4996, to: newValue, willBeSet: newValue != 0, hasBit: (151, 1))
+    }
   }
 
   var unsafeRawPointer: Int32 {
     get { _storage.value(at: 5000, hasBit: (151, 2)) }
-    set { _uniqueStorage().updateValue(at: 5000, to: newValue, willBeSet: newValue != 0, hasBit: (151, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5000, to: newValue, willBeSet: newValue != 0, hasBit: (151, 2))
+    }
   }
 
   var unverifiedLazy: Int32 {
     get { _storage.value(at: 5004, hasBit: (151, 4)) }
-    set { _uniqueStorage().updateValue(at: 5004, to: newValue, willBeSet: newValue != 0, hasBit: (151, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5004, to: newValue, willBeSet: newValue != 0, hasBit: (151, 4))
+    }
   }
 
   var updateEnumValue: Int32 {
     get { _storage.value(at: 5008, hasBit: (151, 8)) }
-    set { _uniqueStorage().updateValue(at: 5008, to: newValue, willBeSet: newValue != 0, hasBit: (151, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5008, to: newValue, willBeSet: newValue != 0, hasBit: (151, 8))
+    }
   }
 
   var updateMapValue: Int32 {
     get { _storage.value(at: 5012, hasBit: (151, 16)) }
-    set { _uniqueStorage().updateValue(at: 5012, to: newValue, willBeSet: newValue != 0, hasBit: (151, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5012, to: newValue, willBeSet: newValue != 0, hasBit: (151, 16))
+    }
   }
 
   var updateMessageValue: Int32 {
     get { _storage.value(at: 5016, hasBit: (151, 32)) }
-    set { _uniqueStorage().updateValue(at: 5016, to: newValue, willBeSet: newValue != 0, hasBit: (151, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5016, to: newValue, willBeSet: newValue != 0, hasBit: (151, 32))
+    }
   }
 
   var updatePopulatedOneofMember: Int32 {
     get { _storage.value(at: 5020, hasBit: (151, 64)) }
-    set { _uniqueStorage().updateValue(at: 5020, to: newValue, willBeSet: newValue != 0, hasBit: (151, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5020, to: newValue, willBeSet: newValue != 0, hasBit: (151, 64))
+    }
   }
 
   var updatePresence: Int32 {
     get { _storage.value(at: 5024, hasBit: (151, 128)) }
-    set { _uniqueStorage().updateValue(at: 5024, to: newValue, willBeSet: newValue != 0, hasBit: (151, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5024, to: newValue, willBeSet: newValue != 0, hasBit: (151, 128))
+    }
   }
 
   var updateRepeatedEnumValue: Int32 {
     get { _storage.value(at: 5028, hasBit: (152, 1)) }
-    set { _uniqueStorage().updateValue(at: 5028, to: newValue, willBeSet: newValue != 0, hasBit: (152, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5028, to: newValue, willBeSet: newValue != 0, hasBit: (152, 1))
+    }
   }
 
   var updateRepeatedMessageValue: Int32 {
     get { _storage.value(at: 5032, hasBit: (152, 2)) }
-    set { _uniqueStorage().updateValue(at: 5032, to: newValue, willBeSet: newValue != 0, hasBit: (152, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5032, to: newValue, willBeSet: newValue != 0, hasBit: (152, 2))
+    }
   }
 
   var updateValue: Int32 {
     get { _storage.value(at: 5036, hasBit: (152, 4)) }
-    set { _uniqueStorage().updateValue(at: 5036, to: newValue, willBeSet: newValue != 0, hasBit: (152, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5036, to: newValue, willBeSet: newValue != 0, hasBit: (152, 4))
+    }
   }
 
   var upperBound: Int32 {
     get { _storage.value(at: 5040, hasBit: (152, 8)) }
-    set { _uniqueStorage().updateValue(at: 5040, to: newValue, willBeSet: newValue != 0, hasBit: (152, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5040, to: newValue, willBeSet: newValue != 0, hasBit: (152, 8))
+    }
   }
 
   var uppercasedAssumingAscii: Int32 {
     get { _storage.value(at: 5044, hasBit: (152, 16)) }
-    set { _uniqueStorage().updateValue(at: 5044, to: newValue, willBeSet: newValue != 0, hasBit: (152, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5044, to: newValue, willBeSet: newValue != 0, hasBit: (152, 16))
+    }
   }
 
   var url: Int32 {
     get { _storage.value(at: 5048, hasBit: (152, 32)) }
-    set { _uniqueStorage().updateValue(at: 5048, to: newValue, willBeSet: newValue != 0, hasBit: (152, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5048, to: newValue, willBeSet: newValue != 0, hasBit: (152, 32))
+    }
   }
 
   var urlCharacters: Int32 {
     get { _storage.value(at: 5052, hasBit: (152, 64)) }
-    set { _uniqueStorage().updateValue(at: 5052, to: newValue, willBeSet: newValue != 0, hasBit: (152, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5052, to: newValue, willBeSet: newValue != 0, hasBit: (152, 64))
+    }
   }
 
   var urlPrefix: Int32 {
     get { _storage.value(at: 5056, hasBit: (152, 128)) }
-    set { _uniqueStorage().updateValue(at: 5056, to: newValue, willBeSet: newValue != 0, hasBit: (152, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5056, to: newValue, willBeSet: newValue != 0, hasBit: (152, 128))
+    }
   }
 
   var usableFromInline: Int32 {
     get { _storage.value(at: 5060, hasBit: (153, 1)) }
-    set { _uniqueStorage().updateValue(at: 5060, to: newValue, willBeSet: newValue != 0, hasBit: (153, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5060, to: newValue, willBeSet: newValue != 0, hasBit: (153, 1))
+    }
   }
 
   var useDeterministicOrdering: Int32 {
     get { _storage.value(at: 5064, hasBit: (153, 2)) }
-    set { _uniqueStorage().updateValue(at: 5064, to: newValue, willBeSet: newValue != 0, hasBit: (153, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5064, to: newValue, willBeSet: newValue != 0, hasBit: (153, 2))
+    }
   }
 
   var utf8: Int32 {
     get { _storage.value(at: 5068, hasBit: (153, 4)) }
-    set { _uniqueStorage().updateValue(at: 5068, to: newValue, willBeSet: newValue != 0, hasBit: (153, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5068, to: newValue, willBeSet: newValue != 0, hasBit: (153, 4))
+    }
   }
 
   var utf8Bytes: Int32 {
     get { _storage.value(at: 5072, hasBit: (153, 8)) }
-    set { _uniqueStorage().updateValue(at: 5072, to: newValue, willBeSet: newValue != 0, hasBit: (153, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5072, to: newValue, willBeSet: newValue != 0, hasBit: (153, 8))
+    }
   }
 
   var utf8CodeUnitsEqual: Int32 {
     get { _storage.value(at: 5076, hasBit: (153, 16)) }
-    set { _uniqueStorage().updateValue(at: 5076, to: newValue, willBeSet: newValue != 0, hasBit: (153, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5076, to: newValue, willBeSet: newValue != 0, hasBit: (153, 16))
+    }
   }
 
   var utf8Error: Int32 {
     get { _storage.value(at: 5080, hasBit: (153, 32)) }
-    set { _uniqueStorage().updateValue(at: 5080, to: newValue, willBeSet: newValue != 0, hasBit: (153, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5080, to: newValue, willBeSet: newValue != 0, hasBit: (153, 32))
+    }
   }
 
   var utf8FieldName: Int32 {
     get { _storage.value(at: 5084, hasBit: (153, 64)) }
-    set { _uniqueStorage().updateValue(at: 5084, to: newValue, willBeSet: newValue != 0, hasBit: (153, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5084, to: newValue, willBeSet: newValue != 0, hasBit: (153, 64))
+    }
   }
 
   var utf8Name: Int32 {
     get { _storage.value(at: 5088, hasBit: (153, 128)) }
-    set { _uniqueStorage().updateValue(at: 5088, to: newValue, willBeSet: newValue != 0, hasBit: (153, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5088, to: newValue, willBeSet: newValue != 0, hasBit: (153, 128))
+    }
   }
 
   var utf8Validation: Int32 {
     get { _storage.value(at: 5092, hasBit: (154, 1)) }
-    set { _uniqueStorage().updateValue(at: 5092, to: newValue, willBeSet: newValue != 0, hasBit: (154, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5092, to: newValue, willBeSet: newValue != 0, hasBit: (154, 1))
+    }
   }
 
   var v: Int32 {
     get { _storage.value(at: 5096, hasBit: (154, 2)) }
-    set { _uniqueStorage().updateValue(at: 5096, to: newValue, willBeSet: newValue != 0, hasBit: (154, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5096, to: newValue, willBeSet: newValue != 0, hasBit: (154, 2))
+    }
   }
 
   var value: Int32 {
     get { _storage.value(at: 5100, hasBit: (154, 4)) }
-    set { _uniqueStorage().updateValue(at: 5100, to: newValue, willBeSet: newValue != 0, hasBit: (154, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5100, to: newValue, willBeSet: newValue != 0, hasBit: (154, 4))
+    }
   }
 
   var valueBoolValue: Int32 {
     get { _storage.value(at: 5104, hasBit: (154, 8)) }
-    set { _uniqueStorage().updateValue(at: 5104, to: newValue, willBeSet: newValue != 0, hasBit: (154, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5104, to: newValue, willBeSet: newValue != 0, hasBit: (154, 8))
+    }
   }
 
   var valueCount: Int32 {
     get { _storage.value(at: 5108, hasBit: (154, 16)) }
-    set { _uniqueStorage().updateValue(at: 5108, to: newValue, willBeSet: newValue != 0, hasBit: (154, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5108, to: newValue, willBeSet: newValue != 0, hasBit: (154, 16))
+    }
   }
 
   var valueError: Int32 {
     get { _storage.value(at: 5112, hasBit: (154, 32)) }
-    set { _uniqueStorage().updateValue(at: 5112, to: newValue, willBeSet: newValue != 0, hasBit: (154, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5112, to: newValue, willBeSet: newValue != 0, hasBit: (154, 32))
+    }
   }
 
   var valueListValue: Int32 {
     get { _storage.value(at: 5116, hasBit: (154, 64)) }
-    set { _uniqueStorage().updateValue(at: 5116, to: newValue, willBeSet: newValue != 0, hasBit: (154, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5116, to: newValue, willBeSet: newValue != 0, hasBit: (154, 64))
+    }
   }
 
   var valueNullValue: Int32 {
     get { _storage.value(at: 5120, hasBit: (154, 128)) }
-    set { _uniqueStorage().updateValue(at: 5120, to: newValue, willBeSet: newValue != 0, hasBit: (154, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5120, to: newValue, willBeSet: newValue != 0, hasBit: (154, 128))
+    }
   }
 
   var valueNumberValue: Int32 {
     get { _storage.value(at: 5124, hasBit: (155, 1)) }
-    set { _uniqueStorage().updateValue(at: 5124, to: newValue, willBeSet: newValue != 0, hasBit: (155, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5124, to: newValue, willBeSet: newValue != 0, hasBit: (155, 1))
+    }
   }
 
   var values: Int32 {
     get { _storage.value(at: 5128, hasBit: (155, 2)) }
-    set { _uniqueStorage().updateValue(at: 5128, to: newValue, willBeSet: newValue != 0, hasBit: (155, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5128, to: newValue, willBeSet: newValue != 0, hasBit: (155, 2))
+    }
   }
 
   var valueStringValue: Int32 {
     get { _storage.value(at: 5132, hasBit: (155, 4)) }
-    set { _uniqueStorage().updateValue(at: 5132, to: newValue, willBeSet: newValue != 0, hasBit: (155, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5132, to: newValue, willBeSet: newValue != 0, hasBit: (155, 4))
+    }
   }
 
   var valueStructValue: Int32 {
     get { _storage.value(at: 5136, hasBit: (155, 8)) }
-    set { _uniqueStorage().updateValue(at: 5136, to: newValue, willBeSet: newValue != 0, hasBit: (155, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5136, to: newValue, willBeSet: newValue != 0, hasBit: (155, 8))
+    }
   }
 
   var valueType: Int32 {
     get { _storage.value(at: 5140, hasBit: (155, 16)) }
-    set { _uniqueStorage().updateValue(at: 5140, to: newValue, willBeSet: newValue != 0, hasBit: (155, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5140, to: newValue, willBeSet: newValue != 0, hasBit: (155, 16))
+    }
   }
 
   var `var`: Int32 {
     get { _storage.value(at: 5144, hasBit: (155, 32)) }
-    set { _uniqueStorage().updateValue(at: 5144, to: newValue, willBeSet: newValue != 0, hasBit: (155, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5144, to: newValue, willBeSet: newValue != 0, hasBit: (155, 32))
+    }
   }
 
   var verification: Int32 {
     get { _storage.value(at: 5148, hasBit: (155, 64)) }
-    set { _uniqueStorage().updateValue(at: 5148, to: newValue, willBeSet: newValue != 0, hasBit: (155, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5148, to: newValue, willBeSet: newValue != 0, hasBit: (155, 64))
+    }
   }
 
   var verificationState: Int32 {
     get { _storage.value(at: 5152, hasBit: (155, 128)) }
-    set { _uniqueStorage().updateValue(at: 5152, to: newValue, willBeSet: newValue != 0, hasBit: (155, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5152, to: newValue, willBeSet: newValue != 0, hasBit: (155, 128))
+    }
   }
 
   var verifyNotNull: Int32 {
     get { _storage.value(at: 5156, hasBit: (156, 1)) }
-    set { _uniqueStorage().updateValue(at: 5156, to: newValue, willBeSet: newValue != 0, hasBit: (156, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5156, to: newValue, willBeSet: newValue != 0, hasBit: (156, 1))
+    }
   }
 
   var version: Int32 {
     get { _storage.value(at: 5160, hasBit: (156, 2)) }
-    set { _uniqueStorage().updateValue(at: 5160, to: newValue, willBeSet: newValue != 0, hasBit: (156, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5160, to: newValue, willBeSet: newValue != 0, hasBit: (156, 2))
+    }
   }
 
   var versionString: Int32 {
     get { _storage.value(at: 5164, hasBit: (156, 4)) }
-    set { _uniqueStorage().updateValue(at: 5164, to: newValue, willBeSet: newValue != 0, hasBit: (156, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5164, to: newValue, willBeSet: newValue != 0, hasBit: (156, 4))
+    }
   }
 
   var visibility: Int32 {
     get { _storage.value(at: 5168, hasBit: (156, 8)) }
-    set { _uniqueStorage().updateValue(at: 5168, to: newValue, willBeSet: newValue != 0, hasBit: (156, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5168, to: newValue, willBeSet: newValue != 0, hasBit: (156, 8))
+    }
   }
 
   var visibilityFeature: Int32 {
     get { _storage.value(at: 5172, hasBit: (156, 16)) }
-    set { _uniqueStorage().updateValue(at: 5172, to: newValue, willBeSet: newValue != 0, hasBit: (156, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5172, to: newValue, willBeSet: newValue != 0, hasBit: (156, 16))
+    }
   }
 
   var visitedOrder: Int32 {
     get { _storage.value(at: 5176, hasBit: (156, 32)) }
-    set { _uniqueStorage().updateValue(at: 5176, to: newValue, willBeSet: newValue != 0, hasBit: (156, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5176, to: newValue, willBeSet: newValue != 0, hasBit: (156, 32))
+    }
   }
 
   var void: Int32 {
     get { _storage.value(at: 5180, hasBit: (156, 64)) }
-    set { _uniqueStorage().updateValue(at: 5180, to: newValue, willBeSet: newValue != 0, hasBit: (156, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5180, to: newValue, willBeSet: newValue != 0, hasBit: (156, 64))
+    }
   }
 
   var wasDuplicate: Int32 {
     get { _storage.value(at: 5184, hasBit: (156, 128)) }
-    set { _uniqueStorage().updateValue(at: 5184, to: newValue, willBeSet: newValue != 0, hasBit: (156, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5184, to: newValue, willBeSet: newValue != 0, hasBit: (156, 128))
+    }
   }
 
   var wasNameAlreadyConsumed: Int32 {
     get { _storage.value(at: 5188, hasBit: (157, 1)) }
-    set { _uniqueStorage().updateValue(at: 5188, to: newValue, willBeSet: newValue != 0, hasBit: (157, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5188, to: newValue, willBeSet: newValue != 0, hasBit: (157, 1))
+    }
   }
 
   var weak: Int32 {
     get { _storage.value(at: 5192, hasBit: (157, 2)) }
-    set { _uniqueStorage().updateValue(at: 5192, to: newValue, willBeSet: newValue != 0, hasBit: (157, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5192, to: newValue, willBeSet: newValue != 0, hasBit: (157, 2))
+    }
   }
 
   var weakDependency: Int32 {
     get { _storage.value(at: 5196, hasBit: (157, 4)) }
-    set { _uniqueStorage().updateValue(at: 5196, to: newValue, willBeSet: newValue != 0, hasBit: (157, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5196, to: newValue, willBeSet: newValue != 0, hasBit: (157, 4))
+    }
   }
 
   var wereNameAndColonAlreadyConsumed: Int32 {
     get { _storage.value(at: 5200, hasBit: (157, 8)) }
-    set { _uniqueStorage().updateValue(at: 5200, to: newValue, willBeSet: newValue != 0, hasBit: (157, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5200, to: newValue, willBeSet: newValue != 0, hasBit: (157, 8))
+    }
   }
 
   var `where`: Int32 {
     get { _storage.value(at: 5204, hasBit: (157, 16)) }
-    set { _uniqueStorage().updateValue(at: 5204, to: newValue, willBeSet: newValue != 0, hasBit: (157, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5204, to: newValue, willBeSet: newValue != 0, hasBit: (157, 16))
+    }
   }
 
   var willBeSet: Int32 {
     get { _storage.value(at: 5208, hasBit: (157, 32)) }
-    set { _uniqueStorage().updateValue(at: 5208, to: newValue, willBeSet: newValue != 0, hasBit: (157, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5208, to: newValue, willBeSet: newValue != 0, hasBit: (157, 32))
+    }
   }
 
   var windowSize: Int32 {
     get { _storage.value(at: 5212, hasBit: (157, 64)) }
-    set { _uniqueStorage().updateValue(at: 5212, to: newValue, willBeSet: newValue != 0, hasBit: (157, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5212, to: newValue, willBeSet: newValue != 0, hasBit: (157, 64))
+    }
   }
 
   var windowSizeBits: Int32 {
     get { _storage.value(at: 5216, hasBit: (157, 128)) }
-    set { _uniqueStorage().updateValue(at: 5216, to: newValue, willBeSet: newValue != 0, hasBit: (157, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5216, to: newValue, willBeSet: newValue != 0, hasBit: (157, 128))
+    }
   }
 
   var wireFormat: Int32 {
     get { _storage.value(at: 5220, hasBit: (158, 1)) }
-    set { _uniqueStorage().updateValue(at: 5220, to: newValue, willBeSet: newValue != 0, hasBit: (158, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5220, to: newValue, willBeSet: newValue != 0, hasBit: (158, 1))
+    }
   }
 
   var wireFormatReader: Int32 {
     get { _storage.value(at: 5224, hasBit: (158, 2)) }
-    set { _uniqueStorage().updateValue(at: 5224, to: newValue, willBeSet: newValue != 0, hasBit: (158, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5224, to: newValue, willBeSet: newValue != 0, hasBit: (158, 2))
+    }
   }
 
   var with: Int32 {
     get { _storage.value(at: 5228, hasBit: (158, 4)) }
-    set { _uniqueStorage().updateValue(at: 5228, to: newValue, willBeSet: newValue != 0, hasBit: (158, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5228, to: newValue, willBeSet: newValue != 0, hasBit: (158, 4))
+    }
   }
 
   var withLock: Int32 {
     get { _storage.value(at: 5232, hasBit: (158, 8)) }
-    set { _uniqueStorage().updateValue(at: 5232, to: newValue, willBeSet: newValue != 0, hasBit: (158, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5232, to: newValue, willBeSet: newValue != 0, hasBit: (158, 8))
+    }
   }
 
   var withRawValue: Int32 {
     get { _storage.value(at: 5236, hasBit: (158, 16)) }
-    set { _uniqueStorage().updateValue(at: 5236, to: newValue, willBeSet: newValue != 0, hasBit: (158, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5236, to: newValue, willBeSet: newValue != 0, hasBit: (158, 16))
+    }
   }
 
   var withReaderForNextGroup: Int32 {
     get { _storage.value(at: 5240, hasBit: (158, 32)) }
-    set { _uniqueStorage().updateValue(at: 5240, to: newValue, willBeSet: newValue != 0, hasBit: (158, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5240, to: newValue, willBeSet: newValue != 0, hasBit: (158, 32))
+    }
   }
 
   var withReaderForNextLengthDelimitedSlice: Int32 {
     get { _storage.value(at: 5244, hasBit: (158, 64)) }
-    set { _uniqueStorage().updateValue(at: 5244, to: newValue, willBeSet: newValue != 0, hasBit: (158, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5244, to: newValue, willBeSet: newValue != 0, hasBit: (158, 64))
+    }
   }
 
   var withReaderForNextObject: Int32 {
     get { _storage.value(at: 5248, hasBit: (158, 128)) }
-    set { _uniqueStorage().updateValue(at: 5248, to: newValue, willBeSet: newValue != 0, hasBit: (158, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5248, to: newValue, willBeSet: newValue != 0, hasBit: (158, 128))
+    }
   }
 
   var withReflectionTable: Int32 {
     get { _storage.value(at: 5252, hasBit: (159, 1)) }
-    set { _uniqueStorage().updateValue(at: 5252, to: newValue, willBeSet: newValue != 0, hasBit: (159, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5252, to: newValue, willBeSet: newValue != 0, hasBit: (159, 1))
+    }
   }
 
   var withUnsafeBytes: Int32 {
     get { _storage.value(at: 5256, hasBit: (159, 2)) }
-    set { _uniqueStorage().updateValue(at: 5256, to: newValue, willBeSet: newValue != 0, hasBit: (159, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5256, to: newValue, willBeSet: newValue != 0, hasBit: (159, 2))
+    }
   }
 
   var withUnsafeMutableBytes: Int32 {
     get { _storage.value(at: 5260, hasBit: (159, 4)) }
-    set { _uniqueStorage().updateValue(at: 5260, to: newValue, willBeSet: newValue != 0, hasBit: (159, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5260, to: newValue, willBeSet: newValue != 0, hasBit: (159, 4))
+    }
   }
 
   var witness: Int32 {
     get { _storage.value(at: 5264, hasBit: (159, 8)) }
-    set { _uniqueStorage().updateValue(at: 5264, to: newValue, willBeSet: newValue != 0, hasBit: (159, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5264, to: newValue, willBeSet: newValue != 0, hasBit: (159, 8))
+    }
   }
 
   var wordIndex: Int32 {
     get { _storage.value(at: 5268, hasBit: (159, 16)) }
-    set { _uniqueStorage().updateValue(at: 5268, to: newValue, willBeSet: newValue != 0, hasBit: (159, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5268, to: newValue, willBeSet: newValue != 0, hasBit: (159, 16))
+    }
   }
 
   var words: Int32 {
     get { _storage.value(at: 5272, hasBit: (159, 32)) }
-    set { _uniqueStorage().updateValue(at: 5272, to: newValue, willBeSet: newValue != 0, hasBit: (159, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5272, to: newValue, willBeSet: newValue != 0, hasBit: (159, 32))
+    }
   }
 
   var workingSpace: Int32 {
     get { _storage.value(at: 5276, hasBit: (159, 64)) }
-    set { _uniqueStorage().updateValue(at: 5276, to: newValue, willBeSet: newValue != 0, hasBit: (159, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5276, to: newValue, willBeSet: newValue != 0, hasBit: (159, 64))
+    }
   }
 
   var wrapped: Int32 {
     get { _storage.value(at: 5280, hasBit: (159, 128)) }
-    set { _uniqueStorage().updateValue(at: 5280, to: newValue, willBeSet: newValue != 0, hasBit: (159, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5280, to: newValue, willBeSet: newValue != 0, hasBit: (159, 128))
+    }
   }
 
   var wrappedValue: Int32 {
     get { _storage.value(at: 5284, hasBit: (160, 1)) }
-    set { _uniqueStorage().updateValue(at: 5284, to: newValue, willBeSet: newValue != 0, hasBit: (160, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5284, to: newValue, willBeSet: newValue != 0, hasBit: (160, 1))
+    }
   }
 
   var written: Int32 {
     get { _storage.value(at: 5288, hasBit: (160, 2)) }
-    set { _uniqueStorage().updateValue(at: 5288, to: newValue, willBeSet: newValue != 0, hasBit: (160, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5288, to: newValue, willBeSet: newValue != 0, hasBit: (160, 2))
+    }
   }
 
   var yday: Int32 {
     get { _storage.value(at: 5292, hasBit: (160, 4)) }
-    set { _uniqueStorage().updateValue(at: 5292, to: newValue, willBeSet: newValue != 0, hasBit: (160, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5292, to: newValue, willBeSet: newValue != 0, hasBit: (160, 4))
+    }
   }
 
   var zeroOut: Int32 {
     get { _storage.value(at: 5296, hasBit: (160, 8)) }
-    set { _uniqueStorage().updateValue(at: 5296, to: newValue, willBeSet: newValue != 0, hasBit: (160, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5296, to: newValue, willBeSet: newValue != 0, hasBit: (160, 8))
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

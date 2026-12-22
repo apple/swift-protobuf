@@ -38,21 +38,24 @@ public nonisolated struct A: @unchecked Swift.Sendable {
 
   public var e: E {
     get { _storage.value(at: 4, default: .unset, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `e` has been explicitly set.
   public var hasE: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `e`. Subsequent reads from it will return its default value.
-  public mutating func clearE() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+  public mutating func clearE() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+  }
 
-  public init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in a.proto.
@@ -75,7 +78,7 @@ nonisolated extension A {
   public var hasExtStr: Bool { _protobuf_extensionStorage().hasValue(for: Extensions_ext_str) }
   /// Clears the value of extension `Extensions_ext_str`.
   /// Subsequent reads from it will return its default value.
-  public mutating func clearExtStr() { _protobuf_uniqueExtensionStorage().clearValue(of: Extensions_ext_str) }
+  public mutating func clearExtStr() { _protobuf_clearExtensionValue(of: Extensions_ext_str) }
 
 }
 

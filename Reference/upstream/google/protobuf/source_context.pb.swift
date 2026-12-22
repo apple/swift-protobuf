@@ -61,17 +61,16 @@ nonisolated struct Google_Protobuf_SourceContext: @unchecked Swift.Sendable {
   /// protobuf element.  For example: `"google/protobuf/source_context.proto"`.
   var fileName: String {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

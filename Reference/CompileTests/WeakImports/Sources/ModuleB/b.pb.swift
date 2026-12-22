@@ -37,30 +37,40 @@ public nonisolated struct Test_MessageB: @unchecked Swift.Sendable {
 
   public var id: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `id` has been explicitly set.
   public var hasID: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `id`. Subsequent reads from it will return its default value.
-  public mutating func clearID() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+  public mutating func clearID() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+  }
 
   public var detail: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `detail` has been explicitly set.
   public var hasDetail: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `detail`. Subsequent reads from it will return its default value.
-  public mutating func clearDetail() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 2)) }
+  public mutating func clearDetail() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 2))
+  }
 
-  public init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

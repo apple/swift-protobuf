@@ -42,26 +42,42 @@ nonisolated struct Proto2Unittest_TestEmbedOptimizedForSize: @unchecked Swift.Se
   /// one optimized for speed works.
   var optionalMessage: Proto2Unittest_TestOptimizedForSize {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: Proto2Unittest_TestOptimizedForSize.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `optionalMessage` has been explicitly set.
   var hasOptionalMessage: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `optionalMessage`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalMessage() { _uniqueStorage().clearValue(atIndex: 0, type: Proto2Unittest_TestOptimizedForSize.self, hasBit: (0, 1)) }
+  mutating func clearOptionalMessage() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Proto2Unittest_TestOptimizedForSize.self, hasBit: (0, 1))
+  }
 
   var repeatedMessage: [Proto2Unittest_TestOptimizedForSize] {
     get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 2), as: [Proto2Unittest_TestOptimizedForSize].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

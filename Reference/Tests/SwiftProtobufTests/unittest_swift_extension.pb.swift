@@ -53,41 +53,36 @@ nonisolated struct SwiftProtoTesting_Extend_Foo: @unchecked Swift.Sendable {
 
       var a: Int32 {
         get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-        set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+        set {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+        }
       }
       /// Returns true if `a` has been explicitly set.
       var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
       /// Clears the value of `a`. Subsequent reads from it will return its default value.
-      mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+      mutating func clearA() {
+        guard _storage.isPresent(hasBit: (0, 1)) else { return }
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+      }
 
-      init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+      init() { self._storage = Self.messageSchema.defaultStorage }
 
       private var _storage: SwiftProtobuf.MessageStorage
-      private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-        if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-        return _storage
-      }
-      mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+      mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
     }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_Extend_C: @unchecked Swift.Sendable {
@@ -98,21 +93,24 @@ nonisolated struct SwiftProtoTesting_Extend_C: @unchecked Swift.Sendable {
   ///      extensions 10 to 20;
   var c: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `c` has been explicitly set.
   var hasC: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `c`. Subsequent reads from it will return its default value.
-  mutating func clearC() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearC() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_Extend_Msg1: @unchecked Swift.Sendable {
@@ -120,14 +118,10 @@ nonisolated struct SwiftProtoTesting_Extend_Msg1: @unchecked Swift.Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_Extend_Msg2: @unchecked Swift.Sendable {
@@ -135,14 +129,10 @@ nonisolated struct SwiftProtoTesting_Extend_Msg2: @unchecked Swift.Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_Extend_MsgNoStorage: @unchecked Swift.Sendable {
@@ -152,21 +142,24 @@ nonisolated struct SwiftProtoTesting_Extend_MsgNoStorage: @unchecked Swift.Senda
 
   var x: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `x` has been explicitly set.
   var hasX: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `x`. Subsequent reads from it will return its default value.
-  mutating func clearX() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearX() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_Extend_MsgUsesStorage: @unchecked Swift.Sendable {
@@ -176,31 +169,46 @@ nonisolated struct SwiftProtoTesting_Extend_MsgUsesStorage: @unchecked Swift.Sen
 
   var x: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `x` has been explicitly set.
   var hasX: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `x`. Subsequent reads from it will return its default value.
-  mutating func clearX() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearX() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+  }
 
   /// Recursive class (i.e. - can build a graph), forces _StorageClass.
   var y: SwiftProtoTesting_Extend_MsgUsesStorage {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: SwiftProtoTesting_Extend_MsgUsesStorage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `y` has been explicitly set.
   var hasY: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `y`. Subsequent reads from it will return its default value.
-  mutating func clearY() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtoTesting_Extend_MsgUsesStorage.self, hasBit: (0, 2)) }
+  mutating func clearY() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Extend_MsgUsesStorage.self, hasBit: (0, 2))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in unittest_swift_extension.proto.
@@ -223,18 +231,25 @@ nonisolated extension SwiftProtoTesting_Extend_Foo.Bar.Baz {
   var hasSwiftProtoTesting_Extend_b: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extend_Extensions_b) }
   /// Clears the value of extension `SwiftProtoTesting_Extend_Extensions_b`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_Extend_b() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extend_Extensions_b) }
+  mutating func clearSwiftProtoTesting_Extend_b() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extend_Extensions_b) }
 
   var SwiftProtoTesting_Extend_c: SwiftProtoTesting_Extend_C {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_Extend_Extensions_C, default: SwiftProtoTesting_Extend_C()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_Extend_Extensions_C, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_Extend_Extensions_C)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: SwiftProtoTesting_Extend_C.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: SwiftProtoTesting_Extend_Extensions_C, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `SwiftProtoTesting_Extend_Extensions_C`
   /// has been explicitly set.
   var hasSwiftProtoTesting_Extend_c: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extend_Extensions_C) }
   /// Clears the value of extension `SwiftProtoTesting_Extend_Extensions_C`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_Extend_c() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extend_Extensions_C) }
+  mutating func clearSwiftProtoTesting_Extend_c() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extend_Extensions_C) }
 }
 
 nonisolated extension SwiftProtoTesting_Extend_Msg1 {
@@ -248,18 +263,25 @@ nonisolated extension SwiftProtoTesting_Extend_Msg1 {
   var hasSwiftProtoTesting_Extend_aB: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extend_Extensions_a_b) }
   /// Clears the value of extension `SwiftProtoTesting_Extend_Extensions_a_b`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_Extend_aB() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extend_Extensions_a_b) }
+  mutating func clearSwiftProtoTesting_Extend_aB() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extend_Extensions_a_b) }
 
   var SwiftProtoTesting_Extend_m2: SwiftProtoTesting_Extend_Msg2 {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_Extend_Extensions_m2, default: SwiftProtoTesting_Extend_Msg2()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_Extend_Extensions_m2, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_Extend_Extensions_m2)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: SwiftProtoTesting_Extend_Msg2.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: SwiftProtoTesting_Extend_Extensions_m2, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `SwiftProtoTesting_Extend_Extensions_m2`
   /// has been explicitly set.
   var hasSwiftProtoTesting_Extend_m2: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extend_Extensions_m2) }
   /// Clears the value of extension `SwiftProtoTesting_Extend_Extensions_m2`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_Extend_m2() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extend_Extensions_m2) }
+  mutating func clearSwiftProtoTesting_Extend_m2() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extend_Extensions_m2) }
 }
 
 nonisolated extension SwiftProtoTesting_Extend_Msg2 {
@@ -273,7 +295,7 @@ nonisolated extension SwiftProtoTesting_Extend_Msg2 {
   var hasSwiftProtoTesting_Extend_aB: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extend_Extensions_aB) }
   /// Clears the value of extension `SwiftProtoTesting_Extend_Extensions_aB`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_Extend_aB() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extend_Extensions_aB) }
+  mutating func clearSwiftProtoTesting_Extend_aB() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extend_Extensions_aB) }
 }
 
 nonisolated extension SwiftProtoTesting_Extend_MsgNoStorage {
@@ -287,7 +309,7 @@ nonisolated extension SwiftProtoTesting_Extend_MsgNoStorage {
   var hasSwiftProtoTesting_Extend_extA: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extend_Extensions_ext_a) }
   /// Clears the value of extension `SwiftProtoTesting_Extend_Extensions_ext_a`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_Extend_extA() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extend_Extensions_ext_a) }
+  mutating func clearSwiftProtoTesting_Extend_extA() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extend_Extensions_ext_a) }
 
   var SwiftProtoTesting_Extend_extB: Int32 {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_Extend_Extensions_ext_b, default: 0) }
@@ -298,7 +320,7 @@ nonisolated extension SwiftProtoTesting_Extend_MsgNoStorage {
   var hasSwiftProtoTesting_Extend_extB: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extend_Extensions_ext_b) }
   /// Clears the value of extension `SwiftProtoTesting_Extend_Extensions_ext_b`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_Extend_extB() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extend_Extensions_ext_b) }
+  mutating func clearSwiftProtoTesting_Extend_extB() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extend_Extensions_ext_b) }
 }
 
 nonisolated extension SwiftProtoTesting_Extend_MsgUsesStorage {
@@ -312,7 +334,7 @@ nonisolated extension SwiftProtoTesting_Extend_MsgUsesStorage {
   var hasSwiftProtoTesting_Extend_extC: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extend_Extensions_ext_c) }
   /// Clears the value of extension `SwiftProtoTesting_Extend_Extensions_ext_c`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_Extend_extC() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extend_Extensions_ext_c) }
+  mutating func clearSwiftProtoTesting_Extend_extC() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extend_Extensions_ext_c) }
 
   var SwiftProtoTesting_Extend_extD: Int32 {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_Extend_Extensions_ext_d, default: 0) }
@@ -323,7 +345,7 @@ nonisolated extension SwiftProtoTesting_Extend_MsgUsesStorage {
   var hasSwiftProtoTesting_Extend_extD: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extend_Extensions_ext_d) }
   /// Clears the value of extension `SwiftProtoTesting_Extend_Extensions_ext_d`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_Extend_extD() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extend_Extensions_ext_d) }
+  mutating func clearSwiftProtoTesting_Extend_extD() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extend_Extensions_ext_d) }
 
 }
 

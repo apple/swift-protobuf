@@ -137,23 +137,50 @@ nonisolated struct SwiftProtoTesting_UnknownEnum_Proto3_MyMessage: @unchecked Sw
 
   var e: SwiftProtoTesting_UnknownEnum_Proto3_MyEnum {
     get { _storage.value(at: 8, default: .foo, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: newValue != .foo, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != .foo, hasBit: (0, 1))
+    }
   }
 
   var repeatedE: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnum] {
     get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 2), as: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnum].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedPackedE: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnum] {
     get { _storage.value(atIndex: 1, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 4), as: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnum].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// not packed
   var repeatedPackedUnexpectedE: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra] {
     get { _storage.value(atIndex: 2, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (0, 8), as: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var o: SwiftProtoTesting_UnknownEnum_Proto3_MyMessage.OneOf_O? {
@@ -168,7 +195,11 @@ nonisolated struct SwiftProtoTesting_UnknownEnum_Proto3_MyMessage: @unchecked Sw
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil:
+        if _storage.populatedOneofMember(at: 4) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 4)
+        }
       case .oneofE1(let value)?: self.oneofE1 = value
       case .oneofE2(let value)?: self.oneofE2 = value
       }
@@ -177,12 +208,18 @@ nonisolated struct SwiftProtoTesting_UnknownEnum_Proto3_MyMessage: @unchecked Sw
 
   var oneofE1: SwiftProtoTesting_UnknownEnum_Proto3_MyEnum {
     get { return _storage.value(at: 12, default: .foo, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, oneofPresence: (4, 5)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, oneofPresence: (4, 5))
+    }
   }
 
   var oneofE2: SwiftProtoTesting_UnknownEnum_Proto3_MyEnum {
     get { return _storage.value(at: 16, default: .foo, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (4, 6)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, oneofPresence: (4, 6))
+    }
   }
 
   nonisolated enum OneOf_O: Swift.Equatable, Swift.Sendable {
@@ -190,14 +227,10 @@ nonisolated struct SwiftProtoTesting_UnknownEnum_Proto3_MyMessage: @unchecked Sw
     case oneofE2(SwiftProtoTesting_UnknownEnum_Proto3_MyEnum)
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_UnknownEnum_Proto3_MyMessagePlusExtra: @unchecked Swift.Sendable {
@@ -207,22 +240,49 @@ nonisolated struct SwiftProtoTesting_UnknownEnum_Proto3_MyMessagePlusExtra: @unc
 
   var e: SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra {
     get { _storage.value(at: 8, default: .eFoo, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: newValue != .eFoo, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != .eFoo, hasBit: (0, 1))
+    }
   }
 
   var repeatedE: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra] {
     get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 2), as: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedPackedE: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra] {
     get { _storage.value(atIndex: 1, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 4), as: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedPackedUnexpectedE: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra] {
     get { _storage.value(atIndex: 2, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (0, 8), as: [SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var o: SwiftProtoTesting_UnknownEnum_Proto3_MyMessagePlusExtra.OneOf_O? {
@@ -237,7 +297,11 @@ nonisolated struct SwiftProtoTesting_UnknownEnum_Proto3_MyMessagePlusExtra: @unc
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil:
+        if _storage.populatedOneofMember(at: 4) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 4)
+        }
       case .oneofE1(let value)?: self.oneofE1 = value
       case .oneofE2(let value)?: self.oneofE2 = value
       }
@@ -246,12 +310,18 @@ nonisolated struct SwiftProtoTesting_UnknownEnum_Proto3_MyMessagePlusExtra: @unc
 
   var oneofE1: SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra {
     get { return _storage.value(at: 12, default: .eFoo, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, oneofPresence: (4, 5)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, oneofPresence: (4, 5))
+    }
   }
 
   var oneofE2: SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra {
     get { return _storage.value(at: 16, default: .eFoo, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (4, 6)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, oneofPresence: (4, 6))
+    }
   }
 
   nonisolated enum OneOf_O: Swift.Equatable, Swift.Sendable {
@@ -259,14 +329,10 @@ nonisolated struct SwiftProtoTesting_UnknownEnum_Proto3_MyMessagePlusExtra: @unc
     case oneofE2(SwiftProtoTesting_UnknownEnum_Proto3_MyEnumPlusExtra)
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

@@ -111,17 +111,21 @@ nonisolated struct Google_Protobuf_FileDescriptorSet: @unchecked Swift.Sendable 
 
   var file: [Google_Protobuf_FileDescriptorProto] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 1), as: [Google_Protobuf_FileDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Describes a complete .proto file.
@@ -133,78 +137,168 @@ nonisolated struct Google_Protobuf_FileDescriptorProto: @unchecked Swift.Sendabl
   /// file name, relative to root of source tree
   var name: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `name` has been explicitly set.
   var hasName: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `name`. Subsequent reads from it will return its default value.
-  mutating func clearName() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearName() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   /// e.g. "foo", "foo.bar", etc.
   var package: String {
     get { _storage.value(atIndex: 1, default: String(), hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `package` has been explicitly set.
   var hasPackage: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `package`. Subsequent reads from it will return its default value.
-  mutating func clearPackage() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 2)) }
+  mutating func clearPackage() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: String.self, hasBit: (0, 2))
+  }
 
   /// Names of files imported by this file.
   var dependency: [String] {
     get { _storage.value(atIndex: 0, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 64), as: [String].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Indexes of the public imported files in the dependency list above.
   var publicDependency: [Int32] {
     get { _storage.value(atIndex: 5, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 5, hasBit: (1, 8), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Indexes of the weak imported files in the dependency list.
   /// For Google-internal migration only. Do not use.
   var weakDependency: [Int32] {
     get { _storage.value(atIndex: 6, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 16))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 6, hasBit: (1, 16), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Names of files imported by this file purely for the purpose of providing
   /// option extensions. These are excluded from the dependency list above.
   var optionDependency: [String] {
     get { _storage.value(atIndex: 7, hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 32))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 7, hasBit: (1, 32), as: [String].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// All top-level definitions in this file.
   var messageType: [Google_Protobuf_DescriptorProto] {
     get { _storage.value(atIndex: 1, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 128), as: [Google_Protobuf_DescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var enumType: [Google_Protobuf_EnumDescriptorProto] {
     get { _storage.value(atIndex: 2, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (1, 1), as: [Google_Protobuf_EnumDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var service: [Google_Protobuf_ServiceDescriptorProto] {
     get { _storage.value(atIndex: 3, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 3, hasBit: (1, 2), as: [Google_Protobuf_ServiceDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var `extension`: [Google_Protobuf_FieldDescriptorProto] {
     get { _storage.value(atIndex: 4, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 4, hasBit: (1, 4), as: [Google_Protobuf_FieldDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var options: Google_Protobuf_FileOptions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 4), as: Google_Protobuf_FileOptions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `options` has been explicitly set.
   var hasOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `options`. Subsequent reads from it will return its default value.
-  mutating func clearOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FileOptions.self, hasBit: (0, 4)) }
+  mutating func clearOptions() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FileOptions.self, hasBit: (0, 4))
+  }
 
   /// This field contains optional information about the original source code.
   /// You may safely remove this entire field without harming runtime
@@ -212,12 +306,24 @@ nonisolated struct Google_Protobuf_FileDescriptorProto: @unchecked Swift.Sendabl
   /// development tools.
   var sourceCodeInfo: Google_Protobuf_SourceCodeInfo {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 8), as: Google_Protobuf_SourceCodeInfo.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `sourceCodeInfo` has been explicitly set.
   var hasSourceCodeInfo: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `sourceCodeInfo`. Subsequent reads from it will return its default value.
-  mutating func clearSourceCodeInfo() { _uniqueStorage().clearValue(atIndex: 1, type: Google_Protobuf_SourceCodeInfo.self, hasBit: (0, 8)) }
+  mutating func clearSourceCodeInfo() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: Google_Protobuf_SourceCodeInfo.self, hasBit: (0, 8))
+  }
 
   /// The syntax of the proto file.
   /// The supported values are "proto2", "proto3", and "editions".
@@ -228,12 +334,19 @@ nonisolated struct Google_Protobuf_FileDescriptorProto: @unchecked Swift.Sendabl
   /// developers should rely on the protoreflect APIs for their client language.
   var syntax: String {
     get { _storage.value(atIndex: 2, default: String(), hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `syntax` has been explicitly set.
   var hasSyntax: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `syntax`. Subsequent reads from it will return its default value.
-  mutating func clearSyntax() { _uniqueStorage().clearValue(atIndex: 2, type: String.self, hasBit: (0, 16)) }
+  mutating func clearSyntax() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: String.self, hasBit: (0, 16))
+  }
 
   /// The edition of the proto file.
   /// WARNING: This field should only be used by protobuf plugins or special
@@ -241,21 +354,24 @@ nonisolated struct Google_Protobuf_FileDescriptorProto: @unchecked Swift.Sendabl
   /// developers should rely on the protoreflect APIs for their client language.
   var edition: Google_Protobuf_Edition {
     get { _storage.value(at: 4, default: .unknown, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `edition` has been explicitly set.
   var hasEdition: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `edition`. Subsequent reads from it will return its default value.
-  mutating func clearEdition() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 32)) }
+  mutating func clearEdition() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 32))
+  }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Describes a message type.
@@ -266,73 +382,163 @@ nonisolated struct Google_Protobuf_DescriptorProto: @unchecked Swift.Sendable {
 
   var name: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `name` has been explicitly set.
   var hasName: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `name`. Subsequent reads from it will return its default value.
-  mutating func clearName() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearName() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   var field: [Google_Protobuf_FieldDescriptorProto] {
     get { _storage.value(atIndex: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 8), as: [Google_Protobuf_FieldDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var `extension`: [Google_Protobuf_FieldDescriptorProto] {
     get { _storage.value(atIndex: 4, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 4, hasBit: (0, 128), as: [Google_Protobuf_FieldDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var nestedType: [Google_Protobuf_DescriptorProto] {
     get { _storage.value(atIndex: 1, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 16), as: [Google_Protobuf_DescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var enumType: [Google_Protobuf_EnumDescriptorProto] {
     get { _storage.value(atIndex: 2, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (0, 32), as: [Google_Protobuf_EnumDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var extensionRange: [Google_Protobuf_DescriptorProto.ExtensionRange] {
     get { _storage.value(atIndex: 3, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 3, hasBit: (0, 64), as: [Google_Protobuf_DescriptorProto.ExtensionRange].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var oneofDecl: [Google_Protobuf_OneofDescriptorProto] {
     get { _storage.value(atIndex: 5, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 5, hasBit: (1, 1), as: [Google_Protobuf_OneofDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var options: Google_Protobuf_MessageOptions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: Google_Protobuf_MessageOptions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `options` has been explicitly set.
   var hasOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `options`. Subsequent reads from it will return its default value.
-  mutating func clearOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_MessageOptions.self, hasBit: (0, 2)) }
+  mutating func clearOptions() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_MessageOptions.self, hasBit: (0, 2))
+  }
 
   var reservedRange: [Google_Protobuf_DescriptorProto.ReservedRange] {
     get { _storage.value(atIndex: 6, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 6, hasBit: (1, 2), as: [Google_Protobuf_DescriptorProto.ReservedRange].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Reserved field names, which may not be used by fields in the same message.
   /// A given name may only be reserved once.
   var reservedName: [String] {
     get { _storage.value(atIndex: 7, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 7, hasBit: (1, 4), as: [String].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Support for `export` and `local` keywords on enums.
   var visibility: Google_Protobuf_SymbolVisibility {
     get { _storage.value(at: 4, default: .visibilityUnset, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `visibility` has been explicitly set.
   var hasVisibility: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `visibility`. Subsequent reads from it will return its default value.
-  mutating func clearVisibility() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 4)) }
+  mutating func clearVisibility() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 4))
+  }
 
   nonisolated struct ExtensionRange: @unchecked Swift.Sendable {
     // SwiftProtobuf.Message conformance is added in an extension below. See the
@@ -342,40 +548,62 @@ nonisolated struct Google_Protobuf_DescriptorProto: @unchecked Swift.Sendable {
     /// Inclusive.
     var start: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `start` has been explicitly set.
     var hasStart: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `start`. Subsequent reads from it will return its default value.
-    mutating func clearStart() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearStart() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
     /// Exclusive.
     var end: Int32 {
       get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `end` has been explicitly set.
     var hasEnd: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `end`. Subsequent reads from it will return its default value.
-    mutating func clearEnd() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 2)) }
+    mutating func clearEnd() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
+    }
 
     var options: Google_Protobuf_ExtensionRangeOptions {
       get { _storage.messageValue(atIndex: 0, hasBit: (0, 4)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4))
+      }
+      _modify {
+        let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 4), as: Google_Protobuf_ExtensionRangeOptions.self)
+        defer { Swift.withExtendedLifetime(_storage) {} }
+        yield &_protobuf_ptr.pointee
+      }
     }
     /// Returns true if `options` has been explicitly set.
     var hasOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
     /// Clears the value of `options`. Subsequent reads from it will return its default value.
-    mutating func clearOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_ExtensionRangeOptions.self, hasBit: (0, 4)) }
+    mutating func clearOptions() {
+      guard _storage.isPresent(hasBit: (0, 4)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: Google_Protobuf_ExtensionRangeOptions.self, hasBit: (0, 4))
+    }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
   /// Range of reserved tag numbers. Reserved tag numbers may not be used by
@@ -389,41 +617,47 @@ nonisolated struct Google_Protobuf_DescriptorProto: @unchecked Swift.Sendable {
     /// Inclusive.
     var start: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `start` has been explicitly set.
     var hasStart: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `start`. Subsequent reads from it will return its default value.
-    mutating func clearStart() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearStart() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
     /// Exclusive.
     var end: Int32 {
       get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `end` has been explicitly set.
     var hasEnd: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `end`. Subsequent reads from it will return its default value.
-    mutating func clearEnd() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 2)) }
+    mutating func clearEnd() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
+    }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Google_Protobuf_ExtensionRangeOptions: @unchecked Swift.Sendable {
@@ -434,7 +668,15 @@ nonisolated struct Google_Protobuf_ExtensionRangeOptions: @unchecked Swift.Senda
   /// The parser stores options it doesn't recognize here. See above.
   var uninterpretedOption: [Google_Protobuf_UninterpretedOption] {
     get { _storage.value(atIndex: 1, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 8), as: [Google_Protobuf_UninterpretedOption].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// For external users: DO NOT USE. We are in the process of open sourcing
@@ -442,30 +684,57 @@ nonisolated struct Google_Protobuf_ExtensionRangeOptions: @unchecked Swift.Senda
   /// used externally.
   var declaration: [Google_Protobuf_ExtensionRangeOptions.Declaration] {
     get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 4), as: [Google_Protobuf_ExtensionRangeOptions.Declaration].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Any features defined in the specific edition.
   var features: Google_Protobuf_FeatureSet {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: Google_Protobuf_FeatureSet.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `features` has been explicitly set.
   var hasFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `features`. Subsequent reads from it will return its default value.
-  mutating func clearFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 2)) }
+  mutating func clearFeatures() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 2))
+  }
 
   /// The verification state of the range.
   /// TODO: flip the default to DECLARATION once all empty ranges
   /// are marked as UNVERIFIED.
   var verification: Google_Protobuf_ExtensionRangeOptions.VerificationState {
     get { _storage.value(at: 4, default: .unverified, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `verification` has been explicitly set.
   var hasVerification: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `verification`. Subsequent reads from it will return its default value.
-  mutating func clearVerification() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+  mutating func clearVerification() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+  }
 
   /// The verification state of the extension range.
   nonisolated enum VerificationState: Swift.Int, Enum, Swift.CaseIterable {
@@ -488,77 +757,104 @@ nonisolated struct Google_Protobuf_ExtensionRangeOptions: @unchecked Swift.Senda
     /// The extension number declared within the extension range.
     var number: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `number` has been explicitly set.
     var hasNumber: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `number`. Subsequent reads from it will return its default value.
-    mutating func clearNumber() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearNumber() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
     /// The fully-qualified name of the extension field. There must be a leading
     /// dot in front of the full name.
     var fullName: String {
       get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `fullName` has been explicitly set.
     var hasFullName: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `fullName`. Subsequent reads from it will return its default value.
-    mutating func clearFullName() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 2)) }
+    mutating func clearFullName() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 2))
+    }
 
     /// The fully-qualified type name of the extension field. Unlike
     /// Metadata.type, Declaration.type must have a leading dot for messages
     /// and enums.
     var type: String {
       get { _storage.value(atIndex: 1, default: String(), hasBit: (0, 4)) }
-      set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 4))
+      }
     }
     /// Returns true if `type` has been explicitly set.
     var hasType: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
     /// Clears the value of `type`. Subsequent reads from it will return its default value.
-    mutating func clearType() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 4)) }
+    mutating func clearType() {
+      guard _storage.isPresent(hasBit: (0, 4)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 1, type: String.self, hasBit: (0, 4))
+    }
 
     /// If true, indicates that the number is reserved in the extension range,
     /// and any extension field with the number will fail to compile. Set this
     /// when a declared extension field is deleted.
     var reserved: Bool {
       get { _storage.value(at: 1, default: false, hasBit: (0, 8)) }
-      set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 8))
+      }
     }
     /// Returns true if `reserved` has been explicitly set.
     var hasReserved: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
     /// Clears the value of `reserved`. Subsequent reads from it will return its default value.
-    mutating func clearReserved() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 8)) }
+    mutating func clearReserved() {
+      guard _storage.isPresent(hasBit: (0, 8)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 8))
+    }
 
     /// If true, indicates that the extension must be defined as repeated.
     /// Otherwise the extension must be defined as optional.
     var repeated: Bool {
       get { _storage.value(at: 2, default: false, hasBit: (0, 16)) }
-      set { _uniqueStorage().updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 16))
+      }
     }
     /// Returns true if `repeated` has been explicitly set.
     var hasRepeated: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
     /// Clears the value of `repeated`. Subsequent reads from it will return its default value.
-    mutating func clearRepeated() { _uniqueStorage().clearValue(at: 2, type: Bool.self, hasBit: (0, 16)) }
+    mutating func clearRepeated() {
+      guard _storage.isPresent(hasBit: (0, 16)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 2, type: Bool.self, hasBit: (0, 16))
+    }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Describes a field within a message.
@@ -569,41 +865,69 @@ nonisolated struct Google_Protobuf_FieldDescriptorProto: @unchecked Swift.Sendab
 
   var name: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `name` has been explicitly set.
   var hasName: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `name`. Subsequent reads from it will return its default value.
-  mutating func clearName() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearName() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   var number: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `number` has been explicitly set.
   var hasNumber: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `number`. Subsequent reads from it will return its default value.
-  mutating func clearNumber() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 4)) }
+  mutating func clearNumber() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 4))
+  }
 
   var label: Google_Protobuf_FieldDescriptorProto.Label {
     get { _storage.value(at: 8, default: .optional, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `label` has been explicitly set.
   var hasLabel: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `label`. Subsequent reads from it will return its default value.
-  mutating func clearLabel() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 8)) }
+  mutating func clearLabel() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 8, hasBit: (0, 8))
+  }
 
   /// If type_name is set, this need not be set.  If both this and type_name
   /// are set, this must be one of TYPE_ENUM, TYPE_MESSAGE or TYPE_GROUP.
   var type: Google_Protobuf_FieldDescriptorProto.TypeEnum {
     get { _storage.value(at: 12, default: .double, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `type` has been explicitly set.
   var hasType: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `type`. Subsequent reads from it will return its default value.
-  mutating func clearType() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 16)) }
+  mutating func clearType() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 12, hasBit: (0, 16))
+  }
 
   /// For message and enum types, this is the name of the type.  If the name
   /// starts with a '.', it is fully-qualified.  Otherwise, C++-like scoping
@@ -612,23 +936,37 @@ nonisolated struct Google_Protobuf_FieldDescriptorProto: @unchecked Swift.Sendab
   /// namespace).
   var typeName: String {
     get { _storage.value(atIndex: 2, default: String(), hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `typeName` has been explicitly set.
   var hasTypeName: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `typeName`. Subsequent reads from it will return its default value.
-  mutating func clearTypeName() { _uniqueStorage().clearValue(atIndex: 2, type: String.self, hasBit: (0, 32)) }
+  mutating func clearTypeName() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: String.self, hasBit: (0, 32))
+  }
 
   /// For extensions, this is the name of the type being extended.  It is
   /// resolved in the same manner as type_name.
   var extendee: String {
     get { _storage.value(atIndex: 1, default: String(), hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `extendee` has been explicitly set.
   var hasExtendee: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `extendee`. Subsequent reads from it will return its default value.
-  mutating func clearExtendee() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 2)) }
+  mutating func clearExtendee() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: String.self, hasBit: (0, 2))
+  }
 
   /// For numeric types, contains the original text representation of the value.
   /// For booleans, "true" or "false".
@@ -636,23 +974,37 @@ nonisolated struct Google_Protobuf_FieldDescriptorProto: @unchecked Swift.Sendab
   /// For bytes, contains the C escaped value.  All bytes >= 128 are escaped.
   var defaultValue: String {
     get { _storage.value(atIndex: 3, default: String(), hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `defaultValue` has been explicitly set.
   var hasDefaultValue: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `defaultValue`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultValue() { _uniqueStorage().clearValue(atIndex: 3, type: String.self, hasBit: (0, 64)) }
+  mutating func clearDefaultValue() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 3, type: String.self, hasBit: (0, 64))
+  }
 
   /// If set, gives the index of a oneof in the containing type's oneof_decl
   /// list.  This field is a member of that oneof.
   var oneofIndex: Int32 {
     get { _storage.value(at: 16, default: 0, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (1, 1))
+    }
   }
   /// Returns true if `oneofIndex` has been explicitly set.
   var hasOneofIndex: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `oneofIndex`. Subsequent reads from it will return its default value.
-  mutating func clearOneofIndex() { _uniqueStorage().clearValue(at: 16, type: Int32.self, hasBit: (1, 1)) }
+  mutating func clearOneofIndex() {
+    guard _storage.isPresent(hasBit: (1, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 16, type: Int32.self, hasBit: (1, 1))
+  }
 
   /// JSON name of this field. The value is set by protocol compiler. If the
   /// user has set a "json_name" option on this field, that option's value
@@ -660,21 +1012,40 @@ nonisolated struct Google_Protobuf_FieldDescriptorProto: @unchecked Swift.Sendab
   /// it to camelCase.
   var jsonName: String {
     get { _storage.value(atIndex: 4, default: String(), hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (1, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (1, 2))
+    }
   }
   /// Returns true if `jsonName` has been explicitly set.
   var hasJsonName: Swift.Bool { _storage.isPresent(hasBit: (1, 2)) }
   /// Clears the value of `jsonName`. Subsequent reads from it will return its default value.
-  mutating func clearJsonName() { _uniqueStorage().clearValue(atIndex: 4, type: String.self, hasBit: (1, 2)) }
+  mutating func clearJsonName() {
+    guard _storage.isPresent(hasBit: (1, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 4, type: String.self, hasBit: (1, 2))
+  }
 
   var options: Google_Protobuf_FieldOptions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 128), as: Google_Protobuf_FieldOptions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `options` has been explicitly set.
   var hasOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `options`. Subsequent reads from it will return its default value.
-  mutating func clearOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FieldOptions.self, hasBit: (0, 128)) }
+  mutating func clearOptions() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FieldOptions.self, hasBit: (0, 128))
+  }
 
   /// If true, this is a proto3 "optional". When a proto3 field is optional, it
   /// tracks presence regardless of field type.
@@ -699,12 +1070,19 @@ nonisolated struct Google_Protobuf_FieldDescriptorProto: @unchecked Swift.Sendab
   /// optional with `LABEL_OPTIONAL`.
   var proto3Optional: Bool {
     get { _storage.value(at: 2, default: false, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (1, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (1, 4))
+    }
   }
   /// Returns true if `proto3Optional` has been explicitly set.
   var hasProto3Optional: Swift.Bool { _storage.isPresent(hasBit: (1, 4)) }
   /// Clears the value of `proto3Optional`. Subsequent reads from it will return its default value.
-  mutating func clearProto3Optional() { _uniqueStorage().clearValue(at: 2, type: Bool.self, hasBit: (1, 4)) }
+  mutating func clearProto3Optional() {
+    guard _storage.isPresent(hasBit: (1, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2, type: Bool.self, hasBit: (1, 4))
+  }
 
   nonisolated enum TypeEnum: Swift.Int, Enum, Swift.CaseIterable {
 
@@ -772,14 +1150,10 @@ nonisolated struct Google_Protobuf_FieldDescriptorProto: @unchecked Swift.Sendab
 
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Describes a oneof.
@@ -790,30 +1164,45 @@ nonisolated struct Google_Protobuf_OneofDescriptorProto: @unchecked Swift.Sendab
 
   var name: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `name` has been explicitly set.
   var hasName: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `name`. Subsequent reads from it will return its default value.
-  mutating func clearName() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearName() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   var options: Google_Protobuf_OneofOptions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: Google_Protobuf_OneofOptions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `options` has been explicitly set.
   var hasOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `options`. Subsequent reads from it will return its default value.
-  mutating func clearOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_OneofOptions.self, hasBit: (0, 2)) }
+  mutating func clearOptions() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_OneofOptions.self, hasBit: (0, 2))
+  }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Describes an enum type.
@@ -824,51 +1213,101 @@ nonisolated struct Google_Protobuf_EnumDescriptorProto: @unchecked Swift.Sendabl
 
   var name: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `name` has been explicitly set.
   var hasName: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `name`. Subsequent reads from it will return its default value.
-  mutating func clearName() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearName() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   var value: [Google_Protobuf_EnumValueDescriptorProto] {
     get { _storage.value(atIndex: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 8), as: [Google_Protobuf_EnumValueDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var options: Google_Protobuf_EnumOptions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: Google_Protobuf_EnumOptions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `options` has been explicitly set.
   var hasOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `options`. Subsequent reads from it will return its default value.
-  mutating func clearOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_EnumOptions.self, hasBit: (0, 2)) }
+  mutating func clearOptions() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_EnumOptions.self, hasBit: (0, 2))
+  }
 
   /// Range of reserved numeric values. Reserved numeric values may not be used
   /// by enum values in the same enum declaration. Reserved ranges may not
   /// overlap.
   var reservedRange: [Google_Protobuf_EnumDescriptorProto.EnumReservedRange] {
     get { _storage.value(atIndex: 1, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 16), as: [Google_Protobuf_EnumDescriptorProto.EnumReservedRange].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Reserved enum value names, which may not be reused. A given name may only
   /// be reserved once.
   var reservedName: [String] {
     get { _storage.value(atIndex: 2, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (0, 32), as: [String].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Support for `export` and `local` keywords on enums.
   var visibility: Google_Protobuf_SymbolVisibility {
     get { _storage.value(at: 4, default: .visibilityUnset, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `visibility` has been explicitly set.
   var hasVisibility: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `visibility`. Subsequent reads from it will return its default value.
-  mutating func clearVisibility() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 4)) }
+  mutating func clearVisibility() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 4))
+  }
 
   /// Range of reserved numeric values. Reserved values may not be used by
   /// entries in the same enum. Reserved ranges may not overlap.
@@ -884,41 +1323,47 @@ nonisolated struct Google_Protobuf_EnumDescriptorProto: @unchecked Swift.Sendabl
     /// Inclusive.
     var start: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `start` has been explicitly set.
     var hasStart: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `start`. Subsequent reads from it will return its default value.
-    mutating func clearStart() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearStart() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
     /// Inclusive.
     var end: Int32 {
       get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `end` has been explicitly set.
     var hasEnd: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `end`. Subsequent reads from it will return its default value.
-    mutating func clearEnd() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 2)) }
+    mutating func clearEnd() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
+    }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Describes a value within an enum.
@@ -929,39 +1374,61 @@ nonisolated struct Google_Protobuf_EnumValueDescriptorProto: @unchecked Swift.Se
 
   var name: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `name` has been explicitly set.
   var hasName: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `name`. Subsequent reads from it will return its default value.
-  mutating func clearName() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearName() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   var number: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `number` has been explicitly set.
   var hasNumber: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `number`. Subsequent reads from it will return its default value.
-  mutating func clearNumber() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 2)) }
+  mutating func clearNumber() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 2))
+  }
 
   var options: Google_Protobuf_EnumValueOptions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 4), as: Google_Protobuf_EnumValueOptions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `options` has been explicitly set.
   var hasOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `options`. Subsequent reads from it will return its default value.
-  mutating func clearOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_EnumValueOptions.self, hasBit: (0, 4)) }
+  mutating func clearOptions() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_EnumValueOptions.self, hasBit: (0, 4))
+  }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Describes a service.
@@ -972,35 +1439,58 @@ nonisolated struct Google_Protobuf_ServiceDescriptorProto: @unchecked Swift.Send
 
   var name: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `name` has been explicitly set.
   var hasName: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `name`. Subsequent reads from it will return its default value.
-  mutating func clearName() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearName() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   var method: [Google_Protobuf_MethodDescriptorProto] {
     get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 4), as: [Google_Protobuf_MethodDescriptorProto].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var options: Google_Protobuf_ServiceOptions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: Google_Protobuf_ServiceOptions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `options` has been explicitly set.
   var hasOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `options`. Subsequent reads from it will return its default value.
-  mutating func clearOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_ServiceOptions.self, hasBit: (0, 2)) }
+  mutating func clearOptions() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_ServiceOptions.self, hasBit: (0, 2))
+  }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Describes a method of a service.
@@ -1011,70 +1501,113 @@ nonisolated struct Google_Protobuf_MethodDescriptorProto: @unchecked Swift.Senda
 
   var name: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `name` has been explicitly set.
   var hasName: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `name`. Subsequent reads from it will return its default value.
-  mutating func clearName() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearName() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   /// Input and output type names.  These are resolved in the same way as
   /// FieldDescriptorProto.type_name, but must refer to a message type.
   var inputType: String {
     get { _storage.value(atIndex: 1, default: String(), hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `inputType` has been explicitly set.
   var hasInputType: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `inputType`. Subsequent reads from it will return its default value.
-  mutating func clearInputType() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 2)) }
+  mutating func clearInputType() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: String.self, hasBit: (0, 2))
+  }
 
   var outputType: String {
     get { _storage.value(atIndex: 2, default: String(), hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `outputType` has been explicitly set.
   var hasOutputType: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `outputType`. Subsequent reads from it will return its default value.
-  mutating func clearOutputType() { _uniqueStorage().clearValue(atIndex: 2, type: String.self, hasBit: (0, 4)) }
+  mutating func clearOutputType() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: String.self, hasBit: (0, 4))
+  }
 
   var options: Google_Protobuf_MethodOptions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 8), as: Google_Protobuf_MethodOptions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `options` has been explicitly set.
   var hasOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `options`. Subsequent reads from it will return its default value.
-  mutating func clearOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_MethodOptions.self, hasBit: (0, 8)) }
+  mutating func clearOptions() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_MethodOptions.self, hasBit: (0, 8))
+  }
 
   /// Identifies if client streams multiple client messages
   var clientStreaming: Bool {
     get { _storage.value(at: 1, default: false, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `clientStreaming` has been explicitly set.
   var hasClientStreaming: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `clientStreaming`. Subsequent reads from it will return its default value.
-  mutating func clearClientStreaming() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 16)) }
+  mutating func clearClientStreaming() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 16))
+  }
 
   /// Identifies if server streams multiple server messages
   var serverStreaming: Bool {
     get { _storage.value(at: 2, default: false, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `serverStreaming` has been explicitly set.
   var hasServerStreaming: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `serverStreaming`. Subsequent reads from it will return its default value.
-  mutating func clearServerStreaming() { _uniqueStorage().clearValue(at: 2, type: Bool.self, hasBit: (0, 32)) }
+  mutating func clearServerStreaming() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2, type: Bool.self, hasBit: (0, 32))
+  }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
@@ -1088,12 +1621,19 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   /// domain names.
   var javaPackage: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `javaPackage` has been explicitly set.
   var hasJavaPackage: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `javaPackage`. Subsequent reads from it will return its default value.
-  mutating func clearJavaPackage() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearJavaPackage() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   /// Controls the name of the wrapper Java class generated for the .proto file.
   /// That class will always contain the .proto file's getDescriptor() method as
@@ -1102,12 +1642,19 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   /// .proto file will be nested inside the single wrapper outer class.
   var javaOuterClassname: String {
     get { _storage.value(atIndex: 1, default: String(), hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `javaOuterClassname` has been explicitly set.
   var hasJavaOuterClassname: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `javaOuterClassname`. Subsequent reads from it will return its default value.
-  mutating func clearJavaOuterClassname() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 2)) }
+  mutating func clearJavaOuterClassname() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: String.self, hasBit: (0, 2))
+  }
 
   /// If enabled, then the Java code generator will generate a separate .java
   /// file for each top-level message, enum, and service defined in the .proto
@@ -1117,24 +1664,38 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   /// top-level extensions defined in the file.
   var javaMultipleFiles: Bool {
     get { _storage.value(at: 3, default: false, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `javaMultipleFiles` has been explicitly set.
   var hasJavaMultipleFiles: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `javaMultipleFiles`. Subsequent reads from it will return its default value.
-  mutating func clearJavaMultipleFiles() { _uniqueStorage().clearValue(at: 3, type: Bool.self, hasBit: (0, 8)) }
+  mutating func clearJavaMultipleFiles() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 3, type: Bool.self, hasBit: (0, 8))
+  }
 
   /// This option does nothing.
   ///
   /// NOTE: This field was marked as deprecated in the .proto file.
   var javaGenerateEqualsAndHash: Bool {
     get { _storage.value(at: 7, default: false, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 7, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 7, to: newValue, willBeSet: true, hasBit: (1, 1))
+    }
   }
   /// Returns true if `javaGenerateEqualsAndHash` has been explicitly set.
   var hasJavaGenerateEqualsAndHash: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `javaGenerateEqualsAndHash`. Subsequent reads from it will return its default value.
-  mutating func clearJavaGenerateEqualsAndHash() { _uniqueStorage().clearValue(at: 7, type: Bool.self, hasBit: (1, 1)) }
+  mutating func clearJavaGenerateEqualsAndHash() {
+    guard _storage.isPresent(hasBit: (1, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 7, type: Bool.self, hasBit: (1, 1))
+  }
 
   /// A proto2 file can set this to true to opt in to UTF-8 checking for Java,
   /// which will throw an exception if invalid UTF-8 is parsed from the wire or
@@ -1148,21 +1709,35 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   /// checks.
   var javaStringCheckUtf8: Bool {
     get { _storage.value(at: 9, default: false, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(at: 9, to: newValue, willBeSet: true, hasBit: (1, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 9, to: newValue, willBeSet: true, hasBit: (1, 4))
+    }
   }
   /// Returns true if `javaStringCheckUtf8` has been explicitly set.
   var hasJavaStringCheckUtf8: Swift.Bool { _storage.isPresent(hasBit: (1, 4)) }
   /// Clears the value of `javaStringCheckUtf8`. Subsequent reads from it will return its default value.
-  mutating func clearJavaStringCheckUtf8() { _uniqueStorage().clearValue(at: 9, type: Bool.self, hasBit: (1, 4)) }
+  mutating func clearJavaStringCheckUtf8() {
+    guard _storage.isPresent(hasBit: (1, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 9, type: Bool.self, hasBit: (1, 4))
+  }
 
   var optimizeFor: Google_Protobuf_FileOptions.OptimizeMode {
     get { _storage.value(at: 12, default: .speed, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `optimizeFor` has been explicitly set.
   var hasOptimizeFor: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `optimizeFor`. Subsequent reads from it will return its default value.
-  mutating func clearOptimizeFor() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 4)) }
+  mutating func clearOptimizeFor() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 12, hasBit: (0, 4))
+  }
 
   /// Sets the Go package where structs generated from this .proto will be
   /// placed. If omitted, the Go package will be derived from the following:
@@ -1171,12 +1746,19 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   ///   - Otherwise, the basename of the .proto file, without extension.
   var goPackage: String {
     get { _storage.value(atIndex: 2, default: String(), hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `goPackage` has been explicitly set.
   var hasGoPackage: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `goPackage`. Subsequent reads from it will return its default value.
-  mutating func clearGoPackage() { _uniqueStorage().clearValue(atIndex: 2, type: String.self, hasBit: (0, 16)) }
+  mutating func clearGoPackage() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: String.self, hasBit: (0, 16))
+  }
 
   /// Should generic services be generated in each language?  "Generic" services
   /// are not specific to any particular RPC system.  They are generated by the
@@ -1190,30 +1772,51 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   /// explicitly set them to true.
   var ccGenericServices: Bool {
     get { _storage.value(at: 4, default: false, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `ccGenericServices` has been explicitly set.
   var hasCcGenericServices: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `ccGenericServices`. Subsequent reads from it will return its default value.
-  mutating func clearCcGenericServices() { _uniqueStorage().clearValue(at: 4, type: Bool.self, hasBit: (0, 32)) }
+  mutating func clearCcGenericServices() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Bool.self, hasBit: (0, 32))
+  }
 
   var javaGenericServices: Bool {
     get { _storage.value(at: 5, default: false, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 5, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `javaGenericServices` has been explicitly set.
   var hasJavaGenericServices: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `javaGenericServices`. Subsequent reads from it will return its default value.
-  mutating func clearJavaGenericServices() { _uniqueStorage().clearValue(at: 5, type: Bool.self, hasBit: (0, 64)) }
+  mutating func clearJavaGenericServices() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 5, type: Bool.self, hasBit: (0, 64))
+  }
 
   var pyGenericServices: Bool {
     get { _storage.value(at: 6, default: false, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 6, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 6, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
   }
   /// Returns true if `pyGenericServices` has been explicitly set.
   var hasPyGenericServices: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `pyGenericServices`. Subsequent reads from it will return its default value.
-  mutating func clearPyGenericServices() { _uniqueStorage().clearValue(at: 6, type: Bool.self, hasBit: (0, 128)) }
+  mutating func clearPyGenericServices() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 6, type: Bool.self, hasBit: (0, 128))
+  }
 
   /// Is this file deprecated?
   /// Depending on the target platform, this can emit Deprecated annotations
@@ -1221,44 +1824,72 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   /// least, this is a formalization for deprecating files.
   var deprecated: Bool {
     get { _storage.value(at: 8, default: false, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (1, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (1, 2))
+    }
   }
   /// Returns true if `deprecated` has been explicitly set.
   var hasDeprecated: Swift.Bool { _storage.isPresent(hasBit: (1, 2)) }
   /// Clears the value of `deprecated`. Subsequent reads from it will return its default value.
-  mutating func clearDeprecated() { _uniqueStorage().clearValue(at: 8, type: Bool.self, hasBit: (1, 2)) }
+  mutating func clearDeprecated() {
+    guard _storage.isPresent(hasBit: (1, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Bool.self, hasBit: (1, 2))
+  }
 
   /// Enables the use of arenas for the proto messages in this file. This applies
   /// only to generated classes for C++.
   var ccEnableArenas: Bool {
     get { _storage.value(at: 10, default: true, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(at: 10, to: newValue, willBeSet: true, hasBit: (1, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 10, to: newValue, willBeSet: true, hasBit: (1, 8))
+    }
   }
   /// Returns true if `ccEnableArenas` has been explicitly set.
   var hasCcEnableArenas: Swift.Bool { _storage.isPresent(hasBit: (1, 8)) }
   /// Clears the value of `ccEnableArenas`. Subsequent reads from it will return its default value.
-  mutating func clearCcEnableArenas() { _uniqueStorage().clearValue(at: 10, type: Bool.self, hasBit: (1, 8)) }
+  mutating func clearCcEnableArenas() {
+    guard _storage.isPresent(hasBit: (1, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 10, type: Bool.self, hasBit: (1, 8))
+  }
 
   /// Sets the objective c class prefix which is prepended to all objective c
   /// generated classes from this .proto. There is no default.
   var objcClassPrefix: String {
     get { _storage.value(atIndex: 3, default: String(), hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (1, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (1, 16))
+    }
   }
   /// Returns true if `objcClassPrefix` has been explicitly set.
   var hasObjcClassPrefix: Swift.Bool { _storage.isPresent(hasBit: (1, 16)) }
   /// Clears the value of `objcClassPrefix`. Subsequent reads from it will return its default value.
-  mutating func clearObjcClassPrefix() { _uniqueStorage().clearValue(atIndex: 3, type: String.self, hasBit: (1, 16)) }
+  mutating func clearObjcClassPrefix() {
+    guard _storage.isPresent(hasBit: (1, 16)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 3, type: String.self, hasBit: (1, 16))
+  }
 
   /// Namespace for generated classes; defaults to the package.
   var csharpNamespace: String {
     get { _storage.value(atIndex: 4, default: String(), hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (1, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (1, 32))
+    }
   }
   /// Returns true if `csharpNamespace` has been explicitly set.
   var hasCsharpNamespace: Swift.Bool { _storage.isPresent(hasBit: (1, 32)) }
   /// Clears the value of `csharpNamespace`. Subsequent reads from it will return its default value.
-  mutating func clearCsharpNamespace() { _uniqueStorage().clearValue(atIndex: 4, type: String.self, hasBit: (1, 32)) }
+  mutating func clearCsharpNamespace() {
+    guard _storage.isPresent(hasBit: (1, 32)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 4, type: String.self, hasBit: (1, 32))
+  }
 
   /// By default Swift generators will take the proto package and CamelCase it
   /// replacing '.' with underscore and use that to prefix the types/symbols
@@ -1266,59 +1897,94 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   /// to prefix the types/symbols defined.
   var swiftPrefix: String {
     get { _storage.value(atIndex: 5, default: String(), hasBit: (1, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, willBeSet: true, hasBit: (1, 64)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: true, hasBit: (1, 64))
+    }
   }
   /// Returns true if `swiftPrefix` has been explicitly set.
   var hasSwiftPrefix: Swift.Bool { _storage.isPresent(hasBit: (1, 64)) }
   /// Clears the value of `swiftPrefix`. Subsequent reads from it will return its default value.
-  mutating func clearSwiftPrefix() { _uniqueStorage().clearValue(atIndex: 5, type: String.self, hasBit: (1, 64)) }
+  mutating func clearSwiftPrefix() {
+    guard _storage.isPresent(hasBit: (1, 64)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 5, type: String.self, hasBit: (1, 64))
+  }
 
   /// Sets the php class prefix which is prepended to all php generated classes
   /// from this .proto. Default is empty.
   var phpClassPrefix: String {
     get { _storage.value(atIndex: 6, default: String(), hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, willBeSet: true, hasBit: (1, 128)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: true, hasBit: (1, 128))
+    }
   }
   /// Returns true if `phpClassPrefix` has been explicitly set.
   var hasPhpClassPrefix: Swift.Bool { _storage.isPresent(hasBit: (1, 128)) }
   /// Clears the value of `phpClassPrefix`. Subsequent reads from it will return its default value.
-  mutating func clearPhpClassPrefix() { _uniqueStorage().clearValue(atIndex: 6, type: String.self, hasBit: (1, 128)) }
+  mutating func clearPhpClassPrefix() {
+    guard _storage.isPresent(hasBit: (1, 128)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 6, type: String.self, hasBit: (1, 128))
+  }
 
   /// Use this option to change the namespace of php generated classes. Default
   /// is empty. When this option is empty, the package name will be used for
   /// determining the namespace.
   var phpNamespace: String {
     get { _storage.value(atIndex: 7, default: String(), hasBit: (2, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, willBeSet: true, hasBit: (2, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: true, hasBit: (2, 1))
+    }
   }
   /// Returns true if `phpNamespace` has been explicitly set.
   var hasPhpNamespace: Swift.Bool { _storage.isPresent(hasBit: (2, 1)) }
   /// Clears the value of `phpNamespace`. Subsequent reads from it will return its default value.
-  mutating func clearPhpNamespace() { _uniqueStorage().clearValue(atIndex: 7, type: String.self, hasBit: (2, 1)) }
+  mutating func clearPhpNamespace() {
+    guard _storage.isPresent(hasBit: (2, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 7, type: String.self, hasBit: (2, 1))
+  }
 
   /// Use this option to change the namespace of php generated metadata classes.
   /// Default is empty. When this option is empty, the proto file name will be
   /// used for determining the namespace.
   var phpMetadataNamespace: String {
     get { _storage.value(atIndex: 8, default: String(), hasBit: (2, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 8, to: newValue, willBeSet: true, hasBit: (2, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 8, to: newValue, willBeSet: true, hasBit: (2, 2))
+    }
   }
   /// Returns true if `phpMetadataNamespace` has been explicitly set.
   var hasPhpMetadataNamespace: Swift.Bool { _storage.isPresent(hasBit: (2, 2)) }
   /// Clears the value of `phpMetadataNamespace`. Subsequent reads from it will return its default value.
-  mutating func clearPhpMetadataNamespace() { _uniqueStorage().clearValue(atIndex: 8, type: String.self, hasBit: (2, 2)) }
+  mutating func clearPhpMetadataNamespace() {
+    guard _storage.isPresent(hasBit: (2, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 8, type: String.self, hasBit: (2, 2))
+  }
 
   /// Use this option to change the package of ruby generated classes. Default
   /// is empty. When this option is not set, the package name will be used for
   /// determining the ruby package.
   var rubyPackage: String {
     get { _storage.value(atIndex: 9, default: String(), hasBit: (2, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 9, to: newValue, willBeSet: true, hasBit: (2, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: true, hasBit: (2, 4))
+    }
   }
   /// Returns true if `rubyPackage` has been explicitly set.
   var hasRubyPackage: Swift.Bool { _storage.isPresent(hasBit: (2, 4)) }
   /// Clears the value of `rubyPackage`. Subsequent reads from it will return its default value.
-  mutating func clearRubyPackage() { _uniqueStorage().clearValue(atIndex: 9, type: String.self, hasBit: (2, 4)) }
+  mutating func clearRubyPackage() {
+    guard _storage.isPresent(hasBit: (2, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 9, type: String.self, hasBit: (2, 4))
+  }
 
   /// Any features defined in the specific edition.
   /// WARNING: This field should only be used by protobuf plugins or special
@@ -1326,18 +1992,38 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   /// developers should rely on the protoreflect APIs for their client language.
   var features: Google_Protobuf_FeatureSet {
     get { _storage.messageValue(atIndex: 0, hasBit: (2, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (2, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (2, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (2, 8), as: Google_Protobuf_FeatureSet.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `features` has been explicitly set.
   var hasFeatures: Swift.Bool { _storage.isPresent(hasBit: (2, 8)) }
   /// Clears the value of `features`. Subsequent reads from it will return its default value.
-  mutating func clearFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (2, 8)) }
+  mutating func clearFeatures() {
+    guard _storage.isPresent(hasBit: (2, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (2, 8))
+  }
 
   /// The parser stores options it doesn't recognize here.
   /// See the documentation for the "Options" section above.
   var uninterpretedOption: [Google_Protobuf_UninterpretedOption] {
     get { _storage.value(atIndex: 0, hasBit: (2, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 16))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (2, 16), as: [Google_Protobuf_UninterpretedOption].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Generated classes can be optimized for speed or code size.
@@ -1358,14 +2044,10 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
 
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Google_Protobuf_MessageOptions: @unchecked Swift.Sendable {
@@ -1393,24 +2075,38 @@ nonisolated struct Google_Protobuf_MessageOptions: @unchecked Swift.Sendable {
   /// the protocol compiler.
   var messageSetWireFormat: Bool {
     get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `messageSetWireFormat` has been explicitly set.
   var hasMessageSetWireFormat: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `messageSetWireFormat`. Subsequent reads from it will return its default value.
-  mutating func clearMessageSetWireFormat() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 1)) }
+  mutating func clearMessageSetWireFormat() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
+  }
 
   /// Disables the generation of the standard "descriptor()" accessor, which can
   /// conflict with a field of the same name.  This is meant to make migration
   /// from proto1 easier; new code should avoid fields named "descriptor".
   var noStandardDescriptorAccessor: Bool {
     get { _storage.value(at: 2, default: false, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `noStandardDescriptorAccessor` has been explicitly set.
   var hasNoStandardDescriptorAccessor: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `noStandardDescriptorAccessor`. Subsequent reads from it will return its default value.
-  mutating func clearNoStandardDescriptorAccessor() { _uniqueStorage().clearValue(at: 2, type: Bool.self, hasBit: (0, 2)) }
+  mutating func clearNoStandardDescriptorAccessor() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2, type: Bool.self, hasBit: (0, 2))
+  }
 
   /// Is this message deprecated?
   /// Depending on the target platform, this can emit Deprecated annotations
@@ -1418,12 +2114,19 @@ nonisolated struct Google_Protobuf_MessageOptions: @unchecked Swift.Sendable {
   /// this is a formalization for deprecating messages.
   var deprecated: Bool {
     get { _storage.value(at: 3, default: false, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `deprecated` has been explicitly set.
   var hasDeprecated: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `deprecated`. Subsequent reads from it will return its default value.
-  mutating func clearDeprecated() { _uniqueStorage().clearValue(at: 3, type: Bool.self, hasBit: (0, 4)) }
+  mutating func clearDeprecated() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 3, type: Bool.self, hasBit: (0, 4))
+  }
 
   /// Whether the message is an automatically generated map entry type for the
   /// maps field.
@@ -1448,12 +2151,19 @@ nonisolated struct Google_Protobuf_MessageOptions: @unchecked Swift.Sendable {
   /// parser.
   var mapEntry: Bool {
     get { _storage.value(at: 4, default: false, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `mapEntry` has been explicitly set.
   var hasMapEntry: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `mapEntry`. Subsequent reads from it will return its default value.
-  mutating func clearMapEntry() { _uniqueStorage().clearValue(at: 4, type: Bool.self, hasBit: (0, 8)) }
+  mutating func clearMapEntry() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Bool.self, hasBit: (0, 8))
+  }
 
   /// Enable the legacy handling of JSON field name conflicts.  This lowercases
   /// and strips underscored from the fields before comparison in proto3 only.
@@ -1469,12 +2179,19 @@ nonisolated struct Google_Protobuf_MessageOptions: @unchecked Swift.Sendable {
   /// NOTE: This field was marked as deprecated in the .proto file.
   var deprecatedLegacyJsonFieldConflicts: Bool {
     get { _storage.value(at: 5, default: false, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 5, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `deprecatedLegacyJsonFieldConflicts` has been explicitly set.
   var hasDeprecatedLegacyJsonFieldConflicts: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `deprecatedLegacyJsonFieldConflicts`. Subsequent reads from it will return its default value.
-  mutating func clearDeprecatedLegacyJsonFieldConflicts() { _uniqueStorage().clearValue(at: 5, type: Bool.self, hasBit: (0, 16)) }
+  mutating func clearDeprecatedLegacyJsonFieldConflicts() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 5, type: Bool.self, hasBit: (0, 16))
+  }
 
   /// Any features defined in the specific edition.
   /// WARNING: This field should only be used by protobuf plugins or special
@@ -1482,27 +2199,43 @@ nonisolated struct Google_Protobuf_MessageOptions: @unchecked Swift.Sendable {
   /// developers should rely on the protoreflect APIs for their client language.
   var features: Google_Protobuf_FeatureSet {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 32), as: Google_Protobuf_FeatureSet.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `features` has been explicitly set.
   var hasFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `features`. Subsequent reads from it will return its default value.
-  mutating func clearFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 32)) }
+  mutating func clearFeatures() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 32))
+  }
 
   /// The parser stores options it doesn't recognize here. See above.
   var uninterpretedOption: [Google_Protobuf_UninterpretedOption] {
     get { _storage.value(atIndex: 0, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 64), as: [Google_Protobuf_UninterpretedOption].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
@@ -1519,12 +2252,19 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
   /// TODO: make ctype actually deprecated.
   var ctype: Google_Protobuf_FieldOptions.CType {
     get { _storage.value(at: 8, default: .string, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `ctype` has been explicitly set.
   var hasCtype: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `ctype`. Subsequent reads from it will return its default value.
-  mutating func clearCtype() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 1)) }
+  mutating func clearCtype() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 8, hasBit: (0, 1))
+  }
 
   /// The packed option can be enabled for repeated primitive fields to enable
   /// a more efficient representation on the wire. Rather than repeatedly
@@ -1535,12 +2275,19 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
   /// the behavior.
   var packed: Bool {
     get { _storage.value(at: 2, default: false, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `packed` has been explicitly set.
   var hasPacked: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `packed`. Subsequent reads from it will return its default value.
-  mutating func clearPacked() { _uniqueStorage().clearValue(at: 2, type: Bool.self, hasBit: (0, 2)) }
+  mutating func clearPacked() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2, type: Bool.self, hasBit: (0, 2))
+  }
 
   /// The jstype option determines the JavaScript type used for values of the
   /// field.  The option is permitted only for 64 bit integral and fixed types
@@ -1555,12 +2302,19 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
   /// goog.math.Integer.
   var jstype: Google_Protobuf_FieldOptions.JSType {
     get { _storage.value(at: 12, default: .jsNormal, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `jstype` has been explicitly set.
   var hasJstype: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `jstype`. Subsequent reads from it will return its default value.
-  mutating func clearJstype() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 16)) }
+  mutating func clearJstype() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 12, hasBit: (0, 16))
+  }
 
   /// Should this field be parsed lazily?  Lazy applies only to message-type
   /// fields.  It means that when the outer message is initially parsed, the
@@ -1586,24 +2340,38 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
   /// uninitialized messages are acceptable).
   var lazy: Bool {
     get { _storage.value(at: 4, default: false, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `lazy` has been explicitly set.
   var hasLazy: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `lazy`. Subsequent reads from it will return its default value.
-  mutating func clearLazy() { _uniqueStorage().clearValue(at: 4, type: Bool.self, hasBit: (0, 8)) }
+  mutating func clearLazy() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Bool.self, hasBit: (0, 8))
+  }
 
   /// unverified_lazy does no correctness checks on the byte stream. This should
   /// only be used where lazy with verification is prohibitive for performance
   /// reasons.
   var unverifiedLazy: Bool {
     get { _storage.value(at: 6, default: false, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 6, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 6, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `unverifiedLazy` has been explicitly set.
   var hasUnverifiedLazy: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `unverifiedLazy`. Subsequent reads from it will return its default value.
-  mutating func clearUnverifiedLazy() { _uniqueStorage().clearValue(at: 6, type: Bool.self, hasBit: (0, 64)) }
+  mutating func clearUnverifiedLazy() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 6, type: Bool.self, hasBit: (0, 64))
+  }
 
   /// Is this field deprecated?
   /// Depending on the target platform, this can emit Deprecated annotations
@@ -1611,12 +2379,19 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
   /// is a formalization for deprecating fields.
   var deprecated: Bool {
     get { _storage.value(at: 3, default: false, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `deprecated` has been explicitly set.
   var hasDeprecated: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `deprecated`. Subsequent reads from it will return its default value.
-  mutating func clearDeprecated() { _uniqueStorage().clearValue(at: 3, type: Bool.self, hasBit: (0, 4)) }
+  mutating func clearDeprecated() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 3, type: Bool.self, hasBit: (0, 4))
+  }
 
   /// DEPRECATED. DO NOT USE!
   /// For Google-internal migration only. Do not use.
@@ -1624,41 +2399,78 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
   /// NOTE: This field was marked as deprecated in the .proto file.
   var weak: Bool {
     get { _storage.value(at: 5, default: false, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 5, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 5, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `weak` has been explicitly set.
   var hasWeak: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `weak`. Subsequent reads from it will return its default value.
-  mutating func clearWeak() { _uniqueStorage().clearValue(at: 5, type: Bool.self, hasBit: (0, 32)) }
+  mutating func clearWeak() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 5, type: Bool.self, hasBit: (0, 32))
+  }
 
   /// Indicate that the field value should not be printed out when using debug
   /// formats, e.g. when the field contains sensitive credentials.
   var debugRedact: Bool {
     get { _storage.value(at: 7, default: false, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 7, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 7, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
   }
   /// Returns true if `debugRedact` has been explicitly set.
   var hasDebugRedact: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `debugRedact`. Subsequent reads from it will return its default value.
-  mutating func clearDebugRedact() { _uniqueStorage().clearValue(at: 7, type: Bool.self, hasBit: (0, 128)) }
+  mutating func clearDebugRedact() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 7, type: Bool.self, hasBit: (0, 128))
+  }
 
   var retention: Google_Protobuf_FieldOptions.OptionRetention {
     get { _storage.value(at: 16, default: .retentionUnknown, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (1, 1))
+    }
   }
   /// Returns true if `retention` has been explicitly set.
   var hasRetention: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `retention`. Subsequent reads from it will return its default value.
-  mutating func clearRetention() { _uniqueStorage().clearEnumValue(at: 16, hasBit: (1, 1)) }
+  mutating func clearRetention() {
+    guard _storage.isPresent(hasBit: (1, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 16, hasBit: (1, 1))
+  }
 
   var targets: [Google_Protobuf_FieldOptions.OptionTargetType] {
     get { _storage.value(atIndex: 0, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (1, 8), as: [Google_Protobuf_FieldOptions.OptionTargetType].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var editionDefaults: [Google_Protobuf_FieldOptions.EditionDefault] {
     get { _storage.value(atIndex: 1, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 16))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (1, 16), as: [Google_Protobuf_FieldOptions.EditionDefault].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Any features defined in the specific edition.
@@ -1667,26 +2479,58 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
   /// developers should rely on the protoreflect APIs for their client language.
   var features: Google_Protobuf_FeatureSet {
     get { _storage.messageValue(atIndex: 0, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (1, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (1, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (1, 2), as: Google_Protobuf_FeatureSet.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `features` has been explicitly set.
   var hasFeatures: Swift.Bool { _storage.isPresent(hasBit: (1, 2)) }
   /// Clears the value of `features`. Subsequent reads from it will return its default value.
-  mutating func clearFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (1, 2)) }
+  mutating func clearFeatures() {
+    guard _storage.isPresent(hasBit: (1, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (1, 2))
+  }
 
   var featureSupport: Google_Protobuf_FieldOptions.FeatureSupport {
     get { _storage.messageValue(atIndex: 1, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (1, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (1, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (1, 4), as: Google_Protobuf_FieldOptions.FeatureSupport.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `featureSupport` has been explicitly set.
   var hasFeatureSupport: Swift.Bool { _storage.isPresent(hasBit: (1, 4)) }
   /// Clears the value of `featureSupport`. Subsequent reads from it will return its default value.
-  mutating func clearFeatureSupport() { _uniqueStorage().clearValue(atIndex: 1, type: Google_Protobuf_FieldOptions.FeatureSupport.self, hasBit: (1, 4)) }
+  mutating func clearFeatureSupport() {
+    guard _storage.isPresent(hasBit: (1, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: Google_Protobuf_FieldOptions.FeatureSupport.self, hasBit: (1, 4))
+  }
 
   /// The parser stores options it doesn't recognize here. See above.
   var uninterpretedOption: [Google_Protobuf_UninterpretedOption] {
     get { _storage.value(atIndex: 2, hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 32))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (1, 32), as: [Google_Protobuf_UninterpretedOption].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   nonisolated enum CType: Swift.Int, Enum, Swift.CaseIterable {
@@ -1766,31 +2610,41 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
 
     var edition: Google_Protobuf_Edition {
       get { _storage.value(at: 4, default: .unknown, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `edition` has been explicitly set.
     var hasEdition: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `edition`. Subsequent reads from it will return its default value.
-    mutating func clearEdition() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 2)) }
+    mutating func clearEdition() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearEnumValue(at: 4, hasBit: (0, 2))
+    }
 
     /// Textproto value.
     var value: String {
       get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `value` has been explicitly set.
     var hasValue: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `value`. Subsequent reads from it will return its default value.
-    mutating func clearValue() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+    mutating func clearValue() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
   /// Information about the support window of a feature.
@@ -1804,76 +2658,103 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
     /// used, and proto files will not be able to override it.
     var editionIntroduced: Google_Protobuf_Edition {
       get { _storage.value(at: 4, default: .unknown, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `editionIntroduced` has been explicitly set.
     var hasEditionIntroduced: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `editionIntroduced`. Subsequent reads from it will return its default value.
-    mutating func clearEditionIntroduced() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+    mutating func clearEditionIntroduced() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+    }
 
     /// The edition this feature becomes deprecated in.  Using this after this
     /// edition may trigger warnings.
     var editionDeprecated: Google_Protobuf_Edition {
       get { _storage.value(at: 8, default: .unknown, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `editionDeprecated` has been explicitly set.
     var hasEditionDeprecated: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `editionDeprecated`. Subsequent reads from it will return its default value.
-    mutating func clearEditionDeprecated() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 2)) }
+    mutating func clearEditionDeprecated() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearEnumValue(at: 8, hasBit: (0, 2))
+    }
 
     /// The deprecation warning text if this feature is used after the edition it
     /// was marked deprecated in.
     var deprecationWarning: String {
       get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 4)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4))
+      }
     }
     /// Returns true if `deprecationWarning` has been explicitly set.
     var hasDeprecationWarning: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
     /// Clears the value of `deprecationWarning`. Subsequent reads from it will return its default value.
-    mutating func clearDeprecationWarning() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 4)) }
+    mutating func clearDeprecationWarning() {
+      guard _storage.isPresent(hasBit: (0, 4)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 4))
+    }
 
     /// The edition this feature is no longer available in.  In editions after
     /// this one, the last default assigned will be used, and proto files will
     /// not be able to override it.
     var editionRemoved: Google_Protobuf_Edition {
       get { _storage.value(at: 12, default: .unknown, hasBit: (0, 8)) }
-      set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 8))
+      }
     }
     /// Returns true if `editionRemoved` has been explicitly set.
     var hasEditionRemoved: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
     /// Clears the value of `editionRemoved`. Subsequent reads from it will return its default value.
-    mutating func clearEditionRemoved() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 8)) }
+    mutating func clearEditionRemoved() {
+      guard _storage.isPresent(hasBit: (0, 8)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearEnumValue(at: 12, hasBit: (0, 8))
+    }
 
     /// The removal error text if this feature is used after the edition it was
     /// removed in.
     var removalError: String {
       get { _storage.value(atIndex: 1, default: String(), hasBit: (0, 16)) }
-      set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 16))
+      }
     }
     /// Returns true if `removalError` has been explicitly set.
     var hasRemovalError: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
     /// Clears the value of `removalError`. Subsequent reads from it will return its default value.
-    mutating func clearRemovalError() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 16)) }
+    mutating func clearRemovalError() {
+      guard _storage.isPresent(hasBit: (0, 16)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 1, type: String.self, hasBit: (0, 16))
+    }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Google_Protobuf_OneofOptions: @unchecked Swift.Sendable {
@@ -1887,27 +2768,43 @@ nonisolated struct Google_Protobuf_OneofOptions: @unchecked Swift.Sendable {
   /// developers should rely on the protoreflect APIs for their client language.
   var features: Google_Protobuf_FeatureSet {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: Google_Protobuf_FeatureSet.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `features` has been explicitly set.
   var hasFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `features`. Subsequent reads from it will return its default value.
-  mutating func clearFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 1)) }
+  mutating func clearFeatures() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 1))
+  }
 
   /// The parser stores options it doesn't recognize here. See above.
   var uninterpretedOption: [Google_Protobuf_UninterpretedOption] {
     get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 2), as: [Google_Protobuf_UninterpretedOption].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Google_Protobuf_EnumOptions: @unchecked Swift.Sendable {
@@ -1919,12 +2816,19 @@ nonisolated struct Google_Protobuf_EnumOptions: @unchecked Swift.Sendable {
   /// value.
   var allowAlias: Bool {
     get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `allowAlias` has been explicitly set.
   var hasAllowAlias: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `allowAlias`. Subsequent reads from it will return its default value.
-  mutating func clearAllowAlias() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 1)) }
+  mutating func clearAllowAlias() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
+  }
 
   /// Is this enum deprecated?
   /// Depending on the target platform, this can emit Deprecated annotations
@@ -1932,12 +2836,19 @@ nonisolated struct Google_Protobuf_EnumOptions: @unchecked Swift.Sendable {
   /// is a formalization for deprecating enums.
   var deprecated: Bool {
     get { _storage.value(at: 2, default: false, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `deprecated` has been explicitly set.
   var hasDeprecated: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `deprecated`. Subsequent reads from it will return its default value.
-  mutating func clearDeprecated() { _uniqueStorage().clearValue(at: 2, type: Bool.self, hasBit: (0, 2)) }
+  mutating func clearDeprecated() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2, type: Bool.self, hasBit: (0, 2))
+  }
 
   /// Enable the legacy handling of JSON field name conflicts.  This lowercases
   /// and strips underscored from the fields before comparison in proto3 only.
@@ -1949,12 +2860,19 @@ nonisolated struct Google_Protobuf_EnumOptions: @unchecked Swift.Sendable {
   /// NOTE: This field was marked as deprecated in the .proto file.
   var deprecatedLegacyJsonFieldConflicts: Bool {
     get { _storage.value(at: 3, default: false, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `deprecatedLegacyJsonFieldConflicts` has been explicitly set.
   var hasDeprecatedLegacyJsonFieldConflicts: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `deprecatedLegacyJsonFieldConflicts`. Subsequent reads from it will return its default value.
-  mutating func clearDeprecatedLegacyJsonFieldConflicts() { _uniqueStorage().clearValue(at: 3, type: Bool.self, hasBit: (0, 4)) }
+  mutating func clearDeprecatedLegacyJsonFieldConflicts() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 3, type: Bool.self, hasBit: (0, 4))
+  }
 
   /// Any features defined in the specific edition.
   /// WARNING: This field should only be used by protobuf plugins or special
@@ -1962,27 +2880,43 @@ nonisolated struct Google_Protobuf_EnumOptions: @unchecked Swift.Sendable {
   /// developers should rely on the protoreflect APIs for their client language.
   var features: Google_Protobuf_FeatureSet {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 8), as: Google_Protobuf_FeatureSet.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `features` has been explicitly set.
   var hasFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `features`. Subsequent reads from it will return its default value.
-  mutating func clearFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 8)) }
+  mutating func clearFeatures() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 8))
+  }
 
   /// The parser stores options it doesn't recognize here. See above.
   var uninterpretedOption: [Google_Protobuf_UninterpretedOption] {
     get { _storage.value(atIndex: 0, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 16), as: [Google_Protobuf_UninterpretedOption].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Google_Protobuf_EnumValueOptions: @unchecked Swift.Sendable {
@@ -1996,12 +2930,19 @@ nonisolated struct Google_Protobuf_EnumValueOptions: @unchecked Swift.Sendable {
   /// this is a formalization for deprecating enum values.
   var deprecated: Bool {
     get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `deprecated` has been explicitly set.
   var hasDeprecated: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `deprecated`. Subsequent reads from it will return its default value.
-  mutating func clearDeprecated() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 1)) }
+  mutating func clearDeprecated() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
+  }
 
   /// Any features defined in the specific edition.
   /// WARNING: This field should only be used by protobuf plugins or special
@@ -2009,49 +2950,84 @@ nonisolated struct Google_Protobuf_EnumValueOptions: @unchecked Swift.Sendable {
   /// developers should rely on the protoreflect APIs for their client language.
   var features: Google_Protobuf_FeatureSet {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: Google_Protobuf_FeatureSet.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `features` has been explicitly set.
   var hasFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `features`. Subsequent reads from it will return its default value.
-  mutating func clearFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 2)) }
+  mutating func clearFeatures() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 2))
+  }
 
   /// Indicate that fields annotated with this enum value should not be printed
   /// out when using debug formats, e.g. when the field contains sensitive
   /// credentials.
   var debugRedact: Bool {
     get { _storage.value(at: 2, default: false, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `debugRedact` has been explicitly set.
   var hasDebugRedact: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `debugRedact`. Subsequent reads from it will return its default value.
-  mutating func clearDebugRedact() { _uniqueStorage().clearValue(at: 2, type: Bool.self, hasBit: (0, 4)) }
+  mutating func clearDebugRedact() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2, type: Bool.self, hasBit: (0, 4))
+  }
 
   /// Information about the support window of a feature value.
   var featureSupport: Google_Protobuf_FieldOptions.FeatureSupport {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 8), as: Google_Protobuf_FieldOptions.FeatureSupport.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `featureSupport` has been explicitly set.
   var hasFeatureSupport: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `featureSupport`. Subsequent reads from it will return its default value.
-  mutating func clearFeatureSupport() { _uniqueStorage().clearValue(atIndex: 1, type: Google_Protobuf_FieldOptions.FeatureSupport.self, hasBit: (0, 8)) }
+  mutating func clearFeatureSupport() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: Google_Protobuf_FieldOptions.FeatureSupport.self, hasBit: (0, 8))
+  }
 
   /// The parser stores options it doesn't recognize here. See above.
   var uninterpretedOption: [Google_Protobuf_UninterpretedOption] {
     get { _storage.value(atIndex: 0, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 16), as: [Google_Protobuf_UninterpretedOption].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Google_Protobuf_ServiceOptions: @unchecked Swift.Sendable {
@@ -2065,12 +3041,24 @@ nonisolated struct Google_Protobuf_ServiceOptions: @unchecked Swift.Sendable {
   /// developers should rely on the protoreflect APIs for their client language.
   var features: Google_Protobuf_FeatureSet {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: Google_Protobuf_FeatureSet.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `features` has been explicitly set.
   var hasFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `features`. Subsequent reads from it will return its default value.
-  mutating func clearFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 2)) }
+  mutating func clearFeatures() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 2))
+  }
 
   /// Is this service deprecated?
   /// Depending on the target platform, this can emit Deprecated annotations
@@ -2078,27 +3066,38 @@ nonisolated struct Google_Protobuf_ServiceOptions: @unchecked Swift.Sendable {
   /// this is a formalization for deprecating services.
   var deprecated: Bool {
     get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `deprecated` has been explicitly set.
   var hasDeprecated: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `deprecated`. Subsequent reads from it will return its default value.
-  mutating func clearDeprecated() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 1)) }
+  mutating func clearDeprecated() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
+  }
 
   /// The parser stores options it doesn't recognize here. See above.
   var uninterpretedOption: [Google_Protobuf_UninterpretedOption] {
     get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 4), as: [Google_Protobuf_UninterpretedOption].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Google_Protobuf_MethodOptions: @unchecked Swift.Sendable {
@@ -2112,21 +3111,35 @@ nonisolated struct Google_Protobuf_MethodOptions: @unchecked Swift.Sendable {
   /// this is a formalization for deprecating methods.
   var deprecated: Bool {
     get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `deprecated` has been explicitly set.
   var hasDeprecated: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `deprecated`. Subsequent reads from it will return its default value.
-  mutating func clearDeprecated() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 1)) }
+  mutating func clearDeprecated() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
+  }
 
   var idempotencyLevel: Google_Protobuf_MethodOptions.IdempotencyLevel {
     get { _storage.value(at: 4, default: .idempotencyUnknown, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `idempotencyLevel` has been explicitly set.
   var hasIdempotencyLevel: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `idempotencyLevel`. Subsequent reads from it will return its default value.
-  mutating func clearIdempotencyLevel() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 2)) }
+  mutating func clearIdempotencyLevel() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 2))
+  }
 
   /// Any features defined in the specific edition.
   /// WARNING: This field should only be used by protobuf plugins or special
@@ -2134,17 +3147,37 @@ nonisolated struct Google_Protobuf_MethodOptions: @unchecked Swift.Sendable {
   /// developers should rely on the protoreflect APIs for their client language.
   var features: Google_Protobuf_FeatureSet {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 4), as: Google_Protobuf_FeatureSet.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `features` has been explicitly set.
   var hasFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `features`. Subsequent reads from it will return its default value.
-  mutating func clearFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 4)) }
+  mutating func clearFeatures() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 4))
+  }
 
   /// The parser stores options it doesn't recognize here. See above.
   var uninterpretedOption: [Google_Protobuf_UninterpretedOption] {
     get { _storage.value(atIndex: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 8), as: [Google_Protobuf_UninterpretedOption].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Is this method side-effect-free (or safe in HTTP parlance), or idempotent,
@@ -2165,14 +3198,10 @@ nonisolated struct Google_Protobuf_MethodOptions: @unchecked Swift.Sendable {
 
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// A message representing a option the parser does not recognize. This only
@@ -2188,64 +3217,114 @@ nonisolated struct Google_Protobuf_UninterpretedOption: @unchecked Swift.Sendabl
 
   var name: [Google_Protobuf_UninterpretedOption.NamePart] {
     get { _storage.value(atIndex: 0, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 64), as: [Google_Protobuf_UninterpretedOption.NamePart].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// The value of the uninterpreted option, in whatever type the tokenizer
   /// identified it as during parsing. Exactly one of these should be set.
   var identifierValue: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `identifierValue` has been explicitly set.
   var hasIdentifierValue: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `identifierValue`. Subsequent reads from it will return its default value.
-  mutating func clearIdentifierValue() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearIdentifierValue() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   var positiveIntValue: UInt64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `positiveIntValue` has been explicitly set.
   var hasPositiveIntValue: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `positiveIntValue`. Subsequent reads from it will return its default value.
-  mutating func clearPositiveIntValue() { _uniqueStorage().clearValue(at: 8, type: UInt64.self, hasBit: (0, 2)) }
+  mutating func clearPositiveIntValue() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: UInt64.self, hasBit: (0, 2))
+  }
 
   var negativeIntValue: Int64 {
     get { _storage.value(at: 16, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `negativeIntValue` has been explicitly set.
   var hasNegativeIntValue: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `negativeIntValue`. Subsequent reads from it will return its default value.
-  mutating func clearNegativeIntValue() { _uniqueStorage().clearValue(at: 16, type: Int64.self, hasBit: (0, 4)) }
+  mutating func clearNegativeIntValue() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 16, type: Int64.self, hasBit: (0, 4))
+  }
 
   var doubleValue: Double {
     get { _storage.value(at: 24, default: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `doubleValue` has been explicitly set.
   var hasDoubleValue: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `doubleValue`. Subsequent reads from it will return its default value.
-  mutating func clearDoubleValue() { _uniqueStorage().clearValue(at: 24, type: Double.self, hasBit: (0, 8)) }
+  mutating func clearDoubleValue() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 24, type: Double.self, hasBit: (0, 8))
+  }
 
   var stringValue: Data {
     get { _storage.value(atIndex: 0, default: Data(), hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `stringValue` has been explicitly set.
   var hasStringValue: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `stringValue`. Subsequent reads from it will return its default value.
-  mutating func clearStringValue() { _uniqueStorage().clearValue(atIndex: 0, type: Data.self, hasBit: (0, 16)) }
+  mutating func clearStringValue() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Data.self, hasBit: (0, 16))
+  }
 
   var aggregateValue: String {
     get { _storage.value(atIndex: 1, default: String(), hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `aggregateValue` has been explicitly set.
   var hasAggregateValue: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `aggregateValue`. Subsequent reads from it will return its default value.
-  mutating func clearAggregateValue() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 32)) }
+  mutating func clearAggregateValue() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: String.self, hasBit: (0, 32))
+  }
 
   /// The name of the uninterpreted option.  Each string represents a segment in
   /// a dot-separated name.  is_extension is true iff a segment represents an
@@ -2259,40 +3338,46 @@ nonisolated struct Google_Protobuf_UninterpretedOption: @unchecked Swift.Sendabl
 
     var namePart: String {
       get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `namePart` has been explicitly set.
     var hasNamePart: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `namePart`. Subsequent reads from it will return its default value.
-    mutating func clearNamePart() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+    mutating func clearNamePart() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+    }
 
     var isExtension: Bool {
       get { _storage.value(at: 1, default: false, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `isExtension` has been explicitly set.
     var hasIsExtension: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `isExtension`. Subsequent reads from it will return its default value.
-    mutating func clearIsExtension() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 2)) }
+    mutating func clearIsExtension() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 2))
+    }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// TODO Enums in C++ gencode (and potentially other languages) are
@@ -2308,84 +3393,147 @@ nonisolated struct Google_Protobuf_FeatureSet: @unchecked Swift.Sendable {
 
   var fieldPresence: Google_Protobuf_FeatureSet.FieldPresence {
     get { _storage.value(at: 4, default: .unknown, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `fieldPresence` has been explicitly set.
   var hasFieldPresence: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `fieldPresence`. Subsequent reads from it will return its default value.
-  mutating func clearFieldPresence() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+  mutating func clearFieldPresence() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+  }
 
   var enumType: Google_Protobuf_FeatureSet.EnumType {
     get { _storage.value(at: 8, default: .unknown, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `enumType` has been explicitly set.
   var hasEnumType: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `enumType`. Subsequent reads from it will return its default value.
-  mutating func clearEnumType() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 2)) }
+  mutating func clearEnumType() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 8, hasBit: (0, 2))
+  }
 
   var repeatedFieldEncoding: Google_Protobuf_FeatureSet.RepeatedFieldEncoding {
     get { _storage.value(at: 12, default: .unknown, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `repeatedFieldEncoding` has been explicitly set.
   var hasRepeatedFieldEncoding: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `repeatedFieldEncoding`. Subsequent reads from it will return its default value.
-  mutating func clearRepeatedFieldEncoding() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 4)) }
+  mutating func clearRepeatedFieldEncoding() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 12, hasBit: (0, 4))
+  }
 
   var utf8Validation: Google_Protobuf_FeatureSet.Utf8Validation {
     get { _storage.value(at: 16, default: .unknown, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `utf8Validation` has been explicitly set.
   var hasUtf8Validation: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `utf8Validation`. Subsequent reads from it will return its default value.
-  mutating func clearUtf8Validation() { _uniqueStorage().clearEnumValue(at: 16, hasBit: (0, 8)) }
+  mutating func clearUtf8Validation() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 16, hasBit: (0, 8))
+  }
 
   var messageEncoding: Google_Protobuf_FeatureSet.MessageEncoding {
     get { _storage.value(at: 20, default: .unknown, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `messageEncoding` has been explicitly set.
   var hasMessageEncoding: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `messageEncoding`. Subsequent reads from it will return its default value.
-  mutating func clearMessageEncoding() { _uniqueStorage().clearEnumValue(at: 20, hasBit: (0, 16)) }
+  mutating func clearMessageEncoding() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 20, hasBit: (0, 16))
+  }
 
   var jsonFormat: Google_Protobuf_FeatureSet.JsonFormat {
     get { _storage.value(at: 24, default: .unknown, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `jsonFormat` has been explicitly set.
   var hasJsonFormat: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `jsonFormat`. Subsequent reads from it will return its default value.
-  mutating func clearJsonFormat() { _uniqueStorage().clearEnumValue(at: 24, hasBit: (0, 32)) }
+  mutating func clearJsonFormat() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 24, hasBit: (0, 32))
+  }
 
   var enforceNamingStyle: Google_Protobuf_FeatureSet.EnforceNamingStyle {
     get { _storage.value(at: 28, default: .unknown, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `enforceNamingStyle` has been explicitly set.
   var hasEnforceNamingStyle: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `enforceNamingStyle`. Subsequent reads from it will return its default value.
-  mutating func clearEnforceNamingStyle() { _uniqueStorage().clearEnumValue(at: 28, hasBit: (0, 64)) }
+  mutating func clearEnforceNamingStyle() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 28, hasBit: (0, 64))
+  }
 
   var defaultSymbolVisibility: Google_Protobuf_FeatureSet.VisibilityFeature.DefaultSymbolVisibility {
     get { _storage.value(at: 32, default: .unknown, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
   }
   /// Returns true if `defaultSymbolVisibility` has been explicitly set.
   var hasDefaultSymbolVisibility: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `defaultSymbolVisibility`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultSymbolVisibility() { _uniqueStorage().clearEnumValue(at: 32, hasBit: (0, 128)) }
+  mutating func clearDefaultSymbolVisibility() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 32, hasBit: (0, 128))
+  }
 
   var enforceProtoLimits: Google_Protobuf_FeatureSet.ProtoLimitsFeature.EnforceProtoLimits {
     get { _storage.value(at: 36, default: .protoLimitsUnknown, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 36, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 36, to: newValue, willBeSet: true, hasBit: (1, 1))
+    }
   }
   /// Returns true if `enforceProtoLimits` has been explicitly set.
   var hasEnforceProtoLimits: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `enforceProtoLimits`. Subsequent reads from it will return its default value.
-  mutating func clearEnforceProtoLimits() { _uniqueStorage().clearEnumValue(at: 36, hasBit: (1, 1)) }
+  mutating func clearEnforceProtoLimits() {
+    guard _storage.isPresent(hasBit: (1, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 36, hasBit: (1, 1))
+  }
 
   nonisolated enum FieldPresence: Swift.Int, Enum, Swift.CaseIterable {
     case unknown = 0
@@ -2494,14 +3642,10 @@ nonisolated struct Google_Protobuf_FeatureSet: @unchecked Swift.Sendable {
 
     }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
   nonisolated struct ProtoLimitsFeature: @unchecked Swift.Sendable {
@@ -2528,24 +3672,16 @@ nonisolated struct Google_Protobuf_FeatureSet: @unchecked Swift.Sendable {
 
     }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// A compiled specification for the defaults of a set of features.  These
@@ -2559,30 +3695,52 @@ nonisolated struct Google_Protobuf_FeatureSetDefaults: @unchecked Swift.Sendable
 
   var defaults: [Google_Protobuf_FeatureSetDefaults.FeatureSetEditionDefault] {
     get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 4), as: [Google_Protobuf_FeatureSetDefaults.FeatureSetEditionDefault].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// The minimum supported edition (inclusive) when this was constructed.
   /// Editions before this will not have defaults.
   var minimumEdition: Google_Protobuf_Edition {
     get { _storage.value(at: 4, default: .unknown, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `minimumEdition` has been explicitly set.
   var hasMinimumEdition: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `minimumEdition`. Subsequent reads from it will return its default value.
-  mutating func clearMinimumEdition() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+  mutating func clearMinimumEdition() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+  }
 
   /// The maximum known edition (inclusive) when this was constructed. Editions
   /// after this will not have reliable defaults.
   var maximumEdition: Google_Protobuf_Edition {
     get { _storage.value(at: 8, default: .unknown, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `maximumEdition` has been explicitly set.
   var hasMaximumEdition: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `maximumEdition`. Subsequent reads from it will return its default value.
-  mutating func clearMaximumEdition() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 2)) }
+  mutating func clearMaximumEdition() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 8, hasBit: (0, 2))
+  }
 
   /// A map from every known edition with a unique set of defaults to its
   /// defaults. Not all editions may be contained here.  For a given edition,
@@ -2595,51 +3753,74 @@ nonisolated struct Google_Protobuf_FeatureSetDefaults: @unchecked Swift.Sendable
 
     var edition: Google_Protobuf_Edition {
       get { _storage.value(at: 4, default: .unknown, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `edition` has been explicitly set.
     var hasEdition: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `edition`. Subsequent reads from it will return its default value.
-    mutating func clearEdition() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+    mutating func clearEdition() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+    }
 
     /// Defaults of features that can be overridden in this edition.
     var overridableFeatures: Google_Protobuf_FeatureSet {
       get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
+      _modify {
+        let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: Google_Protobuf_FeatureSet.self)
+        defer { Swift.withExtendedLifetime(_storage) {} }
+        yield &_protobuf_ptr.pointee
+      }
     }
     /// Returns true if `overridableFeatures` has been explicitly set.
     var hasOverridableFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `overridableFeatures`. Subsequent reads from it will return its default value.
-    mutating func clearOverridableFeatures() { _uniqueStorage().clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 2)) }
+    mutating func clearOverridableFeatures() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 2))
+    }
 
     /// Defaults of features that can't be overridden in this edition.
     var fixedFeatures: Google_Protobuf_FeatureSet {
       get { _storage.messageValue(atIndex: 1, hasBit: (0, 4)) }
-      set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 4))
+      }
+      _modify {
+        let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 4), as: Google_Protobuf_FeatureSet.self)
+        defer { Swift.withExtendedLifetime(_storage) {} }
+        yield &_protobuf_ptr.pointee
+      }
     }
     /// Returns true if `fixedFeatures` has been explicitly set.
     var hasFixedFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
     /// Clears the value of `fixedFeatures`. Subsequent reads from it will return its default value.
-    mutating func clearFixedFeatures() { _uniqueStorage().clearValue(atIndex: 1, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 4)) }
+    mutating func clearFixedFeatures() {
+      guard _storage.isPresent(hasBit: (0, 4)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 1, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 4))
+    }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Encapsulates information about the original source file from which a
@@ -2694,7 +3875,15 @@ nonisolated struct Google_Protobuf_SourceCodeInfo: @unchecked Swift.Sendable {
   ///   be recorded in the future.
   var location: [Google_Protobuf_SourceCodeInfo.Location] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 1), as: [Google_Protobuf_SourceCodeInfo.Location].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   nonisolated struct Location: @unchecked Swift.Sendable {
@@ -2770,7 +3959,15 @@ nonisolated struct Google_Protobuf_SourceCodeInfo: @unchecked Swift.Sendable {
     /// [ 4, 3, 7, 10101, 1] that spans the entire option.
     var path: [Int32] {
       get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+      }
+      _modify {
+        let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 4), as: [Int32].self)
+        defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+        yield &_protobuf_ptr.pointee
+      }
     }
 
     /// Always has exactly three or four elements: start line, start column,
@@ -2780,7 +3977,15 @@ nonisolated struct Google_Protobuf_SourceCodeInfo: @unchecked Swift.Sendable {
     /// 1 to each before displaying to a user.
     var span: [Int32] {
       get { _storage.value(atIndex: 1, hasBit: (0, 8)) }
-      set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+      }
+      _modify {
+        let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 8), as: [Int32].self)
+        defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+        yield &_protobuf_ptr.pointee
+      }
     }
 
     /// If this SourceCodeInfo represents a complete declaration, these are any
@@ -2832,45 +4037,59 @@ nonisolated struct Google_Protobuf_SourceCodeInfo: @unchecked Swift.Sendable {
     ///   // ignored detached comments.
     var leadingComments: String {
       get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `leadingComments` has been explicitly set.
     var hasLeadingComments: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `leadingComments`. Subsequent reads from it will return its default value.
-    mutating func clearLeadingComments() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+    mutating func clearLeadingComments() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+    }
 
     var trailingComments: String {
       get { _storage.value(atIndex: 1, default: String(), hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `trailingComments` has been explicitly set.
     var hasTrailingComments: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `trailingComments`. Subsequent reads from it will return its default value.
-    mutating func clearTrailingComments() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 2)) }
+    mutating func clearTrailingComments() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 1, type: String.self, hasBit: (0, 2))
+    }
 
     var leadingDetachedComments: [String] {
       get { _storage.value(atIndex: 2, hasBit: (0, 16)) }
-      set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+      }
+      _modify {
+        let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (0, 16), as: [String].self)
+        defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+        yield &_protobuf_ptr.pointee
+      }
     }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Describes the relationship between generated code and its original source
@@ -2885,7 +4104,15 @@ nonisolated struct Google_Protobuf_GeneratedCodeInfo: @unchecked Swift.Sendable 
   /// of its generating .proto file.
   var annotation: [Google_Protobuf_GeneratedCodeInfo.Annotation] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 1), as: [Google_Protobuf_GeneratedCodeInfo.Annotation].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   nonisolated struct Annotation: @unchecked Swift.Sendable {
@@ -2897,50 +4124,86 @@ nonisolated struct Google_Protobuf_GeneratedCodeInfo: @unchecked Swift.Sendable 
     /// is formatted the same as SourceCodeInfo.Location.path.
     var path: [Int32] {
       get { _storage.value(atIndex: 0, hasBit: (0, 16)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+      }
+      _modify {
+        let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 16), as: [Int32].self)
+        defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+        yield &_protobuf_ptr.pointee
+      }
     }
 
     /// Identifies the filesystem path to the original source .proto.
     var sourceFile: String {
       get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `sourceFile` has been explicitly set.
     var hasSourceFile: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `sourceFile`. Subsequent reads from it will return its default value.
-    mutating func clearSourceFile() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+    mutating func clearSourceFile() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+    }
 
     /// Identifies the starting offset in bytes in the generated code
     /// that relates to the identified object.
     var begin: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `begin` has been explicitly set.
     var hasBegin: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `begin`. Subsequent reads from it will return its default value.
-    mutating func clearBegin() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 2)) }
+    mutating func clearBegin() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 2))
+    }
 
     /// Identifies the ending offset in bytes in the generated code that
     /// relates to the identified object. The end offset should be one past
     /// the last relevant byte (so the length of the text = end - begin).
     var end: Int32 {
       get { _storage.value(at: 8, default: 0, hasBit: (0, 4)) }
-      set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 4))
+      }
     }
     /// Returns true if `end` has been explicitly set.
     var hasEnd: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
     /// Clears the value of `end`. Subsequent reads from it will return its default value.
-    mutating func clearEnd() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 4)) }
+    mutating func clearEnd() {
+      guard _storage.isPresent(hasBit: (0, 4)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 4))
+    }
 
     var semantic: Google_Protobuf_GeneratedCodeInfo.Annotation.Semantic {
       get { _storage.value(at: 12, default: .none, hasBit: (0, 8)) }
-      set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+      set {
+        MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 8))
+      }
     }
     /// Returns true if `semantic` has been explicitly set.
     var hasSemantic: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
     /// Clears the value of `semantic`. Subsequent reads from it will return its default value.
-    mutating func clearSemantic() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 8)) }
+    mutating func clearSemantic() {
+      guard _storage.isPresent(hasBit: (0, 8)) else { return }
+      MessageStorage.ensureUnique(&_storage)
+      _storage.clearEnumValue(at: 12, hasBit: (0, 8))
+    }
 
     /// Represents the identified object's effect on the element in the original
     /// .proto file.
@@ -2961,24 +4224,16 @@ nonisolated struct Google_Protobuf_GeneratedCodeInfo: @unchecked Swift.Sendable 
 
     }
 
-    init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: MessageStorage
-    private mutating func _uniqueStorage() -> MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

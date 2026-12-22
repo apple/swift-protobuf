@@ -30,45 +30,95 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
 
   public var title: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `title` has been explicitly set.
   public var hasTitle: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `title`. Subsequent reads from it will return its default value.
-  public mutating func clearTitle() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  public mutating func clearTitle() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   /// Fields for ModuleB
   public var nestedB: ModuleB.Test_MessageB {
     get { _storage.messageValue(atIndex: 0, fieldNumber: 2, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateMessageValue(atIndex: 0, fieldNumber: 2, to: newValue, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateMessageValue(atIndex: 0, fieldNumber: 2, to: newValue, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableWeakMessage(&_storage, fieldNumber: 2, hasBit: (0, 2), as: ModuleB.Test_MessageB.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `nestedB` has been explicitly set.
   public var hasNestedB: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `nestedB`. Subsequent reads from it will return its default value.
-  public mutating func clearNestedB() { _uniqueStorage().clearMessageValue(atIndex: 0, fieldNumber: 2, hasBit: (0, 2)) }
+  public mutating func clearNestedB() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearMessageValue(atIndex: 0, fieldNumber: 2, hasBit: (0, 2))
+  }
 
   public var nestedEnum: ModuleB.Test_EnumB {
     get { _storage.enumValue(at: 12, fieldNumber: 3, default: .unspecified, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateEnumValue(at: 12, fieldNumber: 3, to: newValue, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateEnumValue(at: 12, fieldNumber: 3, to: newValue, hasBit: (0, 4))
+    }
   }
   /// Returns true if `nestedEnum` has been explicitly set.
   public var hasNestedEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `nestedEnum`. Subsequent reads from it will return its default value.
-  public mutating func clearNestedEnum() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 4)) }
+  public mutating func clearNestedEnum() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 12, hasBit: (0, 4))
+  }
 
   public var mapB: [String: ModuleB.Test_MessageB] {
     get { _storage.mapValue(atIndex: 0, fieldNumber: 4, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateMapValue(atIndex: 0, fieldNumber: 4, to: newValue, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateMapValue(atIndex: 0, fieldNumber: 4, to: newValue, hasBit: (0, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableWeakMap(&_storage, fieldNumber: 4, hasBit: (0, 32), as: [String: ModuleB.Test_MessageB].self)
+      defer { _storage.finishMutableWeakMap(at: _protobuf_ptr, fieldNumber: 4, hasBit: (0, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   public var repeatedB: [ModuleB.Test_MessageB] {
     get { _storage.value(atIndex: 0, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateRepeatedMessageValue(atIndex: 0, fieldNumber: 5, to: newValue, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateRepeatedMessageValue(atIndex: 0, fieldNumber: 5, to: newValue, hasBit: (0, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 64), as: [ModuleB.Test_MessageB].self)
+      defer { _storage.finishMutableWeakRepeated(at: _protobuf_ptr, fieldNumber: 5, hasBit: (0, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   public var repeatedEnumB: [ModuleB.Test_EnumB] {
     get { _storage.value(atIndex: 1, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateRepeatedEnumValue(atIndex: 1, fieldNumber: 6, to: newValue, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateRepeatedEnumValue(atIndex: 1, fieldNumber: 6, to: newValue, hasBit: (0, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 128), as: [ModuleB.Test_EnumB].self)
+      defer { _storage.finishMutableWeakRepeated(at: _protobuf_ptr, fieldNumber: 6, hasBit: (0, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   public var oneofB: Test_MessageA.OneOf_OneofB? {
@@ -83,7 +133,11 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil:
+        if _storage.populatedOneofMember(at: 4) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 4)
+        }
       case .oneofMessageB(let value)?: self.oneofMessageB = value
       case .oneofEnumB(let value)?: self.oneofEnumB = value
       }
@@ -92,46 +146,100 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
 
   public var oneofMessageB: ModuleB.Test_MessageB {
     get { return _storage.messageValue(atIndex: 1, fieldNumber: 7, oneofPresence: (4, 7)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 7)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 7))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofWeakMessage(&_storage, fieldNumber: 7, oneofPresence: (4, 7), as: ModuleB.Test_MessageB.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   public var oneofEnumB: ModuleB.Test_EnumB {
     get { return _storage.enumValue(at: 16, fieldNumber: 8, default: .unspecified, oneofPresence: (4, 8)) }
-    set { _uniqueStorage().updateEnumValue(at: 16, fieldNumber: 8, to: newValue, oneofPresence: (4, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateEnumValue(at: 16, fieldNumber: 8, to: newValue, oneofPresence: (4, 8))
+    }
   }
 
   /// Fields for ModuleC
   public var nestedC: ModuleC.Test_MessageC {
     get { _storage.messageValue(atIndex: 2, fieldNumber: 10, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateMessageValue(atIndex: 2, fieldNumber: 10, to: newValue, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateMessageValue(atIndex: 2, fieldNumber: 10, to: newValue, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableWeakMessage(&_storage, fieldNumber: 10, hasBit: (0, 8), as: ModuleC.Test_MessageC.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `nestedC` has been explicitly set.
   public var hasNestedC: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `nestedC`. Subsequent reads from it will return its default value.
-  public mutating func clearNestedC() { _uniqueStorage().clearMessageValue(atIndex: 2, fieldNumber: 10, hasBit: (0, 8)) }
+  public mutating func clearNestedC() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearMessageValue(atIndex: 2, fieldNumber: 10, hasBit: (0, 8))
+  }
 
   public var nestedEnumC: ModuleC.Test_EnumC {
     get { _storage.enumValue(at: 20, fieldNumber: 11, default: .unspecified, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateEnumValue(at: 20, fieldNumber: 11, to: newValue, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateEnumValue(at: 20, fieldNumber: 11, to: newValue, hasBit: (0, 16))
+    }
   }
   /// Returns true if `nestedEnumC` has been explicitly set.
   public var hasNestedEnumC: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `nestedEnumC`. Subsequent reads from it will return its default value.
-  public mutating func clearNestedEnumC() { _uniqueStorage().clearEnumValue(at: 20, hasBit: (0, 16)) }
+  public mutating func clearNestedEnumC() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 20, hasBit: (0, 16))
+  }
 
   public var mapC: [String: ModuleC.Test_MessageC] {
     get { _storage.mapValue(atIndex: 1, fieldNumber: 12, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateMapValue(atIndex: 1, fieldNumber: 12, to: newValue, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateMapValue(atIndex: 1, fieldNumber: 12, to: newValue, hasBit: (1, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableWeakMap(&_storage, fieldNumber: 12, hasBit: (1, 1), as: [String: ModuleC.Test_MessageC].self)
+      defer { _storage.finishMutableWeakMap(at: _protobuf_ptr, fieldNumber: 12, hasBit: (1, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   public var repeatedC: [ModuleC.Test_MessageC] {
     get { _storage.value(atIndex: 2, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateRepeatedMessageValue(atIndex: 2, fieldNumber: 13, to: newValue, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateRepeatedMessageValue(atIndex: 2, fieldNumber: 13, to: newValue, hasBit: (1, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (1, 2), as: [ModuleC.Test_MessageC].self)
+      defer { _storage.finishMutableWeakRepeated(at: _protobuf_ptr, fieldNumber: 13, hasBit: (1, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   public var repeatedEnumC: [ModuleC.Test_EnumC] {
     get { _storage.value(atIndex: 3, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateRepeatedEnumValue(atIndex: 3, fieldNumber: 14, to: newValue, hasBit: (1, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateRepeatedEnumValue(atIndex: 3, fieldNumber: 14, to: newValue, hasBit: (1, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 3, hasBit: (1, 4), as: [ModuleC.Test_EnumC].self)
+      defer { _storage.finishMutableWeakRepeated(at: _protobuf_ptr, fieldNumber: 14, hasBit: (1, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   public var oneofC: Test_MessageA.OneOf_OneofC? {
@@ -146,7 +254,11 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 8)
+      case nil:
+        if _storage.populatedOneofMember(at: 8) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 8)
+        }
       case .oneofMessageC(let value)?: self.oneofMessageC = value
       case .oneofEnumC(let value)?: self.oneofEnumC = value
       }
@@ -155,12 +267,23 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
 
   public var oneofMessageC: ModuleC.Test_MessageC {
     get { return _storage.messageValue(atIndex: 3, fieldNumber: 15, oneofPresence: (8, 15)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, oneofPresence: (8, 15)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, oneofPresence: (8, 15))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofWeakMessage(&_storage, fieldNumber: 15, oneofPresence: (8, 15), as: ModuleC.Test_MessageC.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   public var oneofEnumC: ModuleC.Test_EnumC {
     get { return _storage.enumValue(at: 24, fieldNumber: 16, default: .unspecified, oneofPresence: (8, 16)) }
-    set { _uniqueStorage().updateEnumValue(at: 24, fieldNumber: 16, to: newValue, oneofPresence: (8, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateEnumValue(at: 24, fieldNumber: 16, to: newValue, oneofPresence: (8, 16))
+    }
   }
 
   public nonisolated enum OneOf_OneofB: Swift.Equatable, Swift.Sendable {
@@ -189,14 +312,10 @@ public nonisolated struct Test_MessageA: @unchecked Swift.Sendable {
     }
   }
 
-  public init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in a.proto.
@@ -213,13 +332,20 @@ nonisolated extension Test_MessageA {
   public var Test_extMessage: ModuleB.Test_MessageB {
     get { _protobuf_extensionStorage().messageValue(of: Test_Extensions_ext_message) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Test_Extensions_ext_message, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.ensureWeakMessageModifySlot(for: Test_Extensions_ext_message)
+      var _protobuf_val = _protobuf_ext.takeWeakMessage(at: _protobuf_slot, as: ModuleB.Test_MessageB.self)
+      defer { _protobuf_ext.finishModifyWeakMessage(_protobuf_val, at: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Test_Extensions_ext_message`
   /// has been explicitly set.
   public var hasTest_extMessage: Bool { _protobuf_extensionStorage().hasValue(for: Test_Extensions_ext_message) }
   /// Clears the value of extension `Test_Extensions_ext_message`.
   /// Subsequent reads from it will return its default value.
-  public mutating func clearTest_extMessage() { _protobuf_uniqueExtensionStorage().clearValue(of: Test_Extensions_ext_message) }
+  public mutating func clearTest_extMessage() { _protobuf_clearExtensionValue(of: Test_Extensions_ext_message) }
 
   public var Test_extEnum: ModuleB.Test_EnumB {
     get { _protobuf_extensionStorage().enumValue(of: Test_Extensions_ext_enum, default: .unspecified) }
@@ -230,28 +356,49 @@ nonisolated extension Test_MessageA {
   public var hasTest_extEnum: Bool { _protobuf_extensionStorage().hasValue(for: Test_Extensions_ext_enum) }
   /// Clears the value of extension `Test_Extensions_ext_enum`.
   /// Subsequent reads from it will return its default value.
-  public mutating func clearTest_extEnum() { _protobuf_uniqueExtensionStorage().clearValue(of: Test_Extensions_ext_enum) }
+  public mutating func clearTest_extEnum() { _protobuf_clearExtensionValue(of: Test_Extensions_ext_enum) }
 
   public var Test_extRepeatedMessage: [ModuleB.Test_MessageB] {
     get { _protobuf_extensionStorage().value(of: Test_Extensions_ext_repeated_message, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Test_Extensions_ext_repeated_message, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Test_Extensions_ext_repeated_message)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [ModuleB.Test_MessageB].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: Test_Extensions_ext_repeated_message, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   public var Test_extRepeatedEnum: [ModuleB.Test_EnumB] {
     get { _protobuf_extensionStorage().value(of: Test_Extensions_ext_repeated_enum, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Test_Extensions_ext_repeated_enum, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Test_Extensions_ext_repeated_enum)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [ModuleB.Test_EnumB].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: Test_Extensions_ext_repeated_enum, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   public var Test_extMessageC: ModuleC.Test_MessageC {
     get { _protobuf_extensionStorage().messageValue(of: Test_Extensions_ext_message_c) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Test_Extensions_ext_message_c, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.ensureWeakMessageModifySlot(for: Test_Extensions_ext_message_c)
+      var _protobuf_val = _protobuf_ext.takeWeakMessage(at: _protobuf_slot, as: ModuleC.Test_MessageC.self)
+      defer { _protobuf_ext.finishModifyWeakMessage(_protobuf_val, at: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Test_Extensions_ext_message_c`
   /// has been explicitly set.
   public var hasTest_extMessageC: Bool { _protobuf_extensionStorage().hasValue(for: Test_Extensions_ext_message_c) }
   /// Clears the value of extension `Test_Extensions_ext_message_c`.
   /// Subsequent reads from it will return its default value.
-  public mutating func clearTest_extMessageC() { _protobuf_uniqueExtensionStorage().clearValue(of: Test_Extensions_ext_message_c) }
+  public mutating func clearTest_extMessageC() { _protobuf_clearExtensionValue(of: Test_Extensions_ext_message_c) }
 
   public var Test_extEnumC: ModuleC.Test_EnumC {
     get { _protobuf_extensionStorage().enumValue(of: Test_Extensions_ext_enum_c, default: .unspecified) }
@@ -262,16 +409,30 @@ nonisolated extension Test_MessageA {
   public var hasTest_extEnumC: Bool { _protobuf_extensionStorage().hasValue(for: Test_Extensions_ext_enum_c) }
   /// Clears the value of extension `Test_Extensions_ext_enum_c`.
   /// Subsequent reads from it will return its default value.
-  public mutating func clearTest_extEnumC() { _protobuf_uniqueExtensionStorage().clearValue(of: Test_Extensions_ext_enum_c) }
+  public mutating func clearTest_extEnumC() { _protobuf_clearExtensionValue(of: Test_Extensions_ext_enum_c) }
 
   public var Test_extRepeatedMessageC: [ModuleC.Test_MessageC] {
     get { _protobuf_extensionStorage().value(of: Test_Extensions_ext_repeated_message_c, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Test_Extensions_ext_repeated_message_c, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Test_Extensions_ext_repeated_message_c)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [ModuleC.Test_MessageC].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: Test_Extensions_ext_repeated_message_c, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   public var Test_extRepeatedEnumC: [ModuleC.Test_EnumC] {
     get { _protobuf_extensionStorage().value(of: Test_Extensions_ext_repeated_enum_c, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Test_Extensions_ext_repeated_enum_c, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Test_Extensions_ext_repeated_enum_c)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [ModuleC.Test_EnumC].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: Test_Extensions_ext_repeated_enum_c, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
 }

@@ -38,39 +38,67 @@ nonisolated struct Pb_CppFeatures: @unchecked Swift.Sendable {
   /// fields.
   var legacyClosedEnum: Bool {
     get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `legacyClosedEnum` has been explicitly set.
   var hasLegacyClosedEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `legacyClosedEnum`. Subsequent reads from it will return its default value.
-  mutating func clearLegacyClosedEnum() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 1)) }
+  mutating func clearLegacyClosedEnum() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
+  }
 
   var stringType: Pb_CppFeatures.StringType {
     get { _storage.value(at: 4, default: .unknown, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `stringType` has been explicitly set.
   var hasStringType: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `stringType`. Subsequent reads from it will return its default value.
-  mutating func clearStringType() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 2)) }
+  mutating func clearStringType() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 2))
+  }
 
   var enumNameUsesStringView: Bool {
     get { _storage.value(at: 2, default: false, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `enumNameUsesStringView` has been explicitly set.
   var hasEnumNameUsesStringView: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `enumNameUsesStringView`. Subsequent reads from it will return its default value.
-  mutating func clearEnumNameUsesStringView() { _uniqueStorage().clearValue(at: 2, type: Bool.self, hasBit: (0, 4)) }
+  mutating func clearEnumNameUsesStringView() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2, type: Bool.self, hasBit: (0, 4))
+  }
 
   var repeatedType: Pb_CppFeatures.RepeatedType {
     get { _storage.value(at: 8, default: .unknown, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `repeatedType` has been explicitly set.
   var hasRepeatedType: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `repeatedType`. Subsequent reads from it will return its default value.
-  mutating func clearRepeatedType() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 8)) }
+  mutating func clearRepeatedType() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 8, hasBit: (0, 8))
+  }
 
   nonisolated enum StringType: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
     case unknown = 0
@@ -101,14 +129,10 @@ nonisolated struct Pb_CppFeatures: @unchecked Swift.Sendable {
 
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in cpp_features.proto.
@@ -125,13 +149,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FeatureSet {
   var Pb_cpp: Pb_CppFeatures {
     get { _protobuf_extensionStorage().value(of: Pb_Extensions_cpp, default: Pb_CppFeatures()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Pb_Extensions_cpp, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Pb_Extensions_cpp)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Pb_CppFeatures.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Pb_Extensions_cpp, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Pb_Extensions_cpp`
   /// has been explicitly set.
   var hasPb_cpp: Bool { _protobuf_extensionStorage().hasValue(for: Pb_Extensions_cpp) }
   /// Clears the value of extension `Pb_Extensions_cpp`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearPb_cpp() { _protobuf_uniqueExtensionStorage().clearValue(of: Pb_Extensions_cpp) }
+  mutating func clearPb_cpp() { _protobuf_clearExtensionValue(of: Pb_Extensions_cpp) }
 
 }
 

@@ -37,13 +37,20 @@ nonisolated extension ModuleA.Test_MessageA {
   public var Test_extMessageD: ModuleD.Test_MessageD {
     get { _protobuf_extensionStorage().messageValue(of: Test_Extensions_ext_message_d) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Test_Extensions_ext_message_d, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.ensureWeakMessageModifySlot(for: Test_Extensions_ext_message_d)
+      var _protobuf_val = _protobuf_ext.takeWeakMessage(at: _protobuf_slot, as: ModuleD.Test_MessageD.self)
+      defer { _protobuf_ext.finishModifyWeakMessage(_protobuf_val, at: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Test_Extensions_ext_message_d`
   /// has been explicitly set.
   public var hasTest_extMessageD: Bool { _protobuf_extensionStorage().hasValue(for: Test_Extensions_ext_message_d) }
   /// Clears the value of extension `Test_Extensions_ext_message_d`.
   /// Subsequent reads from it will return its default value.
-  public mutating func clearTest_extMessageD() { _protobuf_uniqueExtensionStorage().clearValue(of: Test_Extensions_ext_message_d) }
+  public mutating func clearTest_extMessageD() { _protobuf_clearExtensionValue(of: Test_Extensions_ext_message_d) }
 
   public var Test_extEnumD: ModuleD.Test_EnumD {
     get { _protobuf_extensionStorage().enumValue(of: Test_Extensions_ext_enum_d, default: .unspecified) }
@@ -54,16 +61,30 @@ nonisolated extension ModuleA.Test_MessageA {
   public var hasTest_extEnumD: Bool { _protobuf_extensionStorage().hasValue(for: Test_Extensions_ext_enum_d) }
   /// Clears the value of extension `Test_Extensions_ext_enum_d`.
   /// Subsequent reads from it will return its default value.
-  public mutating func clearTest_extEnumD() { _protobuf_uniqueExtensionStorage().clearValue(of: Test_Extensions_ext_enum_d) }
+  public mutating func clearTest_extEnumD() { _protobuf_clearExtensionValue(of: Test_Extensions_ext_enum_d) }
 
   public var Test_extRepeatedMessageD: [ModuleD.Test_MessageD] {
     get { _protobuf_extensionStorage().value(of: Test_Extensions_ext_repeated_message_d, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Test_Extensions_ext_repeated_message_d, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Test_Extensions_ext_repeated_message_d)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [ModuleD.Test_MessageD].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: Test_Extensions_ext_repeated_message_d, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   public var Test_extRepeatedEnumD: [ModuleD.Test_EnumD] {
     get { _protobuf_extensionStorage().value(of: Test_Extensions_ext_repeated_enum_d, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Test_Extensions_ext_repeated_enum_d, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Test_Extensions_ext_repeated_enum_d)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [ModuleD.Test_EnumD].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: Test_Extensions_ext_repeated_enum_d, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
 }

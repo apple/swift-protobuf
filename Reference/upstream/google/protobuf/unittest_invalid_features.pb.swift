@@ -34,17 +34,21 @@ nonisolated struct Pb_TestInvalidFeatures: @unchecked Swift.Sendable {
 
   var repeatedFeature: [Int32] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 1), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in unittest_invalid_features.proto.
@@ -61,13 +65,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FeatureSet {
   var Pb_testInvalid: Pb_TestInvalidFeatures {
     get { _protobuf_extensionStorage().value(of: Pb_Extensions_test_invalid, default: Pb_TestInvalidFeatures()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Pb_Extensions_test_invalid, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Pb_Extensions_test_invalid)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Pb_TestInvalidFeatures.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Pb_Extensions_test_invalid, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Pb_Extensions_test_invalid`
   /// has been explicitly set.
   var hasPb_testInvalid: Bool { _protobuf_extensionStorage().hasValue(for: Pb_Extensions_test_invalid) }
   /// Clears the value of extension `Pb_Extensions_test_invalid`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearPb_testInvalid() { _protobuf_uniqueExtensionStorage().clearValue(of: Pb_Extensions_test_invalid) }
+  mutating func clearPb_testInvalid() { _protobuf_clearExtensionValue(of: Pb_Extensions_test_invalid) }
 
 }
 

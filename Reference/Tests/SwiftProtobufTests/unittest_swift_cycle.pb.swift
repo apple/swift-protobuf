@@ -56,39 +56,71 @@ nonisolated struct SwiftProtoTesting_CycleFoo: @unchecked Swift.Sendable {
 
   var aFoo: SwiftProtoTesting_CycleFoo {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_CycleFoo.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `aFoo` has been explicitly set.
   var hasAFoo: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `aFoo`. Subsequent reads from it will return its default value.
-  mutating func clearAFoo() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtoTesting_CycleFoo.self, hasBit: (0, 1)) }
+  mutating func clearAFoo() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_CycleFoo.self, hasBit: (0, 1))
+  }
 
   var aBar: SwiftProtoTesting_CycleBar {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SwiftProtoTesting_CycleBar.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `aBar` has been explicitly set.
   var hasABar: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `aBar`. Subsequent reads from it will return its default value.
-  mutating func clearABar() { _uniqueStorage().clearValue(atIndex: 1, type: SwiftProtoTesting_CycleBar.self, hasBit: (0, 2)) }
+  mutating func clearABar() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: SwiftProtoTesting_CycleBar.self, hasBit: (0, 2))
+  }
 
   var aBaz: SwiftProtoTesting_CycleBaz {
     get { _storage.messageValue(atIndex: 2, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 2, hasBit: (0, 4), as: SwiftProtoTesting_CycleBaz.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `aBaz` has been explicitly set.
   var hasABaz: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `aBaz`. Subsequent reads from it will return its default value.
-  mutating func clearABaz() { _uniqueStorage().clearValue(atIndex: 2, type: SwiftProtoTesting_CycleBaz.self, hasBit: (0, 4)) }
+  mutating func clearABaz() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: SwiftProtoTesting_CycleBaz.self, hasBit: (0, 4))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_CycleBar: @unchecked Swift.Sendable {
@@ -98,39 +130,71 @@ nonisolated struct SwiftProtoTesting_CycleBar: @unchecked Swift.Sendable {
 
   var aBar: SwiftProtoTesting_CycleBar {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_CycleBar.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `aBar` has been explicitly set.
   var hasABar: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `aBar`. Subsequent reads from it will return its default value.
-  mutating func clearABar() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtoTesting_CycleBar.self, hasBit: (0, 1)) }
+  mutating func clearABar() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_CycleBar.self, hasBit: (0, 1))
+  }
 
   var aBaz: SwiftProtoTesting_CycleBaz {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SwiftProtoTesting_CycleBaz.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `aBaz` has been explicitly set.
   var hasABaz: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `aBaz`. Subsequent reads from it will return its default value.
-  mutating func clearABaz() { _uniqueStorage().clearValue(atIndex: 1, type: SwiftProtoTesting_CycleBaz.self, hasBit: (0, 2)) }
+  mutating func clearABaz() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: SwiftProtoTesting_CycleBaz.self, hasBit: (0, 2))
+  }
 
   var aFoo: SwiftProtoTesting_CycleFoo {
     get { _storage.messageValue(atIndex: 2, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 2, hasBit: (0, 4), as: SwiftProtoTesting_CycleFoo.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `aFoo` has been explicitly set.
   var hasAFoo: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `aFoo`. Subsequent reads from it will return its default value.
-  mutating func clearAFoo() { _uniqueStorage().clearValue(atIndex: 2, type: SwiftProtoTesting_CycleFoo.self, hasBit: (0, 4)) }
+  mutating func clearAFoo() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: SwiftProtoTesting_CycleFoo.self, hasBit: (0, 4))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_CycleBaz: @unchecked Swift.Sendable {
@@ -140,39 +204,71 @@ nonisolated struct SwiftProtoTesting_CycleBaz: @unchecked Swift.Sendable {
 
   var aBaz: SwiftProtoTesting_CycleBaz {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_CycleBaz.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `aBaz` has been explicitly set.
   var hasABaz: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `aBaz`. Subsequent reads from it will return its default value.
-  mutating func clearABaz() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtoTesting_CycleBaz.self, hasBit: (0, 1)) }
+  mutating func clearABaz() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_CycleBaz.self, hasBit: (0, 1))
+  }
 
   var aFoo: SwiftProtoTesting_CycleFoo {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SwiftProtoTesting_CycleFoo.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `aFoo` has been explicitly set.
   var hasAFoo: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `aFoo`. Subsequent reads from it will return its default value.
-  mutating func clearAFoo() { _uniqueStorage().clearValue(atIndex: 1, type: SwiftProtoTesting_CycleFoo.self, hasBit: (0, 2)) }
+  mutating func clearAFoo() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: SwiftProtoTesting_CycleFoo.self, hasBit: (0, 2))
+  }
 
   var aBar: SwiftProtoTesting_CycleBar {
     get { _storage.messageValue(atIndex: 2, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 2, hasBit: (0, 4), as: SwiftProtoTesting_CycleBar.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `aBar` has been explicitly set.
   var hasABar: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `aBar`. Subsequent reads from it will return its default value.
-  mutating func clearABar() { _uniqueStorage().clearValue(atIndex: 2, type: SwiftProtoTesting_CycleBar.self, hasBit: (0, 4)) }
+  mutating func clearABar() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: SwiftProtoTesting_CycleBar.self, hasBit: (0, 4))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

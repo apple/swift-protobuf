@@ -224,201 +224,344 @@ nonisolated struct CustomFeatures_TestCustomFeatures: @unchecked Swift.Sendable 
 
   var fileFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 4, default: .testEnumFeatureUnknown, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `fileFeature` has been explicitly set.
   var hasFileFeature: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `fileFeature`. Subsequent reads from it will return its default value.
-  mutating func clearFileFeature() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+  mutating func clearFileFeature() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+  }
 
   var extensionRangeFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 8, default: .testEnumFeatureUnknown, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `extensionRangeFeature` has been explicitly set.
   var hasExtensionRangeFeature: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `extensionRangeFeature`. Subsequent reads from it will return its default value.
-  mutating func clearExtensionRangeFeature() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 2)) }
+  mutating func clearExtensionRangeFeature() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 8, hasBit: (0, 2))
+  }
 
   var messageFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 12, default: .testEnumFeatureUnknown, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `messageFeature` has been explicitly set.
   var hasMessageFeature: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `messageFeature`. Subsequent reads from it will return its default value.
-  mutating func clearMessageFeature() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 4)) }
+  mutating func clearMessageFeature() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 12, hasBit: (0, 4))
+  }
 
   var fieldFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 16, default: .testEnumFeatureUnknown, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `fieldFeature` has been explicitly set.
   var hasFieldFeature: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `fieldFeature`. Subsequent reads from it will return its default value.
-  mutating func clearFieldFeature() { _uniqueStorage().clearEnumValue(at: 16, hasBit: (0, 8)) }
+  mutating func clearFieldFeature() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 16, hasBit: (0, 8))
+  }
 
   var oneofFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 20, default: .testEnumFeatureUnknown, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `oneofFeature` has been explicitly set.
   var hasOneofFeature: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `oneofFeature`. Subsequent reads from it will return its default value.
-  mutating func clearOneofFeature() { _uniqueStorage().clearEnumValue(at: 20, hasBit: (0, 16)) }
+  mutating func clearOneofFeature() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 20, hasBit: (0, 16))
+  }
 
   var enumFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 24, default: .testEnumFeatureUnknown, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `enumFeature` has been explicitly set.
   var hasEnumFeature: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `enumFeature`. Subsequent reads from it will return its default value.
-  mutating func clearEnumFeature() { _uniqueStorage().clearEnumValue(at: 24, hasBit: (0, 32)) }
+  mutating func clearEnumFeature() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 24, hasBit: (0, 32))
+  }
 
   var enumEntryFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 28, default: .testEnumFeatureUnknown, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `enumEntryFeature` has been explicitly set.
   var hasEnumEntryFeature: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `enumEntryFeature`. Subsequent reads from it will return its default value.
-  mutating func clearEnumEntryFeature() { _uniqueStorage().clearEnumValue(at: 28, hasBit: (0, 64)) }
+  mutating func clearEnumEntryFeature() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 28, hasBit: (0, 64))
+  }
 
   var serviceFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 32, default: .testEnumFeatureUnknown, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
   }
   /// Returns true if `serviceFeature` has been explicitly set.
   var hasServiceFeature: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `serviceFeature`. Subsequent reads from it will return its default value.
-  mutating func clearServiceFeature() { _uniqueStorage().clearEnumValue(at: 32, hasBit: (0, 128)) }
+  mutating func clearServiceFeature() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 32, hasBit: (0, 128))
+  }
 
   var methodFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 36, default: .testEnumFeatureUnknown, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 36, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 36, to: newValue, willBeSet: true, hasBit: (1, 1))
+    }
   }
   /// Returns true if `methodFeature` has been explicitly set.
   var hasMethodFeature: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `methodFeature`. Subsequent reads from it will return its default value.
-  mutating func clearMethodFeature() { _uniqueStorage().clearEnumValue(at: 36, hasBit: (1, 1)) }
+  mutating func clearMethodFeature() {
+    guard _storage.isPresent(hasBit: (1, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 36, hasBit: (1, 1))
+  }
 
   var multipleFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 40, default: .testEnumFeatureUnknown, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (1, 2))
+    }
   }
   /// Returns true if `multipleFeature` has been explicitly set.
   var hasMultipleFeature: Swift.Bool { _storage.isPresent(hasBit: (1, 2)) }
   /// Clears the value of `multipleFeature`. Subsequent reads from it will return its default value.
-  mutating func clearMultipleFeature() { _uniqueStorage().clearEnumValue(at: 40, hasBit: (1, 2)) }
+  mutating func clearMultipleFeature() {
+    guard _storage.isPresent(hasBit: (1, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 40, hasBit: (1, 2))
+  }
 
   var boolFieldFeature: Bool {
     get { _storage.value(at: 3, default: false, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (1, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (1, 4))
+    }
   }
   /// Returns true if `boolFieldFeature` has been explicitly set.
   var hasBoolFieldFeature: Swift.Bool { _storage.isPresent(hasBit: (1, 4)) }
   /// Clears the value of `boolFieldFeature`. Subsequent reads from it will return its default value.
-  mutating func clearBoolFieldFeature() { _uniqueStorage().clearValue(at: 3, type: Bool.self, hasBit: (1, 4)) }
+  mutating func clearBoolFieldFeature() {
+    guard _storage.isPresent(hasBit: (1, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 3, type: Bool.self, hasBit: (1, 4))
+  }
 
   var sourceFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 44, default: .testEnumFeatureUnknown, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(at: 44, to: newValue, willBeSet: true, hasBit: (1, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 44, to: newValue, willBeSet: true, hasBit: (1, 8))
+    }
   }
   /// Returns true if `sourceFeature` has been explicitly set.
   var hasSourceFeature: Swift.Bool { _storage.isPresent(hasBit: (1, 8)) }
   /// Clears the value of `sourceFeature`. Subsequent reads from it will return its default value.
-  mutating func clearSourceFeature() { _uniqueStorage().clearEnumValue(at: 44, hasBit: (1, 8)) }
+  mutating func clearSourceFeature() {
+    guard _storage.isPresent(hasBit: (1, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 44, hasBit: (1, 8))
+  }
 
   var sourceFeature2: CustomFeatures_EnumFeature {
     get { _storage.value(at: 48, default: .testEnumFeatureUnknown, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (1, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (1, 16))
+    }
   }
   /// Returns true if `sourceFeature2` has been explicitly set.
   var hasSourceFeature2: Swift.Bool { _storage.isPresent(hasBit: (1, 16)) }
   /// Clears the value of `sourceFeature2`. Subsequent reads from it will return its default value.
-  mutating func clearSourceFeature2() { _uniqueStorage().clearEnumValue(at: 48, hasBit: (1, 16)) }
+  mutating func clearSourceFeature2() {
+    guard _storage.isPresent(hasBit: (1, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 48, hasBit: (1, 16))
+  }
 
   var removedFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 52, default: .testEnumFeatureUnknown, hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(at: 52, to: newValue, willBeSet: true, hasBit: (1, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 52, to: newValue, willBeSet: true, hasBit: (1, 32))
+    }
   }
   /// Returns true if `removedFeature` has been explicitly set.
   var hasRemovedFeature: Swift.Bool { _storage.isPresent(hasBit: (1, 32)) }
   /// Clears the value of `removedFeature`. Subsequent reads from it will return its default value.
-  mutating func clearRemovedFeature() { _uniqueStorage().clearEnumValue(at: 52, hasBit: (1, 32)) }
+  mutating func clearRemovedFeature() {
+    guard _storage.isPresent(hasBit: (1, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 52, hasBit: (1, 32))
+  }
 
   var sameEditionRemovedFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 68, default: .testEnumFeatureUnknown, hasBit: (2, 2)) }
-    set { _uniqueStorage().updateValue(at: 68, to: newValue, willBeSet: true, hasBit: (2, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 68, to: newValue, willBeSet: true, hasBit: (2, 2))
+    }
   }
   /// Returns true if `sameEditionRemovedFeature` has been explicitly set.
   var hasSameEditionRemovedFeature: Swift.Bool { _storage.isPresent(hasBit: (2, 2)) }
   /// Clears the value of `sameEditionRemovedFeature`. Subsequent reads from it will return its default value.
-  mutating func clearSameEditionRemovedFeature() { _uniqueStorage().clearEnumValue(at: 68, hasBit: (2, 2)) }
+  mutating func clearSameEditionRemovedFeature() {
+    guard _storage.isPresent(hasBit: (2, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 68, hasBit: (2, 2))
+  }
 
   var futureFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 56, default: .testEnumFeatureUnknown, hasBit: (1, 64)) }
-    set { _uniqueStorage().updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (1, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (1, 64))
+    }
   }
   /// Returns true if `futureFeature` has been explicitly set.
   var hasFutureFeature: Swift.Bool { _storage.isPresent(hasBit: (1, 64)) }
   /// Clears the value of `futureFeature`. Subsequent reads from it will return its default value.
-  mutating func clearFutureFeature() { _uniqueStorage().clearEnumValue(at: 56, hasBit: (1, 64)) }
+  mutating func clearFutureFeature() {
+    guard _storage.isPresent(hasBit: (1, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 56, hasBit: (1, 64))
+  }
 
   var legacyFeature: CustomFeatures_EnumFeature {
     get { _storage.value(at: 60, default: .testEnumFeatureUnknown, hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(at: 60, to: newValue, willBeSet: true, hasBit: (1, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 60, to: newValue, willBeSet: true, hasBit: (1, 128))
+    }
   }
   /// Returns true if `legacyFeature` has been explicitly set.
   var hasLegacyFeature: Swift.Bool { _storage.isPresent(hasBit: (1, 128)) }
   /// Clears the value of `legacyFeature`. Subsequent reads from it will return its default value.
-  mutating func clearLegacyFeature() { _uniqueStorage().clearEnumValue(at: 60, hasBit: (1, 128)) }
+  mutating func clearLegacyFeature() {
+    guard _storage.isPresent(hasBit: (1, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 60, hasBit: (1, 128))
+  }
 
   var valueLifetimeFeature: CustomFeatures_ValueLifetimeFeature {
     get { _storage.value(at: 64, default: .testValueLifetimeUnknown, hasBit: (2, 1)) }
-    set { _uniqueStorage().updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (2, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (2, 1))
+    }
   }
   /// Returns true if `valueLifetimeFeature` has been explicitly set.
   var hasValueLifetimeFeature: Swift.Bool { _storage.isPresent(hasBit: (2, 1)) }
   /// Clears the value of `valueLifetimeFeature`. Subsequent reads from it will return its default value.
-  mutating func clearValueLifetimeFeature() { _uniqueStorage().clearEnumValue(at: 64, hasBit: (2, 1)) }
+  mutating func clearValueLifetimeFeature() {
+    guard _storage.isPresent(hasBit: (2, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 64, hasBit: (2, 1))
+  }
 
   var newUnstableFeature: CustomFeatures_UnstableEnumFeature {
     get { _storage.value(at: 72, default: .testUnstableEnumFeatureUnknown, hasBit: (2, 4)) }
-    set { _uniqueStorage().updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (2, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (2, 4))
+    }
   }
   /// Returns true if `newUnstableFeature` has been explicitly set.
   var hasNewUnstableFeature: Swift.Bool { _storage.isPresent(hasBit: (2, 4)) }
   /// Clears the value of `newUnstableFeature`. Subsequent reads from it will return its default value.
-  mutating func clearNewUnstableFeature() { _uniqueStorage().clearEnumValue(at: 72, hasBit: (2, 4)) }
+  mutating func clearNewUnstableFeature() {
+    guard _storage.isPresent(hasBit: (2, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 72, hasBit: (2, 4))
+  }
 
   var unstableExistingFeature: CustomFeatures_UnstableEnumFeature {
     get { _storage.value(at: 76, default: .testUnstableEnumFeatureUnknown, hasBit: (2, 8)) }
-    set { _uniqueStorage().updateValue(at: 76, to: newValue, willBeSet: true, hasBit: (2, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 76, to: newValue, willBeSet: true, hasBit: (2, 8))
+    }
   }
   /// Returns true if `unstableExistingFeature` has been explicitly set.
   var hasUnstableExistingFeature: Swift.Bool { _storage.isPresent(hasBit: (2, 8)) }
   /// Clears the value of `unstableExistingFeature`. Subsequent reads from it will return its default value.
-  mutating func clearUnstableExistingFeature() { _uniqueStorage().clearEnumValue(at: 76, hasBit: (2, 8)) }
+  mutating func clearUnstableExistingFeature() {
+    guard _storage.isPresent(hasBit: (2, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 76, hasBit: (2, 8))
+  }
 
   var removedUnstableFeature: CustomFeatures_UnstableEnumFeature {
     get { _storage.value(at: 80, default: .testUnstableEnumFeatureUnknown, hasBit: (2, 16)) }
-    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (2, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (2, 16))
+    }
   }
   /// Returns true if `removedUnstableFeature` has been explicitly set.
   var hasRemovedUnstableFeature: Swift.Bool { _storage.isPresent(hasBit: (2, 16)) }
   /// Clears the value of `removedUnstableFeature`. Subsequent reads from it will return its default value.
-  mutating func clearRemovedUnstableFeature() { _uniqueStorage().clearEnumValue(at: 80, hasBit: (2, 16)) }
+  mutating func clearRemovedUnstableFeature() {
+    guard _storage.isPresent(hasBit: (2, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 80, hasBit: (2, 16))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in unittest_custom_features.proto.
@@ -435,13 +578,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FeatureSet {
   var CustomFeatures_test: CustomFeatures_TestCustomFeatures {
     get { _protobuf_extensionStorage().value(of: CustomFeatures_Extensions_test, default: CustomFeatures_TestCustomFeatures()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: CustomFeatures_Extensions_test, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: CustomFeatures_Extensions_test)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: CustomFeatures_TestCustomFeatures.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: CustomFeatures_Extensions_test, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `CustomFeatures_Extensions_test`
   /// has been explicitly set.
   var hasCustomFeatures_test: Bool { _protobuf_extensionStorage().hasValue(for: CustomFeatures_Extensions_test) }
   /// Clears the value of extension `CustomFeatures_Extensions_test`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearCustomFeatures_test() { _protobuf_uniqueExtensionStorage().clearValue(of: CustomFeatures_Extensions_test) }
+  mutating func clearCustomFeatures_test() { _protobuf_clearExtensionValue(of: CustomFeatures_Extensions_test) }
 
 }
 

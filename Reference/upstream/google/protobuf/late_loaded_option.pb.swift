@@ -27,21 +27,24 @@ nonisolated struct Proto2Unittest_LateLoadedOption: @unchecked Swift.Sendable {
 
   var value: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `value` has been explicitly set.
   var hasValue: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `value`. Subsequent reads from it will return its default value.
-  mutating func clearValue() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearValue() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in late_loaded_option.proto.
@@ -58,13 +61,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_MessageOptions {
   var Proto2Unittest_LateLoadedOption_ext: Proto2Unittest_LateLoadedOption {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_LateLoadedOption.Extensions.ext, default: Proto2Unittest_LateLoadedOption()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_LateLoadedOption.Extensions.ext, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_LateLoadedOption.Extensions.ext)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_LateLoadedOption.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_LateLoadedOption.Extensions.ext, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_LateLoadedOption.Extensions.ext`
   /// has been explicitly set.
   var hasProto2Unittest_LateLoadedOption_ext: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_LateLoadedOption.Extensions.ext) }
   /// Clears the value of extension `Proto2Unittest_LateLoadedOption.Extensions.ext`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_LateLoadedOption_ext() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_LateLoadedOption.Extensions.ext) }
+  mutating func clearProto2Unittest_LateLoadedOption_ext() { _protobuf_clearExtensionValue(of: Proto2Unittest_LateLoadedOption.Extensions.ext) }
 
 }
 

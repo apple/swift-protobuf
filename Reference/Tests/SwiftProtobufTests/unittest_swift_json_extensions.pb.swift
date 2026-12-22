@@ -51,13 +51,20 @@ nonisolated extension SwiftProtoTesting_TestAllExtensions {
   var SwiftProtoTesting_jsonValueExtension: SwiftProtobuf.Google_Protobuf_Value {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_Extensions_json_value_extension, default: SwiftProtobuf.Google_Protobuf_Value()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_Extensions_json_value_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_Extensions_json_value_extension)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: SwiftProtobuf.Google_Protobuf_Value.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: SwiftProtoTesting_Extensions_json_value_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `SwiftProtoTesting_Extensions_json_value_extension`
   /// has been explicitly set.
   var hasSwiftProtoTesting_jsonValueExtension: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extensions_json_value_extension) }
   /// Clears the value of extension `SwiftProtoTesting_Extensions_json_value_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_jsonValueExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extensions_json_value_extension) }
+  mutating func clearSwiftProtoTesting_jsonValueExtension() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extensions_json_value_extension) }
 
   var SwiftProtoTesting_jsonNullValueExtension: SwiftProtobuf.Google_Protobuf_NullValue {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_Extensions_json_null_value_extension, default: .nullValue) }
@@ -68,16 +75,30 @@ nonisolated extension SwiftProtoTesting_TestAllExtensions {
   var hasSwiftProtoTesting_jsonNullValueExtension: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_Extensions_json_null_value_extension) }
   /// Clears the value of extension `SwiftProtoTesting_Extensions_json_null_value_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_jsonNullValueExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_Extensions_json_null_value_extension) }
+  mutating func clearSwiftProtoTesting_jsonNullValueExtension() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_Extensions_json_null_value_extension) }
 
   var SwiftProtoTesting_jsonRepeatedValueExtension: [SwiftProtobuf.Google_Protobuf_Value] {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_Extensions_json_repeated_value_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_Extensions_json_repeated_value_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_Extensions_json_repeated_value_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [SwiftProtobuf.Google_Protobuf_Value].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: SwiftProtoTesting_Extensions_json_repeated_value_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var SwiftProtoTesting_jsonRepeatedNullValueExtension: [SwiftProtobuf.Google_Protobuf_NullValue] {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_Extensions_json_repeated_null_value_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_Extensions_json_repeated_null_value_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_Extensions_json_repeated_null_value_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [SwiftProtobuf.Google_Protobuf_NullValue].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: SwiftProtoTesting_Extensions_json_repeated_null_value_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
 }

@@ -50,21 +50,40 @@ nonisolated struct SwiftProtoTesting_Extend_EnumOptionalDefault: @unchecked Swif
     /// implement heap-backed storage.
     var message: SwiftProtoTesting_Extend_EnumOptionalDefault.NestedMessage {
       get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
+      _modify {
+        let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_Extend_EnumOptionalDefault.NestedMessage.self)
+        defer { Swift.withExtendedLifetime(_storage) {} }
+        yield &_protobuf_ptr.pointee
+      }
     }
     /// Returns true if `message` has been explicitly set.
     var hasMessage: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `message`. Subsequent reads from it will return its default value.
-    mutating func clearMessage() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtoTesting_Extend_EnumOptionalDefault.NestedMessage.self, hasBit: (0, 1)) }
+    mutating func clearMessage() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Extend_EnumOptionalDefault.NestedMessage.self, hasBit: (0, 1))
+    }
 
     var optionalEnum: SwiftProtoTesting_Extend_EnumOptionalDefault.NestedMessage.Enum {
       get { _storage.value(at: 4, default: .foo, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `optionalEnum` has been explicitly set.
     var hasOptionalEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `optionalEnum`. Subsequent reads from it will return its default value.
-    mutating func clearOptionalEnum() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 2)) }
+    mutating func clearOptionalEnum() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearEnumValue(at: 4, hasBit: (0, 2))
+    }
 
     nonisolated enum Enum: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
       case foo = 0
@@ -75,14 +94,10 @@ nonisolated struct SwiftProtoTesting_Extend_EnumOptionalDefault: @unchecked Swif
 
     }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
   nonisolated struct NestedMessage2: @unchecked Swift.Sendable {
@@ -92,12 +107,19 @@ nonisolated struct SwiftProtoTesting_Extend_EnumOptionalDefault: @unchecked Swif
 
     var optionalEnum: SwiftProtoTesting_Extend_EnumOptionalDefault.NestedMessage2.Enum {
       get { _storage.value(at: 4, default: .foo, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `optionalEnum` has been explicitly set.
     var hasOptionalEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `optionalEnum`. Subsequent reads from it will return its default value.
-    mutating func clearOptionalEnum() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+    mutating func clearOptionalEnum() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+    }
 
     nonisolated enum Enum: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
       case foo = 0
@@ -108,24 +130,16 @@ nonisolated struct SwiftProtoTesting_Extend_EnumOptionalDefault: @unchecked Swif
 
     }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

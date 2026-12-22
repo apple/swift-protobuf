@@ -26,14 +26,10 @@ nonisolated struct ProtobufUnittest_Proto3FileExtensions: @unchecked Swift.Senda
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in unittest_proto3_extensions.proto.
@@ -56,11 +52,18 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FileOptions {
   var hasProtobufUnittest_Proto3FileExtensions_singularInt: Bool { _protobuf_extensionStorage().hasValue(for: ProtobufUnittest_Proto3FileExtensions.Extensions.singular_int) }
   /// Clears the value of extension `ProtobufUnittest_Proto3FileExtensions.Extensions.singular_int`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProtobufUnittest_Proto3FileExtensions_singularInt() { _protobuf_uniqueExtensionStorage().clearValue(of: ProtobufUnittest_Proto3FileExtensions.Extensions.singular_int) }
+  mutating func clearProtobufUnittest_Proto3FileExtensions_singularInt() { _protobuf_clearExtensionValue(of: ProtobufUnittest_Proto3FileExtensions.Extensions.singular_int) }
 
   var ProtobufUnittest_Proto3FileExtensions_repeatedInt: [Int32] {
     get { _protobuf_extensionStorage().value(of: ProtobufUnittest_Proto3FileExtensions.Extensions.repeated_int, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: ProtobufUnittest_Proto3FileExtensions.Extensions.repeated_int, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: ProtobufUnittest_Proto3FileExtensions.Extensions.repeated_int)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Int32].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: ProtobufUnittest_Proto3FileExtensions.Extensions.repeated_int, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
 }

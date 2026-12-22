@@ -28,14 +28,10 @@ nonisolated struct ProtobufLazyTest_LazyTestAllExtensions: @unchecked Swift.Send
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct ProtobufLazyTest_TestUnverifiedLazyWithExtensions: @unchecked Swift.Sendable {
@@ -45,21 +41,29 @@ nonisolated struct ProtobufLazyTest_TestUnverifiedLazyWithExtensions: @unchecked
 
   var field: ProtobufLazyTest_LazyTestAllExtensions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: ProtobufLazyTest_LazyTestAllExtensions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `field` has been explicitly set.
   var hasField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `field`. Subsequent reads from it will return its default value.
-  mutating func clearField() { _uniqueStorage().clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1)) }
+  mutating func clearField() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct ProtobufLazyTest_TestVerifiedLazyWithExtensions: @unchecked Swift.Sendable {
@@ -69,21 +73,29 @@ nonisolated struct ProtobufLazyTest_TestVerifiedLazyWithExtensions: @unchecked S
 
   var field: ProtobufLazyTest_LazyTestAllExtensions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: ProtobufLazyTest_LazyTestAllExtensions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `field` has been explicitly set.
   var hasField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `field`. Subsequent reads from it will return its default value.
-  mutating func clearField() { _uniqueStorage().clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1)) }
+  mutating func clearField() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct ProtobufLazyTest_TestEagerWithExtensions: @unchecked Swift.Sendable {
@@ -93,21 +105,29 @@ nonisolated struct ProtobufLazyTest_TestEagerWithExtensions: @unchecked Swift.Se
 
   var field: ProtobufLazyTest_LazyTestAllExtensions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: ProtobufLazyTest_LazyTestAllExtensions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `field` has been explicitly set.
   var hasField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `field`. Subsequent reads from it will return its default value.
-  mutating func clearField() { _uniqueStorage().clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1)) }
+  mutating func clearField() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct ProtobufLazyTest_TestNestedLazyNested: @unchecked Swift.Sendable {
@@ -117,21 +137,29 @@ nonisolated struct ProtobufLazyTest_TestNestedLazyNested: @unchecked Swift.Senda
 
   var submessage: ProtobufLazyTest_LazyTestAllExtensions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: ProtobufLazyTest_LazyTestAllExtensions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `submessage` has been explicitly set.
   var hasSubmessage: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `submessage`. Subsequent reads from it will return its default value.
-  mutating func clearSubmessage() { _uniqueStorage().clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1)) }
+  mutating func clearSubmessage() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct ProtobufLazyTest_TestNestedLazy: @unchecked Swift.Sendable {
@@ -141,21 +169,29 @@ nonisolated struct ProtobufLazyTest_TestNestedLazy: @unchecked Swift.Sendable {
 
   var nested: ProtobufLazyTest_TestNestedLazyNested {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: ProtobufLazyTest_TestNestedLazyNested.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `nested` has been explicitly set.
   var hasNested: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `nested`. Subsequent reads from it will return its default value.
-  mutating func clearNested() { _uniqueStorage().clearValue(atIndex: 0, type: ProtobufLazyTest_TestNestedLazyNested.self, hasBit: (0, 1)) }
+  mutating func clearNested() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: ProtobufLazyTest_TestNestedLazyNested.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct ProtobufLazyTest_TestNestedEagerNested: @unchecked Swift.Sendable {
@@ -165,21 +201,29 @@ nonisolated struct ProtobufLazyTest_TestNestedEagerNested: @unchecked Swift.Send
 
   var submessage: ProtobufLazyTest_LazyTestAllExtensions {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: ProtobufLazyTest_LazyTestAllExtensions.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `submessage` has been explicitly set.
   var hasSubmessage: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `submessage`. Subsequent reads from it will return its default value.
-  mutating func clearSubmessage() { _uniqueStorage().clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1)) }
+  mutating func clearSubmessage() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct ProtobufLazyTest_TestNestedEager: @unchecked Swift.Sendable {
@@ -189,21 +233,29 @@ nonisolated struct ProtobufLazyTest_TestNestedEager: @unchecked Swift.Sendable {
 
   var nested: ProtobufLazyTest_TestNestedEagerNested {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: ProtobufLazyTest_TestNestedEagerNested.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `nested` has been explicitly set.
   var hasNested: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `nested`. Subsequent reads from it will return its default value.
-  mutating func clearNested() { _uniqueStorage().clearValue(atIndex: 0, type: ProtobufLazyTest_TestNestedEagerNested.self, hasBit: (0, 1)) }
+  mutating func clearNested() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: ProtobufLazyTest_TestNestedEagerNested.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in lazy_field_test.proto.
@@ -226,7 +278,7 @@ nonisolated extension ProtobufLazyTest_LazyTestAllExtensions {
   var hasProtobufLazyTest_LazyTestAllExtensions_int200: Bool { _protobuf_extensionStorage().hasValue(for: ProtobufLazyTest_LazyTestAllExtensions.Extensions.int_200) }
   /// Clears the value of extension `ProtobufLazyTest_LazyTestAllExtensions.Extensions.int_200`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProtobufLazyTest_LazyTestAllExtensions_int200() { _protobuf_uniqueExtensionStorage().clearValue(of: ProtobufLazyTest_LazyTestAllExtensions.Extensions.int_200) }
+  mutating func clearProtobufLazyTest_LazyTestAllExtensions_int200() { _protobuf_clearExtensionValue(of: ProtobufLazyTest_LazyTestAllExtensions.Extensions.int_200) }
 
 }
 

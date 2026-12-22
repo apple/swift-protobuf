@@ -37,21 +37,24 @@ nonisolated struct Pb_File_CppFileOptions: @unchecked Swift.Sendable {
   /// namespace.
   var namespace: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `namespace` has been explicitly set.
   var hasNamespace: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `namespace`. Subsequent reads from it will return its default value.
-  mutating func clearNamespace() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearNamespace() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in cpp_file_options.proto.
@@ -68,13 +71,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FileOptions {
   var Pb_File_cpp: Pb_File_CppFileOptions {
     get { _protobuf_extensionStorage().value(of: Pb_File_Extensions_cpp, default: Pb_File_CppFileOptions()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Pb_File_Extensions_cpp, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Pb_File_Extensions_cpp)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Pb_File_CppFileOptions.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Pb_File_Extensions_cpp, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Pb_File_Extensions_cpp`
   /// has been explicitly set.
   var hasPb_File_cpp: Bool { _protobuf_extensionStorage().hasValue(for: Pb_File_Extensions_cpp) }
   /// Clears the value of extension `Pb_File_Extensions_cpp`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearPb_File_cpp() { _protobuf_uniqueExtensionStorage().clearValue(of: Pb_File_Extensions_cpp) }
+  mutating func clearPb_File_cpp() { _protobuf_clearExtensionValue(of: Pb_File_Extensions_cpp) }
 
 }
 

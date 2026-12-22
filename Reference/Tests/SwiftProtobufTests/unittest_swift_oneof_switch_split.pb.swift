@@ -51,39 +51,67 @@ nonisolated struct SwiftProtoTesting_SwitchSplit_SwitchSplitMessage: @unchecked 
   /// Regular fields that split the oneof into chunks
   var regularField002: Int32 {
     get { _storage.value(at: 12, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `regularField002` has been explicitly set.
   var hasRegularField002: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `regularField002`. Subsequent reads from it will return its default value.
-  mutating func clearRegularField002() { _uniqueStorage().clearValue(at: 12, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearRegularField002() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 12, type: Int32.self, hasBit: (0, 1))
+  }
 
   var regularField251: Int32 {
     get { _storage.value(at: 1008, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 1008, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1008, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `regularField251` has been explicitly set.
   var hasRegularField251: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `regularField251`. Subsequent reads from it will return its default value.
-  mutating func clearRegularField251() { _uniqueStorage().clearValue(at: 1008, type: Int32.self, hasBit: (0, 2)) }
+  mutating func clearRegularField251() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1008, type: Int32.self, hasBit: (0, 2))
+  }
 
   var regularField502: Int32 {
     get { _storage.value(at: 2012, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 2012, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2012, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `regularField502` has been explicitly set.
   var hasRegularField502: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `regularField502`. Subsequent reads from it will return its default value.
-  mutating func clearRegularField502() { _uniqueStorage().clearValue(at: 2012, type: Int32.self, hasBit: (0, 4)) }
+  mutating func clearRegularField502() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2012, type: Int32.self, hasBit: (0, 4))
+  }
 
   var regularField509: Int32 {
     get { _storage.value(at: 2040, default: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 2040, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2040, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `regularField509` has been explicitly set.
   var hasRegularField509: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `regularField509`. Subsequent reads from it will return its default value.
-  mutating func clearRegularField509() { _uniqueStorage().clearValue(at: 2040, type: Int32.self, hasBit: (0, 8)) }
+  mutating func clearRegularField509() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2040, type: Int32.self, hasBit: (0, 8))
+  }
 
   var value: SwiftProtoTesting_SwitchSplit_SwitchSplitMessage.OneOf_Value? {
     get {
@@ -601,7 +629,11 @@ nonisolated struct SwiftProtoTesting_SwitchSplit_SwitchSplitMessage: @unchecked 
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil:
+        if _storage.populatedOneofMember(at: 4) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 4)
+        }
       case .field001(let value)?: self.field001 = value
       case .field003(let value)?: self.field003 = value
       case .field004(let value)?: self.field004 = value
@@ -1114,2532 +1146,4050 @@ nonisolated struct SwiftProtoTesting_SwitchSplit_SwitchSplitMessage: @unchecked 
 
   var field001: Int32 {
     get { return _storage.value(at: 8, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, oneofPresence: (4, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, oneofPresence: (4, 1))
+    }
   }
 
   var field003: Int32 {
     get { return _storage.value(at: 16, oneofPresence: (4, 3)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (4, 3)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, oneofPresence: (4, 3))
+    }
   }
 
   var field004: Int32 {
     get { return _storage.value(at: 20, oneofPresence: (4, 4)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, oneofPresence: (4, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 20, to: newValue, oneofPresence: (4, 4))
+    }
   }
 
   var field005: Int32 {
     get { return _storage.value(at: 24, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, oneofPresence: (4, 5)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, oneofPresence: (4, 5))
+    }
   }
 
   var field006: Int32 {
     get { return _storage.value(at: 28, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, oneofPresence: (4, 6)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 28, to: newValue, oneofPresence: (4, 6))
+    }
   }
 
   var field007: Int32 {
     get { return _storage.value(at: 32, oneofPresence: (4, 7)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, oneofPresence: (4, 7)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 32, to: newValue, oneofPresence: (4, 7))
+    }
   }
 
   var field008: Int32 {
     get { return _storage.value(at: 36, oneofPresence: (4, 8)) }
-    set { _uniqueStorage().updateValue(at: 36, to: newValue, oneofPresence: (4, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 36, to: newValue, oneofPresence: (4, 8))
+    }
   }
 
   var field009: Int32 {
     get { return _storage.value(at: 40, oneofPresence: (4, 9)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, oneofPresence: (4, 9)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 40, to: newValue, oneofPresence: (4, 9))
+    }
   }
 
   var field010: Int32 {
     get { return _storage.value(at: 204, oneofPresence: (4, 50)) }
-    set { _uniqueStorage().updateValue(at: 204, to: newValue, oneofPresence: (4, 50)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 204, to: newValue, oneofPresence: (4, 50))
+    }
   }
 
   var field011: Int32 {
     get { return _storage.value(at: 48, oneofPresence: (4, 11)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, oneofPresence: (4, 11)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 48, to: newValue, oneofPresence: (4, 11))
+    }
   }
 
   var field012: Int32 {
     get { return _storage.value(at: 52, oneofPresence: (4, 12)) }
-    set { _uniqueStorage().updateValue(at: 52, to: newValue, oneofPresence: (4, 12)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 52, to: newValue, oneofPresence: (4, 12))
+    }
   }
 
   var field013: Int32 {
     get { return _storage.value(at: 56, oneofPresence: (4, 13)) }
-    set { _uniqueStorage().updateValue(at: 56, to: newValue, oneofPresence: (4, 13)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 56, to: newValue, oneofPresence: (4, 13))
+    }
   }
 
   var field014: Int32 {
     get { return _storage.value(at: 60, oneofPresence: (4, 14)) }
-    set { _uniqueStorage().updateValue(at: 60, to: newValue, oneofPresence: (4, 14)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 60, to: newValue, oneofPresence: (4, 14))
+    }
   }
 
   var field015: Int32 {
     get { return _storage.value(at: 64, oneofPresence: (4, 15)) }
-    set { _uniqueStorage().updateValue(at: 64, to: newValue, oneofPresence: (4, 15)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 64, to: newValue, oneofPresence: (4, 15))
+    }
   }
 
   var field016: Int32 {
     get { return _storage.value(at: 68, oneofPresence: (4, 16)) }
-    set { _uniqueStorage().updateValue(at: 68, to: newValue, oneofPresence: (4, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 68, to: newValue, oneofPresence: (4, 16))
+    }
   }
 
   var field017: Int32 {
     get { return _storage.value(at: 72, oneofPresence: (4, 17)) }
-    set { _uniqueStorage().updateValue(at: 72, to: newValue, oneofPresence: (4, 17)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 72, to: newValue, oneofPresence: (4, 17))
+    }
   }
 
   var field018: Int32 {
     get { return _storage.value(at: 76, oneofPresence: (4, 18)) }
-    set { _uniqueStorage().updateValue(at: 76, to: newValue, oneofPresence: (4, 18)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 76, to: newValue, oneofPresence: (4, 18))
+    }
   }
 
   var field019: Int32 {
     get { return _storage.value(at: 80, oneofPresence: (4, 19)) }
-    set { _uniqueStorage().updateValue(at: 80, to: newValue, oneofPresence: (4, 19)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 80, to: newValue, oneofPresence: (4, 19))
+    }
   }
 
   var field020: Int32 {
     get { return _storage.value(at: 84, oneofPresence: (4, 20)) }
-    set { _uniqueStorage().updateValue(at: 84, to: newValue, oneofPresence: (4, 20)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 84, to: newValue, oneofPresence: (4, 20))
+    }
   }
 
   var field021: Int32 {
     get { return _storage.value(at: 88, oneofPresence: (4, 21)) }
-    set { _uniqueStorage().updateValue(at: 88, to: newValue, oneofPresence: (4, 21)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 88, to: newValue, oneofPresence: (4, 21))
+    }
   }
 
   var field022: Int32 {
     get { return _storage.value(at: 92, oneofPresence: (4, 22)) }
-    set { _uniqueStorage().updateValue(at: 92, to: newValue, oneofPresence: (4, 22)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 92, to: newValue, oneofPresence: (4, 22))
+    }
   }
 
   var field023: Int32 {
     get { return _storage.value(at: 96, oneofPresence: (4, 23)) }
-    set { _uniqueStorage().updateValue(at: 96, to: newValue, oneofPresence: (4, 23)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 96, to: newValue, oneofPresence: (4, 23))
+    }
   }
 
   var field024: Int32 {
     get { return _storage.value(at: 100, oneofPresence: (4, 24)) }
-    set { _uniqueStorage().updateValue(at: 100, to: newValue, oneofPresence: (4, 24)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 100, to: newValue, oneofPresence: (4, 24))
+    }
   }
 
   var field025: Int32 {
     get { return _storage.value(at: 104, oneofPresence: (4, 25)) }
-    set { _uniqueStorage().updateValue(at: 104, to: newValue, oneofPresence: (4, 25)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 104, to: newValue, oneofPresence: (4, 25))
+    }
   }
 
   var field026: Int32 {
     get { return _storage.value(at: 108, oneofPresence: (4, 26)) }
-    set { _uniqueStorage().updateValue(at: 108, to: newValue, oneofPresence: (4, 26)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 108, to: newValue, oneofPresence: (4, 26))
+    }
   }
 
   var field027: Int32 {
     get { return _storage.value(at: 112, oneofPresence: (4, 27)) }
-    set { _uniqueStorage().updateValue(at: 112, to: newValue, oneofPresence: (4, 27)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 112, to: newValue, oneofPresence: (4, 27))
+    }
   }
 
   var field028: Int32 {
     get { return _storage.value(at: 116, oneofPresence: (4, 28)) }
-    set { _uniqueStorage().updateValue(at: 116, to: newValue, oneofPresence: (4, 28)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 116, to: newValue, oneofPresence: (4, 28))
+    }
   }
 
   var field029: Int32 {
     get { return _storage.value(at: 120, oneofPresence: (4, 29)) }
-    set { _uniqueStorage().updateValue(at: 120, to: newValue, oneofPresence: (4, 29)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 120, to: newValue, oneofPresence: (4, 29))
+    }
   }
 
   var field030: Int32 {
     get { return _storage.value(at: 124, oneofPresence: (4, 30)) }
-    set { _uniqueStorage().updateValue(at: 124, to: newValue, oneofPresence: (4, 30)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 124, to: newValue, oneofPresence: (4, 30))
+    }
   }
 
   var field031: Int32 {
     get { return _storage.value(at: 128, oneofPresence: (4, 31)) }
-    set { _uniqueStorage().updateValue(at: 128, to: newValue, oneofPresence: (4, 31)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 128, to: newValue, oneofPresence: (4, 31))
+    }
   }
 
   var field032: Int32 {
     get { return _storage.value(at: 132, oneofPresence: (4, 32)) }
-    set { _uniqueStorage().updateValue(at: 132, to: newValue, oneofPresence: (4, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 132, to: newValue, oneofPresence: (4, 32))
+    }
   }
 
   var field033: Int32 {
     get { return _storage.value(at: 136, oneofPresence: (4, 33)) }
-    set { _uniqueStorage().updateValue(at: 136, to: newValue, oneofPresence: (4, 33)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 136, to: newValue, oneofPresence: (4, 33))
+    }
   }
 
   var field034: Int32 {
     get { return _storage.value(at: 140, oneofPresence: (4, 34)) }
-    set { _uniqueStorage().updateValue(at: 140, to: newValue, oneofPresence: (4, 34)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 140, to: newValue, oneofPresence: (4, 34))
+    }
   }
 
   var field035: Int32 {
     get { return _storage.value(at: 144, oneofPresence: (4, 35)) }
-    set { _uniqueStorage().updateValue(at: 144, to: newValue, oneofPresence: (4, 35)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 144, to: newValue, oneofPresence: (4, 35))
+    }
   }
 
   var field036: Int32 {
     get { return _storage.value(at: 148, oneofPresence: (4, 36)) }
-    set { _uniqueStorage().updateValue(at: 148, to: newValue, oneofPresence: (4, 36)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 148, to: newValue, oneofPresence: (4, 36))
+    }
   }
 
   var field037: Int32 {
     get { return _storage.value(at: 152, oneofPresence: (4, 37)) }
-    set { _uniqueStorage().updateValue(at: 152, to: newValue, oneofPresence: (4, 37)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 152, to: newValue, oneofPresence: (4, 37))
+    }
   }
 
   var field038: Int32 {
     get { return _storage.value(at: 156, oneofPresence: (4, 38)) }
-    set { _uniqueStorage().updateValue(at: 156, to: newValue, oneofPresence: (4, 38)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 156, to: newValue, oneofPresence: (4, 38))
+    }
   }
 
   var field039: Int32 {
     get { return _storage.value(at: 160, oneofPresence: (4, 39)) }
-    set { _uniqueStorage().updateValue(at: 160, to: newValue, oneofPresence: (4, 39)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 160, to: newValue, oneofPresence: (4, 39))
+    }
   }
 
   var field040: Int32 {
     get { return _storage.value(at: 164, oneofPresence: (4, 40)) }
-    set { _uniqueStorage().updateValue(at: 164, to: newValue, oneofPresence: (4, 40)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 164, to: newValue, oneofPresence: (4, 40))
+    }
   }
 
   var field041: Int32 {
     get { return _storage.value(at: 168, oneofPresence: (4, 41)) }
-    set { _uniqueStorage().updateValue(at: 168, to: newValue, oneofPresence: (4, 41)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 168, to: newValue, oneofPresence: (4, 41))
+    }
   }
 
   var field042: Int32 {
     get { return _storage.value(at: 172, oneofPresence: (4, 42)) }
-    set { _uniqueStorage().updateValue(at: 172, to: newValue, oneofPresence: (4, 42)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 172, to: newValue, oneofPresence: (4, 42))
+    }
   }
 
   var field043: Int32 {
     get { return _storage.value(at: 176, oneofPresence: (4, 43)) }
-    set { _uniqueStorage().updateValue(at: 176, to: newValue, oneofPresence: (4, 43)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 176, to: newValue, oneofPresence: (4, 43))
+    }
   }
 
   var field044: Int32 {
     get { return _storage.value(at: 180, oneofPresence: (4, 44)) }
-    set { _uniqueStorage().updateValue(at: 180, to: newValue, oneofPresence: (4, 44)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 180, to: newValue, oneofPresence: (4, 44))
+    }
   }
 
   var field045: Int32 {
     get { return _storage.value(at: 184, oneofPresence: (4, 45)) }
-    set { _uniqueStorage().updateValue(at: 184, to: newValue, oneofPresence: (4, 45)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 184, to: newValue, oneofPresence: (4, 45))
+    }
   }
 
   var field046: Int32 {
     get { return _storage.value(at: 188, oneofPresence: (4, 46)) }
-    set { _uniqueStorage().updateValue(at: 188, to: newValue, oneofPresence: (4, 46)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 188, to: newValue, oneofPresence: (4, 46))
+    }
   }
 
   var field047: Int32 {
     get { return _storage.value(at: 192, oneofPresence: (4, 47)) }
-    set { _uniqueStorage().updateValue(at: 192, to: newValue, oneofPresence: (4, 47)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 192, to: newValue, oneofPresence: (4, 47))
+    }
   }
 
   var field048: Int32 {
     get { return _storage.value(at: 196, oneofPresence: (4, 48)) }
-    set { _uniqueStorage().updateValue(at: 196, to: newValue, oneofPresence: (4, 48)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 196, to: newValue, oneofPresence: (4, 48))
+    }
   }
 
   var field049: Int32 {
     get { return _storage.value(at: 200, oneofPresence: (4, 49)) }
-    set { _uniqueStorage().updateValue(at: 200, to: newValue, oneofPresence: (4, 49)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 200, to: newValue, oneofPresence: (4, 49))
+    }
   }
 
   var field050: Int32 {
     get { return _storage.value(at: 44, oneofPresence: (4, 10)) }
-    set { _uniqueStorage().updateValue(at: 44, to: newValue, oneofPresence: (4, 10)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 44, to: newValue, oneofPresence: (4, 10))
+    }
   }
 
   var field051: Int32 {
     get { return _storage.value(at: 208, oneofPresence: (4, 51)) }
-    set { _uniqueStorage().updateValue(at: 208, to: newValue, oneofPresence: (4, 51)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 208, to: newValue, oneofPresence: (4, 51))
+    }
   }
 
   var field052: Int32 {
     get { return _storage.value(at: 212, oneofPresence: (4, 52)) }
-    set { _uniqueStorage().updateValue(at: 212, to: newValue, oneofPresence: (4, 52)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 212, to: newValue, oneofPresence: (4, 52))
+    }
   }
 
   var field053: Int32 {
     get { return _storage.value(at: 216, oneofPresence: (4, 53)) }
-    set { _uniqueStorage().updateValue(at: 216, to: newValue, oneofPresence: (4, 53)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 216, to: newValue, oneofPresence: (4, 53))
+    }
   }
 
   var field054: Int32 {
     get { return _storage.value(at: 220, oneofPresence: (4, 54)) }
-    set { _uniqueStorage().updateValue(at: 220, to: newValue, oneofPresence: (4, 54)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 220, to: newValue, oneofPresence: (4, 54))
+    }
   }
 
   var field055: Int32 {
     get { return _storage.value(at: 224, oneofPresence: (4, 55)) }
-    set { _uniqueStorage().updateValue(at: 224, to: newValue, oneofPresence: (4, 55)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 224, to: newValue, oneofPresence: (4, 55))
+    }
   }
 
   var field056: Int32 {
     get { return _storage.value(at: 228, oneofPresence: (4, 56)) }
-    set { _uniqueStorage().updateValue(at: 228, to: newValue, oneofPresence: (4, 56)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 228, to: newValue, oneofPresence: (4, 56))
+    }
   }
 
   var field057: Int32 {
     get { return _storage.value(at: 232, oneofPresence: (4, 57)) }
-    set { _uniqueStorage().updateValue(at: 232, to: newValue, oneofPresence: (4, 57)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 232, to: newValue, oneofPresence: (4, 57))
+    }
   }
 
   var field058: Int32 {
     get { return _storage.value(at: 236, oneofPresence: (4, 58)) }
-    set { _uniqueStorage().updateValue(at: 236, to: newValue, oneofPresence: (4, 58)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 236, to: newValue, oneofPresence: (4, 58))
+    }
   }
 
   var field059: Int32 {
     get { return _storage.value(at: 240, oneofPresence: (4, 59)) }
-    set { _uniqueStorage().updateValue(at: 240, to: newValue, oneofPresence: (4, 59)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 240, to: newValue, oneofPresence: (4, 59))
+    }
   }
 
   var field060: Int32 {
     get { return _storage.value(at: 244, oneofPresence: (4, 60)) }
-    set { _uniqueStorage().updateValue(at: 244, to: newValue, oneofPresence: (4, 60)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 244, to: newValue, oneofPresence: (4, 60))
+    }
   }
 
   var field061: Int32 {
     get { return _storage.value(at: 248, oneofPresence: (4, 61)) }
-    set { _uniqueStorage().updateValue(at: 248, to: newValue, oneofPresence: (4, 61)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 248, to: newValue, oneofPresence: (4, 61))
+    }
   }
 
   var field062: Int32 {
     get { return _storage.value(at: 252, oneofPresence: (4, 62)) }
-    set { _uniqueStorage().updateValue(at: 252, to: newValue, oneofPresence: (4, 62)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 252, to: newValue, oneofPresence: (4, 62))
+    }
   }
 
   var field063: Int32 {
     get { return _storage.value(at: 256, oneofPresence: (4, 63)) }
-    set { _uniqueStorage().updateValue(at: 256, to: newValue, oneofPresence: (4, 63)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 256, to: newValue, oneofPresence: (4, 63))
+    }
   }
 
   var field064: Int32 {
     get { return _storage.value(at: 260, oneofPresence: (4, 64)) }
-    set { _uniqueStorage().updateValue(at: 260, to: newValue, oneofPresence: (4, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 260, to: newValue, oneofPresence: (4, 64))
+    }
   }
 
   var field065: Int32 {
     get { return _storage.value(at: 264, oneofPresence: (4, 65)) }
-    set { _uniqueStorage().updateValue(at: 264, to: newValue, oneofPresence: (4, 65)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 264, to: newValue, oneofPresence: (4, 65))
+    }
   }
 
   var field066: Int32 {
     get { return _storage.value(at: 268, oneofPresence: (4, 66)) }
-    set { _uniqueStorage().updateValue(at: 268, to: newValue, oneofPresence: (4, 66)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 268, to: newValue, oneofPresence: (4, 66))
+    }
   }
 
   var field067: Int32 {
     get { return _storage.value(at: 272, oneofPresence: (4, 67)) }
-    set { _uniqueStorage().updateValue(at: 272, to: newValue, oneofPresence: (4, 67)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 272, to: newValue, oneofPresence: (4, 67))
+    }
   }
 
   var field068: Int32 {
     get { return _storage.value(at: 276, oneofPresence: (4, 68)) }
-    set { _uniqueStorage().updateValue(at: 276, to: newValue, oneofPresence: (4, 68)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 276, to: newValue, oneofPresence: (4, 68))
+    }
   }
 
   var field069: Int32 {
     get { return _storage.value(at: 280, oneofPresence: (4, 69)) }
-    set { _uniqueStorage().updateValue(at: 280, to: newValue, oneofPresence: (4, 69)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 280, to: newValue, oneofPresence: (4, 69))
+    }
   }
 
   var field070: Int32 {
     get { return _storage.value(at: 284, oneofPresence: (4, 70)) }
-    set { _uniqueStorage().updateValue(at: 284, to: newValue, oneofPresence: (4, 70)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 284, to: newValue, oneofPresence: (4, 70))
+    }
   }
 
   var field071: Int32 {
     get { return _storage.value(at: 288, oneofPresence: (4, 71)) }
-    set { _uniqueStorage().updateValue(at: 288, to: newValue, oneofPresence: (4, 71)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 288, to: newValue, oneofPresence: (4, 71))
+    }
   }
 
   var field072: Int32 {
     get { return _storage.value(at: 292, oneofPresence: (4, 72)) }
-    set { _uniqueStorage().updateValue(at: 292, to: newValue, oneofPresence: (4, 72)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 292, to: newValue, oneofPresence: (4, 72))
+    }
   }
 
   var field073: Int32 {
     get { return _storage.value(at: 296, oneofPresence: (4, 73)) }
-    set { _uniqueStorage().updateValue(at: 296, to: newValue, oneofPresence: (4, 73)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 296, to: newValue, oneofPresence: (4, 73))
+    }
   }
 
   var field074: Int32 {
     get { return _storage.value(at: 300, oneofPresence: (4, 74)) }
-    set { _uniqueStorage().updateValue(at: 300, to: newValue, oneofPresence: (4, 74)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 300, to: newValue, oneofPresence: (4, 74))
+    }
   }
 
   var field075: Int32 {
     get { return _storage.value(at: 304, oneofPresence: (4, 75)) }
-    set { _uniqueStorage().updateValue(at: 304, to: newValue, oneofPresence: (4, 75)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 304, to: newValue, oneofPresence: (4, 75))
+    }
   }
 
   var field076: Int32 {
     get { return _storage.value(at: 308, oneofPresence: (4, 76)) }
-    set { _uniqueStorage().updateValue(at: 308, to: newValue, oneofPresence: (4, 76)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 308, to: newValue, oneofPresence: (4, 76))
+    }
   }
 
   var field077: Int32 {
     get { return _storage.value(at: 312, oneofPresence: (4, 77)) }
-    set { _uniqueStorage().updateValue(at: 312, to: newValue, oneofPresence: (4, 77)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 312, to: newValue, oneofPresence: (4, 77))
+    }
   }
 
   var field078: Int32 {
     get { return _storage.value(at: 316, oneofPresence: (4, 78)) }
-    set { _uniqueStorage().updateValue(at: 316, to: newValue, oneofPresence: (4, 78)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 316, to: newValue, oneofPresence: (4, 78))
+    }
   }
 
   var field079: Int32 {
     get { return _storage.value(at: 320, oneofPresence: (4, 79)) }
-    set { _uniqueStorage().updateValue(at: 320, to: newValue, oneofPresence: (4, 79)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 320, to: newValue, oneofPresence: (4, 79))
+    }
   }
 
   var field080: Int32 {
     get { return _storage.value(at: 324, oneofPresence: (4, 80)) }
-    set { _uniqueStorage().updateValue(at: 324, to: newValue, oneofPresence: (4, 80)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 324, to: newValue, oneofPresence: (4, 80))
+    }
   }
 
   var field081: Int32 {
     get { return _storage.value(at: 328, oneofPresence: (4, 81)) }
-    set { _uniqueStorage().updateValue(at: 328, to: newValue, oneofPresence: (4, 81)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 328, to: newValue, oneofPresence: (4, 81))
+    }
   }
 
   var field082: Int32 {
     get { return _storage.value(at: 332, oneofPresence: (4, 82)) }
-    set { _uniqueStorage().updateValue(at: 332, to: newValue, oneofPresence: (4, 82)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 332, to: newValue, oneofPresence: (4, 82))
+    }
   }
 
   var field083: Int32 {
     get { return _storage.value(at: 336, oneofPresence: (4, 83)) }
-    set { _uniqueStorage().updateValue(at: 336, to: newValue, oneofPresence: (4, 83)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 336, to: newValue, oneofPresence: (4, 83))
+    }
   }
 
   var field084: Int32 {
     get { return _storage.value(at: 340, oneofPresence: (4, 84)) }
-    set { _uniqueStorage().updateValue(at: 340, to: newValue, oneofPresence: (4, 84)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 340, to: newValue, oneofPresence: (4, 84))
+    }
   }
 
   var field085: Int32 {
     get { return _storage.value(at: 344, oneofPresence: (4, 85)) }
-    set { _uniqueStorage().updateValue(at: 344, to: newValue, oneofPresence: (4, 85)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 344, to: newValue, oneofPresence: (4, 85))
+    }
   }
 
   var field086: Int32 {
     get { return _storage.value(at: 348, oneofPresence: (4, 86)) }
-    set { _uniqueStorage().updateValue(at: 348, to: newValue, oneofPresence: (4, 86)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 348, to: newValue, oneofPresence: (4, 86))
+    }
   }
 
   var field087: Int32 {
     get { return _storage.value(at: 352, oneofPresence: (4, 87)) }
-    set { _uniqueStorage().updateValue(at: 352, to: newValue, oneofPresence: (4, 87)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 352, to: newValue, oneofPresence: (4, 87))
+    }
   }
 
   var field088: Int32 {
     get { return _storage.value(at: 356, oneofPresence: (4, 88)) }
-    set { _uniqueStorage().updateValue(at: 356, to: newValue, oneofPresence: (4, 88)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 356, to: newValue, oneofPresence: (4, 88))
+    }
   }
 
   var field089: Int32 {
     get { return _storage.value(at: 360, oneofPresence: (4, 89)) }
-    set { _uniqueStorage().updateValue(at: 360, to: newValue, oneofPresence: (4, 89)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 360, to: newValue, oneofPresence: (4, 89))
+    }
   }
 
   var field090: Int32 {
     get { return _storage.value(at: 364, oneofPresence: (4, 90)) }
-    set { _uniqueStorage().updateValue(at: 364, to: newValue, oneofPresence: (4, 90)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 364, to: newValue, oneofPresence: (4, 90))
+    }
   }
 
   var field091: Int32 {
     get { return _storage.value(at: 368, oneofPresence: (4, 91)) }
-    set { _uniqueStorage().updateValue(at: 368, to: newValue, oneofPresence: (4, 91)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 368, to: newValue, oneofPresence: (4, 91))
+    }
   }
 
   var field092: Int32 {
     get { return _storage.value(at: 372, oneofPresence: (4, 92)) }
-    set { _uniqueStorage().updateValue(at: 372, to: newValue, oneofPresence: (4, 92)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 372, to: newValue, oneofPresence: (4, 92))
+    }
   }
 
   var field093: Int32 {
     get { return _storage.value(at: 376, oneofPresence: (4, 93)) }
-    set { _uniqueStorage().updateValue(at: 376, to: newValue, oneofPresence: (4, 93)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 376, to: newValue, oneofPresence: (4, 93))
+    }
   }
 
   var field094: Int32 {
     get { return _storage.value(at: 380, oneofPresence: (4, 94)) }
-    set { _uniqueStorage().updateValue(at: 380, to: newValue, oneofPresence: (4, 94)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 380, to: newValue, oneofPresence: (4, 94))
+    }
   }
 
   var field095: Int32 {
     get { return _storage.value(at: 384, oneofPresence: (4, 95)) }
-    set { _uniqueStorage().updateValue(at: 384, to: newValue, oneofPresence: (4, 95)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 384, to: newValue, oneofPresence: (4, 95))
+    }
   }
 
   var field096: Int32 {
     get { return _storage.value(at: 388, oneofPresence: (4, 96)) }
-    set { _uniqueStorage().updateValue(at: 388, to: newValue, oneofPresence: (4, 96)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 388, to: newValue, oneofPresence: (4, 96))
+    }
   }
 
   var field097: Int32 {
     get { return _storage.value(at: 392, oneofPresence: (4, 97)) }
-    set { _uniqueStorage().updateValue(at: 392, to: newValue, oneofPresence: (4, 97)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 392, to: newValue, oneofPresence: (4, 97))
+    }
   }
 
   var field098: Int32 {
     get { return _storage.value(at: 396, oneofPresence: (4, 98)) }
-    set { _uniqueStorage().updateValue(at: 396, to: newValue, oneofPresence: (4, 98)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 396, to: newValue, oneofPresence: (4, 98))
+    }
   }
 
   var field099: Int32 {
     get { return _storage.value(at: 400, oneofPresence: (4, 99)) }
-    set { _uniqueStorage().updateValue(at: 400, to: newValue, oneofPresence: (4, 99)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 400, to: newValue, oneofPresence: (4, 99))
+    }
   }
 
   var field100: Int32 {
     get { return _storage.value(at: 804, oneofPresence: (4, 200)) }
-    set { _uniqueStorage().updateValue(at: 804, to: newValue, oneofPresence: (4, 200)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 804, to: newValue, oneofPresence: (4, 200))
+    }
   }
 
   var field101: Int32 {
     get { return _storage.value(at: 408, oneofPresence: (4, 101)) }
-    set { _uniqueStorage().updateValue(at: 408, to: newValue, oneofPresence: (4, 101)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 408, to: newValue, oneofPresence: (4, 101))
+    }
   }
 
   var field102: Int32 {
     get { return _storage.value(at: 412, oneofPresence: (4, 102)) }
-    set { _uniqueStorage().updateValue(at: 412, to: newValue, oneofPresence: (4, 102)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 412, to: newValue, oneofPresence: (4, 102))
+    }
   }
 
   var field103: Int32 {
     get { return _storage.value(at: 416, oneofPresence: (4, 103)) }
-    set { _uniqueStorage().updateValue(at: 416, to: newValue, oneofPresence: (4, 103)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 416, to: newValue, oneofPresence: (4, 103))
+    }
   }
 
   var field104: Int32 {
     get { return _storage.value(at: 420, oneofPresence: (4, 104)) }
-    set { _uniqueStorage().updateValue(at: 420, to: newValue, oneofPresence: (4, 104)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 420, to: newValue, oneofPresence: (4, 104))
+    }
   }
 
   var field105: Int32 {
     get { return _storage.value(at: 424, oneofPresence: (4, 105)) }
-    set { _uniqueStorage().updateValue(at: 424, to: newValue, oneofPresence: (4, 105)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 424, to: newValue, oneofPresence: (4, 105))
+    }
   }
 
   var field106: Int32 {
     get { return _storage.value(at: 428, oneofPresence: (4, 106)) }
-    set { _uniqueStorage().updateValue(at: 428, to: newValue, oneofPresence: (4, 106)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 428, to: newValue, oneofPresence: (4, 106))
+    }
   }
 
   var field107: Int32 {
     get { return _storage.value(at: 432, oneofPresence: (4, 107)) }
-    set { _uniqueStorage().updateValue(at: 432, to: newValue, oneofPresence: (4, 107)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 432, to: newValue, oneofPresence: (4, 107))
+    }
   }
 
   var field108: Int32 {
     get { return _storage.value(at: 436, oneofPresence: (4, 108)) }
-    set { _uniqueStorage().updateValue(at: 436, to: newValue, oneofPresence: (4, 108)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 436, to: newValue, oneofPresence: (4, 108))
+    }
   }
 
   var field109: Int32 {
     get { return _storage.value(at: 440, oneofPresence: (4, 109)) }
-    set { _uniqueStorage().updateValue(at: 440, to: newValue, oneofPresence: (4, 109)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 440, to: newValue, oneofPresence: (4, 109))
+    }
   }
 
   var field110: Int32 {
     get { return _storage.value(at: 444, oneofPresence: (4, 110)) }
-    set { _uniqueStorage().updateValue(at: 444, to: newValue, oneofPresence: (4, 110)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 444, to: newValue, oneofPresence: (4, 110))
+    }
   }
 
   var field111: Int32 {
     get { return _storage.value(at: 448, oneofPresence: (4, 111)) }
-    set { _uniqueStorage().updateValue(at: 448, to: newValue, oneofPresence: (4, 111)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 448, to: newValue, oneofPresence: (4, 111))
+    }
   }
 
   var field112: Int32 {
     get { return _storage.value(at: 452, oneofPresence: (4, 112)) }
-    set { _uniqueStorage().updateValue(at: 452, to: newValue, oneofPresence: (4, 112)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 452, to: newValue, oneofPresence: (4, 112))
+    }
   }
 
   var field113: Int32 {
     get { return _storage.value(at: 456, oneofPresence: (4, 113)) }
-    set { _uniqueStorage().updateValue(at: 456, to: newValue, oneofPresence: (4, 113)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 456, to: newValue, oneofPresence: (4, 113))
+    }
   }
 
   var field114: Int32 {
     get { return _storage.value(at: 460, oneofPresence: (4, 114)) }
-    set { _uniqueStorage().updateValue(at: 460, to: newValue, oneofPresence: (4, 114)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 460, to: newValue, oneofPresence: (4, 114))
+    }
   }
 
   var field115: Int32 {
     get { return _storage.value(at: 464, oneofPresence: (4, 115)) }
-    set { _uniqueStorage().updateValue(at: 464, to: newValue, oneofPresence: (4, 115)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 464, to: newValue, oneofPresence: (4, 115))
+    }
   }
 
   var field116: Int32 {
     get { return _storage.value(at: 468, oneofPresence: (4, 116)) }
-    set { _uniqueStorage().updateValue(at: 468, to: newValue, oneofPresence: (4, 116)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 468, to: newValue, oneofPresence: (4, 116))
+    }
   }
 
   var field117: Int32 {
     get { return _storage.value(at: 472, oneofPresence: (4, 117)) }
-    set { _uniqueStorage().updateValue(at: 472, to: newValue, oneofPresence: (4, 117)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 472, to: newValue, oneofPresence: (4, 117))
+    }
   }
 
   var field118: Int32 {
     get { return _storage.value(at: 476, oneofPresence: (4, 118)) }
-    set { _uniqueStorage().updateValue(at: 476, to: newValue, oneofPresence: (4, 118)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 476, to: newValue, oneofPresence: (4, 118))
+    }
   }
 
   var field119: Int32 {
     get { return _storage.value(at: 480, oneofPresence: (4, 119)) }
-    set { _uniqueStorage().updateValue(at: 480, to: newValue, oneofPresence: (4, 119)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 480, to: newValue, oneofPresence: (4, 119))
+    }
   }
 
   var field120: Int32 {
     get { return _storage.value(at: 484, oneofPresence: (4, 120)) }
-    set { _uniqueStorage().updateValue(at: 484, to: newValue, oneofPresence: (4, 120)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 484, to: newValue, oneofPresence: (4, 120))
+    }
   }
 
   var field121: Int32 {
     get { return _storage.value(at: 488, oneofPresence: (4, 121)) }
-    set { _uniqueStorage().updateValue(at: 488, to: newValue, oneofPresence: (4, 121)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 488, to: newValue, oneofPresence: (4, 121))
+    }
   }
 
   var field122: Int32 {
     get { return _storage.value(at: 492, oneofPresence: (4, 122)) }
-    set { _uniqueStorage().updateValue(at: 492, to: newValue, oneofPresence: (4, 122)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 492, to: newValue, oneofPresence: (4, 122))
+    }
   }
 
   var field123: Int32 {
     get { return _storage.value(at: 496, oneofPresence: (4, 123)) }
-    set { _uniqueStorage().updateValue(at: 496, to: newValue, oneofPresence: (4, 123)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 496, to: newValue, oneofPresence: (4, 123))
+    }
   }
 
   var field124: Int32 {
     get { return _storage.value(at: 500, oneofPresence: (4, 124)) }
-    set { _uniqueStorage().updateValue(at: 500, to: newValue, oneofPresence: (4, 124)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 500, to: newValue, oneofPresence: (4, 124))
+    }
   }
 
   var field125: Int32 {
     get { return _storage.value(at: 504, oneofPresence: (4, 125)) }
-    set { _uniqueStorage().updateValue(at: 504, to: newValue, oneofPresence: (4, 125)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 504, to: newValue, oneofPresence: (4, 125))
+    }
   }
 
   var field126: Int32 {
     get { return _storage.value(at: 508, oneofPresence: (4, 126)) }
-    set { _uniqueStorage().updateValue(at: 508, to: newValue, oneofPresence: (4, 126)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 508, to: newValue, oneofPresence: (4, 126))
+    }
   }
 
   var field127: Int32 {
     get { return _storage.value(at: 512, oneofPresence: (4, 127)) }
-    set { _uniqueStorage().updateValue(at: 512, to: newValue, oneofPresence: (4, 127)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 512, to: newValue, oneofPresence: (4, 127))
+    }
   }
 
   var field128: Int32 {
     get { return _storage.value(at: 516, oneofPresence: (4, 128)) }
-    set { _uniqueStorage().updateValue(at: 516, to: newValue, oneofPresence: (4, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 516, to: newValue, oneofPresence: (4, 128))
+    }
   }
 
   var field129: Int32 {
     get { return _storage.value(at: 520, oneofPresence: (4, 129)) }
-    set { _uniqueStorage().updateValue(at: 520, to: newValue, oneofPresence: (4, 129)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 520, to: newValue, oneofPresence: (4, 129))
+    }
   }
 
   var field130: Int32 {
     get { return _storage.value(at: 524, oneofPresence: (4, 130)) }
-    set { _uniqueStorage().updateValue(at: 524, to: newValue, oneofPresence: (4, 130)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 524, to: newValue, oneofPresence: (4, 130))
+    }
   }
 
   var field131: Int32 {
     get { return _storage.value(at: 528, oneofPresence: (4, 131)) }
-    set { _uniqueStorage().updateValue(at: 528, to: newValue, oneofPresence: (4, 131)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 528, to: newValue, oneofPresence: (4, 131))
+    }
   }
 
   var field132: Int32 {
     get { return _storage.value(at: 532, oneofPresence: (4, 132)) }
-    set { _uniqueStorage().updateValue(at: 532, to: newValue, oneofPresence: (4, 132)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 532, to: newValue, oneofPresence: (4, 132))
+    }
   }
 
   var field133: Int32 {
     get { return _storage.value(at: 536, oneofPresence: (4, 133)) }
-    set { _uniqueStorage().updateValue(at: 536, to: newValue, oneofPresence: (4, 133)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 536, to: newValue, oneofPresence: (4, 133))
+    }
   }
 
   var field134: Int32 {
     get { return _storage.value(at: 540, oneofPresence: (4, 134)) }
-    set { _uniqueStorage().updateValue(at: 540, to: newValue, oneofPresence: (4, 134)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 540, to: newValue, oneofPresence: (4, 134))
+    }
   }
 
   var field135: Int32 {
     get { return _storage.value(at: 544, oneofPresence: (4, 135)) }
-    set { _uniqueStorage().updateValue(at: 544, to: newValue, oneofPresence: (4, 135)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 544, to: newValue, oneofPresence: (4, 135))
+    }
   }
 
   var field136: Int32 {
     get { return _storage.value(at: 548, oneofPresence: (4, 136)) }
-    set { _uniqueStorage().updateValue(at: 548, to: newValue, oneofPresence: (4, 136)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 548, to: newValue, oneofPresence: (4, 136))
+    }
   }
 
   var field137: Int32 {
     get { return _storage.value(at: 552, oneofPresence: (4, 137)) }
-    set { _uniqueStorage().updateValue(at: 552, to: newValue, oneofPresence: (4, 137)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 552, to: newValue, oneofPresence: (4, 137))
+    }
   }
 
   var field138: Int32 {
     get { return _storage.value(at: 556, oneofPresence: (4, 138)) }
-    set { _uniqueStorage().updateValue(at: 556, to: newValue, oneofPresence: (4, 138)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 556, to: newValue, oneofPresence: (4, 138))
+    }
   }
 
   var field139: Int32 {
     get { return _storage.value(at: 560, oneofPresence: (4, 139)) }
-    set { _uniqueStorage().updateValue(at: 560, to: newValue, oneofPresence: (4, 139)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 560, to: newValue, oneofPresence: (4, 139))
+    }
   }
 
   var field140: Int32 {
     get { return _storage.value(at: 564, oneofPresence: (4, 140)) }
-    set { _uniqueStorage().updateValue(at: 564, to: newValue, oneofPresence: (4, 140)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 564, to: newValue, oneofPresence: (4, 140))
+    }
   }
 
   var field141: Int32 {
     get { return _storage.value(at: 568, oneofPresence: (4, 141)) }
-    set { _uniqueStorage().updateValue(at: 568, to: newValue, oneofPresence: (4, 141)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 568, to: newValue, oneofPresence: (4, 141))
+    }
   }
 
   var field142: Int32 {
     get { return _storage.value(at: 572, oneofPresence: (4, 142)) }
-    set { _uniqueStorage().updateValue(at: 572, to: newValue, oneofPresence: (4, 142)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 572, to: newValue, oneofPresence: (4, 142))
+    }
   }
 
   var field143: Int32 {
     get { return _storage.value(at: 576, oneofPresence: (4, 143)) }
-    set { _uniqueStorage().updateValue(at: 576, to: newValue, oneofPresence: (4, 143)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 576, to: newValue, oneofPresence: (4, 143))
+    }
   }
 
   var field144: Int32 {
     get { return _storage.value(at: 580, oneofPresence: (4, 144)) }
-    set { _uniqueStorage().updateValue(at: 580, to: newValue, oneofPresence: (4, 144)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 580, to: newValue, oneofPresence: (4, 144))
+    }
   }
 
   var field145: Int32 {
     get { return _storage.value(at: 584, oneofPresence: (4, 145)) }
-    set { _uniqueStorage().updateValue(at: 584, to: newValue, oneofPresence: (4, 145)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 584, to: newValue, oneofPresence: (4, 145))
+    }
   }
 
   var field146: Int32 {
     get { return _storage.value(at: 588, oneofPresence: (4, 146)) }
-    set { _uniqueStorage().updateValue(at: 588, to: newValue, oneofPresence: (4, 146)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 588, to: newValue, oneofPresence: (4, 146))
+    }
   }
 
   var field147: Int32 {
     get { return _storage.value(at: 592, oneofPresence: (4, 147)) }
-    set { _uniqueStorage().updateValue(at: 592, to: newValue, oneofPresence: (4, 147)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 592, to: newValue, oneofPresence: (4, 147))
+    }
   }
 
   var field148: Int32 {
     get { return _storage.value(at: 596, oneofPresence: (4, 148)) }
-    set { _uniqueStorage().updateValue(at: 596, to: newValue, oneofPresence: (4, 148)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 596, to: newValue, oneofPresence: (4, 148))
+    }
   }
 
   var field149: Int32 {
     get { return _storage.value(at: 600, oneofPresence: (4, 149)) }
-    set { _uniqueStorage().updateValue(at: 600, to: newValue, oneofPresence: (4, 149)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 600, to: newValue, oneofPresence: (4, 149))
+    }
   }
 
   var field150: Int32 {
     get { return _storage.value(at: 604, oneofPresence: (4, 150)) }
-    set { _uniqueStorage().updateValue(at: 604, to: newValue, oneofPresence: (4, 150)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 604, to: newValue, oneofPresence: (4, 150))
+    }
   }
 
   var field151: Int32 {
     get { return _storage.value(at: 608, oneofPresence: (4, 151)) }
-    set { _uniqueStorage().updateValue(at: 608, to: newValue, oneofPresence: (4, 151)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 608, to: newValue, oneofPresence: (4, 151))
+    }
   }
 
   var field152: Int32 {
     get { return _storage.value(at: 612, oneofPresence: (4, 152)) }
-    set { _uniqueStorage().updateValue(at: 612, to: newValue, oneofPresence: (4, 152)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 612, to: newValue, oneofPresence: (4, 152))
+    }
   }
 
   var field153: Int32 {
     get { return _storage.value(at: 616, oneofPresence: (4, 153)) }
-    set { _uniqueStorage().updateValue(at: 616, to: newValue, oneofPresence: (4, 153)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 616, to: newValue, oneofPresence: (4, 153))
+    }
   }
 
   var field154: Int32 {
     get { return _storage.value(at: 620, oneofPresence: (4, 154)) }
-    set { _uniqueStorage().updateValue(at: 620, to: newValue, oneofPresence: (4, 154)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 620, to: newValue, oneofPresence: (4, 154))
+    }
   }
 
   var field155: Int32 {
     get { return _storage.value(at: 624, oneofPresence: (4, 155)) }
-    set { _uniqueStorage().updateValue(at: 624, to: newValue, oneofPresence: (4, 155)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 624, to: newValue, oneofPresence: (4, 155))
+    }
   }
 
   var field156: Int32 {
     get { return _storage.value(at: 628, oneofPresence: (4, 156)) }
-    set { _uniqueStorage().updateValue(at: 628, to: newValue, oneofPresence: (4, 156)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 628, to: newValue, oneofPresence: (4, 156))
+    }
   }
 
   var field157: Int32 {
     get { return _storage.value(at: 632, oneofPresence: (4, 157)) }
-    set { _uniqueStorage().updateValue(at: 632, to: newValue, oneofPresence: (4, 157)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 632, to: newValue, oneofPresence: (4, 157))
+    }
   }
 
   var field158: Int32 {
     get { return _storage.value(at: 636, oneofPresence: (4, 158)) }
-    set { _uniqueStorage().updateValue(at: 636, to: newValue, oneofPresence: (4, 158)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 636, to: newValue, oneofPresence: (4, 158))
+    }
   }
 
   var field159: Int32 {
     get { return _storage.value(at: 640, oneofPresence: (4, 159)) }
-    set { _uniqueStorage().updateValue(at: 640, to: newValue, oneofPresence: (4, 159)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 640, to: newValue, oneofPresence: (4, 159))
+    }
   }
 
   var field160: Int32 {
     get { return _storage.value(at: 644, oneofPresence: (4, 160)) }
-    set { _uniqueStorage().updateValue(at: 644, to: newValue, oneofPresence: (4, 160)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 644, to: newValue, oneofPresence: (4, 160))
+    }
   }
 
   var field161: Int32 {
     get { return _storage.value(at: 648, oneofPresence: (4, 161)) }
-    set { _uniqueStorage().updateValue(at: 648, to: newValue, oneofPresence: (4, 161)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 648, to: newValue, oneofPresence: (4, 161))
+    }
   }
 
   var field162: Int32 {
     get { return _storage.value(at: 652, oneofPresence: (4, 162)) }
-    set { _uniqueStorage().updateValue(at: 652, to: newValue, oneofPresence: (4, 162)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 652, to: newValue, oneofPresence: (4, 162))
+    }
   }
 
   var field163: Int32 {
     get { return _storage.value(at: 656, oneofPresence: (4, 163)) }
-    set { _uniqueStorage().updateValue(at: 656, to: newValue, oneofPresence: (4, 163)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 656, to: newValue, oneofPresence: (4, 163))
+    }
   }
 
   var field164: Int32 {
     get { return _storage.value(at: 660, oneofPresence: (4, 164)) }
-    set { _uniqueStorage().updateValue(at: 660, to: newValue, oneofPresence: (4, 164)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 660, to: newValue, oneofPresence: (4, 164))
+    }
   }
 
   var field165: Int32 {
     get { return _storage.value(at: 664, oneofPresence: (4, 165)) }
-    set { _uniqueStorage().updateValue(at: 664, to: newValue, oneofPresence: (4, 165)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 664, to: newValue, oneofPresence: (4, 165))
+    }
   }
 
   var field166: Int32 {
     get { return _storage.value(at: 668, oneofPresence: (4, 166)) }
-    set { _uniqueStorage().updateValue(at: 668, to: newValue, oneofPresence: (4, 166)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 668, to: newValue, oneofPresence: (4, 166))
+    }
   }
 
   var field167: Int32 {
     get { return _storage.value(at: 672, oneofPresence: (4, 167)) }
-    set { _uniqueStorage().updateValue(at: 672, to: newValue, oneofPresence: (4, 167)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 672, to: newValue, oneofPresence: (4, 167))
+    }
   }
 
   var field168: Int32 {
     get { return _storage.value(at: 676, oneofPresence: (4, 168)) }
-    set { _uniqueStorage().updateValue(at: 676, to: newValue, oneofPresence: (4, 168)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 676, to: newValue, oneofPresence: (4, 168))
+    }
   }
 
   var field169: Int32 {
     get { return _storage.value(at: 680, oneofPresence: (4, 169)) }
-    set { _uniqueStorage().updateValue(at: 680, to: newValue, oneofPresence: (4, 169)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 680, to: newValue, oneofPresence: (4, 169))
+    }
   }
 
   var field170: Int32 {
     get { return _storage.value(at: 684, oneofPresence: (4, 170)) }
-    set { _uniqueStorage().updateValue(at: 684, to: newValue, oneofPresence: (4, 170)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 684, to: newValue, oneofPresence: (4, 170))
+    }
   }
 
   var field171: Int32 {
     get { return _storage.value(at: 688, oneofPresence: (4, 171)) }
-    set { _uniqueStorage().updateValue(at: 688, to: newValue, oneofPresence: (4, 171)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 688, to: newValue, oneofPresence: (4, 171))
+    }
   }
 
   var field172: Int32 {
     get { return _storage.value(at: 692, oneofPresence: (4, 172)) }
-    set { _uniqueStorage().updateValue(at: 692, to: newValue, oneofPresence: (4, 172)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 692, to: newValue, oneofPresence: (4, 172))
+    }
   }
 
   var field173: Int32 {
     get { return _storage.value(at: 696, oneofPresence: (4, 173)) }
-    set { _uniqueStorage().updateValue(at: 696, to: newValue, oneofPresence: (4, 173)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 696, to: newValue, oneofPresence: (4, 173))
+    }
   }
 
   var field174: Int32 {
     get { return _storage.value(at: 700, oneofPresence: (4, 174)) }
-    set { _uniqueStorage().updateValue(at: 700, to: newValue, oneofPresence: (4, 174)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 700, to: newValue, oneofPresence: (4, 174))
+    }
   }
 
   var field175: Int32 {
     get { return _storage.value(at: 704, oneofPresence: (4, 175)) }
-    set { _uniqueStorage().updateValue(at: 704, to: newValue, oneofPresence: (4, 175)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 704, to: newValue, oneofPresence: (4, 175))
+    }
   }
 
   var field176: Int32 {
     get { return _storage.value(at: 708, oneofPresence: (4, 176)) }
-    set { _uniqueStorage().updateValue(at: 708, to: newValue, oneofPresence: (4, 176)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 708, to: newValue, oneofPresence: (4, 176))
+    }
   }
 
   var field177: Int32 {
     get { return _storage.value(at: 712, oneofPresence: (4, 177)) }
-    set { _uniqueStorage().updateValue(at: 712, to: newValue, oneofPresence: (4, 177)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 712, to: newValue, oneofPresence: (4, 177))
+    }
   }
 
   var field178: Int32 {
     get { return _storage.value(at: 716, oneofPresence: (4, 178)) }
-    set { _uniqueStorage().updateValue(at: 716, to: newValue, oneofPresence: (4, 178)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 716, to: newValue, oneofPresence: (4, 178))
+    }
   }
 
   var field179: Int32 {
     get { return _storage.value(at: 720, oneofPresence: (4, 179)) }
-    set { _uniqueStorage().updateValue(at: 720, to: newValue, oneofPresence: (4, 179)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 720, to: newValue, oneofPresence: (4, 179))
+    }
   }
 
   var field180: Int32 {
     get { return _storage.value(at: 724, oneofPresence: (4, 180)) }
-    set { _uniqueStorage().updateValue(at: 724, to: newValue, oneofPresence: (4, 180)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 724, to: newValue, oneofPresence: (4, 180))
+    }
   }
 
   var field181: Int32 {
     get { return _storage.value(at: 728, oneofPresence: (4, 181)) }
-    set { _uniqueStorage().updateValue(at: 728, to: newValue, oneofPresence: (4, 181)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 728, to: newValue, oneofPresence: (4, 181))
+    }
   }
 
   var field182: Int32 {
     get { return _storage.value(at: 732, oneofPresence: (4, 182)) }
-    set { _uniqueStorage().updateValue(at: 732, to: newValue, oneofPresence: (4, 182)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 732, to: newValue, oneofPresence: (4, 182))
+    }
   }
 
   var field183: Int32 {
     get { return _storage.value(at: 736, oneofPresence: (4, 183)) }
-    set { _uniqueStorage().updateValue(at: 736, to: newValue, oneofPresence: (4, 183)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 736, to: newValue, oneofPresence: (4, 183))
+    }
   }
 
   var field184: Int32 {
     get { return _storage.value(at: 740, oneofPresence: (4, 184)) }
-    set { _uniqueStorage().updateValue(at: 740, to: newValue, oneofPresence: (4, 184)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 740, to: newValue, oneofPresence: (4, 184))
+    }
   }
 
   var field185: Int32 {
     get { return _storage.value(at: 744, oneofPresence: (4, 185)) }
-    set { _uniqueStorage().updateValue(at: 744, to: newValue, oneofPresence: (4, 185)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 744, to: newValue, oneofPresence: (4, 185))
+    }
   }
 
   var field186: Int32 {
     get { return _storage.value(at: 748, oneofPresence: (4, 186)) }
-    set { _uniqueStorage().updateValue(at: 748, to: newValue, oneofPresence: (4, 186)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 748, to: newValue, oneofPresence: (4, 186))
+    }
   }
 
   var field187: Int32 {
     get { return _storage.value(at: 752, oneofPresence: (4, 187)) }
-    set { _uniqueStorage().updateValue(at: 752, to: newValue, oneofPresence: (4, 187)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 752, to: newValue, oneofPresence: (4, 187))
+    }
   }
 
   var field188: Int32 {
     get { return _storage.value(at: 756, oneofPresence: (4, 188)) }
-    set { _uniqueStorage().updateValue(at: 756, to: newValue, oneofPresence: (4, 188)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 756, to: newValue, oneofPresence: (4, 188))
+    }
   }
 
   var field189: Int32 {
     get { return _storage.value(at: 760, oneofPresence: (4, 189)) }
-    set { _uniqueStorage().updateValue(at: 760, to: newValue, oneofPresence: (4, 189)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 760, to: newValue, oneofPresence: (4, 189))
+    }
   }
 
   var field190: Int32 {
     get { return _storage.value(at: 764, oneofPresence: (4, 190)) }
-    set { _uniqueStorage().updateValue(at: 764, to: newValue, oneofPresence: (4, 190)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 764, to: newValue, oneofPresence: (4, 190))
+    }
   }
 
   var field191: Int32 {
     get { return _storage.value(at: 768, oneofPresence: (4, 191)) }
-    set { _uniqueStorage().updateValue(at: 768, to: newValue, oneofPresence: (4, 191)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 768, to: newValue, oneofPresence: (4, 191))
+    }
   }
 
   var field192: Int32 {
     get { return _storage.value(at: 772, oneofPresence: (4, 192)) }
-    set { _uniqueStorage().updateValue(at: 772, to: newValue, oneofPresence: (4, 192)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 772, to: newValue, oneofPresence: (4, 192))
+    }
   }
 
   var field193: Int32 {
     get { return _storage.value(at: 776, oneofPresence: (4, 193)) }
-    set { _uniqueStorage().updateValue(at: 776, to: newValue, oneofPresence: (4, 193)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 776, to: newValue, oneofPresence: (4, 193))
+    }
   }
 
   var field194: Int32 {
     get { return _storage.value(at: 780, oneofPresence: (4, 194)) }
-    set { _uniqueStorage().updateValue(at: 780, to: newValue, oneofPresence: (4, 194)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 780, to: newValue, oneofPresence: (4, 194))
+    }
   }
 
   var field195: Int32 {
     get { return _storage.value(at: 784, oneofPresence: (4, 195)) }
-    set { _uniqueStorage().updateValue(at: 784, to: newValue, oneofPresence: (4, 195)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 784, to: newValue, oneofPresence: (4, 195))
+    }
   }
 
   var field196: Int32 {
     get { return _storage.value(at: 788, oneofPresence: (4, 196)) }
-    set { _uniqueStorage().updateValue(at: 788, to: newValue, oneofPresence: (4, 196)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 788, to: newValue, oneofPresence: (4, 196))
+    }
   }
 
   var field197: Int32 {
     get { return _storage.value(at: 792, oneofPresence: (4, 197)) }
-    set { _uniqueStorage().updateValue(at: 792, to: newValue, oneofPresence: (4, 197)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 792, to: newValue, oneofPresence: (4, 197))
+    }
   }
 
   var field198: Int32 {
     get { return _storage.value(at: 796, oneofPresence: (4, 198)) }
-    set { _uniqueStorage().updateValue(at: 796, to: newValue, oneofPresence: (4, 198)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 796, to: newValue, oneofPresence: (4, 198))
+    }
   }
 
   var field199: Int32 {
     get { return _storage.value(at: 800, oneofPresence: (4, 199)) }
-    set { _uniqueStorage().updateValue(at: 800, to: newValue, oneofPresence: (4, 199)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 800, to: newValue, oneofPresence: (4, 199))
+    }
   }
 
   var field200: Int32 {
     get { return _storage.value(at: 404, oneofPresence: (4, 100)) }
-    set { _uniqueStorage().updateValue(at: 404, to: newValue, oneofPresence: (4, 100)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 404, to: newValue, oneofPresence: (4, 100))
+    }
   }
 
   var field201: Int32 {
     get { return _storage.value(at: 808, oneofPresence: (4, 201)) }
-    set { _uniqueStorage().updateValue(at: 808, to: newValue, oneofPresence: (4, 201)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 808, to: newValue, oneofPresence: (4, 201))
+    }
   }
 
   var field202: Int32 {
     get { return _storage.value(at: 812, oneofPresence: (4, 202)) }
-    set { _uniqueStorage().updateValue(at: 812, to: newValue, oneofPresence: (4, 202)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 812, to: newValue, oneofPresence: (4, 202))
+    }
   }
 
   var field203: Int32 {
     get { return _storage.value(at: 816, oneofPresence: (4, 203)) }
-    set { _uniqueStorage().updateValue(at: 816, to: newValue, oneofPresence: (4, 203)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 816, to: newValue, oneofPresence: (4, 203))
+    }
   }
 
   var field204: Int32 {
     get { return _storage.value(at: 820, oneofPresence: (4, 204)) }
-    set { _uniqueStorage().updateValue(at: 820, to: newValue, oneofPresence: (4, 204)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 820, to: newValue, oneofPresence: (4, 204))
+    }
   }
 
   var field205: Int32 {
     get { return _storage.value(at: 824, oneofPresence: (4, 205)) }
-    set { _uniqueStorage().updateValue(at: 824, to: newValue, oneofPresence: (4, 205)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 824, to: newValue, oneofPresence: (4, 205))
+    }
   }
 
   var field206: Int32 {
     get { return _storage.value(at: 828, oneofPresence: (4, 206)) }
-    set { _uniqueStorage().updateValue(at: 828, to: newValue, oneofPresence: (4, 206)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 828, to: newValue, oneofPresence: (4, 206))
+    }
   }
 
   var field207: Int32 {
     get { return _storage.value(at: 832, oneofPresence: (4, 207)) }
-    set { _uniqueStorage().updateValue(at: 832, to: newValue, oneofPresence: (4, 207)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 832, to: newValue, oneofPresence: (4, 207))
+    }
   }
 
   var field208: Int32 {
     get { return _storage.value(at: 836, oneofPresence: (4, 208)) }
-    set { _uniqueStorage().updateValue(at: 836, to: newValue, oneofPresence: (4, 208)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 836, to: newValue, oneofPresence: (4, 208))
+    }
   }
 
   var field209: Int32 {
     get { return _storage.value(at: 840, oneofPresence: (4, 209)) }
-    set { _uniqueStorage().updateValue(at: 840, to: newValue, oneofPresence: (4, 209)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 840, to: newValue, oneofPresence: (4, 209))
+    }
   }
 
   var field210: Int32 {
     get { return _storage.value(at: 844, oneofPresence: (4, 210)) }
-    set { _uniqueStorage().updateValue(at: 844, to: newValue, oneofPresence: (4, 210)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 844, to: newValue, oneofPresence: (4, 210))
+    }
   }
 
   var field211: Int32 {
     get { return _storage.value(at: 848, oneofPresence: (4, 211)) }
-    set { _uniqueStorage().updateValue(at: 848, to: newValue, oneofPresence: (4, 211)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 848, to: newValue, oneofPresence: (4, 211))
+    }
   }
 
   var field212: Int32 {
     get { return _storage.value(at: 852, oneofPresence: (4, 212)) }
-    set { _uniqueStorage().updateValue(at: 852, to: newValue, oneofPresence: (4, 212)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 852, to: newValue, oneofPresence: (4, 212))
+    }
   }
 
   var field213: Int32 {
     get { return _storage.value(at: 856, oneofPresence: (4, 213)) }
-    set { _uniqueStorage().updateValue(at: 856, to: newValue, oneofPresence: (4, 213)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 856, to: newValue, oneofPresence: (4, 213))
+    }
   }
 
   var field214: Int32 {
     get { return _storage.value(at: 860, oneofPresence: (4, 214)) }
-    set { _uniqueStorage().updateValue(at: 860, to: newValue, oneofPresence: (4, 214)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 860, to: newValue, oneofPresence: (4, 214))
+    }
   }
 
   var field215: Int32 {
     get { return _storage.value(at: 864, oneofPresence: (4, 215)) }
-    set { _uniqueStorage().updateValue(at: 864, to: newValue, oneofPresence: (4, 215)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 864, to: newValue, oneofPresence: (4, 215))
+    }
   }
 
   var field216: Int32 {
     get { return _storage.value(at: 868, oneofPresence: (4, 216)) }
-    set { _uniqueStorage().updateValue(at: 868, to: newValue, oneofPresence: (4, 216)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 868, to: newValue, oneofPresence: (4, 216))
+    }
   }
 
   var field217: Int32 {
     get { return _storage.value(at: 872, oneofPresence: (4, 217)) }
-    set { _uniqueStorage().updateValue(at: 872, to: newValue, oneofPresence: (4, 217)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 872, to: newValue, oneofPresence: (4, 217))
+    }
   }
 
   var field218: Int32 {
     get { return _storage.value(at: 876, oneofPresence: (4, 218)) }
-    set { _uniqueStorage().updateValue(at: 876, to: newValue, oneofPresence: (4, 218)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 876, to: newValue, oneofPresence: (4, 218))
+    }
   }
 
   var field219: Int32 {
     get { return _storage.value(at: 880, oneofPresence: (4, 219)) }
-    set { _uniqueStorage().updateValue(at: 880, to: newValue, oneofPresence: (4, 219)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 880, to: newValue, oneofPresence: (4, 219))
+    }
   }
 
   var field220: Int32 {
     get { return _storage.value(at: 884, oneofPresence: (4, 220)) }
-    set { _uniqueStorage().updateValue(at: 884, to: newValue, oneofPresence: (4, 220)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 884, to: newValue, oneofPresence: (4, 220))
+    }
   }
 
   var field221: Int32 {
     get { return _storage.value(at: 888, oneofPresence: (4, 221)) }
-    set { _uniqueStorage().updateValue(at: 888, to: newValue, oneofPresence: (4, 221)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 888, to: newValue, oneofPresence: (4, 221))
+    }
   }
 
   var field222: Int32 {
     get { return _storage.value(at: 892, oneofPresence: (4, 222)) }
-    set { _uniqueStorage().updateValue(at: 892, to: newValue, oneofPresence: (4, 222)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 892, to: newValue, oneofPresence: (4, 222))
+    }
   }
 
   var field223: Int32 {
     get { return _storage.value(at: 896, oneofPresence: (4, 223)) }
-    set { _uniqueStorage().updateValue(at: 896, to: newValue, oneofPresence: (4, 223)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 896, to: newValue, oneofPresence: (4, 223))
+    }
   }
 
   var field224: Int32 {
     get { return _storage.value(at: 900, oneofPresence: (4, 224)) }
-    set { _uniqueStorage().updateValue(at: 900, to: newValue, oneofPresence: (4, 224)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 900, to: newValue, oneofPresence: (4, 224))
+    }
   }
 
   var field225: Int32 {
     get { return _storage.value(at: 904, oneofPresence: (4, 225)) }
-    set { _uniqueStorage().updateValue(at: 904, to: newValue, oneofPresence: (4, 225)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 904, to: newValue, oneofPresence: (4, 225))
+    }
   }
 
   var field226: Int32 {
     get { return _storage.value(at: 908, oneofPresence: (4, 226)) }
-    set { _uniqueStorage().updateValue(at: 908, to: newValue, oneofPresence: (4, 226)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 908, to: newValue, oneofPresence: (4, 226))
+    }
   }
 
   var field227: Int32 {
     get { return _storage.value(at: 912, oneofPresence: (4, 227)) }
-    set { _uniqueStorage().updateValue(at: 912, to: newValue, oneofPresence: (4, 227)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 912, to: newValue, oneofPresence: (4, 227))
+    }
   }
 
   var field228: Int32 {
     get { return _storage.value(at: 916, oneofPresence: (4, 228)) }
-    set { _uniqueStorage().updateValue(at: 916, to: newValue, oneofPresence: (4, 228)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 916, to: newValue, oneofPresence: (4, 228))
+    }
   }
 
   var field229: Int32 {
     get { return _storage.value(at: 920, oneofPresence: (4, 229)) }
-    set { _uniqueStorage().updateValue(at: 920, to: newValue, oneofPresence: (4, 229)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 920, to: newValue, oneofPresence: (4, 229))
+    }
   }
 
   var field230: Int32 {
     get { return _storage.value(at: 924, oneofPresence: (4, 230)) }
-    set { _uniqueStorage().updateValue(at: 924, to: newValue, oneofPresence: (4, 230)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 924, to: newValue, oneofPresence: (4, 230))
+    }
   }
 
   var field231: Int32 {
     get { return _storage.value(at: 928, oneofPresence: (4, 231)) }
-    set { _uniqueStorage().updateValue(at: 928, to: newValue, oneofPresence: (4, 231)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 928, to: newValue, oneofPresence: (4, 231))
+    }
   }
 
   var field232: Int32 {
     get { return _storage.value(at: 932, oneofPresence: (4, 232)) }
-    set { _uniqueStorage().updateValue(at: 932, to: newValue, oneofPresence: (4, 232)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 932, to: newValue, oneofPresence: (4, 232))
+    }
   }
 
   var field233: Int32 {
     get { return _storage.value(at: 936, oneofPresence: (4, 233)) }
-    set { _uniqueStorage().updateValue(at: 936, to: newValue, oneofPresence: (4, 233)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 936, to: newValue, oneofPresence: (4, 233))
+    }
   }
 
   var field234: Int32 {
     get { return _storage.value(at: 940, oneofPresence: (4, 234)) }
-    set { _uniqueStorage().updateValue(at: 940, to: newValue, oneofPresence: (4, 234)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 940, to: newValue, oneofPresence: (4, 234))
+    }
   }
 
   var field235: Int32 {
     get { return _storage.value(at: 944, oneofPresence: (4, 235)) }
-    set { _uniqueStorage().updateValue(at: 944, to: newValue, oneofPresence: (4, 235)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 944, to: newValue, oneofPresence: (4, 235))
+    }
   }
 
   var field236: Int32 {
     get { return _storage.value(at: 948, oneofPresence: (4, 236)) }
-    set { _uniqueStorage().updateValue(at: 948, to: newValue, oneofPresence: (4, 236)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 948, to: newValue, oneofPresence: (4, 236))
+    }
   }
 
   var field237: Int32 {
     get { return _storage.value(at: 952, oneofPresence: (4, 237)) }
-    set { _uniqueStorage().updateValue(at: 952, to: newValue, oneofPresence: (4, 237)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 952, to: newValue, oneofPresence: (4, 237))
+    }
   }
 
   var field238: Int32 {
     get { return _storage.value(at: 956, oneofPresence: (4, 238)) }
-    set { _uniqueStorage().updateValue(at: 956, to: newValue, oneofPresence: (4, 238)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 956, to: newValue, oneofPresence: (4, 238))
+    }
   }
 
   var field239: Int32 {
     get { return _storage.value(at: 960, oneofPresence: (4, 239)) }
-    set { _uniqueStorage().updateValue(at: 960, to: newValue, oneofPresence: (4, 239)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 960, to: newValue, oneofPresence: (4, 239))
+    }
   }
 
   var field240: Int32 {
     get { return _storage.value(at: 964, oneofPresence: (4, 240)) }
-    set { _uniqueStorage().updateValue(at: 964, to: newValue, oneofPresence: (4, 240)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 964, to: newValue, oneofPresence: (4, 240))
+    }
   }
 
   var field241: Int32 {
     get { return _storage.value(at: 968, oneofPresence: (4, 241)) }
-    set { _uniqueStorage().updateValue(at: 968, to: newValue, oneofPresence: (4, 241)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 968, to: newValue, oneofPresence: (4, 241))
+    }
   }
 
   var field242: Int32 {
     get { return _storage.value(at: 972, oneofPresence: (4, 242)) }
-    set { _uniqueStorage().updateValue(at: 972, to: newValue, oneofPresence: (4, 242)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 972, to: newValue, oneofPresence: (4, 242))
+    }
   }
 
   var field243: Int32 {
     get { return _storage.value(at: 976, oneofPresence: (4, 243)) }
-    set { _uniqueStorage().updateValue(at: 976, to: newValue, oneofPresence: (4, 243)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 976, to: newValue, oneofPresence: (4, 243))
+    }
   }
 
   var field244: Int32 {
     get { return _storage.value(at: 980, oneofPresence: (4, 244)) }
-    set { _uniqueStorage().updateValue(at: 980, to: newValue, oneofPresence: (4, 244)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 980, to: newValue, oneofPresence: (4, 244))
+    }
   }
 
   var field245: Int32 {
     get { return _storage.value(at: 984, oneofPresence: (4, 245)) }
-    set { _uniqueStorage().updateValue(at: 984, to: newValue, oneofPresence: (4, 245)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 984, to: newValue, oneofPresence: (4, 245))
+    }
   }
 
   var field246: Int32 {
     get { return _storage.value(at: 988, oneofPresence: (4, 246)) }
-    set { _uniqueStorage().updateValue(at: 988, to: newValue, oneofPresence: (4, 246)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 988, to: newValue, oneofPresence: (4, 246))
+    }
   }
 
   var field247: Int32 {
     get { return _storage.value(at: 992, oneofPresence: (4, 247)) }
-    set { _uniqueStorage().updateValue(at: 992, to: newValue, oneofPresence: (4, 247)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 992, to: newValue, oneofPresence: (4, 247))
+    }
   }
 
   var field248: Int32 {
     get { return _storage.value(at: 996, oneofPresence: (4, 248)) }
-    set { _uniqueStorage().updateValue(at: 996, to: newValue, oneofPresence: (4, 248)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 996, to: newValue, oneofPresence: (4, 248))
+    }
   }
 
   var field249: Int32 {
     get { return _storage.value(at: 1000, oneofPresence: (4, 249)) }
-    set { _uniqueStorage().updateValue(at: 1000, to: newValue, oneofPresence: (4, 249)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1000, to: newValue, oneofPresence: (4, 249))
+    }
   }
 
   var field250: Int32 {
     get { return _storage.value(at: 1004, oneofPresence: (4, 250)) }
-    set { _uniqueStorage().updateValue(at: 1004, to: newValue, oneofPresence: (4, 250)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1004, to: newValue, oneofPresence: (4, 250))
+    }
   }
 
   var field252: Int32 {
     get { return _storage.value(at: 1012, oneofPresence: (4, 252)) }
-    set { _uniqueStorage().updateValue(at: 1012, to: newValue, oneofPresence: (4, 252)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1012, to: newValue, oneofPresence: (4, 252))
+    }
   }
 
   var field253: Int32 {
     get { return _storage.value(at: 1016, oneofPresence: (4, 253)) }
-    set { _uniqueStorage().updateValue(at: 1016, to: newValue, oneofPresence: (4, 253)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1016, to: newValue, oneofPresence: (4, 253))
+    }
   }
 
   var field254: Int32 {
     get { return _storage.value(at: 1020, oneofPresence: (4, 254)) }
-    set { _uniqueStorage().updateValue(at: 1020, to: newValue, oneofPresence: (4, 254)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1020, to: newValue, oneofPresence: (4, 254))
+    }
   }
 
   var field255: Int32 {
     get { return _storage.value(at: 1024, oneofPresence: (4, 255)) }
-    set { _uniqueStorage().updateValue(at: 1024, to: newValue, oneofPresence: (4, 255)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1024, to: newValue, oneofPresence: (4, 255))
+    }
   }
 
   var field256: Int32 {
     get { return _storage.value(at: 1028, oneofPresence: (4, 256)) }
-    set { _uniqueStorage().updateValue(at: 1028, to: newValue, oneofPresence: (4, 256)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1028, to: newValue, oneofPresence: (4, 256))
+    }
   }
 
   var field257: Int32 {
     get { return _storage.value(at: 1032, oneofPresence: (4, 257)) }
-    set { _uniqueStorage().updateValue(at: 1032, to: newValue, oneofPresence: (4, 257)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1032, to: newValue, oneofPresence: (4, 257))
+    }
   }
 
   var field258: Int32 {
     get { return _storage.value(at: 1036, oneofPresence: (4, 258)) }
-    set { _uniqueStorage().updateValue(at: 1036, to: newValue, oneofPresence: (4, 258)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1036, to: newValue, oneofPresence: (4, 258))
+    }
   }
 
   var field259: Int32 {
     get { return _storage.value(at: 1040, oneofPresence: (4, 259)) }
-    set { _uniqueStorage().updateValue(at: 1040, to: newValue, oneofPresence: (4, 259)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1040, to: newValue, oneofPresence: (4, 259))
+    }
   }
 
   var field260: Int32 {
     get { return _storage.value(at: 1044, oneofPresence: (4, 260)) }
-    set { _uniqueStorage().updateValue(at: 1044, to: newValue, oneofPresence: (4, 260)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1044, to: newValue, oneofPresence: (4, 260))
+    }
   }
 
   var field261: Int32 {
     get { return _storage.value(at: 1048, oneofPresence: (4, 261)) }
-    set { _uniqueStorage().updateValue(at: 1048, to: newValue, oneofPresence: (4, 261)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1048, to: newValue, oneofPresence: (4, 261))
+    }
   }
 
   var field262: Int32 {
     get { return _storage.value(at: 1052, oneofPresence: (4, 262)) }
-    set { _uniqueStorage().updateValue(at: 1052, to: newValue, oneofPresence: (4, 262)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1052, to: newValue, oneofPresence: (4, 262))
+    }
   }
 
   var field263: Int32 {
     get { return _storage.value(at: 1056, oneofPresence: (4, 263)) }
-    set { _uniqueStorage().updateValue(at: 1056, to: newValue, oneofPresence: (4, 263)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1056, to: newValue, oneofPresence: (4, 263))
+    }
   }
 
   var field264: Int32 {
     get { return _storage.value(at: 1060, oneofPresence: (4, 264)) }
-    set { _uniqueStorage().updateValue(at: 1060, to: newValue, oneofPresence: (4, 264)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1060, to: newValue, oneofPresence: (4, 264))
+    }
   }
 
   var field265: Int32 {
     get { return _storage.value(at: 1064, oneofPresence: (4, 265)) }
-    set { _uniqueStorage().updateValue(at: 1064, to: newValue, oneofPresence: (4, 265)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1064, to: newValue, oneofPresence: (4, 265))
+    }
   }
 
   var field266: Int32 {
     get { return _storage.value(at: 1068, oneofPresence: (4, 266)) }
-    set { _uniqueStorage().updateValue(at: 1068, to: newValue, oneofPresence: (4, 266)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1068, to: newValue, oneofPresence: (4, 266))
+    }
   }
 
   var field267: Int32 {
     get { return _storage.value(at: 1072, oneofPresence: (4, 267)) }
-    set { _uniqueStorage().updateValue(at: 1072, to: newValue, oneofPresence: (4, 267)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1072, to: newValue, oneofPresence: (4, 267))
+    }
   }
 
   var field268: Int32 {
     get { return _storage.value(at: 1076, oneofPresence: (4, 268)) }
-    set { _uniqueStorage().updateValue(at: 1076, to: newValue, oneofPresence: (4, 268)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1076, to: newValue, oneofPresence: (4, 268))
+    }
   }
 
   var field269: Int32 {
     get { return _storage.value(at: 1080, oneofPresence: (4, 269)) }
-    set { _uniqueStorage().updateValue(at: 1080, to: newValue, oneofPresence: (4, 269)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1080, to: newValue, oneofPresence: (4, 269))
+    }
   }
 
   var field270: Int32 {
     get { return _storage.value(at: 1084, oneofPresence: (4, 270)) }
-    set { _uniqueStorage().updateValue(at: 1084, to: newValue, oneofPresence: (4, 270)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1084, to: newValue, oneofPresence: (4, 270))
+    }
   }
 
   var field271: Int32 {
     get { return _storage.value(at: 1088, oneofPresence: (4, 271)) }
-    set { _uniqueStorage().updateValue(at: 1088, to: newValue, oneofPresence: (4, 271)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1088, to: newValue, oneofPresence: (4, 271))
+    }
   }
 
   var field272: Int32 {
     get { return _storage.value(at: 1092, oneofPresence: (4, 272)) }
-    set { _uniqueStorage().updateValue(at: 1092, to: newValue, oneofPresence: (4, 272)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1092, to: newValue, oneofPresence: (4, 272))
+    }
   }
 
   var field273: Int32 {
     get { return _storage.value(at: 1096, oneofPresence: (4, 273)) }
-    set { _uniqueStorage().updateValue(at: 1096, to: newValue, oneofPresence: (4, 273)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1096, to: newValue, oneofPresence: (4, 273))
+    }
   }
 
   var field274: Int32 {
     get { return _storage.value(at: 1100, oneofPresence: (4, 274)) }
-    set { _uniqueStorage().updateValue(at: 1100, to: newValue, oneofPresence: (4, 274)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1100, to: newValue, oneofPresence: (4, 274))
+    }
   }
 
   var field275: Int32 {
     get { return _storage.value(at: 1104, oneofPresence: (4, 275)) }
-    set { _uniqueStorage().updateValue(at: 1104, to: newValue, oneofPresence: (4, 275)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1104, to: newValue, oneofPresence: (4, 275))
+    }
   }
 
   var field276: Int32 {
     get { return _storage.value(at: 1108, oneofPresence: (4, 276)) }
-    set { _uniqueStorage().updateValue(at: 1108, to: newValue, oneofPresence: (4, 276)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1108, to: newValue, oneofPresence: (4, 276))
+    }
   }
 
   var field277: Int32 {
     get { return _storage.value(at: 1112, oneofPresence: (4, 277)) }
-    set { _uniqueStorage().updateValue(at: 1112, to: newValue, oneofPresence: (4, 277)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1112, to: newValue, oneofPresence: (4, 277))
+    }
   }
 
   var field278: Int32 {
     get { return _storage.value(at: 1116, oneofPresence: (4, 278)) }
-    set { _uniqueStorage().updateValue(at: 1116, to: newValue, oneofPresence: (4, 278)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1116, to: newValue, oneofPresence: (4, 278))
+    }
   }
 
   var field279: Int32 {
     get { return _storage.value(at: 1120, oneofPresence: (4, 279)) }
-    set { _uniqueStorage().updateValue(at: 1120, to: newValue, oneofPresence: (4, 279)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1120, to: newValue, oneofPresence: (4, 279))
+    }
   }
 
   var field280: Int32 {
     get { return _storage.value(at: 1124, oneofPresence: (4, 280)) }
-    set { _uniqueStorage().updateValue(at: 1124, to: newValue, oneofPresence: (4, 280)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1124, to: newValue, oneofPresence: (4, 280))
+    }
   }
 
   var field281: Int32 {
     get { return _storage.value(at: 1128, oneofPresence: (4, 281)) }
-    set { _uniqueStorage().updateValue(at: 1128, to: newValue, oneofPresence: (4, 281)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1128, to: newValue, oneofPresence: (4, 281))
+    }
   }
 
   var field282: Int32 {
     get { return _storage.value(at: 1132, oneofPresence: (4, 282)) }
-    set { _uniqueStorage().updateValue(at: 1132, to: newValue, oneofPresence: (4, 282)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1132, to: newValue, oneofPresence: (4, 282))
+    }
   }
 
   var field283: Int32 {
     get { return _storage.value(at: 1136, oneofPresence: (4, 283)) }
-    set { _uniqueStorage().updateValue(at: 1136, to: newValue, oneofPresence: (4, 283)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1136, to: newValue, oneofPresence: (4, 283))
+    }
   }
 
   var field284: Int32 {
     get { return _storage.value(at: 1140, oneofPresence: (4, 284)) }
-    set { _uniqueStorage().updateValue(at: 1140, to: newValue, oneofPresence: (4, 284)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1140, to: newValue, oneofPresence: (4, 284))
+    }
   }
 
   var field285: Int32 {
     get { return _storage.value(at: 1144, oneofPresence: (4, 285)) }
-    set { _uniqueStorage().updateValue(at: 1144, to: newValue, oneofPresence: (4, 285)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1144, to: newValue, oneofPresence: (4, 285))
+    }
   }
 
   var field286: Int32 {
     get { return _storage.value(at: 1148, oneofPresence: (4, 286)) }
-    set { _uniqueStorage().updateValue(at: 1148, to: newValue, oneofPresence: (4, 286)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1148, to: newValue, oneofPresence: (4, 286))
+    }
   }
 
   var field287: Int32 {
     get { return _storage.value(at: 1152, oneofPresence: (4, 287)) }
-    set { _uniqueStorage().updateValue(at: 1152, to: newValue, oneofPresence: (4, 287)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1152, to: newValue, oneofPresence: (4, 287))
+    }
   }
 
   var field288: Int32 {
     get { return _storage.value(at: 1156, oneofPresence: (4, 288)) }
-    set { _uniqueStorage().updateValue(at: 1156, to: newValue, oneofPresence: (4, 288)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1156, to: newValue, oneofPresence: (4, 288))
+    }
   }
 
   var field289: Int32 {
     get { return _storage.value(at: 1160, oneofPresence: (4, 289)) }
-    set { _uniqueStorage().updateValue(at: 1160, to: newValue, oneofPresence: (4, 289)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1160, to: newValue, oneofPresence: (4, 289))
+    }
   }
 
   var field290: Int32 {
     get { return _storage.value(at: 1164, oneofPresence: (4, 290)) }
-    set { _uniqueStorage().updateValue(at: 1164, to: newValue, oneofPresence: (4, 290)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1164, to: newValue, oneofPresence: (4, 290))
+    }
   }
 
   var field291: Int32 {
     get { return _storage.value(at: 1168, oneofPresence: (4, 291)) }
-    set { _uniqueStorage().updateValue(at: 1168, to: newValue, oneofPresence: (4, 291)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1168, to: newValue, oneofPresence: (4, 291))
+    }
   }
 
   var field292: Int32 {
     get { return _storage.value(at: 1172, oneofPresence: (4, 292)) }
-    set { _uniqueStorage().updateValue(at: 1172, to: newValue, oneofPresence: (4, 292)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1172, to: newValue, oneofPresence: (4, 292))
+    }
   }
 
   var field293: Int32 {
     get { return _storage.value(at: 1176, oneofPresence: (4, 293)) }
-    set { _uniqueStorage().updateValue(at: 1176, to: newValue, oneofPresence: (4, 293)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1176, to: newValue, oneofPresence: (4, 293))
+    }
   }
 
   var field294: Int32 {
     get { return _storage.value(at: 1180, oneofPresence: (4, 294)) }
-    set { _uniqueStorage().updateValue(at: 1180, to: newValue, oneofPresence: (4, 294)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1180, to: newValue, oneofPresence: (4, 294))
+    }
   }
 
   var field295: Int32 {
     get { return _storage.value(at: 1184, oneofPresence: (4, 295)) }
-    set { _uniqueStorage().updateValue(at: 1184, to: newValue, oneofPresence: (4, 295)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1184, to: newValue, oneofPresence: (4, 295))
+    }
   }
 
   var field296: Int32 {
     get { return _storage.value(at: 1188, oneofPresence: (4, 296)) }
-    set { _uniqueStorage().updateValue(at: 1188, to: newValue, oneofPresence: (4, 296)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1188, to: newValue, oneofPresence: (4, 296))
+    }
   }
 
   var field297: Int32 {
     get { return _storage.value(at: 1192, oneofPresence: (4, 297)) }
-    set { _uniqueStorage().updateValue(at: 1192, to: newValue, oneofPresence: (4, 297)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1192, to: newValue, oneofPresence: (4, 297))
+    }
   }
 
   var field298: Int32 {
     get { return _storage.value(at: 1196, oneofPresence: (4, 298)) }
-    set { _uniqueStorage().updateValue(at: 1196, to: newValue, oneofPresence: (4, 298)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1196, to: newValue, oneofPresence: (4, 298))
+    }
   }
 
   var field299: Int32 {
     get { return _storage.value(at: 1200, oneofPresence: (4, 299)) }
-    set { _uniqueStorage().updateValue(at: 1200, to: newValue, oneofPresence: (4, 299)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1200, to: newValue, oneofPresence: (4, 299))
+    }
   }
 
   var field300: Int32 {
     get { return _storage.value(at: 1604, oneofPresence: (4, 400)) }
-    set { _uniqueStorage().updateValue(at: 1604, to: newValue, oneofPresence: (4, 400)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1604, to: newValue, oneofPresence: (4, 400))
+    }
   }
 
   var field301: Int32 {
     get { return _storage.value(at: 1208, oneofPresence: (4, 301)) }
-    set { _uniqueStorage().updateValue(at: 1208, to: newValue, oneofPresence: (4, 301)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1208, to: newValue, oneofPresence: (4, 301))
+    }
   }
 
   var field302: Int32 {
     get { return _storage.value(at: 1212, oneofPresence: (4, 302)) }
-    set { _uniqueStorage().updateValue(at: 1212, to: newValue, oneofPresence: (4, 302)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1212, to: newValue, oneofPresence: (4, 302))
+    }
   }
 
   var field303: Int32 {
     get { return _storage.value(at: 1216, oneofPresence: (4, 303)) }
-    set { _uniqueStorage().updateValue(at: 1216, to: newValue, oneofPresence: (4, 303)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1216, to: newValue, oneofPresence: (4, 303))
+    }
   }
 
   var field304: Int32 {
     get { return _storage.value(at: 1220, oneofPresence: (4, 304)) }
-    set { _uniqueStorage().updateValue(at: 1220, to: newValue, oneofPresence: (4, 304)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1220, to: newValue, oneofPresence: (4, 304))
+    }
   }
 
   var field305: Int32 {
     get { return _storage.value(at: 1224, oneofPresence: (4, 305)) }
-    set { _uniqueStorage().updateValue(at: 1224, to: newValue, oneofPresence: (4, 305)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1224, to: newValue, oneofPresence: (4, 305))
+    }
   }
 
   var field306: Int32 {
     get { return _storage.value(at: 1228, oneofPresence: (4, 306)) }
-    set { _uniqueStorage().updateValue(at: 1228, to: newValue, oneofPresence: (4, 306)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1228, to: newValue, oneofPresence: (4, 306))
+    }
   }
 
   var field307: Int32 {
     get { return _storage.value(at: 1232, oneofPresence: (4, 307)) }
-    set { _uniqueStorage().updateValue(at: 1232, to: newValue, oneofPresence: (4, 307)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1232, to: newValue, oneofPresence: (4, 307))
+    }
   }
 
   var field308: Int32 {
     get { return _storage.value(at: 1236, oneofPresence: (4, 308)) }
-    set { _uniqueStorage().updateValue(at: 1236, to: newValue, oneofPresence: (4, 308)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1236, to: newValue, oneofPresence: (4, 308))
+    }
   }
 
   var field309: Int32 {
     get { return _storage.value(at: 1240, oneofPresence: (4, 309)) }
-    set { _uniqueStorage().updateValue(at: 1240, to: newValue, oneofPresence: (4, 309)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1240, to: newValue, oneofPresence: (4, 309))
+    }
   }
 
   var field310: Int32 {
     get { return _storage.value(at: 1244, oneofPresence: (4, 310)) }
-    set { _uniqueStorage().updateValue(at: 1244, to: newValue, oneofPresence: (4, 310)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1244, to: newValue, oneofPresence: (4, 310))
+    }
   }
 
   var field311: Int32 {
     get { return _storage.value(at: 1248, oneofPresence: (4, 311)) }
-    set { _uniqueStorage().updateValue(at: 1248, to: newValue, oneofPresence: (4, 311)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1248, to: newValue, oneofPresence: (4, 311))
+    }
   }
 
   var field312: Int32 {
     get { return _storage.value(at: 1252, oneofPresence: (4, 312)) }
-    set { _uniqueStorage().updateValue(at: 1252, to: newValue, oneofPresence: (4, 312)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1252, to: newValue, oneofPresence: (4, 312))
+    }
   }
 
   var field313: Int32 {
     get { return _storage.value(at: 1256, oneofPresence: (4, 313)) }
-    set { _uniqueStorage().updateValue(at: 1256, to: newValue, oneofPresence: (4, 313)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1256, to: newValue, oneofPresence: (4, 313))
+    }
   }
 
   var field314: Int32 {
     get { return _storage.value(at: 1260, oneofPresence: (4, 314)) }
-    set { _uniqueStorage().updateValue(at: 1260, to: newValue, oneofPresence: (4, 314)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1260, to: newValue, oneofPresence: (4, 314))
+    }
   }
 
   var field315: Int32 {
     get { return _storage.value(at: 1264, oneofPresence: (4, 315)) }
-    set { _uniqueStorage().updateValue(at: 1264, to: newValue, oneofPresence: (4, 315)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1264, to: newValue, oneofPresence: (4, 315))
+    }
   }
 
   var field316: Int32 {
     get { return _storage.value(at: 1268, oneofPresence: (4, 316)) }
-    set { _uniqueStorage().updateValue(at: 1268, to: newValue, oneofPresence: (4, 316)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1268, to: newValue, oneofPresence: (4, 316))
+    }
   }
 
   var field317: Int32 {
     get { return _storage.value(at: 1272, oneofPresence: (4, 317)) }
-    set { _uniqueStorage().updateValue(at: 1272, to: newValue, oneofPresence: (4, 317)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1272, to: newValue, oneofPresence: (4, 317))
+    }
   }
 
   var field318: Int32 {
     get { return _storage.value(at: 1276, oneofPresence: (4, 318)) }
-    set { _uniqueStorage().updateValue(at: 1276, to: newValue, oneofPresence: (4, 318)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1276, to: newValue, oneofPresence: (4, 318))
+    }
   }
 
   var field319: Int32 {
     get { return _storage.value(at: 1280, oneofPresence: (4, 319)) }
-    set { _uniqueStorage().updateValue(at: 1280, to: newValue, oneofPresence: (4, 319)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1280, to: newValue, oneofPresence: (4, 319))
+    }
   }
 
   var field320: Int32 {
     get { return _storage.value(at: 1284, oneofPresence: (4, 320)) }
-    set { _uniqueStorage().updateValue(at: 1284, to: newValue, oneofPresence: (4, 320)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1284, to: newValue, oneofPresence: (4, 320))
+    }
   }
 
   var field321: Int32 {
     get { return _storage.value(at: 1288, oneofPresence: (4, 321)) }
-    set { _uniqueStorage().updateValue(at: 1288, to: newValue, oneofPresence: (4, 321)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1288, to: newValue, oneofPresence: (4, 321))
+    }
   }
 
   var field322: Int32 {
     get { return _storage.value(at: 1292, oneofPresence: (4, 322)) }
-    set { _uniqueStorage().updateValue(at: 1292, to: newValue, oneofPresence: (4, 322)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1292, to: newValue, oneofPresence: (4, 322))
+    }
   }
 
   var field323: Int32 {
     get { return _storage.value(at: 1296, oneofPresence: (4, 323)) }
-    set { _uniqueStorage().updateValue(at: 1296, to: newValue, oneofPresence: (4, 323)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1296, to: newValue, oneofPresence: (4, 323))
+    }
   }
 
   var field324: Int32 {
     get { return _storage.value(at: 1300, oneofPresence: (4, 324)) }
-    set { _uniqueStorage().updateValue(at: 1300, to: newValue, oneofPresence: (4, 324)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1300, to: newValue, oneofPresence: (4, 324))
+    }
   }
 
   var field325: Int32 {
     get { return _storage.value(at: 1304, oneofPresence: (4, 325)) }
-    set { _uniqueStorage().updateValue(at: 1304, to: newValue, oneofPresence: (4, 325)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1304, to: newValue, oneofPresence: (4, 325))
+    }
   }
 
   var field326: Int32 {
     get { return _storage.value(at: 1308, oneofPresence: (4, 326)) }
-    set { _uniqueStorage().updateValue(at: 1308, to: newValue, oneofPresence: (4, 326)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1308, to: newValue, oneofPresence: (4, 326))
+    }
   }
 
   var field327: Int32 {
     get { return _storage.value(at: 1312, oneofPresence: (4, 327)) }
-    set { _uniqueStorage().updateValue(at: 1312, to: newValue, oneofPresence: (4, 327)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1312, to: newValue, oneofPresence: (4, 327))
+    }
   }
 
   var field328: Int32 {
     get { return _storage.value(at: 1316, oneofPresence: (4, 328)) }
-    set { _uniqueStorage().updateValue(at: 1316, to: newValue, oneofPresence: (4, 328)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1316, to: newValue, oneofPresence: (4, 328))
+    }
   }
 
   var field329: Int32 {
     get { return _storage.value(at: 1320, oneofPresence: (4, 329)) }
-    set { _uniqueStorage().updateValue(at: 1320, to: newValue, oneofPresence: (4, 329)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1320, to: newValue, oneofPresence: (4, 329))
+    }
   }
 
   var field330: Int32 {
     get { return _storage.value(at: 1324, oneofPresence: (4, 330)) }
-    set { _uniqueStorage().updateValue(at: 1324, to: newValue, oneofPresence: (4, 330)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1324, to: newValue, oneofPresence: (4, 330))
+    }
   }
 
   var field331: Int32 {
     get { return _storage.value(at: 1328, oneofPresence: (4, 331)) }
-    set { _uniqueStorage().updateValue(at: 1328, to: newValue, oneofPresence: (4, 331)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1328, to: newValue, oneofPresence: (4, 331))
+    }
   }
 
   var field332: Int32 {
     get { return _storage.value(at: 1332, oneofPresence: (4, 332)) }
-    set { _uniqueStorage().updateValue(at: 1332, to: newValue, oneofPresence: (4, 332)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1332, to: newValue, oneofPresence: (4, 332))
+    }
   }
 
   var field333: Int32 {
     get { return _storage.value(at: 1336, oneofPresence: (4, 333)) }
-    set { _uniqueStorage().updateValue(at: 1336, to: newValue, oneofPresence: (4, 333)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1336, to: newValue, oneofPresence: (4, 333))
+    }
   }
 
   var field334: Int32 {
     get { return _storage.value(at: 1340, oneofPresence: (4, 334)) }
-    set { _uniqueStorage().updateValue(at: 1340, to: newValue, oneofPresence: (4, 334)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1340, to: newValue, oneofPresence: (4, 334))
+    }
   }
 
   var field335: Int32 {
     get { return _storage.value(at: 1344, oneofPresence: (4, 335)) }
-    set { _uniqueStorage().updateValue(at: 1344, to: newValue, oneofPresence: (4, 335)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1344, to: newValue, oneofPresence: (4, 335))
+    }
   }
 
   var field336: Int32 {
     get { return _storage.value(at: 1348, oneofPresence: (4, 336)) }
-    set { _uniqueStorage().updateValue(at: 1348, to: newValue, oneofPresence: (4, 336)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1348, to: newValue, oneofPresence: (4, 336))
+    }
   }
 
   var field337: Int32 {
     get { return _storage.value(at: 1352, oneofPresence: (4, 337)) }
-    set { _uniqueStorage().updateValue(at: 1352, to: newValue, oneofPresence: (4, 337)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1352, to: newValue, oneofPresence: (4, 337))
+    }
   }
 
   var field338: Int32 {
     get { return _storage.value(at: 1356, oneofPresence: (4, 338)) }
-    set { _uniqueStorage().updateValue(at: 1356, to: newValue, oneofPresence: (4, 338)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1356, to: newValue, oneofPresence: (4, 338))
+    }
   }
 
   var field339: Int32 {
     get { return _storage.value(at: 1360, oneofPresence: (4, 339)) }
-    set { _uniqueStorage().updateValue(at: 1360, to: newValue, oneofPresence: (4, 339)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1360, to: newValue, oneofPresence: (4, 339))
+    }
   }
 
   var field340: Int32 {
     get { return _storage.value(at: 1364, oneofPresence: (4, 340)) }
-    set { _uniqueStorage().updateValue(at: 1364, to: newValue, oneofPresence: (4, 340)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1364, to: newValue, oneofPresence: (4, 340))
+    }
   }
 
   var field341: Int32 {
     get { return _storage.value(at: 1368, oneofPresence: (4, 341)) }
-    set { _uniqueStorage().updateValue(at: 1368, to: newValue, oneofPresence: (4, 341)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1368, to: newValue, oneofPresence: (4, 341))
+    }
   }
 
   var field342: Int32 {
     get { return _storage.value(at: 1372, oneofPresence: (4, 342)) }
-    set { _uniqueStorage().updateValue(at: 1372, to: newValue, oneofPresence: (4, 342)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1372, to: newValue, oneofPresence: (4, 342))
+    }
   }
 
   var field343: Int32 {
     get { return _storage.value(at: 1376, oneofPresence: (4, 343)) }
-    set { _uniqueStorage().updateValue(at: 1376, to: newValue, oneofPresence: (4, 343)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1376, to: newValue, oneofPresence: (4, 343))
+    }
   }
 
   var field344: Int32 {
     get { return _storage.value(at: 1380, oneofPresence: (4, 344)) }
-    set { _uniqueStorage().updateValue(at: 1380, to: newValue, oneofPresence: (4, 344)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1380, to: newValue, oneofPresence: (4, 344))
+    }
   }
 
   var field345: Int32 {
     get { return _storage.value(at: 1384, oneofPresence: (4, 345)) }
-    set { _uniqueStorage().updateValue(at: 1384, to: newValue, oneofPresence: (4, 345)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1384, to: newValue, oneofPresence: (4, 345))
+    }
   }
 
   var field346: Int32 {
     get { return _storage.value(at: 1388, oneofPresence: (4, 346)) }
-    set { _uniqueStorage().updateValue(at: 1388, to: newValue, oneofPresence: (4, 346)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1388, to: newValue, oneofPresence: (4, 346))
+    }
   }
 
   var field347: Int32 {
     get { return _storage.value(at: 1392, oneofPresence: (4, 347)) }
-    set { _uniqueStorage().updateValue(at: 1392, to: newValue, oneofPresence: (4, 347)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1392, to: newValue, oneofPresence: (4, 347))
+    }
   }
 
   var field348: Int32 {
     get { return _storage.value(at: 1396, oneofPresence: (4, 348)) }
-    set { _uniqueStorage().updateValue(at: 1396, to: newValue, oneofPresence: (4, 348)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1396, to: newValue, oneofPresence: (4, 348))
+    }
   }
 
   var field349: Int32 {
     get { return _storage.value(at: 1400, oneofPresence: (4, 349)) }
-    set { _uniqueStorage().updateValue(at: 1400, to: newValue, oneofPresence: (4, 349)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1400, to: newValue, oneofPresence: (4, 349))
+    }
   }
 
   var field350: Int32 {
     get { return _storage.value(at: 1404, oneofPresence: (4, 350)) }
-    set { _uniqueStorage().updateValue(at: 1404, to: newValue, oneofPresence: (4, 350)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1404, to: newValue, oneofPresence: (4, 350))
+    }
   }
 
   var field351: Int32 {
     get { return _storage.value(at: 1408, oneofPresence: (4, 351)) }
-    set { _uniqueStorage().updateValue(at: 1408, to: newValue, oneofPresence: (4, 351)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1408, to: newValue, oneofPresence: (4, 351))
+    }
   }
 
   var field352: Int32 {
     get { return _storage.value(at: 1412, oneofPresence: (4, 352)) }
-    set { _uniqueStorage().updateValue(at: 1412, to: newValue, oneofPresence: (4, 352)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1412, to: newValue, oneofPresence: (4, 352))
+    }
   }
 
   var field353: Int32 {
     get { return _storage.value(at: 1416, oneofPresence: (4, 353)) }
-    set { _uniqueStorage().updateValue(at: 1416, to: newValue, oneofPresence: (4, 353)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1416, to: newValue, oneofPresence: (4, 353))
+    }
   }
 
   var field354: Int32 {
     get { return _storage.value(at: 1420, oneofPresence: (4, 354)) }
-    set { _uniqueStorage().updateValue(at: 1420, to: newValue, oneofPresence: (4, 354)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1420, to: newValue, oneofPresence: (4, 354))
+    }
   }
 
   var field355: Int32 {
     get { return _storage.value(at: 1424, oneofPresence: (4, 355)) }
-    set { _uniqueStorage().updateValue(at: 1424, to: newValue, oneofPresence: (4, 355)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1424, to: newValue, oneofPresence: (4, 355))
+    }
   }
 
   var field356: Int32 {
     get { return _storage.value(at: 1428, oneofPresence: (4, 356)) }
-    set { _uniqueStorage().updateValue(at: 1428, to: newValue, oneofPresence: (4, 356)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1428, to: newValue, oneofPresence: (4, 356))
+    }
   }
 
   var field357: Int32 {
     get { return _storage.value(at: 1432, oneofPresence: (4, 357)) }
-    set { _uniqueStorage().updateValue(at: 1432, to: newValue, oneofPresence: (4, 357)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1432, to: newValue, oneofPresence: (4, 357))
+    }
   }
 
   var field358: Int32 {
     get { return _storage.value(at: 1436, oneofPresence: (4, 358)) }
-    set { _uniqueStorage().updateValue(at: 1436, to: newValue, oneofPresence: (4, 358)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1436, to: newValue, oneofPresence: (4, 358))
+    }
   }
 
   var field359: Int32 {
     get { return _storage.value(at: 1440, oneofPresence: (4, 359)) }
-    set { _uniqueStorage().updateValue(at: 1440, to: newValue, oneofPresence: (4, 359)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1440, to: newValue, oneofPresence: (4, 359))
+    }
   }
 
   var field360: Int32 {
     get { return _storage.value(at: 1444, oneofPresence: (4, 360)) }
-    set { _uniqueStorage().updateValue(at: 1444, to: newValue, oneofPresence: (4, 360)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1444, to: newValue, oneofPresence: (4, 360))
+    }
   }
 
   var field361: Int32 {
     get { return _storage.value(at: 1448, oneofPresence: (4, 361)) }
-    set { _uniqueStorage().updateValue(at: 1448, to: newValue, oneofPresence: (4, 361)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1448, to: newValue, oneofPresence: (4, 361))
+    }
   }
 
   var field362: Int32 {
     get { return _storage.value(at: 1452, oneofPresence: (4, 362)) }
-    set { _uniqueStorage().updateValue(at: 1452, to: newValue, oneofPresence: (4, 362)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1452, to: newValue, oneofPresence: (4, 362))
+    }
   }
 
   var field363: Int32 {
     get { return _storage.value(at: 1456, oneofPresence: (4, 363)) }
-    set { _uniqueStorage().updateValue(at: 1456, to: newValue, oneofPresence: (4, 363)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1456, to: newValue, oneofPresence: (4, 363))
+    }
   }
 
   var field364: Int32 {
     get { return _storage.value(at: 1460, oneofPresence: (4, 364)) }
-    set { _uniqueStorage().updateValue(at: 1460, to: newValue, oneofPresence: (4, 364)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1460, to: newValue, oneofPresence: (4, 364))
+    }
   }
 
   var field365: Int32 {
     get { return _storage.value(at: 1464, oneofPresence: (4, 365)) }
-    set { _uniqueStorage().updateValue(at: 1464, to: newValue, oneofPresence: (4, 365)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1464, to: newValue, oneofPresence: (4, 365))
+    }
   }
 
   var field366: Int32 {
     get { return _storage.value(at: 1468, oneofPresence: (4, 366)) }
-    set { _uniqueStorage().updateValue(at: 1468, to: newValue, oneofPresence: (4, 366)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1468, to: newValue, oneofPresence: (4, 366))
+    }
   }
 
   var field367: Int32 {
     get { return _storage.value(at: 1472, oneofPresence: (4, 367)) }
-    set { _uniqueStorage().updateValue(at: 1472, to: newValue, oneofPresence: (4, 367)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1472, to: newValue, oneofPresence: (4, 367))
+    }
   }
 
   var field368: Int32 {
     get { return _storage.value(at: 1476, oneofPresence: (4, 368)) }
-    set { _uniqueStorage().updateValue(at: 1476, to: newValue, oneofPresence: (4, 368)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1476, to: newValue, oneofPresence: (4, 368))
+    }
   }
 
   var field369: Int32 {
     get { return _storage.value(at: 1480, oneofPresence: (4, 369)) }
-    set { _uniqueStorage().updateValue(at: 1480, to: newValue, oneofPresence: (4, 369)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1480, to: newValue, oneofPresence: (4, 369))
+    }
   }
 
   var field370: Int32 {
     get { return _storage.value(at: 1484, oneofPresence: (4, 370)) }
-    set { _uniqueStorage().updateValue(at: 1484, to: newValue, oneofPresence: (4, 370)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1484, to: newValue, oneofPresence: (4, 370))
+    }
   }
 
   var field371: Int32 {
     get { return _storage.value(at: 1488, oneofPresence: (4, 371)) }
-    set { _uniqueStorage().updateValue(at: 1488, to: newValue, oneofPresence: (4, 371)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1488, to: newValue, oneofPresence: (4, 371))
+    }
   }
 
   var field372: Int32 {
     get { return _storage.value(at: 1492, oneofPresence: (4, 372)) }
-    set { _uniqueStorage().updateValue(at: 1492, to: newValue, oneofPresence: (4, 372)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1492, to: newValue, oneofPresence: (4, 372))
+    }
   }
 
   var field373: Int32 {
     get { return _storage.value(at: 1496, oneofPresence: (4, 373)) }
-    set { _uniqueStorage().updateValue(at: 1496, to: newValue, oneofPresence: (4, 373)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1496, to: newValue, oneofPresence: (4, 373))
+    }
   }
 
   var field374: Int32 {
     get { return _storage.value(at: 1500, oneofPresence: (4, 374)) }
-    set { _uniqueStorage().updateValue(at: 1500, to: newValue, oneofPresence: (4, 374)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1500, to: newValue, oneofPresence: (4, 374))
+    }
   }
 
   var field375: Int32 {
     get { return _storage.value(at: 1504, oneofPresence: (4, 375)) }
-    set { _uniqueStorage().updateValue(at: 1504, to: newValue, oneofPresence: (4, 375)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1504, to: newValue, oneofPresence: (4, 375))
+    }
   }
 
   var field376: Int32 {
     get { return _storage.value(at: 1508, oneofPresence: (4, 376)) }
-    set { _uniqueStorage().updateValue(at: 1508, to: newValue, oneofPresence: (4, 376)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1508, to: newValue, oneofPresence: (4, 376))
+    }
   }
 
   var field377: Int32 {
     get { return _storage.value(at: 1512, oneofPresence: (4, 377)) }
-    set { _uniqueStorage().updateValue(at: 1512, to: newValue, oneofPresence: (4, 377)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1512, to: newValue, oneofPresence: (4, 377))
+    }
   }
 
   var field378: Int32 {
     get { return _storage.value(at: 1516, oneofPresence: (4, 378)) }
-    set { _uniqueStorage().updateValue(at: 1516, to: newValue, oneofPresence: (4, 378)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1516, to: newValue, oneofPresence: (4, 378))
+    }
   }
 
   var field379: Int32 {
     get { return _storage.value(at: 1520, oneofPresence: (4, 379)) }
-    set { _uniqueStorage().updateValue(at: 1520, to: newValue, oneofPresence: (4, 379)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1520, to: newValue, oneofPresence: (4, 379))
+    }
   }
 
   var field380: Int32 {
     get { return _storage.value(at: 1524, oneofPresence: (4, 380)) }
-    set { _uniqueStorage().updateValue(at: 1524, to: newValue, oneofPresence: (4, 380)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1524, to: newValue, oneofPresence: (4, 380))
+    }
   }
 
   var field381: Int32 {
     get { return _storage.value(at: 1528, oneofPresence: (4, 381)) }
-    set { _uniqueStorage().updateValue(at: 1528, to: newValue, oneofPresence: (4, 381)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1528, to: newValue, oneofPresence: (4, 381))
+    }
   }
 
   var field382: Int32 {
     get { return _storage.value(at: 1532, oneofPresence: (4, 382)) }
-    set { _uniqueStorage().updateValue(at: 1532, to: newValue, oneofPresence: (4, 382)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1532, to: newValue, oneofPresence: (4, 382))
+    }
   }
 
   var field383: Int32 {
     get { return _storage.value(at: 1536, oneofPresence: (4, 383)) }
-    set { _uniqueStorage().updateValue(at: 1536, to: newValue, oneofPresence: (4, 383)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1536, to: newValue, oneofPresence: (4, 383))
+    }
   }
 
   var field384: Int32 {
     get { return _storage.value(at: 1540, oneofPresence: (4, 384)) }
-    set { _uniqueStorage().updateValue(at: 1540, to: newValue, oneofPresence: (4, 384)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1540, to: newValue, oneofPresence: (4, 384))
+    }
   }
 
   var field385: Int32 {
     get { return _storage.value(at: 1544, oneofPresence: (4, 385)) }
-    set { _uniqueStorage().updateValue(at: 1544, to: newValue, oneofPresence: (4, 385)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1544, to: newValue, oneofPresence: (4, 385))
+    }
   }
 
   var field386: Int32 {
     get { return _storage.value(at: 1548, oneofPresence: (4, 386)) }
-    set { _uniqueStorage().updateValue(at: 1548, to: newValue, oneofPresence: (4, 386)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1548, to: newValue, oneofPresence: (4, 386))
+    }
   }
 
   var field387: Int32 {
     get { return _storage.value(at: 1552, oneofPresence: (4, 387)) }
-    set { _uniqueStorage().updateValue(at: 1552, to: newValue, oneofPresence: (4, 387)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1552, to: newValue, oneofPresence: (4, 387))
+    }
   }
 
   var field388: Int32 {
     get { return _storage.value(at: 1556, oneofPresence: (4, 388)) }
-    set { _uniqueStorage().updateValue(at: 1556, to: newValue, oneofPresence: (4, 388)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1556, to: newValue, oneofPresence: (4, 388))
+    }
   }
 
   var field389: Int32 {
     get { return _storage.value(at: 1560, oneofPresence: (4, 389)) }
-    set { _uniqueStorage().updateValue(at: 1560, to: newValue, oneofPresence: (4, 389)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1560, to: newValue, oneofPresence: (4, 389))
+    }
   }
 
   var field390: Int32 {
     get { return _storage.value(at: 1564, oneofPresence: (4, 390)) }
-    set { _uniqueStorage().updateValue(at: 1564, to: newValue, oneofPresence: (4, 390)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1564, to: newValue, oneofPresence: (4, 390))
+    }
   }
 
   var field391: Int32 {
     get { return _storage.value(at: 1568, oneofPresence: (4, 391)) }
-    set { _uniqueStorage().updateValue(at: 1568, to: newValue, oneofPresence: (4, 391)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1568, to: newValue, oneofPresence: (4, 391))
+    }
   }
 
   var field392: Int32 {
     get { return _storage.value(at: 1572, oneofPresence: (4, 392)) }
-    set { _uniqueStorage().updateValue(at: 1572, to: newValue, oneofPresence: (4, 392)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1572, to: newValue, oneofPresence: (4, 392))
+    }
   }
 
   var field393: Int32 {
     get { return _storage.value(at: 1576, oneofPresence: (4, 393)) }
-    set { _uniqueStorage().updateValue(at: 1576, to: newValue, oneofPresence: (4, 393)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1576, to: newValue, oneofPresence: (4, 393))
+    }
   }
 
   var field394: Int32 {
     get { return _storage.value(at: 1580, oneofPresence: (4, 394)) }
-    set { _uniqueStorage().updateValue(at: 1580, to: newValue, oneofPresence: (4, 394)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1580, to: newValue, oneofPresence: (4, 394))
+    }
   }
 
   var field395: Int32 {
     get { return _storage.value(at: 1584, oneofPresence: (4, 395)) }
-    set { _uniqueStorage().updateValue(at: 1584, to: newValue, oneofPresence: (4, 395)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1584, to: newValue, oneofPresence: (4, 395))
+    }
   }
 
   var field396: Int32 {
     get { return _storage.value(at: 1588, oneofPresence: (4, 396)) }
-    set { _uniqueStorage().updateValue(at: 1588, to: newValue, oneofPresence: (4, 396)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1588, to: newValue, oneofPresence: (4, 396))
+    }
   }
 
   var field397: Int32 {
     get { return _storage.value(at: 1592, oneofPresence: (4, 397)) }
-    set { _uniqueStorage().updateValue(at: 1592, to: newValue, oneofPresence: (4, 397)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1592, to: newValue, oneofPresence: (4, 397))
+    }
   }
 
   var field398: Int32 {
     get { return _storage.value(at: 1596, oneofPresence: (4, 398)) }
-    set { _uniqueStorage().updateValue(at: 1596, to: newValue, oneofPresence: (4, 398)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1596, to: newValue, oneofPresence: (4, 398))
+    }
   }
 
   var field399: Int32 {
     get { return _storage.value(at: 1600, oneofPresence: (4, 399)) }
-    set { _uniqueStorage().updateValue(at: 1600, to: newValue, oneofPresence: (4, 399)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1600, to: newValue, oneofPresence: (4, 399))
+    }
   }
 
   var field400: Int32 {
     get { return _storage.value(at: 1204, oneofPresence: (4, 300)) }
-    set { _uniqueStorage().updateValue(at: 1204, to: newValue, oneofPresence: (4, 300)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1204, to: newValue, oneofPresence: (4, 300))
+    }
   }
 
   var field401: Int32 {
     get { return _storage.value(at: 1608, oneofPresence: (4, 401)) }
-    set { _uniqueStorage().updateValue(at: 1608, to: newValue, oneofPresence: (4, 401)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1608, to: newValue, oneofPresence: (4, 401))
+    }
   }
 
   var field402: Int32 {
     get { return _storage.value(at: 1612, oneofPresence: (4, 402)) }
-    set { _uniqueStorage().updateValue(at: 1612, to: newValue, oneofPresence: (4, 402)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1612, to: newValue, oneofPresence: (4, 402))
+    }
   }
 
   var field403: Int32 {
     get { return _storage.value(at: 1616, oneofPresence: (4, 403)) }
-    set { _uniqueStorage().updateValue(at: 1616, to: newValue, oneofPresence: (4, 403)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1616, to: newValue, oneofPresence: (4, 403))
+    }
   }
 
   var field404: Int32 {
     get { return _storage.value(at: 1620, oneofPresence: (4, 404)) }
-    set { _uniqueStorage().updateValue(at: 1620, to: newValue, oneofPresence: (4, 404)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1620, to: newValue, oneofPresence: (4, 404))
+    }
   }
 
   var field405: Int32 {
     get { return _storage.value(at: 1624, oneofPresence: (4, 405)) }
-    set { _uniqueStorage().updateValue(at: 1624, to: newValue, oneofPresence: (4, 405)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1624, to: newValue, oneofPresence: (4, 405))
+    }
   }
 
   var field406: Int32 {
     get { return _storage.value(at: 1628, oneofPresence: (4, 406)) }
-    set { _uniqueStorage().updateValue(at: 1628, to: newValue, oneofPresence: (4, 406)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1628, to: newValue, oneofPresence: (4, 406))
+    }
   }
 
   var field407: Int32 {
     get { return _storage.value(at: 1632, oneofPresence: (4, 407)) }
-    set { _uniqueStorage().updateValue(at: 1632, to: newValue, oneofPresence: (4, 407)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1632, to: newValue, oneofPresence: (4, 407))
+    }
   }
 
   var field408: Int32 {
     get { return _storage.value(at: 1636, oneofPresence: (4, 408)) }
-    set { _uniqueStorage().updateValue(at: 1636, to: newValue, oneofPresence: (4, 408)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1636, to: newValue, oneofPresence: (4, 408))
+    }
   }
 
   var field409: Int32 {
     get { return _storage.value(at: 1640, oneofPresence: (4, 409)) }
-    set { _uniqueStorage().updateValue(at: 1640, to: newValue, oneofPresence: (4, 409)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1640, to: newValue, oneofPresence: (4, 409))
+    }
   }
 
   var field410: Int32 {
     get { return _storage.value(at: 1644, oneofPresence: (4, 410)) }
-    set { _uniqueStorage().updateValue(at: 1644, to: newValue, oneofPresence: (4, 410)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1644, to: newValue, oneofPresence: (4, 410))
+    }
   }
 
   var field411: Int32 {
     get { return _storage.value(at: 1648, oneofPresence: (4, 411)) }
-    set { _uniqueStorage().updateValue(at: 1648, to: newValue, oneofPresence: (4, 411)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1648, to: newValue, oneofPresence: (4, 411))
+    }
   }
 
   var field412: Int32 {
     get { return _storage.value(at: 1652, oneofPresence: (4, 412)) }
-    set { _uniqueStorage().updateValue(at: 1652, to: newValue, oneofPresence: (4, 412)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1652, to: newValue, oneofPresence: (4, 412))
+    }
   }
 
   var field413: Int32 {
     get { return _storage.value(at: 1656, oneofPresence: (4, 413)) }
-    set { _uniqueStorage().updateValue(at: 1656, to: newValue, oneofPresence: (4, 413)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1656, to: newValue, oneofPresence: (4, 413))
+    }
   }
 
   var field414: Int32 {
     get { return _storage.value(at: 1660, oneofPresence: (4, 414)) }
-    set { _uniqueStorage().updateValue(at: 1660, to: newValue, oneofPresence: (4, 414)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1660, to: newValue, oneofPresence: (4, 414))
+    }
   }
 
   var field415: Int32 {
     get { return _storage.value(at: 1664, oneofPresence: (4, 415)) }
-    set { _uniqueStorage().updateValue(at: 1664, to: newValue, oneofPresence: (4, 415)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1664, to: newValue, oneofPresence: (4, 415))
+    }
   }
 
   var field416: Int32 {
     get { return _storage.value(at: 1668, oneofPresence: (4, 416)) }
-    set { _uniqueStorage().updateValue(at: 1668, to: newValue, oneofPresence: (4, 416)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1668, to: newValue, oneofPresence: (4, 416))
+    }
   }
 
   var field417: Int32 {
     get { return _storage.value(at: 1672, oneofPresence: (4, 417)) }
-    set { _uniqueStorage().updateValue(at: 1672, to: newValue, oneofPresence: (4, 417)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1672, to: newValue, oneofPresence: (4, 417))
+    }
   }
 
   var field418: Int32 {
     get { return _storage.value(at: 1676, oneofPresence: (4, 418)) }
-    set { _uniqueStorage().updateValue(at: 1676, to: newValue, oneofPresence: (4, 418)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1676, to: newValue, oneofPresence: (4, 418))
+    }
   }
 
   var field419: Int32 {
     get { return _storage.value(at: 1680, oneofPresence: (4, 419)) }
-    set { _uniqueStorage().updateValue(at: 1680, to: newValue, oneofPresence: (4, 419)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1680, to: newValue, oneofPresence: (4, 419))
+    }
   }
 
   var field420: Int32 {
     get { return _storage.value(at: 1684, oneofPresence: (4, 420)) }
-    set { _uniqueStorage().updateValue(at: 1684, to: newValue, oneofPresence: (4, 420)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1684, to: newValue, oneofPresence: (4, 420))
+    }
   }
 
   var field421: Int32 {
     get { return _storage.value(at: 1688, oneofPresence: (4, 421)) }
-    set { _uniqueStorage().updateValue(at: 1688, to: newValue, oneofPresence: (4, 421)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1688, to: newValue, oneofPresence: (4, 421))
+    }
   }
 
   var field422: Int32 {
     get { return _storage.value(at: 1692, oneofPresence: (4, 422)) }
-    set { _uniqueStorage().updateValue(at: 1692, to: newValue, oneofPresence: (4, 422)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1692, to: newValue, oneofPresence: (4, 422))
+    }
   }
 
   var field423: Int32 {
     get { return _storage.value(at: 1696, oneofPresence: (4, 423)) }
-    set { _uniqueStorage().updateValue(at: 1696, to: newValue, oneofPresence: (4, 423)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1696, to: newValue, oneofPresence: (4, 423))
+    }
   }
 
   var field424: Int32 {
     get { return _storage.value(at: 1700, oneofPresence: (4, 424)) }
-    set { _uniqueStorage().updateValue(at: 1700, to: newValue, oneofPresence: (4, 424)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1700, to: newValue, oneofPresence: (4, 424))
+    }
   }
 
   var field425: Int32 {
     get { return _storage.value(at: 1704, oneofPresence: (4, 425)) }
-    set { _uniqueStorage().updateValue(at: 1704, to: newValue, oneofPresence: (4, 425)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1704, to: newValue, oneofPresence: (4, 425))
+    }
   }
 
   var field426: Int32 {
     get { return _storage.value(at: 1708, oneofPresence: (4, 426)) }
-    set { _uniqueStorage().updateValue(at: 1708, to: newValue, oneofPresence: (4, 426)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1708, to: newValue, oneofPresence: (4, 426))
+    }
   }
 
   var field427: Int32 {
     get { return _storage.value(at: 1712, oneofPresence: (4, 427)) }
-    set { _uniqueStorage().updateValue(at: 1712, to: newValue, oneofPresence: (4, 427)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1712, to: newValue, oneofPresence: (4, 427))
+    }
   }
 
   var field428: Int32 {
     get { return _storage.value(at: 1716, oneofPresence: (4, 428)) }
-    set { _uniqueStorage().updateValue(at: 1716, to: newValue, oneofPresence: (4, 428)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1716, to: newValue, oneofPresence: (4, 428))
+    }
   }
 
   var field429: Int32 {
     get { return _storage.value(at: 1720, oneofPresence: (4, 429)) }
-    set { _uniqueStorage().updateValue(at: 1720, to: newValue, oneofPresence: (4, 429)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1720, to: newValue, oneofPresence: (4, 429))
+    }
   }
 
   var field430: Int32 {
     get { return _storage.value(at: 1724, oneofPresence: (4, 430)) }
-    set { _uniqueStorage().updateValue(at: 1724, to: newValue, oneofPresence: (4, 430)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1724, to: newValue, oneofPresence: (4, 430))
+    }
   }
 
   var field431: Int32 {
     get { return _storage.value(at: 1728, oneofPresence: (4, 431)) }
-    set { _uniqueStorage().updateValue(at: 1728, to: newValue, oneofPresence: (4, 431)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1728, to: newValue, oneofPresence: (4, 431))
+    }
   }
 
   var field432: Int32 {
     get { return _storage.value(at: 1732, oneofPresence: (4, 432)) }
-    set { _uniqueStorage().updateValue(at: 1732, to: newValue, oneofPresence: (4, 432)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1732, to: newValue, oneofPresence: (4, 432))
+    }
   }
 
   var field433: Int32 {
     get { return _storage.value(at: 1736, oneofPresence: (4, 433)) }
-    set { _uniqueStorage().updateValue(at: 1736, to: newValue, oneofPresence: (4, 433)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1736, to: newValue, oneofPresence: (4, 433))
+    }
   }
 
   var field434: Int32 {
     get { return _storage.value(at: 1740, oneofPresence: (4, 434)) }
-    set { _uniqueStorage().updateValue(at: 1740, to: newValue, oneofPresence: (4, 434)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1740, to: newValue, oneofPresence: (4, 434))
+    }
   }
 
   var field435: Int32 {
     get { return _storage.value(at: 1744, oneofPresence: (4, 435)) }
-    set { _uniqueStorage().updateValue(at: 1744, to: newValue, oneofPresence: (4, 435)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1744, to: newValue, oneofPresence: (4, 435))
+    }
   }
 
   var field436: Int32 {
     get { return _storage.value(at: 1748, oneofPresence: (4, 436)) }
-    set { _uniqueStorage().updateValue(at: 1748, to: newValue, oneofPresence: (4, 436)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1748, to: newValue, oneofPresence: (4, 436))
+    }
   }
 
   var field437: Int32 {
     get { return _storage.value(at: 1752, oneofPresence: (4, 437)) }
-    set { _uniqueStorage().updateValue(at: 1752, to: newValue, oneofPresence: (4, 437)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1752, to: newValue, oneofPresence: (4, 437))
+    }
   }
 
   var field438: Int32 {
     get { return _storage.value(at: 1756, oneofPresence: (4, 438)) }
-    set { _uniqueStorage().updateValue(at: 1756, to: newValue, oneofPresence: (4, 438)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1756, to: newValue, oneofPresence: (4, 438))
+    }
   }
 
   var field439: Int32 {
     get { return _storage.value(at: 1760, oneofPresence: (4, 439)) }
-    set { _uniqueStorage().updateValue(at: 1760, to: newValue, oneofPresence: (4, 439)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1760, to: newValue, oneofPresence: (4, 439))
+    }
   }
 
   var field440: Int32 {
     get { return _storage.value(at: 1764, oneofPresence: (4, 440)) }
-    set { _uniqueStorage().updateValue(at: 1764, to: newValue, oneofPresence: (4, 440)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1764, to: newValue, oneofPresence: (4, 440))
+    }
   }
 
   var field441: Int32 {
     get { return _storage.value(at: 1768, oneofPresence: (4, 441)) }
-    set { _uniqueStorage().updateValue(at: 1768, to: newValue, oneofPresence: (4, 441)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1768, to: newValue, oneofPresence: (4, 441))
+    }
   }
 
   var field442: Int32 {
     get { return _storage.value(at: 1772, oneofPresence: (4, 442)) }
-    set { _uniqueStorage().updateValue(at: 1772, to: newValue, oneofPresence: (4, 442)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1772, to: newValue, oneofPresence: (4, 442))
+    }
   }
 
   var field443: Int32 {
     get { return _storage.value(at: 1776, oneofPresence: (4, 443)) }
-    set { _uniqueStorage().updateValue(at: 1776, to: newValue, oneofPresence: (4, 443)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1776, to: newValue, oneofPresence: (4, 443))
+    }
   }
 
   var field444: Int32 {
     get { return _storage.value(at: 1780, oneofPresence: (4, 444)) }
-    set { _uniqueStorage().updateValue(at: 1780, to: newValue, oneofPresence: (4, 444)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1780, to: newValue, oneofPresence: (4, 444))
+    }
   }
 
   var field445: Int32 {
     get { return _storage.value(at: 1784, oneofPresence: (4, 445)) }
-    set { _uniqueStorage().updateValue(at: 1784, to: newValue, oneofPresence: (4, 445)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1784, to: newValue, oneofPresence: (4, 445))
+    }
   }
 
   var field446: Int32 {
     get { return _storage.value(at: 1788, oneofPresence: (4, 446)) }
-    set { _uniqueStorage().updateValue(at: 1788, to: newValue, oneofPresence: (4, 446)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1788, to: newValue, oneofPresence: (4, 446))
+    }
   }
 
   var field447: Int32 {
     get { return _storage.value(at: 1792, oneofPresence: (4, 447)) }
-    set { _uniqueStorage().updateValue(at: 1792, to: newValue, oneofPresence: (4, 447)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1792, to: newValue, oneofPresence: (4, 447))
+    }
   }
 
   var field448: Int32 {
     get { return _storage.value(at: 1796, oneofPresence: (4, 448)) }
-    set { _uniqueStorage().updateValue(at: 1796, to: newValue, oneofPresence: (4, 448)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1796, to: newValue, oneofPresence: (4, 448))
+    }
   }
 
   var field449: Int32 {
     get { return _storage.value(at: 1800, oneofPresence: (4, 449)) }
-    set { _uniqueStorage().updateValue(at: 1800, to: newValue, oneofPresence: (4, 449)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1800, to: newValue, oneofPresence: (4, 449))
+    }
   }
 
   var field450: Int32 {
     get { return _storage.value(at: 1804, oneofPresence: (4, 450)) }
-    set { _uniqueStorage().updateValue(at: 1804, to: newValue, oneofPresence: (4, 450)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1804, to: newValue, oneofPresence: (4, 450))
+    }
   }
 
   var field451: Int32 {
     get { return _storage.value(at: 1808, oneofPresence: (4, 451)) }
-    set { _uniqueStorage().updateValue(at: 1808, to: newValue, oneofPresence: (4, 451)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1808, to: newValue, oneofPresence: (4, 451))
+    }
   }
 
   var field452: Int32 {
     get { return _storage.value(at: 1812, oneofPresence: (4, 452)) }
-    set { _uniqueStorage().updateValue(at: 1812, to: newValue, oneofPresence: (4, 452)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1812, to: newValue, oneofPresence: (4, 452))
+    }
   }
 
   var field453: Int32 {
     get { return _storage.value(at: 1816, oneofPresence: (4, 453)) }
-    set { _uniqueStorage().updateValue(at: 1816, to: newValue, oneofPresence: (4, 453)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1816, to: newValue, oneofPresence: (4, 453))
+    }
   }
 
   var field454: Int32 {
     get { return _storage.value(at: 1820, oneofPresence: (4, 454)) }
-    set { _uniqueStorage().updateValue(at: 1820, to: newValue, oneofPresence: (4, 454)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1820, to: newValue, oneofPresence: (4, 454))
+    }
   }
 
   var field455: Int32 {
     get { return _storage.value(at: 1824, oneofPresence: (4, 455)) }
-    set { _uniqueStorage().updateValue(at: 1824, to: newValue, oneofPresence: (4, 455)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1824, to: newValue, oneofPresence: (4, 455))
+    }
   }
 
   var field456: Int32 {
     get { return _storage.value(at: 1828, oneofPresence: (4, 456)) }
-    set { _uniqueStorage().updateValue(at: 1828, to: newValue, oneofPresence: (4, 456)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1828, to: newValue, oneofPresence: (4, 456))
+    }
   }
 
   var field457: Int32 {
     get { return _storage.value(at: 1832, oneofPresence: (4, 457)) }
-    set { _uniqueStorage().updateValue(at: 1832, to: newValue, oneofPresence: (4, 457)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1832, to: newValue, oneofPresence: (4, 457))
+    }
   }
 
   var field458: Int32 {
     get { return _storage.value(at: 1836, oneofPresence: (4, 458)) }
-    set { _uniqueStorage().updateValue(at: 1836, to: newValue, oneofPresence: (4, 458)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1836, to: newValue, oneofPresence: (4, 458))
+    }
   }
 
   var field459: Int32 {
     get { return _storage.value(at: 1840, oneofPresence: (4, 459)) }
-    set { _uniqueStorage().updateValue(at: 1840, to: newValue, oneofPresence: (4, 459)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1840, to: newValue, oneofPresence: (4, 459))
+    }
   }
 
   var field460: Int32 {
     get { return _storage.value(at: 1844, oneofPresence: (4, 460)) }
-    set { _uniqueStorage().updateValue(at: 1844, to: newValue, oneofPresence: (4, 460)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1844, to: newValue, oneofPresence: (4, 460))
+    }
   }
 
   var field461: Int32 {
     get { return _storage.value(at: 1848, oneofPresence: (4, 461)) }
-    set { _uniqueStorage().updateValue(at: 1848, to: newValue, oneofPresence: (4, 461)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1848, to: newValue, oneofPresence: (4, 461))
+    }
   }
 
   var field462: Int32 {
     get { return _storage.value(at: 1852, oneofPresence: (4, 462)) }
-    set { _uniqueStorage().updateValue(at: 1852, to: newValue, oneofPresence: (4, 462)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1852, to: newValue, oneofPresence: (4, 462))
+    }
   }
 
   var field463: Int32 {
     get { return _storage.value(at: 1856, oneofPresence: (4, 463)) }
-    set { _uniqueStorage().updateValue(at: 1856, to: newValue, oneofPresence: (4, 463)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1856, to: newValue, oneofPresence: (4, 463))
+    }
   }
 
   var field464: Int32 {
     get { return _storage.value(at: 1860, oneofPresence: (4, 464)) }
-    set { _uniqueStorage().updateValue(at: 1860, to: newValue, oneofPresence: (4, 464)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1860, to: newValue, oneofPresence: (4, 464))
+    }
   }
 
   var field465: Int32 {
     get { return _storage.value(at: 1864, oneofPresence: (4, 465)) }
-    set { _uniqueStorage().updateValue(at: 1864, to: newValue, oneofPresence: (4, 465)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1864, to: newValue, oneofPresence: (4, 465))
+    }
   }
 
   var field466: Int32 {
     get { return _storage.value(at: 1868, oneofPresence: (4, 466)) }
-    set { _uniqueStorage().updateValue(at: 1868, to: newValue, oneofPresence: (4, 466)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1868, to: newValue, oneofPresence: (4, 466))
+    }
   }
 
   var field467: Int32 {
     get { return _storage.value(at: 1872, oneofPresence: (4, 467)) }
-    set { _uniqueStorage().updateValue(at: 1872, to: newValue, oneofPresence: (4, 467)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1872, to: newValue, oneofPresence: (4, 467))
+    }
   }
 
   var field468: Int32 {
     get { return _storage.value(at: 1876, oneofPresence: (4, 468)) }
-    set { _uniqueStorage().updateValue(at: 1876, to: newValue, oneofPresence: (4, 468)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1876, to: newValue, oneofPresence: (4, 468))
+    }
   }
 
   var field469: Int32 {
     get { return _storage.value(at: 1880, oneofPresence: (4, 469)) }
-    set { _uniqueStorage().updateValue(at: 1880, to: newValue, oneofPresence: (4, 469)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1880, to: newValue, oneofPresence: (4, 469))
+    }
   }
 
   var field470: Int32 {
     get { return _storage.value(at: 1884, oneofPresence: (4, 470)) }
-    set { _uniqueStorage().updateValue(at: 1884, to: newValue, oneofPresence: (4, 470)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1884, to: newValue, oneofPresence: (4, 470))
+    }
   }
 
   var field471: Int32 {
     get { return _storage.value(at: 1888, oneofPresence: (4, 471)) }
-    set { _uniqueStorage().updateValue(at: 1888, to: newValue, oneofPresence: (4, 471)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1888, to: newValue, oneofPresence: (4, 471))
+    }
   }
 
   var field472: Int32 {
     get { return _storage.value(at: 1892, oneofPresence: (4, 472)) }
-    set { _uniqueStorage().updateValue(at: 1892, to: newValue, oneofPresence: (4, 472)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1892, to: newValue, oneofPresence: (4, 472))
+    }
   }
 
   var field473: Int32 {
     get { return _storage.value(at: 1896, oneofPresence: (4, 473)) }
-    set { _uniqueStorage().updateValue(at: 1896, to: newValue, oneofPresence: (4, 473)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1896, to: newValue, oneofPresence: (4, 473))
+    }
   }
 
   var field474: Int32 {
     get { return _storage.value(at: 1900, oneofPresence: (4, 474)) }
-    set { _uniqueStorage().updateValue(at: 1900, to: newValue, oneofPresence: (4, 474)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1900, to: newValue, oneofPresence: (4, 474))
+    }
   }
 
   var field475: Int32 {
     get { return _storage.value(at: 1904, oneofPresence: (4, 475)) }
-    set { _uniqueStorage().updateValue(at: 1904, to: newValue, oneofPresence: (4, 475)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1904, to: newValue, oneofPresence: (4, 475))
+    }
   }
 
   var field476: Int32 {
     get { return _storage.value(at: 1908, oneofPresence: (4, 476)) }
-    set { _uniqueStorage().updateValue(at: 1908, to: newValue, oneofPresence: (4, 476)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1908, to: newValue, oneofPresence: (4, 476))
+    }
   }
 
   var field477: Int32 {
     get { return _storage.value(at: 1912, oneofPresence: (4, 477)) }
-    set { _uniqueStorage().updateValue(at: 1912, to: newValue, oneofPresence: (4, 477)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1912, to: newValue, oneofPresence: (4, 477))
+    }
   }
 
   var field478: Int32 {
     get { return _storage.value(at: 1916, oneofPresence: (4, 478)) }
-    set { _uniqueStorage().updateValue(at: 1916, to: newValue, oneofPresence: (4, 478)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1916, to: newValue, oneofPresence: (4, 478))
+    }
   }
 
   var field479: Int32 {
     get { return _storage.value(at: 1920, oneofPresence: (4, 479)) }
-    set { _uniqueStorage().updateValue(at: 1920, to: newValue, oneofPresence: (4, 479)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1920, to: newValue, oneofPresence: (4, 479))
+    }
   }
 
   var field480: Int32 {
     get { return _storage.value(at: 1924, oneofPresence: (4, 480)) }
-    set { _uniqueStorage().updateValue(at: 1924, to: newValue, oneofPresence: (4, 480)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1924, to: newValue, oneofPresence: (4, 480))
+    }
   }
 
   var field481: Int32 {
     get { return _storage.value(at: 1928, oneofPresence: (4, 481)) }
-    set { _uniqueStorage().updateValue(at: 1928, to: newValue, oneofPresence: (4, 481)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1928, to: newValue, oneofPresence: (4, 481))
+    }
   }
 
   var field482: Int32 {
     get { return _storage.value(at: 1932, oneofPresence: (4, 482)) }
-    set { _uniqueStorage().updateValue(at: 1932, to: newValue, oneofPresence: (4, 482)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1932, to: newValue, oneofPresence: (4, 482))
+    }
   }
 
   var field483: Int32 {
     get { return _storage.value(at: 1936, oneofPresence: (4, 483)) }
-    set { _uniqueStorage().updateValue(at: 1936, to: newValue, oneofPresence: (4, 483)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1936, to: newValue, oneofPresence: (4, 483))
+    }
   }
 
   var field484: Int32 {
     get { return _storage.value(at: 1940, oneofPresence: (4, 484)) }
-    set { _uniqueStorage().updateValue(at: 1940, to: newValue, oneofPresence: (4, 484)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1940, to: newValue, oneofPresence: (4, 484))
+    }
   }
 
   var field485: Int32 {
     get { return _storage.value(at: 1944, oneofPresence: (4, 485)) }
-    set { _uniqueStorage().updateValue(at: 1944, to: newValue, oneofPresence: (4, 485)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1944, to: newValue, oneofPresence: (4, 485))
+    }
   }
 
   var field486: Int32 {
     get { return _storage.value(at: 1948, oneofPresence: (4, 486)) }
-    set { _uniqueStorage().updateValue(at: 1948, to: newValue, oneofPresence: (4, 486)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1948, to: newValue, oneofPresence: (4, 486))
+    }
   }
 
   var field487: Int32 {
     get { return _storage.value(at: 1952, oneofPresence: (4, 487)) }
-    set { _uniqueStorage().updateValue(at: 1952, to: newValue, oneofPresence: (4, 487)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1952, to: newValue, oneofPresence: (4, 487))
+    }
   }
 
   var field488: Int32 {
     get { return _storage.value(at: 1956, oneofPresence: (4, 488)) }
-    set { _uniqueStorage().updateValue(at: 1956, to: newValue, oneofPresence: (4, 488)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1956, to: newValue, oneofPresence: (4, 488))
+    }
   }
 
   var field489: Int32 {
     get { return _storage.value(at: 1960, oneofPresence: (4, 489)) }
-    set { _uniqueStorage().updateValue(at: 1960, to: newValue, oneofPresence: (4, 489)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1960, to: newValue, oneofPresence: (4, 489))
+    }
   }
 
   var field490: Int32 {
     get { return _storage.value(at: 1964, oneofPresence: (4, 490)) }
-    set { _uniqueStorage().updateValue(at: 1964, to: newValue, oneofPresence: (4, 490)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1964, to: newValue, oneofPresence: (4, 490))
+    }
   }
 
   var field491: Int32 {
     get { return _storage.value(at: 1968, oneofPresence: (4, 491)) }
-    set { _uniqueStorage().updateValue(at: 1968, to: newValue, oneofPresence: (4, 491)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1968, to: newValue, oneofPresence: (4, 491))
+    }
   }
 
   var field492: Int32 {
     get { return _storage.value(at: 1972, oneofPresence: (4, 492)) }
-    set { _uniqueStorage().updateValue(at: 1972, to: newValue, oneofPresence: (4, 492)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1972, to: newValue, oneofPresence: (4, 492))
+    }
   }
 
   var field493: Int32 {
     get { return _storage.value(at: 1976, oneofPresence: (4, 493)) }
-    set { _uniqueStorage().updateValue(at: 1976, to: newValue, oneofPresence: (4, 493)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1976, to: newValue, oneofPresence: (4, 493))
+    }
   }
 
   var field494: Int32 {
     get { return _storage.value(at: 1980, oneofPresence: (4, 494)) }
-    set { _uniqueStorage().updateValue(at: 1980, to: newValue, oneofPresence: (4, 494)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1980, to: newValue, oneofPresence: (4, 494))
+    }
   }
 
   var field495: Int32 {
     get { return _storage.value(at: 1984, oneofPresence: (4, 495)) }
-    set { _uniqueStorage().updateValue(at: 1984, to: newValue, oneofPresence: (4, 495)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1984, to: newValue, oneofPresence: (4, 495))
+    }
   }
 
   var field496: Int32 {
     get { return _storage.value(at: 1988, oneofPresence: (4, 496)) }
-    set { _uniqueStorage().updateValue(at: 1988, to: newValue, oneofPresence: (4, 496)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1988, to: newValue, oneofPresence: (4, 496))
+    }
   }
 
   var field497: Int32 {
     get { return _storage.value(at: 1992, oneofPresence: (4, 497)) }
-    set { _uniqueStorage().updateValue(at: 1992, to: newValue, oneofPresence: (4, 497)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1992, to: newValue, oneofPresence: (4, 497))
+    }
   }
 
   var field498: Int32 {
     get { return _storage.value(at: 1996, oneofPresence: (4, 498)) }
-    set { _uniqueStorage().updateValue(at: 1996, to: newValue, oneofPresence: (4, 498)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1996, to: newValue, oneofPresence: (4, 498))
+    }
   }
 
   var field499: Int32 {
     get { return _storage.value(at: 2000, oneofPresence: (4, 499)) }
-    set { _uniqueStorage().updateValue(at: 2000, to: newValue, oneofPresence: (4, 499)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2000, to: newValue, oneofPresence: (4, 499))
+    }
   }
 
   var field500: Int32 {
     get { return _storage.value(at: 2004, oneofPresence: (4, 500)) }
-    set { _uniqueStorage().updateValue(at: 2004, to: newValue, oneofPresence: (4, 500)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2004, to: newValue, oneofPresence: (4, 500))
+    }
   }
 
   var field501: Int32 {
     get { return _storage.value(at: 2008, oneofPresence: (4, 501)) }
-    set { _uniqueStorage().updateValue(at: 2008, to: newValue, oneofPresence: (4, 501)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2008, to: newValue, oneofPresence: (4, 501))
+    }
   }
 
   var field503: Int32 {
     get { return _storage.value(at: 2016, oneofPresence: (4, 503)) }
-    set { _uniqueStorage().updateValue(at: 2016, to: newValue, oneofPresence: (4, 503)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2016, to: newValue, oneofPresence: (4, 503))
+    }
   }
 
   var field504: Int32 {
     get { return _storage.value(at: 2020, oneofPresence: (4, 504)) }
-    set { _uniqueStorage().updateValue(at: 2020, to: newValue, oneofPresence: (4, 504)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2020, to: newValue, oneofPresence: (4, 504))
+    }
   }
 
   var field505: Int32 {
     get { return _storage.value(at: 2024, oneofPresence: (4, 505)) }
-    set { _uniqueStorage().updateValue(at: 2024, to: newValue, oneofPresence: (4, 505)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2024, to: newValue, oneofPresence: (4, 505))
+    }
   }
 
   var field506: Int32 {
     get { return _storage.value(at: 2028, oneofPresence: (4, 506)) }
-    set { _uniqueStorage().updateValue(at: 2028, to: newValue, oneofPresence: (4, 506)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2028, to: newValue, oneofPresence: (4, 506))
+    }
   }
 
   var field507: Int32 {
     get { return _storage.value(at: 2032, oneofPresence: (4, 507)) }
-    set { _uniqueStorage().updateValue(at: 2032, to: newValue, oneofPresence: (4, 507)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2032, to: newValue, oneofPresence: (4, 507))
+    }
   }
 
   var field508: Int32 {
     get { return _storage.value(at: 2036, oneofPresence: (4, 508)) }
-    set { _uniqueStorage().updateValue(at: 2036, to: newValue, oneofPresence: (4, 508)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2036, to: newValue, oneofPresence: (4, 508))
+    }
   }
 
   var field510: Int32 {
     get { return _storage.value(at: 2044, oneofPresence: (4, 510)) }
-    set { _uniqueStorage().updateValue(at: 2044, to: newValue, oneofPresence: (4, 510)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2044, to: newValue, oneofPresence: (4, 510))
+    }
   }
 
   nonisolated enum OneOf_Value: Swift.Equatable, Swift.Sendable {
@@ -4151,14 +5701,10 @@ nonisolated struct SwiftProtoTesting_SwitchSplit_SwitchSplitMessage: @unchecked 
     case field510(Int32)
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

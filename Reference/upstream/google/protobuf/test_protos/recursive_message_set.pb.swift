@@ -25,14 +25,10 @@ nonisolated struct Proto2Unittest_RecursiveMessageSet: @unchecked Swift.Sendable
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in recursive_message_set.proto.
@@ -49,13 +45,20 @@ nonisolated extension Proto2Unittest_RecursiveMessageSet {
   var Proto2Unittest_RecursiveMessageSet_messageSetExtension: Proto2Unittest_RecursiveMessageSet {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_RecursiveMessageSet.Extensions.message_set_extension, default: Proto2Unittest_RecursiveMessageSet()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_RecursiveMessageSet.Extensions.message_set_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_RecursiveMessageSet.Extensions.message_set_extension)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_RecursiveMessageSet.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_RecursiveMessageSet.Extensions.message_set_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_RecursiveMessageSet.Extensions.message_set_extension`
   /// has been explicitly set.
   var hasProto2Unittest_RecursiveMessageSet_messageSetExtension: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_RecursiveMessageSet.Extensions.message_set_extension) }
   /// Clears the value of extension `Proto2Unittest_RecursiveMessageSet.Extensions.message_set_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_RecursiveMessageSet_messageSetExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_RecursiveMessageSet.Extensions.message_set_extension) }
+  mutating func clearProto2Unittest_RecursiveMessageSet_messageSetExtension() { _protobuf_clearExtensionValue(of: Proto2Unittest_RecursiveMessageSet.Extensions.message_set_extension) }
 
 }
 

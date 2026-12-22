@@ -89,17 +89,21 @@ public nonisolated struct Google_Protobuf_Struct: @unchecked Swift.Sendable {
   /// Unordered map of dynamically typed values.
   public var fields: [String: Google_Protobuf_Value] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (0, 1), as: [String: Google_Protobuf_Value].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  public init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  public mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Represents a JSON value.
@@ -130,7 +134,11 @@ public nonisolated struct Google_Protobuf_Value: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
+      case nil:
+        if _storage.populatedOneofMember(at: 0) != 0 {
+          MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 0)
+        }
       case .nullValue(let value)?: self.nullValue = value
       case .numberValue(let value)?: self.numberValue = value
       case .stringValue(let value)?: self.stringValue = value
@@ -144,7 +152,10 @@ public nonisolated struct Google_Protobuf_Value: @unchecked Swift.Sendable {
   /// Represents a JSON `null`.
   public var nullValue: Google_Protobuf_NullValue {
     get { return _storage.value(at: 8, default: .nullValue, oneofPresence: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, oneofPresence: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, oneofPresence: (0, 1))
+    }
   }
 
   /// Represents a JSON number. Must not be `NaN`, `Infinity` or
@@ -153,31 +164,56 @@ public nonisolated struct Google_Protobuf_Value: @unchecked Swift.Sendable {
   /// support them in its number type.
   public var numberValue: Double {
     get { return _storage.value(at: 16, oneofPresence: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, oneofPresence: (0, 2))
+    }
   }
 
   /// Represents a JSON string.
   public var stringValue: String {
     get { return _storage.value(atIndex: 0, oneofPresence: (0, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 3)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 3))
+    }
   }
 
   /// Represents a JSON boolean (`true` or `false` literal in JSON).
   public var boolValue: Bool {
     get { return _storage.value(at: 4, oneofPresence: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, oneofPresence: (0, 4)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, oneofPresence: (0, 4))
+    }
   }
 
   /// Represents a JSON object.
   public var structValue: Google_Protobuf_Struct {
     get { return _storage.messageValue(atIndex: 0, oneofPresence: (0, 5)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 5)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 5))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 0, oneofPresence: (0, 5), as: Google_Protobuf_Struct.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Represents a JSON array.
   public var listValue: Google_Protobuf_ListValue {
     get { return _storage.messageValue(atIndex: 1, oneofPresence: (0, 6)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 6)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 6))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 1, oneofPresence: (0, 6), as: Google_Protobuf_ListValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// The kind of value.
@@ -199,14 +235,10 @@ public nonisolated struct Google_Protobuf_Value: @unchecked Swift.Sendable {
     case listValue(Google_Protobuf_ListValue)
   }
 
-  public init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  public mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Represents a JSON array.
@@ -218,17 +250,21 @@ public nonisolated struct Google_Protobuf_ListValue: @unchecked Swift.Sendable {
   /// Repeated field of dynamically typed values.
   public var values: [Google_Protobuf_Value] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 1), as: [Google_Protobuf_Value].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  public init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  public mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
