@@ -808,11 +808,6 @@ package struct Token: Equatable {
         if let val = Double(string) {
             return val
         }
-        if let eIndex = string.lowercased().firstIndex(of: "e"),
-            let baseVal = Double(string[..<eIndex])
-        {
-            return baseVal
-        }
         throw SwiftProtobufError.parsingError(
             code: errorCode,
             message: "Expected a floating point number",
@@ -971,40 +966,38 @@ package struct Token: Equatable {
                         count += 1
                     }
                     let unicodeHex = String(decoding: content[unicodeHexStart..<index], as: UTF8.self)
-                    if let value = Int(unicodeHex, radix: 16) {
-                        if value >= 0xD800 && value <= 0xDBFF {
-                            guard allowSurrogates else {
-                                throw makeError("Surrogate code points are not allowed here")
-                            }
-                            guard highSurrogate == nil else {
-                                throw makeError("Invalid surrogate pairing")
-                            }
-                            highSurrogate = value
-                        } else if value >= 0xDC00 && value <= 0xDFFF {
-                            guard allowSurrogates else {
-                                throw makeError("Surrogate code points are not allowed here")
-                            }
-                            if let high = highSurrogate {
-                                let combined = 0x10000 + ((high - 0xD800) << 10) + (value - 0xDC00)
-                                Unicode.UTF8.encode(UnicodeScalar(combined)!) { outputBytes.append($0) }
-                                highSurrogate = nil
-                            } else {
-                                throw makeError("Invalid surrogate pairing")
-                            }
-                        } else {
-                            guard highSurrogate == nil else {
-                                throw makeError("Invalid surrogate pairing")
-                            }
-                            if let scalar = UnicodeScalar(value) {
-                                Unicode.UTF8.encode(scalar) { outputBytes.append($0) }
-                            } else {
-                                throw makeError("Invalid Unicode code point")
-                            }
+                    guard let value = Int(unicodeHex, radix: 16) else {
+                        preconditionFailure("tokenizer should have already failed for invalid unicode escape")
+                    }
+                    if value >= 0xD800 && value <= 0xDBFF {
+                        guard allowSurrogates else {
+                            throw makeError("Surrogate code points are not allowed here")
+                        }
+                        guard highSurrogate == nil else {
+                            throw makeError("Invalid surrogate pairing")
+                        }
+                        highSurrogate = value
+                    } else if value >= 0xDC00 && value <= 0xDFFF {
+                        guard allowSurrogates else {
+                            throw makeError("Surrogate code points are not allowed here")
+                        }
+                        if let high = highSurrogate {
+                            let combined = 0x10000 + ((high - 0xD800) << 10) + (value - 0xDC00)
+                            Unicode.UTF8.encode(UnicodeScalar(combined)!) { outputBytes.append($0) }
                             highSurrogate = nil
+                        } else {
+                            throw makeError("Invalid surrogate pairing")
                         }
                     } else {
-                        outputBytes.append(next)
-                        outputBytes.append(contentsOf: content[unicodeHexStart..<index])
+                        guard highSurrogate == nil else {
+                            throw makeError("Invalid surrogate pairing")
+                        }
+                        if let scalar = UnicodeScalar(value) {
+                            Unicode.UTF8.encode(scalar) { outputBytes.append($0) }
+                        } else {
+                            throw makeError("Invalid Unicode code point")
+                        }
+                        highSurrogate = nil
                     }
 
                 default:
