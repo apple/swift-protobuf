@@ -201,9 +201,13 @@ extension Google_Protobuf_Duration {
     ) {
         let secs = duration.components.seconds
         let attos = duration.components.attoseconds
-        let fracNanos =
-            (Double(attos % attosPerNanosecond) / Double(attosPerNanosecond)).rounded(rule)
-        let nanos = attos / attosPerNanosecond &+ Int64(fracNanos)
+        let wholeNanos = attos / attosPerNanosecond
+        let remAttos = attos % attosPerNanosecond
+        // Round (wholeNanos % 2) + fraction so .toNearestOrEven sees the right parity
+        // without Double losing attosecond precision (1e9 is even).
+        let parity = wholeNanos % 2
+        let rounded = (Double(parity) + Double(remAttos) / Double(attosPerNanosecond)).rounded(rule)
+        let nanos = wholeNanos + (Int64(rounded) - parity)
         // Normalize is here incase things round up to a full second worth of nanos.
         let (s, n) = normalizeForDuration(seconds: secs, nanos: nanos)
         self.init(seconds: s, nanos: n)
