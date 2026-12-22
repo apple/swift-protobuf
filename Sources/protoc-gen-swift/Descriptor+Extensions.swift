@@ -338,21 +338,6 @@ extension FieldDescriptor {
         return result
     }
 
-    func swiftStorageType(namer: SwiftProtobufNamer) -> String {
-        let swiftType = self.swiftType(namer: namer)
-        if isRepeated {
-            return swiftType
-        }
-        guard realContainingOneof == nil else {
-            return swiftType
-        }
-        if hasPresence {
-            return "\(swiftType)?"
-        } else {
-            return swiftType
-        }
-    }
-
     func swiftDefaultValue(namer: SwiftProtobufNamer) -> String {
         if isMap {
             return "[:]"
