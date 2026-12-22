@@ -468,7 +468,7 @@ extension MessageStorage {
                 if slice.count > 0 && reader.recursionBudget > 0 {
                     do {
                         // Walk all the fields to test if it looks like a message.
-                        var testReader = WireFormatReader(buffer: slice, recursionBudget: 0)
+                        var testReader = WireFormatReader(buffer: slice, recursionBudget: reader.recursionBudget)
                         while testReader.hasAvailableData {
                             let innerTag = try testReader.nextTag()
                             _ = try testReader.sliceBySkippingField(tag: innerTag)

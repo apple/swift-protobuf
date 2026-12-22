@@ -284,6 +284,94 @@ final class Test_TextFormat_Unknown: XCTestCase, PBTestHelpers {
         XCTAssertEqual(textWithoutUnknowns, "")
     }
 
+    func test_unknown_lengthDelimited_message_with_group() throws {
+        // Length-delimited field 999 containing group field 2 with varint field 1 = 7.
+        let bytes: [UInt8] = [0xBA, 0x3E, 0x04, 0x13, 0x08, 0x07, 0x14]
+        let msg = try MessageTestType(serializedBytes: bytes)
+        let text = msg.textFormatString()
+        XCTAssertEqual(text, "999 {\n  2 {\n    1: 7\n  }\n}\n")
+
+        do {
+            let _ = try MessageTestType(textFormatString: text)
+            XCTFail("Shouldn't get here")
+        } catch let error as SwiftProtobufError {
+            // This is what should have happened.
+            XCTAssertTrue(error.message.contains(#/: Unknown (field|extension)/#))
+        }
+
+        let msg2 = try MessageTestType(textFormatString: text, options: decodeIgnoreAllUnknowns)  // Shouldn't throw
+        XCTAssertEqual(try msg2.serializedBytes(), [])
+
+        let textWithoutUnknowns = msg.textFormatString(options: encodeWithoutUnknowns)
+        XCTAssertEqual(textWithoutUnknowns, "")
+    }
+
+    func test_unknown_lengthDelimited_message_with_nested_group_recursion_limits() throws {
+        let kOuterTag = FieldTag(fieldNumber: 1, wireFormat: .lengthDelimited)
+        let kGroupStart = FieldTag(fieldNumber: 2, wireFormat: .startGroup)
+        let kGroupEnd = FieldTag(fieldNumber: 2, wireFormat: .endGroup)
+
+        func makeMessageBytes(groupNestingDepth: Int) -> Data {
+            var inner = Data(capacity: groupNestingDepth * 2)
+            for _ in 0..<groupNestingDepth {
+                inner.appendStartField(tag: kGroupStart)
+            }
+            for _ in 0..<groupNestingDepth {
+                inner.appendStartField(tag: kGroupEnd)
+            }
+            var bytes = Data()
+            bytes.appendStartField(tag: kOuterTag)
+            bytes.appendVarInt(value: Int32(inner.count))
+            bytes.append(inner)
+            return bytes
+        }
+
+        // Internally, the recursion budget starts at 10 and entering a group
+        // requires `recursionBudget > 1`, so 9 nested groups fit within the
+        // budget while 10 or more fall back to escaped bytes.
+        let withinBudgetMsg = try MessageTestType(serializedBytes: makeMessageBytes(groupNestingDepth: 9))
+        let withinBudgetText = withinBudgetMsg.textFormatString()
+        var expectedStructured = "1 {\n"
+        var indent = "  "
+        for _ in 0..<9 {
+            expectedStructured.append(indent)
+            expectedStructured.append("2 {\n")
+            indent.append("  ")
+        }
+        for _ in 0..<9 {
+            indent.removeLast(2)
+            expectedStructured.append(indent)
+            expectedStructured.append("}\n")
+        }
+        expectedStructured.append("}\n")
+        XCTAssertEqual(withinBudgetText, expectedStructured)
+
+        for depth in [10, 1000] {
+            let msg = try MessageTestType(serializedBytes: makeMessageBytes(groupNestingDepth: depth))
+            let text = msg.textFormatString()
+            let expectedBytesText =
+                "1: \""
+                + String(repeating: "\\023", count: depth)
+                + String(repeating: "\\024", count: depth)
+                + "\"\n"
+            XCTAssertEqual(text, expectedBytesText)
+
+            do {
+                let _ = try MessageTestType(textFormatString: text)
+                XCTFail("Shouldn't get here")
+            } catch let error as SwiftProtobufError {
+                // This is what should have happened.
+                XCTAssertTrue(error.message.contains(#/: Unknown (field|extension)/#))
+            }
+
+            let msg2 = try MessageTestType(textFormatString: text, options: decodeIgnoreAllUnknowns)  // Shouldn't throw
+            XCTAssertEqual(try msg2.serializedBytes(), [])
+
+            let textWithoutUnknowns = msg.textFormatString(options: encodeWithoutUnknowns)
+            XCTAssertEqual(textWithoutUnknowns, "")
+        }
+    }
+
     func test_unknown_group() throws {
         let bytes: [UInt8] = [8, 1, 19, 26, 2, 8, 1, 20]
         let msg = try MessageTestType(serializedBytes: bytes)
