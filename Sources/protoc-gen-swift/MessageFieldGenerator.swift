@@ -172,6 +172,8 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
         let atLabel = storageBucket == .stable ? "at" : "atIndex"
         let getCall: String
         let setCall: String
+        let modifyPrepareCall: String?
+        let modifyFinishCall: String?
         switch storageBucket {
         case .message:
             // When weak imports are enabled, we generate different accessors
@@ -183,25 +185,67 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
                 getCall = "messageValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), \(hasBitArgument))"
                 setCall =
                     "updateMessageValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasBitArgument))"
+                modifyPrepareCall =
+                    "MessageStorage.prepareMutableWeakMessage(&_storage, fieldNumber: \(number), \(hasBitArgument), as: \(swiftType).self)"
             } else {
                 getCall = "messageValue(atIndex: \(storageOffsetOrIndex), \(hasBitArgument))"
                 setCall =
                     "updateValue(\(atLabel): \(storageOffsetOrIndex), to: newValue, \(willBeSetArgument)\(hasBitArgument))"
+                modifyPrepareCall =
+                    "MessageStorage.prepareMutableMessage(&_storage, atIndex: \(storageOffsetOrIndex), \(hasBitArgument), as: \(swiftType).self)"
             }
+            modifyFinishCall = nil
         case .repeated
         where generatorOptions.experimentalWeakImports
             && (fieldDescriptor.type == .message || fieldDescriptor.type == .group):
             getCall = "value(atIndex: \(storageOffsetOrIndex), \(hasBitArgument))"
             setCall =
                 "updateRepeatedMessageValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasBitArgument))"
+            modifyPrepareCall =
+                "MessageStorage.prepareMutableRepeated(&_storage, atIndex: \(storageOffsetOrIndex), \(hasBitArgument), as: \(swiftType).self)"
+            modifyFinishCall =
+                "finishMutableWeakRepeated(at: _protobuf_ptr, fieldNumber: \(number), \(hasBitArgument))"
         case .repeated where generatorOptions.experimentalWeakImports && fieldDescriptor.type == .enum:
             getCall = "value(atIndex: \(storageOffsetOrIndex), \(hasBitArgument))"
             setCall =
                 "updateRepeatedEnumValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasBitArgument))"
+            modifyPrepareCall =
+                "MessageStorage.prepareMutableRepeated(&_storage, atIndex: \(storageOffsetOrIndex), \(hasBitArgument), as: \(swiftType).self)"
+            modifyFinishCall =
+                "finishMutableWeakRepeated(at: _protobuf_ptr, fieldNumber: \(number), \(hasBitArgument))"
+        case .repeated:
+            getCall = "value(atIndex: \(storageOffsetOrIndex), \(hasBitArgument))"
+            setCall =
+                "updateValue(\(atLabel): \(storageOffsetOrIndex), to: newValue, \(willBeSetArgument)\(hasBitArgument))"
+            modifyPrepareCall =
+                "MessageStorage.prepareMutableRepeated(&_storage, atIndex: \(storageOffsetOrIndex), \(hasBitArgument), as: \(swiftType).self)"
+            modifyFinishCall = "finishMutableRepeated(at: _protobuf_ptr, \(hasBitArgument))"
         case .map where generatorOptions.experimentalWeakImports && isMapValueNonNativeType:
             getCall = "mapValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), \(hasBitArgument))"
             setCall =
                 "updateMapValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasBitArgument))"
+            modifyPrepareCall =
+                "MessageStorage.prepareMutableWeakMap(&_storage, fieldNumber: \(number), \(hasBitArgument), as: \(swiftType).self)"
+            modifyFinishCall =
+                "finishMutableWeakMap(at: _protobuf_ptr, fieldNumber: \(number), \(hasBitArgument))"
+        case .map:
+            getCall = "value(atIndex: \(storageOffsetOrIndex), \(hasBitArgument))"
+            setCall =
+                "updateValue(\(atLabel): \(storageOffsetOrIndex), to: newValue, \(willBeSetArgument)\(hasBitArgument))"
+            modifyPrepareCall =
+                "MessageStorage.prepareMutableMap(&_storage, atIndex: \(storageOffsetOrIndex), \(hasBitArgument), as: \(swiftType).self)"
+            modifyFinishCall = "finishMutableMap(at: _protobuf_ptr, \(hasBitArgument))"
+        case .string, .bytes:
+            // Intentionally omit `_modify` for `String` and `Data` fields. In-place mutation of
+            // string/bytes fields (such as `msg.name.append(...)`) is much rarer than appending to
+            // repeated fields, inserting into maps, or mutating nested submessages, while emitting
+            // `_modify` coroutines and unwind tables for every string/bytes field accounts for a
+            // large fraction of generated binary size in big schemas.
+            getCall = "value(\(atLabel): \(storageOffsetOrIndex), \(defaultValueArgument)\(hasBitArgument))"
+            setCall =
+                "updateValue(\(atLabel): \(storageOffsetOrIndex), to: newValue, \(willBeSetArgument)\(hasBitArgument))"
+            modifyPrepareCall = nil
+            modifyFinishCall = nil
         case .stable where fieldDescriptor.type == .enum && generatorOptions.experimentalWeakImports:
             // When weak imports are enabled, we generate different accessors
             // that delegate to a witness to initialize the enum from its raw
@@ -211,12 +255,40 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
                 "enumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), \(defaultValueArgument)\(hasBitArgument))"
             setCall =
                 "updateEnumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasPresenceArgument)\(hasBitArgument))"
+            modifyPrepareCall = nil
+            modifyFinishCall = nil
         default:
             getCall = "value(\(atLabel): \(storageOffsetOrIndex), \(defaultValueArgument)\(hasBitArgument))"
             setCall =
                 "updateValue(\(atLabel): \(storageOffsetOrIndex), to: newValue, \(willBeSetArgument)\(hasBitArgument))"
+            modifyPrepareCall = nil
+            modifyFinishCall = nil
         }
 
+        let modifyAccessor = p.capture { p in
+            guard let modifyPrepareCall else { return }
+            if let modifyFinishCall {
+                p.emit { v in
+                    """
+                    _modify {
+                      let _protobuf_ptr = \(v.pb)\(modifyPrepareCall)
+                      defer { _storage.\(modifyFinishCall) }
+                      yield &_protobuf_ptr.pointee
+                    }
+                    """
+                }
+            } else {
+                p.emit { v in
+                    """
+                    _modify {
+                      let _protobuf_ptr = \(v.pb)\(modifyPrepareCall)
+                      defer { Swift.withExtendedLifetime(_storage) {} }
+                      yield &_protobuf_ptr.pointee
+                    }
+                    """
+                }
+            }
+        }
         let fieldAnnotation = p.annotation(for: fieldDescriptor)
         p.emit { v in
             """
@@ -225,6 +297,7 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             \(v.visibility) var \(swiftName, annotatedWith: fieldAnnotation): \(swiftType) {
               get { _storage.\(getCall) }
               set { _uniqueStorage().\(setCall) }
+              \(modifyAccessor)
             }
             """
         }

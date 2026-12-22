@@ -20,18 +20,19 @@ import Foundation
 
 /// The storage for all of the extension fields in a message.
 ///
-/// This class is not thread-safe; it contains mutable state. It is the responsibility of the
-/// CoW message that owns it to ensure that a deep copy is made before any mutating operation.
+/// This class is not thread-safe; it contains mutable state. It is the responsibility of the CoW message that owns it
+/// to ensure that a deep copy is made before any mutating operation.
 @_spi(ForGeneratedCodeOnly)
 public final class ExtensionStorage {
     /// A single stored extension value, along with its field number.
     ///
-    /// The field number is stored alongside the value (rather than being read from its schema) so
-    /// that lookups can compare field numbers without an extra indirection.
+    /// The field number is stored alongside the value (rather than being read from its schema) so that lookups can
+    /// compare field numbers without an extra indirection.
     @usableFromInline struct Entry: ~Copyable {
         let fieldNumber: UInt32
         @usableFromInline var value: ExtensionValueStorage
 
+        @usableFromInline
         init(fieldNumber: UInt32, value: consuming ExtensionValueStorage) {
             self.fieldNumber = fieldNumber
             self.value = value
@@ -40,16 +41,16 @@ public final class ExtensionStorage {
 
     /// The stored values of the extension fields, sorted in ascending order by field number.
     ///
-    /// Messages rarely have more than a handful of extensions set, so a sorted buffer is smaller and
-    /// faster than a dictionary for the operations we need: lookups use a binary search, setting
-    /// fields in increasing field number order (the common case, e.g., while decoding) is an
-    /// append, and serialization, equality, and hashing can iterate in order without sorting.
+    /// Messages rarely have more than a handful of extensions set, so a sorted buffer is smaller and faster than a
+    /// dictionary for the operations we need: lookups use a binary search, setting fields in increasing field number
+    /// order (the common case, e.g., while decoding) is an append, and serialization, equality, and hashing can iterate
+    /// in order without sorting.
     ///
-    /// The first `entryCount` elements of this buffer are initialized; the rest of its
-    /// `entryCapacity` elements are uninitialized. It is `nil` until the first value is stored.
+    /// The first `entryCount` elements of this buffer are initialized; the rest of its `entryCapacity` elements are
+    /// uninitialized. It is `nil` until the first value is stored.
     ///
-    /// Ideally this would be a `UniqueArray<Entry>`, which supports non-copyable elements, but that
-    /// requires a newer runtime than the OS versions we still need to support.
+    /// Ideally this would be a `UniqueArray<Entry>`, which supports non-copyable elements, but that requires a newer
+    /// runtime than the OS versions we still need to support.
     @usableFromInline var entries: UnsafeMutablePointer<Entry>?
 
     /// The number of initialized elements in `entries`.
@@ -71,8 +72,8 @@ public final class ExtensionStorage {
         }
     }
 
-    /// A shared empty instance that is returned when reading the extensions of a message that has
-    /// never had any set, so that reads do not need to allocate.
+    /// A shared empty instance that is returned when reading the extensions of a message that has never had any set, so
+    /// that reads do not need to allocate.
     ///
     /// This instance must never be mutated.
     nonisolated(unsafe) static let empty = ExtensionStorage()
@@ -84,14 +85,14 @@ public final class ExtensionStorage {
 
     /// The field numbers of the stored extension values, in ascending order.
     ///
-    /// TODO: This only has package visibility to allow tests to inspect which extensions are
-    /// stored. When we have a true reflection API, use that instead and remove this.
+    /// TODO: This only has package visibility to allow tests to inspect which extensions are stored. When we have a
+    /// true reflection API, use that instead and remove this.
     package var fieldNumbers: [UInt32] {
         (0..<entryCount).map { entries.unsafelyUnwrapped[$0].fieldNumber }
     }
 
-    /// Returns the index of the entry with the given field number if present, or the index at which
-    /// such an entry would be inserted to keep `entries` sorted.
+    /// Returns the index of the entry with the given field number if present, or the index at which such an entry would
+    /// be inserted to keep `entries` sorted.
     @usableFromInline
     func index(forFieldNumber fieldNumber: UInt32) -> (index: Int, found: Bool) {
         var low = 0
@@ -110,16 +111,16 @@ public final class ExtensionStorage {
         return (low, false)
     }
 
-    /// Calls the given closure with the stored value for the given field number and returns its
-    /// result, or returns nil without calling it if no value is stored for that field number.
+    /// Calls the given closure with the stored value for the given field number and returns its result, or returns nil
+    /// without calling it if no value is stored for that field number.
     ///
-    /// The value is only borrowed for the duration of the call; the storage must not be mutated
-    /// until the closure returns.
+    /// The value is only borrowed for the duration of the call; the storage must not be mutated until the closure
+    /// returns.
     ///
-    /// This is `@inlinable` because the public `@_alwaysEmitIntoClient` accessors below call it from
-    /// generated code in other modules. Inlining it there lets the compiler specialize `Result` and
-    /// inline the closure instead of making an unspecialized generic call with a closure context.
-    /// The other helpers are only called from within this module, so they don't need it.
+    /// This is `@inlinable` because the public `@_alwaysEmitIntoClient` accessors below call it from generated code in
+    /// other modules. Inlining it there lets the compiler specialize `Result` and inline the closure instead of making
+    /// an unspecialized generic call with a closure context. The other helpers are only called from within this module,
+    /// so they don't need it.
     @inlinable
     func withStoredValue<Result>(
         forFieldNumber fieldNumber: UInt32,
@@ -130,11 +131,11 @@ public final class ExtensionStorage {
         return try body(entries.unsafelyUnwrapped[index].value)
     }
 
-    /// Calls the given closure with the stored value for the given extension and returns its
-    /// result, first storing the value returned by `makeValue` if no value is stored yet.
+    /// Calls the given closure with the stored value for the given extension and returns its result, first storing the
+    /// value returned by `makeValue` if no value is stored yet.
     ///
-    /// The value is only borrowed for the duration of the call; the storage must not be mutated
-    /// until the closure returns.
+    /// The value is only borrowed for the duration of the call; the storage must not be mutated until the closure
+    /// returns.
     func withStoredValue<Result>(
         for ext: ExtensionSchema,
         insertingIfAbsent makeValue: () -> ExtensionValueStorage,
@@ -148,11 +149,11 @@ public final class ExtensionStorage {
         return try body(entries.unsafelyUnwrapped[index].value)
     }
 
-    /// Calls the given closure with the field number and value of each stored extension, in
-    /// ascending order by field number.
+    /// Calls the given closure with the field number and value of each stored extension, in ascending order by field
+    /// number.
     ///
-    /// The values are only borrowed for the duration of each call; the storage must not be mutated
-    /// until the closure returns.
+    /// The values are only borrowed for the duration of each call; the storage must not be mutated until the closure
+    /// returns.
     func forEachStoredValue(_ body: (UInt32, borrowing ExtensionValueStorage) throws -> Void) rethrows {
         guard let entries else { return }
         for i in 0..<entryCount {
@@ -186,6 +187,12 @@ public final class ExtensionStorage {
     func removeStoredValue(forFieldNumber fieldNumber: UInt32) {
         let (index, found) = index(forFieldNumber: fieldNumber)
         guard found else { return }
+        removeEntry(at: index)
+    }
+
+    /// Removes and deinitializes the entry at `index`.
+    @usableFromInline
+    func removeEntry(at index: Int) {
         let base = entries.unsafelyUnwrapped
         // Move the entry out and close the gap before the removed value is deinitialized, so that
         // the storage is in a consistent state while that happens.
@@ -200,9 +207,10 @@ public final class ExtensionStorage {
 
     /// Inserts the given entry at the given index, growing the buffer if needed.
     ///
-    /// - Precondition: Inserting the entry at `index` must keep `entries` sorted by field number,
-    ///   and no entry may already be stored for its field number.
-    private func insertEntry(_ entry: consuming Entry, at index: Int) {
+    /// - Precondition: Inserting the entry at `index` must keep `entries` sorted by field number, and no entry may
+    ///   already be stored for its field number.
+    @usableFromInline
+    func insertEntry(_ entry: consuming Entry, at index: Int) {
         assert(self !== ExtensionStorage.empty, "The shared empty extension storage must not be mutated")
         assert(index >= 0 && index <= entryCount, "Extension entry index out of range")
         if entryCount == entryCapacity {
@@ -365,8 +373,7 @@ extension ExtensionStorage {
         withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: Value.self) } ?? `default`
     }
 
-    /// Returns the protobuf enum value of the given message extension, or the default value if it
-    /// is not set.
+    /// Returns the protobuf enum value of the given message extension, or the default value if it is not set.
     @_alwaysEmitIntoClient @inline(__always)
     public func value<Value: Enum>(of ext: ExtensionSchema, default: Value) -> Value {
         guard let rawValue = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) }) else {
@@ -375,8 +382,7 @@ extension ExtensionStorage {
         return Value(rawValue: Int(rawValue))!
     }
 
-    /// Returns the protobuf enum value of the given message extension, or the default value if it
-    /// is not set.
+    /// Returns the protobuf enum value of the given message extension, or the default value if it is not set.
     @_alwaysEmitIntoClient @inline(__always)
     public func value<Value: Enum & BitwiseCopyable>(of ext: ExtensionSchema, default: Value) -> Value {
         guard let rawValue = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) }) else {
@@ -391,12 +397,10 @@ extension ExtensionStorage {
         withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: Value.self) } ?? `default`
     }
 
-    /// Returns the protobuf enum value of the given message extension, or the default value if it
-    /// is not set.
+    /// Returns the protobuf enum value of the given message extension, or the default value if it is not set.
     ///
-    /// This overload is used when weak imports are enabled; it initializes the enum using its
-    /// witness table rather than calling `Value(rawValue:)` directly, avoiding strong references to
-    /// weakly imported enum types.
+    /// This overload is used when weak imports are enabled; it initializes the enum using its witness table rather than
+    /// calling `Value(rawValue:)` directly, avoiding strong references to weakly imported enum types.
     @_alwaysEmitIntoClient @inline(__always)
     public func enumValue<Value: Enum>(of ext: ExtensionSchema, default defaultValue: Value) -> Value {
         guard let rawValue = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) }) else {
@@ -410,12 +414,10 @@ extension ExtensionStorage {
         }
     }
 
-    /// Returns the submessage value of the given message extension, or the default value if it is
-    /// not set.
+    /// Returns the submessage value of the given message extension, or the default value if it is not set.
     ///
-    /// This overload is used when weak imports are enabled; it initializes the default submessage
-    /// using its extension schema rather than calling `Value()` directly, avoiding strong references to
-    /// weakly imported message types.
+    /// This overload is used when weak imports are enabled; it initializes the default submessage using its extension
+    /// schema rather than calling `Value()` directly, avoiding strong references to weakly imported message types.
     @_alwaysEmitIntoClient @inline(__always)
     public func messageValue<Value: Message>(of ext: ExtensionSchema) -> Value {
         if let value = withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Value.self) }) {
@@ -465,9 +467,8 @@ extension ExtensionStorage {
 
     /// Updates the protobuf enum value of the given message extension.
     ///
-    /// This function is used when weak imports are enabled; it extracts the raw value using its
-    /// witness table rather than calling `newValue.rawValue` directly, avoiding strong references to
-    /// weakly imported enum types.
+    /// This function is used when weak imports are enabled; it extracts the raw value using its witness table rather
+    /// than calling `newValue.rawValue` directly, avoiding strong references to weakly imported enum types.
     @_alwaysEmitIntoClient @inline(__always)
     public func updateEnumValue<Value: Enum>(of ext: ExtensionSchema, to newValue: Value) {
         var rawValue: Int32 = 0
@@ -481,8 +482,7 @@ extension ExtensionStorage {
         setStoredValue(ExtensionValueStorage(schema: ext, value: rawValue))
     }
 
-    /// Updates the array value of the given repeated message extension, or clears it if the new
-    /// array is empty.
+    /// Updates the array value of the given repeated message extension, or clears it if the new array is empty.
     @_alwaysEmitIntoClient @inline(__always)
     public func updateValue<Element>(of ext: ExtensionSchema, to newValue: [Element]) {
         if newValue.isEmpty {
@@ -498,14 +498,21 @@ extension ExtensionStorage {
         setStoredValue(ExtensionValueStorage(schema: ext, value: newValue))
     }
 
+    @usableFromInline @inline(never)
+    func insertDefaultMessageEntry(for ext: ExtensionSchema, at index: Int) {
+        let value = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
+        ext.messageSchema.invokeWitness(.messageInitializeDefault(pointer: value.unsafeMutableRawPointer))
+        insertEntry(Entry(fieldNumber: ext.field.fieldNumber, value: value), at: index)
+    }
+
     /// Clears the value of the given message extension.
     @_alwaysEmitIntoClient @inline(__always)
     public func clearValue(of ext: ExtensionSchema) {
         removeStoredValue(forFieldNumber: ext.field.fieldNumber)
     }
 
-    /// Appends the given value to the array-typed value of the message extension, creating a new
-    /// array if it is not already present.
+    /// Appends the given value to the array-typed value of the message extension, creating a new array if it is not
+    /// already present.
     func appendValue<Value>(_ value: Value, to ext: ExtensionSchema) {
         withStoredValue(
             for: ext,

@@ -1734,7 +1734,7 @@ extension MessageStorage {
     ///
     /// - Precondition: The value associated with this field must be initialized.
     @_alwaysEmitIntoClient @inline(__always)
-    private func deinitializeOneofMember(_ field: MessageSchema.Field) {
+    func deinitializeOneofMember(_ field: MessageSchema.Field) {
         // If this is being called when a value is being updated, we will have already updated the
         // presence of the field, so we have to use `deinitializeFieldForced` to avoid an incorrect
         // presence check.
