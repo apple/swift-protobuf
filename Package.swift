@@ -54,7 +54,24 @@ let package = Package(
     ],
     targets: [
         .target(
+            name: "_SwiftProtobufAtomics",
+            exclude: ["CMakeLists.txt"]
+        ),
+        .target(
             name: "SwiftProtobuf",
+            dependencies: [
+                .target(
+                    name: "_SwiftProtobufAtomics",
+                    condition: .when(platforms: [
+                        .macOS,
+                        .macCatalyst,
+                        .iOS,
+                        .tvOS,
+                        .watchOS,
+                        .visionOS,
+                    ])
+                )
+            ],
             exclude: ["CMakeLists.txt"],
             resources: resources,
             swiftSettings: .packageSettings

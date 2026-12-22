@@ -67,11 +67,6 @@ public final class EnumSchema: @unchecked Sendable {
     /// The encoded schema of the values of this enum.
     private let schema: UnsafeRawBufferPointer
 
-    /// The reflection table state for the enum.
-    ///
-    /// All access to this field is guarded by `ReflectionTable.decompressionLock`.
-    private var reflection: ReflectionTable.State
-
     @_spi(ForGeneratedCodeOnly)
     public typealias InvokeWitnessFunction = (EnumWitnessOperation) -> Void
 
@@ -86,6 +81,17 @@ public final class EnumSchema: @unchecked Sendable {
 
     /// Whether this enum is `google.protobuf.NullValue`.
     package let isGoogleProtobufNullValue: Bool
+
+    // Keep cold reflection state at the end so hot enum validation fields stay at the front.
+
+    /// The reflection table state for the enum.
+    ///
+    /// All access to this field is guarded by `ReflectionTable.decompressionLock`.
+    private var reflection: ReflectionTable.State
+
+    /// Provides access to the reflection table without taking `ReflectionTable.decompressionLock` once it has been
+    /// decompressed.
+    private let reflectionCache: ReflectionTable.Cache
 
     /// Creates a new enum schema from the given values.
     @_spi(ForGeneratedCodeOnly)
@@ -153,7 +159,9 @@ public final class EnumSchema: @unchecked Sendable {
     package init(schemaBuffer: UnsafeRawBufferPointer) {
         Self.validateSchemaBuffer(schemaBuffer)
         self.schema = schemaBuffer
-        self.reflection = .uncompressed(ReflectionTable(fieldCount: 0, data: []))
+        let reflection = ReflectionTable.State.uncompressed(ReflectionTable.emptyStorage)
+        self.reflection = reflection
+        self.reflectionCache = ReflectionTable.Cache(for: reflection)
         #if arch(wasm32) || hasFeature(Embedded)
         self.invokeWitness = { _ in
             preconditionFailure("EnumSchema(schemaBuffer:) does not provide a witness on this platform")
@@ -165,7 +173,22 @@ public final class EnumSchema: @unchecked Sendable {
             Self.enumName(from: schemaBuffer).utf8CodeUnitsEqual("google.protobuf.NullValue" as StaticString)
     }
 
-    private init(
+    /// Creates a new enum schema from raw schema and compressed reflection buffers for testing.
+    ///
+    /// Both `schemaBuffer` and `compressedReflection` must remain valid for the lifetime of the
+    /// returned schema.
+    package convenience init(
+        schemaBuffer: UnsafeRawBufferPointer,
+        compressedReflection: UnsafeRawBufferPointer
+    ) {
+        self.init(
+            schemaBuffer: schemaBuffer,
+            reflection: .compressed(compressedReflection),
+            invokeWitness: { _ in }
+        )
+    }
+
+    private convenience init(
         schema: StaticString,
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
@@ -176,10 +199,26 @@ public final class EnumSchema: @unchecked Sendable {
             schema.hasPointerRepresentation,
             "The schema string should have a pointer-based representation; this is a generator bug"
         )
-        let schemaBuffer = schema.rawBufferPointer
+        self.init(
+            schemaBuffer: schema.rawBufferPointer,
+            reflection: reflection,
+            invokeWitness: invokeWitness,
+            dynamicLookupThunk: dynamicLookupThunk,
+            dynamicMapWitnessThunk: dynamicMapWitnessThunk
+        )
+    }
+
+    private init(
+        schemaBuffer: UnsafeRawBufferPointer,
+        reflection: ReflectionTable.State,
+        invokeWitness: InvokeWitnessFunction?,
+        dynamicLookupThunk: DynamicLookupThunk? = nil,
+        dynamicMapWitnessThunk: DynamicMapWitnessThunk? = nil
+    ) {
         Self.validateSchemaBuffer(schemaBuffer)
         self.schema = schemaBuffer
         self.reflection = reflection
+        self.reflectionCache = ReflectionTable.Cache(for: reflection)
         #if arch(wasm32) || hasFeature(Embedded)
         guard let invokeWitness else {
             preconditionFailure(
@@ -326,32 +365,40 @@ extension EnumSchema {
         return false
     }
 
-    /// Calls the given body with the reflection table, decompressing it on the
-    /// first call if needed.
+    /// Calls the given body with a borrowed, non-owning view of the reflection table, decompressing it on the first
+    /// call if needed.
+    ///
+    /// Any `UTF8Name` returned from the table points into storage owned by `self` and is valid only while this schema
+    /// remains alive.
     func withReflectionTable<R>(_ body: (borrowing ReflectionTable) throws -> R) rethrows -> R {
-        let table = ReflectionTable.decompressionLock.withLock {
-            reflection.decompressingIfNeeded(fieldCount: valueCount)
-        }
-        return try body(table)
+        defer { withExtendedLifetime(self) {} }
+        return try reflectionCache.withTable(
+            decompressingWith: { reflection.decompressingIfNeeded(fieldCount: { valueCount }) },
+            body
+        )
     }
 
     /// The text name for the given enum case value.
-    func textName(forEnumCase value: Int32) -> UTF8Name? {
+    ///
+    /// The returned `UTF8Name` borrows storage owned by `self` and is valid only while this schema remains alive.
+    package func textName(forEnumCase value: Int32) -> UTF8Name? {
         withReflectionTable { $0.textName(forEnumCase: value) }
     }
 
     /// The JSON name for the given enum case value.
-    func jsonName(forEnumCase value: Int32) -> UTF8Name? {
+    ///
+    /// The returned `UTF8Name` borrows storage owned by `self` and is valid only while this schema remains alive.
+    package func jsonName(forEnumCase value: Int32) -> UTF8Name? {
         withReflectionTable { $0.jsonName(forEnumCase: value) }
     }
 
     /// The enum case value for the given text name.
-    func enumCase(forTextName name: String) -> Int32? {
+    package func enumCase(forTextName name: String) -> Int32? {
         withReflectionTable { $0.enumCase(forTextName: name) }
     }
 
     /// The enum case value for the given JSON name.
-    func enumCase(forJSONName name: String) -> Int32? {
+    package func enumCase(forJSONName name: String) -> Int32? {
         withReflectionTable { $0.enumCase(forJSONName: name) }
     }
 

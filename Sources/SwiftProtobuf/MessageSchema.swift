@@ -134,11 +134,6 @@ public final class MessageSchema: @unchecked Sendable {
     /// *   Bytes 2...: The fully-qualified name of the message, as UTF-8 encoded bytes.
     private let schema: UnsafeRawBufferPointer
 
-    /// The reflection table state for the message.
-    ///
-    /// All access to this field is guarded by `ReflectionTable.decompressionLock`.
-    private var reflection: ReflectionTable.State
-
     @_spi(ForGeneratedCodeOnly)
     public typealias InvokeWitnessFunction = (MessageWitnessOperation) -> Void
 
@@ -205,6 +200,18 @@ public final class MessageSchema: @unchecked Sendable {
     /// The high 64-bits of the packed computed offsets of the six unstable storage buckets
     /// (i.e., buckets 4 and 5).
     @usableFromInline let packedBucketOffsetsHi: UInt64
+
+    // Keep cold reflection state at the end so hot binary encode/decode fields stay tightly packed
+    // at the front of `MessageSchema`.
+
+    /// The reflection table state for the message.
+    ///
+    /// All access to this field is guarded by `ReflectionTable.decompressionLock`.
+    private var reflection: ReflectionTable.State
+
+    /// Provides access to the reflection table without taking `ReflectionTable.decompressionLock` once it has been
+    /// decompressed.
+    private let reflectionCache: ReflectionTable.Cache
 
     /// A key that can be used to uniquely identify a message schema in a hashed collection.
     var key: Key {
@@ -345,7 +352,7 @@ public final class MessageSchema: @unchecked Sendable {
     ) {
         self.init(
             schema: schema,
-            reflection: .uncompressed(.mapEntry),
+            reflection: .uncompressed(ReflectionTable.mapEntryStorage),
             invokeWitness: MapEntryWitnesses<K, V>.perform,
             submessageOrEnumResolver: { _ in
                 preconditionFailure("This should have been unreachable; this is a generator bug")
@@ -363,7 +370,7 @@ public final class MessageSchema: @unchecked Sendable {
         guard let invokeWitness else { return nil }
         return MessageSchema(
             schema: schema,
-            reflection: .uncompressed(.mapEntry),
+            reflection: .uncompressed(ReflectionTable.mapEntryStorage),
             invokeWitness: invokeWitness,
             submessageOrEnumResolver: submessageOrEnumResolver
         )
@@ -379,7 +386,7 @@ public final class MessageSchema: @unchecked Sendable {
     ) {
         self.init(
             schema: schema,
-            reflection: .uncompressed(.mapEntry),
+            reflection: .uncompressed(ReflectionTable.mapEntryStorage),
             invokeWitness: MapEntryWitnesses<K, ProtobufMapMessageField<M>>.perform,
             submessageOrEnumResolver: { token in
                 guard token.index == 1 else {
@@ -400,7 +407,7 @@ public final class MessageSchema: @unchecked Sendable {
     ) {
         self.init(
             schema: schema,
-            reflection: .uncompressed(.mapEntry),
+            reflection: .uncompressed(ReflectionTable.mapEntryStorage),
             invokeWitness: MapEntryWitnesses<K, ProtobufMapEnumField<E>>.perform,
             submessageOrEnumResolver: { token in
                 switch token.index {
@@ -411,8 +418,26 @@ public final class MessageSchema: @unchecked Sendable {
         )
     }
 
+    /// Creates a new message schema from raw schema and compressed reflection buffers for testing.
+    ///
+    /// Both `schemaBuffer` and `compressedReflection` must remain valid for the lifetime of the
+    /// returned schema.
+    package convenience init(
+        schemaBuffer: UnsafeRawBufferPointer,
+        compressedReflection: UnsafeRawBufferPointer
+    ) {
+        self.init(
+            schemaBuffer: schemaBuffer,
+            reflection: .compressed(compressedReflection),
+            invokeWitness: { _ in },
+            submessageOrEnumResolver: { _ in
+                preconditionFailure("MessageSchema(schemaBuffer:compressedReflection:) does not provide a resolver")
+            }
+        )
+    }
+
     /// Creates a new message schema and submessage operations from the given values.
-    private init(
+    private convenience init(
         schema: StaticString,
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
@@ -424,7 +449,25 @@ public final class MessageSchema: @unchecked Sendable {
             schema.hasPointerRepresentation,
             "The schema string should have a pointer-based representation; this is a generator bug"
         )
-        let schemaBuffer = schema.rawBufferPointer
+        self.init(
+            schemaBuffer: schema.rawBufferPointer,
+            reflection: reflection,
+            invokeWitness: invokeWitness,
+            submessageOrEnumResolver: submessageOrEnumResolver,
+            dynamicLookupThunk: dynamicLookupThunk,
+            dynamicMapWitnessThunk: dynamicMapWitnessThunk
+        )
+    }
+
+    /// Creates a new message schema and submessage operations from a raw schema buffer.
+    private init(
+        schemaBuffer: UnsafeRawBufferPointer,
+        reflection: ReflectionTable.State,
+        invokeWitness: InvokeWitnessFunction?,
+        submessageOrEnumResolver: @escaping SubmessageOrEnumResolver,
+        dynamicLookupThunk: DynamicLookupThunk? = nil,
+        dynamicMapWitnessThunk: DynamicMapWitnessThunk? = nil
+    ) {
         assert(
             schemaBuffer.count >= messageSchemaHeaderSize,
             "The schema is too short to contain a message schema header; this is a generator bug"
@@ -452,6 +495,7 @@ public final class MessageSchema: @unchecked Sendable {
         }
         self.schema = schemaBuffer
         self.reflection = reflection
+        self.reflectionCache = ReflectionTable.Cache(for: reflection)
         #if arch(wasm32) || hasFeature(Embedded)
         guard let invokeWitness else {
             preconditionFailure(
@@ -759,52 +803,65 @@ extension MessageSchema {
 }
 
 extension MessageSchema {
-    /// Calls the given body with the reflection table, decompressing it on the
-    /// first call if needed.
+    /// Calls the given body with a borrowed, non-owning view of the reflection table, decompressing it on the first
+    /// call if needed.
+    ///
+    /// Any `UTF8Name` returned from the table points into storage owned by `self` and is valid only while this schema
+    /// remains alive.
     func withReflectionTable<R>(_ body: (borrowing ReflectionTable) throws -> R) rethrows -> R {
-        let table = ReflectionTable.decompressionLock.withLock {
-            reflection.decompressingIfNeeded(fieldCount: fieldCount)
-        }
-        return try body(table)
+        defer { withExtendedLifetime(self) {} }
+        return try reflectionCache.withTable(
+            decompressingWith: { reflection.decompressingIfNeeded(fieldCount: { fieldCount }) },
+            body
+        )
     }
 
-    /// Returns the decompressed reflection table for this schema.
-    var reflectionTable: ReflectionTable {
-        withReflectionTable { $0 }
+    /// Returns an owning decompressed reflection table for this schema.
+    package var reflectionTable: ReflectionTable {
+        defer { withExtendedLifetime(self) {} }
+        return reflectionCache.owningTable(decompressingWith: {
+            reflection.decompressingIfNeeded(fieldCount: { fieldCount })
+        })
     }
 
     /// Returns the proto name for the given field number.
-    func protoName(forFieldNumber number: UInt32) -> UTF8Name? {
+    ///
+    /// The returned `UTF8Name` borrows storage owned by `self` and is valid only while this schema remains alive.
+    package func protoName(forFieldNumber number: UInt32) -> UTF8Name? {
         withReflectionTable { $0.protoName(forFieldNumber: number) }
     }
 
     /// Returns the text name for the given field number.
-    func textName(forFieldNumber number: UInt32) -> UTF8Name? {
+    ///
+    /// The returned `UTF8Name` borrows storage owned by `self` and is valid only while this schema remains alive.
+    package func textName(forFieldNumber number: UInt32) -> UTF8Name? {
         withReflectionTable { $0.textName(forFieldNumber: number) }
     }
 
     /// Returns the JSON name for the given field number.
-    func jsonName(forFieldNumber number: UInt32) -> UTF8Name? {
+    ///
+    /// The returned `UTF8Name` borrows storage owned by `self` and is valid only while this schema remains alive.
+    package func jsonName(forFieldNumber number: UInt32) -> UTF8Name? {
         withReflectionTable { $0.jsonName(forFieldNumber: number) }
     }
 
     /// Returns the field number for the given text name.
-    func fieldNumber(forTextName name: String) -> UInt32? {
+    package func fieldNumber(forTextName name: String) -> UInt32? {
         withReflectionTable { $0.fieldNumber(forTextName: name) }
     }
 
     /// Returns the field number for the given JSON name.
-    func fieldNumber(forJSONName name: String) -> UInt32? {
+    package func fieldNumber(forJSONName name: String) -> UInt32? {
         withReflectionTable { $0.fieldNumber(forJSONName: name) }
     }
 
     /// Returns a value indicating whether or not the given field name is reserved.
-    func isFieldNameReserved(_ name: String) -> Bool {
+    package func isFieldNameReserved(_ name: String) -> Bool {
         withReflectionTable { $0.isNameReserved(name) }
     }
 
     /// Returns a value indicating whether or not the given field number is reserved.
-    func isFieldNumberReserved(_ number: UInt32) -> Bool {
+    package func isFieldNumberReserved(_ number: UInt32) -> Bool {
         withReflectionTable { $0.isNumberReserved(number) }
     }
 }

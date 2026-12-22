@@ -1,3 +1,6 @@
+if(APPLE)
+  add_subdirectory(_SwiftProtobufAtomics)
+endif()
 add_subdirectory(SwiftProtobuf)
 add_subdirectory(SwiftProtobufPluginLibrary)
 add_subdirectory(protoc-gen-swift)

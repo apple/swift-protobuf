@@ -115,6 +115,9 @@ target_compile_options(SwiftProtobuf PRIVATE
     "SHELL:-package-name SwiftProtobuf"
     -DBinaryDelimitedStreams
     -DFieldMaskUtilities)
+if(APPLE)
+  target_link_libraries(SwiftProtobuf PUBLIC _SwiftProtobufAtomics)
+endif()
 
 
 install(TARGETS SwiftProtobuf

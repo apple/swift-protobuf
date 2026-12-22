@@ -251,6 +251,23 @@ internal struct JSONEncoder {
         }
     }
 
+    internal mutating func putEnumValue(
+        rawValue: Int32,
+        enumSchema: EnumSchema,
+        reflectionTable: borrowing ReflectionTable
+    ) {
+        // When encoding, treat `NULL_VALUE` from the `NullValue` WKT as JSON null.
+        if rawValue == 0 && enumSchema.isGoogleProtobufNullValue {
+            putNullValue()
+            return
+        }
+        if let name = reflectionTable.jsonName(forEnumCase: rawValue) {
+            putDoubleQuotedUTF8Name(name)
+        } else {
+            appendInt(value: Int64(rawValue))
+        }
+    }
+
     /// Write an `Int64` using protobuf JSON quoting conventions.
     internal mutating func putQuotedInt64(value: Int64) {
         data.append(asciiDoubleQuote)

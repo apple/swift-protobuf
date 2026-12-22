@@ -13,6 +13,14 @@
 ///
 // -----------------------------------------------------------------------------
 
+#if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+// Single-threaded WebAssembly (for example, Embedded Swift): there is nothing to synchronize.
+#elseif canImport(Darwin)
+private import _SwiftProtobufAtomics
+#elseif canImport(Synchronization)
+private import Synchronization
+#endif
+
 /// Provides access to the reflection data embedded in a generated message or enum.
 ///
 /// ## Reflection Table Layout
@@ -101,29 +109,154 @@
 /// *   **Single element count**: The number of single-element reserved ranges.
 /// *   **Multi element count**: The number of multi-element reserved ranges.
 /// *   **Ranges**: The data area containing the reserved field numbers, split into two parts:
-///     1. **Single-element ranges** (`singleCount * 4` bytes): A sequence of `UInt32` values
-///        representing individual reserved field numbers.
-///     2. **Multi-element ranges** (`multiCount * 8` bytes): A sequence of pairs of `UInt32`
-///        values `[LowerBound, UpperBound]`. Each pair represents a range of reserved field
-///        numbers from `LowerBound` (inclusive) up to `UpperBound` (exclusive).
-package struct ReflectionTable: Sendable {
+///     1. **Single-element ranges** (`singleCount * 4` bytes): A sequence of `UInt32` values representing individual
+///        reserved field numbers.
+///     2. **Multi-element ranges** (`multiCount * 8` bytes): A sequence of pairs of `UInt32` values
+///        `[LowerBound, UpperBound]`. Each pair represents a range of reserved field numbers from `LowerBound`
+///        (inclusive) up to `UpperBound` (exclusive).
+package struct ReflectionTable: @unchecked Sendable {
+    // `@unchecked` because of `bytes`, which points into immutable tail-allocated storage that is
+    // kept alive either by `storage` or by the owner of a borrowed view.
+
     /// The number of fields in the owning message.
     private let fieldCount: Int
 
-    /// The raw reflection data for the message or enum.
+    /// The raw bytes of the reflection data.
+    private let bytes: UnsafeRawBufferPointer
+
+    /// The storage that holds the raw reflection data for the message or enum.
     ///
-    /// This data may come from a variety of sources: in the case of generated messages/enums, it is
-    /// a compressed data blob that is uncompressed and cached on demand. For map entries, it is
-    /// embedded directly into a static stored property. A future version of this library could
-    /// support reflection by generating this from a descriptor provided by the client. In all
-    /// cases, the data is immutable so passing around these tables should be a lightweight
-    /// operation.
-    private let data: [UInt8]
+    /// This data may come from a variety of sources: in the case of generated messages/enums, it is a compressed data
+    /// blob that is uncompressed and cached on demand. For map entries, it is embedded directly into a static stored
+    /// property. A future version of this library could support reflection by generating this from a descriptor
+    /// provided by the client. In all cases, the data is immutable so passing around these tables should be a
+    /// lightweight operation.
+    ///
+    /// This is `nil` for borrowed views, whose storage is kept alive by the owning schema.
+    package let storage: Storage?
 
     /// Creates a new reflection table from the given raw data.
     package init(fieldCount: Int, data: [UInt8]) {
-        self.fieldCount = fieldCount
-        self.data = data
+        let storage = Storage.create(fieldCount: fieldCount, data: data)
+        self.init(retaining: storage)
+    }
+
+    /// Creates an owning reflection table backed by the given storage.
+    init(retaining storage: Storage) {
+        let header = storage.header
+        self.fieldCount = header.fieldCount
+        self.bytes = header.bytes
+        self.storage = storage
+    }
+
+    /// Creates a view of the given storage that does not retain it.
+    ///
+    /// Reading through a view does not touch the storage's reference count, so threads reading the same table do not
+    /// contend on it. The caller must keep the storage alive while the view and any names returned from it are in use.
+    init(viewing storage: Storage) {
+        let header = storage.header
+        self.fieldCount = header.fieldCount
+        self.bytes = header.bytes
+        self.storage = nil
+    }
+
+    /// Creates a non-owning view directly from a published ``Storage/headerPointer``.
+    init(fromHeaderPointer headerPointer: UnsafeRawPointer) {
+        let header = headerPointer.assumingMemoryBound(to: ReflectionHeader.self).pointee
+        self.fieldCount = header.fieldCount
+        self.bytes = header.bytes
+        self.storage = nil
+    }
+
+    /// Creates an owning reflection table by retaining the storage identified by a published ``Storage/headerPointer``.
+    ///
+    /// The caller must keep the owning schema alive until this initializer returns.
+    init(retainingFromHeaderPointer headerPointer: UnsafeRawPointer) {
+        let header = headerPointer.assumingMemoryBound(to: ReflectionHeader.self).pointee
+        self.fieldCount = header.fieldCount
+        self.bytes = header.bytes
+        self.storage = header.owner.takeUnretainedValue()
+    }
+}
+
+extension ReflectionTable {
+    /// The header stored inline at the front of a ``Storage`` `ManagedBuffer`.
+    package struct ReflectionHeader {
+        /// The number of fields in the owning message or enum.
+        var fieldCount: Int
+
+        /// The tail-allocated raw reflection bytes.
+        var bytes: UnsafeRawBufferPointer
+
+        /// Unretained back-reference to the owning ``Storage`` object so ``Cache/owningTable`` can retain it from a
+        /// published ``Storage/headerPointer``.
+        var owner: Unmanaged<Storage>
+    }
+
+    /// The immutable backing storage of a reflection table, packing the header and 4-byte-aligned reflection bytes into
+    /// a single heap allocation.
+    ///
+    /// Lookups read from the tail buffer directly, and the names returned by lookups point into it, so they remain
+    /// valid for as long as the owner of the table is alive.
+    ///
+    /// Intentionally not `Sendable` (`ManagedBuffer` marks `Sendable` unavailable in Swift 6.2+); owning wrappers
+    /// (`ReflectionTable`, `State`, `MessageSchema`, `EnumSchema`) remain `@unchecked Sendable`.
+    package final class Storage: ManagedBuffer<ReflectionHeader, UInt32> {
+        /// Creates storage by copying the given raw reflection bytes into the tail buffer.
+        static func create(fieldCount: Int, data: [UInt8]) -> Storage {
+            let storage = allocate(fieldCount: fieldCount, byteCount: data.count)
+            if !data.isEmpty {
+                storage.withUnsafeMutablePointers { _, elementsPtr in
+                    let rawDst = UnsafeMutableRawBufferPointer(start: elementsPtr, count: data.count)
+                    data.withUnsafeBytes { rawDst.copyMemory(from: $0) }
+                }
+            }
+            return storage
+        }
+
+        /// Creates storage by decompressing `compressed` directly into the tail buffer without an intermediate array
+        /// copy.
+        static func create(fieldCount: Int, decompressing compressed: UnsafeRawBufferPointer) -> Storage {
+            Compression.decompress(compressed) { byteCount in
+                let storage = allocate(fieldCount: fieldCount, byteCount: byteCount)
+                let rawDst = storage.withUnsafeMutablePointers { _, elementsPtr in
+                    UnsafeMutableRawBufferPointer(
+                        start: byteCount > 0 ? UnsafeMutableRawPointer(elementsPtr) : nil,
+                        count: byteCount
+                    )
+                }
+                return (storage, rawDst)
+            }
+        }
+
+        private static func allocate(fieldCount: Int, byteCount: Int) -> Storage {
+            // Avoid `byteCount + 3` overflow on 32-bit platforms.
+            let wordCount = (byteCount &>> 2) &+ ((byteCount & 3) != 0 ? 1 : 0)
+            let buffer = Self.create(minimumCapacity: wordCount) { buffer in
+                ReflectionHeader(
+                    fieldCount: fieldCount,
+                    bytes: UnsafeRawBufferPointer(start: nil, count: 0),
+                    owner: Unmanaged.passUnretained(unsafeDowncast(buffer, to: Storage.self))
+                )
+            }
+            let storage = unsafeDowncast(buffer, to: Storage.self)
+            if byteCount > 0 {
+                storage.withUnsafeMutablePointers { headerPtr, elementsPtr in
+                    headerPtr.pointee.bytes = UnsafeRawBufferPointer(start: elementsPtr, count: byteCount)
+                }
+            }
+            return storage
+        }
+
+        /// The raw bytes stored in the tail buffer.
+        package var bytes: UnsafeRawBufferPointer {
+            header.bytes
+        }
+
+        /// Pointer to the inline ``ReflectionHeader``, stable for the lifetime of `self`.
+        var headerPointer: UnsafeRawPointer {
+            withUnsafeMutablePointerToHeader { UnsafeRawPointer($0) }
+        }
     }
 }
 
@@ -263,7 +396,7 @@ extension ReflectionTable {
         // will only be hit if we see a field number we don't recognize in text format parsing. If
         // this ever shows up as a bottleneck, we can dynamically choose a binary search or linear
         // search based on a threshold in the future.
-        precondition(data.count >= firstSectionStart, "malformed reflection data")
+        precondition(bytes.count >= firstSectionStart, "malformed reflection data")
         let bounds = sectionBounds(forSection: 1)
         let sectionStart = bounds.start
         let sectionEnd = bounds.end
@@ -273,34 +406,33 @@ extension ReflectionTable {
             return false
         }
 
-        return data.withUnsafeBytes { bytes in
-            let singleCount = Int(loadUInt16(from: bytes, at: sectionStart))
-            let multiCount = Int(loadUInt16(from: bytes, at: sectionStart &+ MemoryLayout<UInt16>.size))
-            let currentOffset = sectionStart &+ 2 &* MemoryLayout<UInt16>.size
+        let bytes = self.bytes
+        let singleCount = Int(loadUInt16(from: bytes, at: sectionStart))
+        let multiCount = Int(loadUInt16(from: bytes, at: sectionStart &+ MemoryLayout<UInt16>.size))
+        let currentOffset = sectionStart &+ 2 &* MemoryLayout<UInt16>.size
 
-            // Single-element ranges
-            guard currentOffset &+ singleCount &* MemoryLayout<UInt32>.size <= sectionEnd else { return false }
-            for i in 0..<singleCount {
-                let offset = currentOffset &+ i &* MemoryLayout<UInt32>.size
-                if loadUInt32(from: bytes, at: offset) == number {
-                    return true
-                }
+        // Single-element ranges
+        guard currentOffset &+ singleCount &* MemoryLayout<UInt32>.size <= sectionEnd else { return false }
+        for i in 0..<singleCount {
+            let offset = currentOffset &+ i &* MemoryLayout<UInt32>.size
+            if loadUInt32(from: bytes, at: offset) == number {
+                return true
             }
-
-            // Multi-element ranges
-            let multiStart = currentOffset &+ singleCount &* MemoryLayout<UInt32>.size
-            guard multiStart &+ multiCount &* (2 &* MemoryLayout<UInt32>.size) <= sectionEnd else { return false }
-            for i in 0..<multiCount {
-                let offset = multiStart &+ i &* 2 &* MemoryLayout<UInt32>.size
-                let lower = loadUInt32(from: bytes, at: offset)
-                let upper = loadUInt32(from: bytes, at: offset &+ MemoryLayout<UInt32>.size)
-                if number >= lower && number < upper {
-                    return true
-                }
-            }
-
-            return false
         }
+
+        // Multi-element ranges
+        let multiStart = currentOffset &+ singleCount &* MemoryLayout<UInt32>.size
+        guard multiStart &+ multiCount &* (2 &* MemoryLayout<UInt32>.size) <= sectionEnd else { return false }
+        for i in 0..<multiCount {
+            let offset = multiStart &+ i &* 2 &* MemoryLayout<UInt32>.size
+            let lower = loadUInt32(from: bytes, at: offset)
+            let upper = loadUInt32(from: bytes, at: offset &+ MemoryLayout<UInt32>.size)
+            if number >= lower && number < upper {
+                return true
+            }
+        }
+
+        return false
     }
 
     /// Returns true if the given name is reserved.
@@ -316,83 +448,73 @@ extension ReflectionTable {
     private func sectionBounds(forSection index: Int) -> (start: Int, end: Int) {
         precondition(index >= 0, "Invalid section index")
 
-        return data.withUnsafeBytes { bytes in
-            if index == 0 {
-                let start = firstSectionStart
-                let end = Int(loadUInt32(from: bytes, at: 0))
-                return (start, end)
-            }
-
-            var currentOffset = 0  // Start at Section 1 header at byte 0
-            for _ in 0..<index {
-                currentOffset = Int(loadUInt32(from: bytes, at: currentOffset))
-            }
-
-            let start = currentOffset &+ MemoryLayout<UInt32>.size
-            let end = Int(loadUInt32(from: bytes, at: currentOffset))
+        let bytes = self.bytes
+        if index == 0 {
+            let start = firstSectionStart
+            let end = Int(loadUInt32(from: bytes, at: 0))
             return (start, end)
         }
+
+        var currentOffset = 0  // Start at Section 1 header at byte 0
+        for _ in 0..<index {
+            currentOffset = Int(loadUInt32(from: bytes, at: currentOffset))
+        }
+
+        let start = currentOffset &+ MemoryLayout<UInt32>.size
+        let end = Int(loadUInt32(from: bytes, at: currentOffset))
+        return (start, end)
     }
 }
 
 extension ReflectionTable {
-    /// Returns the count of fields with distinct JSON names (i.e., that differ from
-    /// their proto names).
-    @inline(__always) @_alwaysEmitIntoClient
+    /// Returns the count of fields with distinct JSON names (i.e., that differ from their proto names).
+    @inline(__always)
     private var distinctJSONNameCount: Int {
-        data.withUnsafeBytes { bytes in
-            Int(loadUInt16(from: bytes, at: firstSectionStart))
-        }
+        Int(loadUInt16(from: bytes, at: firstSectionStart))
     }
 
     /// Returns the count of reserved names.
-    @inline(__always) @_alwaysEmitIntoClient
+    @inline(__always)
     private var reservedNameCount: Int {
-        data.withUnsafeBytes { bytes in
-            Int(loadUInt16(from: bytes, at: firstSectionStart &+ 2))
-        }
+        Int(loadUInt16(from: bytes, at: firstSectionStart &+ 2))
     }
 
     /// Returns the total count of entries in the proto name to number table.
-    @inline(__always) @_alwaysEmitIntoClient
+    @inline(__always)
     private var protoNameTableCount: Int {
-        data.withUnsafeBytes { bytes in
-            Int(loadUInt16(from: bytes, at: firstSectionStart &+ 4))
-        }
+        Int(loadUInt16(from: bytes, at: firstSectionStart &+ 4))
     }
 
-    /// Returns the count of group-like fields with distinct text format names (i.e., that differ
-    /// from their proto names).
-    @inline(__always) @_alwaysEmitIntoClient
+    /// Returns the count of group-like fields with distinct text format names (i.e., that differ from their proto
+    /// names).
+    @inline(__always)
     private var distinctTextNameCount: Int {
-        data.withUnsafeBytes { bytes in
-            Int(loadUInt16(from: bytes, at: firstSectionStart &+ 6))
-        }
+        Int(loadUInt16(from: bytes, at: firstSectionStart &+ 6))
     }
 
     /// The offset of the proto name to number table within the reflection data.
-    @inline(__always) @_alwaysEmitIntoClient
+    @inline(__always)
     private var protoNameTableOffset: Int {
         3 &* MemoryLayout<UInt32>.size
             &+ 2 &* fieldCount &* MemoryLayout<UInt32>.size
     }
 
     /// The offset of the JSON name to number table within the reflection data.
-    @inline(__always) @_alwaysEmitIntoClient
+    @inline(__always)
     private var jsonNameTableOffset: Int {
         protoNameTableOffset
             &+ 2 &* protoNameTableCount &* MemoryLayout<UInt32>.size
     }
 
     /// The offset of the group text name to number table within the reflection data.
-    @inline(__always) @_alwaysEmitIntoClient
+    @inline(__always)
     private var groupTextNameTableOffset: Int {
         jsonNameTableOffset
             &+ 2 &* distinctJSONNameCount &* MemoryLayout<UInt32>.size
     }
 
     /// The offset of the name table within the reflection data.
-    @inline(__always) @_alwaysEmitIntoClient
+    @inline(__always)
     private var nameTableOffset: Int {
         groupTextNameTableOffset
             &+ 2 &* distinctTextNameCount &* MemoryLayout<UInt32>.size
@@ -432,26 +554,25 @@ extension ReflectionTable {
     /// if 1, it is different).
     private func taggedProtoOffset(forFieldNumber fieldNumber: UInt32) -> UInt32? {
         guard fieldCount > 0 else { return nil }
+        let bytes = self.bytes
         let tableStart = 3 &* MemoryLayout<UInt32>.size
-        return data.withUnsafeBytes { bytes in
-            var low = 0
-            var high = fieldCount &- 1
+        var low = 0
+        var high = fieldCount &- 1
 
-            while low <= high {
-                let mid = (low &+ high) / 2
-                let offset = tableStart &+ mid &* (2 &* MemoryLayout<UInt32>.size)
-                let currentNumber = loadUInt32(from: bytes, at: offset)
+        while low <= high {
+            let mid = (low &+ high) / 2
+            let offset = tableStart &+ mid &* (2 &* MemoryLayout<UInt32>.size)
+            let currentNumber = loadUInt32(from: bytes, at: offset)
 
-                if currentNumber == fieldNumber {
-                    return loadUInt32(from: bytes, at: offset &+ MemoryLayout<UInt32>.size)
-                } else if currentNumber < fieldNumber {
-                    low = mid &+ 1
-                } else {
-                    high = mid &- 1
-                }
+            if currentNumber == fieldNumber {
+                return loadUInt32(from: bytes, at: offset &+ MemoryLayout<UInt32>.size)
+            } else if currentNumber < fieldNumber {
+                low = mid &+ 1
+            } else {
+                high = mid &- 1
             }
-            return nil
         }
+        return nil
     }
 
     /// Returns the field number for a name, looking in the given table.
@@ -464,51 +585,47 @@ extension ReflectionTable {
     /// Returns the field number for an exact UTF-8 name, looking in the given table.
     private func number(for name: UTF8Name, inTableStartingAt tableStart: Int, count: Int) -> UInt32? {
         guard count > 0 else { return nil }
-        return data.withUnsafeBytes { bytes in
-            var low = 0
-            var high = count &- 1
+        let bytes = self.bytes
+        var low = 0
+        var high = count &- 1
 
-            while low <= high {
-                let mid = (low &+ high) / 2
-                let entryOffset = tableStart &+ mid &* (2 &* MemoryLayout<UInt32>.size)
-                let stringOffset = loadUInt32(from: bytes, at: entryOffset)
+        while low <= high {
+            let mid = (low &+ high) / 2
+            let entryOffset = tableStart &+ mid &* (2 &* MemoryLayout<UInt32>.size)
+            let stringOffset = loadUInt32(from: bytes, at: entryOffset)
 
-                let currentName = self.nthName(at: stringOffset, skipping: 0)
-                let order = currentName.compareUTF8CodeUnits(to: name)
-                if order == 0 {
-                    return loadUInt32(from: bytes, at: entryOffset &+ MemoryLayout<UInt32>.size)
-                } else if order < 0 {
-                    low = mid &+ 1
-                } else {
-                    high = mid &- 1
-                }
+            let currentName = self.nthName(at: stringOffset, skipping: 0)
+            let order = currentName.compareUTF8CodeUnits(to: name)
+            if order == 0 {
+                return loadUInt32(from: bytes, at: entryOffset &+ MemoryLayout<UInt32>.size)
+            } else if order < 0 {
+                low = mid &+ 1
+            } else {
+                high = mid &- 1
             }
-            return nil
         }
+        return nil
     }
 
-    /// Returns the string at the given offset in the name table, after skipping the given number of
-    /// null-terminated strings.
+    /// Returns the string at the given offset in the name table, after skipping the given number of null-terminated
+    /// strings.
     ///
-    /// Any tag bits in `taggedOffset` are ignored. Skipped strings may be empty (for example, an
-    /// empty custom JSON name).
+    /// Any tag bits in `taggedOffset` are ignored. Skipped strings may be empty (for example, an empty custom JSON
+    /// name).
     private func nthName(at taggedOffset: UInt32, skipping: Int) -> UTF8Name {
-        let start = nameTableOffset &+ Int(taggedOffset & nameOffsetMask)
-        return data.withUnsafeBytes { bytes in
-            let base = bytes.baseAddress!.assumingMemoryBound(to: UInt8.self)
-            var p = base + start
-            for _ in 0..<skipping {
-                while p.pointee != 0 {
-                    p += 1
-                }
-                p += 1  // Skip the null terminator of the previous string.
+        let bytes = self.bytes
+        var start = nameTableOffset &+ Int(taggedOffset & nameOffsetMask)
+        for _ in 0..<skipping {
+            while bytes[start] != 0 {
+                start &+= 1
             }
-            var count = 0
-            while p[count] != 0 {
-                count += 1
-            }
-            return UTF8Name(start: UnsafeRawPointer(p), count: count)
+            start &+= 1  // Skip the null terminator of the previous string.
         }
+        var end = start
+        while bytes[end] != 0 {
+            end &+= 1
+        }
+        return UTF8Name(start: bytes.baseAddress! + start, count: end &- start)
     }
 }
 
@@ -516,29 +633,39 @@ extension ReflectionTable {
     /// Guards decompression of reflection tables across all message and enum schemas.
     static let decompressionLock = Lock()
 
-    /// The state of a reflection table reference, which is either the name of a symbol that can
-    /// be dynamically resolved to obtain the compressed data, a pointer to compressed data that
-    /// will be decompressed on demand, or an uncompressed `ReflectionTable`.
+    /// Executes `body` while holding `decompressionLock`, exposed for tests that verify warmed
+    /// lookups do not acquire the lock.
+    package static func withDecompressionLockHeld<R>(_ body: () throws -> R) rethrows -> R {
+        try decompressionLock.withLock(body)
+    }
+
+    /// The state of a reflection table reference, which is either the name of a symbol that can be dynamically resolved
+    /// to obtain the compressed data, a pointer to compressed data that will be decompressed on demand, or an
+    /// uncompressed `Storage` object.
     enum State: @unchecked Sendable {
         #if canImport(Darwin)
         case unloaded(StaticString)
         #endif
         case compressed(UnsafeRawBufferPointer)
-        case uncompressed(ReflectionTable)
+        case uncompressed(Storage)
 
-        /// Returns the uncompressed reflection table, decompressing it if necessary and mutating
-        /// self to hold the uncompressed table for future calls.
-        mutating func decompressingIfNeeded(fieldCount: Int) -> ReflectionTable {
+        /// Returns the uncompressed reflection storage, decompressing it if necessary and mutating `self` to hold the
+        /// uncompressed storage for future calls.
+        ///
+        /// `fieldCount` is evaluated lazily and only when decompression actually occurs.
+        mutating func decompressingIfNeeded(
+            fieldCount: () -> Int
+        ) -> (storage: Storage, didDecompress: Bool) {
             switch self {
-            case .uncompressed(let table):
-                return table
+            case .uncompressed(let storage):
+                return (storage, false)
             case .compressed(let buffer):
-                let decompressed = ReflectionTable(
-                    fieldCount: fieldCount,
-                    data: Compression.decompress(buffer)
+                let decompressed = Storage.create(
+                    fieldCount: fieldCount(),
+                    decompressing: buffer
                 )
                 self = .uncompressed(decompressed)
-                return decompressed
+                return (decompressed, true)
             #if canImport(Darwin)
             case .unloaded(let symbolName):
                 // This is the only reference to `_protobuf_resolveReflection` in the library. If
@@ -554,19 +681,194 @@ extension ReflectionTable {
                     reflection.hasPointerRepresentation,
                     "The reflection string should have a pointer-based representation; this is a generator bug"
                 )
-                let decompressed = ReflectionTable(
-                    fieldCount: fieldCount,
-                    data: Compression.decompress(reflection.rawBufferPointer)
+                let decompressed = Storage.create(
+                    fieldCount: fieldCount(),
+                    decompressing: reflection.rawBufferPointer
                 )
                 self = .uncompressed(decompressed)
-                return decompressed
+                return (decompressed, true)
             #endif
             }
         }
     }
 
-    /// The fixed reflection table for the pseudo-message used to represent map entries.
-    package static let mapEntry = ReflectionTable(
+    /// Lets a message or enum schema read its reflection table without taking `decompressionLock` once the table has
+    /// been decompressed.
+    ///
+    /// The decompressed table is owned by the schema's ``State``, which keeps it alive for the lifetime of the schema
+    /// and never replaces it once it is `.uncompressed`. The cache only publishes an unretained pointer to that
+    /// storage's inline ``ReflectionHeader``, and lookups read through non-owning views so concurrent readers do not
+    /// contend on its reference count.
+    ///
+    /// Schemas must store the cache in a `let` property so that concurrent readers never need exclusive access to it.
+    struct Cache: ~Copyable {
+        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+        // Single-threaded WebAssembly: nothing to synchronize (0 bytes).
+        #elseif canImport(Darwin)
+        /// A shared static 1-word slot pre-populated for map-entry schemas so they pay zero extra heap allocations.
+        private nonisolated(unsafe) static let mapEntrySlot: UnsafeMutablePointer<UnsafeRawPointer?> = {
+            let ptr = UnsafeMutablePointer<UnsafeRawPointer?>.allocate(capacity: 1)
+            ptr.initialize(to: ReflectionTable.mapEntryStorage.headerPointer)
+            return ptr
+        }()
+
+        /// A 1-word heap-allocated atomic slot (or ``mapEntrySlot`` for map entries).
+        private let slot: UnsafeMutablePointer<UnsafeRawPointer?>
+
+        deinit {
+            if slot != Self.mapEntrySlot {
+                slot.deinitialize(count: 1)
+                slot.deallocate()
+            }
+        }
+        #elseif canImport(Synchronization)
+        /// The published header pointer, stored inline with zero extra heap allocations.
+        private let published: Atomic<UnsafeRawPointer?>
+        #else
+        /// Preloaded header pointer for schemas that start uncompressed; `nil` otherwise.
+        private let preloaded: UnsafeRawPointer?
+        #endif
+
+        /// Creates a cache for a schema whose reflection table starts in the given state.
+        init(for state: State) {
+            #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+            _ = state
+            #elseif canImport(Darwin)
+            if case .uncompressed(let storage) = state {
+                if storage === ReflectionTable.mapEntryStorage {
+                    self.slot = Self.mapEntrySlot
+                } else {
+                    let slot = UnsafeMutablePointer<UnsafeRawPointer?>.allocate(capacity: 1)
+                    slot.initialize(to: storage.headerPointer)
+                    self.slot = slot
+                }
+            } else {
+                let slot = UnsafeMutablePointer<UnsafeRawPointer?>.allocate(capacity: 1)
+                slot.initialize(to: nil)
+                self.slot = slot
+            }
+            #elseif canImport(Synchronization)
+            if case .uncompressed(let storage) = state {
+                self.published = Atomic(storage.headerPointer)
+            } else {
+                self.published = Atomic(nil)
+            }
+            #else
+            if case .uncompressed(let storage) = state {
+                self.preloaded = storage.headerPointer
+            } else {
+                self.preloaded = nil
+            }
+            #endif
+        }
+
+        /// Calls the given body with a borrowed, non-owning reflection table view.
+        ///
+        /// - Parameters:
+        ///   - decompress: Returns the storage, decompressing it into the owning schema's state if needed. This is only
+        ///     called while holding `decompressionLock` (except on single-threaded WebAssembly).
+        ///   - body: The closure to call with the table. The caller must keep the owning schema alive until it returns
+        ///     (and for as long as any returned `UTF8Name` is used).
+        borrowing func withTable<R>(
+            decompressingWith decompress: () -> (storage: Storage, didDecompress: Bool),
+            _ body: (borrowing ReflectionTable) throws -> R
+        ) rethrows -> R {
+            #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+            return try body(ReflectionTable(viewing: decompress().storage))
+            #elseif canImport(Darwin)
+            if let headerPointer = _pb_atomic_load_acquire(UnsafePointer(slot)) {
+                return try body(ReflectionTable(fromHeaderPointer: headerPointer))
+            }
+            let headerPointer = ReflectionTable.decompressionLock.withLock {
+                let (storage, didDecompress) = decompress()
+                let ptr = storage.headerPointer
+                if didDecompress {
+                    _pb_atomic_store_release(slot, ptr)
+                }
+                return ptr
+            }
+            return try body(ReflectionTable(fromHeaderPointer: headerPointer))
+            #elseif canImport(Synchronization)
+            if let headerPointer = published.load(ordering: .acquiring) {
+                return try body(ReflectionTable(fromHeaderPointer: headerPointer))
+            }
+            let headerPointer = ReflectionTable.decompressionLock.withLock {
+                let (storage, didDecompress) = decompress()
+                let ptr = storage.headerPointer
+                if didDecompress {
+                    published.store(ptr, ordering: .releasing)
+                }
+                return ptr
+            }
+            return try body(ReflectionTable(fromHeaderPointer: headerPointer))
+            #else
+            if let preloaded {
+                return try body(ReflectionTable(fromHeaderPointer: preloaded))
+            }
+            let headerPointer = ReflectionTable.decompressionLock.withLock {
+                decompress().storage.headerPointer
+            }
+            return try body(ReflectionTable(fromHeaderPointer: headerPointer))
+            #endif
+        }
+
+        /// Returns an owning `ReflectionTable` backed by the cached storage.
+        ///
+        /// The caller must keep the owning schema alive until this call returns.
+        borrowing func owningTable(
+            decompressingWith decompress: () -> (storage: Storage, didDecompress: Bool)
+        ) -> ReflectionTable {
+            #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+            return ReflectionTable(retaining: decompress().storage)
+            #elseif canImport(Darwin)
+            if let headerPointer = _pb_atomic_load_acquire(UnsafePointer(slot)) {
+                return ReflectionTable(retainingFromHeaderPointer: headerPointer)
+            }
+            return ReflectionTable.decompressionLock.withLock {
+                let (storage, didDecompress) = decompress()
+                if didDecompress {
+                    _pb_atomic_store_release(slot, storage.headerPointer)
+                }
+                return ReflectionTable(retaining: storage)
+            }
+            #elseif canImport(Synchronization)
+            if let headerPointer = published.load(ordering: .acquiring) {
+                return ReflectionTable(retainingFromHeaderPointer: headerPointer)
+            }
+            return ReflectionTable.decompressionLock.withLock {
+                let (storage, didDecompress) = decompress()
+                if didDecompress {
+                    published.store(storage.headerPointer, ordering: .releasing)
+                }
+                return ReflectionTable(retaining: storage)
+            }
+            #else
+            if let preloaded {
+                return ReflectionTable(retainingFromHeaderPointer: preloaded)
+            }
+            return ReflectionTable.decompressionLock.withLock {
+                ReflectionTable(retaining: decompress().storage)
+            }
+            #endif
+        }
+    }
+
+    /// The fixed backing storage for an empty reflection table (used by test-only schemas without embedded reflection
+    /// data).
+    package nonisolated(unsafe) static let emptyStorage = Storage.create(
+        fieldCount: 0,
+        data: [
+            12, 0, 0, 0,  // Offset to Section 1
+            0, 0,  // distinctJSONNameCount (0)
+            0, 0,  // reservedNameCount (0)
+            0, 0,  // protoNameTableCount (0)
+            0, 0,  // distinctTextNameCount (0)
+            16, 0, 0, 0,  // Offset to Section 2 (empty Section 1)
+        ]
+    )
+
+    /// The fixed backing storage for the pseudo-message used to represent map entries.
+    package nonisolated(unsafe) static let mapEntryStorage = Storage.create(
         fieldCount: 2,
         data: [
             56, 0, 0, 0,  // Offset to Section 1
@@ -593,4 +895,7 @@ extension ReflectionTable {
             60, 0, 0, 0,  // Offset of Section 2
         ]
     )
+
+    /// The fixed reflection table for the pseudo-message used to represent map entries.
+    package static let mapEntry = ReflectionTable(retaining: mapEntryStorage)
 }

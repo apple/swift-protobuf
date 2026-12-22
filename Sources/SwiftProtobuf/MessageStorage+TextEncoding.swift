@@ -24,9 +24,32 @@ extension MessageStorage {
         if schema.isGoogleProtobufAny {
             emitAsAny(into: &encoder, options: options)
         } else {
-            for field in schema.fields {
-                guard isPresent(field) else { continue }
-                serializeField(field, into: &encoder, options: options)
+            var fieldIterator = schema.fields.makeIterator()
+            var firstPresentField: MessageSchema.Field? = nil
+            while let candidate = fieldIterator.next() {
+                if isPresent(candidate) {
+                    firstPresentField = candidate
+                    break
+                }
+            }
+            if let firstPresentField {
+                schema.withReflectionTable { reflectionTable in
+                    serializeField(
+                        firstPresentField,
+                        reflectionTable: reflectionTable,
+                        into: &encoder,
+                        options: options
+                    )
+                    while let field = fieldIterator.next() {
+                        guard isPresent(field) else { continue }
+                        serializeField(
+                            field,
+                            reflectionTable: reflectionTable,
+                            into: &encoder,
+                            options: options
+                        )
+                    }
+                }
             }
         }
 
@@ -89,15 +112,30 @@ extension MessageStorage {
         }
 
         // Otherwise, emit the fields in their standard form (binary serialized string).
-        if isPresent(typeURLField) {
-            serializeField(typeURLField, into: &encoder, options: options)
-        }
-        if isPresent(valueField) {
-            let bytes = assumedPresentValue(at: valueOffset) as Data
-            emitName(ofFieldNumber: valueField.fieldNumber, into: &encoder)
-            encoder.startRegularField()
-            encoder.putBytesValue(value: bytes)
-            encoder.endRegularField()
+        let hasTypeURL = isPresent(typeURLField)
+        let hasValue = isPresent(valueField)
+        if hasTypeURL || hasValue {
+            schema.withReflectionTable { reflectionTable in
+                if hasTypeURL {
+                    serializeField(
+                        typeURLField,
+                        reflectionTable: reflectionTable,
+                        into: &encoder,
+                        options: options
+                    )
+                }
+                if hasValue {
+                    let bytes = assumedPresentValue(at: valueOffset) as Data
+                    emitName(
+                        reflectionTable.textName(forFieldNumber: valueField.fieldNumber),
+                        fallbackFieldNumber: valueField.fieldNumber,
+                        into: &encoder
+                    )
+                    encoder.startRegularField()
+                    encoder.putBytesValue(value: bytes)
+                    encoder.endRegularField()
+                }
+            }
         }
     }
 
@@ -130,33 +168,41 @@ extension MessageStorage {
     /// Serializes a single field in the storage into the given text format encoder.
     private func serializeField(
         _ field: MessageSchema.Field,
+        reflectionTable: borrowing ReflectionTable,
         into encoder: inout TextFormatEncoder,
         options: TextFormatEncodingOptions
     ) {
         let fieldNumber = field.fieldNumber
         let fieldType = field.rawFieldType
         let offset = schema.byteOffset(of: field)
+        let fieldName = reflectionTable.textName(forFieldNumber: fieldNumber)
 
         switch field.fieldMode.cardinality {
         case .map:
             guard let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: schema) else {
                 return
             }
+            let mapEntrySchema = workingSpace.schema
+            let keyField = KnownField.mapEntryKey(in: mapEntrySchema)
+            let valueField = KnownField.mapEntryValue(in: mapEntrySchema)
+            let keyName = ReflectionTable.mapEntry.textName(forFieldNumber: keyField.fieldNumber)
+            let valueName = ReflectionTable.mapEntry.textName(forFieldNumber: valueField.fieldNumber)
             forEachMapEntry(
                 in: field,
                 useDeterministicOrdering: options.useDeterministicOrdering,
                 workingSpace: workingSpace
             ) {
-                emitName(ofFieldNumber: fieldNumber, into: &encoder)
+                emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoder)
                 encoder.startMessageField()
-                let mapEntrySchema = $0.schema
-                $0.serializeField(
-                    KnownField.mapEntryKey(in: mapEntrySchema),
+                $0.serializeScalarField(
+                    keyField,
+                    fieldName: keyName,
                     into: &encoder,
                     options: options
                 )
-                $0.serializeField(
-                    KnownField.mapEntryValue(in: mapEntrySchema),
+                $0.serializeScalarField(
+                    valueField,
+                    fieldName: valueName,
                     into: &encoder,
                     options: options
                 )
@@ -171,7 +217,7 @@ extension MessageStorage {
                 let values = assumedPresentValue(at: offset, as: [Value].self)
                 if isPacked {
                     // Use the shorthand representation, "fieldName: [...]".
-                    emitName(ofFieldNumber: fieldNumber, into: &encoder)
+                    emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoder)
                     encoder.startRegularField()
                     encoder.startArray()
                     var firstItem = true
@@ -187,7 +233,7 @@ extension MessageStorage {
                 } else {
                     // Each element is a fully serialized "name: value" pair.
                     for value in values {
-                        emitName(ofFieldNumber: fieldNumber, into: &encoder)
+                        emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoder)
                         encoder.startRegularField()
                         emitValue(value)
                         encoder.endRegularField()
@@ -207,7 +253,7 @@ extension MessageStorage {
                 emitRepeatedField { encoder.putDoubleValue(value: $0) }
 
             case .enum:
-                emitRepeatedEnumField(field, into: &encoder)
+                emitRepeatedEnumField(field, fieldName: fieldName, into: &encoder)
 
             case .fixed32, .uint32:
                 emitRepeatedField { (value: UInt32) in encoder.putUInt64(value: UInt64(value)) }
@@ -221,7 +267,7 @@ extension MessageStorage {
             case .group, .message:
                 precondition(!isPacked, "a packed group/message field should not be reachable")
                 forEachMessage(inAssumedPresentRepeatedMessageField: field) {
-                    emitName(ofFieldNumber: fieldNumber, into: &encoder)
+                    emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoder)
                     encoder.startMessageField()
                     $0.serializeText(into: &encoder, options: options)
                     encoder.endMessageField()
@@ -242,114 +288,133 @@ extension MessageStorage {
             }
 
         case .scalar:
-            emitName(ofFieldNumber: fieldNumber, into: &encoder)
-
-            // Handle groups/messages separately since they have different delimiters than regular
-            // fields.
-            switch fieldType {
-            case .group, .message:
-                let submessageStorage = messageStorage(forAssumedPresentSingularMessageField: field)
-                encoder.startMessageField()
-                submessageStorage.serializeText(into: &encoder, options: options)
-                encoder.endMessageField()
-                return
-
-            default:
-                // Continue below.
-                break
-            }
-
-            encoder.startRegularField()
-
-            switch fieldType {
-            case .bool:
-                encoder.putBoolValue(value: assumedPresentValue(at: offset))
-
-            case .bytes:
-                encoder.putBytesValue(value: assumedPresentValue(at: offset))
-
-            case .double:
-                encoder.putDoubleValue(value: assumedPresentValue(at: offset))
-
-            case .enum:
-                let resolvedEnumSchema = enumSchema(for: field)
-                encoder.putEnumValue(rawValue: assumedPresentValue(at: offset), enumSchema: resolvedEnumSchema)
-
-            case .fixed32, .uint32:
-                encoder.putUInt64(value: UInt64(assumedPresentValue(at: offset) as UInt32))
-
-            case .fixed64, .uint64:
-                encoder.putUInt64(value: assumedPresentValue(at: offset))
-
-            case .float:
-                encoder.putFloatValue(value: assumedPresentValue(at: offset))
-
-            case .int32, .sfixed32, .sint32:
-                encoder.putInt64(value: Int64(assumedPresentValue(at: offset) as Int32))
-
-            case .int64, .sfixed64, .sint64:
-                encoder.putInt64(value: assumedPresentValue(at: offset))
-
-            case .string:
-                encoder.putStringValue(value: assumedPresentValue(at: offset))
-
-            default: preconditionFailure("Unreachable")
-            }
-
-            encoder.endRegularField()
+            serializeScalarField(field, fieldName: fieldName, into: &encoder, options: options)
 
         default: preconditionFailure("Unreachable")
         }
     }
 
-    /// Emits the name of the field with the given number to the encoder.
-    ///
-    /// If the field name cannot be found, the field number is used instead.
-    private func emitName(ofFieldNumber fieldNumber: UInt32, into encoder: inout TextFormatEncoder) {
-        if let name = schema.textName(forFieldNumber: fieldNumber) {
+    /// Serializes a single scalar field with a pre-resolved name into the text format encoder.
+    private func serializeScalarField(
+        _ field: MessageSchema.Field,
+        fieldName: UTF8Name?,
+        into encoder: inout TextFormatEncoder,
+        options: TextFormatEncodingOptions
+    ) {
+        let fieldType = field.rawFieldType
+        let offset = schema.byteOffset(of: field)
+
+        emitName(fieldName, fallbackFieldNumber: field.fieldNumber, into: &encoder)
+
+        // Handle groups/messages separately since they have different delimiters than regular
+        // fields.
+        switch fieldType {
+        case .group, .message:
+            let submessageStorage = messageStorage(forAssumedPresentSingularMessageField: field)
+            encoder.startMessageField()
+            submessageStorage.serializeText(into: &encoder, options: options)
+            encoder.endMessageField()
+            return
+
+        default:
+            // Continue below.
+            break
+        }
+
+        encoder.startRegularField()
+
+        switch fieldType {
+        case .bool:
+            encoder.putBoolValue(value: assumedPresentValue(at: offset))
+
+        case .bytes:
+            encoder.putBytesValue(value: assumedPresentValue(at: offset))
+
+        case .double:
+            encoder.putDoubleValue(value: assumedPresentValue(at: offset))
+
+        case .enum:
+            let resolvedEnumSchema = enumSchema(for: field)
+            encoder.putEnumValue(rawValue: assumedPresentValue(at: offset), enumSchema: resolvedEnumSchema)
+
+        case .fixed32, .uint32:
+            encoder.putUInt64(value: UInt64(assumedPresentValue(at: offset) as UInt32))
+
+        case .fixed64, .uint64:
+            encoder.putUInt64(value: assumedPresentValue(at: offset))
+
+        case .float:
+            encoder.putFloatValue(value: assumedPresentValue(at: offset))
+
+        case .int32, .sfixed32, .sint32:
+            encoder.putInt64(value: Int64(assumedPresentValue(at: offset) as Int32))
+
+        case .int64, .sfixed64, .sint64:
+            encoder.putInt64(value: assumedPresentValue(at: offset))
+
+        case .string:
+            encoder.putStringValue(value: assumedPresentValue(at: offset))
+
+        default: preconditionFailure("Unreachable")
+        }
+
+        encoder.endRegularField()
+    }
+
+    /// Emits the pre-resolved field name to the encoder, falling back to the field number if nil.
+    private func emitName(
+        _ name: UTF8Name?,
+        fallbackFieldNumber fieldNumber: UInt32,
+        into encoder: inout TextFormatEncoder
+    ) {
+        if let name {
             encoder.emitFieldName(name: name)
         } else {
             encoder.emitFieldNumber(number: Int(fieldNumber))
         }
     }
 
-    /// Emits the name and values of a repeated enum field, using compact representation if the
-    /// field is packed.
-    private func emitRepeatedEnumField(_ field: MessageSchema.Field, into encoder: inout TextFormatEncoder) {
+    /// Emits the name and values of a repeated enum field, using compact representation if the field is packed.
+    private func emitRepeatedEnumField(
+        _ field: MessageSchema.Field,
+        fieldName: UTF8Name?,
+        into encoder: inout TextFormatEncoder
+    ) {
         let fieldNumber = field.fieldNumber
-        let enumSchema = enumSchema(for: field)
-        if field.fieldMode.isPacked {
-            // Use the shorthand representation, "fieldName: [...]".
-            emitName(ofFieldNumber: fieldNumber, into: &encoder)
-            encoder.startRegularField()
-            encoder.startArray()
-            var firstItem = true
-
-            forEachRawValue(inAssumedPresentRepeatedEnumField: field) { rawValue in
-                if !firstItem {
-                    encoder.arraySeparator()
-                }
-                encoder.putEnumValue(rawValue: rawValue, enumSchema: enumSchema)
-                firstItem = false
-                return .continue
-            }
-
-            encoder.endArray()
-            encoder.endRegularField()
-        } else {
-            // Each element is a fully serialized "name: value" pair.
-            forEachRawValue(inAssumedPresentRepeatedEnumField: field) { rawValue in
-                emitName(ofFieldNumber: fieldNumber, into: &encoder)
+        let resolvedEnumSchema = enumSchema(for: field)
+        resolvedEnumSchema.withReflectionTable { enumTable in
+            if field.fieldMode.isPacked {
+                // Use the shorthand representation, "fieldName: [...]".
+                emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoder)
                 encoder.startRegularField()
-                encoder.putEnumValue(rawValue: rawValue, enumSchema: enumSchema)
+                encoder.startArray()
+                var firstItem = true
+
+                forEachRawValue(inAssumedPresentRepeatedEnumField: field) { rawValue in
+                    if !firstItem {
+                        encoder.arraySeparator()
+                    }
+                    encoder.putEnumValue(rawValue: rawValue, reflectionTable: enumTable)
+                    firstItem = false
+                    return .continue
+                }
+
+                encoder.endArray()
                 encoder.endRegularField()
-                return .continue
+            } else {
+                // Each element is a fully serialized "name: value" pair.
+                forEachRawValue(inAssumedPresentRepeatedEnumField: field) { rawValue in
+                    emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoder)
+                    encoder.startRegularField()
+                    encoder.putEnumValue(rawValue: rawValue, reflectionTable: enumTable)
+                    encoder.endRegularField()
+                    return .continue
+                }
             }
         }
     }
 
-    /// Emits the unknown fields represented by the given binary blob into the given text format
-    /// encoder.
+    /// Emits the unknown fields represented by the given binary blob into the given text format encoder.
     private func emitUnknownFields(bytes: Data, into encoder: inout TextFormatEncoder) {
         bytes.withUnsafeBytes { (body: UnsafeRawBufferPointer) -> Void in
             if body.count > 0 {
