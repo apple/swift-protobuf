@@ -42,6 +42,7 @@ class ExtensionSetGenerator {
         }
 
         init(descriptor: FieldDescriptor, generatorOptions: GeneratorOptions, namer: SwiftProtobufNamer) {
+            assert(!descriptor.isMap, "Extensions cannot be map fields")
             self.generatorOptions = generatorOptions
             self.namer = namer
 
@@ -51,23 +52,12 @@ class ExtensionSetGenerator {
             containingTypeSwiftFullName = namer.fullName(message: descriptor.containingType)
 
             switch descriptor.type {
-            case .group:
+            case .group, .message:
                 let swiftSingularType = descriptor.swiftSingularType(namer: namer)
                 submessageOrEnumReference = .message(
                     swiftTypeName: swiftSingularType,
                     protoFullName: descriptor.messageType!.fullName
                 )
-            case .message:
-                if descriptor.isMap {
-                    let entrySchemaName = MapEntryGenerator.schemaName(for: descriptor.messageType!)
-                    submessageOrEnumReference = .map(schemaName: entrySchemaName, valueKind: .other)
-                } else {
-                    let swiftSingularType = descriptor.swiftSingularType(namer: namer)
-                    submessageOrEnumReference = .message(
-                        swiftTypeName: swiftSingularType,
-                        protoFullName: descriptor.messageType!.fullName
-                    )
-                }
             case .enum:
                 let swiftSingularType = descriptor.swiftSingularType(namer: namer)
                 submessageOrEnumReference = .enum(
