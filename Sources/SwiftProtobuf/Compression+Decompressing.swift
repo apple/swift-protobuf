@@ -27,6 +27,18 @@ extension Compression {
     package static func decompress(_ compressed: UnsafeRawBufferPointer) -> [UInt8] {
         var reader = Bit7Reader(input: compressed)
         let size = decodeSize(from: &reader)
+        // Avoid `Array(unsafeUninitializedCapacity: 0)`: in Swift's stdlib
+        // (`ContiguousArray.init(unsafeUninitializedCapacity:initializingWith:)`),
+        // a capacity of 0 still writes `0` into `_buffer.mutableCount` on the
+        // shared `_swiftEmptyArrayStorage` singleton in `defer`, causing a TSan
+        // data race when another thread reads `.count` or `.isEmpty` on an empty
+        // `Array` (swiftlang/swift#95302). Still initialize `RangeDecoder` to
+        // preserve the truncated-stream precondition check matching
+        // `decompressPayload`.
+        guard size > 0 else {
+            _ = RangeDecoder(input: &reader)
+            return []
+        }
         return [UInt8](unsafeUninitializedCapacity: size) { buffer, initializedCount in
             decompressPayload(
                 reader: &reader,
