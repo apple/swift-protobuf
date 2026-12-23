@@ -109,6 +109,9 @@ enum LockOperations: Sendable {
         #elseif os(FreeBSD) || os(OpenBSD)
         var attr = pthread_mutexattr_t(bitPattern: 0)
         pthread_mutexattr_init(&attr)
+        defer {
+            pthread_mutexattr_destroy(&attr)
+        }
         let err = pthread_mutex_init(mutex, &attr)
         precondition(err == 0, "\(#function) failed in pthread_mutex with error \(err)")
         #elseif arch(wasm32) && !canImport(WASILibc) && compiler(>=6.1) && !_runtime(_multithreaded)
@@ -116,6 +119,9 @@ enum LockOperations: Sendable {
         #elseif (compiler(<6.1) && !os(WASI)) || (compiler(>=6.1) && _runtime(_multithreaded))
         var attr = pthread_mutexattr_t()
         pthread_mutexattr_init(&attr)
+        defer {
+            pthread_mutexattr_destroy(&attr)
+        }
         #if DEBUG
         pthread_mutexattr_settype(&attr, Int32(PTHREAD_MUTEX_ERRORCHECK))
         #endif
