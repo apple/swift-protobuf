@@ -12,12 +12,6 @@
 ///
 // -----------------------------------------------------------------------------
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
-
 /// JSON encoding and decoding methods for arrays of messages.
 extension Message {
     /// Returns a string containing the JSON serialization of the messages.
@@ -110,10 +104,9 @@ extension Message {
         if jsonString.isEmpty {
             throw JSONDecodingError.truncated
         }
-        if let data = jsonString.data(using: String.Encoding.utf8) {
-            return try array(fromJSONUTF8Bytes: data, extensions: extensions, options: options)
-        } else {
-            throw JSONDecodingError.truncated
+        var jsonString = jsonString
+        return try jsonString.withUTF8 { buffer in
+            try _array(fromJSONUTF8Buffer: UnsafeRawBufferPointer(buffer), extensions: extensions, options: options)
         }
     }
 
@@ -151,23 +144,30 @@ extension Message {
         options: JSONDecodingOptions = JSONDecodingOptions()
     ) throws -> [Self] {
         try jsonUTF8Bytes.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
-            var array = [Self]()
-
-            if body.count > 0 {
-                var decoder = JSONDecoder(
-                    source: body,
-                    options: options,
-                    messageType: Self.self,
-                    extensions: extensions
-                )
-                try decoder.decodeRepeatedMessageField(value: &array)
-                if !decoder.scanner.complete {
-                    throw JSONDecodingError.trailingGarbage
-                }
-            }
-
-            return array
+            try _array(fromJSONUTF8Buffer: body, extensions: extensions, options: options)
         }
     }
 
+    private static func _array(
+        fromJSONUTF8Buffer body: UnsafeRawBufferPointer,
+        extensions: any ExtensionMap,
+        options: JSONDecodingOptions
+    ) throws -> [Self] {
+        var array = [Self]()
+
+        if body.count > 0 {
+            var decoder = JSONDecoder(
+                source: body,
+                options: options,
+                messageType: Self.self,
+                extensions: extensions
+            )
+            try decoder.decodeRepeatedMessageField(value: &array)
+            if !decoder.scanner.complete {
+                throw JSONDecodingError.trailingGarbage
+            }
+        }
+
+        return array
+    }
 }

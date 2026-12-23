@@ -1124,6 +1124,28 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{")
         assertJSONDecodeFails("}")
     }
+
+    func testJSONString_emptyAndUTF8() throws {
+        XCTAssertThrowsError(try MessageTestType(jsonString: "")) { error in
+            guard case JSONDecodingError.truncated = error else {
+                XCTFail("Expected JSONDecodingError.truncated, got \(error)")
+                return
+            }
+        }
+
+        let utf8Value = "hello 世界 🌍 café 𝄞"
+        let json = "{\"optionalString\":\"\(utf8Value)\"}"
+        let decoded = try MessageTestType(jsonString: json)
+        XCTAssertEqual(decoded.optionalString, utf8Value)
+
+        #if canImport(ObjectiveC)
+        let utf16 = Array(json.utf16)
+        let bridged = NSString(characters: utf16, length: utf16.count) as String
+        XCTAssertNil(bridged.utf8.withContiguousStorageIfAvailable { _ in true })
+        let decodedBridged = try MessageTestType(jsonString: bridged)
+        XCTAssertEqual(decodedBridged, decoded)
+        #endif
+    }
 }
 
 final class Test_JSONPacked: XCTestCase, PBTestHelpers {

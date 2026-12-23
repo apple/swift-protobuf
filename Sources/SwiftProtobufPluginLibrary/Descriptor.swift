@@ -909,7 +909,6 @@ public final class Descriptor {
     @available(*, deprecated, message: "Please open a GitHub issue if you think functionality is missing.")
     public private(set) lazy var ambitiousExtensionRanges: [Google_Protobuf_DescriptorProto.ExtensionRange] = {
         var merged = self.normalizedExtensionRanges
-        var sortedFields = self.fields.sorted { $0.number < $1.number }
         if merged.count > 1 {
             var fieldNumbersReversedIterator =
                 self.fields.map({ Int($0.number) }).sorted(by: { $0 > $1 }).makeIterator()
