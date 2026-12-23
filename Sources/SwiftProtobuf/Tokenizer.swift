@@ -269,9 +269,9 @@ package struct Tokenizer {
         return false
     }
 
-    /// Consumes a line comment, continuing until a newline character is encountered.
+    /// Consumes a line comment, continuing until a newline or NUL character is encountered.
     mutating func consumeLineComment() {
-        while currentChar != nil && currentChar != UInt8(ascii: "\n") {
+        while currentChar != nil && currentChar != UInt8(ascii: "\n") && currentChar != 0 {
             advance()
         }
         _ = tryConsume(UInt8(ascii: "\n"))
@@ -295,6 +295,8 @@ package struct Tokenizer {
                 throw makeError("Unexpected newline in string")
             case 0..<0x20 where mode == .json:
                 throw makeError("Unescaped control character in JSON string")
+            case 0:
+                throw makeError("Unexpected NUL character in string")
             case UInt8(ascii: "\\"):
                 hasEscapes = true
                 advance()
