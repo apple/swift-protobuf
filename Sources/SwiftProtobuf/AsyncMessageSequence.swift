@@ -182,31 +182,28 @@ public struct AsyncMessageSequence<
         /// Helper to read the given number of bytes.
         @usableFromInline
         mutating func readBytes(_ size: Int) async throws -> [UInt8] {
-            // Even though the bytes are read in chunks, things can still hard fail if
-            // there isn't enough memory to append to have all the bytes at once for
-            // parsing; but this at least catches some possible OOM attacks.
-            var bytesNeeded = size
+            guard size > 0 else {
+                return []
+            }
+            // Reserve only a modest initial capacity so a truncated stream claiming a
+            // large length does not eagerly allocate a huge buffer, then grow
+            // incrementally as bytes arrive.
+            let initialCapacity = 64 * 1024
+            let maxGrowthStep = 16 * 1024 * 1024
+            var targetCapacity = Swift.min(size, initialCapacity)
             var buffer = [UInt8]()
-            let kChunkSize = 16 * 1024 * 1024
-            var chunk = [UInt8](repeating: 0, count: Swift.min(bytesNeeded, kChunkSize))
-            while bytesNeeded > 0 {
-                var consumedBytes = 0
-                let maxLength = Swift.min(bytesNeeded, chunk.count)
-                while consumedBytes < maxLength {
-                    guard let byte = try await iterator?.next() else {
-                        // The iterator hit the end, but the chunk wasn't filled, so the full
-                        // payload wasn't read.
-                        throw BinaryDelimited.Error.truncated
-                    }
-                    chunk[consumedBytes] = byte
-                    consumedBytes += 1
+            buffer.reserveCapacity(targetCapacity)
+            while buffer.count < size {
+                guard let byte = try await iterator?.next() else {
+                    // The iterator hit the end before the full payload was read.
+                    throw BinaryDelimited.Error.truncated
                 }
-                if consumedBytes < chunk.count {
-                    buffer += chunk[0..<consumedBytes]
-                } else {
-                    buffer += chunk
+                if buffer.count == targetCapacity {
+                    let remaining = size - targetCapacity
+                    targetCapacity += Swift.min(remaining, Swift.min(targetCapacity, maxGrowthStep))
+                    buffer.reserveCapacity(targetCapacity)
                 }
-                bytesNeeded -= maxLength
+                buffer.append(byte)
             }
             return buffer
         }
