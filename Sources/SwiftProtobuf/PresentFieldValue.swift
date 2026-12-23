@@ -26,10 +26,10 @@ struct PresentFieldValue {
     /// Where the schema of a submessage or enum field is resolved from.
     enum SubschemaSource {
         /// The field is a regular field of a message with the given schema.
-        case containingMessage(MessageSchema)
+        case containingMessage(Unmanaged<MessageSchema>)
 
         /// The field is the given extension field.
-        case extensionField(ExtensionSchema)
+        case extensionField(Unmanaged<ExtensionSchema>)
     }
 
     /// The field whose value is referenced.
@@ -46,8 +46,10 @@ struct PresentFieldValue {
     /// - Precondition: The field must be a message or group field.
     var messageSchema: MessageSchema {
         switch subschemaSource {
-        case .containingMessage(let schema): return schema.messageSchema(for: field)
-        case .extensionField(let ext): return ext.messageSchema
+        case .containingMessage(let unmanagedSchema):
+            return unmanagedSchema._withUnsafeGuaranteedRef { $0.messageSchema(for: field) }
+        case .extensionField(let unmanagedExt):
+            return unmanagedExt._withUnsafeGuaranteedRef { $0.messageSchema }
         }
     }
 
@@ -56,8 +58,10 @@ struct PresentFieldValue {
     /// - Precondition: The field must be an enum field.
     var enumSchema: EnumSchema {
         switch subschemaSource {
-        case .containingMessage(let schema): return schema.enumSchema(for: field)
-        case .extensionField(let ext): return ext.enumSchema
+        case .containingMessage(let unmanagedSchema):
+            return unmanagedSchema._withUnsafeGuaranteedRef { $0.enumSchema(for: field) }
+        case .extensionField(let unmanagedExt):
+            return unmanagedExt._withUnsafeGuaranteedRef { $0.enumSchema }
         }
     }
 
@@ -161,12 +165,13 @@ extension MessageStorage {
         _ body: (PresentFieldValue) throws -> Result
     ) rethrows -> Result {
         try withUnsafeMutablePointers { headerPtr, elements in
-            let offset = headerPtr.pointee.schema.byteOffset(of: field)
+            let unmanagedSchema = headerPtr.pointee.unmanagedSchema
+            let offset = withSchema { $0.byteOffset(of: field) }
             return try body(
                 PresentFieldValue(
                     field: field,
                     pointer: UnsafeRawPointer(UnsafeMutableRawPointer(elements) + offset),
-                    subschemaSource: .containingMessage(headerPtr.pointee.schema)
+                    subschemaSource: .containingMessage(unmanagedSchema)
                 )
             )
         }
@@ -180,7 +185,11 @@ extension ExtensionValueStorage {
         let field = ext.field
         return try withUnsafeStoragePointer { pointer in
             try body(
-                PresentFieldValue(field: field, pointer: pointer, subschemaSource: .extensionField(ext))
+                PresentFieldValue(
+                    field: field,
+                    pointer: pointer,
+                    subschemaSource: .extensionField(.passUnretained(ext))
+                )
             )
         }
     }

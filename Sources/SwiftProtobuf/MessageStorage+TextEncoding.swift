@@ -21,10 +21,10 @@ import Foundation
 extension MessageStorage {
     /// Encodes the fields in the receiver into the given text format encoder..
     func serializeText(into encoder: inout TextFormatEncoder, options: TextFormatEncodingOptions) {
-        if schema.isGoogleProtobufAny {
+        if withSchema({ $0.isGoogleProtobufAny }) {
             emitAsAny(into: &encoder, options: options)
         } else {
-            var fieldIterator = schema.fields.makeIterator()
+            var fieldIterator = withSchema { $0.makeFieldIterator() }
             var firstPresentField: MessageSchema.Field? = nil
             while let candidate = fieldIterator.next() {
                 if isPresent(candidate) {
@@ -33,21 +33,23 @@ extension MessageStorage {
                 }
             }
             if let firstPresentField {
-                schema.withReflectionTable { reflectionTable in
-                    serializeField(
-                        firstPresentField,
-                        reflectionTable: reflectionTable,
-                        into: &encoder,
-                        options: options
-                    )
-                    while let field = fieldIterator.next() {
-                        guard isPresent(field) else { continue }
+                withSchema { schema in
+                    schema.withReflectionTable { reflectionTable in
                         serializeField(
-                            field,
+                            firstPresentField,
                             reflectionTable: reflectionTable,
                             into: &encoder,
                             options: options
                         )
+                        while let field = fieldIterator.next() {
+                            guard isPresent(field) else { continue }
+                            serializeField(
+                                field,
+                                reflectionTable: reflectionTable,
+                                into: &encoder,
+                                options: options
+                            )
+                        }
                     }
                 }
             }
@@ -56,12 +58,10 @@ extension MessageStorage {
         // Unlike C++, we follow upb's behavior which does not interleave extension fields with
         // normal fields in numeric order. Instead, we emit all normal fields first in numeric
         // order, then all extension fields in numeric order, and finally any unknown fields.
-        withUnsafeMutablePointerToHeader { headerPtr in
-            if let rare = headerPtr.pointee.rareStorage {
-                rare.serializeText(into: &encoder, options: options)
-                if options.printUnknownFields {
-                    emitUnknownFields(bytes: rare.unknownFields.data, into: &encoder)
-                }
+        if let rare = withUnsafeMutablePointerToHeader({ $0.pointee.rareStorage }) {
+            rare.serializeText(into: &encoder, options: options)
+            if options.printUnknownFields {
+                emitUnknownFields(bytes: rare.unknownFields.data, into: &encoder)
             }
         }
     }
@@ -79,9 +79,11 @@ extension MessageStorage {
         into encoder: inout TextFormatEncoder,
         options: TextFormatEncodingOptions
     ) {
-        let typeURLField = KnownField.anyTypeURL(in: schema)
-        let valueField = KnownField.anyValue(in: schema)
-        let valueOffset = schema.byteOffset(of: valueField)
+        let (typeURLField, valueField, valueOffset) = withSchema { schema in
+            let t = KnownField.anyTypeURL(in: schema)
+            let v = KnownField.anyValue(in: schema)
+            return (t, v, schema.byteOffset(of: v))
+        }
 
         // If we can unpack it and the URL prefix is valid for the verbose
         // `[type_url]` syntax, emit the verbose form.
@@ -119,25 +121,27 @@ extension MessageStorage {
         let hasTypeURL = isPresent(typeURLField)
         let hasValue = isPresent(valueField)
         if hasTypeURL || hasValue {
-            schema.withReflectionTable { reflectionTable in
-                if hasTypeURL {
-                    serializeField(
-                        typeURLField,
-                        reflectionTable: reflectionTable,
-                        into: &encoder,
-                        options: options
-                    )
-                }
-                if hasValue {
-                    let bytes = assumedPresentValue(at: valueOffset) as Data
-                    emitName(
-                        reflectionTable.textName(forFieldNumber: valueField.fieldNumber),
-                        fallbackFieldNumber: valueField.fieldNumber,
-                        into: &encoder
-                    )
-                    encoder.startRegularField()
-                    encoder.putBytesValue(value: bytes)
-                    encoder.endRegularField()
+            withSchema { schema in
+                schema.withReflectionTable { reflectionTable in
+                    if hasTypeURL {
+                        serializeField(
+                            typeURLField,
+                            reflectionTable: reflectionTable,
+                            into: &encoder,
+                            options: options
+                        )
+                    }
+                    if hasValue {
+                        let bytes = assumedPresentValue(at: valueOffset) as Data
+                        emitName(
+                            reflectionTable.textName(forFieldNumber: valueField.fieldNumber),
+                            fallbackFieldNumber: valueField.fieldNumber,
+                            into: &encoder
+                        )
+                        encoder.startRegularField()
+                        encoder.putBytesValue(value: bytes)
+                        encoder.endRegularField()
+                    }
                 }
             }
         }
@@ -178,17 +182,21 @@ extension MessageStorage {
     ) {
         let fieldNumber = field.fieldNumber
         let fieldType = field.rawFieldType
-        let offset = schema.byteOffset(of: field)
+        let offset = withSchema { $0.byteOffset(of: field) }
         let fieldName = reflectionTable.textName(forFieldNumber: fieldNumber)
 
         switch field.fieldMode.cardinality {
         case .map:
-            guard let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: schema) else {
+            guard
+                let workingSpace = withSchema({
+                    MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: $0)
+                })
+            else {
                 return
             }
-            let mapEntrySchema = workingSpace.schema
-            let keyField = KnownField.mapEntryKey(in: mapEntrySchema)
-            let valueField = KnownField.mapEntryValue(in: mapEntrySchema)
+            let (keyField, valueField) = workingSpace.withSchema {
+                (KnownField.mapEntryKey(in: $0), KnownField.mapEntryValue(in: $0))
+            }
             let keyName = ReflectionTable.mapEntry.textName(forFieldNumber: keyField.fieldNumber)
             let valueName = ReflectionTable.mapEntry.textName(forFieldNumber: valueField.fieldNumber)
             forEachMapEntry(
@@ -306,7 +314,7 @@ extension MessageStorage {
         options: TextFormatEncodingOptions
     ) {
         let fieldType = field.rawFieldType
-        let offset = schema.byteOffset(of: field)
+        let offset = withSchema { $0.byteOffset(of: field) }
 
         emitName(fieldName, fallbackFieldNumber: field.fieldNumber, into: &encoder)
 

@@ -581,7 +581,7 @@ extension MessageStorage {
             if replace {
                 self.deinitializeField(field)
                 let mapSchema = self.messageSchema(for: field)
-                let offset = self.withUnsafeMutablePointerToHeader { $0.pointee.schema.byteOffset(of: field) }
+                let offset = self.withSchema { $0.byteOffset(of: field) }
                 source.withUnsafeMutablePointerToElements { srcElements in
                     self.withUnsafeMutablePointerToElements { dstElements in
                         mapSchema.invokeWitness(
@@ -596,7 +596,9 @@ extension MessageStorage {
             } else {
                 // Insert the map entries from the source into the destination (overwriting any that
                 // have matching keys).
-                if let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: self.schema) {
+                if let workingSpace = self.withSchema({
+                    MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: $0)
+                }) {
                     source.forEachMapEntry(
                         in: field,
                         useDeterministicOrdering: false,
@@ -629,7 +631,7 @@ extension MessageStorage {
                 if replace {
                     self.deinitializeField(field)
                     let resolvedEnumSchema = self.enumSchema(for: field)
-                    let offset = self.withUnsafeMutablePointerToHeader { $0.pointee.schema.byteOffset(of: field) }
+                    let offset = self.withSchema { $0.byteOffset(of: field) }
                     source.withUnsafeMutablePointerToElements { srcElements in
                         self.withUnsafeMutablePointerToElements { dstElements in
                             resolvedEnumSchema.invokeWitness(
@@ -667,7 +669,7 @@ extension MessageStorage {
                 if replace {
                     self.deinitializeField(field)
                     let submessageSchema = self.messageSchema(for: field)
-                    let offset = self.withUnsafeMutablePointerToHeader { $0.pointee.schema.byteOffset(of: field) }
+                    let offset = self.withSchema { $0.byteOffset(of: field) }
                     source.withUnsafeMutablePointerToElements { srcElements in
                         self.withUnsafeMutablePointerToElements { dstElements in
                             submessageSchema.invokeWitness(
@@ -758,7 +760,7 @@ extension MessageStorage {
             clearPopulatedOneofMember(at: oneofOffset)
         }
         let submessageSchema = source.messageSchema(for: field)
-        let offset = self.withUnsafeMutablePointerToHeader { $0.pointee.schema.byteOffset(of: field) }
+        let offset = self.withSchema { $0.byteOffset(of: field) }
         source.withUnsafeMutablePointerToElements { srcElements in
             self.withUnsafeMutablePointerToElements { dstElements in
                 submessageSchema.invokeWitness(
@@ -786,7 +788,7 @@ extension MessageStorage {
         replace: Bool,
         type: [T].Type
     ) {
-        let offset = self.withUnsafeMutablePointerToHeader { $0.pointee.schema.byteOffset(of: field) }
+        let offset = self.withSchema { $0.byteOffset(of: field) }
         source.withUnsafeMutablePointerToElements { srcElements in
             let sourcePointer = (UnsafeMutableRawPointer(srcElements) + offset).bindMemory(to: [T].self, capacity: 1)
             if sourcePointer.pointee.isEmpty {
@@ -842,7 +844,7 @@ extension MessageStorage {
             default:
                 preconditionFailure("Unreachable")
             }
-            zeroOut(at: schema.byteOffset(of: field), count: byteCount)
+            zeroOut(at: withSchema { $0.byteOffset(of: field) }, count: byteCount)
 
         case .oneOfMember(let oneofOffset):
             clearPopulatedOneofMember(at: oneofOffset)

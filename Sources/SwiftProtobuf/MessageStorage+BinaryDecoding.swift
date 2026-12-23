@@ -107,7 +107,9 @@ extension MessageStorage {
         options: BinaryDecodingOptions,
         flags: inout DecodingFlags
     ) throws {
-        var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
+        // Keep the `Unmanaged` handle in a local and run recursive `decodeNextField` calls outside
+        // `withSchema` so Debug (`-Onone`) builds do not accumulate extra closure frames per recursion level.
+        var mapEntryWorkingSpace = withSchema { MapEntryWorkingSpace(ownerSchema: $0) }
         while reader.hasAvailableData {
             let tag = try reader.nextTag()
             let consumed = try decodeNextField(
@@ -130,7 +132,7 @@ extension MessageStorage {
         // If partial decoding is not allowed, and we have any missing required fields, the message
         // is not initialized.
         if !options.allowPartial && flags.contains(.isInitializedShallow) {
-            let requiredCount = schema.requiredCount
+            let requiredCount = withSchema { $0.requiredCount }
             if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
                 flags.remove(.isInitializedShallow)
             }
@@ -164,9 +166,13 @@ extension MessageStorage {
             return true
         }
 
+        let (extensibilityMode, matchedField) = withSchema {
+            ($0.extensibilityMode, $0[fieldNumber: UInt32(tag.fieldNumber)])
+        }
+
         // If this is a message set, look for a group with field number 1 (item). If we find a
         // non-group item, return false so the caller treats it as an unknown field.
-        if schema.extensibilityMode == .messageSet && tag.fieldNumber == KnownField.messageSetItem.number {
+        if extensibilityMode == .messageSet && tag.fieldNumber == KnownField.messageSetItem.number {
             if tag.wireFormat == .startGroup {
                 return try decodeMessageSetItem(
                     from: &reader,
@@ -178,13 +184,15 @@ extension MessageStorage {
             return false
         }
 
-        guard let field = schema[fieldNumber: UInt32(tag.fieldNumber)] else {
+        guard let field = matchedField else {
             // Try to decode as an extension if the field doesn't exist in the message itself.
             // We also do this if we're parsing a message set; in that case, some other serializer
             // may have not known about the message set wire format and coded it as a regular
             // extension, and we need to support that.
-            if schema.extensibilityMode == .extensible || schema.extensibilityMode == .messageSet,
-                let extensionSchema = extensions?[fieldNumber: UInt32(tag.fieldNumber), in: schema],
+            if extensibilityMode == .extensible || extensibilityMode == .messageSet,
+                let extensionSchema = withSchema({
+                    extensions?[fieldNumber: UInt32(tag.fieldNumber), in: $0]
+                }),
                 try decodeFieldValue(
                     into: .extensionField(extensionSchema, uniqueRareStorage()),
                     from: &reader,
@@ -205,57 +213,15 @@ extension MessageStorage {
 
         switch field.fieldMode.cardinality {
         case .map:
-            guard tag.wireFormat == .lengthDelimited else { return false }
-            let slice = try reader.nextLengthDelimitedSlice()
-            var success = false
-            if let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) {
-                var subReader = WireFormatReader(buffer: slice, recursionBudget: reader.recursionBudget)
-                // Decode the entry with its own flags so `.hasUnknownMapEntryEnum` stays isolated to
-                // this entry.
-                var entryFlags = flags.intersection(.isInitializedShallow)
-                try workingSpace.merge(
-                    byReadingFrom: &subReader,
-                    extensions: extensions,
-                    options: options,
-                    flags: &entryFlags
-                )
-                if !entryFlags.contains(.isInitializedShallow) {
-                    flags.remove(.isInitializedShallow)
-                }
-                if !entryFlags.contains(.hasUnknownMapEntryEnum) {
-                    if !options.allowPartial && flags.contains(.isInitializedShallow) {
-                        // If the entry omitted its value, nothing was decoded into it and so the
-                        // shallow check above never saw it. If the value type has required fields,
-                        // the default value that gets inserted is not initialized, so force the
-                        // deep check at the end of decoding.
-                        let valueField = KnownField.mapEntryValue(in: workingSpace.schema)
-                        if !workingSpace.isPresent(valueField)
-                            && (valueField.rawFieldType == .message || valueField.rawFieldType == .group)
-                            && workingSpace.messageSchema(for: valueField).requiredCount > 0
-                        {
-                            flags.remove(.isInitializedShallow)
-                        }
-                    }
-                    insertMapEntry(in: field, from: workingSpace)
-                    success = true
-                }
-            }
-            if !success && !options.discardUnknownFields {
-                // Re-parse the entire map entry as unknown fields.
-                let fieldTag = FieldTag(fieldNumber: tag.fieldNumber, wireFormat: .lengthDelimited)
-                let bodySize = UInt64(slice.count)
-                // A field tag (up to 5 bytes) and length varint (up to 10 bytes) always fit in 16 bytes.
-                let rare = uniqueRareStorage()
-                withUnsafeTemporaryAllocation(byteCount: 16, alignment: 1) { buffer in
-                    let base = buffer.baseAddress!
-                    var ptr = Varint.encode(fieldTag.rawValue, to: base)
-                    ptr = Varint.encode(bodySize, to: ptr)
-                    rare.unknownFields.append(
-                        protobufBytes: UnsafeRawBufferPointer(start: base, count: base.distance(to: ptr))
-                    )
-                }
-                rare.unknownFields.append(protobufBytes: slice)
-            }
+            return try decodeMapField(
+                field,
+                from: &reader,
+                tag: tag,
+                extensions: extensions,
+                options: options,
+                mapEntryWorkingSpace: &mapEntryWorkingSpace,
+                flags: &flags
+            )
 
         default:
             return try decodeFieldValue(
@@ -266,6 +232,69 @@ extension MessageStorage {
                 options: options,
                 flags: &flags
             )
+        }
+    }
+
+    /// Decodes a single map entry field from the binary reader.
+    private func decodeMapField(
+        _ field: MessageSchema.Field,
+        from reader: inout WireFormatReader,
+        tag: FieldTag,
+        extensions: (any ExtensionMap)?,
+        options: BinaryDecodingOptions,
+        mapEntryWorkingSpace: inout MapEntryWorkingSpace,
+        flags: inout DecodingFlags
+    ) throws -> Bool {
+        guard tag.wireFormat == .lengthDelimited else { return false }
+        let slice = try reader.nextLengthDelimitedSlice()
+        var success = false
+        if let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) {
+            var subReader = WireFormatReader(buffer: slice, recursionBudget: reader.recursionBudget)
+            // Decode the entry with its own flags so `.hasUnknownMapEntryEnum` stays isolated to
+            // this entry.
+            var entryFlags = flags.intersection(.isInitializedShallow)
+            try workingSpace.merge(
+                byReadingFrom: &subReader,
+                extensions: extensions,
+                options: options,
+                flags: &entryFlags
+            )
+            if !entryFlags.contains(.isInitializedShallow) {
+                flags.remove(.isInitializedShallow)
+            }
+            if !entryFlags.contains(.hasUnknownMapEntryEnum) {
+                if !options.allowPartial && flags.contains(.isInitializedShallow) {
+                    // If the entry omitted its value, nothing was decoded into it and so the
+                    // shallow check above never saw it. If the value type has required fields,
+                    // the default value that gets inserted is not initialized, so force the
+                    // deep check at the end of decoding.
+                    let valueField = workingSpace.withSchema { KnownField.mapEntryValue(in: $0) }
+                    if !workingSpace.isPresent(valueField)
+                        && (valueField.rawFieldType == .message || valueField.rawFieldType == .group)
+                        && workingSpace.messageSchema(for: valueField).requiredCount > 0
+                    {
+                        flags.remove(.isInitializedShallow)
+                    }
+                }
+                insertMapEntry(in: field, from: workingSpace)
+                success = true
+            }
+        }
+        if !success && !options.discardUnknownFields {
+            // Re-parse the entire map entry as unknown fields.
+            let fieldTag = FieldTag(fieldNumber: tag.fieldNumber, wireFormat: .lengthDelimited)
+            let bodySize = UInt64(slice.count)
+            // A field tag (up to 5 bytes) and length varint (up to 10 bytes) always fit in 16 bytes.
+            let rare = uniqueRareStorage()
+            withUnsafeTemporaryAllocation(byteCount: 16, alignment: 1) { buffer in
+                let base = buffer.baseAddress!
+                var ptr = Varint.encode(fieldTag.rawValue, to: base)
+                ptr = Varint.encode(bodySize, to: ptr)
+                rare.unknownFields.append(
+                    protobufBytes: UnsafeRawBufferPointer(start: base, count: base.distance(to: ptr))
+                )
+            }
+            rare.unknownFields.append(protobufBytes: slice)
         }
         return true
     }
@@ -297,70 +326,14 @@ extension MessageStorage {
         let field = slot.field
         switch field.fieldMode.cardinality {
         case .array:
-            switch field.rawFieldType {
-            case .bytes:
-                guard tag.wireFormat == .lengthDelimited else { return false }
-                try reader.nextLengthDelimitedSlice().withMemoryRebound(to: UInt8.self) { buffer in
-                    appendValue(Data(buffer: buffer), to: slot)
-                }
-
-            case .enum:
-                switch tag.wireFormat {
-                case .varint:
-                    try updateEnumValue(
-                        of: slot,
-                        from: &reader,
-                        fieldNumber: tag.fieldNumber,
-                        isRepeated: true,
-                        discardUnknownFields: options.discardUnknownFields,
-                        flags: &flags
-                    )
-                case .lengthDelimited:
-                    try appendPackedEnumValues(
-                        from: &reader,
-                        to: slot,
-                        fieldNumber: tag.fieldNumber,
-                        discardUnknownFields: options.discardUnknownFields
-                    )
-                default:
-                    return false
-                }
-
-            case .group:
-                guard tag.wireFormat == .startGroup else { return false }
-                let submessageStorage = messageStorage(forNewlyAppendedElementOf: slot)
-                try reader.withReaderForNextGroup(withFieldNumber: UInt32(tag.fieldNumber)) { subReader in
-                    try submessageStorage.merge(
-                        byReadingFrom: &subReader,
-                        extensions: extensions,
-                        options: options,
-                        flags: &flags
-                    )
-                }
-
-            case .message:
-                guard tag.wireFormat == .lengthDelimited else { return false }
-                let submessageStorage = messageStorage(forNewlyAppendedElementOf: slot)
-                try reader.withReaderForNextLengthDelimitedSlice { subReader in
-                    try submessageStorage.merge(
-                        byReadingFrom: &subReader,
-                        extensions: extensions,
-                        options: options,
-                        flags: &flags
-                    )
-                }
-
-            case .string:
-                guard tag.wireFormat == .lengthDelimited else { return false }
-                let buffer = try reader.nextLengthDelimitedSlice()
-                guard let string = utf8ToString(bytes: buffer.baseAddress!, count: buffer.count) else {
-                    throw BinaryDecodingError.invalidUTF8
-                }
-                appendValue(string, to: slot)
-
-            default:
-                return try appendNumericValues(from: &reader, to: slot, tag: tag)
-            }
+            return try decodeRepeatedFieldValue(
+                into: slot,
+                from: &reader,
+                tag: tag,
+                extensions: extensions,
+                options: options,
+                flags: &flags
+            )
 
         case .scalar:
             switch field.rawFieldType {
@@ -423,6 +396,82 @@ extension MessageStorage {
         return true
     }
 
+    /// Decodes a repeated field value from the binary reader into the given slot.
+    private func decodeRepeatedFieldValue(
+        into slot: FieldSlot,
+        from reader: inout WireFormatReader,
+        tag: FieldTag,
+        extensions: (any ExtensionMap)?,
+        options: BinaryDecodingOptions,
+        flags: inout DecodingFlags
+    ) throws -> Bool {
+        switch slot.field.rawFieldType {
+        case .bytes:
+            guard tag.wireFormat == .lengthDelimited else { return false }
+            try reader.nextLengthDelimitedSlice().withMemoryRebound(to: UInt8.self) { buffer in
+                appendValue(Data(buffer: buffer), to: slot)
+            }
+
+        case .enum:
+            switch tag.wireFormat {
+            case .varint:
+                try updateEnumValue(
+                    of: slot,
+                    from: &reader,
+                    fieldNumber: tag.fieldNumber,
+                    isRepeated: true,
+                    discardUnknownFields: options.discardUnknownFields,
+                    flags: &flags
+                )
+            case .lengthDelimited:
+                try appendPackedEnumValues(
+                    from: &reader,
+                    to: slot,
+                    fieldNumber: tag.fieldNumber,
+                    discardUnknownFields: options.discardUnknownFields
+                )
+            default:
+                return false
+            }
+
+        case .group:
+            guard tag.wireFormat == .startGroup else { return false }
+            let submessageStorage = messageStorage(forNewlyAppendedElementOf: slot)
+            try reader.withReaderForNextGroup(withFieldNumber: UInt32(tag.fieldNumber)) { subReader in
+                try submessageStorage.merge(
+                    byReadingFrom: &subReader,
+                    extensions: extensions,
+                    options: options,
+                    flags: &flags
+                )
+            }
+
+        case .message:
+            guard tag.wireFormat == .lengthDelimited else { return false }
+            let submessageStorage = messageStorage(forNewlyAppendedElementOf: slot)
+            try reader.withReaderForNextLengthDelimitedSlice { subReader in
+                try submessageStorage.merge(
+                    byReadingFrom: &subReader,
+                    extensions: extensions,
+                    options: options,
+                    flags: &flags
+                )
+            }
+
+        case .string:
+            guard tag.wireFormat == .lengthDelimited else { return false }
+            let buffer = try reader.nextLengthDelimitedSlice()
+            guard let string = utf8ToString(bytes: buffer.baseAddress!, count: buffer.count) else {
+                throw BinaryDecodingError.invalidUTF8
+            }
+            appendValue(string, to: slot)
+
+        default:
+            return try appendNumericValues(from: &reader, to: slot, tag: tag)
+        }
+        return true
+    }
+
     /// Decodes a singular numeric (non-enum) field and stores its value.
     ///
     /// Types that are identical on the wire share a single read: `fixed32`, `sfixed32`, and `float` are read as 32 raw
@@ -478,18 +527,20 @@ extension MessageStorage {
     ) {
         switch slot {
         case .field(let field):
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                withRawPointer(at: offset) { pointer in
-                    pointer.storeBytes(of: bits, as: Bits.self)
+            withUnsafeMutablePointerToElements { elements in
+                withSchema { schema in
+                    let offset = schema.byteOffset(of: field)
+                    switch field.presence {
+                    case .hasBit(let hasByteOffset, let hasMask):
+                        (UnsafeMutableRawPointer(elements) + offset).storeBytes(of: bits, as: Bits.self)
+                        _ = updatePresence(
+                            hasBit: (hasByteOffset, hasMask),
+                            willBeSet: schema.fieldHasPresence(field) || bits != 0
+                        )
+                    case .oneOfMember(let oneofOffset):
+                        updateValue(at: offset, to: bits, oneofPresence: (oneofOffset, field.fieldNumber))
+                    }
                 }
-                _ = updatePresence(
-                    hasBit: (hasByteOffset, hasMask),
-                    willBeSet: schema.fieldHasPresence(field) || bits != 0
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: bits, oneofPresence: (oneofOffset, field.fieldNumber))
             }
 
         case .extensionField(let ext, let storage):
@@ -865,7 +916,9 @@ extension MessageStorage {
         as type: T.Type,
         _ body: (inout [T]) throws -> Void
     ) rethrows {
-        try withTypedPointer(for: field, as: [T].self) { pointer in
+        let offset = withSchema { $0.byteOffset(of: field) }
+        try withUnsafeMutablePointerToElements { elements in
+            let pointer = (UnsafeMutableRawPointer(elements) + offset).bindMemory(to: [T].self, capacity: 1)
             if !isPresent(field) {
                 pointer.initialize(to: [])
                 markArrayFieldPresent(field)
@@ -900,7 +953,7 @@ extension MessageStorage {
         // Read a single raw value from the wire.
         let rawValue = Int32(bitPattern: UInt32(truncatingIfNeeded: try reader.nextVarint()))
         guard enumSchema(for: slot).isValidValue(rawValue) else {
-            if self.schema.extensibilityMode == .mapEntry {
+            if withSchema({ $0.extensibilityMode == .mapEntry }) {
                 // Record the unknown value and keep reading the rest of the entry so trailing
                 // bytes are still validated. Leave the flag sticky so a later known value in the
                 // same entry does not clear it.
@@ -1059,7 +1112,9 @@ extension MessageStorage {
                         // Only keep the first type ID we see.
                         break
                     }
-                    extensionSchema = extensions?[fieldNumber: typeID, in: schema]
+                    extensionSchema = withSchema {
+                        extensions?[fieldNumber: typeID, in: $0]
+                    }
                     if extensionSchema == nil {
                         return false
                     }
@@ -1145,8 +1200,8 @@ extension MessageStorage {
     /// Returns a uniquely owned `RareStorage` for recording an unknown field encountered while decoding `slot`.
     ///
     /// For `.extensionField`, `decodeNextField` already obtained a uniquely referenced `RareStorage` and stored it
-    /// inside `slot`; calling `uniqueRareStorage()` again while `slot` holds that strong reference would see a
-    /// refcount of 2 and trigger an unnecessary deep copy on every unknown enum value.
+    /// inside `slot`; calling `uniqueRareStorage()` again while `slot` holds that strong reference would see a refcount
+    /// of 2 and trigger an unnecessary deep copy on every unknown enum value.
     private func rareStorageForUnknownField(in slot: FieldSlot) -> RareStorage {
         switch slot {
         case .field: return uniqueRareStorage()

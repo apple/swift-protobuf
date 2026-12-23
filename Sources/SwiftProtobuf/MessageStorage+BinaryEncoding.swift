@@ -193,8 +193,12 @@ extension MessageStorage {
 
     /// A recursion helper that serializes the message represented by this storage into the given binary encoder.
     func serializeBytes(into encoder: inout BinaryEncoder, options: BinaryEncodingOptions) throws {
+        defer { _fixLifetime(self) }
+        let (headerPtr, elementsPtr) = unsafePointers()
+        let unmanagedSchema = headerPtr.pointee.unmanagedSchema
+
         if !options.allowPartial {
-            let requiredCount = schema.requiredCount
+            let requiredCount = withSchema { $0.requiredCount }
             if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
                 throw BinaryEncodingError.missingRequiredFields
             }
@@ -202,23 +206,57 @@ extension MessageStorage {
 
         // Write sections in reverse wire order so the final bytes appear as:
         // [normal fields (ascending)] [unknown fields] [extensions (ascending)].
-        if let rare = header.rareStorage {
+        if let rare = headerPtr.pointee.rareStorage {
             try rare.serializeBytes(into: &encoder, options: options)
             try encoder.prependUnknown(data: rare.unknownFields.data)
         }
 
-        try schema.forEachFieldReversed { field in
-            guard isPresent(field) else { return }
+        let base = UnsafeRawPointer(elementsPtr)
+        let forward = withSchema { $0.makeFieldIterator() }
+        var fieldOffset = forward.end
+        while fieldOffset > forward.offset {
+            fieldOffset -= fieldSchemaSize
+            let field = MessageSchema.Field(start: forward.baseAddress + fieldOffset, count: fieldSchemaSize)
+            let isFieldPresent: Bool
+            switch field.presence {
+            case .oneOfMember(let oneofOffset):
+                isFieldPresent = base.load(fromByteOffset: oneofOffset, as: UInt32.self) == field.fieldNumber
+            case .hasBit(let hasByteOffset, let mask):
+                isFieldPresent = (base.load(fromByteOffset: hasByteOffset, as: UInt8.self) & mask) != 0
+            }
+            guard isFieldPresent else { continue }
             if field.fieldMode.cardinality == .map {
                 try serializeMapField(
                     field,
                     into: &encoder,
                     options: options
                 )
-            } else {
-                try withPresentValue(of: field) { value in
-                    try value.serializeBytes(into: &encoder, options: options)
+            } else if field.fieldMode.cardinality == .scalar
+                && (field.rawFieldType == .message || field.rawFieldType == .group)
+            {
+                let submessageStorage = messageStorage(forAssumedPresentSingularMessageField: field)
+                let fieldNumber = Int(field.fieldNumber)
+                if field.rawFieldType == .group {
+                    try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
+                    try submessageStorage.serializeBytes(into: &encoder, options: options)
+                    try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
+                } else {
+                    let mark = encoder.usedCount
+                    try submessageStorage.serializeBytes(into: &encoder, options: options)
+                    try encoder.prependFieldVarInt(
+                        fieldNumber: fieldNumber,
+                        wireFormat: .lengthDelimited,
+                        value: UInt64(encoder.usedCount - mark)
+                    )
                 }
+            } else {
+                let byteOffset = withSchema { $0.byteOffset(of: field) }
+                let value = PresentFieldValue(
+                    field: field,
+                    pointer: base + byteOffset,
+                    subschemaSource: .containingMessage(unmanagedSchema)
+                )
+                try value.serializeBytes(into: &encoder, options: options)
             }
         }
     }
@@ -229,7 +267,11 @@ extension MessageStorage {
         into encoder: inout BinaryEncoder,
         options: BinaryEncodingOptions
     ) throws {
-        guard let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: schema) else {
+        guard
+            let workingSpace = withSchema({
+                MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: $0)
+            })
+        else {
             return
         }
         let fieldNumber = Int(field.fieldNumber)

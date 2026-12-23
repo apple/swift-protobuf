@@ -75,74 +75,77 @@ public enum MapEntryWitnesses<K: ProtobufMapKey, V: ProtobufMapParticipant> {
             }
 
         case .mapNextElement(let iterator, let useDeterministicOrdering, let workingSpace, let success):
-            let schema = workingSpace.schema
-            let keyField = KnownField.mapEntryKey(in: schema)
-            let valueField = KnownField.mapEntryValue(in: schema)
-            guard
-                case .hasBit(let keyHasByteOffset, let keyHasBitMask) = keyField.presence,
-                case .hasBit(let valueHasByteOffset, let valueHasBitMask) = valueField.presence
-            else {
-                preconditionFailure("unreachable")
-            }
-            let keyHasBit = (keyHasByteOffset, keyHasBitMask)
-            let valueHasBit = (valueHasByteOffset, valueHasBitMask)
-            let keyOffset = schema.byteOffset(of: keyField)
-            let valueOffset = schema.byteOffset(of: valueField)
-            if useDeterministicOrdering {
-                if let (key, value) = iterator.bindMemory(to: DeterministicIteratorType.self, capacity: 1).pointee
-                    .next()
-                {
+            workingSpace.withSchema { schema in
+                let keyField = KnownField.mapEntryKey(in: schema)
+                let valueField = KnownField.mapEntryValue(in: schema)
+                guard
+                    case .hasBit(let keyHasByteOffset, let keyHasBitMask) = keyField.presence,
+                    case .hasBit(let valueHasByteOffset, let valueHasBitMask) = valueField.presence
+                else {
+                    preconditionFailure("unreachable")
+                }
+                let keyHasBit = (keyHasByteOffset, keyHasBitMask)
+                let valueHasBit = (valueHasByteOffset, valueHasBitMask)
+                let keyOffset = schema.byteOffset(of: keyField)
+                let valueOffset = schema.byteOffset(of: valueField)
+                if useDeterministicOrdering {
+                    if let (key, value) = iterator.bindMemory(to: DeterministicIteratorType.self, capacity: 1).pointee
+                        .next()
+                    {
+                        K.updateValue(at: keyOffset, in: workingSpace, to: key, hasBit: keyHasBit)
+                        V.updateValue(at: valueOffset, in: workingSpace, to: value, hasBit: valueHasBit)
+                        success.pointee = true
+                        return
+                    }
+                    success.pointee = false
+                    return
+                }
+
+                if let (key, value) = iterator.bindMemory(to: StandardIteratorType.self, capacity: 1).pointee.next() {
                     K.updateValue(at: keyOffset, in: workingSpace, to: key, hasBit: keyHasBit)
                     V.updateValue(at: valueOffset, in: workingSpace, to: value, hasBit: valueHasBit)
                     success.pointee = true
                     return
                 }
                 success.pointee = false
-                return
             }
-
-            if let (key, value) = iterator.bindMemory(to: StandardIteratorType.self, capacity: 1).pointee.next() {
-                K.updateValue(at: keyOffset, in: workingSpace, to: key, hasBit: keyHasBit)
-                V.updateValue(at: valueOffset, in: workingSpace, to: value, hasBit: valueHasBit)
-                success.pointee = true
-                return
-            }
-            success.pointee = false
 
         case .mapInsertElement(let pointer, let workingSpace, let wasDuplicate):
-            let schema = workingSpace.schema
-            let keyField = KnownField.mapEntryKey(in: schema)
-            let valueField = KnownField.mapEntryValue(in: schema)
-            guard
-                case .hasBit(let keyHasByteOffset, let keyHasBitMask) = keyField.presence,
-                case .hasBit(let valueHasByteOffset, let valueHasBitMask) = valueField.presence
-            else {
-                preconditionFailure("unreachable")
-            }
-            let keyHasBit = (keyHasByteOffset, keyHasBitMask)
-            let valueHasBit = (valueHasByteOffset, valueHasBitMask)
-            let keyOffset = schema.byteOffset(of: keyField)
-            let valueOffset = schema.byteOffset(of: valueField)
-            let dictionaryPointer = pointer.bindMemory(to: DictType.self, capacity: 1)
-            let key = K.value(at: keyOffset, in: workingSpace, hasBit: keyHasBit)
-            let value = V.value(at: valueOffset, in: workingSpace, hasBit: valueHasBit)
-            if let wasDuplicate {
-                wasDuplicate.pointee = dictionaryPointer.pointee.updateValue(value, forKey: key) != nil
-            } else {
-                dictionaryPointer.pointee[key] = value
+            workingSpace.withSchema { schema in
+                let keyField = KnownField.mapEntryKey(in: schema)
+                let valueField = KnownField.mapEntryValue(in: schema)
+                guard
+                    case .hasBit(let keyHasByteOffset, let keyHasBitMask) = keyField.presence,
+                    case .hasBit(let valueHasByteOffset, let valueHasBitMask) = valueField.presence
+                else {
+                    preconditionFailure("unreachable")
+                }
+                let keyHasBit = (keyHasByteOffset, keyHasBitMask)
+                let valueHasBit = (valueHasByteOffset, valueHasBitMask)
+                let keyOffset = schema.byteOffset(of: keyField)
+                let valueOffset = schema.byteOffset(of: valueField)
+                let dictionaryPointer = pointer.bindMemory(to: DictType.self, capacity: 1)
+                let key = K.value(at: keyOffset, in: workingSpace, hasBit: keyHasBit)
+                let value = V.value(at: valueOffset, in: workingSpace, hasBit: valueHasBit)
+                if let wasDuplicate {
+                    wasDuplicate.pointee = dictionaryPointer.pointee.updateValue(value, forKey: key) != nil
+                } else {
+                    dictionaryPointer.pointee[key] = value
+                }
             }
 
         case .mapContainsKey(let pointer, let workingSpace, let result):
-            let schema = workingSpace.schema
-            let keyField = KnownField.mapEntryKey(in: schema)
-            guard case .hasBit(let keyHasByteOffset, let keyHasBitMask) = keyField.presence else {
-                preconditionFailure("unreachable")
+            workingSpace.withSchema { schema in
+                let keyField = KnownField.mapEntryKey(in: schema)
+                guard case .hasBit(let keyHasByteOffset, let keyHasBitMask) = keyField.presence else {
+                    preconditionFailure("unreachable")
+                }
+                let keyHasBit = (keyHasByteOffset, keyHasBitMask)
+                let keyOffset = schema.byteOffset(of: keyField)
+                let dictionaryPointer = pointer.bindMemory(to: DictType.self, capacity: 1)
+                let key = K.value(at: keyOffset, in: workingSpace, hasBit: keyHasBit)
+                result.pointee = dictionaryPointer.pointee[key] != nil
             }
-            let keyHasBit = (keyHasByteOffset, keyHasBitMask)
-            let keyOffset = schema.byteOffset(of: keyField)
-            let dictionaryPointer = pointer.bindMemory(to: DictType.self, capacity: 1)
-            let key = K.value(at: keyOffset, in: workingSpace, hasBit: keyHasBit)
-            result.pointee = dictionaryPointer.pointee[key] != nil
 
         case .mapCheckEquality(let lhs, let rhs, let result):
             result.pointee =
