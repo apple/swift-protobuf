@@ -44,11 +44,13 @@ extension ExtensionMap {
         messageType: any Message.Type,
         fieldNumber: Int
     ) -> ExtensionSchema? {
-        guard let generatedType = messageType as? any GeneratedMessage.Type else {
+        guard let generatedType = messageType as? any GeneratedMessage.Type,
+            let uint32FieldNumber = UInt32(exactly: fieldNumber)
+        else {
             return nil
         }
         return self[
-            fieldNumber: UInt32(fieldNumber),
+            fieldNumber: uint32FieldNumber,
             in: generatedType.messageSchema
         ]
     }

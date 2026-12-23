@@ -180,6 +180,18 @@ final class Test_SimpleExtensionMap: XCTestCase {
         XCTAssertTrue(!lookup2b!.isEqual(ext2))
     }
 
+    func testSubscript_outOfRangeFieldNumber() {
+        let map: SimpleExtensionMap = [ext1, ext2]
+
+        XCTAssertNil(map[ext1.messageType, -1])
+        XCTAssertNil(map[ext1.messageType, Int.min])
+
+        if let aboveUInt32Max = Int(exactly: UInt64(UInt32.max) + 1) {
+            XCTAssertNil(map[ext1.messageType, aboveUInt32Max])
+            XCTAssertNil(map[ext1.messageType, Int.max])
+        }
+    }
+
     func testFieldNumberForProto() {
         let map1: SimpleExtensionMap = [ext1, ext2]
 
