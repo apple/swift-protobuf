@@ -12,12 +12,6 @@
 ///
 // -----------------------------------------------------------------------------
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
-
 /// JSON encoding and decoding methods for arrays of messages.
 extension Message {
     /// Returns a string containing the JSON serialization of the messages.
@@ -86,21 +80,10 @@ extension Message {
                 inputColumn: 0
             )
         }
-        #if canImport(FoundationEssentials) || canImport(Foundation)
-        if let data = jsonString.data(using: String.Encoding.utf8) {
-            return try array(fromJSONUTF8Bytes: data, extensions: extensions, options: options)
-        } else {
-            throw SwiftProtobufError.parsingError(
-                code: .jsonDecodingError,
-                message: "JSON string must be valid UTF-8",
-                inputLine: 0,
-                inputColumn: 0
-            )
+        var jsonString = jsonString
+        return try jsonString.withUTF8 { buffer in
+            try _array(fromJSONUTF8Buffer: buffer, extensions: extensions, options: options)
         }
-        #else
-        let data = Array(jsonString.utf8)
-        return try array(fromJSONUTF8Bytes: data, extensions: extensions, options: options)
-        #endif
     }
 
     /// Creates a new array of messages by decoding the given ``SwiftProtobufContiguousBytes``
@@ -118,42 +101,50 @@ extension Message {
         options: JSONDecodingOptions = JSONDecodingOptions()
     ) throws -> [Self] {
         try jsonUTF8Bytes.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
-            var array = [Self]()
-            if body.count > 0 {
-                // TODO: It's a little awkward that we need to create a dummy instance to get the
-                // schema to pass into the reader. Revisit this if we look at a bigger refactor of
-                // the readers/writers or when we look at reflection.
-                let messageSchema = Self().messageSchema
-                // `null` is only a valid element for types whose JSON form can itself be `null` (like
-                // `google.protobuf.Value`).
-                let allowsNullElements = CustomJSONWKTClassification(messageSchema: messageSchema)
-                    .hasNonEmptyNullRepresentation
-                try body.withMemoryRebound(to: UInt8.self) { buffer in
-                    var reader = try JSONReader(
-                        buffer: buffer,
-                        messageSchema: messageSchema,
-                        options: options,
-                        extensions: extensions
-                    )
-
-                    try reader.consumeArray { reader in
-                        if !allowsNullElements, try reader.consumeNullIfPresent() {
-                            throw reader.parsingError(reason: "null is not allowed here")
-                        }
-                        var message = Self()
-                        message._protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
-                        try reader.withReaderForNextObject(expectedSchema: message.messageSchema) { subReader in
-                            try message.storageForRuntime.merge(byParsingJSONFrom: &subReader)
-                        }
-                        array.append(message)
-                    }
-
-                    guard reader.complete else {
-                        throw reader.parsingError(reason: "Unexpected trailing garbage")
-                    }
-                }
+            try body.withMemoryRebound(to: UInt8.self) { buffer in
+                try _array(fromJSONUTF8Buffer: buffer, extensions: extensions, options: options)
             }
-            return array
         }
+    }
+
+    private static func _array(
+        fromJSONUTF8Buffer buffer: UnsafeBufferPointer<UInt8>,
+        extensions: (any ExtensionMap)?,
+        options: JSONDecodingOptions
+    ) throws -> [Self] {
+        var array = [Self]()
+        if buffer.count > 0 {
+            // TODO: It's a little awkward that we need to create a dummy instance to get the
+            // schema to pass into the reader. Revisit this if we look at a bigger refactor of
+            // the readers/writers or when we look at reflection.
+            let messageSchema = Self().messageSchema
+            // `null` is only a valid element for types whose JSON form can itself be `null` (like
+            // `google.protobuf.Value`).
+            let allowsNullElements = CustomJSONWKTClassification(messageSchema: messageSchema)
+                .hasNonEmptyNullRepresentation
+            var reader = try JSONReader(
+                buffer: buffer,
+                messageSchema: messageSchema,
+                options: options,
+                extensions: extensions
+            )
+
+            try reader.consumeArray { reader in
+                if !allowsNullElements, try reader.consumeNullIfPresent() {
+                    throw reader.parsingError(reason: "null is not allowed here")
+                }
+                var message = Self()
+                message._protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
+                try reader.withReaderForNextObject(expectedSchema: message.messageSchema) { subReader in
+                    try message.storageForRuntime.merge(byParsingJSONFrom: &subReader)
+                }
+                array.append(message)
+            }
+
+            guard reader.complete else {
+                throw reader.parsingError(reason: "Unexpected trailing garbage")
+            }
+        }
+        return array
     }
 }

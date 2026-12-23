@@ -1206,6 +1206,27 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         options.ignoreUnknownFields = true
         assertJSONDecodeSucceeds("{\"unknownField\":[-1,-1.5,{\"a\":-2e3}]}", options: options) { _ in true }
     }
+
+    func testJSONString_emptyAndUTF8() throws {
+        XCTAssertThrowsError(try MessageTestType(jsonString: "")) { error in
+            let pbError = error as? SwiftProtobufError
+            XCTAssertEqual(pbError?.code, .jsonDecodingError)
+            XCTAssertEqual(pbError?.message, "1:1: JSON string must be nonempty")
+        }
+
+        let utf8Value = "hello 世界 🌍 café 𝄞"
+        let json = "{\"optionalString\":\"\(utf8Value)\"}"
+        let decoded = try MessageTestType(jsonString: json)
+        XCTAssertEqual(decoded.optionalString, utf8Value)
+
+        #if canImport(ObjectiveC)
+        let utf16 = Array(json.utf16)
+        let bridged = NSString(characters: utf16, length: utf16.count) as String
+        XCTAssertNil(bridged.utf8.withContiguousStorageIfAvailable { _ in true })
+        let decodedBridged = try MessageTestType(jsonString: bridged)
+        XCTAssertEqual(decodedBridged, decoded)
+        #endif
+    }
 }
 
 final class Test_JSONPacked: XCTestCase, PBTestHelpers {
