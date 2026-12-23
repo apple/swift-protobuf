@@ -104,7 +104,6 @@ add_library(SwiftProtobuf
   Tokenizer.swift
   type.pb.swift
   UnknownStorage.swift
-  UnsafeRawPointer+Shims.swift
   UTF8Name.swift
   Varint.swift
   Version.swift

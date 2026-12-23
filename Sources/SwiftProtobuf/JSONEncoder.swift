@@ -384,42 +384,40 @@ internal struct JSONEncoder {
         data.append(asciiDoubleQuote)
         if value.count > 0 {
             value.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
-                if let p = body.baseAddress, body.count > 0 {
-                    var t: Int = 0
-                    var bytesInGroup: Int = 0
-                    for i in 0..<body.count {
-                        if bytesInGroup == 3 {
-                            data.append(base64Digits[(t >> 18) & 63])
-                            data.append(base64Digits[(t >> 12) & 63])
-                            data.append(base64Digits[(t >> 6) & 63])
-                            data.append(base64Digits[t & 63])
-                            t = 0
-                            bytesInGroup = 0
-                        }
-                        t = (t << 8) + Int(p[i])
-                        bytesInGroup += 1
-                    }
-                    switch bytesInGroup {
-                    case 3:
+                var t: Int = 0
+                var bytesInGroup: Int = 0
+                for byte in body {
+                    if bytesInGroup == 3 {
                         data.append(base64Digits[(t >> 18) & 63])
                         data.append(base64Digits[(t >> 12) & 63])
                         data.append(base64Digits[(t >> 6) & 63])
                         data.append(base64Digits[t & 63])
-                    case 2:
-                        t <<= 8
-                        data.append(base64Digits[(t >> 18) & 63])
-                        data.append(base64Digits[(t >> 12) & 63])
-                        data.append(base64Digits[(t >> 6) & 63])
-                        data.append(asciiEquals)
-                    case 1:
-                        t <<= 16
-                        data.append(base64Digits[(t >> 18) & 63])
-                        data.append(base64Digits[(t >> 12) & 63])
-                        data.append(asciiEquals)
-                        data.append(asciiEquals)
-                    default:
-                        break
+                        t = 0
+                        bytesInGroup = 0
                     }
+                    t = (t << 8) + Int(byte)
+                    bytesInGroup += 1
+                }
+                switch bytesInGroup {
+                case 3:
+                    data.append(base64Digits[(t >> 18) & 63])
+                    data.append(base64Digits[(t >> 12) & 63])
+                    data.append(base64Digits[(t >> 6) & 63])
+                    data.append(base64Digits[t & 63])
+                case 2:
+                    t <<= 8
+                    data.append(base64Digits[(t >> 18) & 63])
+                    data.append(base64Digits[(t >> 12) & 63])
+                    data.append(base64Digits[(t >> 6) & 63])
+                    data.append(asciiEquals)
+                case 1:
+                    t <<= 16
+                    data.append(base64Digits[(t >> 18) & 63])
+                    data.append(base64Digits[(t >> 12) & 63])
+                    data.append(asciiEquals)
+                    data.append(asciiEquals)
+                default:
+                    break
                 }
             }
         }
