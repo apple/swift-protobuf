@@ -104,10 +104,9 @@ extension Message {
         partial: Bool,
         options: BinaryDecodingOptions = BinaryDecodingOptions()
     ) throws {
-        self.init()
         var options = options
         options.allowPartial = partial
-        try merge(serializedBytes: bytes, extensions: extensions, options: options)
+        try self.init(serializedBytes: bytes, extensions: extensions, options: options)
     }
 
     /// Creates a new message by decoding the bytes provided by a `RawSpan`
@@ -162,7 +161,9 @@ extension Message {
         self.init()
         var options = options
         options.allowPartial = partial
-        try merge(serializedBytes: bytes, extensions: extensions, options: options)
+        try bytes.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
+            try _decode(rawBuffer: body, extensions: extensions, options: options, isNewInstance: true)
+        }
     }
 
     /// Updates the message by decoding the given ``SwiftProtobufContiguousBytes`` value
