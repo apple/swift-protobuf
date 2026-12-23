@@ -30,7 +30,9 @@ extension MessageStorage {
         // slice of bytes up front.
         let firstNontrivialStorageOffset = schema.firstNontrivialOffset
         if firstNontrivialStorageOffset != 0 {
-            hasher.combine(bytes: .init(rebasing: buffer[..<firstNontrivialStorageOffset]))
+            withUnsafeMutablePointerToElements { elements in
+                hasher.combine(bytes: UnsafeRawBufferPointer(start: elements, count: firstNontrivialStorageOffset))
+            }
         }
         if !unknownFields.data.isEmpty {
             hasher.combine(unknownFields.data)
@@ -112,6 +114,8 @@ extension MessageStorage {
 
     /// Hashes the value of the field, given the expected type of that field.
     private func hashField<T: Hashable>(_ field: MessageSchema.Field, into hasher: inout Hasher, type: T.Type) {
-        hasher.combine(typedPointer(for: field, as: T.self).pointee)
+        withTypedPointer(for: field, as: T.self) { pointer in
+            hasher.combine(pointer.pointee)
+        }
     }
 }

@@ -457,7 +457,7 @@ extension MessageStorage {
                 throw JSONEncodingError.anyTranscodeFailure
             }
             encoder.startField(name: "value")
-            try MessageStorage(schema: messageSchema).serializeJSON(
+            try messageSchema.defaultStorage.serializeJSON(
                 into: &encoder,
                 options: options,
                 shouldInlineFields: false
@@ -474,7 +474,7 @@ extension MessageStorage {
         }
         let bytes = assumedPresentValue(at: schema.byteOffset(of: valueField)) as Data
         try bytes.withUnsafeBytes { buffer in
-            let messageStorage = MessageStorage(schema: messageSchema)
+            let messageStorage = MessageStorage.create(schema: messageSchema)
             var decodingOptions = BinaryDecodingOptions()
             decodingOptions.allowPartial = true
             decodingOptions.messageDepthLimit = encoder.recursionBudget

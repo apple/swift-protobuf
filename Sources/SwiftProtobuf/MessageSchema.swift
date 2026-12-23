@@ -252,7 +252,7 @@ public final class MessageSchema: @unchecked Sendable {
         if let storage = _defaultStorage {
             return storage
         }
-        let storage = MessageStorage(defaultForSchema: self)
+        let storage = MessageStorage.create(schema: self)
         _defaultStorage = storage
         return storage
         #elseif canImport(Darwin)
@@ -276,7 +276,7 @@ public final class MessageSchema: @unchecked Sendable {
             if let storage = _defaultStorage {
                 return storage
             }
-            let storage = MessageStorage(defaultForSchema: self)
+            let storage = MessageStorage.create(schema: self)
             _defaultStorage = storage
             #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
             // Single-threaded WebAssembly: no atomic slot.
@@ -294,8 +294,37 @@ public final class MessageSchema: @unchecked Sendable {
         }
     }
 
-    /// Optional per-schema lock-free cache of resolved submessage/enum schemas, enabled for
-    /// weak-import schemas so repeated field lookups avoid `DynamicSymbolCache.shared.lock`.
+    /// Returns `true` if `storage` is this schema's shared immutable default storage.
+    ///
+    /// This never allocates the default storage if it has not yet been created.
+    func isDefaultStorage(_ storage: MessageStorage) -> Bool {
+        defer { withExtendedLifetime(self) {} }
+        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+        return storage === _defaultStorage
+        #elseif canImport(Darwin)
+        if let slot = _defaultStorageSlot {
+            guard let ptr = _pb_atomic_load_acquire(UnsafePointer(slot)) else {
+                return false
+            }
+            return ptr == UnsafeRawPointer(Unmanaged.passUnretained(storage).toOpaque())
+        }
+        return Self.defaultStorageLock.withLock {
+            storage === _defaultStorage
+        }
+        #elseif canImport(Synchronization)
+        guard let ptr = _defaultStorageSlot.load(ordering: .acquiring) else {
+            return false
+        }
+        return ptr == UnsafeRawPointer(Unmanaged.passUnretained(storage).toOpaque())
+        #else
+        return Self.defaultStorageLock.withLock {
+            storage === _defaultStorage
+        }
+        #endif
+    }
+
+    /// Optional per-schema lock-free cache of resolved submessage/enum schemas, enabled for weak-import schemas so
+    /// repeated field lookups avoid `DynamicSymbolCache.shared.lock`.
     private let subschemaCache: ResolvedSubschemaCache?
 
     /// A key that can be used to uniquely identify a message schema in a hashed collection.

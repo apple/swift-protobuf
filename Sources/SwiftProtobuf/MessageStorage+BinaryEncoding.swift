@@ -214,7 +214,9 @@ extension MessageStorage {
                     options: options
                 )
             } else {
-                try presentValue(of: field).serializeBytes(into: &encoder, options: options)
+                try withPresentValue(of: field) { value in
+                    try value.serializeBytes(into: &encoder, options: options)
+                }
             }
         }
     }

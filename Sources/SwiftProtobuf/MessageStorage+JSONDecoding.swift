@@ -698,7 +698,7 @@ extension MessageStorage {
             throw SwiftProtobufError.JSONDecoding.unknownAnyTypeURL(type_url: typeURL)
         }
 
-        let messageStorage = MessageStorage(schema: messageSchema)
+        let messageStorage = MessageStorage.create(schema: messageSchema)
         try reader.withReaderForNextObject(expectedSchema: messageSchema) { subReader in
             switch CustomJSONWKTClassification(messageSchema: messageSchema) {
             case .notWellKnown:

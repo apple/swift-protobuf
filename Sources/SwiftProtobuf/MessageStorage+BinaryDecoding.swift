@@ -480,7 +480,9 @@ extension MessageStorage {
             let offset = schema.byteOffset(of: field)
             switch field.presence {
             case .hasBit(let hasByteOffset, let hasMask):
-                rawPointer(at: offset).storeBytes(of: bits, as: Bits.self)
+                withRawPointer(at: offset) { pointer in
+                    pointer.storeBytes(of: bits, as: Bits.self)
+                }
                 _ = updatePresence(
                     hasBit: (hasByteOffset, hasMask),
                     willBeSet: schema.fieldHasPresence(field) || bits != 0
@@ -590,8 +592,9 @@ extension MessageStorage {
 
         switch slot {
         case .field(let field):
-            let pointer = arrayPointerMarkingPresent(for: field, as: T.self)
-            Self.appendLittleEndianValues(from: elements, count: count, to: &pointer.pointee)
+            withArrayMarkingPresent(for: field, as: T.self) { array in
+                Self.appendLittleEndianValues(from: elements, count: count, to: &array)
+            }
         case .extensionField(let ext, let storage):
             Self.withExtensionArray(for: ext, in: storage, as: T.self) { array in
                 Self.appendLittleEndianValues(from: elements, count: count, to: &array)
@@ -732,15 +735,16 @@ extension MessageStorage {
         let firstRaw = try reader.nextVarint()
         switch slot {
         case .field(let field):
-            let pointer = arrayPointerMarkingPresent(for: field, as: T.self)
-            try Self.appendIntegerValues(
-                from: &reader,
-                firstRaw: firstRaw,
-                isPacked: isPacked,
-                count: count,
-                zigZag: zigZag,
-                to: &pointer.pointee
-            )
+            try withArrayMarkingPresent(for: field, as: T.self) { array in
+                try Self.appendIntegerValues(
+                    from: &reader,
+                    firstRaw: firstRaw,
+                    isPacked: isPacked,
+                    count: count,
+                    zigZag: zigZag,
+                    to: &array
+                )
+            }
         case .extensionField(let ext, let storage):
             try Self.withExtensionArray(for: ext, in: storage, as: T.self) { array in
                 try Self.appendIntegerValues(
@@ -792,14 +796,15 @@ extension MessageStorage {
         let first = try reader.nextVarint() != 0
         switch slot {
         case .field(let field):
-            let pointer = arrayPointerMarkingPresent(for: field, as: Bool.self)
-            try Self.appendBoolValues(
-                from: &reader,
-                first: first,
-                isPacked: isPacked,
-                count: count,
-                to: &pointer.pointee
-            )
+            try withArrayMarkingPresent(for: field, as: Bool.self) { array in
+                try Self.appendBoolValues(
+                    from: &reader,
+                    first: first,
+                    isPacked: isPacked,
+                    count: count,
+                    to: &array
+                )
+            }
         case .extensionField(let ext, let storage):
             try Self.withExtensionArray(for: ext, in: storage, as: Bool.self) { array in
                 try Self.appendBoolValues(
@@ -850,20 +855,22 @@ extension MessageStorage {
         )
     }
 
-    /// Returns a mutable pointer to the array value of the given regular repeated field, initializing it to an empty
-    /// array and marking the field present if it was not already present.
+    /// Calls `body` with a mutable reference to the array value of the given regular repeated field, initializing it to
+    /// an empty array and marking the field present if it was not already present.
     ///
     /// The caller must append at least one element to the array.
-    private func arrayPointerMarkingPresent<T>(
+    private func withArrayMarkingPresent<T>(
         for field: MessageSchema.Field,
-        as type: T.Type
-    ) -> UnsafeMutablePointer<[T]> {
-        let pointer = typedPointer(for: field, as: [T].self)
-        if !isPresent(field) {
-            pointer.initialize(to: [])
-            markArrayFieldPresent(field)
+        as type: T.Type,
+        _ body: (inout [T]) throws -> Void
+    ) rethrows {
+        try withTypedPointer(for: field, as: [T].self) { pointer in
+            if !isPresent(field) {
+                pointer.initialize(to: [])
+                markArrayFieldPresent(field)
+            }
+            try body(&pointer.pointee)
         }
-        return pointer
     }
 
     /// Marks the given repeated field as present after its array has been initialized.

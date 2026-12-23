@@ -152,16 +152,24 @@ struct PresentFieldValue {
 }
 
 extension MessageStorage {
-    /// Returns a reference to the value of the given regular field.
+    /// Calls the given closure with a reference to the value of the given regular field and returns its result.
     ///
     /// - Precondition: The field must be present and must not be a map field.
     @inline(__always)
-    func presentValue(of field: MessageSchema.Field) -> PresentFieldValue {
-        PresentFieldValue(
-            field: field,
-            pointer: UnsafeRawPointer(rawPointer(at: schema.byteOffset(of: field))),
-            subschemaSource: .containingMessage(schema)
-        )
+    func withPresentValue<Result>(
+        of field: MessageSchema.Field,
+        _ body: (PresentFieldValue) throws -> Result
+    ) rethrows -> Result {
+        try withUnsafeMutablePointers { headerPtr, elements in
+            let offset = headerPtr.pointee.schema.byteOffset(of: field)
+            return try body(
+                PresentFieldValue(
+                    field: field,
+                    pointer: UnsafeRawPointer(UnsafeMutableRawPointer(elements) + offset),
+                    subschemaSource: .containingMessage(headerPtr.pointee.schema)
+                )
+            )
+        }
     }
 }
 

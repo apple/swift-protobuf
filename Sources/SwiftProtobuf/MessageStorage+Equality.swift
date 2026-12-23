@@ -52,10 +52,15 @@ extension MessageStorage {
         // Compare all of the trivial values (including has-bits and oneof discriminators) in bitwise
         // fashion up front.
         let firstNontrivialStorageOffset = schema.firstNontrivialOffset
-        if firstNontrivialStorageOffset != 0
-            && memcmp(buffer.baseAddress!, other.buffer.baseAddress!, firstNontrivialStorageOffset) != 0
-        {
-            return false
+        if firstNontrivialStorageOffset != 0 {
+            let trivialEqual = withUnsafeMutablePointerToElements { lhsElements in
+                other.withUnsafeMutablePointerToElements { rhsElements in
+                    memcmp(lhsElements, rhsElements, firstNontrivialStorageOffset) == 0
+                }
+            }
+            if !trivialEqual {
+                return false
+            }
         }
         if (!unknownFields.data.isEmpty || !other.unknownFields.data.isEmpty)
             && unknownFields.data != other.unknownFields.data
@@ -100,65 +105,75 @@ extension MessageStorage {
                     }
                 case .enum:
                     let offset = schema.byteOffset(of: field)
-                    let lhsPointer = rawPointer(at: offset)
-                    let rhsPointer = other.rawPointer(at: offset)
                     let resolvedEnumSchema = enumSchema(for: field)
-                    var lhsCount = 0
-                    var rhsCount = 0
-                    withUnsafeMutablePointer(to: &lhsCount) {
-                        resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: lhsPointer, result: $0))
-                    }
-                    withUnsafeMutablePointer(to: &rhsCount) {
-                        resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: rhsPointer, result: $0))
-                    }
-                    guard lhsCount == rhsCount else { return false }
-                    for i in 0..<lhsCount {
-                        var lhsValue: Int32 = 0
-                        var rhsValue: Int32 = 0
-                        withUnsafeMutablePointer(to: &lhsValue) {
-                            resolvedEnumSchema.invokeWitness(
-                                .arrayGetElementRawValue(pointer: lhsPointer, index: i, result: $0)
-                            )
+                    let isEqual = withRawPointer(at: offset) { lhsPointer in
+                        other.withRawPointer(at: offset) { rhsPointer in
+                            var lhsCount = 0
+                            var rhsCount = 0
+                            withUnsafeMutablePointer(to: &lhsCount) {
+                                resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: lhsPointer, result: $0))
+                            }
+                            withUnsafeMutablePointer(to: &rhsCount) {
+                                resolvedEnumSchema.invokeWitness(.arrayGetCount(pointer: rhsPointer, result: $0))
+                            }
+                            guard lhsCount == rhsCount else { return false }
+                            for i in 0..<lhsCount {
+                                var lhsValue: Int32 = 0
+                                var rhsValue: Int32 = 0
+                                withUnsafeMutablePointer(to: &lhsValue) {
+                                    resolvedEnumSchema.invokeWitness(
+                                        .arrayGetElementRawValue(pointer: lhsPointer, index: i, result: $0)
+                                    )
+                                }
+                                withUnsafeMutablePointer(to: &rhsValue) {
+                                    resolvedEnumSchema.invokeWitness(
+                                        .arrayGetElementRawValue(pointer: rhsPointer, index: i, result: $0)
+                                    )
+                                }
+                                guard lhsValue == rhsValue else { return false }
+                            }
+                            return true
                         }
-                        withUnsafeMutablePointer(to: &rhsValue) {
-                            resolvedEnumSchema.invokeWitness(
-                                .arrayGetElementRawValue(pointer: rhsPointer, index: i, result: $0)
-                            )
-                        }
-                        guard lhsValue == rhsValue else { return false }
                     }
+                    guard isEqual else { return false }
 
                 case .group, .message:
                     let offset = schema.byteOffset(of: field)
-                    let lhsPointer = rawPointer(at: offset)
-                    let rhsPointer = other.rawPointer(at: offset)
                     let submessageSchema = messageSchema(for: field)
-                    var lhsCount = 0
-                    var rhsCount = 0
-                    withUnsafeMutablePointer(to: &lhsCount) {
-                        submessageSchema.invokeWitness(.arrayGetCount(pointer: lhsPointer, result: $0))
-                    }
-                    withUnsafeMutablePointer(to: &rhsCount) {
-                        submessageSchema.invokeWitness(.arrayGetCount(pointer: rhsPointer, result: $0))
-                    }
-                    guard lhsCount == rhsCount else { return false }
-                    for i in 0..<lhsCount {
-                        var lhsStorage: Unmanaged<MessageStorage>? = nil
-                        var rhsStorage: Unmanaged<MessageStorage>? = nil
-                        withUnsafeMutablePointer(to: &lhsStorage) {
-                            submessageSchema.invokeWitness(
-                                .arrayGetElementStorage(pointer: lhsPointer, index: i, result: $0)
-                            )
+                    let isEqual = withRawPointer(at: offset) { lhsPointer in
+                        other.withRawPointer(at: offset) { rhsPointer in
+                            var lhsCount = 0
+                            var rhsCount = 0
+                            withUnsafeMutablePointer(to: &lhsCount) {
+                                submessageSchema.invokeWitness(.arrayGetCount(pointer: lhsPointer, result: $0))
+                            }
+                            withUnsafeMutablePointer(to: &rhsCount) {
+                                submessageSchema.invokeWitness(.arrayGetCount(pointer: rhsPointer, result: $0))
+                            }
+                            guard lhsCount == rhsCount else { return false }
+                            for i in 0..<lhsCount {
+                                var lhsStorage: Unmanaged<MessageStorage>? = nil
+                                var rhsStorage: Unmanaged<MessageStorage>? = nil
+                                withUnsafeMutablePointer(to: &lhsStorage) {
+                                    submessageSchema.invokeWitness(
+                                        .arrayGetElementStorage(pointer: lhsPointer, index: i, result: $0)
+                                    )
+                                }
+                                withUnsafeMutablePointer(to: &rhsStorage) {
+                                    submessageSchema.invokeWitness(
+                                        .arrayGetElementStorage(pointer: rhsPointer, index: i, result: $0)
+                                    )
+                                }
+                                guard
+                                    lhsStorage!.takeUnretainedValue().isEqual(to: rhsStorage!.takeUnretainedValue())
+                                else {
+                                    return false
+                                }
+                            }
+                            return true
                         }
-                        withUnsafeMutablePointer(to: &rhsStorage) {
-                            submessageSchema.invokeWitness(
-                                .arrayGetElementStorage(pointer: rhsPointer, index: i, result: $0)
-                            )
-                        }
-                        guard lhsStorage!.takeUnretainedValue().isEqual(to: rhsStorage!.takeUnretainedValue()) else {
-                            return false
-                        }
                     }
+                    guard isEqual else { return false }
 
                 case .fixed32, .uint32:
                     guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [UInt32].self) else {
@@ -200,19 +215,21 @@ extension MessageStorage {
                     guard isPresent(field) else { continue }
                     let offset = schema.byteOffset(of: field)
                     let submessageSchema = messageSchema(for: field)
-                    var lhsStorage: Unmanaged<MessageStorage>? = nil
-                    var rhsStorage: Unmanaged<MessageStorage>? = nil
-                    withUnsafeMutablePointer(to: &lhsStorage) {
-                        submessageSchema.invokeWitness(
-                            .messageGetStorage(pointer: rawPointer(at: offset), result: $0)
-                        )
+                    let lhsSubmessage = withRawPointer(at: offset) { lhsPointer -> MessageStorage in
+                        var lhsStorage: Unmanaged<MessageStorage>? = nil
+                        withUnsafeMutablePointer(to: &lhsStorage) {
+                            submessageSchema.invokeWitness(.messageGetStorage(pointer: lhsPointer, result: $0))
+                        }
+                        return lhsStorage!.takeUnretainedValue()
                     }
-                    withUnsafeMutablePointer(to: &rhsStorage) {
-                        submessageSchema.invokeWitness(
-                            .messageGetStorage(pointer: other.rawPointer(at: offset), result: $0)
-                        )
+                    let rhsSubmessage = other.withRawPointer(at: offset) { rhsPointer -> MessageStorage in
+                        var rhsStorage: Unmanaged<MessageStorage>? = nil
+                        withUnsafeMutablePointer(to: &rhsStorage) {
+                            submessageSchema.invokeWitness(.messageGetStorage(pointer: rhsPointer, result: $0))
+                        }
+                        return rhsStorage!.takeUnretainedValue()
                     }
-                    guard lhsStorage!.takeUnretainedValue().isEqual(to: rhsStorage!.takeUnretainedValue()) else {
+                    guard lhsSubmessage.isEqual(to: rhsSubmessage) else {
                         return false
                     }
 
@@ -242,8 +259,10 @@ extension MessageStorage {
         type: T.Type
     ) -> Bool {
         let offset = schema.byteOffset(of: field)
-        let selfPointer = typedPointer(at: offset, as: T.self)
-        let otherPointer = other.typedPointer(at: offset, as: T.self)
-        return selfPointer.pointee == otherPointer.pointee
+        return withTypedPointer(at: offset, as: T.self) { selfPointer in
+            other.withTypedPointer(at: offset, as: T.self) { otherPointer in
+                selfPointer.pointee == otherPointer.pointee
+            }
+        }
     }
 }

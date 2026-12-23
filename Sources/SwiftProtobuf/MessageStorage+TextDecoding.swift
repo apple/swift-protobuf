@@ -216,7 +216,7 @@ extension MessageStorage {
         // A colon after the type URL is optional, just like for message fields.
         try reader.consumeIfPresent(.colon)
 
-        let messageStorage = MessageStorage(schema: messageSchema)
+        let messageStorage = MessageStorage.create(schema: messageSchema)
 
         try reader.withReaderForNextObject(expectedSchema: messageSchema) { subReader in
             try messageStorage.merge(byParsingTextFormatFrom: &subReader)

@@ -36,7 +36,7 @@ private let tenRequiredFieldsSchemaString: StaticString =
         #expect(fastSchema.hasNoTransitiveRequiredFields)
         #expect(fastSchema.requiredCount == 0)
 
-        let storage = MessageStorage(schema: fastSchema)
+        let storage = MessageStorage.create(schema: fastSchema)
         #expect(storage.isMessageInitializedShallow)
         #expect(storage.isMessageInitializedRecursive)
     }
@@ -50,23 +50,31 @@ private let tenRequiredFieldsSchemaString: StaticString =
         #expect(!schema.hasNoTransitiveRequiredFields)
         #expect(schema.requiredCount == 10)
 
-        let storage = MessageStorage(schema: schema)
+        let storage = MessageStorage.create(schema: schema)
         #expect(!storage.isMessageInitializedShallow)
 
         // Set all 8 bits in the first byte; still missing bits 8 and 9.
-        storage.buffer[0] = 0xff
+        storage.withUnsafeMutablePointerToElements {
+            UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0xff), toByteOffset: 0, as: UInt8.self)
+        }
         #expect(!storage.isMessageInitializedShallow)
 
         // Set bit 8 only; still missing bit 9.
-        storage.buffer[1] = 0x01
+        storage.withUnsafeMutablePointerToElements {
+            UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0x01), toByteOffset: 1, as: UInt8.self)
+        }
         #expect(!storage.isMessageInitializedShallow)
 
         // Set bits 8 and 9 (plus an unrelated higher bit in byte 1).
-        storage.buffer[1] = 0x83
+        storage.withUnsafeMutablePointerToElements {
+            UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0x83), toByteOffset: 1, as: UInt8.self)
+        }
         #expect(storage.isMessageInitializedShallow)
 
         // Clear one bit in the first byte -> must fail.
-        storage.buffer[0] = 0xef
+        storage.withUnsafeMutablePointerToElements {
+            UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0xef), toByteOffset: 0, as: UInt8.self)
+        }
         #expect(!storage.isMessageInitializedShallow)
     }
 

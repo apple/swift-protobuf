@@ -86,7 +86,7 @@ extension MessageStorage {
             canUseVerboseTextForm(typeURL: typeURL),
             let messageSchema = Google_Protobuf_Any.messageSchema(forTypeURL: typeURL)
         {
-            let messageStorage = MessageStorage(schema: messageSchema)
+            let messageStorage = MessageStorage.create(schema: messageSchema)
             let bytes: Data = value(of: valueField)
             do {
                 try bytes.withUnsafeBytes { buffer in

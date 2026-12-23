@@ -34,7 +34,9 @@ extension MessageStorage {
         if !isKnownUniquelyReferenced(&storage) {
             storage = storage.copy()
         }
-        let offset = storage.schema.byteOffset(ofRepeatedFieldAtIndex: index)
+        let offset = storage.withUnsafeMutablePointerToHeader {
+            $0.pointee.schema.byteOffset(ofRepeatedFieldAtIndex: index)
+        }
         return storage.prepareSlot(at: offset, hasBit: hasBit)
     }
 
@@ -47,7 +49,7 @@ extension MessageStorage {
         if !isKnownUniquelyReferenced(&storage) {
             storage = storage.copy()
         }
-        let offset = storage.schema.byteOffset(ofMapFieldAtIndex: index)
+        let offset = storage.withUnsafeMutablePointerToHeader { $0.pointee.schema.byteOffset(ofMapFieldAtIndex: index) }
         return storage.prepareSlot(at: offset, hasBit: hasBit)
     }
 
@@ -60,7 +62,9 @@ extension MessageStorage {
         if !isKnownUniquelyReferenced(&storage) {
             storage = storage.copy()
         }
-        let offset = storage.schema.byteOffset(ofMessageFieldAtIndex: index)
+        let offset = storage.withUnsafeMutablePointerToHeader {
+            $0.pointee.schema.byteOffset(ofMessageFieldAtIndex: index)
+        }
         return storage.prepareSlot(at: offset, hasBit: hasBit)
     }
 
@@ -79,10 +83,13 @@ extension MessageStorage {
         if !isKnownUniquelyReferenced(&storage) {
             storage = storage.copy()
         }
-        guard let field = storage.schema[fieldNumber: UInt32(fieldNumber)] else {
+        guard
+            let field = storage.withUnsafeMutablePointerToHeader({ $0.pointee.schema[fieldNumber: UInt32(fieldNumber)] }
+            )
+        else {
             preconditionFailure("Missing schema for field \(fieldNumber)")
         }
-        let offset = storage.schema.byteOffset(of: field)
+        let offset = storage.withUnsafeMutablePointerToHeader { $0.pointee.schema.byteOffset(of: field) }
         let pointer = storage.rawPointer(at: offset)
         if !storage.isPresent(hasBit: hasBit) {
             let submessageSchema = storage.messageSchema(for: field)
@@ -99,8 +106,9 @@ extension MessageStorage {
 
     @usableFromInline @inline(never)
     func clearWeakField(fieldNumber: Int, hasBit: HasBit) {
-        guard let field = schema[fieldNumber: UInt32(fieldNumber)] else { return }
-        let offset = schema.byteOffset(of: field)
+        guard let field = withUnsafeMutablePointerToHeader({ $0.pointee.schema[fieldNumber: UInt32(fieldNumber)] })
+        else { return }
+        let offset = withUnsafeMutablePointerToHeader { $0.pointee.schema.byteOffset(of: field) }
         _ = updatePresence(hasBit: hasBit, willBeSet: false)
         deinitializeFieldForced(field)
         let stride: Int
@@ -124,7 +132,9 @@ extension MessageStorage {
         if !isKnownUniquelyReferenced(&storage) {
             storage = storage.copy()
         }
-        let offset = storage.schema.byteOffset(ofMessageFieldAtIndex: index)
+        let offset = storage.withUnsafeMutablePointerToHeader {
+            $0.pointee.schema.byteOffset(ofMessageFieldAtIndex: index)
+        }
         let oldFieldNumber = storage.updatePopulatedOneofMember(oneofPresence)
         let needsInit = oldFieldNumber != oneofPresence.fieldNumber
         if needsInit && oldFieldNumber != 0 {
@@ -142,10 +152,13 @@ extension MessageStorage {
         if !isKnownUniquelyReferenced(&storage) {
             storage = storage.copy()
         }
-        guard let field = storage.schema[fieldNumber: UInt32(fieldNumber)] else {
+        guard
+            let field = storage.withUnsafeMutablePointerToHeader({ $0.pointee.schema[fieldNumber: UInt32(fieldNumber)] }
+            )
+        else {
             preconditionFailure("Missing schema for field \(fieldNumber)")
         }
-        let offset = storage.schema.byteOffset(of: field)
+        let offset = storage.withUnsafeMutablePointerToHeader { $0.pointee.schema.byteOffset(of: field) }
         let pointer = storage.rawPointer(at: offset)
         let oldFieldNumber = storage.updatePopulatedOneofMember(oneofPresence)
         if oldFieldNumber != oneofPresence.fieldNumber {

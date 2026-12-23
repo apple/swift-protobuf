@@ -70,7 +70,7 @@ nonisolated struct SwiftProtobuf_ImplicitWeakMessage: @unchecked Swift.Sendable 
   // methods supported on all messages.
 
   init() { self._storage = Self.messageSchema.defaultStorage }
-  init(schema: MessageSchema) { self._storage = MessageStorage(schema: schema) }
+  init(schema: MessageSchema) { self._storage = MessageStorage.create(schema: schema) }
   init(defaultStorageFor schema: MessageSchema) { self._storage = schema.defaultStorage }
 
   private var _storage: MessageStorage
