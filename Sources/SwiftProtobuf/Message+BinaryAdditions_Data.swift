@@ -42,8 +42,9 @@ extension Message {
         partial: Bool = false,
         options: BinaryDecodingOptions = BinaryDecodingOptions()
     ) throws {
-        self.init()
-        try merge(serializedBytes: data, extensions: extensions, partial: partial, options: options)
+        var options = options
+        options.allowPartial = partial
+        try self.init(serializedBytes: data, extensions: extensions, options: options)
     }
 
     /// Creates a new message by decoding the given `Foundation/ContiguousBytes` value
@@ -69,7 +70,11 @@ extension Message {
         options: BinaryDecodingOptions = BinaryDecodingOptions()
     ) throws {
         self.init()
-        try merge(serializedBytes: bytes, extensions: extensions, partial: partial, options: options)
+        var options = options
+        options.allowPartial = partial
+        try bytes.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
+            try _decode(rawBuffer: body, extensions: extensions, options: options, isNewInstance: true)
+        }
     }
 
     /// Creates a new message by decoding the given `Foundation/ContiguousBytes` value
@@ -100,7 +105,11 @@ extension Message {
         options: BinaryDecodingOptions = BinaryDecodingOptions()
     ) throws {
         self.init()
-        try merge(serializedBytes: bytes, extensions: extensions, partial: partial, options: options)
+        var options = options
+        options.allowPartial = partial
+        try bytes.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
+            try _decode(rawBuffer: body, extensions: extensions, options: options, isNewInstance: true)
+        }
     }
 
     /// Updates the message by decoding the given `Foundation/ContiguousBytes` value
