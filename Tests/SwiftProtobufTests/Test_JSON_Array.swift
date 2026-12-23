@@ -205,4 +205,30 @@ final class Test_JSON_Array: XCTestCase, PBTestHelpers {
         let invalid = [Google_Protobuf_Duration(seconds: 315_576_000_001)]
         XCTAssertThrowsError(try Google_Protobuf_Duration.jsonString(from: invalid))
     }
+
+    func testJSONString_emptyAndUTF8() throws {
+        XCTAssertThrowsError(try MessageTestType.array(fromJSONString: "")) { error in
+            guard case JSONDecodingError.truncated = error else {
+                XCTFail("Expected JSONDecodingError.truncated, got \(error)")
+                return
+            }
+        }
+
+        XCTAssertEqual(try MessageTestType.array(fromJSONUTF8Bytes: [UInt8]()), [])
+
+        let utf8Value = "hello 世界 🌍 café 𝄞"
+        let json = "[{\"optionalString\":\"\(utf8Value)\"},{\"optionalInt32\":42}]"
+        let decoded = try MessageTestType.array(fromJSONString: json)
+        XCTAssertEqual(decoded.count, 2)
+        XCTAssertEqual(decoded[0].optionalString, utf8Value)
+        XCTAssertEqual(decoded[1].optionalInt32, 42)
+
+        #if canImport(ObjectiveC)
+        let utf16 = Array(json.utf16)
+        let bridged = NSString(characters: utf16, length: utf16.count) as String
+        XCTAssertNil(bridged.utf8.withContiguousStorageIfAvailable { _ in true })
+        let decodedBridged = try MessageTestType.array(fromJSONString: bridged)
+        XCTAssertEqual(decodedBridged, decoded)
+        #endif
+    }
 }
