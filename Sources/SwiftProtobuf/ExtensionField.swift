@@ -10,8 +10,8 @@
 ///
 /// Strongly-typed extension field APIs, preserved for source compatibility.
 ///
-/// These live in their own file, separate from `ExtensionSchema`, so that when linking statically,
-/// their protocol conformance records are only loaded into binaries that use extensions.
+/// These live in their own file, separate from `ExtensionSchema`, so that when linking statically, their protocol
+/// conformance records are only loaded into binaries that use extensions.
 ///
 // -----------------------------------------------------------------------------
 
@@ -55,7 +55,7 @@ public protocol FieldType: Sendable {
 extension FieldType where BaseType: BitwiseCopyable {
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> BaseType? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: BaseType.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: BaseType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -149,7 +149,7 @@ public struct ProtobufString: FieldType {
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> String? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: String.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: String.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -165,7 +165,7 @@ public struct ProtobufBytes: FieldType {
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> Data? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: Data.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: Data.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -283,7 +283,7 @@ public struct RepeatedExtensionField<T: FieldType>: ExtensionField {
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -329,7 +329,7 @@ public struct PackedExtensionField<T: FieldType>: ExtensionField {
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -376,7 +376,7 @@ public struct OptionalEnumExtensionField<E: Enum>: ExtensionField where E.RawVal
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
         guard
-            let rawValue = storage.withStoredValue(forFieldNumber: ext.field.fieldNumber, { $0.value(as: Int32.self) })
+            let rawValue = storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Int32.self) })
         else {
             return nil
         }
@@ -426,7 +426,7 @@ public struct RepeatedEnumExtensionField<E: Enum>: ExtensionField where E.RawVal
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -472,7 +472,7 @@ public struct PackedEnumExtensionField<E: Enum>: ExtensionField where E.RawValue
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -522,7 +522,7 @@ public struct OptionalMessageExtensionField<M: Message & Equatable>: ExtensionFi
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -574,7 +574,7 @@ public struct RepeatedMessageExtensionField<M: Message & Equatable>: ExtensionFi
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -624,7 +624,7 @@ public struct OptionalGroupExtensionField<G: Message & Hashable>: ExtensionField
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -674,7 +674,7 @@ public struct RepeatedGroupExtensionField<G: Message & Hashable>: ExtensionField
 
     @_spi(ForGeneratedCodeOnly)
     public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
-        storage.withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.value(as: ValueType.self) }
+        storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
@@ -683,8 +683,8 @@ public struct RepeatedGroupExtensionField<G: Message & Hashable>: ExtensionField
     }
 }
 
-/// Strongly-typed extension field descriptor that relates a particular extension field to a
-/// particular extended message type, preserved for source compatibility.
+/// Strongly-typed extension field descriptor that relates a particular extension field to a particular extended message
+/// type, preserved for source compatibility.
 public final class MessageExtension<FieldType: ExtensionField, MessageType: Message>:
     ExtensionSchema, @unchecked Sendable
 {
@@ -695,8 +695,8 @@ public final class MessageExtension<FieldType: ExtensionField, MessageType: Mess
 }
 
 extension Message {
-    /// Returns the value of the given strongly-typed extension field on this message, or `nil` if
-    /// the extension is not set.
+    /// Returns the value of the given strongly-typed extension field on this message, or `nil` if the extension is not
+    /// set.
     public func getExtensionValue<F: ExtensionField>(ext: MessageExtension<F, Self>) -> F.ValueType? {
         F._protobuf_get(from: _protobuf_extensionStorage(), ext: ext)
     }
@@ -713,7 +713,7 @@ extension Message {
 
     /// Clears the value of the given strongly-typed extension field on this message.
     public mutating func clearExtensionValue<F: ExtensionField>(ext: MessageExtension<F, Self>) {
-        _protobuf_uniqueExtensionStorage().clearValue(of: ext)
+        _protobuf_clearExtensionValue(of: ext)
     }
 }
 

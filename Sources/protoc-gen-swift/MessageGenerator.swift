@@ -202,7 +202,10 @@ class MessageGenerator {
             let implicitWeakInit = p.capture { p in
                 guard isImplicitWeakMessage else { return }
                 p.emit { v in
-                    "\(v.visibility) init(schema: \(v.pb)MessageSchema) { self._storage = \(v.pb)MessageStorage(schema: schema) }"
+                    """
+                    \(v.visibility) init(schema: \(v.pb)MessageSchema) { self._storage = \(v.pb)MessageStorage(schema: schema) }
+                    \(v.visibility) init(defaultStorageFor schema: \(v.pb)MessageSchema) { self._storage = schema.defaultStorage }
+                    """
                 }
             }
 
@@ -217,15 +220,11 @@ class MessageGenerator {
                   // methods supported on all messages.
                   \(bodyMembers)
 
-                  \(v.visibility) init() { self._storage = \(v.pb)MessageStorage(schema: Self.messageSchema) }
+                  \(v.visibility) init() { self._storage = Self.messageSchema.defaultStorage }
                   \(implicitWeakInit)
 
                   private var _storage: \(v.pb)MessageStorage
-                  private mutating func _uniqueStorage() -> \(v.pb)MessageStorage {
-                    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-                    return _storage
-                  }
-                  \(v.visibility) mutating func _protobuf_ensureUniqueStorage(accessToken: \(v.pb)MessageStorageToken) { _ = _uniqueStorage() }
+                  \(v.visibility) mutating func _protobuf_ensureUniqueStorage(accessToken: \(v.pb)MessageStorageToken) { \(v.pb)MessageStorage.ensureUnique(&_storage) }
                 }
                 """
             }

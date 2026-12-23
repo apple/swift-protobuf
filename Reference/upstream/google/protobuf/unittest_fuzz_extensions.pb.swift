@@ -62,572 +62,1150 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
   /// Singular
   var optionalInt32: Int32 {
     get { _storage.value(at: 12, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `optionalInt32` has been explicitly set.
   var hasOptionalInt32: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `optionalInt32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalInt32() { _uniqueStorage().clearValue(at: 12, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearOptionalInt32() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 12, type: Int32.self, hasBit: (0, 1))
+  }
 
   var optionalInt64: Int64 {
     get { _storage.value(at: 88, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 88, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 88, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `optionalInt64` has been explicitly set.
   var hasOptionalInt64: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `optionalInt64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalInt64() { _uniqueStorage().clearValue(at: 88, type: Int64.self, hasBit: (0, 2)) }
+  mutating func clearOptionalInt64() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 88, type: Int64.self, hasBit: (0, 2))
+  }
 
   var optionalUint32: UInt32 {
     get { _storage.value(at: 16, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `optionalUint32` has been explicitly set.
   var hasOptionalUint32: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `optionalUint32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalUint32() { _uniqueStorage().clearValue(at: 16, type: UInt32.self, hasBit: (0, 4)) }
+  mutating func clearOptionalUint32() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 16, type: UInt32.self, hasBit: (0, 4))
+  }
 
   var optionalUint64: UInt64 {
     get { _storage.value(at: 96, default: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 96, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 96, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `optionalUint64` has been explicitly set.
   var hasOptionalUint64: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `optionalUint64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalUint64() { _uniqueStorage().clearValue(at: 96, type: UInt64.self, hasBit: (0, 8)) }
+  mutating func clearOptionalUint64() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 96, type: UInt64.self, hasBit: (0, 8))
+  }
 
   var optionalSint32: Int32 {
     get { _storage.value(at: 20, default: 0, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `optionalSint32` has been explicitly set.
   var hasOptionalSint32: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `optionalSint32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalSint32() { _uniqueStorage().clearValue(at: 20, type: Int32.self, hasBit: (0, 16)) }
+  mutating func clearOptionalSint32() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 20, type: Int32.self, hasBit: (0, 16))
+  }
 
   var optionalSint64: Int64 {
     get { _storage.value(at: 104, default: 0, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 104, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 104, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `optionalSint64` has been explicitly set.
   var hasOptionalSint64: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `optionalSint64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalSint64() { _uniqueStorage().clearValue(at: 104, type: Int64.self, hasBit: (0, 32)) }
+  mutating func clearOptionalSint64() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 104, type: Int64.self, hasBit: (0, 32))
+  }
 
   var optionalFixed32: UInt32 {
     get { _storage.value(at: 24, default: 0, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `optionalFixed32` has been explicitly set.
   var hasOptionalFixed32: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `optionalFixed32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalFixed32() { _uniqueStorage().clearValue(at: 24, type: UInt32.self, hasBit: (0, 64)) }
+  mutating func clearOptionalFixed32() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 24, type: UInt32.self, hasBit: (0, 64))
+  }
 
   var optionalFixed64: UInt64 {
     get { _storage.value(at: 112, default: 0, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 112, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 112, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
   }
   /// Returns true if `optionalFixed64` has been explicitly set.
   var hasOptionalFixed64: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `optionalFixed64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalFixed64() { _uniqueStorage().clearValue(at: 112, type: UInt64.self, hasBit: (0, 128)) }
+  mutating func clearOptionalFixed64() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 112, type: UInt64.self, hasBit: (0, 128))
+  }
 
   var optionalSfixed32: Int32 {
     get { _storage.value(at: 28, default: 0, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (1, 1))
+    }
   }
   /// Returns true if `optionalSfixed32` has been explicitly set.
   var hasOptionalSfixed32: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `optionalSfixed32`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalSfixed32() { _uniqueStorage().clearValue(at: 28, type: Int32.self, hasBit: (1, 1)) }
+  mutating func clearOptionalSfixed32() {
+    guard _storage.isPresent(hasBit: (1, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 28, type: Int32.self, hasBit: (1, 1))
+  }
 
   var optionalSfixed64: Int64 {
     get { _storage.value(at: 120, default: 0, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(at: 120, to: newValue, willBeSet: true, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 120, to: newValue, willBeSet: true, hasBit: (1, 2))
+    }
   }
   /// Returns true if `optionalSfixed64` has been explicitly set.
   var hasOptionalSfixed64: Swift.Bool { _storage.isPresent(hasBit: (1, 2)) }
   /// Clears the value of `optionalSfixed64`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalSfixed64() { _uniqueStorage().clearValue(at: 120, type: Int64.self, hasBit: (1, 2)) }
+  mutating func clearOptionalSfixed64() {
+    guard _storage.isPresent(hasBit: (1, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 120, type: Int64.self, hasBit: (1, 2))
+  }
 
   var optionalFloat: Float {
     get { _storage.value(at: 32, default: 0, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (1, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (1, 4))
+    }
   }
   /// Returns true if `optionalFloat` has been explicitly set.
   var hasOptionalFloat: Swift.Bool { _storage.isPresent(hasBit: (1, 4)) }
   /// Clears the value of `optionalFloat`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalFloat() { _uniqueStorage().clearValue(at: 32, type: Float.self, hasBit: (1, 4)) }
+  mutating func clearOptionalFloat() {
+    guard _storage.isPresent(hasBit: (1, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 32, type: Float.self, hasBit: (1, 4))
+  }
 
   var optionalDouble: Double {
     get { _storage.value(at: 128, default: 0, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(at: 128, to: newValue, willBeSet: true, hasBit: (1, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 128, to: newValue, willBeSet: true, hasBit: (1, 8))
+    }
   }
   /// Returns true if `optionalDouble` has been explicitly set.
   var hasOptionalDouble: Swift.Bool { _storage.isPresent(hasBit: (1, 8)) }
   /// Clears the value of `optionalDouble`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalDouble() { _uniqueStorage().clearValue(at: 128, type: Double.self, hasBit: (1, 8)) }
+  mutating func clearOptionalDouble() {
+    guard _storage.isPresent(hasBit: (1, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 128, type: Double.self, hasBit: (1, 8))
+  }
 
   var optionalBool: Bool {
     get { _storage.value(at: 10, default: false, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(at: 10, to: newValue, willBeSet: true, hasBit: (1, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 10, to: newValue, willBeSet: true, hasBit: (1, 16))
+    }
   }
   /// Returns true if `optionalBool` has been explicitly set.
   var hasOptionalBool: Swift.Bool { _storage.isPresent(hasBit: (1, 16)) }
   /// Clears the value of `optionalBool`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalBool() { _uniqueStorage().clearValue(at: 10, type: Bool.self, hasBit: (1, 16)) }
+  mutating func clearOptionalBool() {
+    guard _storage.isPresent(hasBit: (1, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 10, type: Bool.self, hasBit: (1, 16))
+  }
 
   var optionalString: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (1, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (1, 32))
+    }
   }
   /// Returns true if `optionalString` has been explicitly set.
   var hasOptionalString: Swift.Bool { _storage.isPresent(hasBit: (1, 32)) }
   /// Clears the value of `optionalString`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalString() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (1, 32)) }
+  mutating func clearOptionalString() {
+    guard _storage.isPresent(hasBit: (1, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (1, 32))
+  }
 
   var optionalBytes: Data {
     get { _storage.value(atIndex: 0, default: Data(), hasBit: (1, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (1, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (1, 64))
+    }
   }
   /// Returns true if `optionalBytes` has been explicitly set.
   var hasOptionalBytes: Swift.Bool { _storage.isPresent(hasBit: (1, 64)) }
   /// Clears the value of `optionalBytes`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalBytes() { _uniqueStorage().clearValue(atIndex: 0, type: Data.self, hasBit: (1, 64)) }
+  mutating func clearOptionalBytes() {
+    guard _storage.isPresent(hasBit: (1, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Data.self, hasBit: (1, 64))
+  }
 
   var optionalGroup: FuzzUnittest_FuzzMostTypes.OptionalGroup {
     get { _storage.messageValue(atIndex: 0, hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (1, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (1, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (1, 128), as: FuzzUnittest_FuzzMostTypes.OptionalGroup.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `optionalGroup` has been explicitly set.
   var hasOptionalGroup: Swift.Bool { _storage.isPresent(hasBit: (1, 128)) }
   /// Clears the value of `optionalGroup`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalGroup() { _uniqueStorage().clearValue(atIndex: 0, type: FuzzUnittest_FuzzMostTypes.OptionalGroup.self, hasBit: (1, 128)) }
+  mutating func clearOptionalGroup() {
+    guard _storage.isPresent(hasBit: (1, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: FuzzUnittest_FuzzMostTypes.OptionalGroup.self, hasBit: (1, 128))
+  }
 
   var optionalNestedMessage: FuzzUnittest_FuzzMostTypes.NestedMessage {
     get { _storage.messageValue(atIndex: 1, hasBit: (2, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (2, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (2, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (2, 1), as: FuzzUnittest_FuzzMostTypes.NestedMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `optionalNestedMessage` has been explicitly set.
   var hasOptionalNestedMessage: Swift.Bool { _storage.isPresent(hasBit: (2, 1)) }
   /// Clears the value of `optionalNestedMessage`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalNestedMessage() { _uniqueStorage().clearValue(atIndex: 1, type: FuzzUnittest_FuzzMostTypes.NestedMessage.self, hasBit: (2, 1)) }
+  mutating func clearOptionalNestedMessage() {
+    guard _storage.isPresent(hasBit: (2, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: FuzzUnittest_FuzzMostTypes.NestedMessage.self, hasBit: (2, 1))
+  }
 
   var optionalForeignMessage: FuzzUnittest_ForeignMessage {
     get { _storage.messageValue(atIndex: 2, hasBit: (2, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (2, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (2, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 2, hasBit: (2, 2), as: FuzzUnittest_ForeignMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `optionalForeignMessage` has been explicitly set.
   var hasOptionalForeignMessage: Swift.Bool { _storage.isPresent(hasBit: (2, 2)) }
   /// Clears the value of `optionalForeignMessage`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalForeignMessage() { _uniqueStorage().clearValue(atIndex: 2, type: FuzzUnittest_ForeignMessage.self, hasBit: (2, 2)) }
+  mutating func clearOptionalForeignMessage() {
+    guard _storage.isPresent(hasBit: (2, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: FuzzUnittest_ForeignMessage.self, hasBit: (2, 2))
+  }
 
   var optionalImportMessage: Proto2UnittestImport_ImportMessage {
     get { _storage.messageValue(atIndex: 3, hasBit: (2, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (2, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (2, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 3, hasBit: (2, 4), as: Proto2UnittestImport_ImportMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `optionalImportMessage` has been explicitly set.
   var hasOptionalImportMessage: Swift.Bool { _storage.isPresent(hasBit: (2, 4)) }
   /// Clears the value of `optionalImportMessage`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalImportMessage() { _uniqueStorage().clearValue(atIndex: 3, type: Proto2UnittestImport_ImportMessage.self, hasBit: (2, 4)) }
+  mutating func clearOptionalImportMessage() {
+    guard _storage.isPresent(hasBit: (2, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 3, type: Proto2UnittestImport_ImportMessage.self, hasBit: (2, 4))
+  }
 
   var optionalNestedEnum: FuzzUnittest_FuzzMostTypes.NestedEnum {
     get { _storage.value(at: 36, default: .foo, hasBit: (2, 8)) }
-    set { _uniqueStorage().updateValue(at: 36, to: newValue, willBeSet: true, hasBit: (2, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 36, to: newValue, willBeSet: true, hasBit: (2, 8))
+    }
   }
   /// Returns true if `optionalNestedEnum` has been explicitly set.
   var hasOptionalNestedEnum: Swift.Bool { _storage.isPresent(hasBit: (2, 8)) }
   /// Clears the value of `optionalNestedEnum`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalNestedEnum() { _uniqueStorage().clearEnumValue(at: 36, hasBit: (2, 8)) }
+  mutating func clearOptionalNestedEnum() {
+    guard _storage.isPresent(hasBit: (2, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 36, hasBit: (2, 8))
+  }
 
   var optionalForeignEnum: FuzzUnittest_ForeignEnum {
     get { _storage.value(at: 40, default: .foreignFoo, hasBit: (2, 16)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (2, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (2, 16))
+    }
   }
   /// Returns true if `optionalForeignEnum` has been explicitly set.
   var hasOptionalForeignEnum: Swift.Bool { _storage.isPresent(hasBit: (2, 16)) }
   /// Clears the value of `optionalForeignEnum`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalForeignEnum() { _uniqueStorage().clearEnumValue(at: 40, hasBit: (2, 16)) }
+  mutating func clearOptionalForeignEnum() {
+    guard _storage.isPresent(hasBit: (2, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 40, hasBit: (2, 16))
+  }
 
   var optionalImportEnum: Proto2UnittestImport_ImportEnum {
     get { _storage.value(at: 44, default: .importFoo, hasBit: (2, 32)) }
-    set { _uniqueStorage().updateValue(at: 44, to: newValue, willBeSet: true, hasBit: (2, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 44, to: newValue, willBeSet: true, hasBit: (2, 32))
+    }
   }
   /// Returns true if `optionalImportEnum` has been explicitly set.
   var hasOptionalImportEnum: Swift.Bool { _storage.isPresent(hasBit: (2, 32)) }
   /// Clears the value of `optionalImportEnum`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalImportEnum() { _uniqueStorage().clearEnumValue(at: 44, hasBit: (2, 32)) }
+  mutating func clearOptionalImportEnum() {
+    guard _storage.isPresent(hasBit: (2, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 44, hasBit: (2, 32))
+  }
 
   var optionalCord: String {
     get { _storage.value(atIndex: 1, default: String(), hasBit: (2, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (2, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (2, 64))
+    }
   }
   /// Returns true if `optionalCord` has been explicitly set.
   var hasOptionalCord: Swift.Bool { _storage.isPresent(hasBit: (2, 64)) }
   /// Clears the value of `optionalCord`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalCord() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (2, 64)) }
+  mutating func clearOptionalCord() {
+    guard _storage.isPresent(hasBit: (2, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: String.self, hasBit: (2, 64))
+  }
 
   var optionalBytesCord: Data {
     get { _storage.value(atIndex: 2, default: Data(), hasBit: (5, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (5, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (5, 16))
+    }
   }
   /// Returns true if `optionalBytesCord` has been explicitly set.
   var hasOptionalBytesCord: Swift.Bool { _storage.isPresent(hasBit: (5, 16)) }
   /// Clears the value of `optionalBytesCord`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalBytesCord() { _uniqueStorage().clearValue(atIndex: 2, type: Data.self, hasBit: (5, 16)) }
+  mutating func clearOptionalBytesCord() {
+    guard _storage.isPresent(hasBit: (5, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: Data.self, hasBit: (5, 16))
+  }
 
   /// Defined in unittest_import_public.proto
   var optionalPublicImportMessage: Proto2UnittestImport_PublicImportMessage {
     get { _storage.messageValue(atIndex: 4, hasBit: (2, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (2, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (2, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 4, hasBit: (2, 128), as: Proto2UnittestImport_PublicImportMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `optionalPublicImportMessage` has been explicitly set.
   var hasOptionalPublicImportMessage: Swift.Bool { _storage.isPresent(hasBit: (2, 128)) }
   /// Clears the value of `optionalPublicImportMessage`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalPublicImportMessage() { _uniqueStorage().clearValue(atIndex: 4, type: Proto2UnittestImport_PublicImportMessage.self, hasBit: (2, 128)) }
+  mutating func clearOptionalPublicImportMessage() {
+    guard _storage.isPresent(hasBit: (2, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 4, type: Proto2UnittestImport_PublicImportMessage.self, hasBit: (2, 128))
+  }
 
   var optionalLazyMessage: FuzzUnittest_FuzzMostTypes.NestedMessage {
     get { _storage.messageValue(atIndex: 5, hasBit: (3, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, willBeSet: true, hasBit: (3, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: true, hasBit: (3, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 5, hasBit: (3, 1), as: FuzzUnittest_FuzzMostTypes.NestedMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `optionalLazyMessage` has been explicitly set.
   var hasOptionalLazyMessage: Swift.Bool { _storage.isPresent(hasBit: (3, 1)) }
   /// Clears the value of `optionalLazyMessage`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalLazyMessage() { _uniqueStorage().clearValue(atIndex: 5, type: FuzzUnittest_FuzzMostTypes.NestedMessage.self, hasBit: (3, 1)) }
+  mutating func clearOptionalLazyMessage() {
+    guard _storage.isPresent(hasBit: (3, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 5, type: FuzzUnittest_FuzzMostTypes.NestedMessage.self, hasBit: (3, 1))
+  }
 
   /// Repeated
   var repeatedInt32: [Int32] {
     get { _storage.value(atIndex: 0, hasBit: (6, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (6, 2), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (6, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedInt64: [Int64] {
     get { _storage.value(atIndex: 1, hasBit: (6, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (6, 4), as: [Int64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (6, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedUint32: [UInt32] {
     get { _storage.value(atIndex: 2, hasBit: (6, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (6, 8), as: [UInt32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (6, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedUint64: [UInt64] {
     get { _storage.value(atIndex: 3, hasBit: (6, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 3, hasBit: (6, 16), as: [UInt64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (6, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedSint32: [Int32] {
     get { _storage.value(atIndex: 4, hasBit: (6, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 4, hasBit: (6, 32), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (6, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedSint64: [Int64] {
     get { _storage.value(atIndex: 5, hasBit: (6, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 5, hasBit: (6, 64), as: [Int64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (6, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedFixed32: [UInt32] {
     get { _storage.value(atIndex: 6, hasBit: (6, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 6, hasBit: (6, 128), as: [UInt32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (6, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedFixed64: [UInt64] {
     get { _storage.value(atIndex: 7, hasBit: (7, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 7, hasBit: (7, 1), as: [UInt64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (7, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedSfixed32: [Int32] {
     get { _storage.value(atIndex: 8, hasBit: (7, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 8, hasBit: (7, 2), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (7, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedSfixed64: [Int64] {
     get { _storage.value(atIndex: 9, hasBit: (7, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 9, hasBit: (7, 4), as: [Int64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (7, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedFloat: [Float] {
     get { _storage.value(atIndex: 10, hasBit: (7, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 10, hasBit: (7, 8), as: [Float].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (7, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedDouble: [Double] {
     get { _storage.value(atIndex: 11, hasBit: (7, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 11, hasBit: (7, 16), as: [Double].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (7, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedBool: [Bool] {
     get { _storage.value(atIndex: 12, hasBit: (7, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 12, hasBit: (7, 32), as: [Bool].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (7, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedString: [String] {
     get { _storage.value(atIndex: 13, hasBit: (7, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 13, hasBit: (7, 64), as: [String].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (7, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedBytes: [Data] {
     get { _storage.value(atIndex: 14, hasBit: (7, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (7, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 14, hasBit: (7, 128), as: [Data].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (7, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedGroup: [FuzzUnittest_FuzzMostTypes.RepeatedGroup] {
     get { _storage.value(atIndex: 15, hasBit: (8, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 15, hasBit: (8, 1), as: [FuzzUnittest_FuzzMostTypes.RepeatedGroup].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (8, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedNestedMessage: [FuzzUnittest_FuzzMostTypes.NestedMessage] {
     get { _storage.value(atIndex: 16, hasBit: (8, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 16, hasBit: (8, 2), as: [FuzzUnittest_FuzzMostTypes.NestedMessage].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (8, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedForeignMessage: [FuzzUnittest_ForeignMessage] {
     get { _storage.value(atIndex: 17, hasBit: (8, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 17, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 17, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 17, hasBit: (8, 4), as: [FuzzUnittest_ForeignMessage].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (8, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedImportMessage: [Proto2UnittestImport_ImportMessage] {
     get { _storage.value(atIndex: 18, hasBit: (8, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 18, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 18, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 18, hasBit: (8, 8), as: [Proto2UnittestImport_ImportMessage].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (8, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedNestedEnum: [FuzzUnittest_FuzzMostTypes.NestedEnum] {
     get { _storage.value(atIndex: 19, hasBit: (8, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 19, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 19, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 19, hasBit: (8, 16), as: [FuzzUnittest_FuzzMostTypes.NestedEnum].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (8, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedForeignEnum: [FuzzUnittest_ForeignEnum] {
     get { _storage.value(atIndex: 20, hasBit: (8, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 20, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 20, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 20, hasBit: (8, 32), as: [FuzzUnittest_ForeignEnum].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (8, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedImportEnum: [Proto2UnittestImport_ImportEnum] {
     get { _storage.value(atIndex: 21, hasBit: (8, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 21, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 21, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 21, hasBit: (8, 64), as: [Proto2UnittestImport_ImportEnum].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (8, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatedCord: [String] {
     get { _storage.value(atIndex: 22, hasBit: (8, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 22, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 22, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (8, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 22, hasBit: (8, 128), as: [String].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (8, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Singular with defaults
   var defaultInt32: Int32 {
     get { _storage.value(at: 48, default: 41, hasBit: (3, 2)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (3, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (3, 2))
+    }
   }
   /// Returns true if `defaultInt32` has been explicitly set.
   var hasDefaultInt32: Swift.Bool { _storage.isPresent(hasBit: (3, 2)) }
   /// Clears the value of `defaultInt32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultInt32() { _uniqueStorage().clearValue(at: 48, type: Int32.self, hasBit: (3, 2)) }
+  mutating func clearDefaultInt32() {
+    guard _storage.isPresent(hasBit: (3, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 48, type: Int32.self, hasBit: (3, 2))
+  }
 
   var defaultInt64: Int64 {
     get { _storage.value(at: 136, default: 42, hasBit: (3, 4)) }
-    set { _uniqueStorage().updateValue(at: 136, to: newValue, willBeSet: true, hasBit: (3, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 136, to: newValue, willBeSet: true, hasBit: (3, 4))
+    }
   }
   /// Returns true if `defaultInt64` has been explicitly set.
   var hasDefaultInt64: Swift.Bool { _storage.isPresent(hasBit: (3, 4)) }
   /// Clears the value of `defaultInt64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultInt64() { _uniqueStorage().clearValue(at: 136, type: Int64.self, hasBit: (3, 4)) }
+  mutating func clearDefaultInt64() {
+    guard _storage.isPresent(hasBit: (3, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 136, type: Int64.self, hasBit: (3, 4))
+  }
 
   var defaultUint32: UInt32 {
     get { _storage.value(at: 52, default: 43, hasBit: (3, 8)) }
-    set { _uniqueStorage().updateValue(at: 52, to: newValue, willBeSet: true, hasBit: (3, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 52, to: newValue, willBeSet: true, hasBit: (3, 8))
+    }
   }
   /// Returns true if `defaultUint32` has been explicitly set.
   var hasDefaultUint32: Swift.Bool { _storage.isPresent(hasBit: (3, 8)) }
   /// Clears the value of `defaultUint32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultUint32() { _uniqueStorage().clearValue(at: 52, type: UInt32.self, hasBit: (3, 8)) }
+  mutating func clearDefaultUint32() {
+    guard _storage.isPresent(hasBit: (3, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 52, type: UInt32.self, hasBit: (3, 8))
+  }
 
   var defaultUint64: UInt64 {
     get { _storage.value(at: 144, default: 44, hasBit: (3, 16)) }
-    set { _uniqueStorage().updateValue(at: 144, to: newValue, willBeSet: true, hasBit: (3, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 144, to: newValue, willBeSet: true, hasBit: (3, 16))
+    }
   }
   /// Returns true if `defaultUint64` has been explicitly set.
   var hasDefaultUint64: Swift.Bool { _storage.isPresent(hasBit: (3, 16)) }
   /// Clears the value of `defaultUint64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultUint64() { _uniqueStorage().clearValue(at: 144, type: UInt64.self, hasBit: (3, 16)) }
+  mutating func clearDefaultUint64() {
+    guard _storage.isPresent(hasBit: (3, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 144, type: UInt64.self, hasBit: (3, 16))
+  }
 
   var defaultSint32: Int32 {
     get { _storage.value(at: 56, default: -45, hasBit: (3, 32)) }
-    set { _uniqueStorage().updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (3, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (3, 32))
+    }
   }
   /// Returns true if `defaultSint32` has been explicitly set.
   var hasDefaultSint32: Swift.Bool { _storage.isPresent(hasBit: (3, 32)) }
   /// Clears the value of `defaultSint32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultSint32() { _uniqueStorage().clearValue(at: 56, type: Int32.self, hasBit: (3, 32)) }
+  mutating func clearDefaultSint32() {
+    guard _storage.isPresent(hasBit: (3, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 56, type: Int32.self, hasBit: (3, 32))
+  }
 
   var defaultSint64: Int64 {
     get { _storage.value(at: 152, default: 46, hasBit: (3, 64)) }
-    set { _uniqueStorage().updateValue(at: 152, to: newValue, willBeSet: true, hasBit: (3, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 152, to: newValue, willBeSet: true, hasBit: (3, 64))
+    }
   }
   /// Returns true if `defaultSint64` has been explicitly set.
   var hasDefaultSint64: Swift.Bool { _storage.isPresent(hasBit: (3, 64)) }
   /// Clears the value of `defaultSint64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultSint64() { _uniqueStorage().clearValue(at: 152, type: Int64.self, hasBit: (3, 64)) }
+  mutating func clearDefaultSint64() {
+    guard _storage.isPresent(hasBit: (3, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 152, type: Int64.self, hasBit: (3, 64))
+  }
 
   var defaultFixed32: UInt32 {
     get { _storage.value(at: 60, default: 47, hasBit: (3, 128)) }
-    set { _uniqueStorage().updateValue(at: 60, to: newValue, willBeSet: true, hasBit: (3, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 60, to: newValue, willBeSet: true, hasBit: (3, 128))
+    }
   }
   /// Returns true if `defaultFixed32` has been explicitly set.
   var hasDefaultFixed32: Swift.Bool { _storage.isPresent(hasBit: (3, 128)) }
   /// Clears the value of `defaultFixed32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultFixed32() { _uniqueStorage().clearValue(at: 60, type: UInt32.self, hasBit: (3, 128)) }
+  mutating func clearDefaultFixed32() {
+    guard _storage.isPresent(hasBit: (3, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 60, type: UInt32.self, hasBit: (3, 128))
+  }
 
   var defaultFixed64: UInt64 {
     get { _storage.value(at: 160, default: 48, hasBit: (4, 1)) }
-    set { _uniqueStorage().updateValue(at: 160, to: newValue, willBeSet: true, hasBit: (4, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 160, to: newValue, willBeSet: true, hasBit: (4, 1))
+    }
   }
   /// Returns true if `defaultFixed64` has been explicitly set.
   var hasDefaultFixed64: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `defaultFixed64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultFixed64() { _uniqueStorage().clearValue(at: 160, type: UInt64.self, hasBit: (4, 1)) }
+  mutating func clearDefaultFixed64() {
+    guard _storage.isPresent(hasBit: (4, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 160, type: UInt64.self, hasBit: (4, 1))
+  }
 
   var defaultSfixed32: Int32 {
     get { _storage.value(at: 64, default: 49, hasBit: (4, 2)) }
-    set { _uniqueStorage().updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (4, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (4, 2))
+    }
   }
   /// Returns true if `defaultSfixed32` has been explicitly set.
   var hasDefaultSfixed32: Swift.Bool { _storage.isPresent(hasBit: (4, 2)) }
   /// Clears the value of `defaultSfixed32`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultSfixed32() { _uniqueStorage().clearValue(at: 64, type: Int32.self, hasBit: (4, 2)) }
+  mutating func clearDefaultSfixed32() {
+    guard _storage.isPresent(hasBit: (4, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 64, type: Int32.self, hasBit: (4, 2))
+  }
 
   var defaultSfixed64: Int64 {
     get { _storage.value(at: 168, default: -50, hasBit: (4, 4)) }
-    set { _uniqueStorage().updateValue(at: 168, to: newValue, willBeSet: true, hasBit: (4, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 168, to: newValue, willBeSet: true, hasBit: (4, 4))
+    }
   }
   /// Returns true if `defaultSfixed64` has been explicitly set.
   var hasDefaultSfixed64: Swift.Bool { _storage.isPresent(hasBit: (4, 4)) }
   /// Clears the value of `defaultSfixed64`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultSfixed64() { _uniqueStorage().clearValue(at: 168, type: Int64.self, hasBit: (4, 4)) }
+  mutating func clearDefaultSfixed64() {
+    guard _storage.isPresent(hasBit: (4, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 168, type: Int64.self, hasBit: (4, 4))
+  }
 
   var defaultFloat: Float {
     get { _storage.value(at: 68, default: 51.5, hasBit: (4, 8)) }
-    set { _uniqueStorage().updateValue(at: 68, to: newValue, willBeSet: true, hasBit: (4, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 68, to: newValue, willBeSet: true, hasBit: (4, 8))
+    }
   }
   /// Returns true if `defaultFloat` has been explicitly set.
   var hasDefaultFloat: Swift.Bool { _storage.isPresent(hasBit: (4, 8)) }
   /// Clears the value of `defaultFloat`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultFloat() { _uniqueStorage().clearValue(at: 68, type: Float.self, hasBit: (4, 8)) }
+  mutating func clearDefaultFloat() {
+    guard _storage.isPresent(hasBit: (4, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 68, type: Float.self, hasBit: (4, 8))
+  }
 
   var defaultDouble: Double {
     get { _storage.value(at: 176, default: 52000, hasBit: (4, 16)) }
-    set { _uniqueStorage().updateValue(at: 176, to: newValue, willBeSet: true, hasBit: (4, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 176, to: newValue, willBeSet: true, hasBit: (4, 16))
+    }
   }
   /// Returns true if `defaultDouble` has been explicitly set.
   var hasDefaultDouble: Swift.Bool { _storage.isPresent(hasBit: (4, 16)) }
   /// Clears the value of `defaultDouble`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultDouble() { _uniqueStorage().clearValue(at: 176, type: Double.self, hasBit: (4, 16)) }
+  mutating func clearDefaultDouble() {
+    guard _storage.isPresent(hasBit: (4, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 176, type: Double.self, hasBit: (4, 16))
+  }
 
   var defaultBool: Bool {
     get { _storage.value(at: 11, default: true, hasBit: (4, 32)) }
-    set { _uniqueStorage().updateValue(at: 11, to: newValue, willBeSet: true, hasBit: (4, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 11, to: newValue, willBeSet: true, hasBit: (4, 32))
+    }
   }
   /// Returns true if `defaultBool` has been explicitly set.
   var hasDefaultBool: Swift.Bool { _storage.isPresent(hasBit: (4, 32)) }
   /// Clears the value of `defaultBool`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultBool() { _uniqueStorage().clearValue(at: 11, type: Bool.self, hasBit: (4, 32)) }
+  mutating func clearDefaultBool() {
+    guard _storage.isPresent(hasBit: (4, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 11, type: Bool.self, hasBit: (4, 32))
+  }
 
   var defaultString: String {
     get { _storage.value(atIndex: 2, default: "hello", hasBit: (4, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (4, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (4, 64))
+    }
   }
   /// Returns true if `defaultString` has been explicitly set.
   var hasDefaultString: Swift.Bool { _storage.isPresent(hasBit: (4, 64)) }
   /// Clears the value of `defaultString`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultString() { _uniqueStorage().clearValue(atIndex: 2, type: String.self, hasBit: (4, 64)) }
+  mutating func clearDefaultString() {
+    guard _storage.isPresent(hasBit: (4, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: String.self, hasBit: (4, 64))
+  }
 
   var defaultBytes: Data {
     get { _storage.value(atIndex: 1, default: Data([119, 111, 114, 108, 100]), hasBit: (4, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (4, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (4, 128))
+    }
   }
   /// Returns true if `defaultBytes` has been explicitly set.
   var hasDefaultBytes: Swift.Bool { _storage.isPresent(hasBit: (4, 128)) }
   /// Clears the value of `defaultBytes`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultBytes() { _uniqueStorage().clearValue(atIndex: 1, type: Data.self, hasBit: (4, 128)) }
+  mutating func clearDefaultBytes() {
+    guard _storage.isPresent(hasBit: (4, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: Data.self, hasBit: (4, 128))
+  }
 
   var defaultNestedEnum: FuzzUnittest_FuzzMostTypes.NestedEnum {
     get { _storage.value(at: 72, default: .bar, hasBit: (5, 1)) }
-    set { _uniqueStorage().updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (5, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (5, 1))
+    }
   }
   /// Returns true if `defaultNestedEnum` has been explicitly set.
   var hasDefaultNestedEnum: Swift.Bool { _storage.isPresent(hasBit: (5, 1)) }
   /// Clears the value of `defaultNestedEnum`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultNestedEnum() { _uniqueStorage().clearEnumValue(at: 72, hasBit: (5, 1)) }
+  mutating func clearDefaultNestedEnum() {
+    guard _storage.isPresent(hasBit: (5, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 72, hasBit: (5, 1))
+  }
 
   var defaultForeignEnum: FuzzUnittest_ForeignEnum {
     get { _storage.value(at: 76, default: .foreignBar, hasBit: (5, 2)) }
-    set { _uniqueStorage().updateValue(at: 76, to: newValue, willBeSet: true, hasBit: (5, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 76, to: newValue, willBeSet: true, hasBit: (5, 2))
+    }
   }
   /// Returns true if `defaultForeignEnum` has been explicitly set.
   var hasDefaultForeignEnum: Swift.Bool { _storage.isPresent(hasBit: (5, 2)) }
   /// Clears the value of `defaultForeignEnum`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultForeignEnum() { _uniqueStorage().clearEnumValue(at: 76, hasBit: (5, 2)) }
+  mutating func clearDefaultForeignEnum() {
+    guard _storage.isPresent(hasBit: (5, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 76, hasBit: (5, 2))
+  }
 
   var defaultImportEnum: Proto2UnittestImport_ImportEnum {
     get { _storage.value(at: 80, default: .importBar, hasBit: (5, 4)) }
-    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (5, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (5, 4))
+    }
   }
   /// Returns true if `defaultImportEnum` has been explicitly set.
   var hasDefaultImportEnum: Swift.Bool { _storage.isPresent(hasBit: (5, 4)) }
   /// Clears the value of `defaultImportEnum`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultImportEnum() { _uniqueStorage().clearEnumValue(at: 80, hasBit: (5, 4)) }
+  mutating func clearDefaultImportEnum() {
+    guard _storage.isPresent(hasBit: (5, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 80, hasBit: (5, 4))
+  }
 
   var defaultCord: String {
     get { _storage.value(atIndex: 3, default: "123", hasBit: (5, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (5, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (5, 8))
+    }
   }
   /// Returns true if `defaultCord` has been explicitly set.
   var hasDefaultCord: Swift.Bool { _storage.isPresent(hasBit: (5, 8)) }
   /// Clears the value of `defaultCord`. Subsequent reads from it will return its default value.
-  mutating func clearDefaultCord() { _uniqueStorage().clearValue(atIndex: 3, type: String.self, hasBit: (5, 8)) }
+  mutating func clearDefaultCord() {
+    guard _storage.isPresent(hasBit: (5, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 3, type: String.self, hasBit: (5, 8))
+  }
 
   var optionalUtf8String: String {
     get { _storage.value(atIndex: 4, default: String(), hasBit: (5, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (5, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (5, 32))
+    }
   }
   /// Returns true if `optionalUtf8String` has been explicitly set.
   var hasOptionalUtf8String: Swift.Bool { _storage.isPresent(hasBit: (5, 32)) }
   /// Clears the value of `optionalUtf8String`. Subsequent reads from it will return its default value.
-  mutating func clearOptionalUtf8String() { _uniqueStorage().clearValue(atIndex: 4, type: String.self, hasBit: (5, 32)) }
+  mutating func clearOptionalUtf8String() {
+    guard _storage.isPresent(hasBit: (5, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 4, type: String.self, hasBit: (5, 32))
+  }
 
   var repeatedUtf8String: [String] {
     get { _storage.value(atIndex: 23, hasBit: (9, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 23, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (9, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 23, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (9, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 23, hasBit: (9, 1), as: [String].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (9, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var single: FuzzUnittest_TestRequired {
     get { _storage.messageValue(atIndex: 6, hasBit: (5, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, willBeSet: true, hasBit: (5, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: true, hasBit: (5, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 6, hasBit: (5, 64), as: FuzzUnittest_TestRequired.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `single` has been explicitly set.
   var hasSingle: Swift.Bool { _storage.isPresent(hasBit: (5, 64)) }
   /// Clears the value of `single`. Subsequent reads from it will return its default value.
-  mutating func clearSingle() { _uniqueStorage().clearValue(atIndex: 6, type: FuzzUnittest_TestRequired.self, hasBit: (5, 64)) }
+  mutating func clearSingle() {
+    guard _storage.isPresent(hasBit: (5, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 6, type: FuzzUnittest_TestRequired.self, hasBit: (5, 64))
+  }
 
   var multi: [FuzzUnittest_TestRequired] {
     get { _storage.value(atIndex: 24, hasBit: (9, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 24, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (9, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 24, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (9, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 24, hasBit: (9, 2), as: [FuzzUnittest_TestRequired].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (9, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var test: String {
     get { _storage.value(atIndex: 5, default: "test", hasBit: (5, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, willBeSet: true, hasBit: (5, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: true, hasBit: (5, 128))
+    }
   }
   /// Returns true if `test` has been explicitly set.
   var hasTest: Swift.Bool { _storage.isPresent(hasBit: (5, 128)) }
   /// Clears the value of `test`. Subsequent reads from it will return its default value.
-  mutating func clearTest() { _uniqueStorage().clearValue(atIndex: 5, type: String.self, hasBit: (5, 128)) }
+  mutating func clearTest() {
+    guard _storage.isPresent(hasBit: (5, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 5, type: String.self, hasBit: (5, 128))
+  }
 
   var nestedString: String {
     get { _storage.value(atIndex: 6, default: String(), hasBit: (6, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, willBeSet: true, hasBit: (6, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: true, hasBit: (6, 1))
+    }
   }
   /// Returns true if `nestedString` has been explicitly set.
   var hasNestedString: Swift.Bool { _storage.isPresent(hasBit: (6, 1)) }
   /// Clears the value of `nestedString`. Subsequent reads from it will return its default value.
-  mutating func clearNestedString() { _uniqueStorage().clearValue(atIndex: 6, type: String.self, hasBit: (6, 1)) }
+  mutating func clearNestedString() {
+    guard _storage.isPresent(hasBit: (6, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 6, type: String.self, hasBit: (6, 1))
+  }
 
   nonisolated enum NestedEnum: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
     case foo = 1
@@ -650,21 +1228,24 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
 
     var bb: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `bb` has been explicitly set.
     var hasBb: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `bb`. Subsequent reads from it will return its default value.
-    mutating func clearBb() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearBb() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
   nonisolated struct OptionalGroup: @unchecked Swift.Sendable {
@@ -674,21 +1255,24 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
 
     var a: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `a` has been explicitly set.
     var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearA() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
   nonisolated struct RepeatedGroup: @unchecked Swift.Sendable {
@@ -698,31 +1282,30 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
 
     var a: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `a` has been explicitly set.
     var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearA() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct FuzzUnittest_ForeignMessage: @unchecked Swift.Sendable {
@@ -732,30 +1315,40 @@ nonisolated struct FuzzUnittest_ForeignMessage: @unchecked Swift.Sendable {
 
   var c: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `c` has been explicitly set.
   var hasC: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `c`. Subsequent reads from it will return its default value.
-  mutating func clearC() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearC() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+  }
 
   var d: Int32 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `d` has been explicitly set.
   var hasD: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `d`. Subsequent reads from it will return its default value.
-  mutating func clearD() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 2)) }
+  mutating func clearD() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct FuzzUnittest_FuzzMostExtensions: @unchecked Swift.Sendable {
@@ -763,14 +1356,10 @@ nonisolated struct FuzzUnittest_FuzzMostExtensions: @unchecked Swift.Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct FuzzUnittest_TestRequired: @unchecked Swift.Sendable {
@@ -780,21 +1369,24 @@ nonisolated struct FuzzUnittest_TestRequired: @unchecked Swift.Sendable {
 
   var a: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `a` has been explicitly set.
   var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `a`. Subsequent reads from it will return its default value.
-  mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearA() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct FuzzUnittest_OptionalGroupExtension: @unchecked Swift.Sendable {
@@ -804,21 +1396,24 @@ nonisolated struct FuzzUnittest_OptionalGroupExtension: @unchecked Swift.Sendabl
 
   var a: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `a` has been explicitly set.
   var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `a`. Subsequent reads from it will return its default value.
-  mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearA() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct FuzzUnittest_RepeatedGroupExtension: @unchecked Swift.Sendable {
@@ -828,21 +1423,24 @@ nonisolated struct FuzzUnittest_RepeatedGroupExtension: @unchecked Swift.Sendabl
 
   var a: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `a` has been explicitly set.
   var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `a`. Subsequent reads from it will return its default value.
-  mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearA() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct FuzzUnittest_TestNestedExtension: @unchecked Swift.Sendable {
@@ -857,31 +1455,30 @@ nonisolated struct FuzzUnittest_TestNestedExtension: @unchecked Swift.Sendable {
 
     var a: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `a` has been explicitly set.
     var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearA() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in unittest_fuzz_extensions.proto.
@@ -905,7 +1502,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalInt32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_int32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_int32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalInt32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_int32_extension) }
+  mutating func clearFuzzUnittest_optionalInt32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_int32_extension) }
 
   var FuzzUnittest_optionalInt64Extension: Int64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_int64_extension, default: 0) }
@@ -916,7 +1513,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalInt64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_int64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_int64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalInt64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_int64_extension) }
+  mutating func clearFuzzUnittest_optionalInt64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_int64_extension) }
 
   var FuzzUnittest_optionalUint32Extension: UInt32 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_uint32_extension, default: 0) }
@@ -927,7 +1524,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalUint32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_uint32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_uint32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalUint32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_uint32_extension) }
+  mutating func clearFuzzUnittest_optionalUint32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_uint32_extension) }
 
   var FuzzUnittest_optionalUint64Extension: UInt64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_uint64_extension, default: 0) }
@@ -938,7 +1535,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalUint64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_uint64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_uint64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalUint64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_uint64_extension) }
+  mutating func clearFuzzUnittest_optionalUint64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_uint64_extension) }
 
   var FuzzUnittest_optionalSint32Extension: Int32 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_sint32_extension, default: 0) }
@@ -949,7 +1546,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalSint32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_sint32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_sint32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalSint32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_sint32_extension) }
+  mutating func clearFuzzUnittest_optionalSint32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_sint32_extension) }
 
   var FuzzUnittest_optionalSint64Extension: Int64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_sint64_extension, default: 0) }
@@ -960,7 +1557,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalSint64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_sint64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_sint64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalSint64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_sint64_extension) }
+  mutating func clearFuzzUnittest_optionalSint64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_sint64_extension) }
 
   var FuzzUnittest_optionalFixed32Extension: UInt32 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_fixed32_extension, default: 0) }
@@ -971,7 +1568,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalFixed32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_fixed32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_fixed32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalFixed32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_fixed32_extension) }
+  mutating func clearFuzzUnittest_optionalFixed32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_fixed32_extension) }
 
   var FuzzUnittest_optionalFixed64Extension: UInt64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_fixed64_extension, default: 0) }
@@ -982,7 +1579,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalFixed64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_fixed64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_fixed64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalFixed64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_fixed64_extension) }
+  mutating func clearFuzzUnittest_optionalFixed64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_fixed64_extension) }
 
   var FuzzUnittest_optionalSfixed32Extension: Int32 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_sfixed32_extension, default: 0) }
@@ -993,7 +1590,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalSfixed32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_sfixed32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_sfixed32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalSfixed32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_sfixed32_extension) }
+  mutating func clearFuzzUnittest_optionalSfixed32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_sfixed32_extension) }
 
   var FuzzUnittest_optionalSfixed64Extension: Int64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_sfixed64_extension, default: 0) }
@@ -1004,7 +1601,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalSfixed64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_sfixed64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_sfixed64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalSfixed64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_sfixed64_extension) }
+  mutating func clearFuzzUnittest_optionalSfixed64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_sfixed64_extension) }
 
   var FuzzUnittest_optionalFloatExtension: Float {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_float_extension, default: 0) }
@@ -1015,7 +1612,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalFloatExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_float_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_float_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalFloatExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_float_extension) }
+  mutating func clearFuzzUnittest_optionalFloatExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_float_extension) }
 
   var FuzzUnittest_optionalDoubleExtension: Double {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_double_extension, default: 0) }
@@ -1026,7 +1623,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalDoubleExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_double_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_double_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalDoubleExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_double_extension) }
+  mutating func clearFuzzUnittest_optionalDoubleExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_double_extension) }
 
   var FuzzUnittest_optionalBoolExtension: Bool {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_bool_extension, default: false) }
@@ -1037,7 +1634,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalBoolExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_bool_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_bool_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalBoolExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_bool_extension) }
+  mutating func clearFuzzUnittest_optionalBoolExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_bool_extension) }
 
   var FuzzUnittest_optionalStringExtension: String {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_string_extension, default: String()) }
@@ -1048,7 +1645,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalStringExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_string_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_string_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalStringExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_string_extension) }
+  mutating func clearFuzzUnittest_optionalStringExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_string_extension) }
 
   var FuzzUnittest_optionalBytesExtension: Data {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_bytes_extension, default: Data()) }
@@ -1059,51 +1656,79 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalBytesExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_bytes_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_bytes_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalBytesExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_bytes_extension) }
+  mutating func clearFuzzUnittest_optionalBytesExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_bytes_extension) }
 
   var FuzzUnittest_optionalGroupExtension: FuzzUnittest_OptionalGroupExtension {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_group_extension, default: FuzzUnittest_OptionalGroupExtension()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_optional_group_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_optional_group_extension)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: FuzzUnittest_OptionalGroupExtension.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: FuzzUnittest_Extensions_optional_group_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `FuzzUnittest_Extensions_optional_group_extension`
   /// has been explicitly set.
   var hasFuzzUnittest_optionalGroupExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_group_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_group_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalGroupExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_group_extension) }
+  mutating func clearFuzzUnittest_optionalGroupExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_group_extension) }
 
   var FuzzUnittest_optionalNestedMessageExtension: FuzzUnittest_FuzzMostTypes.NestedMessage {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_nested_message_extension, default: FuzzUnittest_FuzzMostTypes.NestedMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_optional_nested_message_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_optional_nested_message_extension)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: FuzzUnittest_FuzzMostTypes.NestedMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: FuzzUnittest_Extensions_optional_nested_message_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `FuzzUnittest_Extensions_optional_nested_message_extension`
   /// has been explicitly set.
   var hasFuzzUnittest_optionalNestedMessageExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_nested_message_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_nested_message_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalNestedMessageExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_nested_message_extension) }
+  mutating func clearFuzzUnittest_optionalNestedMessageExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_nested_message_extension) }
 
   var FuzzUnittest_optionalForeignMessageExtension: FuzzUnittest_ForeignMessage {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_foreign_message_extension, default: FuzzUnittest_ForeignMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_optional_foreign_message_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_optional_foreign_message_extension)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: FuzzUnittest_ForeignMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: FuzzUnittest_Extensions_optional_foreign_message_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `FuzzUnittest_Extensions_optional_foreign_message_extension`
   /// has been explicitly set.
   var hasFuzzUnittest_optionalForeignMessageExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_foreign_message_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_foreign_message_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalForeignMessageExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_foreign_message_extension) }
+  mutating func clearFuzzUnittest_optionalForeignMessageExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_foreign_message_extension) }
 
   var FuzzUnittest_optionalImportMessageExtension: Proto2UnittestImport_ImportMessage {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_import_message_extension, default: Proto2UnittestImport_ImportMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_optional_import_message_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_optional_import_message_extension)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2UnittestImport_ImportMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: FuzzUnittest_Extensions_optional_import_message_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `FuzzUnittest_Extensions_optional_import_message_extension`
   /// has been explicitly set.
   var hasFuzzUnittest_optionalImportMessageExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_import_message_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_import_message_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalImportMessageExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_import_message_extension) }
+  mutating func clearFuzzUnittest_optionalImportMessageExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_import_message_extension) }
 
   var FuzzUnittest_optionalNestedEnumExtension: FuzzUnittest_FuzzMostTypes.NestedEnum {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_nested_enum_extension, default: .foo) }
@@ -1114,7 +1739,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalNestedEnumExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_nested_enum_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_nested_enum_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalNestedEnumExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_nested_enum_extension) }
+  mutating func clearFuzzUnittest_optionalNestedEnumExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_nested_enum_extension) }
 
   var FuzzUnittest_optionalForeignEnumExtension: FuzzUnittest_ForeignEnum {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_foreign_enum_extension, default: .foreignFoo) }
@@ -1125,7 +1750,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalForeignEnumExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_foreign_enum_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_foreign_enum_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalForeignEnumExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_foreign_enum_extension) }
+  mutating func clearFuzzUnittest_optionalForeignEnumExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_foreign_enum_extension) }
 
   var FuzzUnittest_optionalImportEnumExtension: Proto2UnittestImport_ImportEnum {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_import_enum_extension, default: .importFoo) }
@@ -1136,7 +1761,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalImportEnumExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_import_enum_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_import_enum_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalImportEnumExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_import_enum_extension) }
+  mutating func clearFuzzUnittest_optionalImportEnumExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_import_enum_extension) }
 
   /// TODO: features.(pb.cpp).string_type=CORD is not supported for
   /// extension. Add features.(pb.cpp).string_type=CORD option back after it is
@@ -1150,7 +1775,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalCordExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_cord_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_cord_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalCordExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_cord_extension) }
+  mutating func clearFuzzUnittest_optionalCordExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_cord_extension) }
 
   var FuzzUnittest_optionalBytesCordExtension: Data {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_bytes_cord_extension, default: Data()) }
@@ -1161,139 +1786,307 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalBytesCordExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_bytes_cord_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_bytes_cord_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalBytesCordExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_bytes_cord_extension) }
+  mutating func clearFuzzUnittest_optionalBytesCordExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_bytes_cord_extension) }
 
   var FuzzUnittest_optionalPublicImportMessageExtension: Proto2UnittestImport_PublicImportMessage {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_public_import_message_extension, default: Proto2UnittestImport_PublicImportMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_optional_public_import_message_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_optional_public_import_message_extension)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2UnittestImport_PublicImportMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: FuzzUnittest_Extensions_optional_public_import_message_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `FuzzUnittest_Extensions_optional_public_import_message_extension`
   /// has been explicitly set.
   var hasFuzzUnittest_optionalPublicImportMessageExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_public_import_message_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_public_import_message_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalPublicImportMessageExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_public_import_message_extension) }
+  mutating func clearFuzzUnittest_optionalPublicImportMessageExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_public_import_message_extension) }
 
   var FuzzUnittest_optionalLazyMessageExtension: FuzzUnittest_FuzzMostTypes.NestedMessage {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_lazy_message_extension, default: FuzzUnittest_FuzzMostTypes.NestedMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_optional_lazy_message_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_optional_lazy_message_extension)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: FuzzUnittest_FuzzMostTypes.NestedMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: FuzzUnittest_Extensions_optional_lazy_message_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `FuzzUnittest_Extensions_optional_lazy_message_extension`
   /// has been explicitly set.
   var hasFuzzUnittest_optionalLazyMessageExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_lazy_message_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_lazy_message_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalLazyMessageExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_lazy_message_extension) }
+  mutating func clearFuzzUnittest_optionalLazyMessageExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_lazy_message_extension) }
 
   /// Repeated
   var FuzzUnittest_repeatedInt32Extension: [Int32] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_int32_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_int32_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_int32_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Int32].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_int32_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedInt64Extension: [Int64] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_int64_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_int64_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_int64_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Int64].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_int64_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedUint32Extension: [UInt32] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_uint32_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_uint32_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_uint32_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [UInt32].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_uint32_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedUint64Extension: [UInt64] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_uint64_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_uint64_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_uint64_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [UInt64].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_uint64_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedSint32Extension: [Int32] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_sint32_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_sint32_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_sint32_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Int32].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_sint32_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedSint64Extension: [Int64] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_sint64_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_sint64_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_sint64_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Int64].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_sint64_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedFixed32Extension: [UInt32] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_fixed32_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_fixed32_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_fixed32_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [UInt32].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_fixed32_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedFixed64Extension: [UInt64] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_fixed64_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_fixed64_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_fixed64_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [UInt64].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_fixed64_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedSfixed32Extension: [Int32] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_sfixed32_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_sfixed32_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_sfixed32_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Int32].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_sfixed32_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedSfixed64Extension: [Int64] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_sfixed64_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_sfixed64_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_sfixed64_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Int64].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_sfixed64_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedFloatExtension: [Float] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_float_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_float_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_float_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Float].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_float_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedDoubleExtension: [Double] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_double_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_double_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_double_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Double].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_double_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedBoolExtension: [Bool] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_bool_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_bool_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_bool_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Bool].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_bool_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedStringExtension: [String] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_string_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_string_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_string_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [String].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_string_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedBytesExtension: [Data] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_bytes_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_bytes_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_bytes_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Data].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_bytes_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedGroupExtension: [FuzzUnittest_RepeatedGroupExtension] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_group_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_group_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_group_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [FuzzUnittest_RepeatedGroupExtension].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_group_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedNestedMessageExtension: [FuzzUnittest_FuzzMostTypes.NestedMessage] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_nested_message_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_nested_message_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_nested_message_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [FuzzUnittest_FuzzMostTypes.NestedMessage].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_nested_message_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedForeignMessageExtension: [FuzzUnittest_ForeignMessage] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_foreign_message_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_foreign_message_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_foreign_message_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [FuzzUnittest_ForeignMessage].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_foreign_message_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedImportMessageExtension: [Proto2UnittestImport_ImportMessage] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_import_message_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_import_message_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_import_message_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Proto2UnittestImport_ImportMessage].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_import_message_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedNestedEnumExtension: [FuzzUnittest_FuzzMostTypes.NestedEnum] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_nested_enum_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_nested_enum_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_nested_enum_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [FuzzUnittest_FuzzMostTypes.NestedEnum].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_nested_enum_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedForeignEnumExtension: [FuzzUnittest_ForeignEnum] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_foreign_enum_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_foreign_enum_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_foreign_enum_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [FuzzUnittest_ForeignEnum].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_foreign_enum_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_repeatedImportEnumExtension: [Proto2UnittestImport_ImportEnum] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_import_enum_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_import_enum_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_import_enum_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Proto2UnittestImport_ImportEnum].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_import_enum_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   /// TODO: features.(pb.cpp).string_type=CORD is not supported for
@@ -1302,6 +2095,13 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var FuzzUnittest_repeatedCordExtension: [String] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_cord_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_cord_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_cord_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [String].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_cord_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   /// Singular with defaults
@@ -1314,7 +2114,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultInt32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_int32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_int32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultInt32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_int32_extension) }
+  mutating func clearFuzzUnittest_defaultInt32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_int32_extension) }
 
   var FuzzUnittest_defaultInt64Extension: Int64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_int64_extension, default: 42) }
@@ -1325,7 +2125,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultInt64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_int64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_int64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultInt64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_int64_extension) }
+  mutating func clearFuzzUnittest_defaultInt64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_int64_extension) }
 
   var FuzzUnittest_defaultUint32Extension: UInt32 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_uint32_extension, default: 43) }
@@ -1336,7 +2136,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultUint32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_uint32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_uint32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultUint32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_uint32_extension) }
+  mutating func clearFuzzUnittest_defaultUint32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_uint32_extension) }
 
   var FuzzUnittest_defaultUint64Extension: UInt64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_uint64_extension, default: 44) }
@@ -1347,7 +2147,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultUint64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_uint64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_uint64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultUint64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_uint64_extension) }
+  mutating func clearFuzzUnittest_defaultUint64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_uint64_extension) }
 
   var FuzzUnittest_defaultSint32Extension: Int32 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_sint32_extension, default: -45) }
@@ -1358,7 +2158,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultSint32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_sint32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_sint32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultSint32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_sint32_extension) }
+  mutating func clearFuzzUnittest_defaultSint32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_sint32_extension) }
 
   var FuzzUnittest_defaultSint64Extension: Int64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_sint64_extension, default: 46) }
@@ -1369,7 +2169,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultSint64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_sint64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_sint64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultSint64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_sint64_extension) }
+  mutating func clearFuzzUnittest_defaultSint64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_sint64_extension) }
 
   var FuzzUnittest_defaultFixed32Extension: UInt32 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_fixed32_extension, default: 47) }
@@ -1380,7 +2180,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultFixed32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_fixed32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_fixed32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultFixed32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_fixed32_extension) }
+  mutating func clearFuzzUnittest_defaultFixed32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_fixed32_extension) }
 
   var FuzzUnittest_defaultFixed64Extension: UInt64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_fixed64_extension, default: 48) }
@@ -1391,7 +2191,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultFixed64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_fixed64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_fixed64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultFixed64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_fixed64_extension) }
+  mutating func clearFuzzUnittest_defaultFixed64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_fixed64_extension) }
 
   var FuzzUnittest_defaultSfixed32Extension: Int32 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_sfixed32_extension, default: 49) }
@@ -1402,7 +2202,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultSfixed32Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_sfixed32_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_sfixed32_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultSfixed32Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_sfixed32_extension) }
+  mutating func clearFuzzUnittest_defaultSfixed32Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_sfixed32_extension) }
 
   var FuzzUnittest_defaultSfixed64Extension: Int64 {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_sfixed64_extension, default: -50) }
@@ -1413,7 +2213,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultSfixed64Extension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_sfixed64_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_sfixed64_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultSfixed64Extension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_sfixed64_extension) }
+  mutating func clearFuzzUnittest_defaultSfixed64Extension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_sfixed64_extension) }
 
   var FuzzUnittest_defaultFloatExtension: Float {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_float_extension, default: 51.5) }
@@ -1424,7 +2224,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultFloatExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_float_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_float_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultFloatExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_float_extension) }
+  mutating func clearFuzzUnittest_defaultFloatExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_float_extension) }
 
   var FuzzUnittest_defaultDoubleExtension: Double {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_double_extension, default: 52000) }
@@ -1435,7 +2235,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultDoubleExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_double_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_double_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultDoubleExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_double_extension) }
+  mutating func clearFuzzUnittest_defaultDoubleExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_double_extension) }
 
   var FuzzUnittest_defaultBoolExtension: Bool {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_bool_extension, default: true) }
@@ -1446,7 +2246,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultBoolExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_bool_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_bool_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultBoolExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_bool_extension) }
+  mutating func clearFuzzUnittest_defaultBoolExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_bool_extension) }
 
   var FuzzUnittest_defaultStringExtension: String {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_string_extension, default: "hello") }
@@ -1457,7 +2257,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultStringExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_string_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_string_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultStringExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_string_extension) }
+  mutating func clearFuzzUnittest_defaultStringExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_string_extension) }
 
   var FuzzUnittest_defaultBytesExtension: Data {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_bytes_extension, default: Data([119, 111, 114, 108, 100])) }
@@ -1468,7 +2268,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultBytesExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_bytes_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_bytes_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultBytesExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_bytes_extension) }
+  mutating func clearFuzzUnittest_defaultBytesExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_bytes_extension) }
 
   var FuzzUnittest_defaultNestedEnumExtension: FuzzUnittest_FuzzMostTypes.NestedEnum {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_nested_enum_extension, default: .bar) }
@@ -1479,7 +2279,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultNestedEnumExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_nested_enum_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_nested_enum_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultNestedEnumExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_nested_enum_extension) }
+  mutating func clearFuzzUnittest_defaultNestedEnumExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_nested_enum_extension) }
 
   var FuzzUnittest_defaultForeignEnumExtension: FuzzUnittest_ForeignEnum {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_foreign_enum_extension, default: .foreignBar) }
@@ -1490,7 +2290,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultForeignEnumExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_foreign_enum_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_foreign_enum_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultForeignEnumExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_foreign_enum_extension) }
+  mutating func clearFuzzUnittest_defaultForeignEnumExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_foreign_enum_extension) }
 
   var FuzzUnittest_defaultImportEnumExtension: Proto2UnittestImport_ImportEnum {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_default_import_enum_extension, default: .importBar) }
@@ -1501,7 +2301,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultImportEnumExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_import_enum_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_import_enum_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultImportEnumExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_import_enum_extension) }
+  mutating func clearFuzzUnittest_defaultImportEnumExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_import_enum_extension) }
 
   /// TODO: features.(pb.cpp).string_type=CORD is not supported for
   /// extension. Add features.(pb.cpp).string_type=CORD option back after it is
@@ -1515,7 +2315,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_defaultCordExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_default_cord_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_default_cord_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_defaultCordExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_default_cord_extension) }
+  mutating func clearFuzzUnittest_defaultCordExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_default_cord_extension) }
 
   var FuzzUnittest_optionalUtf8StringExtension: String {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_optional_utf8_string_extension, default: String()) }
@@ -1526,27 +2326,48 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_optionalUtf8StringExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_Extensions_optional_utf8_string_extension) }
   /// Clears the value of extension `FuzzUnittest_Extensions_optional_utf8_string_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_optionalUtf8StringExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_Extensions_optional_utf8_string_extension) }
+  mutating func clearFuzzUnittest_optionalUtf8StringExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_Extensions_optional_utf8_string_extension) }
 
   var FuzzUnittest_repeatedUtf8StringExtension: [String] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_Extensions_repeated_utf8_string_extension, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_Extensions_repeated_utf8_string_extension, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_Extensions_repeated_utf8_string_extension)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [String].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_Extensions_repeated_utf8_string_extension, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var FuzzUnittest_TestRequired_single: FuzzUnittest_TestRequired {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_TestRequired.Extensions.single, default: FuzzUnittest_TestRequired()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_TestRequired.Extensions.single, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_TestRequired.Extensions.single)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: FuzzUnittest_TestRequired.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: FuzzUnittest_TestRequired.Extensions.single, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `FuzzUnittest_TestRequired.Extensions.single`
   /// has been explicitly set.
   var hasFuzzUnittest_TestRequired_single: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_TestRequired.Extensions.single) }
   /// Clears the value of extension `FuzzUnittest_TestRequired.Extensions.single`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_TestRequired_single() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_TestRequired.Extensions.single) }
+  mutating func clearFuzzUnittest_TestRequired_single() { _protobuf_clearExtensionValue(of: FuzzUnittest_TestRequired.Extensions.single) }
 
   var FuzzUnittest_TestRequired_multi: [FuzzUnittest_TestRequired] {
     get { _protobuf_extensionStorage().value(of: FuzzUnittest_TestRequired.Extensions.multi, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: FuzzUnittest_TestRequired.Extensions.multi, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: FuzzUnittest_TestRequired.Extensions.multi)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [FuzzUnittest_TestRequired].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: FuzzUnittest_TestRequired.Extensions.multi, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   /// Check for bug where string extensions declared in tested scope did not
@@ -1560,7 +2381,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_TestNestedExtension_test: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_TestNestedExtension.Extensions.test) }
   /// Clears the value of extension `FuzzUnittest_TestNestedExtension.Extensions.test`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_TestNestedExtension_test() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_TestNestedExtension.Extensions.test) }
+  mutating func clearFuzzUnittest_TestNestedExtension_test() { _protobuf_clearExtensionValue(of: FuzzUnittest_TestNestedExtension.Extensions.test) }
 
   /// Used to test if generated extension name is correct when there are
   /// underscores.
@@ -1573,7 +2394,7 @@ nonisolated extension FuzzUnittest_FuzzMostExtensions {
   var hasFuzzUnittest_TestNestedExtension_nestedStringExtension: Bool { _protobuf_extensionStorage().hasValue(for: FuzzUnittest_TestNestedExtension.Extensions.nested_string_extension) }
   /// Clears the value of extension `FuzzUnittest_TestNestedExtension.Extensions.nested_string_extension`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearFuzzUnittest_TestNestedExtension_nestedStringExtension() { _protobuf_uniqueExtensionStorage().clearValue(of: FuzzUnittest_TestNestedExtension.Extensions.nested_string_extension) }
+  mutating func clearFuzzUnittest_TestNestedExtension_nestedStringExtension() { _protobuf_clearExtensionValue(of: FuzzUnittest_TestNestedExtension.Extensions.nested_string_extension) }
 
 }
 

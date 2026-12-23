@@ -18,6 +18,14 @@ import FoundationEssentials
 import Foundation
 #endif
 
+#if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+// Single-threaded WebAssembly (for example, Embedded Swift): there is nothing to synchronize.
+#elseif canImport(Darwin)
+private import _SwiftProtobufAtomics
+#elseif canImport(Synchronization)
+private import Synchronization
+#endif
+
 /// Describes the layout of a message with enough detail that the runtime library can serialize and
 /// parse the message in all the required formats and manage its internal storage.
 public final class MessageSchema: @unchecked Sendable {
@@ -213,6 +221,83 @@ public final class MessageSchema: @unchecked Sendable {
     /// decompressed.
     private let reflectionCache: ReflectionTable.Cache
 
+    /// Guards one-time lazy initialization of `_defaultStorage` across all schemas.
+    private static let defaultStorageLock = Lock()
+
+    /// Lazily allocated shared empty `MessageStorage` returned by `defaultStorage`.
+    ///
+    /// All access to this field is guarded by `defaultStorageLock` (except on single-threaded WebAssembly).
+    /// Once initialized, this storage is never mutated or replaced.
+    private var _defaultStorage: MessageStorage?
+
+    #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+    // Single-threaded WebAssembly: `_defaultStorage` needs no synchronization.
+    #elseif canImport(Darwin)
+    /// A 1-word atomic pointer slot publishing the unretained pointer to `_defaultStorage`, or `nil` for map-entry
+    /// schemas that never need a shared default storage.
+    private let _defaultStorageSlot: UnsafeMutablePointer<UnsafeRawPointer?>?
+    #elseif canImport(Synchronization)
+    /// Inline atomic pointer publishing the unretained pointer to `_defaultStorage`.
+    private let _defaultStorageSlot: Atomic<UnsafeRawPointer?>
+    #endif
+
+    /// A shared, immutable empty `MessageStorage` instance for messages with this schema.
+    ///
+    /// Generated `init()` methods and unset submessage getters return this shared storage with zero
+    /// heap allocations; the first mutation copies it into a fresh unique `MessageStorage`.
+    @_spi(ForGeneratedCodeOnly)
+    public var defaultStorage: MessageStorage {
+        defer { withExtendedLifetime(self) {} }
+        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+        if let storage = _defaultStorage {
+            return storage
+        }
+        let storage = MessageStorage(defaultForSchema: self)
+        _defaultStorage = storage
+        return storage
+        #elseif canImport(Darwin)
+        if let slot = _defaultStorageSlot, let ptr = _pb_atomic_load_acquire(UnsafePointer(slot)) {
+            return Unmanaged<MessageStorage>.fromOpaque(ptr).takeUnretainedValue()
+        }
+        return _initializeDefaultStorage()
+        #elseif canImport(Synchronization)
+        if let ptr = _defaultStorageSlot.load(ordering: .acquiring) {
+            return Unmanaged<MessageStorage>.fromOpaque(ptr).takeUnretainedValue()
+        }
+        return _initializeDefaultStorage()
+        #else
+        return _initializeDefaultStorage()
+        #endif
+    }
+
+    @inline(never)
+    private func _initializeDefaultStorage() -> MessageStorage {
+        Self.defaultStorageLock.withLock {
+            if let storage = _defaultStorage {
+                return storage
+            }
+            let storage = MessageStorage(defaultForSchema: self)
+            _defaultStorage = storage
+            #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+            // Single-threaded WebAssembly: no atomic slot.
+            #elseif canImport(Darwin)
+            if let slot = _defaultStorageSlot {
+                _pb_atomic_store_release(slot, UnsafeRawPointer(Unmanaged.passUnretained(storage).toOpaque()))
+            }
+            #elseif canImport(Synchronization)
+            _defaultStorageSlot.store(
+                UnsafeRawPointer(Unmanaged.passUnretained(storage).toOpaque()),
+                ordering: .releasing
+            )
+            #endif
+            return storage
+        }
+    }
+
+    /// Optional per-schema lock-free cache of resolved submessage/enum schemas, enabled for
+    /// weak-import schemas so repeated field lookups avoid `DynamicSymbolCache.shared.lock`.
+    private let subschemaCache: ResolvedSubschemaCache?
+
     /// A key that can be used to uniquely identify a message schema in a hashed collection.
     var key: Key {
         Key(value: schema.baseAddress!)
@@ -273,6 +358,7 @@ public final class MessageSchema: @unchecked Sendable {
             reflection: .compressed(reflection.rawBufferPointer),
             invokeWitness: Self.resolveLazyWitness(named: witnessSymbol),
             submessageOrEnumResolver: submessageOrEnumResolver,
+            cacheSubschemas: true,
             dynamicLookupThunk: dynamicLookupThunk
         )
     }
@@ -313,6 +399,7 @@ public final class MessageSchema: @unchecked Sendable {
             reflection: .unloaded(reflectionSymbol),
             invokeWitness: Self.resolveLazyWitness(named: witnessSymbol),
             submessageOrEnumResolver: submessageOrEnumResolver,
+            cacheSubschemas: true,
             dynamicLookupThunk: dynamicLookupThunk
         )
     }
@@ -438,6 +525,7 @@ public final class MessageSchema: @unchecked Sendable {
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
         submessageOrEnumResolver: @escaping SubmessageOrEnumResolver,
+        cacheSubschemas: Bool = false,
         dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         precondition(
@@ -449,16 +537,19 @@ public final class MessageSchema: @unchecked Sendable {
             reflection: reflection,
             invokeWitness: invokeWitness,
             submessageOrEnumResolver: submessageOrEnumResolver,
+            cacheSubschemas: cacheSubschemas,
             dynamicLookupThunk: dynamicLookupThunk
         )
     }
 
     /// Creates a new message schema and submessage operations from a raw schema buffer.
+    @inline(never)
     private init(
         schemaBuffer: UnsafeRawBufferPointer,
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
         submessageOrEnumResolver: @escaping SubmessageOrEnumResolver,
+        cacheSubschemas: Bool = false,
         dynamicLookupThunk: DynamicLookupThunk? = nil
     ) {
         assert(
@@ -489,6 +580,23 @@ public final class MessageSchema: @unchecked Sendable {
         self.schema = schemaBuffer
         self.reflection = reflection
         self.reflectionCache = ReflectionTable.Cache(for: reflection)
+        self._defaultStorage = nil
+        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+        // Single-threaded WebAssembly: no slot needed.
+        #elseif canImport(Darwin)
+        let isMapEntry =
+            (schemaBuffer.load(fromByteOffset: 3, as: UInt8.self) & ExtensibilityMode.bitMask)
+            == ExtensibilityMode.mapEntry.rawValue
+        if isMapEntry {
+            self._defaultStorageSlot = nil
+        } else {
+            let slot = UnsafeMutablePointer<UnsafeRawPointer?>.allocate(capacity: 1)
+            slot.initialize(to: nil)
+            self._defaultStorageSlot = slot
+        }
+        #elseif canImport(Synchronization)
+        self._defaultStorageSlot = Atomic(nil)
+        #endif
         #if arch(wasm32) || hasFeature(Embedded)
         guard let invokeWitness else {
             preconditionFailure(
@@ -502,6 +610,21 @@ public final class MessageSchema: @unchecked Sendable {
         self.invokeWitness = invokeWitness ?? { _ in }
         #endif
         self.submessageOrEnumResolver = submessageOrEnumResolver
+        if cacheSubschemas {
+            var maxSubmessageIndex = 0
+            let totalFields = Self.fieldCount(from: schemaBuffer)
+            for i in 0..<totalFields {
+                let fieldOffset = messageSchemaHeaderSize + i * fieldSchemaSize
+                let field = Field(start: schemaBuffer.baseAddress! + fieldOffset, count: fieldSchemaSize)
+                let idx = field.submessageIndex
+                if idx > maxSubmessageIndex {
+                    maxSubmessageIndex = idx
+                }
+            }
+            self.subschemaCache = maxSubmessageIndex > 0 ? ResolvedSubschemaCache(count: maxSubmessageIndex) : nil
+        } else {
+            self.subschemaCache = nil
+        }
 
         // Referencing the thunk forces it to be retained by the compiler if the schema
         // itself is retained; see the comments in `WeakLinkageSupport.swift` for more details.
@@ -615,6 +738,11 @@ public final class MessageSchema: @unchecked Sendable {
                     )
                     messagePointer.initialize(to: SwiftProtobuf_ImplicitWeakMessage(schema: self))
                     result.pointee = Unmanaged.passUnretained(messagePointer.pointee.storageForRuntime)
+                case .messageInitializeDefault(let pointer):
+                    pointer.bindMemory(
+                        to: SwiftProtobuf_ImplicitWeakMessage.self,
+                        capacity: 1
+                    ).initialize(to: SwiftProtobuf_ImplicitWeakMessage(defaultStorageFor: self))
                 case .arrayAppendNew(let pointer, let result):
                     let arrayPointer = pointer.bindMemory(
                         to: [SwiftProtobuf_ImplicitWeakMessage].self,
@@ -629,6 +757,15 @@ public final class MessageSchema: @unchecked Sendable {
         }
         #endif
     }
+
+    #if canImport(Darwin)
+    deinit {
+        if let slot = _defaultStorageSlot {
+            slot.deinitialize(count: 1)
+            slot.deallocate()
+        }
+    }
+    #endif
 }
 
 extension MessageSchema {
@@ -953,7 +1090,17 @@ extension MessageSchema {
     /// - Precondition: The field must be a message, group, or map field.
     @usableFromInline
     package func messageSchema(for field: Field) -> MessageSchema {
-        switch submessageOrEnumResolver(SubmessageOrEnumToken(index: field.submessageIndex)) {
+        let index = field.submessageIndex
+        if let subschemaCache {
+            return subschemaCache.messageSchema(at: index) {
+                resolveMessageSchema(forSubmessageIndex: index)
+            }
+        }
+        return resolveMessageSchema(forSubmessageIndex: index)
+    }
+
+    private func resolveMessageSchema(forSubmessageIndex index: Int) -> MessageSchema {
+        switch submessageOrEnumResolver(SubmessageOrEnumToken(index: index)) {
         case nil:
             #if arch(wasm32) || hasFeature(Embedded)
             preconditionFailure(
@@ -979,7 +1126,17 @@ extension MessageSchema {
     /// - Precondition: The field must be an enum field.
     @usableFromInline
     func enumSchema(for field: Field) -> EnumSchema {
-        switch submessageOrEnumResolver(SubmessageOrEnumToken(index: field.submessageIndex)) {
+        let index = field.submessageIndex
+        if let subschemaCache {
+            return subschemaCache.enumSchema(at: index) {
+                resolveEnumSchema(forSubmessageIndex: index)
+            }
+        }
+        return resolveEnumSchema(forSubmessageIndex: index)
+    }
+
+    private func resolveEnumSchema(forSubmessageIndex index: Int) -> EnumSchema {
+        switch submessageOrEnumResolver(SubmessageOrEnumToken(index: index)) {
         case nil:
             #if arch(wasm32) || hasFeature(Embedded)
             preconditionFailure(

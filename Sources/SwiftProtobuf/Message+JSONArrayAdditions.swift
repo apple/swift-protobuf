@@ -140,7 +140,8 @@ extension Message {
                         if !allowsNullElements, try reader.consumeNullIfPresent() {
                             throw reader.parsingError(reason: "null is not allowed here")
                         }
-                        let message = Self()
+                        var message = Self()
+                        message._protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
                         try reader.withReaderForNextObject(expectedSchema: message.messageSchema) { subReader in
                             try message.storageForRuntime.merge(byParsingJSONFrom: &subReader)
                         }

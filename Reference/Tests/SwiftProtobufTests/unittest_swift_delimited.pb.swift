@@ -44,52 +44,112 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
   /// declared in the same scope.
   var groupLike: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `groupLike` has been explicitly set.
   var hasGroupLike: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `groupLike`. Subsequent reads from it will return its default value.
-  mutating func clearGroupLike() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike.self, hasBit: (0, 1)) }
+  mutating func clearGroupLike() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike.self, hasBit: (0, 1))
+  }
 
   /// Not group-like because the field name doesn't match the message type name.
   var delimitedField: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLikeType {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLikeType.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `delimitedField` has been explicitly set.
   var hasDelimitedField: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `delimitedField`. Subsequent reads from it will return its default value.
-  mutating func clearDelimitedField() { _uniqueStorage().clearValue(atIndex: 1, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLikeType.self, hasBit: (0, 2)) }
+  mutating func clearDelimitedField() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLikeType.self, hasBit: (0, 2))
+  }
 
   /// Not group-like because the field name doesn't match the message type name.
   var notgrouplike: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike {
     get { _storage.messageValue(atIndex: 2, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 2, hasBit: (0, 4), as: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `notgrouplike` has been explicitly set.
   var hasNotgrouplike: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `notgrouplike`. Subsequent reads from it will return its default value.
-  mutating func clearNotgrouplike() { _uniqueStorage().clearValue(atIndex: 2, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike.self, hasBit: (0, 4)) }
+  mutating func clearNotgrouplike() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike.self, hasBit: (0, 4))
+  }
 
   /// Group-like with an underscore in its name.
   var delimitedGroup: SwiftProtoTesting_Delimited_DelimitedNamesMessage.Delimited_Group {
     get { _storage.messageValue(atIndex: 3, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 3, hasBit: (0, 8), as: SwiftProtoTesting_Delimited_DelimitedNamesMessage.Delimited_Group.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `delimitedGroup` has been explicitly set.
   var hasDelimitedGroup: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `delimitedGroup`. Subsequent reads from it will return its default value.
-  mutating func clearDelimitedGroup() { _uniqueStorage().clearValue(atIndex: 3, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.Delimited_Group.self, hasBit: (0, 8)) }
+  mutating func clearDelimitedGroup() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 3, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.Delimited_Group.self, hasBit: (0, 8))
+  }
 
   /// Group-like with a custom JSON name.
   var customJson: SwiftProtoTesting_Delimited_DelimitedNamesMessage.CustomJson {
     get { _storage.messageValue(atIndex: 4, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 4, hasBit: (0, 16), as: SwiftProtoTesting_Delimited_DelimitedNamesMessage.CustomJson.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `customJson` has been explicitly set.
   var hasCustomJson: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `customJson`. Subsequent reads from it will return its default value.
-  mutating func clearCustomJson() { _uniqueStorage().clearValue(atIndex: 4, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.CustomJson.self, hasBit: (0, 16)) }
+  mutating func clearCustomJson() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 4, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.CustomJson.self, hasBit: (0, 16))
+  }
 
   nonisolated struct GroupLike: @unchecked Swift.Sendable {
     // SwiftProtobuf.Message conformance is added in an extension below. See the
@@ -98,21 +158,24 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
 
     var a: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `a` has been explicitly set.
     var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearA() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
   nonisolated struct GroupLikeType: @unchecked Swift.Sendable {
@@ -122,21 +185,24 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
 
     var a: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `a` has been explicitly set.
     var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearA() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
   nonisolated struct Delimited_Group: @unchecked Swift.Sendable {
@@ -146,21 +212,24 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
 
     var a: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `a` has been explicitly set.
     var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearA() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
   nonisolated struct CustomJson: @unchecked Swift.Sendable {
@@ -170,31 +239,30 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
 
     var a: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `a` has been explicitly set.
     var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearA() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

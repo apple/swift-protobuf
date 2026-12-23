@@ -20,107 +20,221 @@ import Foundation
 
 /// The storage for a single extension field in a message.
 ///
-/// This can be thought of as a miniature version of `MessageStorage`, but which only holds the
-/// value for a single field. Just as `MessageStorage` is self-describing (it contains its own
-/// `_MessageLayout`), each extension value is self-describing (it contains its own
-/// `_MessageExtension`).
+/// This can be thought of as a miniature version of `MessageStorage`, but which only holds the value for a single
+/// field. Just as `MessageStorage` is self-describing (it contains its own `MessageSchema`), each extension value is
+/// self-describing (it contains its own `ExtensionSchema`).
 ///
-/// These values are non-copyable because each one uniquely owns its heap storage (if any), which
-/// is deinitialized and deallocated when the value is destroyed. They should not escape the
-/// owning `ExtensionStorage`, so they provide some low-level unsafe pointer APIs that would
-/// otherwise be dangerous.
+/// Values whose size and alignment fit inside the 24-byte `InlineStorage` buffer (which covers scalars, enum `Int32`
+/// raw values, `String`, `Data`, `Array`, and `Message` on both 32-bit and 64-bit platforms today) are stored directly
+/// inline with zero per-value heap allocations. If any type (such as a non-ABI-stable stdlib or Foundation type on
+/// Linux) ever exceeds `InlineStorage`, `ExtensionValueStorage` transparently allocates a heap box and stores its
+/// pointer in the first word of `storage`.
+///
+/// These values are non-copyable because each one uniquely owns its stored value (and any fallback heap allocation),
+/// which is deinitialized when the value is destroyed.
 @usableFromInline package struct ExtensionValueStorage: ~Copyable {
+    @usableFromInline typealias InlineStorage = (UInt64, UInt64, UInt64)
+
     /// The message extension that this field represents.
     @usableFromInline let schema: ExtensionSchema
 
-    /// The storage for the value.
+    /// Inline 24-byte storage for the extension value, or an `UnsafeMutableRawPointer` to a heap-allocated box in its
+    /// leading bytes when `Value` does not fit in `InlineStorage`.
     ///
-    /// POD types (`bool`, integers, floating point values) are stored inline. Enums are stored as
-    /// their `Int32` raw value, also inline. Non-POD types (strings, data, repeated fields) are
-    /// copied into a single-element heap-allocated block and the bit pattern of the pointer to
-    /// that block is stored here.
-    @usableFromInline let storage: UInt64
+    /// At rest, this storage is always bound to `InlineStorage`. Any typed inline access temporarily binds the raw
+    /// bytes to the concrete value type and rebinds them back to `InlineStorage` before returning.
+    @usableFromInline var storage: InlineStorage
+
+    /// Returns whether values of type `Value` fit inside `InlineStorage`.
+    @_alwaysEmitIntoClient @inline(__always)
+    static func isStoredInline<Value>(_: Value.Type) -> Bool {
+        MemoryLayout<Value>.size <= MemoryLayout<InlineStorage>.size
+            && MemoryLayout<Value>.alignment <= MemoryLayout<InlineStorage>.alignment
+    }
+
+    /// Returns the byte layout `(size, alignment)` of values described by `schema`, used only on the cold
+    /// heap-allocation path of `init(initializingSchema:with:)`.
+    @usableFromInline @inline(never)
+    static func valueLayout(for schema: ExtensionSchema) -> (size: Int, alignment: Int) {
+        let field = schema.field
+        if field.fieldMode.cardinality == .array {
+            // Every `Array<Element>` instantiation shares the same struct layout as `[Int]`.
+            return (MemoryLayout<[Int]>.size, MemoryLayout<[Int]>.alignment)
+        }
+        switch field.rawFieldType {
+        case .bytes:
+            return (MemoryLayout<Data>.size, MemoryLayout<Data>.alignment)
+        case .string:
+            return (MemoryLayout<String>.size, MemoryLayout<String>.alignment)
+        case .group, .message:
+            // Every table-driven `Message` struct wraps a single `MessageStorage` reference.
+            return (
+                MemoryLayout<SwiftProtobuf_ImplicitWeakMessage>.size,
+                MemoryLayout<SwiftProtobuf_ImplicitWeakMessage>.alignment
+            )
+        default:
+            // All remaining scalar types (`Bool`, 32-bit/64-bit numbers, enum raw values) are at
+            // most 8 bytes and always fit in `InlineStorage`.
+            preconditionFailure("Scalar extension types always fit in InlineStorage")
+        }
+    }
+
+    /// Returns whether values described by `schema` are stored inline in `storage`.
+    @usableFromInline
+    static func isValueStoredInline(for schema: ExtensionSchema) -> Bool {
+        let field = schema.field
+        if field.fieldMode.cardinality == .array {
+            return isStoredInline([Int].self)
+        }
+        switch field.rawFieldType {
+        case .bytes: return isStoredInline(Data.self)
+        case .string: return isStoredInline(String.self)
+        case .group, .message: return isStoredInline(SwiftProtobuf_ImplicitWeakMessage.self)
+        default: return true
+        }
+    }
+
+    /// Packs a heap-box pointer into the leading bytes of `InlineStorage`.
+    @_alwaysEmitIntoClient @inline(__always)
+    private static func packHeapPointer(_ pointer: UnsafeMutableRawPointer) -> InlineStorage {
+        var storage: InlineStorage = (0, 0, 0)
+        withUnsafeMutableBytes(of: &storage) { bytes in
+            bytes.storeBytes(of: pointer, as: UnsafeMutableRawPointer.self)
+        }
+        return storage
+    }
+
+    /// Reads the heap-box pointer stored in the leading bytes of `storage`.
+    @_alwaysEmitIntoClient @inline(__always)
+    static func unpackHeapPointer(from storage: InlineStorage) -> UnsafeMutableRawPointer {
+        withUnsafeBytes(of: storage) { bytes in
+            bytes.load(as: UnsafeMutableRawPointer.self)
+        }
+    }
 
     /// Creates a new extension storage value for the given `BitwiseCopyable` value.
     @_alwaysEmitIntoClient @inline(__always)
     init<Value: BitwiseCopyable>(schema: ExtensionSchema, value: Value) {
-        precondition(MemoryLayout<Value>.size <= 8, "POD types must be 64 or fewer bits")
-
-        // Copy the bits of the value into the storage inline.
-        var storage: UInt64 = 0
-        withUnsafeMutableBytes(of: &storage) { storageBuffer in
-            storageBuffer.storeBytes(of: value, as: Value.self)
-        }
         self.schema = schema
-        self.storage = storage
+        if Self.isStoredInline(Value.self) {
+            var storage: InlineStorage = (0, 0, 0)
+            withUnsafeMutableBytes(of: &storage) { storageBuffer in
+                storageBuffer.storeBytes(of: value, as: Value.self)
+            }
+            self.storage = storage
+        } else {
+            let pointer = UnsafeMutablePointer<Value>.allocate(capacity: 1)
+            pointer.initialize(to: value)
+            self.storage = Self.packHeapPointer(UnsafeMutableRawPointer(pointer))
+        }
     }
 
-    /// Creates a new extension storage value for the given non-POD value (string, data, repeated
-    /// fields).
+    /// Creates a new extension storage value for the given non-POD value (`String`, `Data`, `Message`, or repeated
+    /// array).
     @_alwaysEmitIntoClient @inline(__always)
     init<Value>(schema: ExtensionSchema, value: Value) {
         self.schema = schema
-        let typedStorage = UnsafeMutablePointer<Value>.allocate(capacity: 1)
-        typedStorage.initialize(to: value)
-        self.storage = UInt64(UInt(bitPattern: typedStorage))
+        if Self.isStoredInline(Value.self) {
+            var storage: InlineStorage = (0, 0, 0)
+            withUnsafeMutableBytes(of: &storage) { bytes in
+                let rebound = bytes.bindMemory(to: Value.self)
+                rebound.baseAddress!.initialize(to: value)
+                _ = bytes.bindMemory(to: InlineStorage.self)
+            }
+            self.storage = storage
+        } else {
+            let pointer = UnsafeMutablePointer<Value>.allocate(capacity: 1)
+            pointer.initialize(to: value)
+            self.storage = Self.packHeapPointer(UnsafeMutableRawPointer(pointer))
+        }
     }
 
-    /// Creates a new extension storage value with uninitialized heap storage for a message, group,
-    /// or repeated enum value.
+    /// Creates a new extension storage value by invoking `initializer` with a mutable raw pointer to the uninitialized
+    /// storage for `schema`.
     ///
-    /// The caller must initialize the heap storage (using the appropriate witness) before the
-    /// value is destroyed, because destroying it deinitializes that storage.
-    @_alwaysEmitIntoClient @inline(__always)
-    init(uninitializedMessageExtensionField schema: ExtensionSchema) {
+    /// The closure must initialize the pointed-to storage with a valid value matching `schema` (for example via a
+    /// message or enum witness) before returning, because `deinit` will deinitialize that storage when this value is
+    /// destroyed.
+    @usableFromInline
+    init(
+        initializingSchema schema: ExtensionSchema,
+        with initializer: (UnsafeMutableRawPointer) -> Void
+    ) {
         self.schema = schema
-        let pointer = UnsafeMutablePointer<UnsafeRawPointer>.allocate(capacity: 1)
-        self.storage = UInt64(UInt(bitPattern: pointer))
+        if Self.isValueStoredInline(for: schema) {
+            self.storage = (0, 0, 0)
+            withUnsafeMutableBytes(of: &self.storage) { bytes in
+                initializer(bytes.baseAddress!)
+                _ = bytes.bindMemory(to: InlineStorage.self)
+            }
+        } else {
+            let layout = Self.valueLayout(for: schema)
+            let pointer = UnsafeMutableRawPointer.allocate(
+                byteCount: layout.size,
+                alignment: layout.alignment
+            )
+            initializer(pointer)
+            self.storage = Self.packHeapPointer(pointer)
+        }
     }
 
-    /// Creates a new extension storage value that is a bitwise copy of the given trivial (POD or
-    /// singular enum) value.
+    /// Creates a new extension storage value that is a bitwise copy of the given trivial (POD or singular enum) value.
     ///
-    /// - Precondition: `other` must not hold a pointer to heap-allocated storage.
+    /// - Precondition: `other` must hold a trivial value stored inline that requires no deinitialization.
     init(bitwiseCopyingTrivialValueOf other: borrowing ExtensionValueStorage) {
+        assert(Self.isValueStoredInline(for: other.schema))
         self.schema = other.schema
         self.storage = other.storage
     }
 
-    /// Deinitializes the value stored in the receiver and deallocates its heap storage if it uses
-    /// any.
+    /// Deinitializes the stored value and frees any fallback heap allocation.
     deinit {
-        let field = schema.field
+        let ext = schema
+        if Self.isValueStoredInline(for: ext) {
+            var raw = storage
+            withUnsafeMutableBytes(of: &raw) { bytes in
+                Self.deinitializeValue(at: bytes.baseAddress!, ext: ext)
+                _ = bytes.bindMemory(to: InlineStorage.self)
+            }
+        } else {
+            let pointer = Self.unpackHeapPointer(from: storage)
+            Self.deinitializeValue(at: pointer, ext: ext)
+            pointer.deallocate()
+        }
+    }
+
+    /// Deinitializes the value stored at `pointer` according to `ext`'s field type.
+    @inline(never)
+    private static func deinitializeValue(at pointer: UnsafeMutableRawPointer, ext: ExtensionSchema) {
+        let field = ext.field
         switch field.fieldMode.cardinality {
         case .map:
             preconditionFailure("Unreachable")
 
         case .array:
             switch field.rawFieldType {
-            case .bool: release(type: [Bool].self)
-            case .bytes: release(type: [Data].self)
-            case .double: release(type: [Double].self)
+            case .bool: pointer.bindMemory(to: [Bool].self, capacity: 1).deinitialize(count: 1)
+            case .bytes: pointer.bindMemory(to: [Data].self, capacity: 1).deinitialize(count: 1)
+            case .double: pointer.bindMemory(to: [Double].self, capacity: 1).deinitialize(count: 1)
             case .enum:
-                schema.enumSchema.invokeWitness(.arrayDeinitialize(pointer: unsafeMutableRawPointer))
-                unsafeMutableRawPointer.deallocate()
+                ext.enumSchema.invokeWitness(.arrayDeinitialize(pointer: pointer))
             case .group, .message:
-                schema.messageSchema.invokeWitness(.arrayDeinitialize(pointer: unsafeMutableRawPointer))
-                unsafeMutableRawPointer.deallocate()
-            case .fixed32, .uint32: release(type: [UInt32].self)
-            case .fixed64, .uint64: release(type: [UInt64].self)
-            case .float: release(type: [Float].self)
-            case .int32, .sfixed32, .sint32: release(type: [Int32].self)
-            case .int64, .sfixed64, .sint64: release(type: [Int64].self)
-            case .string: release(type: [String].self)
+                ext.messageSchema.invokeWitness(.arrayDeinitialize(pointer: pointer))
+            case .fixed32, .uint32: pointer.bindMemory(to: [UInt32].self, capacity: 1).deinitialize(count: 1)
+            case .fixed64, .uint64: pointer.bindMemory(to: [UInt64].self, capacity: 1).deinitialize(count: 1)
+            case .float: pointer.bindMemory(to: [Float].self, capacity: 1).deinitialize(count: 1)
+            case .int32, .sfixed32, .sint32: pointer.bindMemory(to: [Int32].self, capacity: 1).deinitialize(count: 1)
+            case .int64, .sfixed64, .sint64: pointer.bindMemory(to: [Int64].self, capacity: 1).deinitialize(count: 1)
+            case .string: pointer.bindMemory(to: [String].self, capacity: 1).deinitialize(count: 1)
             default: preconditionFailure("Unreachable")
             }
 
         case .scalar:
             switch field.rawFieldType {
-            case .bytes: release(type: Data.self)
-            case .string: release(type: String.self)
+            case .bytes: pointer.bindMemory(to: Data.self, capacity: 1).deinitialize(count: 1)
+            case .string: pointer.bindMemory(to: String.self, capacity: 1).deinitialize(count: 1)
             case .group, .message:
-                schema.messageSchema.invokeWitness(.messageDeinitialize(pointer: unsafeMutableRawPointer))
-                unsafeMutableRawPointer.deallocate()
+                ext.messageSchema.invokeWitness(.messageDeinitialize(pointer: pointer))
             default:
                 // Ignore trivial fields; no deinitialization is necessary.
                 break
@@ -131,54 +245,86 @@ import Foundation
         }
     }
 
-    /// Deinitializes the stored value in the receiver and then deallocates its heap storage.
-    ///
-    /// - Precondition: This must only be called on values for which `storage` is a pointer to
-    ///   heap-allocated storage.
-    @_alwaysEmitIntoClient @inline(__always)
-    private func release<Value>(type: Value.Type) {
-        let pointer = UnsafeMutablePointer<Value>(bitPattern: Int(truncatingIfNeeded: Int64(bitPattern: storage)))!
-        pointer.deinitialize(count: 1)
-        pointer.deallocate()
-    }
-
     /// Returns the value of the extension field, assuming it is a POD type.
     @_alwaysEmitIntoClient @inline(__always)
     func value<Value: BitwiseCopyable>(as type: Value.Type) -> Value {
-        var storage = storage
-        return withUnsafeBytes(of: &storage) { storageBuffer in
-            storageBuffer.load(as: Value.self)
+        if Self.isStoredInline(Value.self) {
+            return withUnsafeBytes(of: storage) { storageBuffer in
+                storageBuffer.load(as: Value.self)
+            }
+        } else {
+            return Self.unpackHeapPointer(from: storage).load(as: Value.self)
         }
     }
 
-    /// Returns the value of the extension field, assuming it is a heap-allocated non-POD type.
+    /// Returns a copy of the value of the extension field, assuming it is a non-POD type.
     @_alwaysEmitIntoClient @inline(__always)
     func value<Value>(as type: Value.Type) -> Value {
-        UnsafePointer<Value>(bitPattern: Int(truncatingIfNeeded: Int64(bitPattern: storage)))!.pointee
+        if Self.isStoredInline(Value.self) {
+            var raw = storage
+            return withUnsafeMutableBytes(of: &raw) { bytes in
+                let rebound = bytes.bindMemory(to: Value.self)
+                defer { _ = bytes.bindMemory(to: InlineStorage.self) }
+                return rebound.baseAddress!.pointee
+            }
+        } else {
+            return Self.unpackHeapPointer(from: storage).assumingMemoryBound(to: Value.self).pointee
+        }
     }
 
-    /// Returns the raw pointer to the value of the extension field.
+    /// Calls `body` with a read-only raw pointer to the stored value bytes.
     ///
-    /// The returned pointer must not escape the `ExtensionStorage` that owns it.
-    @_alwaysEmitIntoClient @inline(__always)
-    var unsafeRawPointer: UnsafeRawPointer {
-        UnsafeRawPointer(bitPattern: Int(truncatingIfNeeded: Int64(bitPattern: storage)))!
+    /// The pointer is only valid for the duration of `body` and must not escape.
+    @usableFromInline
+    borrowing func withUnsafeStoragePointer<Result>(
+        _ body: (UnsafeRawPointer) throws -> Result
+    ) rethrows -> Result {
+        if Self.isValueStoredInline(for: schema) {
+            var raw = storage
+            return try withUnsafeMutableBytes(of: &raw) { bytes in
+                defer { _ = bytes.bindMemory(to: InlineStorage.self) }
+                return try body(UnsafeRawPointer(bytes.baseAddress!))
+            }
+        } else {
+            return try body(UnsafeRawPointer(Self.unpackHeapPointer(from: storage)))
+        }
     }
 
-    /// Returns the mutable raw pointer to the value of the extension field.
+    /// Calls `body` with a mutable raw pointer to the stored value bytes, rebinding inline storage back to
+    /// `InlineStorage` before returning.
     ///
-    /// The returned pointer must not escape the `ExtensionStorage` that owns it.
-    @_alwaysEmitIntoClient @inline(__always)
-    var unsafeMutableRawPointer: UnsafeMutableRawPointer {
-        UnsafeMutableRawPointer(bitPattern: Int(truncatingIfNeeded: Int64(bitPattern: storage)))!
+    /// The pointer is only valid for the duration of `body` and must not escape.
+    @usableFromInline
+    mutating func withUnsafeMutableStoragePointer<Result>(
+        _ body: (UnsafeMutableRawPointer) throws -> Result
+    ) rethrows -> Result {
+        if Self.isValueStoredInline(for: schema) {
+            return try withUnsafeMutableBytes(of: &storage) { bytes in
+                defer { _ = bytes.bindMemory(to: InlineStorage.self) }
+                return try body(bytes.baseAddress!)
+            }
+        } else {
+            return try body(Self.unpackHeapPointer(from: storage))
+        }
     }
 
-    /// Returns the mutable pointer to the value of the extension field, assuming it is a
-    /// heap-allocated non-POD type.
+    /// Calls `body` with a mutable typed pointer to the stored value, rebinding inline storage back to `InlineStorage`
+    /// before returning.
     ///
-    /// The returned pointer must not escape the `ExtensionStorage` that owns it.
+    /// The pointer is only valid for the duration of `body` and must not escape.
     @_alwaysEmitIntoClient @inline(__always)
-    func unsafeMutablePointerToValue<Value>(as type: Value.Type) -> UnsafeMutablePointer<Value> {
-        UnsafeMutablePointer<Value>(bitPattern: Int(truncatingIfNeeded: Int64(bitPattern: storage)))!
+    mutating func withUnsafeMutablePointerToValue<Value, Result>(
+        as type: Value.Type,
+        _ body: (UnsafeMutablePointer<Value>) throws -> Result
+    ) rethrows -> Result {
+        if Self.isStoredInline(Value.self) {
+            return try withUnsafeMutableBytes(of: &storage) { bytes in
+                let rebound = bytes.bindMemory(to: Value.self)
+                defer { _ = bytes.bindMemory(to: InlineStorage.self) }
+                return try body(rebound.baseAddress!)
+            }
+        } else {
+            return try body(Self.unpackHeapPointer(from: storage).assumingMemoryBound(to: Value.self))
+        }
     }
 }

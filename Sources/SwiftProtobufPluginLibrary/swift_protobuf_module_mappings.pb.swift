@@ -40,7 +40,15 @@ public nonisolated struct SwiftProtobuf_GenSwift_ModuleMappings: @unchecked Swif
   /// The mappings.
   public var mapping: [SwiftProtobuf_GenSwift_ModuleMappings.Entry] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 1), as: [SwiftProtobuf_GenSwift_ModuleMappings.Entry].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// Individual listing of the module name and the files that will go
@@ -54,7 +62,10 @@ public nonisolated struct SwiftProtobuf_GenSwift_ModuleMappings: @unchecked Swif
     /// the types from the given proto files.
     public var moduleName: String {
       get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+      }
     }
 
     /// The proto files that should be considered it this module.  The values
@@ -63,27 +74,27 @@ public nonisolated struct SwiftProtobuf_GenSwift_ModuleMappings: @unchecked Swif
     /// or `path/to/file.proto`.
     public var protoFilePath: [String] {
       get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+      }
+      _modify {
+        let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 2), as: [String].self)
+        defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 2)) }
+        yield &_protobuf_ptr.pointee
+      }
     }
 
-    public init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    public init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  public init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

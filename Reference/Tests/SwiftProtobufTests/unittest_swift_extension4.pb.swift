@@ -50,31 +50,30 @@ nonisolated struct Ext4MyMessage: @unchecked Swift.Sendable {
 
     var c: Int64 {
       get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `c` has been explicitly set.
     var hasC: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `c`. Subsequent reads from it will return its default value.
-    mutating func clearC() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+    mutating func clearC() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Ext4C: @unchecked Swift.Sendable {
@@ -84,21 +83,24 @@ nonisolated struct Ext4C: @unchecked Swift.Sendable {
 
   var c: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `c` has been explicitly set.
   var hasC: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `c`. Subsequent reads from it will return its default value.
-  mutating func clearC() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearC() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in unittest_swift_extension4.proto.
@@ -121,18 +123,25 @@ nonisolated extension SwiftProtoTesting_Extend_Foo.Bar.Baz {
   var hasExt4b: Bool { _protobuf_extensionStorage().hasValue(for: Ext4Extensions_b) }
   /// Clears the value of extension `Ext4Extensions_b`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearExt4b() { _protobuf_uniqueExtensionStorage().clearValue(of: Ext4Extensions_b) }
+  mutating func clearExt4b() { _protobuf_clearExtensionValue(of: Ext4Extensions_b) }
 
   var Ext4c: Ext4C {
     get { _protobuf_extensionStorage().value(of: Ext4Extensions_C, default: Ext4C()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Ext4Extensions_C, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Ext4Extensions_C)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Ext4C.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Ext4Extensions_C, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Ext4Extensions_C`
   /// has been explicitly set.
   var hasExt4c: Bool { _protobuf_extensionStorage().hasValue(for: Ext4Extensions_C) }
   /// Clears the value of extension `Ext4Extensions_C`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearExt4c() { _protobuf_uniqueExtensionStorage().clearValue(of: Ext4Extensions_C) }
+  mutating func clearExt4c() { _protobuf_clearExtensionValue(of: Ext4Extensions_C) }
 
   var Ext4MyMessage_b: String {
     get { _protobuf_extensionStorage().value(of: Ext4MyMessage.Extensions.b, default: String()) }
@@ -143,18 +152,25 @@ nonisolated extension SwiftProtoTesting_Extend_Foo.Bar.Baz {
   var hasExt4MyMessage_b: Bool { _protobuf_extensionStorage().hasValue(for: Ext4MyMessage.Extensions.b) }
   /// Clears the value of extension `Ext4MyMessage.Extensions.b`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearExt4MyMessage_b() { _protobuf_uniqueExtensionStorage().clearValue(of: Ext4MyMessage.Extensions.b) }
+  mutating func clearExt4MyMessage_b() { _protobuf_clearExtensionValue(of: Ext4MyMessage.Extensions.b) }
 
   var Ext4MyMessage_c: Ext4MyMessage.C {
     get { _protobuf_extensionStorage().value(of: Ext4MyMessage.Extensions.C, default: Ext4MyMessage.C()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Ext4MyMessage.Extensions.C, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Ext4MyMessage.Extensions.C)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Ext4MyMessage.C.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Ext4MyMessage.Extensions.C, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Ext4MyMessage.Extensions.C`
   /// has been explicitly set.
   var hasExt4MyMessage_c: Bool { _protobuf_extensionStorage().hasValue(for: Ext4MyMessage.Extensions.C) }
   /// Clears the value of extension `Ext4MyMessage.Extensions.C`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearExt4MyMessage_c() { _protobuf_uniqueExtensionStorage().clearValue(of: Ext4MyMessage.Extensions.C) }
+  mutating func clearExt4MyMessage_c() { _protobuf_clearExtensionValue(of: Ext4MyMessage.Extensions.C) }
 
 }
 

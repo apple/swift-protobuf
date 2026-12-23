@@ -237,7 +237,11 @@ class OneofGenerator {
               }
               set {
                 switch newValue {
-                case nil: _uniqueStorage().clearPopulatedOneofMember(at: \(Int(oneofOffset)))
+                case nil:
+                  if _storage.populatedOneofMember(at: \(Int(oneofOffset))) != 0 {
+                    \(v.pb)MessageStorage.ensureUnique(&_storage)
+                    _storage.clearPopulatedOneofMember(at: \(Int(oneofOffset)))
+                  }
                 \(setCases)
                 }
               }
@@ -270,6 +274,7 @@ class OneofGenerator {
         let atLabel = field.storageBucket == .stable ? "at" : "atIndex"
         let getCall: String
         let setCall: String
+        let modifyPrepareCall: String?
         switch field.storageBucket {
         case .message:
             // When weak imports are enabled, we generate different accessors
@@ -286,11 +291,25 @@ class OneofGenerator {
             if generatorOptions.experimentalWeakImports {
                 getCall =
                     "messageValue(atIndex: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), oneofPresence: \(oneofPresence))"
+                modifyPrepareCall =
+                    "MessageStorage.prepareMutableOneofWeakMessage(&_storage, fieldNumber: \(field.number), oneofPresence: \(oneofPresence), as: \(field.swiftType).self)"
             } else {
                 getCall = "messageValue(atIndex: \(field.storageOffsetOrIndex), oneofPresence: \(oneofPresence))"
+                modifyPrepareCall =
+                    "MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: \(field.storageOffsetOrIndex), oneofPresence: \(oneofPresence), as: \(field.swiftType).self)"
             }
             setCall =
                 "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence))"
+        case .string, .bytes:
+            // Intentionally omit `_modify` for `String` and `Data` oneof fields. In-place
+            // mutation of string/bytes fields is much rarer than mutating nested submessages,
+            // while emitting `_modify` coroutines and unwind tables for every string/bytes field
+            // adds significant generated binary size in large schemas.
+            getCall =
+                "value(\(atLabel): \(field.storageOffsetOrIndex), \(defaultValueArgument)oneofPresence: \(oneofPresence))"
+            setCall =
+                "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence))"
+            modifyPrepareCall = nil
         case .stable where field.rawFieldType == .enum && generatorOptions.experimentalWeakImports:
             // When weak imports are enabled, we generate different accessors
             // that delegate to a witness to initialize the enum from its raw
@@ -299,14 +318,28 @@ class OneofGenerator {
                 "enumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), \(defaultValueArgument)oneofPresence: \(oneofPresence))"
             setCall =
                 "updateEnumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), to: newValue, oneofPresence: \(oneofPresence))"
+            modifyPrepareCall = nil
         default:
             getCall =
                 "value(\(atLabel): \(field.storageOffsetOrIndex), \(defaultValueArgument)oneofPresence: \(oneofPresence))"
             setCall =
                 "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence))"
+            modifyPrepareCall = nil
         }
 
         // The individual member accessors manipulate the underlying storage directly.
+        let modifyAccessor = p.capture { p in
+            guard let modifyPrepareCall else { return }
+            p.emit { v in
+                """
+                _modify {
+                  let _protobuf_ptr = \(v.pb)\(modifyPrepareCall)
+                  defer { Swift.withExtendedLifetime(_storage) {} }
+                  yield &_protobuf_ptr.pointee
+                }
+                """
+            }
+        }
         let fieldAnnotation = p.annotation(for: field.fieldDescriptor)
         p.emit { v in
             """
@@ -314,7 +347,11 @@ class OneofGenerator {
             \(field.comments)
             \(v.visibility) var \(field.swiftName, annotatedWith: fieldAnnotation): \(field.swiftType) {
               get { return _storage.\(getCall) }
-              set { _uniqueStorage().\(setCall) }
+              set {
+                \(v.pb)MessageStorage.ensureUnique(&_storage)
+                _storage.\(setCall)
+              }
+              \(modifyAccessor)
             }
             """
         }

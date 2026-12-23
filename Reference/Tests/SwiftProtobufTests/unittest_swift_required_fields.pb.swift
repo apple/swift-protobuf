@@ -44,48 +44,72 @@ nonisolated struct SwiftProtoTesting_Required1: @unchecked Swift.Sendable {
 
   var req1: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `req1` has been explicitly set.
   var hasReq1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `req1`. Subsequent reads from it will return its default value.
-  mutating func clearReq1() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearReq1() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
   var opt2: Int64 {
     get { _storage.value(at: 16, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `opt2` has been explicitly set.
   var hasOpt2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `opt2`. Subsequent reads from it will return its default value.
-  mutating func clearOpt2() { _uniqueStorage().clearValue(at: 16, type: Int64.self, hasBit: (0, 2)) }
+  mutating func clearOpt2() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 16, type: Int64.self, hasBit: (0, 2))
+  }
 
   var opt3: Int64 {
     get { _storage.value(at: 24, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `opt3` has been explicitly set.
   var hasOpt3: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `opt3`. Subsequent reads from it will return its default value.
-  mutating func clearOpt3() { _uniqueStorage().clearValue(at: 24, type: Int64.self, hasBit: (0, 4)) }
+  mutating func clearOpt3() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 24, type: Int64.self, hasBit: (0, 4))
+  }
 
   var opt4: Int64 {
     get { _storage.value(at: 32, default: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `opt4` has been explicitly set.
   var hasOpt4: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `opt4`. Subsequent reads from it will return its default value.
-  mutating func clearOpt4() { _uniqueStorage().clearValue(at: 32, type: Int64.self, hasBit: (0, 8)) }
+  mutating func clearOpt4() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 32, type: Int64.self, hasBit: (0, 8))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// A full byte's worth of reserved fields.
@@ -96,102 +120,168 @@ nonisolated struct SwiftProtoTesting_Required8: @unchecked Swift.Sendable {
 
   var req1: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `req1` has been explicitly set.
   var hasReq1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `req1`. Subsequent reads from it will return its default value.
-  mutating func clearReq1() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearReq1() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
   var req2: Int64 {
     get { _storage.value(at: 16, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `req2` has been explicitly set.
   var hasReq2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `req2`. Subsequent reads from it will return its default value.
-  mutating func clearReq2() { _uniqueStorage().clearValue(at: 16, type: Int64.self, hasBit: (0, 2)) }
+  mutating func clearReq2() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 16, type: Int64.self, hasBit: (0, 2))
+  }
 
   var req3: Int64 {
     get { _storage.value(at: 24, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `req3` has been explicitly set.
   var hasReq3: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `req3`. Subsequent reads from it will return its default value.
-  mutating func clearReq3() { _uniqueStorage().clearValue(at: 24, type: Int64.self, hasBit: (0, 4)) }
+  mutating func clearReq3() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 24, type: Int64.self, hasBit: (0, 4))
+  }
 
   var req4: Int64 {
     get { _storage.value(at: 32, default: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `req4` has been explicitly set.
   var hasReq4: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `req4`. Subsequent reads from it will return its default value.
-  mutating func clearReq4() { _uniqueStorage().clearValue(at: 32, type: Int64.self, hasBit: (0, 8)) }
+  mutating func clearReq4() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 32, type: Int64.self, hasBit: (0, 8))
+  }
 
   var req5: Int64 {
     get { _storage.value(at: 40, default: 0, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `req5` has been explicitly set.
   var hasReq5: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `req5`. Subsequent reads from it will return its default value.
-  mutating func clearReq5() { _uniqueStorage().clearValue(at: 40, type: Int64.self, hasBit: (0, 16)) }
+  mutating func clearReq5() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 40, type: Int64.self, hasBit: (0, 16))
+  }
 
   var req6: Int64 {
     get { _storage.value(at: 48, default: 0, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `req6` has been explicitly set.
   var hasReq6: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `req6`. Subsequent reads from it will return its default value.
-  mutating func clearReq6() { _uniqueStorage().clearValue(at: 48, type: Int64.self, hasBit: (0, 32)) }
+  mutating func clearReq6() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 48, type: Int64.self, hasBit: (0, 32))
+  }
 
   var req7: Int64 {
     get { _storage.value(at: 56, default: 0, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `req7` has been explicitly set.
   var hasReq7: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `req7`. Subsequent reads from it will return its default value.
-  mutating func clearReq7() { _uniqueStorage().clearValue(at: 56, type: Int64.self, hasBit: (0, 64)) }
+  mutating func clearReq7() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 56, type: Int64.self, hasBit: (0, 64))
+  }
 
   var req8: Int64 {
     get { _storage.value(at: 64, default: 0, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
   }
   /// Returns true if `req8` has been explicitly set.
   var hasReq8: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `req8`. Subsequent reads from it will return its default value.
-  mutating func clearReq8() { _uniqueStorage().clearValue(at: 64, type: Int64.self, hasBit: (0, 128)) }
+  mutating func clearReq8() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 64, type: Int64.self, hasBit: (0, 128))
+  }
 
   var req9: Int64 {
     get { _storage.value(at: 72, default: 0, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (1, 1))
+    }
   }
   /// Returns true if `req9` has been explicitly set.
   var hasReq9: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `req9`. Subsequent reads from it will return its default value.
-  mutating func clearReq9() { _uniqueStorage().clearValue(at: 72, type: Int64.self, hasBit: (1, 1)) }
+  mutating func clearReq9() {
+    guard _storage.isPresent(hasBit: (1, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 72, type: Int64.self, hasBit: (1, 1))
+  }
 
   var req10: Int64 {
     get { _storage.value(at: 80, default: 0, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (1, 2))
+    }
   }
   /// Returns true if `req10` has been explicitly set.
   var hasReq10: Swift.Bool { _storage.isPresent(hasBit: (1, 2)) }
   /// Clears the value of `req10`. Subsequent reads from it will return its default value.
-  mutating func clearReq10() { _uniqueStorage().clearValue(at: 80, type: Int64.self, hasBit: (1, 2)) }
+  mutating func clearReq10() {
+    guard _storage.isPresent(hasBit: (1, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 80, type: Int64.self, hasBit: (1, 2))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// A full byte's worth of reserved fields, plus some overflow.
@@ -202,111 +292,184 @@ nonisolated struct SwiftProtoTesting_Required9: @unchecked Swift.Sendable {
 
   var req1: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `req1` has been explicitly set.
   var hasReq1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `req1`. Subsequent reads from it will return its default value.
-  mutating func clearReq1() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearReq1() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
   var req2: Int64 {
     get { _storage.value(at: 16, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `req2` has been explicitly set.
   var hasReq2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `req2`. Subsequent reads from it will return its default value.
-  mutating func clearReq2() { _uniqueStorage().clearValue(at: 16, type: Int64.self, hasBit: (0, 2)) }
+  mutating func clearReq2() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 16, type: Int64.self, hasBit: (0, 2))
+  }
 
   var req3: Int64 {
     get { _storage.value(at: 24, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `req3` has been explicitly set.
   var hasReq3: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `req3`. Subsequent reads from it will return its default value.
-  mutating func clearReq3() { _uniqueStorage().clearValue(at: 24, type: Int64.self, hasBit: (0, 4)) }
+  mutating func clearReq3() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 24, type: Int64.self, hasBit: (0, 4))
+  }
 
   var req4: Int64 {
     get { _storage.value(at: 32, default: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `req4` has been explicitly set.
   var hasReq4: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `req4`. Subsequent reads from it will return its default value.
-  mutating func clearReq4() { _uniqueStorage().clearValue(at: 32, type: Int64.self, hasBit: (0, 8)) }
+  mutating func clearReq4() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 32, type: Int64.self, hasBit: (0, 8))
+  }
 
   var req5: Int64 {
     get { _storage.value(at: 40, default: 0, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `req5` has been explicitly set.
   var hasReq5: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `req5`. Subsequent reads from it will return its default value.
-  mutating func clearReq5() { _uniqueStorage().clearValue(at: 40, type: Int64.self, hasBit: (0, 16)) }
+  mutating func clearReq5() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 40, type: Int64.self, hasBit: (0, 16))
+  }
 
   var req6: Int64 {
     get { _storage.value(at: 48, default: 0, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `req6` has been explicitly set.
   var hasReq6: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `req6`. Subsequent reads from it will return its default value.
-  mutating func clearReq6() { _uniqueStorage().clearValue(at: 48, type: Int64.self, hasBit: (0, 32)) }
+  mutating func clearReq6() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 48, type: Int64.self, hasBit: (0, 32))
+  }
 
   var req7: Int64 {
     get { _storage.value(at: 56, default: 0, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `req7` has been explicitly set.
   var hasReq7: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `req7`. Subsequent reads from it will return its default value.
-  mutating func clearReq7() { _uniqueStorage().clearValue(at: 56, type: Int64.self, hasBit: (0, 64)) }
+  mutating func clearReq7() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 56, type: Int64.self, hasBit: (0, 64))
+  }
 
   var req8: Int64 {
     get { _storage.value(at: 64, default: 0, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
   }
   /// Returns true if `req8` has been explicitly set.
   var hasReq8: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `req8`. Subsequent reads from it will return its default value.
-  mutating func clearReq8() { _uniqueStorage().clearValue(at: 64, type: Int64.self, hasBit: (0, 128)) }
+  mutating func clearReq8() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 64, type: Int64.self, hasBit: (0, 128))
+  }
 
   var req9: Int64 {
     get { _storage.value(at: 72, default: 0, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 72, to: newValue, willBeSet: true, hasBit: (1, 1))
+    }
   }
   /// Returns true if `req9` has been explicitly set.
   var hasReq9: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `req9`. Subsequent reads from it will return its default value.
-  mutating func clearReq9() { _uniqueStorage().clearValue(at: 72, type: Int64.self, hasBit: (1, 1)) }
+  mutating func clearReq9() {
+    guard _storage.isPresent(hasBit: (1, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 72, type: Int64.self, hasBit: (1, 1))
+  }
 
   var req10: Int64 {
     get { _storage.value(at: 80, default: 0, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 80, to: newValue, willBeSet: true, hasBit: (1, 2))
+    }
   }
   /// Returns true if `req10` has been explicitly set.
   var hasReq10: Swift.Bool { _storage.isPresent(hasBit: (1, 2)) }
   /// Clears the value of `req10`. Subsequent reads from it will return its default value.
-  mutating func clearReq10() { _uniqueStorage().clearValue(at: 80, type: Int64.self, hasBit: (1, 2)) }
+  mutating func clearReq10() {
+    guard _storage.isPresent(hasBit: (1, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 80, type: Int64.self, hasBit: (1, 2))
+  }
 
   var req11: Int64 {
     get { _storage.value(at: 88, default: 0, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(at: 88, to: newValue, willBeSet: true, hasBit: (1, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 88, to: newValue, willBeSet: true, hasBit: (1, 4))
+    }
   }
   /// Returns true if `req11` has been explicitly set.
   var hasReq11: Swift.Bool { _storage.isPresent(hasBit: (1, 4)) }
   /// Clears the value of `req11`. Subsequent reads from it will return its default value.
-  mutating func clearReq11() { _uniqueStorage().clearValue(at: 88, type: Int64.self, hasBit: (1, 4)) }
+  mutating func clearReq11() {
+    guard _storage.isPresent(hasBit: (1, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 88, type: Int64.self, hasBit: (1, 4))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Reserved fields intermixed with optional fields.
@@ -317,84 +480,136 @@ nonisolated struct SwiftProtoTesting_RequiredMixedOrder: @unchecked Swift.Sendab
 
   var req1: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `req1` has been explicitly set.
   var hasReq1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `req1`. Subsequent reads from it will return its default value.
-  mutating func clearReq1() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearReq1() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
   var opt2: Int64 {
     get { _storage.value(at: 16, default: 0, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `opt2` has been explicitly set.
   var hasOpt2: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `opt2`. Subsequent reads from it will return its default value.
-  mutating func clearOpt2() { _uniqueStorage().clearValue(at: 16, type: Int64.self, hasBit: (0, 16)) }
+  mutating func clearOpt2() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 16, type: Int64.self, hasBit: (0, 16))
+  }
 
   var req3: Int64 {
     get { _storage.value(at: 24, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `req3` has been explicitly set.
   var hasReq3: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `req3`. Subsequent reads from it will return its default value.
-  mutating func clearReq3() { _uniqueStorage().clearValue(at: 24, type: Int64.self, hasBit: (0, 2)) }
+  mutating func clearReq3() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 24, type: Int64.self, hasBit: (0, 2))
+  }
 
   var opt4: Int64 {
     get { _storage.value(at: 32, default: 0, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `opt4` has been explicitly set.
   var hasOpt4: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `opt4`. Subsequent reads from it will return its default value.
-  mutating func clearOpt4() { _uniqueStorage().clearValue(at: 32, type: Int64.self, hasBit: (0, 32)) }
+  mutating func clearOpt4() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 32, type: Int64.self, hasBit: (0, 32))
+  }
 
   var req5: Int64 {
     get { _storage.value(at: 40, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 40, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `req5` has been explicitly set.
   var hasReq5: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `req5`. Subsequent reads from it will return its default value.
-  mutating func clearReq5() { _uniqueStorage().clearValue(at: 40, type: Int64.self, hasBit: (0, 4)) }
+  mutating func clearReq5() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 40, type: Int64.self, hasBit: (0, 4))
+  }
 
   var opt6: Int64 {
     get { _storage.value(at: 48, default: 0, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 48, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `opt6` has been explicitly set.
   var hasOpt6: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `opt6`. Subsequent reads from it will return its default value.
-  mutating func clearOpt6() { _uniqueStorage().clearValue(at: 48, type: Int64.self, hasBit: (0, 64)) }
+  mutating func clearOpt6() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 48, type: Int64.self, hasBit: (0, 64))
+  }
 
   var req7: Int64 {
     get { _storage.value(at: 56, default: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 56, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `req7` has been explicitly set.
   var hasReq7: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `req7`. Subsequent reads from it will return its default value.
-  mutating func clearReq7() { _uniqueStorage().clearValue(at: 56, type: Int64.self, hasBit: (0, 8)) }
+  mutating func clearReq7() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 56, type: Int64.self, hasBit: (0, 8))
+  }
 
   var opt8: Int64 {
     get { _storage.value(at: 64, default: 0, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 64, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
   }
   /// Returns true if `opt8` has been explicitly set.
   var hasOpt8: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `opt8`. Subsequent reads from it will return its default value.
-  mutating func clearOpt8() { _uniqueStorage().clearValue(at: 64, type: Int64.self, hasBit: (0, 128)) }
+  mutating func clearOpt8() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 64, type: Int64.self, hasBit: (0, 128))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// A required submessage field that has required fields.
@@ -405,21 +620,29 @@ nonisolated struct SwiftProtoTesting_RequiredWithNested: @unchecked Swift.Sendab
 
   var nested: SwiftProtoTesting_NestedRequired {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_NestedRequired.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `nested` has been explicitly set.
   var hasNested: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `nested`. Subsequent reads from it will return its default value.
-  mutating func clearNested() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtoTesting_NestedRequired.self, hasBit: (0, 1)) }
+  mutating func clearNested() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_NestedRequired.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// A repeated submessage field that has required fields.
@@ -430,17 +653,21 @@ nonisolated struct SwiftProtoTesting_RequiredWithRepeatedNested: @unchecked Swif
 
   var nested: [SwiftProtoTesting_NestedRequired] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 1), as: [SwiftProtoTesting_NestedRequired].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_NestedRequired: @unchecked Swift.Sendable {
@@ -450,21 +677,24 @@ nonisolated struct SwiftProtoTesting_NestedRequired: @unchecked Swift.Sendable {
 
   var req1: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `req1` has been explicitly set.
   var hasReq1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `req1`. Subsequent reads from it will return its default value.
-  mutating func clearReq1() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearReq1() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_NoneRequired: @unchecked Swift.Sendable {
@@ -474,30 +704,45 @@ nonisolated struct SwiftProtoTesting_NoneRequired: @unchecked Swift.Sendable {
 
   var opt1: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `opt1` has been explicitly set.
   var hasOpt1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `opt1`. Subsequent reads from it will return its default value.
-  mutating func clearOpt1() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearOpt1() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
   var opt2: SwiftProtoTesting_NestedNoneRequired {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: SwiftProtoTesting_NestedNoneRequired.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `opt2` has been explicitly set.
   var hasOpt2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `opt2`. Subsequent reads from it will return its default value.
-  mutating func clearOpt2() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtoTesting_NestedNoneRequired.self, hasBit: (0, 2)) }
+  mutating func clearOpt2() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_NestedNoneRequired.self, hasBit: (0, 2))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_NestedNoneRequired: @unchecked Swift.Sendable {
@@ -507,21 +752,24 @@ nonisolated struct SwiftProtoTesting_NestedNoneRequired: @unchecked Swift.Sendab
 
   var opt1: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `opt1` has been explicitly set.
   var hasOpt1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `opt1`. Subsequent reads from it will return its default value.
-  mutating func clearOpt1() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearOpt1() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_NoneRequiredButNestedRequired: @unchecked Swift.Sendable {
@@ -531,30 +779,45 @@ nonisolated struct SwiftProtoTesting_NoneRequiredButNestedRequired: @unchecked S
 
   var opt1: Int64 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `opt1` has been explicitly set.
   var hasOpt1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `opt1`. Subsequent reads from it will return its default value.
-  mutating func clearOpt1() { _uniqueStorage().clearValue(at: 8, type: Int64.self, hasBit: (0, 1)) }
+  mutating func clearOpt1() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 1))
+  }
 
   var opt2: SwiftProtoTesting_NestedRequired {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: SwiftProtoTesting_NestedRequired.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `opt2` has been explicitly set.
   var hasOpt2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `opt2`. Subsequent reads from it will return its default value.
-  mutating func clearOpt2() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtoTesting_NestedRequired.self, hasBit: (0, 2)) }
+  mutating func clearOpt2() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_NestedRequired.self, hasBit: (0, 2))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_MapWithNestedRequiredValues: @unchecked Swift.Sendable {
@@ -564,17 +827,21 @@ nonisolated struct SwiftProtoTesting_MapWithNestedRequiredValues: @unchecked Swi
 
   var map1: [Int32: SwiftProtoTesting_NestedRequired] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (0, 1), as: [Int32: SwiftProtoTesting_NestedRequired].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

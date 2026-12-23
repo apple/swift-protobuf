@@ -70,14 +70,10 @@ nonisolated struct Pb_InternalOptionsForce: @unchecked Swift.Sendable {
 
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Pb_InternalFieldOptionsCpp: @unchecked Swift.Sendable {
@@ -87,12 +83,24 @@ nonisolated struct Pb_InternalFieldOptionsCpp: @unchecked Swift.Sendable {
 
   var microString: Pb_InternalFieldOptionsCpp.MicroString {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: Pb_InternalFieldOptionsCpp.MicroString.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `microString` has been explicitly set.
   var hasMicroString: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `microString`. Subsequent reads from it will return its default value.
-  mutating func clearMicroString() { _uniqueStorage().clearValue(atIndex: 0, type: Pb_InternalFieldOptionsCpp.MicroString.self, hasBit: (0, 1)) }
+  mutating func clearMicroString() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Pb_InternalFieldOptionsCpp.MicroString.self, hasBit: (0, 1))
+  }
 
   nonisolated struct MicroString: @unchecked Swift.Sendable {
     // SwiftProtobuf.Message conformance is added in an extension below. See the
@@ -101,41 +109,47 @@ nonisolated struct Pb_InternalFieldOptionsCpp: @unchecked Swift.Sendable {
 
     var force: Pb_InternalOptionsForce.Enum {
       get { _storage.value(at: 4, default: .unspecified, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `force` has been explicitly set.
     var hasForce: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `force`. Subsequent reads from it will return its default value.
-    mutating func clearForce() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+    mutating func clearForce() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+    }
 
     /// If set, we force the SSO size of the field.
     var ssoSize: Int32 {
       get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `ssoSize` has been explicitly set.
     var hasSsoSize: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `ssoSize`. Subsequent reads from it will return its default value.
-    mutating func clearSsoSize() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 2)) }
+    mutating func clearSsoSize() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Pb_InternalFieldOptions: @unchecked Swift.Sendable {
@@ -145,21 +159,29 @@ nonisolated struct Pb_InternalFieldOptions: @unchecked Swift.Sendable {
 
   var cpp: Pb_InternalFieldOptionsCpp {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: Pb_InternalFieldOptionsCpp.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `cpp` has been explicitly set.
   var hasCpp: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `cpp`. Subsequent reads from it will return its default value.
-  mutating func clearCpp() { _uniqueStorage().clearValue(atIndex: 0, type: Pb_InternalFieldOptionsCpp.self, hasBit: (0, 1)) }
+  mutating func clearCpp() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Pb_InternalFieldOptionsCpp.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in internal_options.proto.
@@ -176,13 +198,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FieldOptions {
   var Pb_internalFieldOptions: Pb_InternalFieldOptions {
     get { _protobuf_extensionStorage().value(of: Pb_Extensions_internal_field_options, default: Pb_InternalFieldOptions()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Pb_Extensions_internal_field_options, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Pb_Extensions_internal_field_options)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Pb_InternalFieldOptions.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Pb_Extensions_internal_field_options, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Pb_Extensions_internal_field_options`
   /// has been explicitly set.
   var hasPb_internalFieldOptions: Bool { _protobuf_extensionStorage().hasValue(for: Pb_Extensions_internal_field_options) }
   /// Clears the value of extension `Pb_Extensions_internal_field_options`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearPb_internalFieldOptions() { _protobuf_uniqueExtensionStorage().clearValue(of: Pb_Extensions_internal_field_options) }
+  mutating func clearPb_internalFieldOptions() { _protobuf_clearExtensionValue(of: Pb_Extensions_internal_field_options) }
 
 }
 

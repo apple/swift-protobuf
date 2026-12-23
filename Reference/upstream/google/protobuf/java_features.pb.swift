@@ -38,32 +38,53 @@ nonisolated struct Pb_JavaFeatures: @unchecked Swift.Sendable {
   /// fields.
   var legacyClosedEnum: Bool {
     get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `legacyClosedEnum` has been explicitly set.
   var hasLegacyClosedEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `legacyClosedEnum`. Subsequent reads from it will return its default value.
-  mutating func clearLegacyClosedEnum() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 1)) }
+  mutating func clearLegacyClosedEnum() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
+  }
 
   var utf8Validation: Pb_JavaFeatures.Utf8Validation {
     get { _storage.value(at: 4, default: .unknown, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `utf8Validation` has been explicitly set.
   var hasUtf8Validation: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `utf8Validation`. Subsequent reads from it will return its default value.
-  mutating func clearUtf8Validation() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 2)) }
+  mutating func clearUtf8Validation() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 2))
+  }
 
   /// Allows creation of large Java enums, extending beyond the standard
   /// constant limits imposed by the Java language.
   var largeEnum: Bool {
     get { _storage.value(at: 2, default: false, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `largeEnum` has been explicitly set.
   var hasLargeEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `largeEnum`. Subsequent reads from it will return its default value.
-  mutating func clearLargeEnum() { _uniqueStorage().clearValue(at: 2, type: Bool.self, hasBit: (0, 4)) }
+  mutating func clearLargeEnum() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 2, type: Bool.self, hasBit: (0, 4))
+  }
 
   /// Whether to use the old default outer class name scheme, or the new feature
   /// which adds a "Proto" suffix to the outer class name.
@@ -73,23 +94,37 @@ nonisolated struct Pb_JavaFeatures: @unchecked Swift.Sendable {
   /// naming scheme to use for outer class name defaults.
   var useOldOuterClassnameDefault: Bool {
     get { _storage.value(at: 3, default: false, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `useOldOuterClassnameDefault` has been explicitly set.
   var hasUseOldOuterClassnameDefault: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `useOldOuterClassnameDefault`. Subsequent reads from it will return its default value.
-  mutating func clearUseOldOuterClassnameDefault() { _uniqueStorage().clearValue(at: 3, type: Bool.self, hasBit: (0, 8)) }
+  mutating func clearUseOldOuterClassnameDefault() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 3, type: Bool.self, hasBit: (0, 8))
+  }
 
   /// Whether to nest the generated class in the generated file class. This is
   /// only applicable to *top-level* messages, enums, and services.
   var nestInFileClass: Pb_JavaFeatures.NestInFileClassFeature.NestInFileClass {
     get { _storage.value(at: 8, default: .unknown, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `nestInFileClass` has been explicitly set.
   var hasNestInFileClass: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `nestInFileClass`. Subsequent reads from it will return its default value.
-  mutating func clearNestInFileClass() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 16)) }
+  mutating func clearNestInFileClass() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 8, hasBit: (0, 16))
+  }
 
   /// The UTF8 validation strategy to use.
   nonisolated enum Utf8Validation: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
@@ -137,24 +172,16 @@ nonisolated struct Pb_JavaFeatures: @unchecked Swift.Sendable {
 
     }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in java_features.proto.
@@ -171,13 +198,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FeatureSet {
   var Pb_java: Pb_JavaFeatures {
     get { _protobuf_extensionStorage().value(of: Pb_Extensions_java, default: Pb_JavaFeatures()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Pb_Extensions_java, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Pb_Extensions_java)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Pb_JavaFeatures.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Pb_Extensions_java, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Pb_Extensions_java`
   /// has been explicitly set.
   var hasPb_java: Bool { _protobuf_extensionStorage().hasValue(for: Pb_Extensions_java) }
   /// Clears the value of extension `Pb_Extensions_java`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearPb_java() { _protobuf_uniqueExtensionStorage().clearValue(of: Pb_Extensions_java) }
+  mutating func clearPb_java() { _protobuf_clearExtensionValue(of: Pb_Extensions_java) }
 
 }
 

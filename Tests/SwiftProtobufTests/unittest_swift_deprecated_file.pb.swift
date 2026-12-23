@@ -58,21 +58,24 @@ nonisolated struct SwiftProtoTesting_DeprecatedFile_MyMsg: @unchecked Swift.Send
 
   var stringField: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `stringField` has been explicitly set.
   var hasStringField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `stringField`. Subsequent reads from it will return its default value.
-  mutating func clearStringField() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearStringField() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// NOTE: The whole .proto file that defined this message was marked as deprecated.
@@ -81,14 +84,10 @@ nonisolated struct SwiftProtoTesting_DeprecatedFile_MsgScope: @unchecked Swift.S
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in unittest_swift_deprecated_file.proto.
@@ -114,7 +113,7 @@ nonisolated extension SwiftProtoTesting_DeprecatedFile_MyMsg {
   var hasSwiftProtoTesting_DeprecatedFile_stringExtField: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_DeprecatedFile_Extensions_string_ext_field) }
   /// Clears the value of extension `SwiftProtoTesting_DeprecatedFile_Extensions_string_ext_field`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_DeprecatedFile_stringExtField() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_DeprecatedFile_Extensions_string_ext_field) }
+  mutating func clearSwiftProtoTesting_DeprecatedFile_stringExtField() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_DeprecatedFile_Extensions_string_ext_field) }
 
   /// NOTE: The whole .proto file that defined this extension field was marked as deprecated.
   var SwiftProtoTesting_DeprecatedFile_intExtField: Int32 {
@@ -126,25 +125,39 @@ nonisolated extension SwiftProtoTesting_DeprecatedFile_MyMsg {
   var hasSwiftProtoTesting_DeprecatedFile_intExtField: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_DeprecatedFile_Extensions_int_ext_field) }
   /// Clears the value of extension `SwiftProtoTesting_DeprecatedFile_Extensions_int_ext_field`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_DeprecatedFile_intExtField() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_DeprecatedFile_Extensions_int_ext_field) }
+  mutating func clearSwiftProtoTesting_DeprecatedFile_intExtField() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_DeprecatedFile_Extensions_int_ext_field) }
 
   /// NOTE: The whole .proto file that defined this extension field was marked as deprecated.
   var SwiftProtoTesting_DeprecatedFile_fixedExtField: [UInt32] {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_DeprecatedFile_Extensions_fixed_ext_field, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_DeprecatedFile_Extensions_fixed_ext_field, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_DeprecatedFile_Extensions_fixed_ext_field)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [UInt32].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: SwiftProtoTesting_DeprecatedFile_Extensions_fixed_ext_field, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   /// NOTE: The whole .proto file that defined this extension field was marked as deprecated.
   var SwiftProtoTesting_DeprecatedFile_msgExtField: SwiftProtoTesting_DeprecatedFile_MyMsg {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_DeprecatedFile_Extensions_msg_ext_field, default: SwiftProtoTesting_DeprecatedFile_MyMsg()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_DeprecatedFile_Extensions_msg_ext_field, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_DeprecatedFile_Extensions_msg_ext_field)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: SwiftProtoTesting_DeprecatedFile_MyMsg.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: SwiftProtoTesting_DeprecatedFile_Extensions_msg_ext_field, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `SwiftProtoTesting_DeprecatedFile_Extensions_msg_ext_field`
   /// has been explicitly set.
   var hasSwiftProtoTesting_DeprecatedFile_msgExtField: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_DeprecatedFile_Extensions_msg_ext_field) }
   /// Clears the value of extension `SwiftProtoTesting_DeprecatedFile_Extensions_msg_ext_field`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_DeprecatedFile_msgExtField() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_DeprecatedFile_Extensions_msg_ext_field) }
+  mutating func clearSwiftProtoTesting_DeprecatedFile_msgExtField() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_DeprecatedFile_Extensions_msg_ext_field) }
 
   /// Another extension field comment
   ///
@@ -158,7 +171,7 @@ nonisolated extension SwiftProtoTesting_DeprecatedFile_MyMsg {
   var hasSwiftProtoTesting_DeprecatedFile_MsgScope_stringExt2Field: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.string_ext2_field) }
   /// Clears the value of extension `SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.string_ext2_field`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_DeprecatedFile_MsgScope_stringExt2Field() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.string_ext2_field) }
+  mutating func clearSwiftProtoTesting_DeprecatedFile_MsgScope_stringExt2Field() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.string_ext2_field) }
 
   /// NOTE: The whole .proto file that defined this extension field was marked as deprecated.
   var SwiftProtoTesting_DeprecatedFile_MsgScope_intExt2Field: Int32 {
@@ -170,25 +183,39 @@ nonisolated extension SwiftProtoTesting_DeprecatedFile_MyMsg {
   var hasSwiftProtoTesting_DeprecatedFile_MsgScope_intExt2Field: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.int_ext2_field) }
   /// Clears the value of extension `SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.int_ext2_field`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_DeprecatedFile_MsgScope_intExt2Field() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.int_ext2_field) }
+  mutating func clearSwiftProtoTesting_DeprecatedFile_MsgScope_intExt2Field() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.int_ext2_field) }
 
   /// NOTE: The whole .proto file that defined this extension field was marked as deprecated.
   var SwiftProtoTesting_DeprecatedFile_MsgScope_fixedExt2Field: [UInt32] {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.fixed_ext2_field, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.fixed_ext2_field, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.fixed_ext2_field)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [UInt32].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.fixed_ext2_field, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   /// NOTE: The whole .proto file that defined this extension field was marked as deprecated.
   var SwiftProtoTesting_DeprecatedFile_MsgScope_msgExt2Field: SwiftProtoTesting_DeprecatedFile_MyMsg {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.msg_ext2_field, default: SwiftProtoTesting_DeprecatedFile_MyMsg()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.msg_ext2_field, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.msg_ext2_field)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: SwiftProtoTesting_DeprecatedFile_MyMsg.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.msg_ext2_field, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.msg_ext2_field`
   /// has been explicitly set.
   var hasSwiftProtoTesting_DeprecatedFile_MsgScope_msgExt2Field: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.msg_ext2_field) }
   /// Clears the value of extension `SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.msg_ext2_field`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_DeprecatedFile_MsgScope_msgExt2Field() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.msg_ext2_field) }
+  mutating func clearSwiftProtoTesting_DeprecatedFile_MsgScope_msgExt2Field() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_DeprecatedFile_MsgScope.Extensions.msg_ext2_field) }
 
 }
 

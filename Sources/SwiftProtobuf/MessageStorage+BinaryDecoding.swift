@@ -29,19 +29,18 @@ extension MessageStorage {
 
     /// State that is threaded through the recursive binary decoding functions.
     ///
-    /// `.hasUnknownMapEntryEnum` is only ever inserted while decoding a map entry, which nested
-    /// submessages, groups, and message set items never are, so they can share their parent's
-    /// flags. Map entries are decoded with their own copy of the flags so that the bit stays
-    /// isolated to that entry.
+    /// `.hasUnknownMapEntryEnum` is only ever inserted while decoding a map entry, which nested submessages, groups,
+    /// and message set items never are, so they can share their parent's flags. Map entries are decoded with their own
+    /// copy of the flags so that the bit stays isolated to that entry.
     private struct DecodingFlags: OptionSet {
         var rawValue: UInt8
 
-        /// Whether all required fields have been shallowly present in every message decoded so
-        /// far. Decoding only ever removes it.
+        /// Whether all required fields have been shallowly present in every message decoded so far. Decoding only ever
+        /// removes it.
         static let isInitializedShallow = Self(rawValue: 1 << 0)
 
-        /// Whether the map entry being decoded contained an unrecognized closed enum value. Once
-        /// inserted, it is never removed, so a later known value does not clear it.
+        /// Whether the map entry being decoded contained an unrecognized closed enum value. Once inserted, it is never
+        /// removed, so a later known value does not clear it.
         static let hasUnknownMapEntryEnum = Self(rawValue: 1 << 1)
     }
 
@@ -59,6 +58,7 @@ extension MessageStorage {
         options: BinaryDecodingOptions,
         target: DecodingTarget
     ) throws {
+        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         var reader = WireFormatReader(buffer: buffer, recursionBudget: options.messageDepthLimit)
         switch target {
         case .newInstance:
@@ -98,9 +98,8 @@ extension MessageStorage {
     ///   - reader: The wire format reader from which to decode fields.
     ///   - extensions: The extension map to use.
     ///   - options: The decoding options.
-    ///   - flags: The decoding state shared with the caller (see `DecodingFlags`). If partial
-    ///     decoding is not allowed and this message is missing required fields,
-    ///     `.isInitializedShallow` is removed.
+    ///   - flags: The decoding state shared with the caller (see `DecodingFlags`). If partial decoding is not allowed
+    ///     and this message is missing required fields, `.isInitializedShallow` is removed.
     @inline(never)
     private func merge(
         byReadingFrom reader: inout WireFormatReader,
@@ -146,13 +145,11 @@ extension MessageStorage {
     ///   - extensions: The extension map to use.
     ///   - options: The decoding options.
     ///   - mapEntryWorkingSpace: Temporary storage used for map entries.
-    ///   - flags: The decoding state shared with the caller (see `DecodingFlags`). Any missing
-    ///     required field in a nested submessage removes `.isInitializedShallow`, bubbling all
-    ///     the way up to the top-level caller, whereas the return value represents exclusively
-    ///     whether the field was successfully consumed by the parser.
-    /// - Returns: True if the field was consumed, or false to indicate that it should be stored in
-    ///   unknown fields (for example, because the field did not exist or the data on the wire did
-    ///   not match the expected wire format)).
+    ///   - flags: The decoding state shared with the caller (see `DecodingFlags`). Any missing required field in a
+    ///     nested submessage removes `.isInitializedShallow`, bubbling all the way up to the top-level caller, whereas
+    ///     the return value represents exclusively whether the field was successfully consumed by the parser.
+    /// - Returns: True if the field was consumed, or false to indicate that it should be stored in unknown fields (for
+    ///   example, because the field did not exist or the data on the wire did not match the expected wire format)).
     private func decodeNextField(
         from reader: inout WireFormatReader,
         tag: FieldTag,
@@ -272,12 +269,12 @@ extension MessageStorage {
         return true
     }
 
-    /// Decodes the value of the next non-map field from the binary reader into the given
-    /// slot, assuming that its tag has already been read.
+    /// Decodes the value of the next non-map field from the binary reader into the given slot, assuming that its tag
+    /// has already been read.
     ///
-    /// Regular fields of this message and extension fields share this implementation; they differ
-    /// only in how the decoded value is stored (see `FieldSlot`). In both cases,
-    /// unknown enum values are preserved in this message's unknown fields.
+    /// Regular fields of this message and extension fields share this implementation; they differ only in how the
+    /// decoded value is stored (see `FieldSlot`). In both cases, unknown enum values are preserved in this message's
+    /// unknown fields.
     ///
     /// - Parameters:
     ///   - slot: The field into which the value should be decoded.
@@ -286,8 +283,8 @@ extension MessageStorage {
     ///   - extensions: The extension map to use.
     ///   - options: The decoding options.
     ///   - flags: The decoding state shared with the caller (see `DecodingFlags`).
-    /// - Returns: True if the field was consumed, or false to indicate that it should be stored in
-    ///   unknown fields (because the data on the wire did not match the expected wire format).
+    /// - Returns: True if the field was consumed, or false to indicate that it should be stored in unknown fields
+    ///   (because the data on the wire did not match the expected wire format).
     private func decodeFieldValue(
         into slot: FieldSlot,
         from reader: inout WireFormatReader,
@@ -427,13 +424,11 @@ extension MessageStorage {
 
     /// Decodes a singular numeric (non-enum) field and stores its value.
     ///
-    /// Types that are identical on the wire share a single read: `fixed32`, `sfixed32`, and `float`
-    /// are read as 32 raw bits, `fixed64`, `sfixed64`, and `double` as 64 raw bits, and the
-    /// integer varint types as a single `UInt64`. Every type except `bool` is then stored by bit
-    /// pattern through the same 32- or 64-bit path.
+    /// Types that are identical on the wire share a single read: `fixed32`, `sfixed32`, and `float` are read as 32 raw
+    /// bits, `fixed64`, `sfixed64`, and `double` as 64 raw bits, and the integer varint types as a single `UInt64`.
+    /// Every type except `bool` is then stored by bit pattern through the same 32- or 64-bit path.
     ///
-    /// - Returns: True if the value was consumed, or false if the wire format did not match the
-    ///   field's type.
+    /// - Returns: True if the value was consumed, or false if the wire format did not match the field's type.
     private func updateNumericValue(
         of slot: FieldSlot,
         from reader: inout WireFormatReader,
@@ -468,15 +463,14 @@ extension MessageStorage {
         return true
     }
 
-    /// Stores the given bit pattern as the value of a singular numeric field whose in-memory
-    /// representation has the same size as `Bits`, tracking its presence accordingly.
+    /// Stores the given bit pattern as the value of a singular numeric field whose in-memory representation has the
+    /// same size as `Bits`, tracking its presence accordingly.
     ///
-    /// The value is written as raw bits, which is valid for every trivial type of that size (for
-    /// example, `Float`, `Int32`, and `UInt32` for 32-bit patterns).
+    /// The value is written as raw bits, which is valid for every trivial type of that size (for example, `Float`,
+    /// `Int32`, and `UInt32` for 32-bit patterns).
     ///
-    /// For fields without explicit presence, any nonzero bit pattern is treated as a non-default
-    /// value, which matches the per-type checks (including preserving `-0.0` for floating point
-    /// values).
+    /// For fields without explicit presence, any nonzero bit pattern is treated as a non-default value, which matches
+    /// the per-type checks (including preserving `-0.0` for floating point values).
     private func updateNumericValue<Bits: FixedWidthInteger & UnsignedInteger & BitwiseCopyable>(
         of slot: FieldSlot,
         toBitPattern bits: Bits
@@ -503,14 +497,13 @@ extension MessageStorage {
         }
     }
 
-    /// Appends either a single unpacked value or multiple packed values to the array value of the
-    /// given numeric (non-enum) repeated field, depending on the wire format of the tag.
+    /// Appends either a single unpacked value or multiple packed values to the array value of the given numeric
+    /// (non-enum) repeated field, depending on the wire format of the tag.
     ///
-    /// This is kept out of line so that the packed/unpacked dispatch is not duplicated for every
-    /// numeric type in `decodeFieldValue`.
+    /// This is kept out of line so that the packed/unpacked dispatch is not duplicated for every numeric type in
+    /// `decodeFieldValue`.
     ///
-    /// - Returns: True if the value was consumed properly, or false if the wire format was not
-    ///   what was expected.
+    /// - Returns: True if the value was consumed properly, or false if the wire format was not what was expected.
     @inline(never)
     private func appendNumericValues(
         from reader: inout WireFormatReader,
@@ -561,8 +554,8 @@ extension MessageStorage {
         return true
     }
 
-    /// Appends the little-endian fixed-width values in the given non-empty buffer to the array
-    /// value of the given `fixed32`, `sfixed32`, `float`, `fixed64`, `sfixed64`, or `double` field.
+    /// Appends the little-endian fixed-width values in the given non-empty buffer to the array value of the given
+    /// `fixed32`, `sfixed32`, `float`, `fixed64`, `sfixed64`, or `double` field.
     private func appendFixedWidthValues(from elements: UnsafeRawBufferPointer, to slot: FieldSlot) throws {
         switch slot.field.rawFieldType {
         case .fixed32: try appendLittleEndianValues(from: elements, to: slot, as: UInt32.self)
@@ -576,11 +569,11 @@ extension MessageStorage {
         }
     }
 
-    /// Copies the little-endian fixed-width values in the given non-empty buffer into the array
-    /// value of the given field, initializing the array if necessary.
+    /// Copies the little-endian fixed-width values in the given non-empty buffer into the array value of the given
+    /// field, initializing the array if necessary.
     ///
-    /// The elements are copied as raw bytes (byte-swapping them in a single pass on big-endian
-    /// platforms), so no per-type decoding is needed.
+    /// The elements are copied as raw bytes (byte-swapping them in a single pass on big-endian platforms), so no
+    /// per-type decoding is needed.
     @inline(never)
     private func appendLittleEndianValues<T: BitwiseCopyable>(
         from elements: UnsafeRawBufferPointer,
@@ -595,7 +588,23 @@ extension MessageStorage {
         }
         let count = elements.count / size
 
-        let pointer = arrayPointerMarkingPresent(for: slot, as: T.self)
+        switch slot {
+        case .field(let field):
+            let pointer = arrayPointerMarkingPresent(for: field, as: T.self)
+            Self.appendLittleEndianValues(from: elements, count: count, to: &pointer.pointee)
+        case .extensionField(let ext, let storage):
+            Self.withExtensionArray(for: ext, in: storage, as: T.self) { array in
+                Self.appendLittleEndianValues(from: elements, count: count, to: &array)
+            }
+        }
+    }
+
+    private static func appendLittleEndianValues<T: BitwiseCopyable>(
+        from elements: UnsafeRawBufferPointer,
+        count: Int,
+        to array: inout [T]
+    ) {
+        let size = MemoryLayout<T>.size
         if count == 1 {
             // Load the element as a little-endian integer of the same width and reinterpret its
             // bytes as `T`. On little-endian platforms this folds into a single load; on big-endian
@@ -608,7 +617,7 @@ extension MessageStorage {
                 : withUnsafeBytes(of: UInt64(littleEndian: elements.loadUnaligned(as: UInt64.self))) {
                     $0.load(as: T.self)
                 }
-            pointer.pointee.append(value)
+            array.append(value)
             return
         }
 
@@ -623,19 +632,18 @@ extension MessageStorage {
         // For the first chunk, the new array has exactly the right capacity. Later chunks of a
         // field split across many chunks are appended, which grows the array geometrically and
         // keeps decoding linear.
-        if pointer.pointee.isEmpty {
-            pointer.pointee = newValues
+        if array.isEmpty {
+            array = newValues
         } else {
-            pointer.pointee.append(contentsOf: newValues)
+            array.append(contentsOf: newValues)
         }
     }
 
-    /// Copies the little-endian 4- or 8-byte values in `source` into `destination` in native byte
-    /// order.
+    /// Copies the little-endian 4- or 8-byte values in `source` into `destination` in native byte order.
     ///
-    /// On little-endian platforms this is a single memory copy. On big-endian platforms each value
-    /// is loaded as a little-endian integer and stored once, so the bytes are swapped in a single
-    /// pass instead of being copied and then reversed in place.
+    /// On little-endian platforms this is a single memory copy. On big-endian platforms each value is loaded as a
+    /// little-endian integer and stored once, so the bytes are swapped in a single pass instead of being copied and
+    /// then reversed in place.
     private static func copyLittleEndianFixedWidthValues(
         from source: UnsafeRawBufferPointer,
         to destination: UnsafeMutableRawBufferPointer,
@@ -658,14 +666,14 @@ extension MessageStorage {
         #endif
     }
 
-    /// Reads varints from the reader and appends them to the array value of the given `bool`,
-    /// `int32`, `sint32`, `uint32`, `int64`, `sint64`, or `uint64` field.
+    /// Reads varints from the reader and appends them to the array value of the given `bool`, `int32`, `sint32`,
+    /// `uint32`, `int64`, `sint64`, or `uint64` field.
     ///
     /// - Parameters:
     ///   - reader: The reader from which the values should be read.
     ///   - slot: The field being decoded.
-    ///   - isPacked: If true, the reader covers only the packed elements and is read to the end;
-    ///     otherwise, a single value is read.
+    ///   - isPacked: If true, the reader covers only the packed elements and is read to the end; otherwise, a single
+    ///     value is read.
     ///   - count: The number of elements expected, used to reserve capacity.
     private func appendVarintValues(
         from reader: inout WireFormatReader,
@@ -706,11 +714,10 @@ extension MessageStorage {
         }
     }
 
-    /// Reads varints from the reader and appends them to the array value of the given integer
-    /// field.
+    /// Reads varints from the reader and appends them to the array value of the given integer field.
     ///
-    /// Values that are larger than fit into `T` are not an error; they are truncated. If `zigZag`
-    /// is true, the (truncated) values are ZigZag-decoded.
+    /// Values that are larger than fit into `T` are not an error; they are truncated. If `zigZag` is true, the
+    /// (truncated) values are ZigZag-decoded.
     @inline(never)
     private func appendIntegerValues<T: FixedWidthInteger & BitwiseCopyable>(
         from reader: inout WireFormatReader,
@@ -720,27 +727,59 @@ extension MessageStorage {
         zigZag: Bool = false,
         as type: T.Type
     ) throws {
+        // Read the first value before touching the field so that a decoding error never leaves it
+        // marked present with an empty array.
+        let firstRaw = try reader.nextVarint()
+        switch slot {
+        case .field(let field):
+            let pointer = arrayPointerMarkingPresent(for: field, as: T.self)
+            try Self.appendIntegerValues(
+                from: &reader,
+                firstRaw: firstRaw,
+                isPacked: isPacked,
+                count: count,
+                zigZag: zigZag,
+                to: &pointer.pointee
+            )
+        case .extensionField(let ext, let storage):
+            try Self.withExtensionArray(for: ext, in: storage, as: T.self) { array in
+                try Self.appendIntegerValues(
+                    from: &reader,
+                    firstRaw: firstRaw,
+                    isPacked: isPacked,
+                    count: count,
+                    zigZag: zigZag,
+                    to: &array
+                )
+            }
+        }
+    }
+
+    @inline(never)
+    private static func appendIntegerValues<T: FixedWidthInteger & BitwiseCopyable>(
+        from reader: inout WireFormatReader,
+        firstRaw: UInt64,
+        isPacked: Bool,
+        count: Int,
+        zigZag: Bool,
+        to array: inout [T]
+    ) throws {
         @inline(__always) func decode(_ rawValue: UInt64) -> T {
             let bits = T.Magnitude(truncatingIfNeeded: rawValue)
             return T(truncatingIfNeeded: zigZag ? (bits >> 1) ^ (0 &- (bits & 1)) : bits)
         }
 
-        // Read the first value before touching the field so that a decoding error never leaves it
-        // marked present with an empty array.
-        let first = decode(try reader.nextVarint())
-        let pointer = arrayPointerMarkingPresent(for: slot, as: T.self)
         // Only reserve for the first chunk; see `appendLittleEndianValues`.
-        if isPacked && pointer.pointee.isEmpty {
-            pointer.pointee.reserveCapacity(count)
+        if isPacked && array.isEmpty {
+            array.reserveCapacity(count)
         }
-        pointer.pointee.append(first)
+        array.append(decode(firstRaw))
         while isPacked && reader.hasAvailableData {
-            pointer.pointee.append(decode(try reader.nextVarint()))
+            array.append(decode(try reader.nextVarint()))
         }
     }
 
-    /// Reads varints from the reader and appends them to the array value of the given `bool`
-    /// field.
+    /// Reads varints from the reader and appends them to the array value of the given `bool` field.
     @inline(never)
     private func appendBoolValues(
         from reader: inout WireFormatReader,
@@ -751,42 +790,80 @@ extension MessageStorage {
         // Read the first value before touching the field so that a decoding error never leaves it
         // marked present with an empty array.
         let first = try reader.nextVarint() != 0
-        let pointer = arrayPointerMarkingPresent(for: slot, as: Bool.self)
-        // Only reserve for the first chunk; see `appendLittleEndianValues`.
-        if isPacked && pointer.pointee.isEmpty {
-            pointer.pointee.reserveCapacity(count)
-        }
-        pointer.pointee.append(first)
-        while isPacked && reader.hasAvailableData {
-            pointer.pointee.append(try reader.nextVarint() != 0)
+        switch slot {
+        case .field(let field):
+            let pointer = arrayPointerMarkingPresent(for: field, as: Bool.self)
+            try Self.appendBoolValues(
+                from: &reader,
+                first: first,
+                isPacked: isPacked,
+                count: count,
+                to: &pointer.pointee
+            )
+        case .extensionField(let ext, let storage):
+            try Self.withExtensionArray(for: ext, in: storage, as: Bool.self) { array in
+                try Self.appendBoolValues(
+                    from: &reader,
+                    first: first,
+                    isPacked: isPacked,
+                    count: count,
+                    to: &array
+                )
+            }
         }
     }
 
-    /// Returns a pointer to the array value of the given repeated field, initializing it to an
-    /// empty array and marking the field present if it was not already present.
+    @inline(never)
+    private static func appendBoolValues(
+        from reader: inout WireFormatReader,
+        first: Bool,
+        isPacked: Bool,
+        count: Int,
+        to array: inout [Bool]
+    ) throws {
+        // Only reserve for the first chunk; see `appendLittleEndianValues`.
+        if isPacked && array.isEmpty {
+            array.reserveCapacity(count)
+        }
+        array.append(first)
+        while isPacked && reader.hasAvailableData {
+            array.append(try reader.nextVarint() != 0)
+        }
+    }
+
+    /// Invokes `body` with mutable access to the array stored for a repeated extension field, inserting an empty array
+    /// if absent.
+    private static func withExtensionArray<T>(
+        for ext: ExtensionSchema,
+        in storage: ExtensionStorage,
+        as type: T.Type,
+        _ body: (inout [T]) throws -> Void
+    ) rethrows {
+        try storage.withMutableStoredValue(
+            for: ext,
+            insertingIfAbsent: { ExtensionValueStorage(schema: ext, value: [T]()) },
+            body: { value in
+                try value.withUnsafeMutablePointerToValue(as: [T].self) { pointer in
+                    try body(&pointer.pointee)
+                }
+            }
+        )
+    }
+
+    /// Returns a mutable pointer to the array value of the given regular repeated field, initializing it to an empty
+    /// array and marking the field present if it was not already present.
     ///
     /// The caller must append at least one element to the array.
     private func arrayPointerMarkingPresent<T>(
-        for slot: FieldSlot,
+        for field: MessageSchema.Field,
         as type: T.Type
     ) -> UnsafeMutablePointer<[T]> {
-        switch slot {
-        case .field(let field):
-            let pointer = typedPointer(for: field, as: [T].self)
-            if !isPresent(field) {
-                pointer.initialize(to: [])
-                markArrayFieldPresent(field)
-            }
-            return pointer
-
-        case .extensionField(let ext, let storage):
-            return storage.withStoredValue(
-                for: ext,
-                // Create an empty array to append the values to.
-                insertingIfAbsent: { ExtensionValueStorage(schema: ext, value: [T]()) },
-                body: { $0.unsafeMutablePointerToValue(as: [T].self) }
-            )
+        let pointer = typedPointer(for: field, as: [T].self)
+        if !isPresent(field) {
+            pointer.initialize(to: [])
+            markArrayFieldPresent(field)
         }
+        return pointer
     }
 
     /// Marks the given repeated field as present after its array has been initialized.
@@ -799,11 +876,11 @@ extension MessageStorage {
         }
     }
 
-    /// Updates the value of the given field by reading the next varint from the reader and treating
-    /// it as the raw value of that enum field.
+    /// Updates the value of the given field by reading the next varint from the reader and treating it as the raw value
+    /// of that enum field.
     ///
-    /// This method handles both the singular case (by setting the field) and the repeated unpacked
-    /// case (by appending to it).
+    /// This method handles both the singular case (by setting the field) and the repeated unpacked case (by appending
+    /// to it).
     private func updateEnumValue(
         of slot: FieldSlot,
         from reader: inout WireFormatReader,
@@ -851,8 +928,8 @@ extension MessageStorage {
         }
     }
 
-    /// Appends either a single enum value or multiple packed values to the array value of the
-    /// given field, depending on the wire format of the corresponding tag.
+    /// Appends either a single enum value or multiple packed values to the array value of the given field, depending on
+    /// the wire format of the corresponding tag.
     ///
     /// - Parameters:
     ///   - reader: The reader from which the values to append should be read.
@@ -921,8 +998,8 @@ extension MessageStorage {
     /// - Parameters:
     ///   - reader: The `WireFormatReader` from which to read the next field.
     ///   - tag: The tag representing the current field that was just read from the reader.
-    ///   - discard: If true, the field's data should be skipped. Otherwise, it will be stored in
-    ///     the unknown fields storage.
+    ///   - discard: If true, the field's data should be skipped. Otherwise, it will be stored in the unknown fields
+    ///     storage.
     /// - Throws: `BinaryDecodingError` if an error occurred while reading from the buffer.
     private func decodeUnknownField(from reader: inout WireFormatReader, tag: FieldTag, discard: Bool) throws {
         let slice = try reader.sliceBySkippingField(tag: tag)
@@ -1035,13 +1112,12 @@ extension MessageStorage {
 // MARK: - Field slots
 
 extension MessageStorage {
-    /// The storage slot into which a binary-decoded field value is written: either a regular field
-    /// of this message or an extension field.
+    /// The storage slot into which a binary-decoded field value is written: either a regular field of this message or
+    /// an extension field.
     ///
-    /// Regular fields and extension fields share the same field-level decoding logic. The methods
-    /// below only differ in how they store the decoded value: regular fields are stored in this
-    /// message's buffer and track their presence, while extension fields are inserted into the
-    /// extension storage.
+    /// Regular fields and extension fields share the same field-level decoding logic. The methods below only differ in
+    /// how they store the decoded value: regular fields are stored in this message's buffer and track their presence,
+    /// while extension fields are inserted into the extension storage.
     private enum FieldSlot {
         /// A regular field of this message.
         case field(MessageSchema.Field)
@@ -1115,8 +1191,8 @@ extension MessageStorage {
         }
     }
 
-    /// Returns the storage of the given singular message or group field, ensuring that it is
-    /// unique for mutation and initializing it if necessary.
+    /// Returns the storage of the given singular message or group field, ensuring that it is unique for mutation and
+    /// initializing it if necessary.
     private func uniqueMessageStorage(forSingular slot: FieldSlot) -> MessageStorage {
         switch slot {
         case .field(let field): return uniqueMessageStorage(forSingularMessageField: field)

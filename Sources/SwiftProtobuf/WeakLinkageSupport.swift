@@ -22,6 +22,14 @@ import Darwin
 @preconcurrency import Bionic
 #endif
 
+#if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+// Single-threaded WebAssembly (for example, Embedded Swift): there is nothing to synchronize.
+#elseif canImport(Darwin)
+private import _SwiftProtobufAtomics
+#elseif canImport(Synchronization)
+private import Synchronization
+#endif
+
 // These constants are equal to the `RTLD_DEFAULT` value from dlfcn.h on each
 // platform. That C constant cannot be reliably referenced from Swift because
 // Linux only defines it when `_GNU_SOURCE` is defined, so we repeat it here.
@@ -85,6 +93,132 @@ package final class DynamicSymbolCache: @unchecked Sendable {
         lock.withLock {
             cache.removeAll()
             self.symbolProvider = symbolProvider ?? Self.defaultSymbolProvider
+        }
+    }
+}
+
+/// A per-schema lock-free cache for lazily resolved submessage and enum schemas.
+///
+/// Each 1-based `submessageIndex` maps to a single pointer slot (`index - 1`). Once resolved,
+/// lookups perform an acquiring atomic load with no mutex acquisition or dictionary hashing.
+/// Resolver closures are always invoked outside the shared write lock so mutually recursive
+/// schemas cannot deadlock.
+final class ResolvedSubschemaCache: @unchecked Sendable {
+    private static let writeLock = Lock()
+
+    private let count: Int
+    private let retained: UnsafeMutablePointer<AnyObject?>
+
+    #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+    // Single-threaded WebAssembly: `retained` needs no synchronization.
+    #elseif canImport(Darwin)
+    private let slots: UnsafeMutablePointer<UnsafeRawPointer?>
+    #elseif canImport(Synchronization)
+    private let slots: UnsafeMutablePointer<Atomic<UnsafeRawPointer?>>
+    #endif
+
+    init(count: Int) {
+        precondition(count > 0)
+        self.count = count
+        self.retained = UnsafeMutablePointer<AnyObject?>.allocate(capacity: count)
+        self.retained.initialize(repeating: nil, count: count)
+        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+        // Single-threaded WebAssembly: no atomic slots needed.
+        #elseif canImport(Darwin)
+        self.slots = UnsafeMutablePointer<UnsafeRawPointer?>.allocate(capacity: count)
+        self.slots.initialize(repeating: nil, count: count)
+        #elseif canImport(Synchronization)
+        self.slots = UnsafeMutablePointer<Atomic<UnsafeRawPointer?>>.allocate(capacity: count)
+        for i in 0..<count {
+            (self.slots + i).initialize(to: Atomic(nil))
+        }
+        #endif
+    }
+
+    deinit {
+        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+        #elseif canImport(Darwin)
+        slots.deinitialize(count: count)
+        slots.deallocate()
+        #elseif canImport(Synchronization)
+        slots.deinitialize(count: count)
+        slots.deallocate()
+        #endif
+        retained.deinitialize(count: count)
+        retained.deallocate()
+    }
+
+    func messageSchema(at index: Int, resolve: () -> MessageSchema) -> MessageSchema {
+        let slot = index - 1
+        assert(slot >= 0 && slot < count, "Submessage index out of range")
+        defer { withExtendedLifetime(self) {} }
+        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+        if let existing = retained[slot] {
+            return unsafeDowncast(existing, to: MessageSchema.self)
+        }
+        let resolved = resolve()
+        retained[slot] = resolved
+        return resolved
+        #elseif canImport(Darwin)
+        if let ptr = _pb_atomic_load_acquire(UnsafePointer(slots + slot)) {
+            return Unmanaged<MessageSchema>.fromOpaque(ptr).takeUnretainedValue()
+        }
+        return resolveAndStore(slot: slot, resolve: resolve)
+        #elseif canImport(Synchronization)
+        if let ptr = slots[slot].load(ordering: .acquiring) {
+            return Unmanaged<MessageSchema>.fromOpaque(ptr).takeUnretainedValue()
+        }
+        return resolveAndStore(slot: slot, resolve: resolve)
+        #else
+        return resolveAndStore(slot: slot, resolve: resolve)
+        #endif
+    }
+
+    func enumSchema(at index: Int, resolve: () -> EnumSchema) -> EnumSchema {
+        let slot = index - 1
+        assert(slot >= 0 && slot < count, "Enum index out of range")
+        defer { withExtendedLifetime(self) {} }
+        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+        if let existing = retained[slot] {
+            return unsafeDowncast(existing, to: EnumSchema.self)
+        }
+        let resolved = resolve()
+        retained[slot] = resolved
+        return resolved
+        #elseif canImport(Darwin)
+        if let ptr = _pb_atomic_load_acquire(UnsafePointer(slots + slot)) {
+            return Unmanaged<EnumSchema>.fromOpaque(ptr).takeUnretainedValue()
+        }
+        return resolveAndStore(slot: slot, resolve: resolve)
+        #elseif canImport(Synchronization)
+        if let ptr = slots[slot].load(ordering: .acquiring) {
+            return Unmanaged<EnumSchema>.fromOpaque(ptr).takeUnretainedValue()
+        }
+        return resolveAndStore(slot: slot, resolve: resolve)
+        #else
+        return resolveAndStore(slot: slot, resolve: resolve)
+        #endif
+    }
+
+    @inline(never)
+    private func resolveAndStore<T: AnyObject>(slot: Int, resolve: () -> T) -> T {
+        // Resolve outside `writeLock` so mutually recursive schema initialization cannot deadlock.
+        let resolved = resolve()
+        return Self.writeLock.withLock {
+            if let existing = retained[slot] {
+                return unsafeDowncast(existing, to: T.self)
+            }
+            retained[slot] = resolved
+            #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+            // Single-threaded WebAssembly: no atomic slots.
+            #elseif canImport(Darwin)
+            let ptr = UnsafeRawPointer(Unmanaged.passUnretained(resolved).toOpaque())
+            _pb_atomic_store_release(slots + slot, ptr)
+            #elseif canImport(Synchronization)
+            let ptr = UnsafeRawPointer(Unmanaged.passUnretained(resolved).toOpaque())
+            slots[slot].store(ptr, ordering: .releasing)
+            #endif
+            return resolved
         }
     }
 }
@@ -170,11 +304,12 @@ extension MessageSchema {
         mapWitnessNamed witnessSymbol: String,
         messageSchemaNamed schemaSymbol: String
     ) -> MessageSchema? {
+        let resolvedSchema = resolveLazy(named: schemaSymbol)
         #if arch(wasm32) || hasFeature(Embedded)
         let invokeWitness: InvokeWitnessFunction?
         if let witness = resolveLazyMapWitness(named: witnessSymbol, keyKind: keyKind) {
             invokeWitness = witness
-        } else if resolveLazy(named: schemaSymbol) != nil {
+        } else if resolvedSchema != nil {
             preconditionFailure(
                 "Missing map witness; implicit weak linkage fallbacks are not supported on this platform"
             )
@@ -184,10 +319,11 @@ extension MessageSchema {
         #else
         let invokeWitness =
             resolveLazyMapWitness(named: witnessSymbol, keyKind: keyKind)
-            ?? (resolveLazy(named: schemaSymbol) != nil
+            ?? (resolvedSchema != nil
                 ? SwiftProtobuf_ImplicitWeakMessage._protobuf_mapWitness(for: keyKind)
                 : nil)
         #endif
+        let cachedResult = resolvedSchema.map(SubmessageOrEnumSchema.message)
         return forMapEntry(
             schema: schema,
             invokeWitness: invokeWitness,
@@ -195,7 +331,7 @@ extension MessageSchema {
                 guard token.index == 1 else {
                     preconditionFailure("This should have been unreachable; this is a generator bug")
                 }
-                return resolveLazy(named: schemaSymbol).map(SubmessageOrEnumSchema.message)
+                return cachedResult
             }
         )
     }
@@ -208,11 +344,12 @@ extension MessageSchema {
         mapWitnessNamed witnessSymbol: String,
         enumSchemaNamed schemaSymbol: String
     ) -> MessageSchema? {
+        let resolvedSchema = EnumSchema.resolveLazy(named: schemaSymbol)
         #if arch(wasm32) || hasFeature(Embedded)
         let invokeWitness: InvokeWitnessFunction?
         if let witness = resolveLazyMapWitness(named: witnessSymbol, keyKind: keyKind) {
             invokeWitness = witness
-        } else if EnumSchema.resolveLazy(named: schemaSymbol) != nil {
+        } else if resolvedSchema != nil {
             preconditionFailure(
                 "Missing map witness; implicit weak linkage fallbacks are not supported on this platform"
             )
@@ -222,10 +359,11 @@ extension MessageSchema {
         #else
         let invokeWitness =
             resolveLazyMapWitness(named: witnessSymbol, keyKind: keyKind)
-            ?? (EnumSchema.resolveLazy(named: schemaSymbol) != nil
+            ?? (resolvedSchema != nil
                 ? SwiftProtobuf_ImplicitWeakEnum._protobuf_mapWitness(for: keyKind)
                 : nil)
         #endif
+        let cachedResult = resolvedSchema.map(SubmessageOrEnumSchema.enum)
         return forMapEntry(
             schema: schema,
             invokeWitness: invokeWitness,
@@ -233,7 +371,7 @@ extension MessageSchema {
                 guard token.index == 1 else {
                     preconditionFailure("This should have been unreachable; this is a generator bug")
                 }
-                return EnumSchema.resolveLazy(named: schemaSymbol).map(SubmessageOrEnumSchema.enum)
+                return cachedResult
             }
         )
     }

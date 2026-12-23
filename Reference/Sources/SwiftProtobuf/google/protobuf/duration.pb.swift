@@ -95,7 +95,10 @@ nonisolated struct Google_Protobuf_Duration: @unchecked Swift.Sendable {
   /// 60 sec/min * 60 min/hr * 24 hr/day * 365.25 days/year * 10000 years
   var seconds: Int64 {
     get { _storage.value(at: 8, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1))
+    }
   }
 
   /// Signed fractions of a second at nanosecond resolution of the span
@@ -106,17 +109,16 @@ nonisolated struct Google_Protobuf_Duration: @unchecked Swift.Sendable {
   /// to +999,999,999 inclusive.
   var nanos: Int32 {
     get { _storage.value(at: 4, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2)) }
+    set {
+      MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2))
+    }
   }
 
-  init() { self._storage = MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  private mutating func _uniqueStorage() -> MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

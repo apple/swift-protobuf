@@ -44,39 +44,56 @@ nonisolated struct Proto2Unittest_OptionsMessage: @unchecked Swift.Sendable {
 
   var plainField: Int32 {
     get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `plainField` has been explicitly set.
   var hasPlainField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `plainField`. Subsequent reads from it will return its default value.
-  mutating func clearPlainField() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+  mutating func clearPlainField() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+  }
 
   var runtimeRetentionField: Int32 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `runtimeRetentionField` has been explicitly set.
   var hasRuntimeRetentionField: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `runtimeRetentionField`. Subsequent reads from it will return its default value.
-  mutating func clearRuntimeRetentionField() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 2)) }
+  mutating func clearRuntimeRetentionField() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
+  }
 
   var sourceRetentionField: Int32 {
     get { _storage.value(at: 12, default: 0, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `sourceRetentionField` has been explicitly set.
   var hasSourceRetentionField: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `sourceRetentionField`. Subsequent reads from it will return its default value.
-  mutating func clearSourceRetentionField() { _uniqueStorage().clearValue(at: 12, type: Int32.self, hasBit: (0, 4)) }
+  mutating func clearSourceRetentionField() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 12, type: Int32.self, hasBit: (0, 4))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Proto2Unittest_Extendee: @unchecked Swift.Sendable {
@@ -84,14 +101,10 @@ nonisolated struct Proto2Unittest_Extendee: @unchecked Swift.Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct Proto2Unittest_TopLevelMessage: @unchecked Swift.Sendable {
@@ -101,12 +114,19 @@ nonisolated struct Proto2Unittest_TopLevelMessage: @unchecked Swift.Sendable {
 
   var f: Float {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `f` has been explicitly set.
   var hasF: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `f`. Subsequent reads from it will return its default value.
-  mutating func clearF() { _uniqueStorage().clearValue(at: 8, type: Float.self, hasBit: (0, 1)) }
+  mutating func clearF() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Float.self, hasBit: (0, 1))
+  }
 
   var o: Proto2Unittest_TopLevelMessage.OneOf_O? {
     get {
@@ -119,7 +139,11 @@ nonisolated struct Proto2Unittest_TopLevelMessage: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil:
+        if _storage.populatedOneofMember(at: 4) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 4)
+        }
       case .i(let value)?: self.i = value
       }
     }
@@ -127,7 +151,10 @@ nonisolated struct Proto2Unittest_TopLevelMessage: @unchecked Swift.Sendable {
 
   var i: Int64 {
     get { return _storage.value(at: 16, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (4, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, oneofPresence: (4, 2))
+    }
   }
 
   nonisolated enum OneOf_O: Swift.Equatable, Swift.Sendable {
@@ -148,24 +175,16 @@ nonisolated struct Proto2Unittest_TopLevelMessage: @unchecked Swift.Sendable {
     // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
     // methods supported on all messages.
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in unittest_retention.proto.
@@ -188,7 +207,7 @@ nonisolated extension Proto2Unittest_Extendee {
   var hasProto2Unittest_i: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_i) }
   /// Clears the value of extension `Proto2Unittest_Extensions_i`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_i() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_i) }
+  mutating func clearProto2Unittest_i() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_i) }
 
   var Proto2Unittest_TopLevelMessage_s: String {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_TopLevelMessage.Extensions.s, default: String()) }
@@ -199,7 +218,7 @@ nonisolated extension Proto2Unittest_Extendee {
   var hasProto2Unittest_TopLevelMessage_s: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_TopLevelMessage.Extensions.s) }
   /// Clears the value of extension `Proto2Unittest_TopLevelMessage.Extensions.s`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_TopLevelMessage_s() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_TopLevelMessage.Extensions.s) }
+  mutating func clearProto2Unittest_TopLevelMessage_s() { _protobuf_clearExtensionValue(of: Proto2Unittest_TopLevelMessage.Extensions.s) }
 }
 
 nonisolated extension SwiftProtobuf.Google_Protobuf_EnumOptions {
@@ -207,13 +226,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_EnumOptions {
   var Proto2Unittest_enumOption: Proto2Unittest_OptionsMessage {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_enum_option, default: Proto2Unittest_OptionsMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_enum_option, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_enum_option)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_OptionsMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_Extensions_enum_option, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_Extensions_enum_option`
   /// has been explicitly set.
   var hasProto2Unittest_enumOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_enum_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_enum_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_enumOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_enum_option) }
+  mutating func clearProto2Unittest_enumOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_enum_option) }
 }
 
 nonisolated extension SwiftProtobuf.Google_Protobuf_EnumValueOptions {
@@ -221,13 +247,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_EnumValueOptions {
   var Proto2Unittest_enumEntryOption: Proto2Unittest_OptionsMessage {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_enum_entry_option, default: Proto2Unittest_OptionsMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_enum_entry_option, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_enum_entry_option)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_OptionsMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_Extensions_enum_entry_option, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_Extensions_enum_entry_option`
   /// has been explicitly set.
   var hasProto2Unittest_enumEntryOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_enum_entry_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_enum_entry_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_enumEntryOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_enum_entry_option) }
+  mutating func clearProto2Unittest_enumEntryOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_enum_entry_option) }
 }
 
 nonisolated extension SwiftProtobuf.Google_Protobuf_ExtensionRangeOptions {
@@ -235,13 +268,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_ExtensionRangeOptions {
   var Proto2Unittest_extensionRangeOption: Proto2Unittest_OptionsMessage {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_extension_range_option, default: Proto2Unittest_OptionsMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_extension_range_option, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_extension_range_option)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_OptionsMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_Extensions_extension_range_option, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_Extensions_extension_range_option`
   /// has been explicitly set.
   var hasProto2Unittest_extensionRangeOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_extension_range_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_extension_range_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_extensionRangeOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_extension_range_option) }
+  mutating func clearProto2Unittest_extensionRangeOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_extension_range_option) }
 }
 
 nonisolated extension SwiftProtobuf.Google_Protobuf_FieldOptions {
@@ -249,13 +289,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FieldOptions {
   var Proto2Unittest_fieldOption: Proto2Unittest_OptionsMessage {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_field_option, default: Proto2Unittest_OptionsMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_field_option, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_field_option)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_OptionsMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_Extensions_field_option, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_Extensions_field_option`
   /// has been explicitly set.
   var hasProto2Unittest_fieldOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_field_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_field_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_fieldOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_field_option) }
+  mutating func clearProto2Unittest_fieldOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_field_option) }
 }
 
 nonisolated extension SwiftProtobuf.Google_Protobuf_FileOptions {
@@ -269,7 +316,7 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FileOptions {
   var hasProto2Unittest_plainOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_plain_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_plain_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_plainOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_plain_option) }
+  mutating func clearProto2Unittest_plainOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_plain_option) }
 
   var Proto2Unittest_runtimeRetentionOption: Int32 {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_runtime_retention_option, default: 0) }
@@ -280,7 +327,7 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FileOptions {
   var hasProto2Unittest_runtimeRetentionOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_runtime_retention_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_runtime_retention_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_runtimeRetentionOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_runtime_retention_option) }
+  mutating func clearProto2Unittest_runtimeRetentionOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_runtime_retention_option) }
 
   var Proto2Unittest_sourceRetentionOption: Int32 {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_source_retention_option, default: 0) }
@@ -291,22 +338,36 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FileOptions {
   var hasProto2Unittest_sourceRetentionOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_source_retention_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_source_retention_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_sourceRetentionOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_source_retention_option) }
+  mutating func clearProto2Unittest_sourceRetentionOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_source_retention_option) }
 
   var Proto2Unittest_fileOption: Proto2Unittest_OptionsMessage {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_file_option, default: Proto2Unittest_OptionsMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_file_option, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_file_option)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_OptionsMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_Extensions_file_option, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_Extensions_file_option`
   /// has been explicitly set.
   var hasProto2Unittest_fileOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_file_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_file_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_fileOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_file_option) }
+  mutating func clearProto2Unittest_fileOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_file_option) }
 
   var Proto2Unittest_repeatedOptions: [Proto2Unittest_OptionsMessage] {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_repeated_options, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_repeated_options, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_repeated_options)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [Proto2Unittest_OptionsMessage].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: Proto2Unittest_Extensions_repeated_options, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 }
 
@@ -315,13 +376,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_MessageOptions {
   var Proto2Unittest_messageOption: Proto2Unittest_OptionsMessage {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_message_option, default: Proto2Unittest_OptionsMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_message_option, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_message_option)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_OptionsMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_Extensions_message_option, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_Extensions_message_option`
   /// has been explicitly set.
   var hasProto2Unittest_messageOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_message_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_message_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_messageOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_message_option) }
+  mutating func clearProto2Unittest_messageOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_message_option) }
 }
 
 nonisolated extension SwiftProtobuf.Google_Protobuf_MethodOptions {
@@ -329,13 +397,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_MethodOptions {
   var Proto2Unittest_methodOption: Proto2Unittest_OptionsMessage {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_method_option, default: Proto2Unittest_OptionsMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_method_option, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_method_option)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_OptionsMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_Extensions_method_option, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_Extensions_method_option`
   /// has been explicitly set.
   var hasProto2Unittest_methodOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_method_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_method_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_methodOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_method_option) }
+  mutating func clearProto2Unittest_methodOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_method_option) }
 }
 
 nonisolated extension SwiftProtobuf.Google_Protobuf_OneofOptions {
@@ -343,13 +418,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_OneofOptions {
   var Proto2Unittest_oneofOption: Proto2Unittest_OptionsMessage {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_oneof_option, default: Proto2Unittest_OptionsMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_oneof_option, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_oneof_option)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_OptionsMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_Extensions_oneof_option, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_Extensions_oneof_option`
   /// has been explicitly set.
   var hasProto2Unittest_oneofOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_oneof_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_oneof_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_oneofOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_oneof_option) }
+  mutating func clearProto2Unittest_oneofOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_oneof_option) }
 }
 
 nonisolated extension SwiftProtobuf.Google_Protobuf_ServiceOptions {
@@ -357,13 +439,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_ServiceOptions {
   var Proto2Unittest_serviceOption: Proto2Unittest_OptionsMessage {
     get { _protobuf_extensionStorage().value(of: Proto2Unittest_Extensions_service_option, default: Proto2Unittest_OptionsMessage()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Proto2Unittest_Extensions_service_option, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Proto2Unittest_Extensions_service_option)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Proto2Unittest_OptionsMessage.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Proto2Unittest_Extensions_service_option, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Proto2Unittest_Extensions_service_option`
   /// has been explicitly set.
   var hasProto2Unittest_serviceOption: Bool { _protobuf_extensionStorage().hasValue(for: Proto2Unittest_Extensions_service_option) }
   /// Clears the value of extension `Proto2Unittest_Extensions_service_option`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearProto2Unittest_serviceOption() { _protobuf_uniqueExtensionStorage().clearValue(of: Proto2Unittest_Extensions_service_option) }
+  mutating func clearProto2Unittest_serviceOption() { _protobuf_clearExtensionValue(of: Proto2Unittest_Extensions_service_option) }
 
 }
 

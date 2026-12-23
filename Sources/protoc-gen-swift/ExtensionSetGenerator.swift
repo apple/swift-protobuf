@@ -190,18 +190,62 @@ class ExtensionSetGenerator {
                 !fieldDescriptor.isRepeated && fieldDescriptor.type == .enum
             let getCall: String
             let setCall: String
-            if isSingularMessage && generatorOptions.experimentalWeakImports {
-                getCall = "messageValue(of: \(swiftFullExtensionName))"
+            let modifyCalls: (slot: String, take: String, finish: String)?
+            if fieldDescriptor.isRepeated {
+                getCall = "value(of: \(swiftFullExtensionName), default: \(defaultValue))"
+                setCall = "updateValue(of: \(swiftFullExtensionName), to: newValue)"
+                modifyCalls = (
+                    slot: "lookupModifySlot(for: \(swiftFullExtensionName))",
+                    take: "takeRepeated(at: _protobuf_slot, as: \(apiType).self)",
+                    finish: "finishModifyRepeated(_protobuf_val, of: \(swiftFullExtensionName), slot: _protobuf_slot)"
+                )
+            } else if isSingularMessage {
+                if generatorOptions.experimentalWeakImports {
+                    getCall = "messageValue(of: \(swiftFullExtensionName))"
+                    modifyCalls = (
+                        slot: "ensureWeakMessageModifySlot(for: \(swiftFullExtensionName))",
+                        take: "takeWeakMessage(at: _protobuf_slot, as: \(apiType).self)",
+                        finish: "finishModifyWeakMessage(_protobuf_val, at: _protobuf_slot)"
+                    )
+                } else {
+                    getCall = "value(of: \(swiftFullExtensionName), default: \(defaultValue))"
+                    modifyCalls = (
+                        slot: "lookupModifySlot(for: \(swiftFullExtensionName))",
+                        take: "takeMessage(at: _protobuf_slot, as: \(apiType).self)",
+                        finish:
+                            "finishModifyMessage(_protobuf_val, of: \(swiftFullExtensionName), slot: _protobuf_slot)"
+                    )
+                }
                 setCall = "updateValue(of: \(swiftFullExtensionName), to: newValue)"
             } else if isSingularEnum && generatorOptions.experimentalWeakImports {
                 getCall = "enumValue(of: \(swiftFullExtensionName), default: \(defaultValue))"
                 setCall = "updateEnumValue(of: \(swiftFullExtensionName), to: newValue)"
+                modifyCalls = nil
             } else {
+                // Intentionally omit `_modify` for scalar extensions, including `String` and
+                // `Data`. In-place mutation of string/bytes extensions is rare compared to
+                // repeated or message extensions, and omitting `_modify` avoids the extra
+                // generated coroutine and unwind-table overhead for every such extension.
                 getCall = "value(of: \(swiftFullExtensionName), default: \(defaultValue))"
                 setCall = "updateValue(of: \(swiftFullExtensionName), to: newValue)"
+                modifyCalls = nil
             }
 
             // ExtensionSetGenerator provides the context to write out the properties.
+            let modifyAccessor = p.capture { p in
+                guard let modifyCalls else { return }
+                p.emit(
+                    """
+                    _modify {
+                      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+                      let _protobuf_slot = _protobuf_ext.\(modifyCalls.slot)
+                      var _protobuf_val = _protobuf_ext.\(modifyCalls.take)
+                      defer { _protobuf_ext.\(modifyCalls.finish) }
+                      yield &_protobuf_val
+                    }
+                    """
+                )
+            }
             let fieldAnnotation = p.annotation(for: fieldDescriptor)
             p.emit { v in
                 """
@@ -210,6 +254,7 @@ class ExtensionSetGenerator {
                 \(v.visibility) var \(extensionNames.value, annotatedWith: fieldAnnotation): \(apiType) {
                   get { _protobuf_extensionStorage().\(getCall) }
                   set { _protobuf_uniqueExtensionStorage().\(setCall) }
+                  \(modifyAccessor)
                 }
                 """
             }
@@ -225,7 +270,7 @@ class ExtensionSetGenerator {
                     \(v.visibility) var \(extensionNames.has, annotatedWith: fieldAnnotation): Bool { _protobuf_extensionStorage().hasValue(for: \(swiftFullExtensionName)) }
                     /// Clears the value of extension `\(swiftFullExtensionName)`.
                     /// Subsequent reads from it will return its default value.
-                    \(v.visibility) mutating func \(extensionNames.clear, annotatedWith: clearAnnotation)() { _protobuf_uniqueExtensionStorage().clearValue(of: \(swiftFullExtensionName)) }
+                    \(v.visibility) mutating func \(extensionNames.clear, annotatedWith: clearAnnotation)() { _protobuf_clearExtensionValue(of: \(swiftFullExtensionName)) }
                     """
                 }
             }

@@ -42,21 +42,24 @@ nonisolated struct Pb_Enumvalue_JsonEnumValueOptions: @unchecked Swift.Sendable 
   /// }
   var string: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `string` has been explicitly set.
   var hasString: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `string`. Subsequent reads from it will return its default value.
-  mutating func clearString() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearString() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in json_enumvalue_options.proto.
@@ -73,13 +76,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_EnumValueOptions {
   var Pb_Enumvalue_json: Pb_Enumvalue_JsonEnumValueOptions {
     get { _protobuf_extensionStorage().value(of: Pb_Enumvalue_Extensions_json, default: Pb_Enumvalue_JsonEnumValueOptions()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Pb_Enumvalue_Extensions_json, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Pb_Enumvalue_Extensions_json)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Pb_Enumvalue_JsonEnumValueOptions.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Pb_Enumvalue_Extensions_json, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Pb_Enumvalue_Extensions_json`
   /// has been explicitly set.
   var hasPb_Enumvalue_json: Bool { _protobuf_extensionStorage().hasValue(for: Pb_Enumvalue_Extensions_json) }
   /// Clears the value of extension `Pb_Enumvalue_Extensions_json`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearPb_Enumvalue_json() { _protobuf_uniqueExtensionStorage().clearValue(of: Pb_Enumvalue_Extensions_json) }
+  mutating func clearPb_Enumvalue_json() { _protobuf_clearExtensionValue(of: Pb_Enumvalue_Extensions_json) }
 
 }
 

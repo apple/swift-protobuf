@@ -69,10 +69,9 @@ extension Message {
         self.init()
         var textFormatString = textFormatString
         try textFormatString.withUTF8 { utf8Buffer in
-            // Since we're inside an initializer, there's no need to ensure that the storage is unique.
-            // If we ever implement a true `merge` for text format, we would need to do it there.
             guard utf8Buffer.baseAddress != nil, utf8Buffer.count > 0 else { return }
 
+            _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
             let storage = storageForRuntime
             var reader = try TextFormatReader(
                 buffer: utf8Buffer,

@@ -156,29 +156,34 @@ nonisolated struct Conformance_TestStatus: @unchecked Swift.Sendable {
 
   var name: String {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
   }
 
   var failureMessage: String {
     get { _storage.value(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+    }
   }
 
   /// What an actual test name matched to in a failure list. Can be wildcarded or
   /// an exact match without wildcards.
   var matchedName: String {
     get { _storage.value(atIndex: 2, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// The conformance runner will request a list of failures as the first request.
@@ -191,17 +196,21 @@ nonisolated struct Conformance_FailureSet: @unchecked Swift.Sendable {
 
   var test: [Conformance_TestStatus] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 1), as: [Conformance_TestStatus].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Represents a single test case's input.  The testee should:
@@ -231,7 +240,11 @@ nonisolated struct Conformance_ConformanceRequest: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil:
+        if _storage.populatedOneofMember(at: 4) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 4)
+        }
       case .protobufPayload(let value)?: self.protobufPayload = value
       case .jsonPayload(let value)?: self.jsonPayload = value
       case .jspbPayload(let value)?: self.jspbPayload = value
@@ -242,29 +255,44 @@ nonisolated struct Conformance_ConformanceRequest: @unchecked Swift.Sendable {
 
   var protobufPayload: Data {
     get { return _storage.value(atIndex: 0, oneofPresence: (4, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 1))
+    }
   }
 
   var jsonPayload: String {
     get { return _storage.value(atIndex: 0, oneofPresence: (4, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 2))
+    }
   }
 
   /// Only used inside Google.  Opensource testees just skip it.
   var jspbPayload: String {
     get { return _storage.value(atIndex: 2, oneofPresence: (4, 7)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 7)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 7))
+    }
   }
 
   var textPayload: String {
     get { return _storage.value(atIndex: 3, oneofPresence: (4, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, oneofPresence: (4, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, oneofPresence: (4, 8))
+    }
   }
 
   /// Which format should the testee serialize its message to?
   var requestedOutputFormat: Conformance_WireFormat {
     get { _storage.value(at: 12, default: .unspecified, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: newValue != .unspecified, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: newValue != .unspecified, hasBit: (0, 2))
+    }
   }
 
   /// The full name for the test message to use; for the moment, either:
@@ -277,7 +305,10 @@ nonisolated struct Conformance_ConformanceRequest: @unchecked Swift.Sendable {
   /// protobuf_test_messages.edition_unstable.TestAllTypesEditionUnstable.
   var messageType: String {
     get { _storage.value(atIndex: 1, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
   }
 
   /// Each test is given a specific test category. Some category may need
@@ -285,24 +316,42 @@ nonisolated struct Conformance_ConformanceRequest: @unchecked Swift.Sendable {
   /// TestCategory for more information.
   var testCategory: Conformance_TestCategory {
     get { _storage.value(at: 16, default: .unspecifiedTest, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: newValue != .unspecifiedTest, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: newValue != .unspecifiedTest, hasBit: (0, 8))
+    }
   }
 
   /// Specify details for how to encode jspb.
   var jspbEncodingOptions: Conformance_JspbEncodingConfig {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: Conformance_JspbEncodingConfig.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `jspbEncodingOptions` has been explicitly set.
   var hasJspbEncodingOptions: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `jspbEncodingOptions`. Subsequent reads from it will return its default value.
-  mutating func clearJspbEncodingOptions() { _uniqueStorage().clearValue(atIndex: 0, type: Conformance_JspbEncodingConfig.self, hasBit: (0, 1)) }
+  mutating func clearJspbEncodingOptions() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: Conformance_JspbEncodingConfig.self, hasBit: (0, 1))
+  }
 
   /// This can be used in json and text format. If true, testee should print
   /// unknown fields instead of ignore. This feature is optional.
   var printUnknownFields: Bool {
     get { _storage.value(at: 8, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: newValue != false, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != false, hasBit: (0, 16))
+    }
   }
 
   /// The payload (whether protobuf of JSON) is always for a
@@ -316,14 +365,10 @@ nonisolated struct Conformance_ConformanceRequest: @unchecked Swift.Sendable {
     case textPayload(String)
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Represents a single test case's output.
@@ -351,7 +396,11 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
+      case nil:
+        if _storage.populatedOneofMember(at: 0) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 0)
+        }
       case .parseError(let value)?: self.parseError = value
       case .serializeError(let value)?: self.serializeError = value
       case .timeoutError(let value)?: self.timeoutError = value
@@ -372,7 +421,10 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
   /// test.  Some of the test cases are intentionally invalid input.
   var parseError: String {
     get { return _storage.value(atIndex: 0, oneofPresence: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 1))
+    }
   }
 
   /// If the input was successfully parsed but errors occurred when
@@ -380,7 +432,10 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
   /// this field.
   var serializeError: String {
     get { return _storage.value(atIndex: 4, oneofPresence: (0, 6)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, oneofPresence: (0, 6)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, oneofPresence: (0, 6))
+    }
   }
 
   /// This should be set if the test program timed out.  The string should
@@ -388,7 +443,10 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
   /// was killed.
   var timeoutError: String {
     get { return _storage.value(atIndex: 7, oneofPresence: (0, 9)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, oneofPresence: (0, 9)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 7, to: newValue, oneofPresence: (0, 9))
+    }
   }
 
   /// This should be set if some other error occurred.  This will always
@@ -396,28 +454,40 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
   /// about the failure.
   var runtimeError: String {
     get { return _storage.value(atIndex: 1, oneofPresence: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 2))
+    }
   }
 
   /// If the input was successfully parsed and the requested output was
   /// protobuf, serialize it to protobuf and set it in this field.
   var protobufPayload: Data {
     get { return _storage.value(atIndex: 0, oneofPresence: (0, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 3)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 3))
+    }
   }
 
   /// If the input was successfully parsed and the requested output was JSON,
   /// serialize to JSON and set it in this field.
   var jsonPayload: String {
     get { return _storage.value(atIndex: 2, oneofPresence: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 4))
+    }
   }
 
   /// For when the testee skipped the test, likely because a certain feature
   /// wasn't supported, like JSON input/output.
   var skipped: String {
     get { return _storage.value(atIndex: 3, oneofPresence: (0, 5)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, oneofPresence: (0, 5)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, oneofPresence: (0, 5))
+    }
   }
 
   /// If the input was successfully parsed and the requested output was JSPB,
@@ -425,14 +495,20 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
   /// Google. Opensource testees can just skip it.
   var jspbPayload: String {
     get { return _storage.value(atIndex: 5, oneofPresence: (0, 7)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, oneofPresence: (0, 7)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, oneofPresence: (0, 7))
+    }
   }
 
   /// If the input was successfully parsed and the requested output was
   /// TEXT_FORMAT, serialize to TEXT_FORMAT and set it in this field.
   var textPayload: String {
     get { return _storage.value(atIndex: 6, oneofPresence: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, oneofPresence: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, oneofPresence: (0, 8))
+    }
   }
 
   nonisolated enum OneOf_Result: Swift.Equatable, Swift.Sendable {
@@ -472,14 +548,10 @@ nonisolated struct Conformance_ConformanceResponse: @unchecked Swift.Sendable {
     case textPayload(String)
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// Encoding options for jspb format.
@@ -491,17 +563,16 @@ nonisolated struct Conformance_JspbEncodingConfig: @unchecked Swift.Sendable {
   /// Encode the value field of Any as jspb array if true, otherwise binary.
   var useJspbArrayAnyFormat: Bool {
     get { _storage.value(at: 1, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: newValue != false, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: newValue != false, hasBit: (0, 1))
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.

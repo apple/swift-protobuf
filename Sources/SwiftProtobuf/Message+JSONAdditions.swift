@@ -133,8 +133,7 @@ extension Message {
     ) throws {
         self.init()
         try jsonUTF8Bytes.withUnsafeBytes { buffer in
-            // Since we're inside an initializer, there's no need to ensure that the storage is unique.
-            // If we ever implement a true `merge` for JSON, we would need to do it there.
+            _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
             let storage = storageForRuntime
             try buffer.withMemoryRebound(to: UInt8.self) { buffer in
                 var reader = try JSONReader(

@@ -36,40 +36,68 @@ nonisolated struct Pb_GoFeatures: @unchecked Swift.Sendable {
   /// Can only be true for proto using the Open Struct api.
   var legacyUnmarshalJsonEnum: Bool {
     get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `legacyUnmarshalJsonEnum` has been explicitly set.
   var hasLegacyUnmarshalJsonEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `legacyUnmarshalJsonEnum`. Subsequent reads from it will return its default value.
-  mutating func clearLegacyUnmarshalJsonEnum() { _uniqueStorage().clearValue(at: 1, type: Bool.self, hasBit: (0, 1)) }
+  mutating func clearLegacyUnmarshalJsonEnum() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
+  }
 
   /// One of OPEN, HYBRID or OPAQUE.
   var apiLevel: Pb_GoFeatures.APILevel {
     get { _storage.value(at: 4, default: .unspecified, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `apiLevel` has been explicitly set.
   var hasApiLevel: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `apiLevel`. Subsequent reads from it will return its default value.
-  mutating func clearApiLevel() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 2)) }
+  mutating func clearApiLevel() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 2))
+  }
 
   var stripEnumPrefix: Pb_GoFeatures.StripEnumPrefix {
     get { _storage.value(at: 8, default: .unspecified, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `stripEnumPrefix` has been explicitly set.
   var hasStripEnumPrefix: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `stripEnumPrefix`. Subsequent reads from it will return its default value.
-  mutating func clearStripEnumPrefix() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 4)) }
+  mutating func clearStripEnumPrefix() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 8, hasBit: (0, 4))
+  }
 
   var optimizeMode: Pb_GoFeatures.OptimizeModeFeature.OptimizeMode {
     get { _storage.value(at: 12, default: .unspecified, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `optimizeMode` has been explicitly set.
   var hasOptimizeMode: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `optimizeMode`. Subsequent reads from it will return its default value.
-  mutating func clearOptimizeMode() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 8)) }
+  mutating func clearOptimizeMode() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 12, hasBit: (0, 8))
+  }
 
   nonisolated enum APILevel: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
 
@@ -125,24 +153,16 @@ nonisolated struct Pb_GoFeatures: @unchecked Swift.Sendable {
 
     }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in go_features.proto.
@@ -159,13 +179,20 @@ nonisolated extension SwiftProtobuf.Google_Protobuf_FeatureSet {
   var Pb_go: Pb_GoFeatures {
     get { _protobuf_extensionStorage().value(of: Pb_Extensions_go, default: Pb_GoFeatures()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: Pb_Extensions_go, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: Pb_Extensions_go)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: Pb_GoFeatures.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: Pb_Extensions_go, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `Pb_Extensions_go`
   /// has been explicitly set.
   var hasPb_go: Bool { _protobuf_extensionStorage().hasValue(for: Pb_Extensions_go) }
   /// Clears the value of extension `Pb_Extensions_go`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearPb_go() { _protobuf_uniqueExtensionStorage().clearValue(of: Pb_Extensions_go) }
+  mutating func clearPb_go() { _protobuf_clearExtensionValue(of: Pb_Extensions_go) }
 
 }
 

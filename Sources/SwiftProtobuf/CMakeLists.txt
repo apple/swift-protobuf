@@ -25,10 +25,13 @@ add_library(SwiftProtobuf
   ExtensionStorage+BinaryEncoding.swift
   ExtensionStorage+JSONDecoding.swift
   ExtensionStorage+JSONEncoding.swift
+  ExtensionStorage+Modify.swift
+  ExtensionStorage+ModifyHelpers.swift
   ExtensionStorage+TextDecoding.swift
   ExtensionStorage+TextEncoding.swift
   ExtensionStorage+Witnesses.swift
   ExtensionValueStorage.swift
+  ExtensionValueStorage+Testing.swift
   field_mask.pb.swift
   FieldBitSet.swift
   FieldTag.swift
@@ -74,6 +77,8 @@ add_library(SwiftProtobuf
   MessageStorage+Hashing.swift
   MessageStorage+JSONDecoding.swift
   MessageStorage+JSONEncoding.swift
+  MessageStorage+Modify.swift
+  MessageStorage+ModifyHelpers.swift
   MessageStorage+TextDecoding.swift
   MessageStorage+TextEncoding.swift
   MessageStorage+Witnesses.swift

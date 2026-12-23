@@ -213,58 +213,98 @@ nonisolated struct SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONStringsMe
 
   var testCase: SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString {
     get { _storage.value(at: 4, default: .unknown, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `testCase` has been explicitly set.
   var hasTestCase: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `testCase`. Subsequent reads from it will return its default value.
-  mutating func clearTestCase() { _uniqueStorage().clearEnumValue(at: 4, hasBit: (0, 1)) }
+  mutating func clearTestCase() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+  }
 
   var emptyOptionZero: SwiftProtoTesting_EnumValueJsonString_EnumEmptyJSONOptionZero {
     get { _storage.value(at: 8, default: .unspecified, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `emptyOptionZero` has been explicitly set.
   var hasEmptyOptionZero: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `emptyOptionZero`. Subsequent reads from it will return its default value.
-  mutating func clearEmptyOptionZero() { _uniqueStorage().clearEnumValue(at: 8, hasBit: (0, 2)) }
+  mutating func clearEmptyOptionZero() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 8, hasBit: (0, 2))
+  }
 
   var emptyOptionAliased: SwiftProtoTesting_EnumValueJsonString_EnumEmptyJSONOptionAliased {
     get { _storage.value(at: 12, default: .unspecified, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `emptyOptionAliased` has been explicitly set.
   var hasEmptyOptionAliased: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `emptyOptionAliased`. Subsequent reads from it will return its default value.
-  mutating func clearEmptyOptionAliased() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 4)) }
+  mutating func clearEmptyOptionAliased() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 12, hasBit: (0, 4))
+  }
 
   var emptyOptionAliasOmittedFirst: SwiftProtoTesting_EnumValueJsonString_EnumEmptyJSONOptionAliasOmittedFirst {
     get { _storage.value(at: 16, default: .unspecified, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
   }
   /// Returns true if `emptyOptionAliasOmittedFirst` has been explicitly set.
   var hasEmptyOptionAliasOmittedFirst: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `emptyOptionAliasOmittedFirst`. Subsequent reads from it will return its default value.
-  mutating func clearEmptyOptionAliasOmittedFirst() { _uniqueStorage().clearEnumValue(at: 16, hasBit: (0, 8)) }
+  mutating func clearEmptyOptionAliasOmittedFirst() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 16, hasBit: (0, 8))
+  }
 
   var repeatedTestCase: [SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString] {
     get { _storage.value(atIndex: 0, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 16), as: [SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var mapTestCase: [String: SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString] {
     get { _storage.value(atIndex: 0, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (0, 32), as: [String: SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in unittest_json_enumvalue_custom_string.proto.
@@ -287,16 +327,30 @@ nonisolated extension SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString
   var hasSwiftProtoTesting_EnumValueJsonString_extSingularEnum: Bool { _protobuf_extensionStorage().hasValue(for: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_singular_enum) }
   /// Clears the value of extension `SwiftProtoTesting_EnumValueJsonString_Extensions_ext_singular_enum`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSwiftProtoTesting_EnumValueJsonString_extSingularEnum() { _protobuf_uniqueExtensionStorage().clearValue(of: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_singular_enum) }
+  mutating func clearSwiftProtoTesting_EnumValueJsonString_extSingularEnum() { _protobuf_clearExtensionValue(of: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_singular_enum) }
 
   var SwiftProtoTesting_EnumValueJsonString_extRepeatedEnum: [SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString] {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_repeated_enum, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_repeated_enum, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_repeated_enum)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_repeated_enum, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
   var SwiftProtoTesting_EnumValueJsonString_extUnpackedEnum: [SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString] {
     get { _protobuf_extensionStorage().value(of: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_unpacked_enum, default: []) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_unpacked_enum, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_unpacked_enum)
+      var _protobuf_val = _protobuf_ext.takeRepeated(at: _protobuf_slot, as: [SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString].self)
+      defer { _protobuf_ext.finishModifyRepeated(_protobuf_val, of: SwiftProtoTesting_EnumValueJsonString_Extensions_ext_unpacked_enum, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
 
 }

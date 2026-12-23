@@ -54,21 +54,35 @@ nonisolated struct SDTTopLevelMessage: @unchecked Swift.Sendable {
 
   var field1: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `field1` has been explicitly set.
   var hasField1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `field1`. Subsequent reads from it will return its default value.
-  mutating func clearField1() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearField1() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   var field2: Int32 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `field2` has been explicitly set.
   var hasField2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `field2`. Subsequent reads from it will return its default value.
-  mutating func clearField2() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 2)) }
+  mutating func clearField2() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
+  }
 
   var o: SDTTopLevelMessage.OneOf_O? {
     get {
@@ -84,7 +98,11 @@ nonisolated struct SDTTopLevelMessage: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil:
+        if _storage.populatedOneofMember(at: 4) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 4)
+        }
       case .field3(let value)?: self.field3 = value
       case .field4(let value)?: self.field4 = value
       case .field5(let value)?: self.field5 = value
@@ -95,22 +113,44 @@ nonisolated struct SDTTopLevelMessage: @unchecked Swift.Sendable {
 
   var field3: SDTTopLevelEnum {
     get { return _storage.value(at: 12, default: .valueZero, oneofPresence: (4, 3)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, oneofPresence: (4, 3)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, oneofPresence: (4, 3))
+    }
   }
 
   var field4: SDTTopLevelMessage.SubEnum {
     get { return _storage.value(at: 16, default: .subValue0, oneofPresence: (4, 4)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, oneofPresence: (4, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, oneofPresence: (4, 4))
+    }
   }
 
   var field5: SDTTopLevelMessage.SubMessage {
     get { return _storage.messageValue(atIndex: 0, oneofPresence: (4, 5)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 5)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, oneofPresence: (4, 5))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 0, oneofPresence: (4, 5), as: SDTTopLevelMessage.SubMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var field6: SDTTopLevelMessage2 {
     get { return _storage.messageValue(atIndex: 1, oneofPresence: (4, 6)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 6)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 6))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 1, oneofPresence: (4, 6), as: SDTTopLevelMessage2.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   nonisolated enum OneOf_O: Swift.Equatable, Swift.Sendable {
@@ -138,49 +178,67 @@ nonisolated struct SDTTopLevelMessage: @unchecked Swift.Sendable {
 
     var field1: Int32 {
       get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      }
     }
     /// Returns true if `field1` has been explicitly set.
     var hasField1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
     /// Clears the value of `field1`. Subsequent reads from it will return its default value.
-    mutating func clearField1() { _uniqueStorage().clearValue(at: 4, type: Int32.self, hasBit: (0, 1)) }
+    mutating func clearField1() {
+      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    }
 
     var field2: String {
       get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 2)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+      }
     }
     /// Returns true if `field2` has been explicitly set.
     var hasField2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
     /// Clears the value of `field2`. Subsequent reads from it will return its default value.
-    mutating func clearField2() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 2)) }
+    mutating func clearField2() {
+      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 2))
+    }
 
     var field3: SDTTopLevelMessage.SubMessage {
       get { _storage.messageValue(atIndex: 0, hasBit: (0, 4)) }
-      set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+      set {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4))
+      }
+      _modify {
+        let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 4), as: SDTTopLevelMessage.SubMessage.self)
+        defer { Swift.withExtendedLifetime(_storage) {} }
+        yield &_protobuf_ptr.pointee
+      }
     }
     /// Returns true if `field3` has been explicitly set.
     var hasField3: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
     /// Clears the value of `field3`. Subsequent reads from it will return its default value.
-    mutating func clearField3() { _uniqueStorage().clearValue(atIndex: 0, type: SDTTopLevelMessage.SubMessage.self, hasBit: (0, 4)) }
+    mutating func clearField3() {
+      guard _storage.isPresent(hasBit: (0, 4)) else { return }
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.clearValue(atIndex: 0, type: SDTTopLevelMessage.SubMessage.self, hasBit: (0, 4))
+    }
 
-    init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+    init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-      if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-      return _storage
-    }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SDTTopLevelMessage2: @unchecked Swift.Sendable {
@@ -190,30 +248,50 @@ nonisolated struct SDTTopLevelMessage2: @unchecked Swift.Sendable {
 
   var left: SDTTopLevelMessage {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SDTTopLevelMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `left` has been explicitly set.
   var hasLeft: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `left`. Subsequent reads from it will return its default value.
-  mutating func clearLeft() { _uniqueStorage().clearValue(atIndex: 0, type: SDTTopLevelMessage.self, hasBit: (0, 1)) }
+  mutating func clearLeft() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SDTTopLevelMessage.self, hasBit: (0, 1))
+  }
 
   var right: SDTTopLevelMessage2 {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SDTTopLevelMessage2.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `right` has been explicitly set.
   var hasRight: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `right`. Subsequent reads from it will return its default value.
-  mutating func clearRight() { _uniqueStorage().clearValue(atIndex: 1, type: SDTTopLevelMessage2.self, hasBit: (0, 2)) }
+  mutating func clearRight() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: SDTTopLevelMessage2.self, hasBit: (0, 2))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SDTExternalRefs: @unchecked Swift.Sendable {
@@ -223,30 +301,50 @@ nonisolated struct SDTExternalRefs: @unchecked Swift.Sendable {
 
   var one: SwiftDescriptorTest_Import_ExtendableOne {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftDescriptorTest_Import_ExtendableOne.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `one` has been explicitly set.
   var hasOne: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `one`. Subsequent reads from it will return its default value.
-  mutating func clearOne() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftDescriptorTest_Import_ExtendableOne.self, hasBit: (0, 1)) }
+  mutating func clearOne() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftDescriptorTest_Import_ExtendableOne.self, hasBit: (0, 1))
+  }
 
   var ver: SwiftDescriptorTest_Import_Version {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SwiftDescriptorTest_Import_Version.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `ver` has been explicitly set.
   var hasVer: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `ver`. Subsequent reads from it will return its default value.
-  mutating func clearVer() { _uniqueStorage().clearValue(atIndex: 1, type: SwiftDescriptorTest_Import_Version.self, hasBit: (0, 2)) }
+  mutating func clearVer() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: SwiftDescriptorTest_Import_Version.self, hasBit: (0, 2))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SDTScoperForExt: @unchecked Swift.Sendable {
@@ -254,14 +352,10 @@ nonisolated struct SDTScoperForExt: @unchecked Swift.Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SDTProto2MessageForPresence: @unchecked Swift.Sendable {
@@ -271,94 +365,192 @@ nonisolated struct SDTProto2MessageForPresence: @unchecked Swift.Sendable {
 
   var reqStrField: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
   }
   /// Returns true if `reqStrField` has been explicitly set.
   var hasReqStrField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `reqStrField`. Subsequent reads from it will return its default value.
-  mutating func clearReqStrField() { _uniqueStorage().clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
+  mutating func clearReqStrField() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+  }
 
   var reqInt32Field: Int32 {
     get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
   }
   /// Returns true if `reqInt32Field` has been explicitly set.
   var hasReqInt32Field: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `reqInt32Field`. Subsequent reads from it will return its default value.
-  mutating func clearReqInt32Field() { _uniqueStorage().clearValue(at: 8, type: Int32.self, hasBit: (0, 2)) }
+  mutating func clearReqInt32Field() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
+  }
 
   var reqEnumField: SDTTopLevelEnum {
     get { _storage.value(at: 12, default: .valueZero, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
   }
   /// Returns true if `reqEnumField` has been explicitly set.
   var hasReqEnumField: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `reqEnumField`. Subsequent reads from it will return its default value.
-  mutating func clearReqEnumField() { _uniqueStorage().clearEnumValue(at: 12, hasBit: (0, 4)) }
+  mutating func clearReqEnumField() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 12, hasBit: (0, 4))
+  }
 
   var reqMessageField: SDTTopLevelMessage {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 8), as: SDTTopLevelMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `reqMessageField` has been explicitly set.
   var hasReqMessageField: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `reqMessageField`. Subsequent reads from it will return its default value.
-  mutating func clearReqMessageField() { _uniqueStorage().clearValue(atIndex: 0, type: SDTTopLevelMessage.self, hasBit: (0, 8)) }
+  mutating func clearReqMessageField() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SDTTopLevelMessage.self, hasBit: (0, 8))
+  }
 
   var optStrField: String {
     get { _storage.value(atIndex: 1, default: String(), hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
   }
   /// Returns true if `optStrField` has been explicitly set.
   var hasOptStrField: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `optStrField`. Subsequent reads from it will return its default value.
-  mutating func clearOptStrField() { _uniqueStorage().clearValue(atIndex: 1, type: String.self, hasBit: (0, 16)) }
+  mutating func clearOptStrField() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: String.self, hasBit: (0, 16))
+  }
 
   var optInt32Field: Int32 {
     get { _storage.value(at: 16, default: 0, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
   }
   /// Returns true if `optInt32Field` has been explicitly set.
   var hasOptInt32Field: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `optInt32Field`. Subsequent reads from it will return its default value.
-  mutating func clearOptInt32Field() { _uniqueStorage().clearValue(at: 16, type: Int32.self, hasBit: (0, 32)) }
+  mutating func clearOptInt32Field() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(at: 16, type: Int32.self, hasBit: (0, 32))
+  }
 
   var optEnumField: SDTTopLevelEnum {
     get { _storage.value(at: 20, default: .valueZero, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
   }
   /// Returns true if `optEnumField` has been explicitly set.
   var hasOptEnumField: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `optEnumField`. Subsequent reads from it will return its default value.
-  mutating func clearOptEnumField() { _uniqueStorage().clearEnumValue(at: 20, hasBit: (0, 64)) }
+  mutating func clearOptEnumField() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearEnumValue(at: 20, hasBit: (0, 64))
+  }
 
   var optMessageField: SDTTopLevelMessage {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 128), as: SDTTopLevelMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `optMessageField` has been explicitly set.
   var hasOptMessageField: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `optMessageField`. Subsequent reads from it will return its default value.
-  mutating func clearOptMessageField() { _uniqueStorage().clearValue(atIndex: 1, type: SDTTopLevelMessage.self, hasBit: (0, 128)) }
+  mutating func clearOptMessageField() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: SDTTopLevelMessage.self, hasBit: (0, 128))
+  }
 
   var repeatStrField: [String] {
     get { _storage.value(atIndex: 0, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (1, 1), as: [String].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatInt32Field: [Int32] {
     get { _storage.value(atIndex: 1, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (1, 2), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatEnumField: [SDTTopLevelEnum] {
     get { _storage.value(atIndex: 2, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (1, 4), as: [SDTTopLevelEnum].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var repeatMessageField: [SDTTopLevelMessage] {
     get { _storage.value(atIndex: 3, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 3, hasBit: (1, 8), as: [SDTTopLevelMessage].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var o: SDTProto2MessageForPresence.OneOf_O? {
@@ -375,7 +567,11 @@ nonisolated struct SDTProto2MessageForPresence: @unchecked Swift.Sendable {
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 4)
+      case nil:
+        if _storage.populatedOneofMember(at: 4) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 4)
+        }
       case .oneofStrField(let value)?: self.oneofStrField = value
       case .oneofInt32Field(let value)?: self.oneofInt32Field = value
       case .oneofEnumField(let value)?: self.oneofEnumField = value
@@ -386,22 +582,39 @@ nonisolated struct SDTProto2MessageForPresence: @unchecked Swift.Sendable {
 
   var oneofStrField: String {
     get { return _storage.value(atIndex: 2, oneofPresence: (4, 31)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 31)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 31))
+    }
   }
 
   var oneofInt32Field: Int32 {
     get { return _storage.value(at: 24, oneofPresence: (4, 32)) }
-    set { _uniqueStorage().updateValue(at: 24, to: newValue, oneofPresence: (4, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 24, to: newValue, oneofPresence: (4, 32))
+    }
   }
 
   var oneofEnumField: SDTTopLevelEnum {
     get { return _storage.value(at: 28, default: .valueZero, oneofPresence: (4, 33)) }
-    set { _uniqueStorage().updateValue(at: 28, to: newValue, oneofPresence: (4, 33)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(at: 28, to: newValue, oneofPresence: (4, 33))
+    }
   }
 
   var oneofMessageField: SDTTopLevelMessage {
     get { return _storage.messageValue(atIndex: 2, oneofPresence: (4, 34)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 34)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, oneofPresence: (4, 34))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 2, oneofPresence: (4, 34), as: SDTTopLevelMessage.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   nonisolated enum OneOf_O: Swift.Equatable, Swift.Sendable {
@@ -411,14 +624,10 @@ nonisolated struct SDTProto2MessageForPresence: @unchecked Swift.Sendable {
     case oneofMessageField(SDTTopLevelMessage)
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Extension support defined in pluginlib_descriptor_test.proto.
@@ -441,7 +650,7 @@ nonisolated extension SwiftDescriptorTest_Import_ExtendableOne {
   var hasSDTextStr: Bool { _protobuf_extensionStorage().hasValue(for: SDTExtensions_ext_str) }
   /// Clears the value of extension `SDTExtensions_ext_str`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSDTextStr() { _protobuf_uniqueExtensionStorage().clearValue(of: SDTExtensions_ext_str) }
+  mutating func clearSDTextStr() { _protobuf_clearExtensionValue(of: SDTExtensions_ext_str) }
 }
 
 nonisolated extension SwiftDescriptorTest_Import_ExtendableOne.ExtendableTwo {
@@ -455,18 +664,25 @@ nonisolated extension SwiftDescriptorTest_Import_ExtendableOne.ExtendableTwo {
   var hasSDTScoperForExt_extEnum: Bool { _protobuf_extensionStorage().hasValue(for: SDTScoperForExt.Extensions.ext_enum) }
   /// Clears the value of extension `SDTScoperForExt.Extensions.ext_enum`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSDTScoperForExt_extEnum() { _protobuf_uniqueExtensionStorage().clearValue(of: SDTScoperForExt.Extensions.ext_enum) }
+  mutating func clearSDTScoperForExt_extEnum() { _protobuf_clearExtensionValue(of: SDTScoperForExt.Extensions.ext_enum) }
 
   var SDTScoperForExt_extMsg: SDTTopLevelMessage2 {
     get { _protobuf_extensionStorage().value(of: SDTScoperForExt.Extensions.ext_msg, default: SDTTopLevelMessage2()) }
     set { _protobuf_uniqueExtensionStorage().updateValue(of: SDTScoperForExt.Extensions.ext_msg, to: newValue) }
+    _modify {
+      let _protobuf_ext = _protobuf_uniqueExtensionStorage()
+      let _protobuf_slot = _protobuf_ext.lookupModifySlot(for: SDTScoperForExt.Extensions.ext_msg)
+      var _protobuf_val = _protobuf_ext.takeMessage(at: _protobuf_slot, as: SDTTopLevelMessage2.self)
+      defer { _protobuf_ext.finishModifyMessage(_protobuf_val, of: SDTScoperForExt.Extensions.ext_msg, slot: _protobuf_slot) }
+      yield &_protobuf_val
+    }
   }
   /// Returns true if extension `SDTScoperForExt.Extensions.ext_msg`
   /// has been explicitly set.
   var hasSDTScoperForExt_extMsg: Bool { _protobuf_extensionStorage().hasValue(for: SDTScoperForExt.Extensions.ext_msg) }
   /// Clears the value of extension `SDTScoperForExt.Extensions.ext_msg`.
   /// Subsequent reads from it will return its default value.
-  mutating func clearSDTScoperForExt_extMsg() { _protobuf_uniqueExtensionStorage().clearValue(of: SDTScoperForExt.Extensions.ext_msg) }
+  mutating func clearSDTScoperForExt_extMsg() { _protobuf_clearExtensionValue(of: SDTScoperForExt.Extensions.ext_msg) }
 
 }
 

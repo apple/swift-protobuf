@@ -8,9 +8,8 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Helper methods for calling message, enum, and map witness functions on
-/// extension fields to keep the call sites within the rest of the runtime
-/// clean.
+/// Helper methods for calling message, enum, and map witness functions on extension fields to keep the call sites
+/// within the rest of the runtime clean.
 ///
 // -----------------------------------------------------------------------------
 
@@ -21,7 +20,7 @@ extension ExtensionStorage {
     ///
     /// - Precondition: The field must be present and must be a message or group field.
     func messageStorage(forAssumedPresentSingularMessageField ext: ExtensionSchema) -> MessageStorage {
-        withStoredValue(forFieldNumber: ext.field.fieldNumber) { $0.messageStorageOfSingularMessageField }!
+        withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.messageStorageOfSingularMessageField }!
     }
 
     /// Returns storage for the given singular message field, ensuring that it is unique for mutation.
@@ -33,25 +32,28 @@ extension ExtensionStorage {
     func uniqueMessageStorage(forSingularMessageField ext: ExtensionSchema) -> MessageStorage {
         var submessageStorage: Unmanaged<MessageStorage>? = nil
         withUnsafeMutablePointer(to: &submessageStorage) { submessageStoragePointer in
-            let found: Void? = withStoredValue(forFieldNumber: ext.field.fieldNumber) { value in
+            let found: Void? = withMutableStoredValue(forFieldNumber: ext.cachedFieldNumber) { value in
                 // The message already exists, so ensure that its storage is unique for mutation
                 // before returning it.
-                ext.messageSchema.invokeWitness(
-                    .messageGetUniqueStorage(
-                        pointer: value.unsafeMutableRawPointer,
-                        result: submessageStoragePointer
+                value.withUnsafeMutableStoragePointer { ptr in
+                    ext.messageSchema.invokeWitness(
+                        .messageGetUniqueStorage(
+                            pointer: ptr,
+                            result: submessageStoragePointer
+                        )
                     )
-                )
+                }
             }
             if found == nil {
                 // If the extension is not present, initialize it.
-                let value = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-                ext.messageSchema.invokeWitness(
-                    .messageInitialize(
-                        pointer: value.unsafeMutableRawPointer,
-                        result: submessageStoragePointer
+                let value = ExtensionValueStorage(initializingSchema: ext) { ptr in
+                    ext.messageSchema.invokeWitness(
+                        .messageInitialize(
+                            pointer: ptr,
+                            result: submessageStoragePointer
+                        )
                     )
-                )
+                }
                 setStoredValue(value)
             }
         }
@@ -65,7 +67,7 @@ extension ExtensionStorage {
         inAssumedPresentRepeatedMessageField ext: ExtensionSchema,
         perform: (MessageStorage) throws -> IterationBehavior
     ) rethrows {
-        let found: Void? = try withStoredValue(forFieldNumber: ext.field.fieldNumber) { value in
+        let found: Void? = try withStoredValue(forFieldNumber: ext.cachedFieldNumber) { value in
             let count = value.elementCountOfRepeatedMessageField
             for i in 0..<count {
                 let behavior = try perform(value.messageStorage(atRepeatedMessageFieldIndex: i))
@@ -83,22 +85,24 @@ extension ExtensionStorage {
     func messageStorage(forNewlyAppendedElementOfRepeatedMessageField ext: ExtensionSchema) -> MessageStorage {
         var submessageStorage: Unmanaged<MessageStorage>? = nil
         withUnsafeMutablePointer(to: &submessageStorage) { submessageStoragePointer in
-            withStoredValue(
+            withMutableStoredValue(
                 for: ext,
                 insertingIfAbsent: {
                     // If the extension is not present, initialize it to an empty array.
-                    let value = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-                    ext.messageSchema.invokeWitness(.arrayInitialize(pointer: value.unsafeMutableRawPointer))
-                    return value
+                    ExtensionValueStorage(initializingSchema: ext) { ptr in
+                        ext.messageSchema.invokeWitness(.arrayInitialize(pointer: ptr))
+                    }
                 },
                 body: { value in
                     // Append a new element to the array and return its storage.
-                    ext.messageSchema.invokeWitness(
-                        .arrayAppendNew(
-                            pointer: value.unsafeMutableRawPointer,
-                            result: submessageStoragePointer
+                    value.withUnsafeMutableStoragePointer { ptr in
+                        ext.messageSchema.invokeWitness(
+                            .arrayAppendNew(
+                                pointer: ptr,
+                                result: submessageStoragePointer
+                            )
                         )
-                    )
+                    }
                 }
             )
         }
@@ -116,7 +120,7 @@ extension ExtensionStorage {
         inAssumedPresentRepeatedEnumField ext: ExtensionSchema,
         perform: (Int32) throws -> IterationBehavior
     ) rethrows {
-        let found: Void? = try withStoredValue(forFieldNumber: ext.field.fieldNumber) { value in
+        let found: Void? = try withStoredValue(forFieldNumber: ext.cachedFieldNumber) { value in
             let count = value.elementCountOfRepeatedEnumField
             for i in 0..<count {
                 let behavior = try perform(value.rawValue(atRepeatedEnumFieldIndex: i))
@@ -132,21 +136,23 @@ extension ExtensionStorage {
     ///
     /// - Precondition: The field must be a repeated enum field.
     func appendEnumValue(withRawValue rawValue: Int32, toRepeatedEnumField ext: ExtensionSchema) {
-        withStoredValue(
+        withMutableStoredValue(
             for: ext,
             insertingIfAbsent: {
                 // If the extension is not present, initialize it to an empty array.
-                let value = ExtensionValueStorage(uninitializedMessageExtensionField: ext)
-                ext.enumSchema.invokeWitness(.arrayInitialize(pointer: value.unsafeMutableRawPointer))
-                return value
+                ExtensionValueStorage(initializingSchema: ext) { ptr in
+                    ext.enumSchema.invokeWitness(.arrayInitialize(pointer: ptr))
+                }
             },
             body: { value in
-                ext.enumSchema.invokeWitness(
-                    .arrayAppendRawValue(
-                        pointer: value.unsafeMutableRawPointer,
-                        rawValue: rawValue
+                value.withUnsafeMutableStoragePointer { ptr in
+                    ext.enumSchema.invokeWitness(
+                        .arrayAppendRawValue(
+                            pointer: ptr,
+                            rawValue: rawValue
+                        )
                     )
-                )
+                }
             }
         )
     }
@@ -159,11 +165,14 @@ extension ExtensionValueStorage {
     ///
     /// - Precondition: The value must be for a singular message or group field.
     var messageStorageOfSingularMessageField: MessageStorage {
+        let ext = schema
         var submessageStorage: Unmanaged<MessageStorage>? = nil
-        withUnsafeMutablePointer(to: &submessageStorage) {
-            schema.messageSchema.invokeWitness(
-                .messageGetStorage(pointer: unsafeRawPointer, result: $0)
-            )
+        withUnsafeStoragePointer { ptr in
+            withUnsafeMutablePointer(to: &submessageStorage) {
+                ext.messageSchema.invokeWitness(
+                    .messageGetStorage(pointer: ptr, result: $0)
+                )
+            }
         }
         return submessageStorage!.takeUnretainedValue()
     }
@@ -172,9 +181,12 @@ extension ExtensionValueStorage {
     ///
     /// - Precondition: The value must be for a repeated message or group field.
     var elementCountOfRepeatedMessageField: Int {
+        let ext = schema
         var count: Int = 0
-        withUnsafeMutablePointer(to: &count) {
-            schema.messageSchema.invokeWitness(.arrayGetCount(pointer: unsafeRawPointer, result: $0))
+        withUnsafeStoragePointer { ptr in
+            withUnsafeMutablePointer(to: &count) {
+                ext.messageSchema.invokeWitness(.arrayGetCount(pointer: ptr, result: $0))
+            }
         }
         return count
     }
@@ -183,11 +195,14 @@ extension ExtensionValueStorage {
     ///
     /// - Precondition: The value must be for a repeated message or group field.
     func messageStorage(atRepeatedMessageFieldIndex index: Int) -> MessageStorage {
+        let ext = schema
         var submessageStorage: Unmanaged<MessageStorage>? = nil
-        withUnsafeMutablePointer(to: &submessageStorage) {
-            schema.messageSchema.invokeWitness(
-                .arrayGetElementStorage(pointer: unsafeRawPointer, index: index, result: $0)
-            )
+        withUnsafeStoragePointer { ptr in
+            withUnsafeMutablePointer(to: &submessageStorage) {
+                ext.messageSchema.invokeWitness(
+                    .arrayGetElementStorage(pointer: ptr, index: index, result: $0)
+                )
+            }
         }
         return submessageStorage!.takeUnretainedValue()
     }
@@ -196,9 +211,12 @@ extension ExtensionValueStorage {
     ///
     /// - Precondition: The value must be for a repeated enum field.
     var elementCountOfRepeatedEnumField: Int {
+        let ext = schema
         var count: Int = 0
-        withUnsafeMutablePointer(to: &count) {
-            schema.enumSchema.invokeWitness(.arrayGetCount(pointer: unsafeRawPointer, result: $0))
+        withUnsafeStoragePointer { ptr in
+            withUnsafeMutablePointer(to: &count) {
+                ext.enumSchema.invokeWitness(.arrayGetCount(pointer: ptr, result: $0))
+            }
         }
         return count
     }
@@ -207,11 +225,14 @@ extension ExtensionValueStorage {
     ///
     /// - Precondition: The value must be for a repeated enum field.
     func rawValue(atRepeatedEnumFieldIndex index: Int) -> Int32 {
+        let ext = schema
         var rawValue: Int32 = 0
-        withUnsafeMutablePointer(to: &rawValue) {
-            schema.enumSchema.invokeWitness(
-                .arrayGetElementRawValue(pointer: unsafeRawPointer, index: index, result: $0)
-            )
+        withUnsafeStoragePointer { ptr in
+            withUnsafeMutablePointer(to: &rawValue) {
+                ext.enumSchema.invokeWitness(
+                    .arrayGetElementRawValue(pointer: ptr, index: index, result: $0)
+                )
+            }
         }
         return rawValue
     }

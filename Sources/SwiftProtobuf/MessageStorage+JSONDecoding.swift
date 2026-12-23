@@ -21,6 +21,7 @@ import Foundation
 extension MessageStorage {
     /// Decodes field values from the given JSON reader into this storage class.
     func merge(byParsingJSONFrom reader: inout JSONReader) throws {
+        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         // Helper function that throws an appropriate error if `null` is encountered as the next
         // value. `null` is disallowed at the top-level but allowed as the value of a keyed field
         // (this is handled in `scanSingularValue`).
@@ -164,7 +165,7 @@ extension MessageStorage {
             }
             try decodeNextFieldValue(from: &reader, field: field, mapEntryWorkingSpace: &mapEntryWorkingSpace)
         case .extension(let ext):
-            guard seenFields.insert(extensionFieldNumber: ext.field.fieldNumber) else {
+            guard seenFields.insert(extensionFieldNumber: ext.cachedFieldNumber) else {
                 throw reader.parsingError(reason: "Field '\(ext.fieldName)' specified more than once")
             }
             try allocatedExtensionStorage().decodeNextExtension(ext, from: &reader)
@@ -173,8 +174,7 @@ extension MessageStorage {
         }
     }
 
-    /// Returns true if JSON `null` sets the given field to a value instead of meaning that the
-    /// field is absent.
+    /// Returns true if JSON `null` sets the given field to a value instead of meaning that the field is absent.
     private func hasNonEmptyNullRepresentation(_ field: MessageSchema.Field) -> Bool {
         switch field.rawFieldType {
         case .enum:
@@ -260,17 +260,15 @@ extension MessageStorage {
         }
     }
 
-    /// Scans a value from the JSON reader, whose storage location and type are provided by the
-    /// given field schema.
+    /// Scans a value from the JSON reader, whose storage location and type are provided by the given field schema.
     ///
     /// - Parameters:
     ///   - field: The ``MessageSchema.Field`` of the field being scanned.
     ///   - reader: The ``JSONReader`` from which to scan the value.
-    ///   - requireQuotedBool: If true and the field's type is `bool`, the value is expected to be
-    ///     quoted. This is used when scanning map keys.
-    /// - Returns: True if the value was processed, otherwise false. The latter only happens when
-    ///   scanning an unknown enum case value, which should be silently ignored in map values
-    ///   instead of throwing an error.
+    ///   - requireQuotedBool: If true and the field's type is `bool`, the value is expected to be quoted. This is used
+    ///     when scanning map keys.
+    /// - Returns: True if the value was processed, otherwise false. The latter only happens when scanning an unknown
+    ///   enum case value, which should be silently ignored in map values instead of throwing an error.
     @discardableResult
     private func scanSingularValue(
         of field: MessageSchema.Field,
@@ -420,8 +418,7 @@ extension MessageStorage {
     /// - Parameters:
     ///   - field: The ``MessageSchema.Field`` of the field being scanned.
     ///   - reader: The ``JSONReader`` from which to scan the value.
-    ///   - mapEntryWorkingSpace: The working space that manages reusable map storage objects during
-    ///     decoding.
+    ///   - mapEntryWorkingSpace: The working space that manages reusable map storage objects during decoding.
     private func scanMapField(
         _ field: MessageSchema.Field,
         from reader: inout JSONReader,
@@ -763,8 +760,8 @@ extension MessageStorage {
         updateValue(of: valueField, to: try messageStorage.serializedBytes(options: options))
     }
 
-    /// Parses the next quoted string from the input and interprets it as the JSON representation
-    /// of a well-known type `Duration`.
+    /// Parses the next quoted string from the input and interprets it as the JSON representation of a well-known type
+    /// `Duration`.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Duration`.
     private func parseAsDuration(from reader: inout JSONReader) throws {
@@ -774,8 +771,8 @@ extension MessageStorage {
         updateValue(of: KnownField.durationNanos(in: schema), to: nanos)
     }
 
-    /// Parses the next quoted string from the input and interprets it as the JSON representation
-    /// of a well-known type `FieldMask`.
+    /// Parses the next quoted string from the input and interprets it as the JSON representation of a well-known type
+    /// `FieldMask`.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.FieldMask`.
     private func parseAsFieldMask(from reader: inout JSONReader) throws {
@@ -786,8 +783,8 @@ extension MessageStorage {
         }
     }
 
-    /// Parses the next value from the input and interprets it as the JSON representation of a
-    /// well-known type `ListValue`.
+    /// Parses the next value from the input and interprets it as the JSON representation of a well-known type
+    /// `ListValue`.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.ListValue`.
     private func parseAsListValue(from reader: inout JSONReader) throws {
@@ -797,8 +794,7 @@ extension MessageStorage {
         }
     }
 
-    /// Parses the next value from the input and interprets it as the JSON representation of a
-    /// well-known type `Struct`.
+    /// Parses the next value from the input and interprets it as the JSON representation of a well-known type `Struct`.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Value`.
     private func parseAsStruct(from reader: inout JSONReader) throws {
@@ -835,8 +831,8 @@ extension MessageStorage {
         }
     }
 
-    /// Parses the next quoted string from the input and interprets it as the JSON representation
-    /// of a well-known type `Timestamp`.
+    /// Parses the next quoted string from the input and interprets it as the JSON representation of a well-known type
+    /// `Timestamp`.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Timestamp`.
     private func parseAsTimestamp(from reader: inout JSONReader) throws {
@@ -846,8 +842,7 @@ extension MessageStorage {
         updateValue(of: KnownField.timestampNanos(in: schema), to: nanos)
     }
 
-    /// Parses the next value from the input and interprets it as the JSON representation of a
-    /// well-known type `Value`.
+    /// Parses the next value from the input and interprets it as the JSON representation of a well-known type `Value`.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Value`.
     private func parseAsValue(from reader: inout JSONReader) throws {
@@ -917,8 +912,8 @@ private func parseFieldMask(_ names: String, receive: (String) -> Void) throws {
     }
 }
 
-/// Returns the protobuf form of the field mask path with the given JSON name, or nil if it was not
-/// possible to convert it to a protobuf form.
+/// Returns the protobuf form of the field mask path with the given JSON name, or nil if it was not possible to convert
+/// it to a protobuf form.
 internal func protoName(forJSONFieldMaskPath name: String) -> String? {
     guard !name.isEmpty, isPrintableASCII(name) else { return nil }
     var path = String()

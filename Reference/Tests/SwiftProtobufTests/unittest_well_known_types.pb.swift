@@ -60,184 +60,408 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
 
   var anyField: SwiftProtobuf.Google_Protobuf_Any {
     get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtobuf.Google_Protobuf_Any.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `anyField` has been explicitly set.
   var hasAnyField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `anyField`. Subsequent reads from it will return its default value.
-  mutating func clearAnyField() { _uniqueStorage().clearValue(atIndex: 0, type: SwiftProtobuf.Google_Protobuf_Any.self, hasBit: (0, 1)) }
+  mutating func clearAnyField() {
+    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 0, type: SwiftProtobuf.Google_Protobuf_Any.self, hasBit: (0, 1))
+  }
 
   var apiField: SwiftProtobuf.Google_Protobuf_Api {
     get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SwiftProtobuf.Google_Protobuf_Api.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `apiField` has been explicitly set.
   var hasApiField: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
   /// Clears the value of `apiField`. Subsequent reads from it will return its default value.
-  mutating func clearApiField() { _uniqueStorage().clearValue(atIndex: 1, type: SwiftProtobuf.Google_Protobuf_Api.self, hasBit: (0, 2)) }
+  mutating func clearApiField() {
+    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 1, type: SwiftProtobuf.Google_Protobuf_Api.self, hasBit: (0, 2))
+  }
 
   var durationField: SwiftProtobuf.Google_Protobuf_Duration {
     get { _storage.messageValue(atIndex: 2, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 2, hasBit: (0, 4), as: SwiftProtobuf.Google_Protobuf_Duration.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `durationField` has been explicitly set.
   var hasDurationField: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
   /// Clears the value of `durationField`. Subsequent reads from it will return its default value.
-  mutating func clearDurationField() { _uniqueStorage().clearValue(atIndex: 2, type: SwiftProtobuf.Google_Protobuf_Duration.self, hasBit: (0, 4)) }
+  mutating func clearDurationField() {
+    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 2, type: SwiftProtobuf.Google_Protobuf_Duration.self, hasBit: (0, 4))
+  }
 
   var emptyField: SwiftProtobuf.Google_Protobuf_Empty {
     get { _storage.messageValue(atIndex: 3, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 3, hasBit: (0, 8), as: SwiftProtobuf.Google_Protobuf_Empty.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `emptyField` has been explicitly set.
   var hasEmptyField: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
   /// Clears the value of `emptyField`. Subsequent reads from it will return its default value.
-  mutating func clearEmptyField() { _uniqueStorage().clearValue(atIndex: 3, type: SwiftProtobuf.Google_Protobuf_Empty.self, hasBit: (0, 8)) }
+  mutating func clearEmptyField() {
+    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 3, type: SwiftProtobuf.Google_Protobuf_Empty.self, hasBit: (0, 8))
+  }
 
   var fieldMaskField: SwiftProtobuf.Google_Protobuf_FieldMask {
     get { _storage.messageValue(atIndex: 4, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: true, hasBit: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 4, hasBit: (0, 16), as: SwiftProtobuf.Google_Protobuf_FieldMask.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `fieldMaskField` has been explicitly set.
   var hasFieldMaskField: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
   /// Clears the value of `fieldMaskField`. Subsequent reads from it will return its default value.
-  mutating func clearFieldMaskField() { _uniqueStorage().clearValue(atIndex: 4, type: SwiftProtobuf.Google_Protobuf_FieldMask.self, hasBit: (0, 16)) }
+  mutating func clearFieldMaskField() {
+    guard _storage.isPresent(hasBit: (0, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 4, type: SwiftProtobuf.Google_Protobuf_FieldMask.self, hasBit: (0, 16))
+  }
 
   var sourceContextField: SwiftProtobuf.Google_Protobuf_SourceContext {
     get { _storage.messageValue(atIndex: 5, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, willBeSet: true, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: true, hasBit: (0, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 5, hasBit: (0, 32), as: SwiftProtobuf.Google_Protobuf_SourceContext.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `sourceContextField` has been explicitly set.
   var hasSourceContextField: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
   /// Clears the value of `sourceContextField`. Subsequent reads from it will return its default value.
-  mutating func clearSourceContextField() { _uniqueStorage().clearValue(atIndex: 5, type: SwiftProtobuf.Google_Protobuf_SourceContext.self, hasBit: (0, 32)) }
+  mutating func clearSourceContextField() {
+    guard _storage.isPresent(hasBit: (0, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 5, type: SwiftProtobuf.Google_Protobuf_SourceContext.self, hasBit: (0, 32))
+  }
 
   var structField: SwiftProtobuf.Google_Protobuf_Struct {
     get { _storage.messageValue(atIndex: 6, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, willBeSet: true, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: true, hasBit: (0, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 6, hasBit: (0, 64), as: SwiftProtobuf.Google_Protobuf_Struct.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `structField` has been explicitly set.
   var hasStructField: Swift.Bool { _storage.isPresent(hasBit: (0, 64)) }
   /// Clears the value of `structField`. Subsequent reads from it will return its default value.
-  mutating func clearStructField() { _uniqueStorage().clearValue(atIndex: 6, type: SwiftProtobuf.Google_Protobuf_Struct.self, hasBit: (0, 64)) }
+  mutating func clearStructField() {
+    guard _storage.isPresent(hasBit: (0, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 6, type: SwiftProtobuf.Google_Protobuf_Struct.self, hasBit: (0, 64))
+  }
 
   var timestampField: SwiftProtobuf.Google_Protobuf_Timestamp {
     get { _storage.messageValue(atIndex: 7, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, willBeSet: true, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: true, hasBit: (0, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 7, hasBit: (0, 128), as: SwiftProtobuf.Google_Protobuf_Timestamp.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `timestampField` has been explicitly set.
   var hasTimestampField: Swift.Bool { _storage.isPresent(hasBit: (0, 128)) }
   /// Clears the value of `timestampField`. Subsequent reads from it will return its default value.
-  mutating func clearTimestampField() { _uniqueStorage().clearValue(atIndex: 7, type: SwiftProtobuf.Google_Protobuf_Timestamp.self, hasBit: (0, 128)) }
+  mutating func clearTimestampField() {
+    guard _storage.isPresent(hasBit: (0, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 7, type: SwiftProtobuf.Google_Protobuf_Timestamp.self, hasBit: (0, 128))
+  }
 
   var typeField: SwiftProtobuf.Google_Protobuf_Type {
     get { _storage.messageValue(atIndex: 8, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 8, to: newValue, willBeSet: true, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 8, to: newValue, willBeSet: true, hasBit: (1, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 8, hasBit: (1, 1), as: SwiftProtobuf.Google_Protobuf_Type.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `typeField` has been explicitly set.
   var hasTypeField: Swift.Bool { _storage.isPresent(hasBit: (1, 1)) }
   /// Clears the value of `typeField`. Subsequent reads from it will return its default value.
-  mutating func clearTypeField() { _uniqueStorage().clearValue(atIndex: 8, type: SwiftProtobuf.Google_Protobuf_Type.self, hasBit: (1, 1)) }
+  mutating func clearTypeField() {
+    guard _storage.isPresent(hasBit: (1, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 8, type: SwiftProtobuf.Google_Protobuf_Type.self, hasBit: (1, 1))
+  }
 
   var doubleField: SwiftProtobuf.Google_Protobuf_DoubleValue {
     get { _storage.messageValue(atIndex: 9, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 9, to: newValue, willBeSet: true, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: true, hasBit: (1, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 9, hasBit: (1, 2), as: SwiftProtobuf.Google_Protobuf_DoubleValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `doubleField` has been explicitly set.
   var hasDoubleField: Swift.Bool { _storage.isPresent(hasBit: (1, 2)) }
   /// Clears the value of `doubleField`. Subsequent reads from it will return its default value.
-  mutating func clearDoubleField() { _uniqueStorage().clearValue(atIndex: 9, type: SwiftProtobuf.Google_Protobuf_DoubleValue.self, hasBit: (1, 2)) }
+  mutating func clearDoubleField() {
+    guard _storage.isPresent(hasBit: (1, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 9, type: SwiftProtobuf.Google_Protobuf_DoubleValue.self, hasBit: (1, 2))
+  }
 
   var floatField: SwiftProtobuf.Google_Protobuf_FloatValue {
     get { _storage.messageValue(atIndex: 10, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 10, to: newValue, willBeSet: true, hasBit: (1, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 10, to: newValue, willBeSet: true, hasBit: (1, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 10, hasBit: (1, 4), as: SwiftProtobuf.Google_Protobuf_FloatValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `floatField` has been explicitly set.
   var hasFloatField: Swift.Bool { _storage.isPresent(hasBit: (1, 4)) }
   /// Clears the value of `floatField`. Subsequent reads from it will return its default value.
-  mutating func clearFloatField() { _uniqueStorage().clearValue(atIndex: 10, type: SwiftProtobuf.Google_Protobuf_FloatValue.self, hasBit: (1, 4)) }
+  mutating func clearFloatField() {
+    guard _storage.isPresent(hasBit: (1, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 10, type: SwiftProtobuf.Google_Protobuf_FloatValue.self, hasBit: (1, 4))
+  }
 
   var int64Field: SwiftProtobuf.Google_Protobuf_Int64Value {
     get { _storage.messageValue(atIndex: 11, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 11, to: newValue, willBeSet: true, hasBit: (1, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 11, to: newValue, willBeSet: true, hasBit: (1, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 11, hasBit: (1, 8), as: SwiftProtobuf.Google_Protobuf_Int64Value.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `int64Field` has been explicitly set.
   var hasInt64Field: Swift.Bool { _storage.isPresent(hasBit: (1, 8)) }
   /// Clears the value of `int64Field`. Subsequent reads from it will return its default value.
-  mutating func clearInt64Field() { _uniqueStorage().clearValue(atIndex: 11, type: SwiftProtobuf.Google_Protobuf_Int64Value.self, hasBit: (1, 8)) }
+  mutating func clearInt64Field() {
+    guard _storage.isPresent(hasBit: (1, 8)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 11, type: SwiftProtobuf.Google_Protobuf_Int64Value.self, hasBit: (1, 8))
+  }
 
   var uint64Field: SwiftProtobuf.Google_Protobuf_UInt64Value {
     get { _storage.messageValue(atIndex: 12, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 12, to: newValue, willBeSet: true, hasBit: (1, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 12, to: newValue, willBeSet: true, hasBit: (1, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 12, hasBit: (1, 16), as: SwiftProtobuf.Google_Protobuf_UInt64Value.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `uint64Field` has been explicitly set.
   var hasUint64Field: Swift.Bool { _storage.isPresent(hasBit: (1, 16)) }
   /// Clears the value of `uint64Field`. Subsequent reads from it will return its default value.
-  mutating func clearUint64Field() { _uniqueStorage().clearValue(atIndex: 12, type: SwiftProtobuf.Google_Protobuf_UInt64Value.self, hasBit: (1, 16)) }
+  mutating func clearUint64Field() {
+    guard _storage.isPresent(hasBit: (1, 16)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 12, type: SwiftProtobuf.Google_Protobuf_UInt64Value.self, hasBit: (1, 16))
+  }
 
   var int32Field: SwiftProtobuf.Google_Protobuf_Int32Value {
     get { _storage.messageValue(atIndex: 13, hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 13, to: newValue, willBeSet: true, hasBit: (1, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 13, to: newValue, willBeSet: true, hasBit: (1, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 13, hasBit: (1, 32), as: SwiftProtobuf.Google_Protobuf_Int32Value.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `int32Field` has been explicitly set.
   var hasInt32Field: Swift.Bool { _storage.isPresent(hasBit: (1, 32)) }
   /// Clears the value of `int32Field`. Subsequent reads from it will return its default value.
-  mutating func clearInt32Field() { _uniqueStorage().clearValue(atIndex: 13, type: SwiftProtobuf.Google_Protobuf_Int32Value.self, hasBit: (1, 32)) }
+  mutating func clearInt32Field() {
+    guard _storage.isPresent(hasBit: (1, 32)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 13, type: SwiftProtobuf.Google_Protobuf_Int32Value.self, hasBit: (1, 32))
+  }
 
   var uint32Field: SwiftProtobuf.Google_Protobuf_UInt32Value {
     get { _storage.messageValue(atIndex: 14, hasBit: (1, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 14, to: newValue, willBeSet: true, hasBit: (1, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 14, to: newValue, willBeSet: true, hasBit: (1, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 14, hasBit: (1, 64), as: SwiftProtobuf.Google_Protobuf_UInt32Value.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `uint32Field` has been explicitly set.
   var hasUint32Field: Swift.Bool { _storage.isPresent(hasBit: (1, 64)) }
   /// Clears the value of `uint32Field`. Subsequent reads from it will return its default value.
-  mutating func clearUint32Field() { _uniqueStorage().clearValue(atIndex: 14, type: SwiftProtobuf.Google_Protobuf_UInt32Value.self, hasBit: (1, 64)) }
+  mutating func clearUint32Field() {
+    guard _storage.isPresent(hasBit: (1, 64)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 14, type: SwiftProtobuf.Google_Protobuf_UInt32Value.self, hasBit: (1, 64))
+  }
 
   var boolField: SwiftProtobuf.Google_Protobuf_BoolValue {
     get { _storage.messageValue(atIndex: 15, hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 15, to: newValue, willBeSet: true, hasBit: (1, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 15, to: newValue, willBeSet: true, hasBit: (1, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 15, hasBit: (1, 128), as: SwiftProtobuf.Google_Protobuf_BoolValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `boolField` has been explicitly set.
   var hasBoolField: Swift.Bool { _storage.isPresent(hasBit: (1, 128)) }
   /// Clears the value of `boolField`. Subsequent reads from it will return its default value.
-  mutating func clearBoolField() { _uniqueStorage().clearValue(atIndex: 15, type: SwiftProtobuf.Google_Protobuf_BoolValue.self, hasBit: (1, 128)) }
+  mutating func clearBoolField() {
+    guard _storage.isPresent(hasBit: (1, 128)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 15, type: SwiftProtobuf.Google_Protobuf_BoolValue.self, hasBit: (1, 128))
+  }
 
   var stringField: SwiftProtobuf.Google_Protobuf_StringValue {
     get { _storage.messageValue(atIndex: 16, hasBit: (2, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 16, to: newValue, willBeSet: true, hasBit: (2, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 16, to: newValue, willBeSet: true, hasBit: (2, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 16, hasBit: (2, 1), as: SwiftProtobuf.Google_Protobuf_StringValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `stringField` has been explicitly set.
   var hasStringField: Swift.Bool { _storage.isPresent(hasBit: (2, 1)) }
   /// Clears the value of `stringField`. Subsequent reads from it will return its default value.
-  mutating func clearStringField() { _uniqueStorage().clearValue(atIndex: 16, type: SwiftProtobuf.Google_Protobuf_StringValue.self, hasBit: (2, 1)) }
+  mutating func clearStringField() {
+    guard _storage.isPresent(hasBit: (2, 1)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 16, type: SwiftProtobuf.Google_Protobuf_StringValue.self, hasBit: (2, 1))
+  }
 
   var bytesField: SwiftProtobuf.Google_Protobuf_BytesValue {
     get { _storage.messageValue(atIndex: 17, hasBit: (2, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 17, to: newValue, willBeSet: true, hasBit: (2, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 17, to: newValue, willBeSet: true, hasBit: (2, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 17, hasBit: (2, 2), as: SwiftProtobuf.Google_Protobuf_BytesValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `bytesField` has been explicitly set.
   var hasBytesField: Swift.Bool { _storage.isPresent(hasBit: (2, 2)) }
   /// Clears the value of `bytesField`. Subsequent reads from it will return its default value.
-  mutating func clearBytesField() { _uniqueStorage().clearValue(atIndex: 17, type: SwiftProtobuf.Google_Protobuf_BytesValue.self, hasBit: (2, 2)) }
+  mutating func clearBytesField() {
+    guard _storage.isPresent(hasBit: (2, 2)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 17, type: SwiftProtobuf.Google_Protobuf_BytesValue.self, hasBit: (2, 2))
+  }
 
   /// Part of struct, but useful to be able to test separately
   var valueField: SwiftProtobuf.Google_Protobuf_Value {
     get { _storage.messageValue(atIndex: 18, hasBit: (2, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 18, to: newValue, willBeSet: true, hasBit: (2, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 18, to: newValue, willBeSet: true, hasBit: (2, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 18, hasBit: (2, 4), as: SwiftProtobuf.Google_Protobuf_Value.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
   /// Returns true if `valueField` has been explicitly set.
   var hasValueField: Swift.Bool { _storage.isPresent(hasBit: (2, 4)) }
   /// Clears the value of `valueField`. Subsequent reads from it will return its default value.
-  mutating func clearValueField() { _uniqueStorage().clearValue(atIndex: 18, type: SwiftProtobuf.Google_Protobuf_Value.self, hasBit: (2, 4)) }
+  mutating func clearValueField() {
+    guard _storage.isPresent(hasBit: (2, 4)) else { return }
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    _storage.clearValue(atIndex: 18, type: SwiftProtobuf.Google_Protobuf_Value.self, hasBit: (2, 4))
+  }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// A repeated field for each well-known type.
@@ -248,103 +472,243 @@ nonisolated struct SwiftProtoTesting_RepeatedWellKnownTypes: @unchecked Swift.Se
 
   var anyField: [SwiftProtobuf.Google_Protobuf_Any] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 1), as: [SwiftProtobuf.Google_Protobuf_Any].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var apiField: [SwiftProtobuf.Google_Protobuf_Api] {
     get { _storage.value(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 2), as: [SwiftProtobuf.Google_Protobuf_Api].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var durationField: [SwiftProtobuf.Google_Protobuf_Duration] {
     get { _storage.value(atIndex: 2, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (0, 4), as: [SwiftProtobuf.Google_Protobuf_Duration].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var emptyField: [SwiftProtobuf.Google_Protobuf_Empty] {
     get { _storage.value(atIndex: 3, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 3, hasBit: (0, 8), as: [SwiftProtobuf.Google_Protobuf_Empty].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var fieldMaskField: [SwiftProtobuf.Google_Protobuf_FieldMask] {
     get { _storage.value(atIndex: 4, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 4, hasBit: (0, 16), as: [SwiftProtobuf.Google_Protobuf_FieldMask].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var sourceContextField: [SwiftProtobuf.Google_Protobuf_SourceContext] {
     get { _storage.value(atIndex: 5, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 5, hasBit: (0, 32), as: [SwiftProtobuf.Google_Protobuf_SourceContext].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var structField: [SwiftProtobuf.Google_Protobuf_Struct] {
     get { _storage.value(atIndex: 6, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 6, hasBit: (0, 64), as: [SwiftProtobuf.Google_Protobuf_Struct].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var timestampField: [SwiftProtobuf.Google_Protobuf_Timestamp] {
     get { _storage.value(atIndex: 7, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 7, hasBit: (0, 128), as: [SwiftProtobuf.Google_Protobuf_Timestamp].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var typeField: [SwiftProtobuf.Google_Protobuf_Type] {
     get { _storage.value(atIndex: 8, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 8, hasBit: (1, 1), as: [SwiftProtobuf.Google_Protobuf_Type].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   /// These don't actually make a lot of sense, but they're not prohibited...
   var doubleField: [SwiftProtobuf.Google_Protobuf_DoubleValue] {
     get { _storage.value(atIndex: 9, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 9, hasBit: (1, 2), as: [SwiftProtobuf.Google_Protobuf_DoubleValue].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var floatField: [SwiftProtobuf.Google_Protobuf_FloatValue] {
     get { _storage.value(atIndex: 10, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 10, hasBit: (1, 4), as: [SwiftProtobuf.Google_Protobuf_FloatValue].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var int64Field: [SwiftProtobuf.Google_Protobuf_Int64Value] {
     get { _storage.value(atIndex: 11, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 11, hasBit: (1, 8), as: [SwiftProtobuf.Google_Protobuf_Int64Value].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var uint64Field: [SwiftProtobuf.Google_Protobuf_UInt64Value] {
     get { _storage.value(atIndex: 12, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 12, hasBit: (1, 16), as: [SwiftProtobuf.Google_Protobuf_UInt64Value].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var int32Field: [SwiftProtobuf.Google_Protobuf_Int32Value] {
     get { _storage.value(atIndex: 13, hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 13, hasBit: (1, 32), as: [SwiftProtobuf.Google_Protobuf_Int32Value].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var uint32Field: [SwiftProtobuf.Google_Protobuf_UInt32Value] {
     get { _storage.value(atIndex: 14, hasBit: (1, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 14, hasBit: (1, 64), as: [SwiftProtobuf.Google_Protobuf_UInt32Value].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var boolField: [SwiftProtobuf.Google_Protobuf_BoolValue] {
     get { _storage.value(atIndex: 15, hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 15, hasBit: (1, 128), as: [SwiftProtobuf.Google_Protobuf_BoolValue].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (1, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var stringField: [SwiftProtobuf.Google_Protobuf_StringValue] {
     get { _storage.value(atIndex: 16, hasBit: (2, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 16, hasBit: (2, 1), as: [SwiftProtobuf.Google_Protobuf_StringValue].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var bytesField: [SwiftProtobuf.Google_Protobuf_BytesValue] {
     get { _storage.value(atIndex: 17, hasBit: (2, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 17, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 17, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 17, hasBit: (2, 2), as: [SwiftProtobuf.Google_Protobuf_BytesValue].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 nonisolated struct SwiftProtoTesting_OneofWellKnownTypes: @unchecked Swift.Sendable {
@@ -380,7 +744,11 @@ nonisolated struct SwiftProtoTesting_OneofWellKnownTypes: @unchecked Swift.Senda
     }
     set {
       switch newValue {
-      case nil: _uniqueStorage().clearPopulatedOneofMember(at: 0)
+      case nil:
+        if _storage.populatedOneofMember(at: 0) != 0 {
+          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+          _storage.clearPopulatedOneofMember(at: 0)
+        }
       case .anyField(let value)?: self.anyField = value
       case .apiField(let value)?: self.apiField = value
       case .durationField(let value)?: self.durationField = value
@@ -405,92 +773,236 @@ nonisolated struct SwiftProtoTesting_OneofWellKnownTypes: @unchecked Swift.Senda
 
   var anyField: SwiftProtobuf.Google_Protobuf_Any {
     get { return _storage.messageValue(atIndex: 0, oneofPresence: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, oneofPresence: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 0, oneofPresence: (0, 1), as: SwiftProtobuf.Google_Protobuf_Any.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var apiField: SwiftProtobuf.Google_Protobuf_Api {
     get { return _storage.messageValue(atIndex: 1, oneofPresence: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 1, oneofPresence: (0, 2), as: SwiftProtobuf.Google_Protobuf_Api.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var durationField: SwiftProtobuf.Google_Protobuf_Duration {
     get { return _storage.messageValue(atIndex: 2, oneofPresence: (0, 3)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 3)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 3))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 2, oneofPresence: (0, 3), as: SwiftProtobuf.Google_Protobuf_Duration.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var emptyField: SwiftProtobuf.Google_Protobuf_Empty {
     get { return _storage.messageValue(atIndex: 3, oneofPresence: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, oneofPresence: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, oneofPresence: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 3, oneofPresence: (0, 4), as: SwiftProtobuf.Google_Protobuf_Empty.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var fieldMaskField: SwiftProtobuf.Google_Protobuf_FieldMask {
     get { return _storage.messageValue(atIndex: 4, oneofPresence: (0, 5)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, oneofPresence: (0, 5)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, oneofPresence: (0, 5))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 4, oneofPresence: (0, 5), as: SwiftProtobuf.Google_Protobuf_FieldMask.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var sourceContextField: SwiftProtobuf.Google_Protobuf_SourceContext {
     get { return _storage.messageValue(atIndex: 5, oneofPresence: (0, 6)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, oneofPresence: (0, 6)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, oneofPresence: (0, 6))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 5, oneofPresence: (0, 6), as: SwiftProtobuf.Google_Protobuf_SourceContext.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var structField: SwiftProtobuf.Google_Protobuf_Struct {
     get { return _storage.messageValue(atIndex: 6, oneofPresence: (0, 7)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, oneofPresence: (0, 7)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, oneofPresence: (0, 7))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 6, oneofPresence: (0, 7), as: SwiftProtobuf.Google_Protobuf_Struct.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var timestampField: SwiftProtobuf.Google_Protobuf_Timestamp {
     get { return _storage.messageValue(atIndex: 7, oneofPresence: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, oneofPresence: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 7, to: newValue, oneofPresence: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 7, oneofPresence: (0, 8), as: SwiftProtobuf.Google_Protobuf_Timestamp.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var typeField: SwiftProtobuf.Google_Protobuf_Type {
     get { return _storage.messageValue(atIndex: 8, oneofPresence: (0, 9)) }
-    set { _uniqueStorage().updateValue(atIndex: 8, to: newValue, oneofPresence: (0, 9)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 8, to: newValue, oneofPresence: (0, 9))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 8, oneofPresence: (0, 9), as: SwiftProtobuf.Google_Protobuf_Type.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var doubleField: SwiftProtobuf.Google_Protobuf_DoubleValue {
     get { return _storage.messageValue(atIndex: 9, oneofPresence: (0, 10)) }
-    set { _uniqueStorage().updateValue(atIndex: 9, to: newValue, oneofPresence: (0, 10)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 9, to: newValue, oneofPresence: (0, 10))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 9, oneofPresence: (0, 10), as: SwiftProtobuf.Google_Protobuf_DoubleValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var floatField: SwiftProtobuf.Google_Protobuf_FloatValue {
     get { return _storage.messageValue(atIndex: 10, oneofPresence: (0, 11)) }
-    set { _uniqueStorage().updateValue(atIndex: 10, to: newValue, oneofPresence: (0, 11)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 10, to: newValue, oneofPresence: (0, 11))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 10, oneofPresence: (0, 11), as: SwiftProtobuf.Google_Protobuf_FloatValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var int64Field: SwiftProtobuf.Google_Protobuf_Int64Value {
     get { return _storage.messageValue(atIndex: 11, oneofPresence: (0, 12)) }
-    set { _uniqueStorage().updateValue(atIndex: 11, to: newValue, oneofPresence: (0, 12)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 11, to: newValue, oneofPresence: (0, 12))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 11, oneofPresence: (0, 12), as: SwiftProtobuf.Google_Protobuf_Int64Value.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var uint64Field: SwiftProtobuf.Google_Protobuf_UInt64Value {
     get { return _storage.messageValue(atIndex: 12, oneofPresence: (0, 13)) }
-    set { _uniqueStorage().updateValue(atIndex: 12, to: newValue, oneofPresence: (0, 13)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 12, to: newValue, oneofPresence: (0, 13))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 12, oneofPresence: (0, 13), as: SwiftProtobuf.Google_Protobuf_UInt64Value.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var int32Field: SwiftProtobuf.Google_Protobuf_Int32Value {
     get { return _storage.messageValue(atIndex: 13, oneofPresence: (0, 14)) }
-    set { _uniqueStorage().updateValue(atIndex: 13, to: newValue, oneofPresence: (0, 14)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 13, to: newValue, oneofPresence: (0, 14))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 13, oneofPresence: (0, 14), as: SwiftProtobuf.Google_Protobuf_Int32Value.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var uint32Field: SwiftProtobuf.Google_Protobuf_UInt32Value {
     get { return _storage.messageValue(atIndex: 14, oneofPresence: (0, 15)) }
-    set { _uniqueStorage().updateValue(atIndex: 14, to: newValue, oneofPresence: (0, 15)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 14, to: newValue, oneofPresence: (0, 15))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 14, oneofPresence: (0, 15), as: SwiftProtobuf.Google_Protobuf_UInt32Value.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var boolField: SwiftProtobuf.Google_Protobuf_BoolValue {
     get { return _storage.messageValue(atIndex: 15, oneofPresence: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 15, to: newValue, oneofPresence: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 15, to: newValue, oneofPresence: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 15, oneofPresence: (0, 16), as: SwiftProtobuf.Google_Protobuf_BoolValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var stringField: SwiftProtobuf.Google_Protobuf_StringValue {
     get { return _storage.messageValue(atIndex: 16, oneofPresence: (0, 17)) }
-    set { _uniqueStorage().updateValue(atIndex: 16, to: newValue, oneofPresence: (0, 17)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 16, to: newValue, oneofPresence: (0, 17))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 16, oneofPresence: (0, 17), as: SwiftProtobuf.Google_Protobuf_StringValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var bytesField: SwiftProtobuf.Google_Protobuf_BytesValue {
     get { return _storage.messageValue(atIndex: 17, oneofPresence: (0, 18)) }
-    set { _uniqueStorage().updateValue(atIndex: 17, to: newValue, oneofPresence: (0, 18)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 17, to: newValue, oneofPresence: (0, 18))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 17, oneofPresence: (0, 18), as: SwiftProtobuf.Google_Protobuf_BytesValue.self)
+      defer { Swift.withExtendedLifetime(_storage) {} }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   nonisolated enum OneOf_OneofField: Swift.Equatable, Swift.Sendable {
@@ -514,14 +1026,10 @@ nonisolated struct SwiftProtoTesting_OneofWellKnownTypes: @unchecked Swift.Senda
     case bytesField(SwiftProtobuf.Google_Protobuf_BytesValue)
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 /// A map field for each well-known type. We only
@@ -534,102 +1042,242 @@ nonisolated struct SwiftProtoTesting_MapWellKnownTypes: @unchecked Swift.Sendabl
 
   var anyField: [Int32: SwiftProtobuf.Google_Protobuf_Any] {
     get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (0, 1), as: [Int32: SwiftProtobuf.Google_Protobuf_Any].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var apiField: [Int32: SwiftProtobuf.Google_Protobuf_Api] {
     get { _storage.value(atIndex: 1, hasBit: (0, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 1, hasBit: (0, 2), as: [Int32: SwiftProtobuf.Google_Protobuf_Api].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var durationField: [Int32: SwiftProtobuf.Google_Protobuf_Duration] {
     get { _storage.value(atIndex: 2, hasBit: (0, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 2, hasBit: (0, 4), as: [Int32: SwiftProtobuf.Google_Protobuf_Duration].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var emptyField: [Int32: SwiftProtobuf.Google_Protobuf_Empty] {
     get { _storage.value(atIndex: 3, hasBit: (0, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 3, hasBit: (0, 8), as: [Int32: SwiftProtobuf.Google_Protobuf_Empty].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var fieldMaskField: [Int32: SwiftProtobuf.Google_Protobuf_FieldMask] {
     get { _storage.value(atIndex: 4, hasBit: (0, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 4, hasBit: (0, 16), as: [Int32: SwiftProtobuf.Google_Protobuf_FieldMask].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var sourceContextField: [Int32: SwiftProtobuf.Google_Protobuf_SourceContext] {
     get { _storage.value(atIndex: 5, hasBit: (0, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 5, hasBit: (0, 32), as: [Int32: SwiftProtobuf.Google_Protobuf_SourceContext].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var structField: [Int32: SwiftProtobuf.Google_Protobuf_Struct] {
     get { _storage.value(atIndex: 6, hasBit: (0, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 6, hasBit: (0, 64), as: [Int32: SwiftProtobuf.Google_Protobuf_Struct].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var timestampField: [Int32: SwiftProtobuf.Google_Protobuf_Timestamp] {
     get { _storage.value(atIndex: 7, hasBit: (0, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 7, hasBit: (0, 128), as: [Int32: SwiftProtobuf.Google_Protobuf_Timestamp].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var typeField: [Int32: SwiftProtobuf.Google_Protobuf_Type] {
     get { _storage.value(atIndex: 8, hasBit: (1, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 8, hasBit: (1, 1), as: [Int32: SwiftProtobuf.Google_Protobuf_Type].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (1, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var doubleField: [Int32: SwiftProtobuf.Google_Protobuf_DoubleValue] {
     get { _storage.value(atIndex: 9, hasBit: (1, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 9, hasBit: (1, 2), as: [Int32: SwiftProtobuf.Google_Protobuf_DoubleValue].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (1, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var floatField: [Int32: SwiftProtobuf.Google_Protobuf_FloatValue] {
     get { _storage.value(atIndex: 10, hasBit: (1, 4)) }
-    set { _uniqueStorage().updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 4))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 10, hasBit: (1, 4), as: [Int32: SwiftProtobuf.Google_Protobuf_FloatValue].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (1, 4)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var int64Field: [Int32: SwiftProtobuf.Google_Protobuf_Int64Value] {
     get { _storage.value(atIndex: 11, hasBit: (1, 8)) }
-    set { _uniqueStorage().updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 8))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 11, hasBit: (1, 8), as: [Int32: SwiftProtobuf.Google_Protobuf_Int64Value].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (1, 8)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var uint64Field: [Int32: SwiftProtobuf.Google_Protobuf_UInt64Value] {
     get { _storage.value(atIndex: 12, hasBit: (1, 16)) }
-    set { _uniqueStorage().updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 16)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 16))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 12, hasBit: (1, 16), as: [Int32: SwiftProtobuf.Google_Protobuf_UInt64Value].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (1, 16)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var int32Field: [Int32: SwiftProtobuf.Google_Protobuf_Int32Value] {
     get { _storage.value(atIndex: 13, hasBit: (1, 32)) }
-    set { _uniqueStorage().updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 32)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 32))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 13, hasBit: (1, 32), as: [Int32: SwiftProtobuf.Google_Protobuf_Int32Value].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (1, 32)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var uint32Field: [Int32: SwiftProtobuf.Google_Protobuf_UInt32Value] {
     get { _storage.value(atIndex: 14, hasBit: (1, 64)) }
-    set { _uniqueStorage().updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 64)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 64))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 14, hasBit: (1, 64), as: [Int32: SwiftProtobuf.Google_Protobuf_UInt32Value].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (1, 64)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var boolField: [Int32: SwiftProtobuf.Google_Protobuf_BoolValue] {
     get { _storage.value(atIndex: 15, hasBit: (1, 128)) }
-    set { _uniqueStorage().updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 128)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 128))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 15, hasBit: (1, 128), as: [Int32: SwiftProtobuf.Google_Protobuf_BoolValue].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (1, 128)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var stringField: [Int32: SwiftProtobuf.Google_Protobuf_StringValue] {
     get { _storage.value(atIndex: 16, hasBit: (2, 1)) }
-    set { _uniqueStorage().updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 1)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 1))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 16, hasBit: (2, 1), as: [Int32: SwiftProtobuf.Google_Protobuf_StringValue].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (2, 1)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
   var bytesField: [Int32: SwiftProtobuf.Google_Protobuf_BytesValue] {
     get { _storage.value(atIndex: 17, hasBit: (2, 2)) }
-    set { _uniqueStorage().updateValue(atIndex: 17, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 2)) }
+    set {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      _storage.updateValue(atIndex: 17, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 2))
+    }
+    _modify {
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 17, hasBit: (2, 2), as: [Int32: SwiftProtobuf.Google_Protobuf_BytesValue].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (2, 2)) }
+      yield &_protobuf_ptr.pointee
+    }
   }
 
-  init() { self._storage = SwiftProtobuf.MessageStorage(schema: Self.messageSchema) }
+  init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  private mutating func _uniqueStorage() -> SwiftProtobuf.MessageStorage {
-    if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
-    return _storage
-  }
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { _ = _uniqueStorage() }
+  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
