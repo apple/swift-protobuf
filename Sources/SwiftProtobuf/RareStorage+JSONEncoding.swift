@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/ExtensionStorage+JSONEncoding.swift - JSON format encoding for extensions
+// Sources/SwiftProtobuf/RareStorage+JSONEncoding.swift - JSON format encoding for extensions
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// JSON format encoding support for `ExtensionStorage`.
+/// JSON format encoding support for `RareStorage`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Serializes the values of all of the extension fields into the given JSON encoder.
     func serializeJSON(into encoder: inout JSONEncoder, options: JSONEncodingOptions) throws {
         try forEachStoredValue { _, value in

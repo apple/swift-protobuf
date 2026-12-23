@@ -103,10 +103,24 @@ extension Message {
     /// Some formats include enough information to transport fields that were not known at generation time. When
     /// encountered, they are stored here.
     public var unknownFields: UnknownStorage {
-        get { storageForRuntime.unknownFields }
+        get {
+            storageForRuntime.withUnsafeMutablePointerToHeader {
+                $0.pointee.rareStorage?.unknownFields ?? UnknownStorage()
+            }
+        }
+        set {
+            if newValue.data.isEmpty
+                && storageForRuntime.withUnsafeMutablePointerToHeader({ $0.pointee.rareStorage == nil })
+            {
+                return
+            }
+            _protobuf_ensureUniqueStorage(accessToken: .init())
+            storageForRuntime.uniqueRareStorage().unknownFields = newValue
+        }
         _modify {
             _protobuf_ensureUniqueStorage(accessToken: .init())
-            yield &storageForRuntime.unknownFields
+            let rare = storageForRuntime.uniqueRareStorage()
+            yield &rare.unknownFields
         }
     }
 
@@ -161,25 +175,27 @@ extension Message {
 
     /// Convenience method for generated code to retrieve the underlying storage for the extensions of a message.
     @_spi(ForGeneratedCodeOnly)
-    public func _protobuf_extensionStorage() -> ExtensionStorage {
-        // If the message has never had any extensions set, return the shared empty storage
+    public func _protobuf_extensionStorage() -> RareStorage {
+        // If the message has never allocated rare storage, return the shared empty storage
         // instead of allocating; callers only read from it.
-        storageForRuntime.extensionStorage ?? .empty
+        storageForRuntime.withUnsafeMutablePointerToHeader { $0.pointee.rareStorage ?? .empty }
     }
 
     /// Convenience method for generated code to retrieve the underlying storage for the extensions of a message,
     /// ensuring that it is unique for mutation.
     @_spi(ForGeneratedCodeOnly)
-    public mutating func _protobuf_uniqueExtensionStorage() -> ExtensionStorage {
+    public mutating func _protobuf_uniqueExtensionStorage() -> RareStorage {
         _protobuf_ensureUniqueStorage(accessToken: .init())
-        return storageForRuntime.allocatedExtensionStorage()
+        return storageForRuntime.uniqueRareStorage()
     }
 
-    /// Convenience method for generated code to clear an extension field without allocating an `ExtensionStorage` or
+    /// Convenience method for generated code to clear an extension field without allocating rare storage or
     /// triggering a copy-on-write copy if the extension is not set.
     @_spi(ForGeneratedCodeOnly)
     public mutating func _protobuf_clearExtensionValue(of ext: ExtensionSchema) {
-        guard storageForRuntime.extensionStorage?.hasValue(for: ext) == true else {
+        guard
+            storageForRuntime.withUnsafeMutablePointerToHeader({ $0.pointee.rareStorage?.hasValue(for: ext) == true })
+        else {
             return
         }
         _protobuf_uniqueExtensionStorage().clearValue(of: ext)

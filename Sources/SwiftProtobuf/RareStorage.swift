@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/ExtensionStorage.swift - Storage for a message's extension fields
+// Sources/SwiftProtobuf/RareStorage.swift - Storage for a message's unknown fields and extensions
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Manages the storage of and access to all extension fields in a message.
+/// Manages the lazily allocated side-table storage for a message's unknown fields and extension fields.
 ///
 // -----------------------------------------------------------------------------
 
@@ -18,12 +18,16 @@ import FoundationEssentials
 import Foundation
 #endif
 
-/// The storage for all of the extension fields in a message.
+/// Lazily allocated side-table storage for a message's rarely populated state: unknown fields and extension values.
 ///
-/// This class is not thread-safe; it contains mutable state. It is the responsibility of the CoW message that owns it
-/// to ensure that a deep copy is made before any mutating operation.
+/// Keeping unknown fields and extensions behind a single optional reference on `MessageStorage` shrinks every
+/// message's header without adding an extra pointer hop or wrapper allocation for extensions.
+///
+/// This class is not thread-safe; it contains mutable state and participates in nested copy-on-write managed by its
+/// owning `MessageStorage`. Callers must obtain a uniquely referenced instance via `MessageStorage.uniqueRareStorage()`
+/// before mutating it.
 @_spi(ForGeneratedCodeOnly)
-public final class ExtensionStorage {
+public final class RareStorage {
     /// A single stored extension value, along with its field number.
     ///
     /// The field number is stored alongside the value (rather than being read from its schema) so that lookups can
@@ -38,6 +42,9 @@ public final class ExtensionStorage {
             self.value = value
         }
     }
+
+    /// The storage used for unknown fields.
+    public var unknownFields: UnknownStorage
 
     /// The stored values of the extension fields, sorted in ascending order by field number.
     ///
@@ -54,12 +61,13 @@ public final class ExtensionStorage {
     @usableFromInline var entries: UnsafeMutablePointer<Entry>?
 
     /// The number of initialized elements in `entries`.
-    var entryCount: Int
+    var entryCount: UInt32
 
     /// The number of elements that `entries` has room for.
-    var entryCapacity: Int
+    var entryCapacity: UInt32
 
     init() {
+        self.unknownFields = UnknownStorage()
         self.entries = nil
         self.entryCount = 0
         self.entryCapacity = 0
@@ -67,20 +75,30 @@ public final class ExtensionStorage {
 
     deinit {
         if let entries {
-            entries.deinitialize(count: entryCount)
+            entries.deinitialize(count: Int(entryCount))
             entries.deallocate()
         }
     }
 
-    /// A shared empty instance that is returned when reading the extensions of a message that has never had any set, so
-    /// that reads do not need to allocate.
+    /// A shared empty instance that is returned when reading the extensions of a message that has never allocated rare
+    /// storage, so that reads do not need to allocate.
     ///
     /// This instance must never be mutated.
-    nonisolated(unsafe) static let empty = ExtensionStorage()
+    nonisolated(unsafe) static let empty = RareStorage()
 
-    /// Indicates whether no extension values are stored.
+    /// Indicates whether any extension values are stored.
+    var hasExtensions: Bool {
+        entryCount != 0
+    }
+
+    /// Indicates whether neither unknown fields nor extension values are stored.
     var isEmpty: Bool {
-        entryCount == 0
+        entryCount == 0 && unknownFields.data.isEmpty
+    }
+
+    /// Indicates whether an extension entry buffer has been allocated. Exposed for testing.
+    package var hasAllocatedExtensionEntries: Bool {
+        entries != nil
     }
 
     /// The field numbers of the stored extension values, in ascending order.
@@ -88,7 +106,7 @@ public final class ExtensionStorage {
     /// TODO: This only has package visibility to allow tests to inspect which extensions are stored. When we have a
     /// true reflection API, use that instead and remove this.
     package var fieldNumbers: [UInt32] {
-        (0..<entryCount).map { entries.unsafelyUnwrapped[$0].fieldNumber }
+        (0..<Int(entryCount)).map { entries.unsafelyUnwrapped[$0].fieldNumber }
     }
 
     /// Returns the index of the entry with the given field number if present, or the index at which such an entry would
@@ -96,7 +114,7 @@ public final class ExtensionStorage {
     @usableFromInline
     func index(forFieldNumber fieldNumber: UInt32) -> (index: Int, found: Bool) {
         var low = 0
-        var high = entryCount
+        var high = Int(entryCount)
         while low < high {
             let mid = low &+ (high &- low) >> 1
             let midFieldNumber = entries.unsafelyUnwrapped[mid].fieldNumber
@@ -137,7 +155,7 @@ public final class ExtensionStorage {
         forFieldNumber fieldNumber: UInt32,
         _ body: (inout ExtensionValueStorage) throws -> Result
     ) rethrows -> Result? {
-        assert(self !== ExtensionStorage.empty, "The shared empty extension storage must not be mutated")
+        assert(self !== RareStorage.empty, "The shared empty rare storage must not be mutated")
         let (index, found) = index(forFieldNumber: fieldNumber)
         guard found else { return nil }
         return try body(&entries.unsafelyUnwrapped[index].value)
@@ -165,7 +183,7 @@ public final class ExtensionStorage {
     /// returns.
     func forEachStoredValue(_ body: (UInt32, borrowing ExtensionValueStorage) throws -> Void) rethrows {
         guard let entries else { return }
-        for i in 0..<entryCount {
+        for i in 0..<Int(entryCount) {
             try body(entries[i].fieldNumber, entries[i].value)
         }
     }
@@ -176,14 +194,15 @@ public final class ExtensionStorage {
     @usableFromInline
     func setStoredValue(_ newValue: consuming ExtensionValueStorage) {
         let fieldNumber = newValue.schema.cachedFieldNumber
+        let count = Int(entryCount)
         // Fast path: fields are most often set in increasing field number order.
-        if entryCount == 0 || entries.unsafelyUnwrapped[entryCount &- 1].fieldNumber < fieldNumber {
-            insertEntry(Entry(fieldNumber: fieldNumber, value: newValue), at: entryCount)
+        if count == 0 || entries.unsafelyUnwrapped[count &- 1].fieldNumber < fieldNumber {
+            insertEntry(Entry(fieldNumber: fieldNumber, value: newValue), at: count)
             return
         }
         let (index, found) = index(forFieldNumber: fieldNumber)
         if found {
-            assert(self !== ExtensionStorage.empty, "The shared empty extension storage must not be mutated")
+            assert(self !== RareStorage.empty, "The shared empty rare storage must not be mutated")
             // Assigning over the existing value deinitializes it.
             entries.unsafelyUnwrapped[index].value = newValue
         } else {
@@ -203,10 +222,11 @@ public final class ExtensionStorage {
     @usableFromInline
     func removeEntry(at index: Int) {
         let base = entries.unsafelyUnwrapped
+        let count = Int(entryCount)
         // Move the entry out and close the gap before the removed value is deinitialized, so that
         // the storage is in a consistent state while that happens.
         let removed = (base + index).move()
-        let trailingCount = entryCount &- index &- 1
+        let trailingCount = count &- index &- 1
         if trailingCount > 0 {
             (base + index).moveInitialize(from: base + index + 1, count: trailingCount)
         }
@@ -220,13 +240,20 @@ public final class ExtensionStorage {
     ///   already be stored for its field number.
     @usableFromInline
     func insertEntry(_ entry: consuming Entry, at index: Int) {
-        assert(self !== ExtensionStorage.empty, "The shared empty extension storage must not be mutated")
-        assert(index >= 0 && index <= entryCount, "Extension entry index out of range")
+        assert(self !== RareStorage.empty, "The shared empty rare storage must not be mutated")
+        let count = Int(entryCount)
+        assert(index >= 0 && index <= count, "Extension entry index out of range")
         if entryCount == entryCapacity {
-            reallocateEntries(capacity: Swift.max(4, entryCapacity &* 2))
+            let maxCapacity = Swift.min(UInt64(UInt32.max), UInt64(Int.max))
+            precondition(UInt64(entryCount) < maxCapacity, "Extension storage capacity exceeded")
+            let newCapacity =
+                entryCapacity == 0
+                ? 4
+                : Int(Swift.min(UInt64(entryCapacity) &* 2, maxCapacity))
+            reallocateEntries(capacity: newCapacity)
         }
         let base = entries.unsafelyUnwrapped
-        let trailingCount = entryCount &- index
+        let trailingCount = count &- index
         if trailingCount > 0 {
             (base + index + 1).moveInitialize(from: base + index, count: trailingCount)
         }
@@ -238,20 +265,28 @@ public final class ExtensionStorage {
     ///
     /// - Precondition: `capacity` must be at least `entryCount`.
     private func reallocateEntries(capacity: Int) {
-        precondition(capacity >= entryCount, "Extension storage capacity must not drop below its count")
+        let count = Int(entryCount)
+        precondition(
+            capacity >= count && UInt32(exactly: capacity) != nil,
+            "Extension storage capacity must not drop below its count"
+        )
         let newEntries = UnsafeMutablePointer<Entry>.allocate(capacity: capacity)
         if let entries {
-            newEntries.moveInitialize(from: entries, count: entryCount)
+            newEntries.moveInitialize(from: entries, count: count)
             entries.deallocate()
         }
         entries = newEntries
-        entryCapacity = capacity
+        entryCapacity = UInt32(capacity)
     }
 
     @inline(never)
-    func copy() -> ExtensionStorage {
-        let destination = ExtensionStorage()
-        destination.reallocateEntries(capacity: entryCount)
+    func copy() -> RareStorage {
+        let destination = RareStorage()
+        destination.unknownFields = unknownFields
+        guard entryCount > 0 else {
+            return destination
+        }
+        destination.reallocateEntries(capacity: Int(entryCount))
         forEachStoredValue { fieldNumber, value in
             let ext = value.schema
             let field = ext.field
@@ -329,7 +364,7 @@ public final class ExtensionStorage {
 
             // We append to the destination buffer directly here instead of using `setStoredValue`
             // because the source values are already sorted and the new storage has enough capacity.
-            (destination.entries.unsafelyUnwrapped + destination.entryCount).initialize(
+            (destination.entries.unsafelyUnwrapped + Int(destination.entryCount)).initialize(
                 to: Entry(fieldNumber: fieldNumber, value: destinationValue)
             )
             destination.entryCount &+= 1
@@ -339,7 +374,7 @@ public final class ExtensionStorage {
 
     /// Indicates whether all message and group fields that are present are initialized.
     var allSubmessagesAreInitialized: Bool {
-        for i in 0..<entryCount {
+        for i in 0..<Int(entryCount) {
             let ext = entries.unsafelyUnwrapped[i].value.schema
             let field = ext.field
             if field.rawFieldType == .message || field.rawFieldType == .group {
@@ -383,7 +418,7 @@ public final class ExtensionStorage {
     }
 }
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Returns the value of the given message extension, or the default value if it is not set.
     @_alwaysEmitIntoClient @inline(__always)
     public func value<Value: BitwiseCopyable>(
@@ -557,12 +592,17 @@ extension ExtensionStorage {
     }
 }
 
-extension ExtensionStorage {
+extension RareStorage {
     @inline(never)
-    func isEqual(to other: ExtensionStorage) -> Bool {
+    func isEqual(to other: RareStorage) -> Bool {
         // Identical storages mean they must be equal.
         if self === other {
             return true
+        }
+        if (!unknownFields.data.isEmpty || !other.unknownFields.data.isEmpty)
+            && unknownFields.data != other.unknownFields.data
+        {
+            return false
         }
         // If the number of extension values differs, we know they're unequal.
         guard self.entryCount == other.entryCount else {
@@ -571,11 +611,11 @@ extension ExtensionStorage {
 
         // Both buffers are sorted by field number, so equal storages have the same field numbers
         // at the same positions and we can compare them pairwise.
-        for i in 0..<entryCount {
+        for i in 0..<Int(entryCount) {
             let lhs = self.entries.unsafelyUnwrapped + i
             let rhs = other.entries.unsafelyUnwrapped + i
             guard lhs.pointee.fieldNumber == rhs.pointee.fieldNumber,
-                ExtensionStorage.isExtensionValue(lhs.pointee.value, equalTo: rhs.pointee.value)
+                RareStorage.isExtensionValue(lhs.pointee.value, equalTo: rhs.pointee.value)
             else {
                 return false
             }
@@ -676,7 +716,7 @@ extension ExtensionStorage {
     }
 }
 
-extension ExtensionStorage {
+extension RareStorage {
     @inline(never)
     private static func hashExtensionValue<T: Hashable>(
         _ value: borrowing ExtensionValueStorage,
@@ -688,6 +728,9 @@ extension ExtensionStorage {
 
     @inline(never)
     func hash(into hasher: inout Hasher) {
+        if !unknownFields.data.isEmpty {
+            hasher.combine(unknownFields.data)
+        }
         // `entries` is sorted by field number, so equal storages always hash their entries in the
         // same order and we can combine them directly into the hasher.
         forEachStoredValue { fieldNumber, value in

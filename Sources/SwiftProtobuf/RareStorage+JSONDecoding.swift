@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/ExtensionStorage+JSONDecoding.swift - JSON format decoding for extensions
+// Sources/SwiftProtobuf/RareStorage+JSONDecoding.swift - JSON format decoding for extensions
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// JSON format decoding support for `ExtensionStorage`.
+/// JSON format decoding support for `RareStorage`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Decodes the next value from the reader, which has already been determined to be for the
     /// extension field with the given schema.
     ///

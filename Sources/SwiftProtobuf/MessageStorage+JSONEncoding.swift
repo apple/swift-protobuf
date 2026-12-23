@@ -32,18 +32,25 @@ extension MessageStorage {
         options: JSONEncodingOptions,
         shouldInlineFields: Bool = false
     ) throws {
-        switch CustomJSONWKTClassification(messageSchema: schema) {
+        let wkt = withSchema { CustomJSONWKTClassification(messageSchema: $0) }
+        switch wkt {
         case .any:
             try emitAsAny(into: &encoder, options: options)
 
         case .boolValue:
-            encoder.putNonQuotedBoolValue(value: value(of: KnownField.boolValueValue(in: schema)))
+            encoder.putNonQuotedBoolValue(
+                value: value(of: withSchema { KnownField.boolValueValue(in: $0) })
+            )
 
         case .bytesValue:
-            encoder.putBytesValue(value: value(of: KnownField.bytesValueValue(in: schema)))
+            encoder.putBytesValue(
+                value: value(of: withSchema { KnownField.bytesValueValue(in: $0) })
+            )
 
         case .doubleValue:
-            encoder.putDoubleValue(value: value(of: KnownField.doubleValueValue(in: schema)))
+            encoder.putDoubleValue(
+                value: value(of: withSchema { KnownField.doubleValueValue(in: $0) })
+            )
 
         case .duration:
             try emitAsDuration(into: &encoder)
@@ -52,13 +59,17 @@ extension MessageStorage {
             try emitAsFieldMask(into: &encoder)
 
         case .floatValue:
-            encoder.putFloatValue(value: value(of: KnownField.floatValueValue(in: schema)))
+            encoder.putFloatValue(
+                value: value(of: withSchema { KnownField.floatValueValue(in: $0) })
+            )
 
         case .int32Value:
-            encoder.putNonQuotedInt32(value: value(of: KnownField.int32ValueValue(in: schema)))
+            encoder.putNonQuotedInt32(
+                value: value(of: withSchema { KnownField.int32ValueValue(in: $0) })
+            )
 
         case .int64Value:
-            let valueField = KnownField.int64ValueValue(in: schema)
+            let valueField = withSchema { KnownField.int64ValueValue(in: $0) }
             if options.alwaysPrintInt64sAsNumbers {
                 encoder.putNonQuotedInt64(value: value(of: valueField))
             } else {
@@ -73,7 +84,9 @@ extension MessageStorage {
             preconditionFailure("Unreachable")
 
         case .stringValue:
-            encoder.putStringValue(value: value(of: KnownField.stringValueValue(in: schema)))
+            encoder.putStringValue(
+                value: value(of: withSchema { KnownField.stringValueValue(in: $0) })
+            )
 
         case .struct:
             try emitAsStruct(into: &encoder, options: options)
@@ -82,10 +95,12 @@ extension MessageStorage {
             try emitAsTimestamp(into: &encoder)
 
         case .uint32Value:
-            encoder.putNonQuotedUInt32(value: value(of: KnownField.uint32ValueValue(in: schema)))
+            encoder.putNonQuotedUInt32(
+                value: value(of: withSchema { KnownField.uint32ValueValue(in: $0) })
+            )
 
         case .uint64Value:
-            let valueField = KnownField.uint64ValueValue(in: schema)
+            let valueField = withSchema { KnownField.uint64ValueValue(in: $0) }
             if options.alwaysPrintInt64sAsNumbers {
                 encoder.putNonQuotedUInt64(value: value(of: valueField))
             } else {
@@ -111,7 +126,7 @@ extension MessageStorage {
                     encoder.endObject()
                 }
             }
-            var fieldIterator = schema.fields.makeIterator()
+            var fieldIterator = withSchema { $0.makeFieldIterator() }
             var firstPresentField: MessageSchema.Field? = nil
             while let candidate = fieldIterator.next() {
                 if isPresent(candidate) {
@@ -120,25 +135,29 @@ extension MessageStorage {
                 }
             }
             if let firstPresentField {
-                try schema.withReflectionTable { reflectionTable in
-                    try serializeField(
-                        firstPresentField,
-                        reflectionTable: reflectionTable,
-                        into: &encoder,
-                        options: options
-                    )
-                    while let field = fieldIterator.next() {
-                        guard isPresent(field) else { continue }
+                try withSchema { schema in
+                    try schema.withReflectionTable { reflectionTable in
                         try serializeField(
-                            field,
+                            firstPresentField,
                             reflectionTable: reflectionTable,
                             into: &encoder,
                             options: options
                         )
+                        while let field = fieldIterator.next() {
+                            guard isPresent(field) else { continue }
+                            try serializeField(
+                                field,
+                                reflectionTable: reflectionTable,
+                                into: &encoder,
+                                options: options
+                            )
+                        }
                     }
                 }
             }
-            try extensionStorage?.serializeJSON(into: &encoder, options: options)
+            if let rare = withUnsafeMutablePointerToHeader({ $0.pointee.rareStorage }) {
+                try rare.serializeJSON(into: &encoder, options: options)
+            }
         }
     }
 
@@ -151,7 +170,7 @@ extension MessageStorage {
     ) throws {
         let fieldNumber = field.fieldNumber
         let fieldType = field.rawFieldType
-        let offset = schema.byteOffset(of: field)
+        let offset = withSchema { $0.byteOffset(of: field) }
 
         try emitKey(forFieldNumber: fieldNumber, reflectionTable: reflectionTable, into: &encoder, options: options)
 
@@ -160,7 +179,11 @@ extension MessageStorage {
             encoder.startObject()
 
             var firstItem = true
-            guard let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: schema) else {
+            guard
+                let workingSpace = withSchema({
+                    MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: $0)
+                })
+            else {
                 encoder.endObject()
                 return
             }
@@ -172,11 +195,13 @@ extension MessageStorage {
                 if !firstItem {
                     encoder.comma()
                 }
-                let mapEntrySchema = mapEntryStorage.schema
-                try mapEntryStorage.emitAsMapKey(KnownField.mapEntryKey(in: mapEntrySchema), to: &encoder)
+                let (keyField, valueField) = mapEntryStorage.withSchema {
+                    (KnownField.mapEntryKey(in: $0), KnownField.mapEntryValue(in: $0))
+                }
+                try mapEntryStorage.emitAsMapKey(keyField, to: &encoder)
                 encoder.append(text: ":")
                 try mapEntryStorage.emitSingularValue(
-                    of: KnownField.mapEntryValue(in: mapEntrySchema),
+                    of: valueField,
                     to: &encoder,
                     options: options
                 )
@@ -321,7 +346,7 @@ extension MessageStorage {
         options: JSONEncodingOptions
     ) throws {
         let fieldType = field.rawFieldType
-        let offset = schema.byteOffset(of: field)
+        let offset = withSchema { $0.byteOffset(of: field) }
 
         switch fieldType {
         case .bool:
@@ -376,7 +401,7 @@ extension MessageStorage {
     /// Emits the JSON value for the field with the given number, treating it as needed for a valid
     /// map key (i.e., always double-quoted).
     private func emitAsMapKey(_ field: MessageSchema.Field, to encoder: inout JSONEncoder) throws {
-        let offset = schema.byteOffset(of: field)
+        let offset = withSchema { $0.byteOffset(of: field) }
         switch field.rawFieldType {
         case .bool:
             encoder.putQuotedBoolValue(value: assumedPresentValue(at: offset))
@@ -408,12 +433,16 @@ extension MessageStorage {
     /// into the same JSON object that holds the `Any`'s type URL.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Any`.
-    private func emitAsAny(into encoder: inout JSONEncoder, options: JSONEncodingOptions) throws {
+    private func emitAsAny(
+        into encoder: inout JSONEncoder,
+        options: JSONEncodingOptions
+    ) throws {
         encoder.startObject()
         defer { encoder.endObject() }
 
-        let typeURLField = KnownField.anyTypeURL(in: schema)
-        let valueField = KnownField.anyValue(in: schema)
+        let (typeURLField, valueField) = withSchema {
+            (KnownField.anyTypeURL(in: $0), KnownField.anyValue(in: $0))
+        }
 
         let isValuePresent = isPresent(valueField)
 
@@ -457,7 +486,7 @@ extension MessageStorage {
                 throw JSONEncodingError.anyTranscodeFailure
             }
             encoder.startField(name: "value")
-            try MessageStorage(schema: messageSchema).serializeJSON(
+            try messageSchema.defaultStorage.serializeJSON(
                 into: &encoder,
                 options: options,
                 shouldInlineFields: false
@@ -472,9 +501,10 @@ extension MessageStorage {
         guard encoder.recursionBudget > 0 else {
             throw JSONEncodingError.anyTranscodeFailure
         }
-        let bytes = assumedPresentValue(at: schema.byteOffset(of: valueField)) as Data
+        let bytes =
+            assumedPresentValue(at: withSchema { $0.byteOffset(of: valueField) }) as Data
         try bytes.withUnsafeBytes { buffer in
-            let messageStorage = MessageStorage(schema: messageSchema)
+            let messageStorage = MessageStorage.create(schema: messageSchema)
             var decodingOptions = BinaryDecodingOptions()
             decodingOptions.allowPartial = true
             decodingOptions.messageDepthLimit = encoder.recursionBudget
@@ -497,8 +527,11 @@ extension MessageStorage {
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Duration`.
     private func emitAsDuration(into encoder: inout JSONEncoder) throws {
-        let seconds = value(of: KnownField.durationSeconds(in: schema)) as Int64
-        let nanos = value(of: KnownField.durationNanos(in: schema)) as Int32
+        let (secondsField, nanosField) = withSchema {
+            (KnownField.durationSeconds(in: $0), KnownField.durationNanos(in: $0))
+        }
+        let seconds = value(of: secondsField) as Int64
+        let nanos = value(of: nanosField) as Int32
         guard let formatted = formatDuration(seconds: seconds, nanos: nanos) else {
             throw JSONEncodingError.durationRange
         }
@@ -510,7 +543,8 @@ extension MessageStorage {
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.FieldMask`.
     private func emitAsFieldMask(into encoder: inout JSONEncoder) throws {
-        let paths = value(of: KnownField.fieldMaskPaths(in: schema), default: []) as [String]
+        let pathsField = withSchema { KnownField.fieldMaskPaths(in: $0) }
+        let paths = value(of: pathsField, default: []) as [String]
         var jsonPaths = [String]()
         jsonPaths.reserveCapacity(paths.count)
         for path in paths {
@@ -527,12 +561,15 @@ extension MessageStorage {
     /// well-known-type `ListValue`.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.ListValue`.
-    private func emitAsListValue(into encoder: inout JSONEncoder, options: JSONEncodingOptions) throws {
+    private func emitAsListValue(
+        into encoder: inout JSONEncoder,
+        options: JSONEncodingOptions
+    ) throws {
         encoder.startArray()
         encoder.recursionBudget -= 1
         defer { encoder.recursionBudget += 1 }
 
-        let valuesField = KnownField.listValueValues(in: schema)
+        let valuesField = withSchema { KnownField.listValueValues(in: $0) }
         if isPresent(valuesField) {
             var firstItem = true
             try forEachMessage(inAssumedPresentRepeatedMessageField: valuesField) {
@@ -552,13 +589,18 @@ extension MessageStorage {
     /// well-known-type `Struct`.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Struct`.
-    private func emitAsStruct(into encoder: inout JSONEncoder, options: JSONEncodingOptions) throws {
+    private func emitAsStruct(
+        into encoder: inout JSONEncoder,
+        options: JSONEncodingOptions
+    ) throws {
         encoder.startObject()
 
-        let fieldsField = KnownField.structFields(in: schema)
+        let fieldsField = withSchema { KnownField.structFields(in: $0) }
         if isPresent(fieldsField) {
             var firstItem = true
-            if let workingSpace = MapEntryWorkingSpace.makeStorage(for: fieldsField.submessageIndex, in: schema) {
+            if let workingSpace = withSchema({
+                MapEntryWorkingSpace.makeStorage(for: fieldsField.submessageIndex, in: $0)
+            }) {
                 try forEachMapEntry(
                     in: fieldsField,
                     useDeterministicOrdering: options.useDeterministicOrdering,
@@ -567,11 +609,13 @@ extension MessageStorage {
                     if !firstItem {
                         encoder.comma()
                     }
-                    let mapEntrySchema = mapEntryStorage.schema
-                    try mapEntryStorage.emitAsMapKey(KnownField.mapEntryKey(in: mapEntrySchema), to: &encoder)
+                    let (keyField, valueField) = mapEntryStorage.withSchema {
+                        (KnownField.mapEntryKey(in: $0), KnownField.mapEntryValue(in: $0))
+                    }
+                    try mapEntryStorage.emitAsMapKey(keyField, to: &encoder)
                     encoder.append(text: ":")
                     try mapEntryStorage.emitSingularValue(
-                        of: KnownField.mapEntryValue(in: mapEntrySchema),
+                        of: valueField,
                         to: &encoder,
                         options: options
                     )
@@ -589,8 +633,11 @@ extension MessageStorage {
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Timestamp`.
     private func emitAsTimestamp(into encoder: inout JSONEncoder) throws {
-        let seconds = value(of: KnownField.timestampSeconds(in: schema)) as Int64
-        let nanos = value(of: KnownField.timestampNanos(in: schema)) as Int32
+        let (secondsField, nanosField) = withSchema {
+            (KnownField.timestampSeconds(in: $0), KnownField.timestampNanos(in: $0))
+        }
+        let seconds = value(of: secondsField) as Int64
+        let nanos = value(of: nanosField) as Int32
         guard let formatted = formatTimestamp(seconds: seconds, nanos: nanos) else {
             throw JSONEncodingError.timestampRange
         }
@@ -601,11 +648,18 @@ extension MessageStorage {
     /// well-known-type `Value`.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Value`.
-    private func emitAsValue(into encoder: inout JSONEncoder, options: JSONEncodingOptions) throws {
+    private func emitAsValue(
+        into encoder: inout JSONEncoder,
+        options: JSONEncodingOptions
+    ) throws {
         // It doesn't matter which field number we pass in here, as long as it's valid and a member
         // of the one-of we're interested in.
-        let populatedFieldNumber = populatedOneofMember(of: KnownField.valueNullValue(in: schema))
-        guard populatedFieldNumber != 0, let field = schema[fieldNumber: populatedFieldNumber] else {
+        let populatedFieldNumber = populatedOneofMember(
+            of: withSchema { KnownField.valueNullValue(in: $0) }
+        )
+        guard populatedFieldNumber != 0,
+            let field = withSchema({ $0[fieldNumber: populatedFieldNumber] })
+        else {
             throw JSONEncodingError.missingValue
         }
         switch populatedFieldNumber {

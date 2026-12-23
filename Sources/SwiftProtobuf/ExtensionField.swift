@@ -47,19 +47,19 @@ public protocol FieldType: Sendable {
     static var proto3DefaultValue: BaseType { get }
 
     @_spi(ForGeneratedCodeOnly)
-    static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> BaseType?
+    static func _protobuf_getSingular(from storage: RareStorage, ext: ExtensionSchema) -> BaseType?
     @_spi(ForGeneratedCodeOnly)
-    static func _protobuf_setSingular(in storage: ExtensionStorage, ext: ExtensionSchema, value: BaseType)
+    static func _protobuf_setSingular(in storage: RareStorage, ext: ExtensionSchema, value: BaseType)
 }
 
 extension FieldType where BaseType: BitwiseCopyable {
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> BaseType? {
+    public static func _protobuf_getSingular(from storage: RareStorage, ext: ExtensionSchema) -> BaseType? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: BaseType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_setSingular(in storage: ExtensionStorage, ext: ExtensionSchema, value: BaseType) {
+    public static func _protobuf_setSingular(in storage: RareStorage, ext: ExtensionSchema, value: BaseType) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -148,12 +148,12 @@ public struct ProtobufString: FieldType {
     public static var proto3DefaultValue: String { String() }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> String? {
+    public static func _protobuf_getSingular(from storage: RareStorage, ext: ExtensionSchema) -> String? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: String.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_setSingular(in storage: ExtensionStorage, ext: ExtensionSchema, value: String) {
+    public static func _protobuf_setSingular(in storage: RareStorage, ext: ExtensionSchema, value: String) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -164,12 +164,12 @@ public struct ProtobufBytes: FieldType {
     public static var proto3DefaultValue: Data { Data() }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_getSingular(from storage: ExtensionStorage, ext: ExtensionSchema) -> Data? {
+    public static func _protobuf_getSingular(from storage: RareStorage, ext: ExtensionSchema) -> Data? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: Data.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_setSingular(in storage: ExtensionStorage, ext: ExtensionSchema, value: Data) {
+    public static func _protobuf_setSingular(in storage: RareStorage, ext: ExtensionSchema, value: Data) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -195,9 +195,9 @@ public protocol ExtensionField: AnyExtensionField, Hashable {
     init(protobufExtension: any AnyMessageExtension, value: ValueType)
 
     @_spi(ForGeneratedCodeOnly)
-    static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType?
+    static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType?
     @_spi(ForGeneratedCodeOnly)
-    static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType)
+    static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType)
 }
 
 /// Singular scalar extension field.
@@ -236,12 +236,12 @@ public struct OptionalExtensionField<T: FieldType>: ExtensionField {
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         T._protobuf_getSingular(from: storage, ext: ext)
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         T._protobuf_setSingular(in: storage, ext: ext, value: value)
     }
 }
@@ -282,12 +282,12 @@ public struct RepeatedExtensionField<T: FieldType>: ExtensionField {
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -328,12 +328,12 @@ public struct PackedExtensionField<T: FieldType>: ExtensionField {
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -374,7 +374,7 @@ public struct OptionalEnumExtensionField<E: Enum>: ExtensionField where E.RawVal
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         guard
             let rawValue = storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Int32.self) })
         else {
@@ -384,7 +384,7 @@ public struct OptionalEnumExtensionField<E: Enum>: ExtensionField where E.RawVal
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -425,12 +425,12 @@ public struct RepeatedEnumExtensionField<E: Enum>: ExtensionField where E.RawVal
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -471,12 +471,12 @@ public struct PackedEnumExtensionField<E: Enum>: ExtensionField where E.RawValue
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -521,12 +521,12 @@ public struct OptionalMessageExtensionField<M: Message & Equatable>: ExtensionFi
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -573,12 +573,12 @@ public struct RepeatedMessageExtensionField<M: Message & Equatable>: ExtensionFi
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -623,12 +623,12 @@ public struct OptionalGroupExtensionField<G: Message & Hashable>: ExtensionField
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         storage.updateValue(of: ext, to: value)
     }
 }
@@ -673,12 +673,12 @@ public struct RepeatedGroupExtensionField<G: Message & Hashable>: ExtensionField
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_get(from storage: ExtensionStorage, ext: ExtensionSchema) -> ValueType? {
+    public static func _protobuf_get(from storage: RareStorage, ext: ExtensionSchema) -> ValueType? {
         storage.withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: ValueType.self) }
     }
 
     @_spi(ForGeneratedCodeOnly)
-    public static func _protobuf_set(in storage: ExtensionStorage, ext: ExtensionSchema, value: ValueType) {
+    public static func _protobuf_set(in storage: RareStorage, ext: ExtensionSchema, value: ValueType) {
         storage.updateValue(of: ext, to: value)
     }
 }

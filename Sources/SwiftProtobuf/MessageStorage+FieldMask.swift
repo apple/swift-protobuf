@@ -555,15 +555,16 @@ extension MessageStorage {
                 }
             }
 
-            if let sourceExtensions = source.extensionStorage, !sourceExtensions.isEmpty {
-                dest.allocatedExtensionStorage().mergeAllPresentExtensions(
-                    from: sourceExtensions,
-                    pendingSubmessages: &stack
-                )
-            }
-
-            if !source.unknownFields.data.isEmpty {
-                dest.unknownFields.append(protobufData: source.unknownFields.data)
+            if let sourceRare = source.rareStorage {
+                if sourceRare.hasExtensions {
+                    dest.uniqueRareStorage().mergeAllPresentExtensions(
+                        from: sourceRare,
+                        pendingSubmessages: &stack
+                    )
+                }
+                if !sourceRare.unknownFields.data.isEmpty {
+                    dest.uniqueRareStorage().unknownFields.append(protobufData: sourceRare.unknownFields.data)
+                }
             }
         }
     }
@@ -575,22 +576,29 @@ extension MessageStorage {
         replace: Bool,
         pendingSubmessages: inout [(dest: MessageStorage, source: MessageStorage)]
     ) {
-        let sourcePointer = source.rawPointer(for: field)
-        let destinationPointer = self.rawPointer(for: field)
-
         switch field.fieldMode.cardinality {
         case .map:
             if replace {
                 self.deinitializeField(field)
                 let mapSchema = self.messageSchema(for: field)
-                mapSchema.invokeWitness(
-                    .mapCopyInitialize(source: sourcePointer, destination: destinationPointer)
-                )
+                let offset = self.withSchema { $0.byteOffset(of: field) }
+                source.withUnsafeMutablePointerToElements { srcElements in
+                    self.withUnsafeMutablePointerToElements { dstElements in
+                        mapSchema.invokeWitness(
+                            .mapCopyInitialize(
+                                source: UnsafeMutableRawPointer(srcElements) + offset,
+                                destination: UnsafeMutableRawPointer(dstElements) + offset
+                            )
+                        )
+                    }
+                }
                 self.setPresence(of: field)
             } else {
                 // Insert the map entries from the source into the destination (overwriting any that
                 // have matching keys).
-                if let workingSpace = MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: self.schema) {
+                if let workingSpace = self.withSchema({
+                    MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: $0)
+                }) {
                     source.forEachMapEntry(
                         in: field,
                         useDeterministicOrdering: false,
@@ -623,9 +631,17 @@ extension MessageStorage {
                 if replace {
                     self.deinitializeField(field)
                     let resolvedEnumSchema = self.enumSchema(for: field)
-                    resolvedEnumSchema.invokeWitness(
-                        .arrayCopyInitialize(source: sourcePointer, destination: destinationPointer)
-                    )
+                    let offset = self.withSchema { $0.byteOffset(of: field) }
+                    source.withUnsafeMutablePointerToElements { srcElements in
+                        self.withUnsafeMutablePointerToElements { dstElements in
+                            resolvedEnumSchema.invokeWitness(
+                                .arrayCopyInitialize(
+                                    source: UnsafeMutableRawPointer(srcElements) + offset,
+                                    destination: UnsafeMutableRawPointer(dstElements) + offset
+                                )
+                            )
+                        }
+                    }
                     self.setPresence(of: field)
                 } else {
                     source.forEachRawValue(inAssumedPresentRepeatedEnumField: field) { rawValue in
@@ -653,9 +669,17 @@ extension MessageStorage {
                 if replace {
                     self.deinitializeField(field)
                     let submessageSchema = self.messageSchema(for: field)
-                    submessageSchema.invokeWitness(
-                        .arrayCopyInitialize(source: sourcePointer, destination: destinationPointer)
-                    )
+                    let offset = self.withSchema { $0.byteOffset(of: field) }
+                    source.withUnsafeMutablePointerToElements { srcElements in
+                        self.withUnsafeMutablePointerToElements { dstElements in
+                            submessageSchema.invokeWitness(
+                                .arrayCopyInitialize(
+                                    source: UnsafeMutableRawPointer(srcElements) + offset,
+                                    destination: UnsafeMutableRawPointer(dstElements) + offset
+                                )
+                            )
+                        }
+                    }
                     self.setPresence(of: field)
                 } else {
                     // For each message in the source array, append a new empty message in the
@@ -736,12 +760,17 @@ extension MessageStorage {
             clearPopulatedOneofMember(at: oneofOffset)
         }
         let submessageSchema = source.messageSchema(for: field)
-        submessageSchema.invokeWitness(
-            .messageCopyInitialize(
-                source: source.rawPointer(for: field),
-                destination: self.rawPointer(for: field)
-            )
-        )
+        let offset = self.withSchema { $0.byteOffset(of: field) }
+        source.withUnsafeMutablePointerToElements { srcElements in
+            self.withUnsafeMutablePointerToElements { dstElements in
+                submessageSchema.invokeWitness(
+                    .messageCopyInitialize(
+                        source: UnsafeMutableRawPointer(srcElements) + offset,
+                        destination: UnsafeMutableRawPointer(dstElements) + offset
+                    )
+                )
+            }
+        }
         self.setPresence(of: field)
     }
 
@@ -759,24 +788,31 @@ extension MessageStorage {
         replace: Bool,
         type: [T].Type
     ) {
-        let sourcePointer = source.typedPointer(for: field, as: [T].self)
-        if sourcePointer.pointee.isEmpty {
-            if replace {
-                self.clearValue(of: field)
+        let offset = self.withSchema { $0.byteOffset(of: field) }
+        source.withUnsafeMutablePointerToElements { srcElements in
+            let sourcePointer = (UnsafeMutableRawPointer(srcElements) + offset).bindMemory(to: [T].self, capacity: 1)
+            if sourcePointer.pointee.isEmpty {
+                if replace {
+                    self.clearValue(of: field)
+                }
+                return
             }
-            return
-        }
-        let destinationPointer = self.typedPointer(for: field, as: [T].self)
-
-        if replace {
-            // Deinitialize the field (a no-op if it's not already present) and then copy-initialize
-            // the new value.
-            self.deinitializeField(field)
-            destinationPointer.initialize(to: sourcePointer.pointee)
-            self.setPresence(of: field)
-        } else {
-            // Append the new elements to the existing array.
-            destinationPointer.pointee.append(contentsOf: sourcePointer.pointee)
+            self.withUnsafeMutablePointerToElements { dstElements in
+                let destinationPointer = (UnsafeMutableRawPointer(dstElements) + offset).bindMemory(
+                    to: [T].self,
+                    capacity: 1
+                )
+                if replace {
+                    // Deinitialize the field (a no-op if it's not already present) and then copy-initialize
+                    // the new value.
+                    self.deinitializeField(field)
+                    destinationPointer.initialize(to: sourcePointer.pointee)
+                    self.setPresence(of: field)
+                } else {
+                    // Append the new elements to the existing array.
+                    destinationPointer.pointee.append(contentsOf: sourcePointer.pointee)
+                }
+            }
         }
     }
 
@@ -808,7 +844,7 @@ extension MessageStorage {
             default:
                 preconditionFailure("Unreachable")
             }
-            zeroOut(pointer: rawPointer(for: field), count: byteCount)
+            zeroOut(at: withSchema { $0.byteOffset(of: field) }, count: byteCount)
 
         case .oneOfMember(let oneofOffset):
             clearPopulatedOneofMember(at: oneofOffset)
@@ -817,10 +853,10 @@ extension MessageStorage {
     }
 }
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Merges all extension values from `source` into this storage, matching C++ `ExtensionSet::MergeFrom` semantics.
     internal func mergeAllPresentExtensions(
-        from source: ExtensionStorage,
+        from source: RareStorage,
         pendingSubmessages: inout [(dest: MessageStorage, source: MessageStorage)]
     ) {
         // `self` is mutated while `source`'s values are borrowed, so they must not be the same storage.

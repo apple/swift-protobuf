@@ -203,7 +203,7 @@ class MessageGenerator {
                 guard isImplicitWeakMessage else { return }
                 p.emit { v in
                     """
-                    \(v.visibility) init(schema: \(v.pb)MessageSchema) { self._storage = \(v.pb)MessageStorage(schema: schema) }
+                    \(v.visibility) init(schema: \(v.pb)MessageSchema) { self._storage = \(v.pb)MessageStorage.create(schema: schema) }
                     \(v.visibility) init(defaultStorageFor schema: \(v.pb)MessageSchema) { self._storage = schema.defaultStorage }
                     """
                 }

@@ -60,7 +60,7 @@ struct MapEntryWorkingSpace {
         guard case .message(let mapEntrySchema) = resolved else {
             preconditionFailure("map entry should have resolved to a message schema; this is a generator bug")
         }
-        return MessageStorage(schema: mapEntrySchema)
+        return MessageStorage.create(schema: mapEntrySchema)
     }
 
     /// Returns a clean `MessageStorage` used to encode/decode map entries with the given

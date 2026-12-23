@@ -22,18 +22,23 @@ extension MessageStorage {
     /// Decodes values from the given text format reader into the receiver.
     func merge(byParsingTextFormatFrom reader: inout TextFormatReader) throws {
         assert(!isDefaultStorage, "The shared default message storage must not be mutated")
-        let isAny = schema.isGoogleProtobufAny
-        var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
+        let isAny = withSchema { $0.isGoogleProtobufAny }
+        var mapEntryWorkingSpace = withSchema { MapEntryWorkingSpace(ownerSchema: $0) }
         var seenSingularFields = FieldBitSet()
         while true {
             if isAny && reader.at(.leftBracket) {
                 let typeURL = try reader.consumeAnyTypeURLOrExtensionName()
-                try parseAsExpandedAny(from: &reader, typeURL: typeURL, seenSingularFields: &seenSingularFields)
+                try parseAsExpandedAny(
+                    from: &reader,
+                    typeURL: typeURL,
+                    seenSingularFields: &seenSingularFields
+                )
             } else if let fieldOrExtension = try reader.consumeFieldOrExtensionIfPresent() {
                 switch fieldOrExtension {
                 case .field(let field):
                     if field.fieldMode.cardinality == .scalar {
-                        guard seenSingularFields.insert(fieldIndex: schema.fieldIndex(of: field)) else {
+                        let fieldIndex = withSchema { $0.fieldIndex(of: field) }
+                        guard seenSingularFields.insert(fieldIndex: fieldIndex) else {
                             throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
                         }
                     }
@@ -42,14 +47,18 @@ extension MessageStorage {
                     {
                         throw reader.parsingError(reason: "Conflicting oneof values")
                     }
-                    try decodeNextFieldValue(from: &reader, field: field, mapEntryWorkingSpace: &mapEntryWorkingSpace)
+                    try decodeNextFieldValue(
+                        from: &reader,
+                        field: field,
+                        mapEntryWorkingSpace: &mapEntryWorkingSpace
+                    )
                 case .extension(let ext):
                     if ext.field.fieldMode.cardinality == .scalar {
                         guard seenSingularFields.insert(extensionFieldNumber: ext.cachedFieldNumber) else {
                             throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
                         }
                     }
-                    try allocatedExtensionStorage().decodeNextExtension(ext, from: &reader)
+                    try uniqueRareStorage().decodeNextExtension(ext, from: &reader)
                 case .unknown:
                     try reader.skipField(wasNameAlreadyConsumed: true)
                 }
@@ -83,8 +92,7 @@ extension MessageStorage {
                         reason: "Could not resolve schema for map entry field \(field.fieldNumber)"
                     )
                 }
-                let mapEntrySchema = workingSpace.schema
-                try reader.withReaderForNextObject(expectedSchema: mapEntrySchema) { subReader in
+                try reader.withReaderForNextObject(expectedSchema: workingSpace.schema) { subReader in
                     try workingSpace.merge(byParsingTextFormatFrom: &subReader)
                 }
                 insertMapEntry(in: field, from: workingSpace)
@@ -199,10 +207,13 @@ extension MessageStorage {
         typeURL: String,
         seenSingularFields: inout FieldBitSet
     ) throws {
-        let typeURLField = KnownField.anyTypeURL(in: schema)
-        let valueField = KnownField.anyValue(in: schema)
-        guard seenSingularFields.insert(fieldIndex: schema.fieldIndex(of: typeURLField)),
-            seenSingularFields.insert(fieldIndex: schema.fieldIndex(of: valueField))
+        let (typeURLField, valueField, typeURLIndex, valueIndex) = withSchema { schema in
+            let t = KnownField.anyTypeURL(in: schema)
+            let v = KnownField.anyValue(in: schema)
+            return (t, v, schema.fieldIndex(of: t), schema.fieldIndex(of: v))
+        }
+        guard seenSingularFields.insert(fieldIndex: typeURLIndex),
+            seenSingularFields.insert(fieldIndex: valueIndex)
         else {
             throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
         }
@@ -216,7 +227,7 @@ extension MessageStorage {
         // A colon after the type URL is optional, just like for message fields.
         try reader.consumeIfPresent(.colon)
 
-        let messageStorage = MessageStorage(schema: messageSchema)
+        let messageStorage = MessageStorage.create(schema: messageSchema)
 
         try reader.withReaderForNextObject(expectedSchema: messageSchema) { subReader in
             try messageStorage.merge(byParsingTextFormatFrom: &subReader)

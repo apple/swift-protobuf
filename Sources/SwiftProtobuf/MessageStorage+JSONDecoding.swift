@@ -37,21 +37,31 @@ extension MessageStorage {
         try reader.decrementRecursionBudget()
         defer { reader.incrementRecursionBudget() }
 
-        switch CustomJSONWKTClassification(messageSchema: schema) {
+        let wkt = withSchema { CustomJSONWKTClassification(messageSchema: $0) }
+        switch wkt {
         case .any:
             try parseAsAny(from: &reader)
 
         case .boolValue:
             try verifyNotNull()
-            updateValue(of: KnownField.boolValueValue(in: schema), to: try reader.consumeBool())
+            updateValue(
+                of: withSchema { KnownField.boolValueValue(in: $0) },
+                to: try reader.consumeBool()
+            )
 
         case .bytesValue:
             try verifyNotNull()
-            updateValue(of: KnownField.bytesValueValue(in: schema), to: try reader.consumeBytes())
+            updateValue(
+                of: withSchema { KnownField.bytesValueValue(in: $0) },
+                to: try reader.consumeBytes()
+            )
 
         case .doubleValue:
             try verifyNotNull()
-            updateValue(of: KnownField.doubleValueValue(in: schema), to: try reader.consumeDouble())
+            updateValue(
+                of: withSchema { KnownField.doubleValueValue(in: $0) },
+                to: try reader.consumeDouble()
+            )
 
         case .duration:
             try parseAsDuration(from: &reader)
@@ -61,17 +71,23 @@ extension MessageStorage {
 
         case .floatValue:
             try verifyNotNull()
-            updateValue(of: KnownField.floatValueValue(in: schema), to: try reader.consumeFloat())
+            updateValue(
+                of: withSchema { KnownField.floatValueValue(in: $0) },
+                to: try reader.consumeFloat()
+            )
 
         case .int32Value:
             try verifyNotNull()
             let n = try reader.consumeSignedInteger(upperBound: Int64(Int32.max))
-            updateValue(of: KnownField.int32ValueValue(in: schema), to: Int32(truncatingIfNeeded: n))
+            updateValue(
+                of: withSchema { KnownField.int32ValueValue(in: $0) },
+                to: Int32(truncatingIfNeeded: n)
+            )
 
         case .int64Value:
             try verifyNotNull()
             updateValue(
-                of: KnownField.int64ValueValue(in: schema),
+                of: withSchema { KnownField.int64ValueValue(in: $0) },
                 to: try reader.consumeSignedInteger(upperBound: Int64.max)
             )
 
@@ -84,7 +100,10 @@ extension MessageStorage {
 
         case .stringValue:
             try verifyNotNull()
-            updateValue(of: KnownField.stringValueValue(in: schema), to: try reader.consumeString())
+            updateValue(
+                of: withSchema { KnownField.stringValueValue(in: $0) },
+                to: try reader.consumeString()
+            )
 
         case .struct:
             try parseAsStruct(from: &reader)
@@ -95,19 +114,27 @@ extension MessageStorage {
         case .uint32Value:
             try verifyNotNull()
             let n = try reader.consumeUnsignedInteger(upperBound: UInt64(UInt32.max))
-            updateValue(of: KnownField.uint32ValueValue(in: schema), to: UInt32(truncatingIfNeeded: n))
+            updateValue(
+                of: withSchema { KnownField.uint32ValueValue(in: $0) },
+                to: UInt32(truncatingIfNeeded: n)
+            )
 
         case .uint64Value:
             try verifyNotNull()
             let n = try reader.consumeUnsignedInteger(upperBound: UInt64.max)
-            updateValue(of: KnownField.uint64ValueValue(in: schema), to: n)
+            updateValue(
+                of: withSchema { KnownField.uint64ValueValue(in: $0) },
+                to: n
+            )
 
         case .value:
             try parseAsValue(from: &reader)
 
         case .notWellKnown:
             // This is the common case.
-            var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
+            var mapEntryWorkingSpace = withSchema {
+                MapEntryWorkingSpace(ownerSchema: $0)
+            }
             var seenFields = FieldBitSet()
 
             try reader.consumeObject(impactsRecursionDepth: false) { reader in
@@ -145,8 +172,11 @@ extension MessageStorage {
     ) throws {
         switch fieldOrExtension {
         case .field(let field):
-            guard seenFields.insert(fieldIndex: schema.fieldIndex(of: field)) else {
-                let jsonName = schema.jsonName(forFieldNumber: field.fieldNumber)!
+            let fieldIndex = withSchema { $0.fieldIndex(of: field) }
+            guard seenFields.insert(fieldIndex: fieldIndex) else {
+                let jsonName = withSchema {
+                    $0.jsonName(forFieldNumber: field.fieldNumber)!
+                }
                 throw reader.parsingError(reason: "Field '\(jsonName)' specified more than once")
             }
 
@@ -168,7 +198,7 @@ extension MessageStorage {
             guard seenFields.insert(extensionFieldNumber: ext.cachedFieldNumber) else {
                 throw reader.parsingError(reason: "Field '\(ext.fieldName)' specified more than once")
             }
-            try allocatedExtensionStorage().decodeNextExtension(ext, from: &reader)
+            try uniqueRareStorage().decodeNextExtension(ext, from: &reader)
         case .unknown:
             try reader.skipField(wereNameAndColonAlreadyConsumed: true)
         }
@@ -278,7 +308,7 @@ extension MessageStorage {
         let isNull = try reader.consumeNullIfPresent()
         // `null` is only allowed as the value of a map entry for `google.protobuf.Value` and
         // `google.protobuf.NullValue`, where `null` represents a real value rather than absence.
-        if isNull && schema.extensibilityMode == .mapEntry && field.fieldNumber == 2 {
+        if isNull && withSchema({ $0.extensibilityMode == .mapEntry }) && field.fieldNumber == 2 {
             guard hasNonEmptyNullRepresentation(field) else {
                 throw reader.parsingError(
                     reason: "null is only allowed in maps for google.protobuf.Value and google.protobuf.NullValue"
@@ -371,15 +401,17 @@ extension MessageStorage {
                 // This is safe to force-unwrap because it would only return nil if the schema
                 // wasn't found, which is checked above.
                 let submessageStorage = uniqueMessageStorage(forSingularMessageField: field)
-                let nullValueField = KnownField.valueNullValue(in: submessageStorage.schema)
-                guard case .oneOfMember(let oneofOffset) = nullValueField.presence else {
-                    preconditionFailure("expected nullValue to be a oneof member; this is a generator bug")
+                submessageStorage.withSchema { submessageSchema in
+                    let nullValueField = KnownField.valueNullValue(in: submessageSchema)
+                    guard case .oneOfMember(let oneofOffset) = nullValueField.presence else {
+                        preconditionFailure("expected nullValue to be a oneof member; this is a generator bug")
+                    }
+                    submessageStorage.updateValue(
+                        at: submessageSchema.byteOffset(of: nullValueField),
+                        to: Int32(0),
+                        oneofPresence: (oneofOffset, 1)
+                    )
                 }
-                submessageStorage.updateValue(
-                    at: submessageStorage.schema.byteOffset(of: nullValueField),
-                    to: Int32(0),
-                    oneofPresence: (oneofOffset, 1)
-                )
 
             default:
                 clearSingularMessageField(field)
@@ -430,8 +462,9 @@ extension MessageStorage {
             guard let submessageStorage = mapEntryWorkingSpace.storage(for: field.submessageIndex) else {
                 throw reader.parsingError(reason: "Could not resolve schema for map entry field \(field.fieldNumber)")
             }
-            let mapEntrySchema = submessageStorage.schema
-            let keyField = KnownField.mapEntryKey(in: mapEntrySchema)
+            let (keyField, valueField) = submessageStorage.withSchema {
+                (KnownField.mapEntryKey(in: $0), KnownField.mapEntryValue(in: $0))
+            }
 
             // The next value must be a double-quoted string, because map keys must always be
             // strings.
@@ -447,7 +480,7 @@ extension MessageStorage {
             try reader.consume(.colon)
 
             let success = try submessageStorage.scanSingularValue(
-                of: KnownField.mapEntryValue(in: mapEntrySchema),
+                of: valueField,
                 from: &reader
             )
             if success {
@@ -631,8 +664,9 @@ extension MessageStorage {
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Any`.
     private func parseAsAny(from reader: inout JSONReader) throws {
-        let typeURLField = KnownField.anyTypeURL(in: schema)
-        let valueField = KnownField.anyValue(in: schema)
+        let (typeURLField, valueField) = withSchema {
+            (KnownField.anyTypeURL(in: $0), KnownField.anyValue(in: $0))
+        }
 
         try reader.consume(.leftBrace)
 
@@ -698,7 +732,7 @@ extension MessageStorage {
             throw SwiftProtobufError.JSONDecoding.unknownAnyTypeURL(type_url: typeURL)
         }
 
-        let messageStorage = MessageStorage(schema: messageSchema)
+        let messageStorage = MessageStorage.create(schema: messageSchema)
         try reader.withReaderForNextObject(expectedSchema: messageSchema) { subReader in
             switch CustomJSONWKTClassification(messageSchema: messageSchema) {
             case .notWellKnown:
@@ -767,8 +801,11 @@ extension MessageStorage {
     private func parseAsDuration(from reader: inout JSONReader) throws {
         let durationString = try reader.consumeString()
         let (seconds, nanos) = try parseDuration(text: durationString)
-        updateValue(of: KnownField.durationSeconds(in: schema), to: seconds)
-        updateValue(of: KnownField.durationNanos(in: schema), to: nanos)
+        let (secondsField, nanosField) = withSchema {
+            (KnownField.durationSeconds(in: $0), KnownField.durationNanos(in: $0))
+        }
+        updateValue(of: secondsField, to: seconds)
+        updateValue(of: nanosField, to: nanos)
     }
 
     /// Parses the next quoted string from the input and interprets it as the JSON representation of a well-known type
@@ -776,7 +813,7 @@ extension MessageStorage {
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.FieldMask`.
     private func parseAsFieldMask(from reader: inout JSONReader) throws {
-        let pathsField = KnownField.fieldMaskPaths(in: schema)
+        let pathsField = withSchema { KnownField.fieldMaskPaths(in: $0) }
         let fieldMaskString = try reader.consumeString()
         try parseFieldMask(fieldMaskString) { name in
             appendValue(name, to: pathsField)
@@ -788,7 +825,7 @@ extension MessageStorage {
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.ListValue`.
     private func parseAsListValue(from reader: inout JSONReader) throws {
-        let valuesField = KnownField.listValueValues(in: schema)
+        let valuesField = withSchema { KnownField.listValueValues(in: $0) }
         try reader.consumeArray { reader in
             try scanRepeatedMessageField(valuesField, from: &reader)
         }
@@ -798,8 +835,8 @@ extension MessageStorage {
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Value`.
     private func parseAsStruct(from reader: inout JSONReader) throws {
-        var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: schema)
-        let fieldsField = KnownField.structFields(in: schema)
+        var mapEntryWorkingSpace = withSchema { MapEntryWorkingSpace(ownerSchema: $0) }
+        let fieldsField = withSchema { KnownField.structFields(in: $0) }
 
         try reader.consumeObject(impactsRecursionDepth: false) { reader in
             guard reader.at(.string, .stringWithEscapes) else {
@@ -809,18 +846,20 @@ extension MessageStorage {
             guard let submessageStorage = mapEntryWorkingSpace.storage(for: fieldsField.submessageIndex) else {
                 throw reader.parsingError(reason: "Could not resolve schema for struct fields")
             }
-            let mapEntrySchema = submessageStorage.schema
+            let (keyField, valueField) = submessageStorage.withSchema {
+                (KnownField.mapEntryKey(in: $0), KnownField.mapEntryValue(in: $0))
+            }
 
             let keyToken = reader.tokenizer.current
             try submessageStorage.scanSingularValue(
-                of: KnownField.mapEntryKey(in: mapEntrySchema),
+                of: keyField,
                 from: &reader,
                 requireQuotedBool: true
             )
             try reader.consume(.colon)
 
             let success = try submessageStorage.scanSingularValue(
-                of: KnownField.mapEntryValue(in: mapEntrySchema),
+                of: valueField,
                 from: &reader
             )
             if success {
@@ -838,8 +877,11 @@ extension MessageStorage {
     private func parseAsTimestamp(from reader: inout JSONReader) throws {
         let timestampString = try reader.consumeString()
         let (seconds, nanos) = try parseTimestamp(s: timestampString)
-        updateValue(of: KnownField.timestampSeconds(in: schema), to: seconds)
-        updateValue(of: KnownField.timestampNanos(in: schema), to: nanos)
+        let (secondsField, nanosField) = withSchema {
+            (KnownField.timestampSeconds(in: $0), KnownField.timestampNanos(in: $0))
+        }
+        updateValue(of: secondsField, to: seconds)
+        updateValue(of: nanosField, to: nanos)
     }
 
     /// Parses the next value from the input and interprets it as the JSON representation of a well-known type `Value`.
@@ -848,25 +890,43 @@ extension MessageStorage {
     private func parseAsValue(from reader: inout JSONReader) throws {
         if reader.at(.identifier) {
             if try reader.consumeNullIfPresent() {
-                updateValue(of: KnownField.valueNullValue(in: schema), to: Google_Protobuf_NullValue.nullValue)
+                updateValue(
+                    of: withSchema { KnownField.valueNullValue(in: $0) },
+                    to: Google_Protobuf_NullValue.nullValue
+                )
             } else {
-                updateValue(of: KnownField.valueBoolValue(in: schema), to: try reader.consumeBool())
+                updateValue(
+                    of: withSchema { KnownField.valueBoolValue(in: $0) },
+                    to: try reader.consumeBool()
+                )
             }
             return
         }
         if reader.at(.leftBracket) {
-            try scanSingularMessageField(KnownField.valueListValue(in: schema), from: &reader)
+            try scanSingularMessageField(
+                withSchema { KnownField.valueListValue(in: $0) },
+                from: &reader
+            )
             return
         }
         if reader.at(.leftBrace) {
-            try scanSingularMessageField(KnownField.valueStructValue(in: schema), from: &reader)
+            try scanSingularMessageField(
+                withSchema { KnownField.valueStructValue(in: $0) },
+                from: &reader
+            )
             return
         }
         if reader.at(.string, .stringWithEscapes) {
-            updateValue(of: KnownField.valueStringValue(in: schema), to: try reader.consumeString())
+            updateValue(
+                of: withSchema { KnownField.valueStringValue(in: $0) },
+                to: try reader.consumeString()
+            )
             return
         }
-        updateValue(of: KnownField.valueNumberValue(in: schema), to: try reader.consumeDouble())
+        updateValue(
+            of: withSchema { KnownField.valueNumberValue(in: $0) },
+            to: try reader.consumeDouble()
+        )
     }
 }
 

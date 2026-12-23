@@ -26,25 +26,29 @@ extension MessageStorage {
     /// differently from one where that field is not present but has a default defined to be 100.
     @inline(never)
     func hash(into hasher: inout Hasher) {
+        defer { _fixLifetime(self) }
+        let (headerPtr, elementsPtr) = unsafePointers()
+
         // Hash all of the trivial values (including has-bits and oneof discriminators) as a single
         // slice of bytes up front.
-        let firstNontrivialStorageOffset = schema.firstNontrivialOffset
+        let (firstNontrivialStorageOffset, storageSize) = withSchema {
+            ($0.firstNontrivialOffset, $0.storageSize)
+        }
         if firstNontrivialStorageOffset != 0 {
-            hasher.combine(bytes: .init(rebasing: buffer[..<firstNontrivialStorageOffset]))
+            hasher.combine(bytes: UnsafeRawBufferPointer(start: elementsPtr, count: firstNontrivialStorageOffset))
         }
-        if !unknownFields.data.isEmpty {
-            hasher.combine(unknownFields.data)
-        }
-        // An empty extension storage contributes nothing to the hash, so a message whose extension
-        // storage was never allocated hashes the same as one whose storage is allocated but empty.
-        extensionStorage?.hash(into: &hasher)
+        // An empty rare storage contributes nothing to the hash, so a message whose rare storage
+        // was never allocated hashes the same as one whose storage is allocated but empty.
+        headerPtr.pointee.rareStorage?.hash(into: &hasher)
 
         // If the message contains only trivial fields, we are done since we hashed them above.
-        guard firstNontrivialStorageOffset != schema.storageSize else {
+        guard firstNontrivialStorageOffset != storageSize else {
             return
         }
 
-        for field in schema.fields {
+        let base = UnsafeMutableRawPointer(elementsPtr)
+        var iterator = withSchema { $0.makeFieldIterator() }
+        while let field = iterator.next() {
             switch field.fieldMode.cardinality {
             case .map:
                 guard isPresent(field) else { continue }
@@ -52,13 +56,14 @@ extension MessageStorage {
 
             case .array:
                 guard isPresent(field) else { continue }
+                let offset = withSchema { $0.byteOffset(of: field) }
                 switch field.rawFieldType {
                 case .bool:
-                    hashField(field, into: &hasher, type: [Bool].self)
+                    hasher.combine((base + offset).bindMemory(to: [Bool].self, capacity: 1).pointee)
                 case .bytes:
-                    hashField(field, into: &hasher, type: [Data].self)
+                    hasher.combine((base + offset).bindMemory(to: [Data].self, capacity: 1).pointee)
                 case .double:
-                    hashField(field, into: &hasher, type: [Double].self)
+                    hasher.combine((base + offset).bindMemory(to: [Double].self, capacity: 1).pointee)
                 case .enum:
                     forEachRawValue(inAssumedPresentRepeatedEnumField: field) {
                         $0.hash(into: &hasher)
@@ -70,17 +75,17 @@ extension MessageStorage {
                         return .continue
                     }
                 case .fixed32, .uint32:
-                    hashField(field, into: &hasher, type: [UInt32].self)
+                    hasher.combine((base + offset).bindMemory(to: [UInt32].self, capacity: 1).pointee)
                 case .fixed64, .uint64:
-                    hashField(field, into: &hasher, type: [UInt64].self)
+                    hasher.combine((base + offset).bindMemory(to: [UInt64].self, capacity: 1).pointee)
                 case .float:
-                    hashField(field, into: &hasher, type: [Float].self)
+                    hasher.combine((base + offset).bindMemory(to: [Float].self, capacity: 1).pointee)
                 case .int32, .sfixed32, .sint32:
-                    hashField(field, into: &hasher, type: [Int32].self)
+                    hasher.combine((base + offset).bindMemory(to: [Int32].self, capacity: 1).pointee)
                 case .int64, .sfixed64, .sint64:
-                    hashField(field, into: &hasher, type: [Int64].self)
+                    hasher.combine((base + offset).bindMemory(to: [Int64].self, capacity: 1).pointee)
                 case .string:
-                    hashField(field, into: &hasher, type: [String].self)
+                    hasher.combine((base + offset).bindMemory(to: [String].self, capacity: 1).pointee)
                 default:
                     preconditionFailure("Unreachable")
                 }
@@ -89,7 +94,8 @@ extension MessageStorage {
                 switch field.rawFieldType {
                 case .bytes:
                     guard isPresent(field) else { continue }
-                    hashField(field, into: &hasher, type: Data.self)
+                    let offset = withSchema { $0.byteOffset(of: field) }
+                    hasher.combine((base + offset).bindMemory(to: Data.self, capacity: 1).pointee)
 
                 case .group, .message:
                     guard isPresent(field) else { continue }
@@ -97,7 +103,8 @@ extension MessageStorage {
 
                 case .string:
                     guard isPresent(field) else { continue }
-                    hashField(field, into: &hasher, type: String.self)
+                    let offset = withSchema { $0.byteOffset(of: field) }
+                    hasher.combine((base + offset).bindMemory(to: String.self, capacity: 1).pointee)
 
                 default:
                     // Do nothing. Trivial fields were hashed above.
@@ -108,10 +115,5 @@ extension MessageStorage {
                 preconditionFailure("Unreachable")
             }
         }
-    }
-
-    /// Hashes the value of the field, given the expected type of that field.
-    private func hashField<T: Hashable>(_ field: MessageSchema.Field, into hasher: inout Hasher, type: T.Type) {
-        hasher.combine(typedPointer(for: field, as: T.self).pointee)
     }
 }

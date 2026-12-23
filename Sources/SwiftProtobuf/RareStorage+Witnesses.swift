@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/ExtensionStorage+Witnesses.swift - Message/enum witness helpers for extensions
+// Sources/SwiftProtobuf/RareStorage+Witnesses.swift - Message/enum witness helpers for extensions
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -15,7 +15,7 @@
 
 // MARK: - Message witness helpers
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Returns the storage for the given submessage field.
     ///
     /// - Precondition: The field must be present and must be a message or group field.
@@ -112,7 +112,7 @@ extension ExtensionStorage {
 
 // MARK: - Enum witness helpers
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Performs the given action for each raw value in the repeated enum field.
     ///
     /// - Precondition: The field must be present and must be a repeated enum field.
