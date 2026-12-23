@@ -12,12 +12,6 @@
 ///
 // -----------------------------------------------------------------------------
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
-
 /// JSON encoding and decoding methods for messages.
 extension Message {
     /// Returns a string containing the JSON serialization of the message.
@@ -85,21 +79,11 @@ extension Message {
                 inputColumn: 0
             )
         }
-        #if canImport(FoundationEssentials) || canImport(Foundation)
-        if let data = jsonString.data(using: String.Encoding.utf8) {
-            try self.init(jsonUTF8Bytes: data, extensions: extensions, options: options)
-        } else {
-            throw SwiftProtobufError.parsingError(
-                code: .jsonDecodingError,
-                message: "JSON string must be valid UTF-8",
-                inputLine: 0,
-                inputColumn: 0
-            )
+        self.init()
+        var jsonString = jsonString
+        try jsonString.withUTF8 { buffer in
+            try _decodeJSON(from: buffer, extensions: extensions, options: options)
         }
-        #else
-        let data = Array(jsonString.utf8)
-        try self.init(jsonUTF8Bytes: data, extensions: extensions, options: options)
-        #endif
     }
 
     /// Creates a new message by decoding the given ``SwiftProtobufContiguousBytes``
@@ -133,21 +117,29 @@ extension Message {
     ) throws {
         self.init()
         try jsonUTF8Bytes.withUnsafeBytes { buffer in
-            _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
-            let storage = storageForRuntime
             try buffer.withMemoryRebound(to: UInt8.self) { buffer in
-                var reader = try JSONReader(
-                    buffer: buffer,
-                    messageSchema: storage.schema,
-                    options: options,
-                    extensions: extensions
-                )
-                try storage.merge(byParsingJSONFrom: &reader)
-
-                guard reader.complete else {
-                    throw reader.parsingError(reason: "Unexpected trailing garbage")
-                }
+                try _decodeJSON(from: buffer, extensions: extensions, options: options)
             }
+        }
+    }
+
+    private mutating func _decodeJSON(
+        from buffer: UnsafeBufferPointer<UInt8>,
+        extensions: (any ExtensionMap)?,
+        options: JSONDecodingOptions
+    ) throws {
+        _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
+        let storage = storageForRuntime
+        var reader = try JSONReader(
+            buffer: buffer,
+            messageSchema: storage.schema,
+            options: options,
+            extensions: extensions
+        )
+        try storage.merge(byParsingJSONFrom: &reader)
+
+        guard reader.complete else {
+            throw reader.parsingError(reason: "Unexpected trailing garbage")
         }
     }
 }
