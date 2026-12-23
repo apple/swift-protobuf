@@ -7,12 +7,16 @@
 #
 # This uses the same generator options, compiler flags, and linker flags as
 # CompileTests/WeakImports/run_test.sh, and like it, invokes the compiler and
-# linker directly instead of going through SwiftPM. The one difference is how the
-# runtime is built: CompileTests/WeakImports builds it with `swift build -c
-# release`, which uses whole-module optimization (and on Linux puts the whole
-# runtime in a single object file). Here, the runtime is compiled (with the same
-# flags) without whole-module optimization, one object file per source file, and
-# put in a static archive, like Bazel builds it by default.
+# linker directly instead of going through SwiftPM. The main differences are:
+#
+# - CompileTests/WeakImports builds the runtime with `swift build -c release`,
+#   which uses whole-module optimization (and on Linux puts the whole runtime
+#   in a single object file). Here, the runtime is compiled (with the same
+#   flags) without whole-module optimization, one object file per source file,
+#   and put in a static archive, like Bazel builds it by default.
+# - On Linux, everything is compiled with `-Xfrontend -function-sections` and
+#   linked with `lld` and `--gc-sections` so unreferenced hidden functions are
+#   dead-stripped and `size_report.py` can read `lld`'s map format.
 #
 # With `--baseline <ref>`, the same scenarios are also built against the runtime
 # and `protoc-gen-swift` from `<ref>` (checked out into a temporary git worktree)
@@ -86,9 +90,9 @@ CLIENT_FLAGS=(
 
 # The generated code uses weak imports, which look up some symbols by name at
 # runtime, so the executables need to allow unresolved symbols and (on Linux)
-# export their symbols. These are the same link flags that
-# CompileTests/WeakImports uses. On Linux, lld is used because size_report.py
-# reads its linker map format.
+# export their symbols. On Linux, lld is used because size_report.py reads its
+# linker map format, and `-function-sections` with `--gc-sections` lets the
+# linker dead-strip unreferenced hidden functions within linked object files.
 LINK_FLAGS=()
 if [ "${OS}" = "Darwin" ]; then
   LINK_FLAGS+=(
@@ -96,8 +100,12 @@ if [ "${OS}" = "Darwin" ]; then
     -Xlinker -undefined -Xlinker dynamic_lookup
   )
 else
+  SWIFT_FLAGS+=(
+    -Xfrontend -function-sections
+  )
   LINK_FLAGS+=(
     -use-ld=lld
+    -Xlinker --gc-sections
     -Xlinker -export-dynamic
     -Xlinker --unresolved-symbols=ignore-in-object-files
   )

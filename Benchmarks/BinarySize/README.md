@@ -12,14 +12,15 @@ about binary size would build them:
 * Each proto file is its own module (see `module_mappings.pbascii`), generated
   with `Visibility=Public` and `ExperimentalWeakImports=true`.
 * Everything is compiled with `-O -swift-version 6 -Xfrontend
-  -internalize-at-link`, and the generated code and the scenarios also with
-  `-Xfrontend -disable-reflection-metadata -Xfrontend
-  -disable-reflection-names`.
+  -internalize-at-link` (plus `-Xfrontend -function-sections` on Linux), and the
+  generated code and the scenarios also with `-Xfrontend
+  -disable-reflection-metadata -Xfrontend -disable-reflection-names`.
 * The runtime and the generated code are static archives. On Darwin, the
   executables are linked with `-dead_strip -undefined dynamic_lookup`; on Linux,
-  with `-export-dynamic --unresolved-symbols=ignore-in-object-files`.
+  with `--gc-sections -export-dynamic
+  --unresolved-symbols=ignore-in-object-files`.
 
-There are two differences from `CompileTests/WeakImports`. The runtime is
+There are a few differences from `CompileTests/WeakImports`. The runtime is
 compiled without whole-module optimization, into one object file per source
 file, instead of being built by `swift build -c release`, which uses
 whole-module optimization. This is how Bazel builds it by default. With
@@ -28,8 +29,10 @@ module, such as generic specializations, in any object file, so a client that
 uses one part of the runtime can end up linking object files (and everything
 their protocol conformances keep alive) that it otherwise wouldn't need. On
 Linux, SwiftPM also builds the runtime into a single object file, which would
-make every scenario link the whole runtime. And on Linux, the scenarios are
-linked with `lld`, because `size_report.py` reads its map format.
+make every scenario link the whole runtime. On Linux, everything is also
+compiled with `-Xfrontend -function-sections` and linked with `lld` and
+`--gc-sections`, so `lld` can dead-strip unreferenced hidden functions within
+linked object files and `size_report.py` can read its map format.
 
 `size_report.py` then reads the map file written by the linker and attributes
 every byte of the executable to the input that contributed it:
@@ -165,7 +168,8 @@ as error handling), where the missing code would show up as a size reduction.
 ## Platform differences
 
 On Darwin, the linker removes unused code at the level of individual functions
-(`-dead_strip`). On Linux, like in `CompileTests/WeakImports`, the linker only
-leaves out object files from the static archives that nothing refers to, and
-`-export-dynamic` keeps every symbol in the object files it does link, so the
-Linux numbers include parts of the runtime that a scenario never uses.
+(`-dead_strip`). On Linux, `-Xfrontend -function-sections` and `--gc-sections`
+let `lld` dead-strip unreferenced hidden functions within linked object files,
+but `-export-dynamic` still retains exported (non-hidden) symbols in any object
+file that is linked, so the Linux numbers still include some exported runtime
+code and dynamic symbol table entries that a scenario never uses.
