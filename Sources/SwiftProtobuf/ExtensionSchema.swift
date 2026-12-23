@@ -91,10 +91,31 @@ public class ExtensionSchema: @unchecked Sendable {
             schema.hasPointerRepresentation,
             "The schema string should have a pointer-based representation; this is a generator bug"
         )
-        self.schema = UnsafeRawBufferPointer(start: schema.utf8Start, count: schema.utf8CodeUnitCount)
+        let schemaBuffer = schema.rawBufferPointer
+        assert(
+            schemaBuffer.count >= extensionSchemaHeaderSize,
+            "The schema is too short to contain an extension schema header; this is a generator bug"
+        )
+        precondition(
+            Self.version(from: schemaBuffer) == 0,
+            "This runtime only supports version 0 extension schemas"
+        )
+        let nameLengthOffset = extensionSchemaHeaderSize + fieldSchemaSize
+        assert(
+            schemaBuffer.count >= nameLengthOffset + 2,
+            "The schema is too short to contain an extension field schema and name length; this is a generator bug"
+        )
+        assert(
+            schemaBuffer.count
+                >= nameLengthOffset + 2 + fixed2ByteBase128(in: schemaBuffer, atByteOffset: nameLengthOffset),
+            "The schema is too short to contain the extension field name; this is a generator bug"
+        )
+        self.schema = schemaBuffer
         self.extendedMessageResolver = extendedMessageResolver
         self.submessageOrEnumResolver = submessageOrEnumResolver
-        let field = MessageSchema.Field(slice: self.schema[1..<(1 + fieldSchemaSize)])
+        let field = MessageSchema.Field(
+            slice: schemaBuffer[extensionSchemaHeaderSize..<(extensionSchemaHeaderSize + fieldSchemaSize)]
+        )
         self.cachedFieldNumber = field.fieldNumber
         switch field.rawFieldType {
         case .message, .group, .enum:
@@ -112,18 +133,18 @@ extension ExtensionSchema {
     /// The `MessageSchema` of the message that this extension field extends.
     package var extendedMessage: MessageSchema { extendedMessageResolver() }
 
-    /// The version of the schema data.
+    /// Helper function to read the version of the given schema string.
     ///
     /// Currently, the runtime only supports version 0. If the schema needs to change in a breaking way, the generator
     /// should increment the version and the runtime implementation should detect the new version while maintaining the
     /// ability to read the older schemas.
-    private var version: UInt8 {
+    private static func version(from schema: UnsafeRawBufferPointer) -> UInt8 {
         schema.load(fromByteOffset: 0, as: UInt8.self)
     }
 
     /// The schema of the extension field.
     @usableFromInline var field: MessageSchema.Field {
-        MessageSchema.Field(slice: schema[1..<(1 + fieldSchemaSize)])
+        MessageSchema.Field(slice: schema[extensionSchemaHeaderSize..<(extensionSchemaHeaderSize + fieldSchemaSize)])
     }
 
     /// The field number of the extension field.
@@ -138,7 +159,7 @@ extension ExtensionSchema {
 
     /// The UTF-8 name of the extension field.
     var utf8FieldName: UTF8Name {
-        let lengthOffset = 1 + fieldSchemaSize
+        let lengthOffset = extensionSchemaHeaderSize + fieldSchemaSize
         let length = fixed2ByteBase128(in: schema, atByteOffset: lengthOffset)
         let nameStart = lengthOffset + 2
         return UTF8Name(start: schema.baseAddress! + nameStart, count: length)
