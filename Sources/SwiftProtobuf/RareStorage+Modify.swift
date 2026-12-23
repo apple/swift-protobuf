@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/ExtensionStorage+Modify.swift - In-place `_modify` helpers for extensions
+// Sources/SwiftProtobuf/RareStorage+Modify.swift - In-place `_modify` helpers for extensions
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -12,7 +12,7 @@
 /// extensions (and their `ExtensionValueStorage` move helpers).
 ///
 /// Generated `_modify` accessors call these plain non-coroutine helpers rather than delegating to a nested `_modify`
-/// subscript on `ExtensionStorage`, avoiding Swift's 40-byte nested coroutine frame heap allocation.
+/// subscript on `RareStorage`, avoiding Swift's 40-byte nested coroutine frame heap allocation.
 ///
 /// Kept in a dedicated file containing only `@_alwaysEmitIntoClient @inline(__always)` functions so per-file static
 /// archive builds never pull unused weak-ODR definitions into binaries that don't use them.
@@ -53,7 +53,7 @@ extension ExtensionValueStorage {
     }
 }
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Moves an existing repeated extension value out of `slot` without altering its reference count, or returns `[]`
     /// when `slot < 0`.
     @_alwaysEmitIntoClient @inline(__always)

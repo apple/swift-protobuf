@@ -66,20 +66,13 @@ import Foundation
     /// The schema of this instance of storage.
     @usableFromInline let schema: MessageSchema
 
-    /// The storage used for unknown fields.
-    public var unknownFields: UnknownStorage
-
-    /// The storage used for extension field values.
-    ///
-    /// This is allocated lazily the first time an extension field is set or decoded, so that messages without
-    /// extensions do not pay for an extra heap allocation.
-    public var extensionStorage: ExtensionStorage?
+    /// Lazily allocated side-table holding unknown fields and extension values.
+    @usableFromInline var rareStorage: RareStorage?
 
     @usableFromInline
     init(schema: MessageSchema) {
         self.schema = schema
-        self.unknownFields = UnknownStorage()
-        self.extensionStorage = nil
+        self.rareStorage = nil
     }
 }
 
@@ -115,20 +108,12 @@ import Foundation
         withUnsafeMutablePointerToHeader { $0.pointee.schema }
     }
 
-    /// The storage used for unknown fields.
-    public var unknownFields: UnknownStorage {
-        get { header.unknownFields }
-        _modify { yield &header.unknownFields }
-    }
-
-    /// The storage used for extension field values.
+    /// Lazily allocated side-table holding unknown fields and extension values.
     ///
-    /// This is allocated lazily the first time an extension field is set or decoded, so that messages without
-    /// extensions do not pay for an extra heap allocation. Use `allocatedExtensionStorage()` to get storage for
-    /// mutation.
-    public var extensionStorage: ExtensionStorage? {
-        get { header.extensionStorage }
-        _modify { yield &header.extensionStorage }
+    /// This may be shared across `MessageStorage` instances via nested copy-on-write; use `uniqueRareStorage()` before
+    /// mutating unknown fields or extension values.
+    var rareStorage: RareStorage? {
+        header.rareStorage
     }
 
     /// Whether this instance is the shared immutable default storage owned by `schema`.
@@ -186,24 +171,33 @@ import Foundation
                 elements.initialize(repeating: 0, count: wordCount)
             }
         }
-        header.unknownFields.clearKeepingCapacity()
-        header.extensionStorage = nil
+        withUnsafeMutablePointerToHeader { headerPtr in
+            if headerPtr.pointee.rareStorage != nil {
+                if isKnownUniquelyReferenced(&headerPtr.pointee.rareStorage),
+                    !headerPtr.pointee.rareStorage!.hasExtensions
+                {
+                    headerPtr.pointee.rareStorage!.unknownFields.clearKeepingCapacity()
+                } else {
+                    headerPtr.pointee.rareStorage = nil
+                }
+            }
+        }
     }
 }
 
 extension MessageStorage {
-    /// Returns the extension storage for this message, allocating it first if necessary.
+    /// Returns the rare storage for this message, allocating or copying it if necessary so that it is uniquely
+    /// referenced for mutation.
     ///
-    /// This must only be called when the receiver is about to be mutated (i.e., it is already known to be uniquely
-    /// referenced).
-    func allocatedExtensionStorage() -> ExtensionStorage {
+    /// This must only be called when the receiver is already known to be uniquely referenced.
+    func uniqueRareStorage() -> RareStorage {
         assert(!isDefaultStorage, "The shared default message storage must not be mutated")
-        if let extensionStorage {
-            return extensionStorage
+        return withUnsafeMutablePointerToHeader { headerPtr in
+            if !isKnownUniquelyReferenced(&headerPtr.pointee.rareStorage) {
+                headerPtr.pointee.rareStorage = headerPtr.pointee.rareStorage?.copy() ?? RareStorage()
+            }
+            return headerPtr.pointee.rareStorage!
         }
-        let newStorage = ExtensionStorage()
-        extensionStorage = newStorage
-        return newStorage
     }
 }
 
@@ -414,9 +408,10 @@ extension MessageStorage {
                 }
             }
         }
-        destination.header.unknownFields = header.unknownFields
-        if let extensionStorage = header.extensionStorage, !extensionStorage.isEmpty {
-            destination.header.extensionStorage = extensionStorage.copy()
+        // Share non-empty rare storage via nested copy-on-write instead of eagerly deep-copying
+        // unknown fields and extensions when a regular field is mutated.
+        if let rare = header.rareStorage, !rare.isEmpty {
+            destination.header.rareStorage = rare
         }
 
         // If there are no non-trivial fields, we're done.
@@ -2155,7 +2150,7 @@ extension MessageStorage {
         // Fast path: if no non-extension field can directly or transitively be uninitialized, only
         // extensions (if any are present) need to be checked.
         if schema.hasNoTransitiveRequiredFields {
-            return extensionStorage?.allSubmessagesAreInitialized ?? true
+            return header.rareStorage?.allSubmessagesAreInitialized ?? true
         }
 
         // Quickly check all required local fields.
@@ -2252,7 +2247,7 @@ extension MessageStorage {
 
         // If any extension fields are groups or messages, we need to check their initialization
         // state.
-        guard extensionStorage?.allSubmessagesAreInitialized ?? true else { return false }
+        guard header.rareStorage?.allSubmessagesAreInitialized ?? true else { return false }
 
         return true
     }

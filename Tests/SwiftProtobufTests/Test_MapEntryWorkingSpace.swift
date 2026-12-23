@@ -35,10 +35,10 @@ import Testing
             first.updateValue(of: keyField, to: "stale-key")
             let submessage = first.uniqueMessageStorage(forSingularMessageField: valueField)
             childStorage = submessage
-            first.unknownFields.append(protobufData: Data([0x08, 0x01]))
+            first.uniqueRareStorage().unknownFields.append(protobufData: Data([0x08, 0x01]))
             #expect(first.isPresent(keyField))
             #expect(first.isPresent(valueField))
-            #expect(!first.unknownFields.data.isEmpty)
+            #expect(!(first.rareStorage?.unknownFields.data.isEmpty ?? true))
         }
         #expect(childStorage != nil)
 
@@ -47,7 +47,7 @@ import Testing
         #expect(first === second)
         #expect(!second.isPresent(keyField))
         #expect(!second.isPresent(valueField))
-        #expect(second.unknownFields.data.isEmpty)
+        #expect(second.rareStorage?.unknownFields.data.isEmpty ?? true)
         #expect(childStorage == nil)
     }
 

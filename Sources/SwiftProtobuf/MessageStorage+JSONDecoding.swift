@@ -168,7 +168,7 @@ extension MessageStorage {
             guard seenFields.insert(extensionFieldNumber: ext.cachedFieldNumber) else {
                 throw reader.parsingError(reason: "Field '\(ext.fieldName)' specified more than once")
             }
-            try allocatedExtensionStorage().decodeNextExtension(ext, from: &reader)
+            try uniqueRareStorage().decodeNextExtension(ext, from: &reader)
         case .unknown:
             try reader.skipField(wereNameAndColonAlreadyConsumed: true)
         }

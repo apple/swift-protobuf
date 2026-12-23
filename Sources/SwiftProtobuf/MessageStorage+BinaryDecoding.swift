@@ -186,7 +186,7 @@ extension MessageStorage {
             if schema.extensibilityMode == .extensible || schema.extensibilityMode == .messageSet,
                 let extensionSchema = extensions?[fieldNumber: UInt32(tag.fieldNumber), in: schema],
                 try decodeFieldValue(
-                    into: .extensionField(extensionSchema, allocatedExtensionStorage()),
+                    into: .extensionField(extensionSchema, uniqueRareStorage()),
                     from: &reader,
                     tag: tag,
                     extensions: extensions,
@@ -245,15 +245,16 @@ extension MessageStorage {
                 let fieldTag = FieldTag(fieldNumber: tag.fieldNumber, wireFormat: .lengthDelimited)
                 let bodySize = UInt64(slice.count)
                 // A field tag (up to 5 bytes) and length varint (up to 10 bytes) always fit in 16 bytes.
+                let rare = uniqueRareStorage()
                 withUnsafeTemporaryAllocation(byteCount: 16, alignment: 1) { buffer in
                     let base = buffer.baseAddress!
                     var ptr = Varint.encode(fieldTag.rawValue, to: base)
                     ptr = Varint.encode(bodySize, to: ptr)
-                    unknownFields.append(
+                    rare.unknownFields.append(
                         protobufBytes: UnsafeRawBufferPointer(start: base, count: base.distance(to: ptr))
                     )
                 }
-                unknownFields.append(protobufBytes: slice)
+                rare.unknownFields.append(protobufBytes: slice)
             }
 
         default:
@@ -840,7 +841,7 @@ extension MessageStorage {
     /// if absent.
     private static func withExtensionArray<T>(
         for ext: ExtensionSchema,
-        in storage: ExtensionStorage,
+        in storage: RareStorage,
         as type: T.Type,
         _ body: (inout [T]) throws -> Void
     ) rethrows {
@@ -921,7 +922,7 @@ extension MessageStorage {
                 let base = buffer.baseAddress!
                 var ptr = Varint.encode(fieldTag.rawValue, to: base)
                 ptr = Varint.encode(Int64(rawValue), to: ptr)
-                unknownFields.append(
+                rareStorageForUnknownField(in: slot).unknownFields.append(
                     protobufBytes: UnsafeRawBufferPointer(start: base, count: base.distance(to: ptr))
                 )
             }
@@ -996,7 +997,7 @@ extension MessageStorage {
                 ptr = Varint.encode(Int64(value), to: ptr)
             }
             assert(base.distance(to: ptr) == fieldSize)
-            unknownFields.append(protobufBytes: UnsafeRawBufferPointer(body))
+            rareStorageForUnknownField(in: slot).unknownFields.append(protobufBytes: UnsafeRawBufferPointer(body))
         }
     }
 
@@ -1011,7 +1012,7 @@ extension MessageStorage {
     private func decodeUnknownField(from reader: inout WireFormatReader, tag: FieldTag, discard: Bool) throws {
         let slice = try reader.sliceBySkippingField(tag: tag)
         if !discard {
-            unknownFields.append(protobufBytes: slice)
+            uniqueRareStorage().unknownFields.append(protobufBytes: slice)
         }
     }
 
@@ -1102,7 +1103,7 @@ extension MessageStorage {
         guard reader.recursionBudget > 1 else {
             throw BinaryDecodingError.messageDepthLimit
         }
-        let submessageStorage = allocatedExtensionStorage().uniqueMessageStorage(
+        let submessageStorage = uniqueRareStorage().uniqueMessageStorage(
             forSingularMessageField: extensionSchema
         )
         var subReader = WireFormatReader(buffer: messageBytes, recursionBudget: reader.recursionBudget &- 1)
@@ -1130,7 +1131,7 @@ extension MessageStorage {
         case field(MessageSchema.Field)
 
         /// An extension field, stored in the given extension storage.
-        case extensionField(ExtensionSchema, ExtensionStorage)
+        case extensionField(ExtensionSchema, RareStorage)
 
         /// The field being decoded.
         var field: MessageSchema.Field {
@@ -1138,6 +1139,18 @@ extension MessageStorage {
             case .field(let field): return field
             case .extensionField(let ext, _): return ext.field
             }
+        }
+    }
+
+    /// Returns a uniquely owned `RareStorage` for recording an unknown field encountered while decoding `slot`.
+    ///
+    /// For `.extensionField`, `decodeNextField` already obtained a uniquely referenced `RareStorage` and stored it
+    /// inside `slot`; calling `uniqueRareStorage()` again while `slot` holds that strong reference would see a
+    /// refcount of 2 and trigger an unnecessary deep copy on every unknown enum value.
+    private func rareStorageForUnknownField(in slot: FieldSlot) -> RareStorage {
+        switch slot {
+        case .field: return uniqueRareStorage()
+        case .extensionField(_, let storage): return storage
         }
     }
 

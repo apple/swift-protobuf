@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/ExtensionStorage+BinaryEncoding.swift - Binary encoding for extensions
+// Sources/SwiftProtobuf/RareStorage+BinaryEncoding.swift - Binary encoding for extensions
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Binary encoding support for `ExtensionStorage`.
+/// Binary encoding support for `RareStorage`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Serializes the extension fields in the receiver to the given encoder.
     func serializeBytes(into encoder: inout BinaryEncoder, options: BinaryEncodingOptions) throws {
         try forEachStoredValueReversed { _, value in
@@ -51,7 +51,7 @@ extension ExtensionStorage {
         _ body: (UInt32, borrowing ExtensionValueStorage) throws -> Void
     ) rethrows {
         guard let entries else { return }
-        var i = entryCount
+        var i = Int(entryCount)
         while i > 0 {
             i &-= 1
             try body(entries[i].fieldNumber, entries[i].value)

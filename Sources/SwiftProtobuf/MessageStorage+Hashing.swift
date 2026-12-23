@@ -26,96 +26,91 @@ extension MessageStorage {
     /// differently from one where that field is not present but has a default defined to be 100.
     @inline(never)
     func hash(into hasher: inout Hasher) {
-        // Hash all of the trivial values (including has-bits and oneof discriminators) as a single
-        // slice of bytes up front.
-        let firstNontrivialStorageOffset = schema.firstNontrivialOffset
-        if firstNontrivialStorageOffset != 0 {
-            withUnsafeMutablePointerToElements { elements in
-                hasher.combine(bytes: UnsafeRawBufferPointer(start: elements, count: firstNontrivialStorageOffset))
+        withUnsafeMutablePointers { headerPtr, elementsPtr in
+            let schema = headerPtr.pointee.schema
+            // Hash all of the trivial values (including has-bits and oneof discriminators) as a single
+            // slice of bytes up front.
+            let firstNontrivialStorageOffset = schema.firstNontrivialOffset
+            if firstNontrivialStorageOffset != 0 {
+                hasher.combine(bytes: UnsafeRawBufferPointer(start: elementsPtr, count: firstNontrivialStorageOffset))
             }
-        }
-        if !unknownFields.data.isEmpty {
-            hasher.combine(unknownFields.data)
-        }
-        // An empty extension storage contributes nothing to the hash, so a message whose extension
-        // storage was never allocated hashes the same as one whose storage is allocated but empty.
-        extensionStorage?.hash(into: &hasher)
+            // An empty rare storage contributes nothing to the hash, so a message whose rare storage
+            // was never allocated hashes the same as one whose storage is allocated but empty.
+            headerPtr.pointee.rareStorage?.hash(into: &hasher)
 
-        // If the message contains only trivial fields, we are done since we hashed them above.
-        guard firstNontrivialStorageOffset != schema.storageSize else {
-            return
-        }
+            // If the message contains only trivial fields, we are done since we hashed them above.
+            guard firstNontrivialStorageOffset != schema.storageSize else {
+                return
+            }
 
-        for field in schema.fields {
-            switch field.fieldMode.cardinality {
-            case .map:
-                guard isPresent(field) else { continue }
-                hashMapField(field, into: &hasher)
+            let base = UnsafeMutableRawPointer(elementsPtr)
+            for field in schema.fields {
+                switch field.fieldMode.cardinality {
+                case .map:
+                    guard isPresent(field) else { continue }
+                    hashMapField(field, into: &hasher)
 
-            case .array:
-                guard isPresent(field) else { continue }
-                switch field.rawFieldType {
-                case .bool:
-                    hashField(field, into: &hasher, type: [Bool].self)
-                case .bytes:
-                    hashField(field, into: &hasher, type: [Data].self)
-                case .double:
-                    hashField(field, into: &hasher, type: [Double].self)
-                case .enum:
-                    forEachRawValue(inAssumedPresentRepeatedEnumField: field) {
-                        $0.hash(into: &hasher)
-                        return .continue
+                case .array:
+                    guard isPresent(field) else { continue }
+                    let offset = schema.byteOffset(of: field)
+                    switch field.rawFieldType {
+                    case .bool:
+                        hasher.combine((base + offset).bindMemory(to: [Bool].self, capacity: 1).pointee)
+                    case .bytes:
+                        hasher.combine((base + offset).bindMemory(to: [Data].self, capacity: 1).pointee)
+                    case .double:
+                        hasher.combine((base + offset).bindMemory(to: [Double].self, capacity: 1).pointee)
+                    case .enum:
+                        forEachRawValue(inAssumedPresentRepeatedEnumField: field) {
+                            $0.hash(into: &hasher)
+                            return .continue
+                        }
+                    case .group, .message:
+                        forEachMessage(inAssumedPresentRepeatedMessageField: field) {
+                            $0.hash(into: &hasher)
+                            return .continue
+                        }
+                    case .fixed32, .uint32:
+                        hasher.combine((base + offset).bindMemory(to: [UInt32].self, capacity: 1).pointee)
+                    case .fixed64, .uint64:
+                        hasher.combine((base + offset).bindMemory(to: [UInt64].self, capacity: 1).pointee)
+                    case .float:
+                        hasher.combine((base + offset).bindMemory(to: [Float].self, capacity: 1).pointee)
+                    case .int32, .sfixed32, .sint32:
+                        hasher.combine((base + offset).bindMemory(to: [Int32].self, capacity: 1).pointee)
+                    case .int64, .sfixed64, .sint64:
+                        hasher.combine((base + offset).bindMemory(to: [Int64].self, capacity: 1).pointee)
+                    case .string:
+                        hasher.combine((base + offset).bindMemory(to: [String].self, capacity: 1).pointee)
+                    default:
+                        preconditionFailure("Unreachable")
                     }
-                case .group, .message:
-                    forEachMessage(inAssumedPresentRepeatedMessageField: field) {
-                        $0.hash(into: &hasher)
-                        return .continue
+
+                case .scalar:
+                    switch field.rawFieldType {
+                    case .bytes:
+                        guard isPresent(field) else { continue }
+                        let offset = schema.byteOffset(of: field)
+                        hasher.combine((base + offset).bindMemory(to: Data.self, capacity: 1).pointee)
+
+                    case .group, .message:
+                        guard isPresent(field) else { continue }
+                        messageStorage(forAssumedPresentSingularMessageField: field).hash(into: &hasher)
+
+                    case .string:
+                        guard isPresent(field) else { continue }
+                        let offset = schema.byteOffset(of: field)
+                        hasher.combine((base + offset).bindMemory(to: String.self, capacity: 1).pointee)
+
+                    default:
+                        // Do nothing. Trivial fields were hashed above.
+                        continue
                     }
-                case .fixed32, .uint32:
-                    hashField(field, into: &hasher, type: [UInt32].self)
-                case .fixed64, .uint64:
-                    hashField(field, into: &hasher, type: [UInt64].self)
-                case .float:
-                    hashField(field, into: &hasher, type: [Float].self)
-                case .int32, .sfixed32, .sint32:
-                    hashField(field, into: &hasher, type: [Int32].self)
-                case .int64, .sfixed64, .sint64:
-                    hashField(field, into: &hasher, type: [Int64].self)
-                case .string:
-                    hashField(field, into: &hasher, type: [String].self)
+
                 default:
                     preconditionFailure("Unreachable")
                 }
-
-            case .scalar:
-                switch field.rawFieldType {
-                case .bytes:
-                    guard isPresent(field) else { continue }
-                    hashField(field, into: &hasher, type: Data.self)
-
-                case .group, .message:
-                    guard isPresent(field) else { continue }
-                    messageStorage(forAssumedPresentSingularMessageField: field).hash(into: &hasher)
-
-                case .string:
-                    guard isPresent(field) else { continue }
-                    hashField(field, into: &hasher, type: String.self)
-
-                default:
-                    // Do nothing. Trivial fields were hashed above.
-                    continue
-                }
-
-            default:
-                preconditionFailure("Unreachable")
             }
-        }
-    }
-
-    /// Hashes the value of the field, given the expected type of that field.
-    private func hashField<T: Hashable>(_ field: MessageSchema.Field, into hasher: inout Hasher, type: T.Type) {
-        withTypedPointer(for: field, as: T.self) { pointer in
-            hasher.combine(pointer.pointee)
         }
     }
 }

@@ -21,15 +21,6 @@ add_library(SwiftProtobuf
   ExtensionField.swift
   ExtensionMap.swift
   ExtensionSchema.swift
-  ExtensionStorage.swift
-  ExtensionStorage+BinaryEncoding.swift
-  ExtensionStorage+JSONDecoding.swift
-  ExtensionStorage+JSONEncoding.swift
-  ExtensionStorage+Modify.swift
-  ExtensionStorage+ModifyHelpers.swift
-  ExtensionStorage+TextDecoding.swift
-  ExtensionStorage+TextEncoding.swift
-  ExtensionStorage+Witnesses.swift
   ExtensionValueStorage.swift
   ExtensionValueStorage+Testing.swift
   field_mask.pb.swift
@@ -87,6 +78,15 @@ add_library(SwiftProtobuf
   PresentFieldValue+BinaryEncoding.swift
   ProtobufAPIVersionCheck.swift
   ProtobufMapParticipant.swift
+  RareStorage.swift
+  RareStorage+BinaryEncoding.swift
+  RareStorage+JSONDecoding.swift
+  RareStorage+JSONEncoding.swift
+  RareStorage+Modify.swift
+  RareStorage+ModifyHelpers.swift
+  RareStorage+TextDecoding.swift
+  RareStorage+TextEncoding.swift
+  RareStorage+Witnesses.swift
   ReflectionTable.swift
   SchemaBase128Decoding.swift
   source_context.pb.swift

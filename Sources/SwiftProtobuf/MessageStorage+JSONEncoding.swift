@@ -138,7 +138,9 @@ extension MessageStorage {
                     }
                 }
             }
-            try extensionStorage?.serializeJSON(into: &encoder, options: options)
+            try withUnsafeMutablePointerToHeader { headerPtr in
+                try headerPtr.pointee.rareStorage?.serializeJSON(into: &encoder, options: options)
+            }
         }
     }
 

@@ -260,10 +260,11 @@ private func usesSharedEmptyExtensionStorage(_ message: MessageType) -> Bool {
         #expect(fresh == MessageType())
         #expect(usesSharedEmptyExtensionStorage(fresh))
 
-        // Decoding fields that aren't known extensions keeps them as unknown fields without
-        // allocating extension storage.
+        // Decoding fields that aren't known extensions keeps them as unknown fields in rare storage
+        // without allocating an extension entries buffer.
         let unknownOnly = try MessageType(serializedBytes: [8, 1])
-        #expect(usesSharedEmptyExtensionStorage(unknownOnly))
+        #expect(!unknownOnly._protobuf_extensionStorage().hasAllocatedExtensionEntries)
+        #expect(storedFieldNumbers(unknownOnly).isEmpty)
         #expect(unknownOnly.unknownFields.data == Data([8, 1]))
 
         // Decoding a known extension allocates the storage.
@@ -579,5 +580,111 @@ private func usesSharedEmptyExtensionStorage(_ message: MessageType) -> Bool {
             #expect(!tracker2Freed)
         }
         #expect(tracker2Freed)
+    }
+
+    @Test func messageStorageHeaderFitsInTwoWords() {
+        #expect(MemoryLayout<MessageStorageHeader>.size == 2 * MemoryLayout<AnyObject>.stride)
+    }
+
+    @Test func nestedCopyOnWriteSharesRareStorageAcrossRegularFieldMutations() {
+        var original = SwiftProtoTesting_TestAllTypes()
+        original.optionalInt32 = 1
+        original.unknownFields.append(protobufData: Data([0xF8, 0x07, 0x01]))
+
+        var copy = original
+        let originalRareID = ObjectIdentifier(original._protobuf_extensionStorage())
+        // Mutating a regular field copies `MessageStorage` but shares `RareStorage`.
+        copy.optionalInt32 = 2
+        #expect(
+            ObjectIdentifier(copy._protobuf_messageStorage(accessToken: MessageStorageToken()))
+                != ObjectIdentifier(original._protobuf_messageStorage(accessToken: MessageStorageToken()))
+        )
+        #expect(ObjectIdentifier(copy._protobuf_extensionStorage()) == originalRareID)
+        #expect(copy.unknownFields.data == original.unknownFields.data)
+
+        // Mutating `unknownFields` on `copy` triggers nested CoW on `RareStorage` without affecting `original`.
+        copy.unknownFields.append(protobufData: Data([0xF8, 0x07, 0x02]))
+        let copyRareID = ObjectIdentifier(copy._protobuf_extensionStorage())
+        #expect(copyRareID != originalRareID)
+        #expect(original.unknownFields.data == Data([0xF8, 0x07, 0x01]))
+        #expect(copy.unknownFields.data == Data([0xF8, 0x07, 0x01, 0xF8, 0x07, 0x02]))
+
+        // Subsequent mutations to a uniquely referenced `RareStorage` happen in place without reallocation.
+        copy.unknownFields.append(protobufData: Data([0xF8, 0x07, 0x03]))
+        #expect(ObjectIdentifier(copy._protobuf_extensionStorage()) == copyRareID)
+        #expect(!copy._protobuf_extensionStorage().hasAllocatedExtensionEntries)
+    }
+
+    @Test func nestedCopyOnWriteSharesExtensionsAndIsolatesOnExtensionMutation() {
+        var original = SwiftProtoTesting_TestFieldOrderings()
+        original.myInt = 10
+        original.SwiftProtoTesting_myExtensionInt = 42
+        original.SwiftProtoTesting_myExtensionString = "shared"
+        original.unknownFields.append(protobufData: Data([0xF8, 0x07, 0x01]))
+
+        let originalRareID = ObjectIdentifier(original._protobuf_extensionStorage())
+        var copy = original
+        copy.myInt = 20
+
+        // `MessageStorage` diverged, but `RareStorage` is still shared with zero allocations.
+        #expect(
+            ObjectIdentifier(copy._protobuf_messageStorage(accessToken: MessageStorageToken()))
+                != ObjectIdentifier(original._protobuf_messageStorage(accessToken: MessageStorageToken()))
+        )
+        #expect(ObjectIdentifier(copy._protobuf_extensionStorage()) == originalRareID)
+
+        // Equal regular fields restore O(1) equality with shared `RareStorage`.
+        copy.myInt = 10
+        #expect(copy == original)
+        #expect(copy.hashValue == original.hashValue)
+
+        // Mutating an extension on `copy` triggers nested CoW on `RareStorage`.
+        copy.SwiftProtoTesting_myExtensionInt = 99
+        let copyRareID = ObjectIdentifier(copy._protobuf_extensionStorage())
+        #expect(copyRareID != originalRareID)
+        #expect(original.SwiftProtoTesting_myExtensionInt == 42)
+        #expect(copy.SwiftProtoTesting_myExtensionInt == 99)
+        #expect(copy.SwiftProtoTesting_myExtensionString == "shared")
+        #expect(copy.unknownFields.data == Data([0xF8, 0x07, 0x01]))
+
+        // Subsequent extension mutations on unique `RareStorage` reuse it in place.
+        copy.SwiftProtoTesting_myExtensionString = "updated"
+        #expect(ObjectIdentifier(copy._protobuf_extensionStorage()) == copyRareID)
+    }
+
+    @Test func emptyUnknownFieldsAssignmentIsNoOpOnFreshMessage() {
+        var fresh = MessageType()
+        let initialStorageID = ObjectIdentifier(fresh._protobuf_messageStorage(accessToken: MessageStorageToken()))
+        fresh.unknownFields = UnknownStorage()
+        #expect(
+            ObjectIdentifier(fresh._protobuf_messageStorage(accessToken: MessageStorageToken())) == initialStorageID
+        )
+        #expect(usesSharedEmptyExtensionStorage(fresh))
+
+        // Clearing non-empty unknown fields via assignment isolates and equals an unallocated message.
+        var populated = MessageType()
+        populated.unknownFields.append(protobufData: Data([8, 1]))
+        var cleared = populated
+        cleared.unknownFields = UnknownStorage()
+        #expect(populated.unknownFields.data == Data([8, 1]))
+        #expect(cleared.unknownFields.data.isEmpty)
+        #expect(cleared == fresh)
+        #expect(cleared.hashValue == fresh.hashValue)
+    }
+
+    @Test func decodingUnknownEnumExtensionValuesReusesUniqueRareStorage() throws {
+        var msg = MessageType()
+        msg.SwiftProtoTesting_optionalInt32Extension = 1
+        let rareID = ObjectIdentifier(msg._protobuf_extensionStorage())
+
+        // Field 21 (optional_nested_enum_extension, varint tag 0xA8 0x01) with unknown values 99, 100
+        // and field 51 (repeated_nested_enum_extension, packed tag 0x9A 0x03) with valid .foo (1) and unknown 101.
+        let wire: [UInt8] = [0xA8, 0x01, 0x63, 0xA8, 0x01, 0x64, 0x9A, 0x03, 0x02, 0x01, 0x65]
+        try msg.merge(serializedBytes: wire, extensions: SwiftProtoTesting_Unittest_Extensions)
+
+        #expect(ObjectIdentifier(msg._protobuf_extensionStorage()) == rareID)
+        #expect(msg.SwiftProtoTesting_optionalInt32Extension == 1)
+        #expect(msg.SwiftProtoTesting_repeatedNestedEnumExtension == [.foo])
+        #expect(msg.unknownFields.data == Data([0xA8, 0x01, 0x63, 0xA8, 0x01, 0x64, 0x9A, 0x03, 0x01, 0x65]))
     }
 }

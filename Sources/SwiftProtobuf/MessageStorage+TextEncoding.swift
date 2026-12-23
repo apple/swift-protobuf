@@ -56,9 +56,13 @@ extension MessageStorage {
         // Unlike C++, we follow upb's behavior which does not interleave extension fields with
         // normal fields in numeric order. Instead, we emit all normal fields first in numeric
         // order, then all extension fields in numeric order, and finally any unknown fields.
-        extensionStorage?.serializeText(into: &encoder, options: options)
-        if options.printUnknownFields {
-            emitUnknownFields(bytes: unknownFields.data, into: &encoder)
+        withUnsafeMutablePointerToHeader { headerPtr in
+            if let rare = headerPtr.pointee.rareStorage {
+                rare.serializeText(into: &encoder, options: options)
+                if options.printUnknownFields {
+                    emitUnknownFields(bytes: rare.unknownFields.data, into: &encoder)
+                }
+            }
         }
     }
 

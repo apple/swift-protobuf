@@ -397,7 +397,7 @@ internal struct BinaryEncoder: ~Copyable {
     }
 }
 
-// Higher-level field serialization methods shared by `MessageStorage`, `ExtensionStorage`, and
+// Higher-level field serialization methods shared by `MessageStorage`, `RareStorage`, and
 // `PresentFieldValue`.
 extension BinaryEncoder {
     /// Serializes the field tag, length, and payload for a `bytes` field.

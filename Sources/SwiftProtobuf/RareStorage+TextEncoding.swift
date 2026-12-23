@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/ExtensionStorage+TextEncoding.swift - Text format encoding for extensions
+// Sources/SwiftProtobuf/RareStorage+TextEncoding.swift - Text format encoding for extensions
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Text format encoding support for `ExtensionStorage`.
+/// Text format encoding support for `RareStorage`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Serializes the extension fields in the receiver to the given text format encoder.
     func serializeText(into encoder: inout TextFormatEncoder, options: TextFormatEncodingOptions) {
         forEachStoredValue { _, value in

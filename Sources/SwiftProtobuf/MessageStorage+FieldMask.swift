@@ -555,15 +555,16 @@ extension MessageStorage {
                 }
             }
 
-            if let sourceExtensions = source.extensionStorage, !sourceExtensions.isEmpty {
-                dest.allocatedExtensionStorage().mergeAllPresentExtensions(
-                    from: sourceExtensions,
-                    pendingSubmessages: &stack
-                )
-            }
-
-            if !source.unknownFields.data.isEmpty {
-                dest.unknownFields.append(protobufData: source.unknownFields.data)
+            if let sourceRare = source.rareStorage {
+                if sourceRare.hasExtensions {
+                    dest.uniqueRareStorage().mergeAllPresentExtensions(
+                        from: sourceRare,
+                        pendingSubmessages: &stack
+                    )
+                }
+                if !sourceRare.unknownFields.data.isEmpty {
+                    dest.uniqueRareStorage().unknownFields.append(protobufData: sourceRare.unknownFields.data)
+                }
             }
         }
     }
@@ -850,10 +851,10 @@ extension MessageStorage {
     }
 }
 
-extension ExtensionStorage {
+extension RareStorage {
     /// Merges all extension values from `source` into this storage, matching C++ `ExtensionSet::MergeFrom` semantics.
     internal func mergeAllPresentExtensions(
-        from source: ExtensionStorage,
+        from source: RareStorage,
         pendingSubmessages: inout [(dest: MessageStorage, source: MessageStorage)]
     ) {
         // `self` is mutated while `source`'s values are borrowed, so they must not be the same storage.

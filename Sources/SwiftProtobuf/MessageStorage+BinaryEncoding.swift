@@ -202,8 +202,10 @@ extension MessageStorage {
 
         // Write sections in reverse wire order so the final bytes appear as:
         // [normal fields (ascending)] [unknown fields] [extensions (ascending)].
-        try extensionStorage?.serializeBytes(into: &encoder, options: options)
-        try encoder.prependUnknown(data: unknownFields.data)
+        if let rare = header.rareStorage {
+            try rare.serializeBytes(into: &encoder, options: options)
+            try encoder.prependUnknown(data: rare.unknownFields.data)
+        }
 
         try schema.forEachFieldReversed { field in
             guard isPresent(field) else { return }

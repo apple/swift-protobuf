@@ -49,7 +49,7 @@ extension MessageStorage {
                             throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
                         }
                     }
-                    try allocatedExtensionStorage().decodeNextExtension(ext, from: &reader)
+                    try uniqueRareStorage().decodeNextExtension(ext, from: &reader)
                 case .unknown:
                     try reader.skipField(wasNameAlreadyConsumed: true)
                 }

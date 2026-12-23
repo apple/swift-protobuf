@@ -49,65 +49,61 @@ extension MessageStorage {
             return true
         }
 
-        // Compare all of the trivial values (including has-bits and oneof discriminators) in bitwise
-        // fashion up front.
-        let firstNontrivialStorageOffset = schema.firstNontrivialOffset
-        if firstNontrivialStorageOffset != 0 {
-            let trivialEqual = withUnsafeMutablePointerToElements { lhsElements in
-                other.withUnsafeMutablePointerToElements { rhsElements in
-                    memcmp(lhsElements, rhsElements, firstNontrivialStorageOffset) == 0
+        return withUnsafeMutablePointers { lhsHeader, lhsElements in
+            other.withUnsafeMutablePointers { rhsHeader, rhsElements in
+                let schema = lhsHeader.pointee.schema
+                // Compare all of the trivial values (including has-bits and oneof discriminators) in bitwise
+                // fashion up front.
+                let firstNontrivialStorageOffset = schema.firstNontrivialOffset
+                if firstNontrivialStorageOffset != 0 {
+                    if memcmp(lhsElements, rhsElements, firstNontrivialStorageOffset) != 0 {
+                        return false
+                    }
                 }
-            }
-            if !trivialEqual {
-                return false
-            }
-        }
-        if (!unknownFields.data.isEmpty || !other.unknownFields.data.isEmpty)
-            && unknownFields.data != other.unknownFields.data
-        {
-            return false
-        }
-        // A message whose extension storage was never allocated is equal to one whose extension
-        // storage is allocated but empty.
-        if extensionStorage !== other.extensionStorage
-            && !(extensionStorage ?? .empty).isEqual(to: other.extensionStorage ?? .empty)
-        {
-            return false
-        }
+                // A message whose rare storage was never allocated is equal to one whose rare storage is
+                // allocated but empty, and two messages sharing the same rare storage short-circuit in O(1).
+                let lhsRare = lhsHeader.pointee.rareStorage
+                let rhsRare = rhsHeader.pointee.rareStorage
+                if lhsRare !== rhsRare && !(lhsRare ?? .empty).isEqual(to: rhsRare ?? .empty) {
+                    return false
+                }
 
-        // If the message contains only trivial fields, we are done since we compared them above.
-        guard firstNontrivialStorageOffset != schema.storageSize else {
-            return true
-        }
+                // If the message contains only trivial fields, we are done since we compared them above.
+                guard firstNontrivialStorageOffset != schema.storageSize else {
+                    return true
+                }
 
-        // Because the memcmp above already verified that all has-bits and oneof discriminators
-        // match, every field has identical presence in `self` and `other`.
-        for field in schema.fields {
-            switch field.fieldMode.cardinality {
-            case .map:
-                guard isPresent(field) else { continue }
-                guard isMapField(field, equalToSameFieldIn: other) else { return false }
+                let lhsBase = UnsafeMutableRawPointer(lhsElements)
+                let rhsBase = UnsafeMutableRawPointer(rhsElements)
 
-            case .array:
-                guard isPresent(field) else { continue }
-                switch field.rawFieldType {
-                case .bool:
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Bool].self) else {
-                        return false
-                    }
-                case .bytes:
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Data].self) else {
-                        return false
-                    }
-                case .double:
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Double].self) else {
-                        return false
-                    }
-                case .enum:
-                    let offset = schema.byteOffset(of: field)
-                    let resolvedEnumSchema = enumSchema(for: field)
-                    let isEqual = withRawPointer(at: offset) { lhsPointer in
-                        other.withRawPointer(at: offset) { rhsPointer in
+                // Because the memcmp above already verified that all has-bits and oneof discriminators
+                // match, every field has identical presence in `self` and `other`.
+                for field in schema.fields {
+                    switch field.fieldMode.cardinality {
+                    case .map:
+                        guard isPresent(field) else { continue }
+                        guard isMapField(field, equalToSameFieldIn: other) else { return false }
+
+                    case .array:
+                        guard isPresent(field) else { continue }
+                        let offset = schema.byteOffset(of: field)
+                        switch field.rawFieldType {
+                        case .bool:
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: [Bool].self) else {
+                                return false
+                            }
+                        case .bytes:
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: [Data].self) else {
+                                return false
+                            }
+                        case .double:
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: [Double].self) else {
+                                return false
+                            }
+                        case .enum:
+                            let lhsPointer = lhsBase + offset
+                            let rhsPointer = rhsBase + offset
+                            let resolvedEnumSchema = schema.enumSchema(for: field)
                             var lhsCount = 0
                             var rhsCount = 0
                             withUnsafeMutablePointer(to: &lhsCount) {
@@ -132,16 +128,11 @@ extension MessageStorage {
                                 }
                                 guard lhsValue == rhsValue else { return false }
                             }
-                            return true
-                        }
-                    }
-                    guard isEqual else { return false }
 
-                case .group, .message:
-                    let offset = schema.byteOffset(of: field)
-                    let submessageSchema = messageSchema(for: field)
-                    let isEqual = withRawPointer(at: offset) { lhsPointer in
-                        other.withRawPointer(at: offset) { rhsPointer in
+                        case .group, .message:
+                            let lhsPointer = lhsBase + offset
+                            let rhsPointer = rhsBase + offset
+                            let submessageSchema = schema.messageSchema(for: field)
                             var lhsCount = 0
                             var rhsCount = 0
                             withUnsafeMutablePointer(to: &lhsCount) {
@@ -170,99 +161,93 @@ extension MessageStorage {
                                     return false
                                 }
                             }
-                            return true
-                        }
-                    }
-                    guard isEqual else { return false }
 
-                case .fixed32, .uint32:
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [UInt32].self) else {
-                        return false
+                        case .fixed32, .uint32:
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: [UInt32].self) else {
+                                return false
+                            }
+                        case .fixed64, .uint64:
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: [UInt64].self) else {
+                                return false
+                            }
+                        case .float:
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: [Float].self) else {
+                                return false
+                            }
+                        case .int32, .sfixed32, .sint32:
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: [Int32].self) else {
+                                return false
+                            }
+                        case .int64, .sfixed64, .sint64:
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: [Int64].self) else {
+                                return false
+                            }
+                        case .string:
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: [String].self) else {
+                                return false
+                            }
+                        default:
+                            preconditionFailure("Unreachable")
+                        }
+
+                    case .scalar:
+                        switch field.rawFieldType {
+                        case .bytes:
+                            guard isPresent(field) else { continue }
+                            let offset = schema.byteOffset(of: field)
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: Data.self) else {
+                                return false
+                            }
+
+                        case .group, .message:
+                            guard isPresent(field) else { continue }
+                            let offset = schema.byteOffset(of: field)
+                            let submessageSchema = schema.messageSchema(for: field)
+                            var lhsStorage: Unmanaged<MessageStorage>? = nil
+                            var rhsStorage: Unmanaged<MessageStorage>? = nil
+                            withUnsafeMutablePointer(to: &lhsStorage) {
+                                submessageSchema.invokeWitness(
+                                    .messageGetStorage(pointer: lhsBase + offset, result: $0)
+                                )
+                            }
+                            withUnsafeMutablePointer(to: &rhsStorage) {
+                                submessageSchema.invokeWitness(
+                                    .messageGetStorage(pointer: rhsBase + offset, result: $0)
+                                )
+                            }
+                            guard lhsStorage!.takeUnretainedValue().isEqual(to: rhsStorage!.takeUnretainedValue())
+                            else {
+                                return false
+                            }
+
+                        case .string:
+                            guard isPresent(field) else { continue }
+                            let offset = schema.byteOffset(of: field)
+                            guard Self.isFieldEqual(lhsBase + offset, rhsBase + offset, type: String.self) else {
+                                return false
+                            }
+
+                        default:
+                            // Do nothing. The fields were all bitwise-compared above.
+                            continue
+                        }
+
+                    default:
+                        preconditionFailure("Unreachable")
                     }
-                case .fixed64, .uint64:
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [UInt64].self) else {
-                        return false
-                    }
-                case .float:
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Float].self) else {
-                        return false
-                    }
-                case .int32, .sfixed32, .sint32:
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Int32].self) else {
-                        return false
-                    }
-                case .int64, .sfixed64, .sint64:
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [Int64].self) else {
-                        return false
-                    }
-                case .string:
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: [String].self) else {
-                        return false
-                    }
-                default:
-                    preconditionFailure("Unreachable")
                 }
-
-            case .scalar:
-                switch field.rawFieldType {
-                case .bytes:
-                    guard isPresent(field) else { continue }
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: Data.self) else {
-                        return false
-                    }
-
-                case .group, .message:
-                    guard isPresent(field) else { continue }
-                    let offset = schema.byteOffset(of: field)
-                    let submessageSchema = messageSchema(for: field)
-                    let lhsSubmessage = withRawPointer(at: offset) { lhsPointer -> MessageStorage in
-                        var lhsStorage: Unmanaged<MessageStorage>? = nil
-                        withUnsafeMutablePointer(to: &lhsStorage) {
-                            submessageSchema.invokeWitness(.messageGetStorage(pointer: lhsPointer, result: $0))
-                        }
-                        return lhsStorage!.takeUnretainedValue()
-                    }
-                    let rhsSubmessage = other.withRawPointer(at: offset) { rhsPointer -> MessageStorage in
-                        var rhsStorage: Unmanaged<MessageStorage>? = nil
-                        withUnsafeMutablePointer(to: &rhsStorage) {
-                            submessageSchema.invokeWitness(.messageGetStorage(pointer: rhsPointer, result: $0))
-                        }
-                        return rhsStorage!.takeUnretainedValue()
-                    }
-                    guard lhsSubmessage.isEqual(to: rhsSubmessage) else {
-                        return false
-                    }
-
-                case .string:
-                    guard isPresent(field) else { continue }
-                    guard isAssumedPresentField(field, equalToSameFieldIn: other, type: String.self) else {
-                        return false
-                    }
-
-                default:
-                    // Do nothing. The fields were all bitwise-compared above.
-                    continue
-                }
-
-            default:
-                preconditionFailure("Unreachable")
+                return true
             }
         }
-        return true
     }
 
-    /// Returns whether the given assumed-present field in the receiver is equal to the same field
-    /// in the other storage, given the expected type of that field.
-    private func isAssumedPresentField<T: Equatable>(
-        _ field: MessageSchema.Field,
-        equalToSameFieldIn other: MessageStorage,
+    /// Returns whether two assumed-present field slots at the given pointers are equal.
+    @inline(__always)
+    private static func isFieldEqual<T: Equatable>(
+        _ lhs: UnsafeMutableRawPointer,
+        _ rhs: UnsafeMutableRawPointer,
         type: T.Type
     ) -> Bool {
-        let offset = schema.byteOffset(of: field)
-        return withTypedPointer(at: offset, as: T.self) { selfPointer in
-            other.withTypedPointer(at: offset, as: T.self) { otherPointer in
-                selfPointer.pointee == otherPointer.pointee
-            }
-        }
+        lhs.bindMemory(to: T.self, capacity: 1).pointee == rhs.bindMemory(to: T.self, capacity: 1).pointee
     }
 }
