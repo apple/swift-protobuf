@@ -57,14 +57,35 @@ final class Test_GeneratorOptions: XCTestCase {
         let first = try mappingFile(#"mapping { module_name: "One" proto_file_path: "a.proto" }"#)
         let second = try mappingFile(#"mapping { module_name: "Two" proto_file_path: "a.proto" }"#)
         XCTAssertThrowsError(try loadMappings([first, second])) { error in
+            let expected = ProtoFileToModuleMappings.LoadError.conflictingProtoPathMappings(
+                path: "a.proto",
+                firstModule: "One",
+                firstMappingFile: first,
+                secondModule: "Two",
+                secondMappingFile: second
+            )
+            let message = String(describing: error)
+            XCTAssertTrue(message.contains(first))
+            XCTAssertTrue(message.contains(second))
+            XCTAssertTrue(message.contains(String(describing: expected)))
+        }
+    }
+
+    func testSelfConflictingModuleMapping() throws {
+        let path = try mappingFile(
+            """
+            mapping { module_name: "One" proto_file_path: "a.proto" }
+            mapping { module_name: "Two" proto_file_path: "a.proto" }
+            """
+        )
+        XCTAssertThrowsError(try loadMappings([path])) { error in
             let expected = ProtoFileToModuleMappings.LoadError.duplicateProtoPathMapping(
                 path: "a.proto",
                 firstModule: "One",
                 secondModule: "Two"
             )
             let message = String(describing: error)
-            XCTAssertTrue(message.contains(first))
-            XCTAssertTrue(message.contains(second))
+            XCTAssertTrue(message.contains(path))
             XCTAssertTrue(message.contains(String(describing: expected)))
         }
     }

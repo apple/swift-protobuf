@@ -31,6 +31,14 @@ public struct ProtoFileToModuleMappings {
         case entryHasNoProtoPaths(mappingIndex: Int)
         /// The given proto path was listed for both modules.
         case duplicateProtoPathMapping(path: String, firstModule: String, secondModule: String)
+        /// The given proto path was listed for different modules in two mapping files.
+        case conflictingProtoPathMappings(
+            path: String,
+            firstModule: String,
+            firstMappingFile: String,
+            secondModule: String,
+            secondMappingFile: String
+        )
     }
 
     /// Proto file name to module name.
@@ -105,6 +113,49 @@ public struct ProtoFileToModuleMappings {
                     // Was a repeat, just allow it.
                 } else {
                     builder[path] = mapping.moduleName
+                }
+            }
+        }
+        self.mappings = builder
+        self.hasMappings = initialCount != builder.count
+    }
+
+    /// Merges already-parsed module mappings from multiple files.  Raises LoadError.
+    package init(
+        mergingModuleMappings mappingsByFile: [(path: String, mappings: SwiftProtobuf_GenSwift_ModuleMappings)],
+        swiftProtobufModuleName: String?
+    ) throws {
+        self.swiftProtobufModuleName = swiftProtobufModuleName ?? defaultSwiftProtobufModuleName
+        var builder = wktMappings(swiftProtobufModuleName: self.swiftProtobufModuleName)
+        let initialCount = builder.count
+        var mappingFileForProtoPath: [String: String] = [:]
+        for (mappingFile, mappings) in mappingsByFile {
+            for mapping in mappings.mapping {
+                for path in mapping.protoFilePath {
+                    if let existing = builder[path] {
+                        if existing != mapping.moduleName {
+                            if let firstMappingFile = mappingFileForProtoPath[path], firstMappingFile != mappingFile {
+                                throw LoadError.conflictingProtoPathMappings(
+                                    path: path,
+                                    firstModule: existing,
+                                    firstMappingFile: firstMappingFile,
+                                    secondModule: mapping.moduleName,
+                                    secondMappingFile: mappingFile
+                                )
+                            }
+                            throw LoadError.duplicateProtoPathMapping(
+                                path: path,
+                                firstModule: existing,
+                                secondModule: mapping.moduleName
+                            )
+                        }
+                        // Was a repeat, just allow it.
+                    } else {
+                        builder[path] = mapping.moduleName
+                    }
+                    if mappingFileForProtoPath[path] == nil {
+                        mappingFileForProtoPath[path] = mappingFile
+                    }
                 }
             }
         }
