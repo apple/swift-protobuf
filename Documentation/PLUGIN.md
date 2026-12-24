@@ -133,13 +133,19 @@ another proto file, those generated files might end up in different modules.
 This option allows you to specify that the code generated from the proto
 files will be distributed in multiple modules. This data is used during
 generation to then `import` the module and scope the types. This option
-takes the path of a file providing the mapping:
+takes one mapping file path per occurrence. Repeat it to combine files in
+command-line order.
 
 ```
-protoc --swift_opt=ProtoPathModuleMappings=[path.asciipb] --swift_out=. foo/bar/*.proto
+protoc --swift_opt=ProtoPathModuleMappings=common.asciipb \
+       --swift_opt=ProtoPathModuleMappings=app.asciipb \
+       --swift_out=. foo/bar/*.proto
 ```
 
-The format of that mapping file is defined in
+A proto path may appear more than once if each entry names the same module.
+Assigning the same path to different modules causes generation to fail.
+
+The format of each mapping file is defined in
 [swift_protobuf_module_mappings.proto](../Protos/SwiftProtobufPluginLibrary/swift_protobuf_module_mappings.proto),
 and files would look something like:
 
