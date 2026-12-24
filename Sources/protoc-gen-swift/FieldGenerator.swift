@@ -46,20 +46,22 @@ package enum FieldPresence {
 package enum SubmessageOrEnumReference: Equatable, Hashable {
     /// Describes the value type of a map field for weak schema resolution.
     package enum MapValueKind: Equatable, Hashable {
-        case message(protoFullName: String)
-        case `enum`(protoFullName: String)
+        case message(protoFullName: String, isBundled: Bool)
+        case `enum`(protoFullName: String, isBundled: Bool)
         case other
     }
 
     /// The field is a singular or repeated message or group type.
     ///
-    /// The associated values are the full Swift name of that type and its full proto name.
-    case message(swiftTypeName: String, protoFullName: String)
+    /// The associated values are the full Swift name of that type, its full proto name, and whether it is bundled in
+    /// `SwiftProtobuf`.
+    case message(swiftTypeName: String, protoFullName: String, isBundled: Bool)
 
     /// The field is a singular or repeated enum type.
     ///
-    /// The associated values are the full Swift name of that type and its full proto name.
-    case `enum`(swiftTypeName: String, protoFullName: String)
+    /// The associated values are the full Swift name of that type, its full proto name, and whether it is bundled in
+    /// `SwiftProtobuf`.
+    case `enum`(swiftTypeName: String, protoFullName: String, isBundled: Bool)
 
     /// The field is a map type.
     ///

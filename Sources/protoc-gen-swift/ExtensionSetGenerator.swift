@@ -56,13 +56,15 @@ class ExtensionSetGenerator {
                 let swiftSingularType = descriptor.swiftSingularType(namer: namer)
                 submessageOrEnumReference = .message(
                     swiftTypeName: swiftSingularType,
-                    protoFullName: descriptor.messageType!.fullName
+                    protoFullName: descriptor.messageType!.fullName,
+                    isBundled: descriptor.messageType!.file.isBundledProto
                 )
             case .enum:
                 let swiftSingularType = descriptor.swiftSingularType(namer: namer)
                 submessageOrEnumReference = .enum(
                     swiftTypeName: swiftSingularType,
-                    protoFullName: descriptor.enumType!.fullName
+                    protoFullName: descriptor.enumType!.fullName,
+                    isBundled: descriptor.enumType!.file.isBundledProto
                 )
             default:
                 submessageOrEnumReference = nil
@@ -140,8 +142,8 @@ class ExtensionSetGenerator {
             if let field = extensionSchemaCalculator.submessageOrEnumFields.first {
                 let resolver: String
                 switch field.kind {
-                case .message(let swiftTypeName, let protoFullName):
-                    if generatorOptions.experimentalWeakImports {
+                case .message(let swiftTypeName, let protoFullName, let isBundled):
+                    if generatorOptions.experimentalWeakImports && !isBundled {
                         let symbol = namer.dynamicSymbolName(
                             forProtoFullName: protoFullName,
                             suffix: "_getMessageSchema"
@@ -151,8 +153,8 @@ class ExtensionSetGenerator {
                     } else {
                         resolver = ".message(\(swiftTypeName).messageSchema)"
                     }
-                case .enum(let swiftTypeName, let protoFullName):
-                    if generatorOptions.experimentalWeakImports {
+                case .enum(let swiftTypeName, let protoFullName, let isBundled):
+                    if generatorOptions.experimentalWeakImports && !isBundled {
                         let symbol = namer.dynamicSymbolName(
                             forProtoFullName: protoFullName,
                             suffix: "_getEnumSchema"
@@ -191,6 +193,7 @@ class ExtensionSetGenerator {
             let getCall: String
             let setCall: String
             let modifyCalls: (slot: String, take: String, finish: String)?
+            let useWeakImport = generatorOptions.experimentalWeakImports && fieldDescriptor.usesWeakImportReference
             if fieldDescriptor.isRepeated {
                 getCall = "value(of: \(swiftFullExtensionName), default: \(defaultValue))"
                 setCall = "updateValue(of: \(swiftFullExtensionName), to: newValue)"
@@ -200,7 +203,7 @@ class ExtensionSetGenerator {
                     finish: "finishModifyRepeated(_protobuf_val, of: \(swiftFullExtensionName), slot: _protobuf_slot)"
                 )
             } else if isSingularMessage {
-                if generatorOptions.experimentalWeakImports {
+                if useWeakImport {
                     getCall = "messageValue(of: \(swiftFullExtensionName))"
                     modifyCalls = (
                         slot: "ensureWeakMessageModifySlot(for: \(swiftFullExtensionName))",
@@ -217,7 +220,7 @@ class ExtensionSetGenerator {
                     )
                 }
                 setCall = "updateValue(of: \(swiftFullExtensionName), to: newValue)"
-            } else if isSingularEnum && generatorOptions.experimentalWeakImports {
+            } else if isSingularEnum && useWeakImport {
                 getCall = "enumValue(of: \(swiftFullExtensionName), default: \(defaultValue))"
                 setCall = "updateEnumValue(of: \(swiftFullExtensionName), to: newValue)"
                 modifyCalls = nil
@@ -317,9 +320,9 @@ class ExtensionSetGenerator {
         var result = [String]()
         for e in extensions where e.fieldDescriptor.containingType.fullName == containingType {
             switch e.submessageOrEnumReference {
-            case .message(_, let protoFullName), .enum(_, let protoFullName):
+            case .message(_, let protoFullName, false), .enum(_, let protoFullName, false):
                 result.append(protoFullName)
-            case .map, nil:
+            case .message(_, _, true), .enum(_, _, true), .map, nil:
                 break
             }
         }
@@ -345,13 +348,13 @@ class ExtensionSetGenerator {
             let protoFullName: String
             let typeFile: FileDescriptor
             switch e.submessageOrEnumReference {
-            case .message(_, let name):
+            case .message(_, let name, false):
                 protoFullName = name
                 typeFile = e.fieldDescriptor.messageType!.file
-            case .enum(_, let name):
+            case .enum(_, let name, false):
                 protoFullName = name
                 typeFile = e.fieldDescriptor.enumType!.file
-            case .map, nil:
+            case .message(_, _, true), .enum(_, _, true), .map, nil:
                 continue
             }
             if firstExtensionFullName == nil {

@@ -158,7 +158,7 @@ struct MessageSchemaLimitsTests: ~Copyable {
                     number: $0 + 1,
                     type: .enum,
                     oneofIndex: 0,
-                    reference: .enum(swiftTypeName: "E\($0)", protoFullName: "pkg.E\($0)")
+                    reference: .enum(swiftTypeName: "E\($0)", protoFullName: "pkg.E\($0)", isBundled: false)
                 )
             }
         }
