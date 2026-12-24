@@ -61,18 +61,19 @@ add_library(SwiftProtobuf
   MessageSchema.swift
   MessageSchema+FieldMask.swift
   MessageStorage.swift
-  MessageStorage+BinaryDecoding.swift
-  MessageStorage+BinaryEncoding.swift
-  MessageStorage+Equality.swift
-  MessageStorage+FieldMask.swift
-  MessageStorage+Hashing.swift
-  MessageStorage+JSONDecoding.swift
-  MessageStorage+JSONEncoding.swift
   MessageStorage+Modify.swift
   MessageStorage+ModifyHelpers.swift
-  MessageStorage+TextDecoding.swift
-  MessageStorage+TextEncoding.swift
-  MessageStorage+Witnesses.swift
+  MessageStorageView.swift
+  MessageStorageView+BinaryDecoding.swift
+  MessageStorageView+BinaryEncoding.swift
+  MessageStorageView+Equality.swift
+  MessageStorageView+FieldMask.swift
+  MessageStorageView+Hashing.swift
+  MessageStorageView+JSONDecoding.swift
+  MessageStorageView+JSONEncoding.swift
+  MessageStorageView+TextDecoding.swift
+  MessageStorageView+TextEncoding.swift
+  MessageStorageView+Witnesses.swift
   MessageWitnesses.swift
   PresentFieldValue.swift
   PresentFieldValue+BinaryEncoding.swift

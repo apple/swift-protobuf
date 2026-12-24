@@ -20,31 +20,28 @@ import Foundation
 
 /// Binary encoding and decoding methods for messages.
 extension Message {
-    /// Returns a ``SwiftProtobufContiguousBytes`` instance containing the Protocol Buffer binary
-    /// format serialization of the message.
+    /// Returns a ``SwiftProtobufContiguousBytes`` instance containing the Protocol Buffer binary format serialization
+    /// of the message.
     ///
     /// - Parameters:
     ///   - options: The ``BinaryEncodingOptions`` to use.
-    /// - Returns: A ``SwiftProtobufContiguousBytes`` instance containing the binary serialization
-    /// of the message.
+    /// - Returns: A ``SwiftProtobufContiguousBytes`` instance containing the binary serialization of the message.
     ///
     /// - Throws: ``SwiftProtobufError`` or ``BinaryEncodingError`` if encoding fails.
     public func serializedBytes<Bytes: SwiftProtobufContiguousBytes>(
         options: BinaryEncodingOptions = BinaryEncodingOptions()
     ) throws -> Bytes {
-        try storageForRuntime.serializedBytes(options: options)
+        try withStorageView { try $0.serializedBytes(options: options) }
     }
 
-    /// Returns a ``SwiftProtobufContiguousBytes`` instance containing the Protocol Buffer binary
-    /// format serialization of the message.
+    /// Returns a ``SwiftProtobufContiguousBytes`` instance containing the Protocol Buffer binary format serialization
+    /// of the message.
     ///
     /// - Parameters:
-    ///   - partial: If `false` (the default), this method will verify that all required
-    ///     fields are present while encoding. If any are missing, this method throws
-    ///     ``BinaryEncodingError/missingRequiredFields``.
+    ///   - partial: If `false` (the default), this method will verify that all required fields are present while
+    ///     encoding. If any are missing, this method throws ``BinaryEncodingError/missingRequiredFields``.
     ///   - options: The ``BinaryEncodingOptions`` to use.
-    /// - Returns: A ``SwiftProtobufContiguousBytes`` instance containing the binary serialization
-    /// of the message.
+    /// - Returns: A ``SwiftProtobufContiguousBytes`` instance containing the binary serialization of the message.
     ///
     /// - Throws: ``SwiftProtobufError`` or ``BinaryEncodingError`` if encoding fails.
     @available(*, deprecated, message: "Use serializedBytes(options:) with options.allowPartial instead")
@@ -57,14 +54,13 @@ extension Message {
         return try serializedBytes(options: options)
     }
 
-    /// Creates a new message by decoding the given ``SwiftProtobufContiguousBytes`` value
-    /// containing a serialized message in Protocol Buffer binary format.
+    /// Creates a new message by decoding the given ``SwiftProtobufContiguousBytes`` value containing a serialized
+    /// message in Protocol Buffer binary format.
     ///
     /// - Parameters:
     ///   - bytes: The binary-encoded message data to decode.
-    ///   - extensions: An ``ExtensionMap`` used to look up and decode any
-    ///     extensions in this message or messages nested within this message's
-    ///     fields.
+    ///   - extensions: An ``ExtensionMap`` used to look up and decode any extensions in this message or messages nested
+    ///     within this message's fields.
     ///   - options: The ``BinaryDecodingOptions`` to use.
     /// - Throws: ``BinaryDecodingError`` if decoding fails.
     @inlinable
@@ -79,17 +75,15 @@ extension Message {
         }
     }
 
-    /// Creates a new message by decoding the given ``SwiftProtobufContiguousBytes`` value
-    /// containing a serialized message in Protocol Buffer binary format.
+    /// Creates a new message by decoding the given ``SwiftProtobufContiguousBytes`` value containing a serialized
+    /// message in Protocol Buffer binary format.
     ///
     /// - Parameters:
     ///   - bytes: The binary-encoded message data to decode.
-    ///   - extensions: An ``ExtensionMap`` used to look up and decode any
-    ///     extensions in this message or messages nested within this message's
-    ///     fields.
-    ///   - partial: If `false` (the default), this method will verify that all required
-    ///     fields are present while decoding. If any are missing, this method throws
-    ///     ``BinaryDecodingError/missingRequiredFields``.
+    ///   - extensions: An ``ExtensionMap`` used to look up and decode any extensions in this message or messages nested
+    ///     within this message's fields.
+    ///   - partial: If `false` (the default), this method will verify that all required fields are present while
+    ///     decoding. If any are missing, this method throws ``BinaryDecodingError/missingRequiredFields``.
     ///   - options: The ``BinaryDecodingOptions`` to use.
     /// - Throws: ``BinaryDecodingError`` if decoding fails.
     @available(
@@ -109,14 +103,13 @@ extension Message {
         try self.init(serializedBytes: bytes, extensions: extensions, options: options)
     }
 
-    /// Creates a new message by decoding the bytes provided by a `RawSpan`
-    /// containing a serialized message in Protocol Buffer binary format.
+    /// Creates a new message by decoding the bytes provided by a `RawSpan` containing a serialized message in Protocol
+    /// Buffer binary format.
     ///
     /// - Parameters:
     ///   - bytes: The `RawSpan` of binary-encoded message data to decode.
-    ///   - extensions: An ``ExtensionMap`` used to look up and decode any
-    ///     extensions in this message or messages nested within this message's
-    ///     fields.
+    ///   - extensions: An ``ExtensionMap`` used to look up and decode any extensions in this message or messages nested
+    ///     within this message's fields.
     ///   - options: The ``BinaryDecodingOptions`` to use.
     /// - Throws: ``BinaryDecodingError`` if decoding fails.
     @inlinable
@@ -132,17 +125,15 @@ extension Message {
         }
     }
 
-    /// Creates a new message by decoding the bytes provided by a `RawSpan`
-    /// containing a serialized message in Protocol Buffer binary format.
+    /// Creates a new message by decoding the bytes provided by a `RawSpan` containing a serialized message in Protocol
+    /// Buffer binary format.
     ///
     /// - Parameters:
     ///   - bytes: The `RawSpan` of binary-encoded message data to decode.
-    ///   - extensions: An ``ExtensionMap`` used to look up and decode any
-    ///     extensions in this message or messages nested within this message's
-    ///     fields.
-    ///   - partial: If `false` (the default), this method will verify that all required
-    ///     fields are present while decoding. If any are missing, this method throws
-    ///     ``BinaryDecodingError/missingRequiredFields``.
+    ///   - extensions: An ``ExtensionMap`` used to look up and decode any extensions in this message or messages nested
+    ///     within this message's fields.
+    ///   - partial: If `false` (the default), this method will verify that all required fields are present while
+    ///     decoding. If any are missing, this method throws ``BinaryDecodingError/missingRequiredFields``.
     ///   - options: The ``BinaryDecodingOptions`` to use.
     /// - Throws: ``BinaryDecodingError`` if decoding fails.
     @available(
@@ -166,19 +157,16 @@ extension Message {
         }
     }
 
-    /// Updates the message by decoding the given ``SwiftProtobufContiguousBytes`` value
-    /// containing a serialized message in Protocol Buffer binary format into the
-    /// receiver.
+    /// Updates the message by decoding the given ``SwiftProtobufContiguousBytes`` value containing a serialized message
+    /// in Protocol Buffer binary format into the receiver.
     ///
-    /// - Note: If this method throws an error, the message may still have been
-    ///   partially mutated by the binary data that was decoded before the error
-    ///   occurred.
+    /// - Note: If this method throws an error, the message may still have been partially mutated by the binary data
+    ///   that was decoded before the error occurred.
     ///
     /// - Parameters:
     ///   - bytes: The binary-encoded message data to decode.
-    ///   - extensions: An ``ExtensionMap`` used to look up and decode any
-    ///     extensions in this message or messages nested within this message's
-    ///     fields.
+    ///   - extensions: An ``ExtensionMap`` used to look up and decode any extensions in this message or messages nested
+    ///     within this message's fields.
     ///   - options: The ``BinaryDecodingOptions`` to use.
     /// - Throws: ``BinaryDecodingError`` if decoding fails.
     @inlinable
@@ -192,22 +180,18 @@ extension Message {
         }
     }
 
-    /// Updates the message by decoding the given ``SwiftProtobufContiguousBytes`` value
-    /// containing a serialized message in Protocol Buffer binary format into the
-    /// receiver.
+    /// Updates the message by decoding the given ``SwiftProtobufContiguousBytes`` value containing a serialized message
+    /// in Protocol Buffer binary format into the receiver.
     ///
-    /// - Note: If this method throws an error, the message may still have been
-    ///   partially mutated by the binary data that was decoded before the error
-    ///   occurred.
+    /// - Note: If this method throws an error, the message may still have been partially mutated by the binary data
+    ///   that was decoded before the error occurred.
     ///
     /// - Parameters:
     ///   - bytes: The binary-encoded message data to decode.
-    ///   - extensions: An ``ExtensionMap`` used to look up and decode any
-    ///     extensions in this message or messages nested within this message's
-    ///     fields.
-    ///   - partial: If `false` (the default), this method will verify that all required
-    ///     fields are present while decoding. If any are missing, this method throws
-    ///     ``BinaryDecodingError/missingRequiredFields``.
+    ///   - extensions: An ``ExtensionMap`` used to look up and decode any extensions in this message or messages nested
+    ///     within this message's fields.
+    ///   - partial: If `false` (the default), this method will verify that all required fields are present while
+    ///     decoding. If any are missing, this method throws ``BinaryDecodingError/missingRequiredFields``.
     ///   - options: The ``BinaryDecodingOptions`` to use.
     /// - Throws: ``BinaryDecodingError`` if decoding fails.
     @available(
@@ -227,18 +211,16 @@ extension Message {
         try merge(serializedBytes: bytes, extensions: extensions, options: options)
     }
 
-    /// Updates the message by decoding the bytes provided by a `RawSpan` containing
-    /// a serialized message in Protocol Buffer binary format into the receiver.
+    /// Updates the message by decoding the bytes provided by a `RawSpan` containing a serialized message in Protocol
+    /// Buffer binary format into the receiver.
     ///
-    /// - Note: If this method throws an error, the message may still have been
-    ///   partially mutated by the binary data that was decoded before the error
-    ///   occurred.
+    /// - Note: If this method throws an error, the message may still have been partially mutated by the binary data
+    ///   that was decoded before the error occurred.
     ///
     /// - Parameters:
     ///   - bytes: The `RawSpan` of binary-encoded message data to decode.
-    ///   - extensions: An ``ExtensionMap`` used to look up and decode any
-    ///     extensions in this message or messages nested within this message's
-    ///     fields.
+    ///   - extensions: An ``ExtensionMap`` used to look up and decode any extensions in this message or messages nested
+    ///     within this message's fields.
     ///   - options: The ``BinaryDecodingOptions`` to use.
     /// - Throws: ``BinaryDecodingError`` if decoding fails.
     @inlinable
@@ -253,21 +235,18 @@ extension Message {
         }
     }
 
-    /// Updates the message by decoding the bytes provided by a `RawSpan` containing
-    /// a serialized message in Protocol Buffer binary format into the receiver.
+    /// Updates the message by decoding the bytes provided by a `RawSpan` containing a serialized message in Protocol
+    /// Buffer binary format into the receiver.
     ///
-    /// - Note: If this method throws an error, the message may still have been
-    ///   partially mutated by the binary data that was decoded before the error
-    ///   occurred.
+    /// - Note: If this method throws an error, the message may still have been partially mutated by the binary data
+    ///   that was decoded before the error occurred.
     ///
     /// - Parameters:
     ///   - bytes: The `RawSpan` of binary-encoded message data to decode.
-    ///   - extensions: An ``ExtensionMap`` used to look up and decode any
-    ///     extensions in this message or messages nested within this message's
-    ///     fields.
-    ///   - partial: If `false` (the default), this method will verify that all required
-    ///     fields are present while decoding. If any are missing, this method throws
-    ///     ``BinaryDecodingError/missingRequiredFields``.
+    ///   - extensions: An ``ExtensionMap`` used to look up and decode any extensions in this message or messages nested
+    ///     within this message's fields.
+    ///   - partial: If `false` (the default), this method will verify that all required fields are present while
+    ///     decoding. If any are missing, this method throws ``BinaryDecodingError/missingRequiredFields``.
     ///   - options: The ``BinaryDecodingOptions`` to use.
     /// - Throws: ``BinaryDecodingError`` if decoding fails.
     @available(
@@ -296,17 +275,18 @@ extension Message {
         isNewInstance: Bool
     ) throws {
         if isNewInstance && body.isEmpty {
-            if !options.allowPartial && !storageForRuntime.isMessageInitializedShallow {
+            if !options.allowPartial && !withStorageView({ $0.isMessageInitializedShallow }) {
                 throw BinaryDecodingError.missingRequiredFields
             }
             return
         }
-        _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
-        try storageForRuntime.merge(
-            byReadingFrom: body,
-            extensions: extensions,
-            options: options,
-            target: isNewInstance ? .newInstance : .existingInstance
-        )
+        try withMutableStorageView { view in
+            try view.merge(
+                byReadingFrom: body,
+                extensions: extensions,
+                options: options,
+                target: isNewInstance ? .newInstance : .existingInstance
+            )
+        }
     }
 }

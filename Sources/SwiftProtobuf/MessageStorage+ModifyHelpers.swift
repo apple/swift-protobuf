@@ -90,7 +90,7 @@ extension MessageStorage {
             case .map:
                 submessageSchema.invokeWitness(.mapInitialize(pointer: pointer))
             default:
-                submessageSchema.invokeWitness(.messageInitializeDefault(pointer: pointer))
+                submessageSchema.invokeWitness(.slotMessageInitializeDefault(pointer: pointer))
             }
             _ = storage.updatePresence(hasBit: hasBit, willBeSet: true)
         }
@@ -99,20 +99,22 @@ extension MessageStorage {
 
     @usableFromInline @inline(never)
     func clearWeakField(fieldNumber: Int, hasBit: HasBit) {
-        guard let field = withSchema({ $0[fieldNumber: UInt32(fieldNumber)] }) else { return }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        _ = updatePresence(hasBit: hasBit, willBeSet: false)
-        deinitializeFieldForced(field)
-        let stride: Int
-        switch field.fieldMode.cardinality {
-        case .array:
-            stride = MemoryLayout<RepeatedFieldForLayout>.stride
-        case .map:
-            stride = MemoryLayout<MapFieldForLayout>.stride
-        default:
-            stride = MemoryLayout<SingularMessageFieldForLayout>.stride
+        withSchema { schema in
+            guard let field = schema[fieldNumber: UInt32(fieldNumber)] else { return }
+            let offset = schema.byteOffset(of: field)
+            _ = updatePresence(hasBit: hasBit, willBeSet: false)
+            MutableMessageStorageView.deinitializeRawField(field, at: rawPointer(at: offset), schema: schema)
+            let stride: Int
+            switch field.fieldMode.cardinality {
+            case .array:
+                stride = MemoryLayout<RepeatedFieldForLayout>.stride
+            case .map:
+                stride = MemoryLayout<MapFieldForLayout>.stride
+            default:
+                stride = MemoryLayout<SingularMessageFieldForLayout>.stride
+            }
+            zeroOut(at: offset, count: stride)
         }
-        zeroOut(at: offset, count: stride)
     }
 
     @usableFromInline @inline(never)
@@ -152,7 +154,7 @@ extension MessageStorage {
             if oldFieldNumber != 0 {
                 storage.clearPreviousOneofMember(fieldNumber: oldFieldNumber)
             }
-            storage.messageSchema(for: field).invokeWitness(.messageInitializeDefault(pointer: pointer))
+            storage.messageSchema(for: field).invokeWitness(.slotMessageInitializeDefault(pointer: pointer))
         }
         return pointer
     }

@@ -20,25 +20,20 @@ import Foundation
 
 /// Text format encoding and decoding methods for messages.
 extension Message {
-    /// Returns a string containing the Protocol Buffer text format serialization
-    /// of the message.
+    /// Returns a string containing the Protocol Buffer text format serialization of the message.
     ///
-    /// Unlike binary encoding, presence of required fields is not enforced when
-    /// serializing to text format.
+    /// Unlike binary encoding, presence of required fields is not enforced when serializing to text format.
     ///
-    /// - Returns: A string containing the text format serialization of the
-    ///   message.
+    /// - Returns: A string containing the text format serialization of the message.
     public func textFormatString() -> String {
         // This is implemented as a separate zero-argument function
         // to preserve binary compatibility.
         textFormatString(options: TextFormatEncodingOptions())
     }
 
-    /// Returns a string containing the Protocol Buffer text format serialization
-    /// of the message.
+    /// Returns a string containing the Protocol Buffer text format serialization of the message.
     ///
-    /// Unlike binary encoding, presence of required fields is not enforced when
-    /// serializing to text format.
+    /// Unlike binary encoding, presence of required fields is not enforced when serializing to text format.
     ///
     /// - Returns: A string containing the text format serialization of the message.
     /// - Parameters:
@@ -47,19 +42,18 @@ extension Message {
         options: TextFormatEncodingOptions
     ) -> String {
         var encoder = TextFormatEncoder()
-        storageForRuntime.serializeText(into: &encoder, options: options)
+        withStorageView { $0.serializeText(into: &encoder, options: options) }
         return encoder.stringResult
     }
 
-    /// Creates a new message by decoding the given string containing a
-    /// serialized message in Protocol Buffer text format.
+    /// Creates a new message by decoding the given string containing a serialized message in Protocol Buffer text
+    /// format.
     ///
     /// - Parameters:
     ///   - textFormatString: The text format string to decode.
     ///   - options: The ``TextFormatDecodingOptions`` to use.
-    ///   - extensions: An ``ExtensionMap`` used to look up and decode any
-    ///     extensions in this message or messages nested within this message's
-    ///     fields.
+    ///   - extensions: An ``ExtensionMap`` used to look up and decode any extensions in this message or messages nested
+    ///     within this message's fields.
     /// - Throws: ``SwiftProtobufError`` on failure.
     public init(
         textFormatString: String,
@@ -71,18 +65,18 @@ extension Message {
         try textFormatString.withUTF8 { utf8Buffer in
             guard utf8Buffer.baseAddress != nil, utf8Buffer.count > 0 else { return }
 
-            _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
-            let storage = storageForRuntime
-            var reader = try TextFormatReader(
-                buffer: utf8Buffer,
-                messageSchema: storage.schema,
-                options: options,
-                extensions: extensions
-            )
-            try storage.merge(byParsingTextFormatFrom: &reader)
+            try withMutableStorageView { view in
+                var reader = try TextFormatReader(
+                    buffer: utf8Buffer,
+                    messageSchema: view.schema,
+                    options: options,
+                    extensions: extensions
+                )
+                try view.merge(byParsingTextFormatFrom: &reader)
 
-            guard reader.complete else {
-                throw reader.parsingError(reason: "Unexpected trailing garbage")
+                guard reader.complete else {
+                    throw reader.parsingError(reason: "Unexpected trailing garbage")
+                }
             }
         }
     }

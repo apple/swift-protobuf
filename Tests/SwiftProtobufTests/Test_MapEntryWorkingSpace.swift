@@ -1,4 +1,4 @@
-// Tests/SwiftProtobufTests/Test_MapEntryWorkingSpace.swift - Tests for MapEntryWorkingSpace caching
+// Tests/SwiftProtobufTests/Test_MapEntryWorkingSpace.swift - Tests for MapEntryWorkingSpace
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,9 +8,8 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Tests that `MapEntryWorkingSpace` caches and resets temporary map entry
-/// `MessageStorage` instances across repeated lookups without leaking or
-/// retaining stale values.
+/// Tests that `MapEntryWorkingSpace` allocates, resets, and deinitializes temporary map entry views cleanly without
+/// leaking or retaining stale values.
 ///
 // -----------------------------------------------------------------------------
 
@@ -20,71 +19,102 @@ import Testing
 @_spi(ForGeneratedCodeOnly) @testable import SwiftProtobuf
 
 @Suite struct Test_MapEntryWorkingSpace {
-    @Test func reusesAndResetsStorageForSameMapField() throws {
-        let schema = SwiftProtoTesting_TestMap.messageSchema
-        let mapField = try #require(schema[fieldNumber: 18])  // map_string_foreign_message
-        var workingSpace = MapEntryWorkingSpace(ownerSchema: schema)
-
-        let firstOpt = workingSpace.storage(for: mapField.submessageIndex)
-        let first = try #require(firstOpt)
-        let keyField = KnownField.mapEntryKey(in: first.schema)
-        let valueField = KnownField.mapEntryValue(in: first.schema)
+    @Test func resetForReuseClearsAndReleasesSubmessageStorage() throws {
+        let schema = SwiftProtoTesting_Fuzz_Message.messageSchema
+        let mapField = try #require(schema[fieldNumber: 116])  // map_int32_Message (heap-backed value)
 
         weak var childStorage: AnyObject?
-        do {
-            first.updateValue(of: keyField, to: "stale-key")
-            let submessage = first.uniqueMessageStorage(forSingularMessageField: valueField)
-            childStorage = submessage
-            first.uniqueRareStorage().unknownFields.append(protobufData: Data([0x08, 0x01]))
-            #expect(first.isPresent(keyField))
-            #expect(first.isPresent(valueField))
-            #expect(!(first.rareStorage?.unknownFields.data.isEmpty ?? true))
-        }
-        #expect(childStorage != nil)
+        let ran: Void? = MapEntryWorkingSpace.withWorkingSpace(
+            for: mapField.submessageIndex,
+            in: schema
+        ) { workingSpace in
+            let keyField = KnownField.mapEntryKey(in: workingSpace.schema)
+            let valueField = KnownField.mapEntryValue(in: workingSpace.schema)
 
-        let secondOpt = workingSpace.storage(for: mapField.submessageIndex)
-        let second = try #require(secondOpt)
-        #expect(first === second)
-        #expect(!second.isPresent(keyField))
-        #expect(!second.isPresent(valueField))
-        #expect(second.rareStorage?.unknownFields.data.isEmpty ?? true)
-        #expect(childStorage == nil)
+            do {
+                workingSpace.updateValue(of: keyField, to: Int32(7))
+                var dummy: UInt8 = 0
+                withUnsafeMutablePointer(to: &dummy) { dummyPtr in
+                    workingSpace.visitMutableSingularMessageField(
+                        valueField,
+                        context: UnsafeMutableRawPointer(dummyPtr),
+                        visitor: { _, _ in true }
+                    )
+                }
+                childStorage = workingSpace.readOnly.heapStorage(forAssumedPresentSingularMessageField: valueField)?
+                    .takeUnretainedValue()
+                workingSpace.uniqueRareStorage().unknownFields.append(protobufData: Data([0x08, 0x01]))
+                #expect(workingSpace.isPresent(keyField))
+                #expect(workingSpace.isPresent(valueField))
+                #expect(!(workingSpace.rareStorage?.unknownFields.data.isEmpty ?? true))
+            }
+            #expect(childStorage != nil)
+
+            workingSpace.resetForReuse()
+            #expect(!workingSpace.isPresent(keyField))
+            #expect(!workingSpace.isPresent(valueField))
+            #expect(workingSpace.rareStorage?.unknownFields.data.isEmpty ?? true)
+            #expect(childStorage == nil)
+        }
+        #expect(ran != nil)
+
+        // Verify boxed inline map value (`ForeignMessage`) also resets cleanly for reuse.
+        let inlineSchema = SwiftProtoTesting_TestMap.messageSchema
+        let inlineMapField = try #require(inlineSchema[fieldNumber: 18])  // map_string_foreign_message
+        let ranInline: Void? = MapEntryWorkingSpace.withWorkingSpace(
+            for: inlineMapField.submessageIndex,
+            in: inlineSchema
+        ) { workingSpace in
+            let keyField = KnownField.mapEntryKey(in: workingSpace.schema)
+            let valueField = KnownField.mapEntryValue(in: workingSpace.schema)
+            workingSpace.updateValue(of: keyField, to: "stale-key")
+            var dummy: UInt8 = 0
+            withUnsafeMutablePointer(to: &dummy) { dummyPtr in
+                workingSpace.visitMutableSingularMessageField(
+                    valueField,
+                    context: UnsafeMutableRawPointer(dummyPtr),
+                    visitor: { subView, _ in
+                        subView.pointee.updateValue(of: subView.pointee.schema[fieldNumber: 1]!, to: Int32(42))
+                        return true
+                    }
+                )
+            }
+            #expect(workingSpace.isPresent(keyField))
+            #expect(workingSpace.isPresent(valueField))
+            workingSpace.resetForReuse()
+            #expect(!workingSpace.isPresent(keyField))
+            #expect(!workingSpace.isPresent(valueField))
+        }
+        #expect(ranInline != nil)
     }
 
-    @Test func cachesMultipleDistinctMapFields() throws {
-        let schema = SwiftProtoTesting_TestMap.messageSchema
-        let intMapField = try #require(schema[fieldNumber: 1])  // map_int32_int32
-        let stringMapField = try #require(schema[fieldNumber: 14])  // map_string_string
-        let messageMapField = try #require(schema[fieldNumber: 17])  // map_int32_foreign_message
+    @Test func deinitializesNonTrivialFieldsOnScopeExit() throws {
+        let schema = SwiftProtoTesting_Fuzz_Message.messageSchema
+        let mapField = try #require(schema[fieldNumber: 116])  // map_int32_Message (heap-backed value)
 
-        var workingSpace = MapEntryWorkingSpace(ownerSchema: schema)
+        weak var childStorage: AnyObject?
+        let ran: Void? = MapEntryWorkingSpace.withWorkingSpace(
+            for: mapField.submessageIndex,
+            in: schema
+        ) { workingSpace in
+            let keyField = KnownField.mapEntryKey(in: workingSpace.schema)
+            let valueField = KnownField.mapEntryValue(in: workingSpace.schema)
 
-        let intOpt1 = workingSpace.storage(for: intMapField.submessageIndex)
-        let stringOpt1 = workingSpace.storage(for: stringMapField.submessageIndex)
-        let msgOpt1 = workingSpace.storage(for: messageMapField.submessageIndex)
-        let intStorage1 = try #require(intOpt1)
-        let stringStorage1 = try #require(stringOpt1)
-        let msgStorage1 = try #require(msgOpt1)
-
-        #expect(intStorage1 !== stringStorage1)
-        #expect(stringStorage1 !== msgStorage1)
-        #expect(intStorage1 !== msgStorage1)
-
-        intStorage1.updateValue(of: KnownField.mapEntryKey(in: intStorage1.schema), to: Int32(42))
-        stringStorage1.updateValue(of: KnownField.mapEntryKey(in: stringStorage1.schema), to: "hello")
-
-        let intOpt2 = workingSpace.storage(for: intMapField.submessageIndex)
-        let stringOpt2 = workingSpace.storage(for: stringMapField.submessageIndex)
-        let msgOpt2 = workingSpace.storage(for: messageMapField.submessageIndex)
-        let intStorage2 = try #require(intOpt2)
-        let stringStorage2 = try #require(stringOpt2)
-        let msgStorage2 = try #require(msgOpt2)
-
-        #expect(intStorage1 === intStorage2)
-        #expect(stringStorage1 === stringStorage2)
-        #expect(msgStorage1 === msgStorage2)
-        #expect(!intStorage2.isPresent(KnownField.mapEntryKey(in: intStorage2.schema)))
-        #expect(!stringStorage2.isPresent(KnownField.mapEntryKey(in: stringStorage2.schema)))
+            workingSpace.updateValue(of: keyField, to: Int32(42))
+            var dummy: UInt8 = 0
+            withUnsafeMutablePointer(to: &dummy) { dummyPtr in
+                workingSpace.visitMutableSingularMessageField(
+                    valueField,
+                    context: UnsafeMutableRawPointer(dummyPtr),
+                    visitor: { _, _ in true }
+                )
+            }
+            childStorage = workingSpace.readOnly.heapStorage(forAssumedPresentSingularMessageField: valueField)?
+                .takeUnretainedValue()
+            #expect(childStorage != nil)
+        }
+        #expect(ran != nil)
+        #expect(childStorage == nil)
     }
 
     @Test func binaryDecodeWithOmittedKeyOrValueDoesNotLeakAcrossEntries() throws {

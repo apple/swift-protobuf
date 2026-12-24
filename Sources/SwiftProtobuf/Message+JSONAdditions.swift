@@ -16,8 +16,7 @@
 extension Message {
     /// Returns a string containing the JSON serialization of the message.
     ///
-    /// Unlike binary encoding, presence of required fields is not enforced when
-    /// serializing to JSON.
+    /// Unlike binary encoding, presence of required fields is not enforced when serializing to JSON.
     ///
     /// - Returns: A string containing the JSON serialization of the message.
     /// - Parameters:
@@ -25,14 +24,13 @@ extension Message {
     /// - Throws: ``SwiftProtobufError`` or ``JSONEncodingError`` if encoding fails.
     public func jsonString(options: JSONEncodingOptions = JSONEncodingOptions()) throws -> String {
         var encoder = JSONEncoder()
-        try storageForRuntime.serializeJSON(into: &encoder, options: options)
+        try withStorageView { try $0.serializeJSON(into: &encoder, options: options) }
         return encoder.stringResult
     }
 
     /// Returns a ``SwiftProtobufContiguousBytes`` containing the UTF-8 JSON serialization of the message.
     ///
-    /// Unlike binary encoding, presence of required fields is not enforced when
-    /// serializing to JSON.
+    /// Unlike binary encoding, presence of required fields is not enforced when serializing to JSON.
     ///
     /// - Returns: A ``SwiftProtobufContiguousBytes`` containing the JSON serialization of the message.
     /// - Parameters:
@@ -42,12 +40,11 @@ extension Message {
         options: JSONEncodingOptions = JSONEncodingOptions()
     ) throws -> Bytes {
         var encoder = JSONEncoder()
-        try storageForRuntime.serializeJSON(into: &encoder, options: options)
+        try withStorageView { try $0.serializeJSON(into: &encoder, options: options) }
         return Bytes(encoder.bytesResult)
     }
 
-    /// Creates a new message by decoding the given string containing a
-    /// serialized message in JSON format.
+    /// Creates a new message by decoding the given string containing a serialized message in JSON format.
     ///
     /// - Parameter jsonString: The JSON-formatted string to decode.
     /// - Parameter options: The JSONDecodingOptions to use.
@@ -59,8 +56,7 @@ extension Message {
         try self.init(jsonString: jsonString, extensions: nil, options: options)
     }
 
-    /// Creates a new message by decoding the given string containing a
-    /// serialized message in JSON format.
+    /// Creates a new message by decoding the given string containing a serialized message in JSON format.
     ///
     /// - Parameter jsonString: The JSON-formatted string to decode.
     /// - Parameter extensions: An ExtensionMap for looking up extensions by name
@@ -86,12 +82,10 @@ extension Message {
         }
     }
 
-    /// Creates a new message by decoding the given ``SwiftProtobufContiguousBytes``
-    /// containing a serialized message in JSON format, interpreting the data as UTF-8 encoded
-    /// text.
+    /// Creates a new message by decoding the given ``SwiftProtobufContiguousBytes`` containing a serialized message in
+    /// JSON format, interpreting the data as UTF-8 encoded text.
     ///
-    /// - Parameter jsonUTF8Bytes: The JSON-formatted data to decode, represented
-    ///   as UTF-8 encoded text.
+    /// - Parameter jsonUTF8Bytes: The JSON-formatted data to decode, represented as UTF-8 encoded text.
     /// - Parameter options: The JSONDecodingOptions to use.
     /// - Throws: ``SwiftProtobufError`` or ``JSONDecodingError`` if decoding fails.
     public init<Bytes: SwiftProtobufContiguousBytes>(
@@ -101,12 +95,10 @@ extension Message {
         try self.init(jsonUTF8Bytes: jsonUTF8Bytes, extensions: nil, options: options)
     }
 
-    /// Creates a new message by decoding the given ``SwiftProtobufContiguousBytes``
-    /// containing a serialized message in JSON format, interpreting the data as UTF-8 encoded
-    /// text.
+    /// Creates a new message by decoding the given ``SwiftProtobufContiguousBytes`` containing a serialized message in
+    /// JSON format, interpreting the data as UTF-8 encoded text.
     ///
-    /// - Parameter jsonUTF8Bytes: The JSON-formatted data to decode, represented
-    ///   as UTF-8 encoded text.
+    /// - Parameter jsonUTF8Bytes: The JSON-formatted data to decode, represented as UTF-8 encoded text.
     /// - Parameter extensions: The extension map to use with this decode
     /// - Parameter options: The JSONDecodingOptions to use.
     /// - Throws: ``SwiftProtobufError`` or ``JSONDecodingError`` if decoding fails.
@@ -128,18 +120,18 @@ extension Message {
         extensions: (any ExtensionMap)?,
         options: JSONDecodingOptions
     ) throws {
-        _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
-        let storage = storageForRuntime
-        var reader = try JSONReader(
-            buffer: buffer,
-            messageSchema: storage.schema,
-            options: options,
-            extensions: extensions
-        )
-        try storage.merge(byParsingJSONFrom: &reader)
+        try withMutableStorageView { view in
+            var reader = try JSONReader(
+                buffer: buffer,
+                messageSchema: view.schema,
+                options: options,
+                extensions: extensions
+            )
+            try view.merge(byParsingJSONFrom: &reader)
 
-        guard reader.complete else {
-            throw reader.parsingError(reason: "Unexpected trailing garbage")
+            guard reader.complete else {
+                throw reader.parsingError(reason: "Unexpected trailing garbage")
+            }
         }
     }
 }

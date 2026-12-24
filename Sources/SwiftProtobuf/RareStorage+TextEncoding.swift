@@ -96,12 +96,33 @@ extension RareStorage {
 
             case .group, .message:
                 precondition(!isPacked, "a packed group/message field should not be reachable")
-                forEachMessage(inAssumedPresentRepeatedMessageField: schema) {
-                    encoder.emitExtensionFieldName(name: schema.utf8FieldName)
-                    encoder.startMessageField()
-                    $0.serializeText(into: &encoder, options: options)
-                    encoder.endMessageField()
-                    return .continue
+                let count = value.elementCountOfRepeatedMessageField
+                let fieldName = schema.utf8FieldName
+                withUnsafeMutablePointer(to: &encoder) { encoderPtr in
+                    var ctx = (encoder: encoderPtr, options: options)
+                    withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                        for i in 0..<count {
+                            encoderPtr.pointee.emitExtensionFieldName(name: fieldName)
+                            encoderPtr.pointee.startMessageField()
+                            value.visitRepeatedMessageElementStorageView(
+                                at: i,
+                                context: UnsafeMutableRawPointer(ctxPtr),
+                                visitor: { view, rawCtx in
+                                    let c = rawCtx.assumingMemoryBound(
+                                        to: (
+                                            encoder: UnsafeMutablePointer<TextFormatEncoder>,
+                                            options: TextFormatEncodingOptions
+                                        ).self
+                                    )
+                                    view.pointee.serializeText(
+                                        into: &c.pointee.encoder.pointee,
+                                        options: c.pointee.options
+                                    )
+                                }
+                            )
+                            encoderPtr.pointee.endMessageField()
+                        }
+                    }
                 }
 
             case .int32, .sfixed32, .sint32:
@@ -124,9 +145,10 @@ extension RareStorage {
             // fields.
             switch fieldType {
             case .group, .message:
-                let submessageStorage = messageStorage(forAssumedPresentSingularMessageField: schema)
                 encoder.startMessageField()
-                submessageStorage.serializeText(into: &encoder, options: options)
+                value.withSingularMessageStorageView { view in
+                    view.serializeText(into: &encoder, options: options)
+                }
                 encoder.endMessageField()
                 return
 
@@ -177,8 +199,7 @@ extension RareStorage {
         }
     }
 
-    /// Emits the name and values of a repeated enum field, using compact representation if the
-    /// field is packed.
+    /// Emits the name and values of a repeated enum field, using compact representation if the field is packed.
     private func emitRepeatedEnumField(_ schema: ExtensionSchema, into encoder: inout TextFormatEncoder) {
         let enumSchema = schema.enumSchema
         if schema.field.fieldMode.isPacked {
