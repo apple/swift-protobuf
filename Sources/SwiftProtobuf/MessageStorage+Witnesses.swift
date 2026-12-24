@@ -8,8 +8,8 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Helper methods for calling message, enum, and map witness functions to keep
-/// the call sites within the rest of the runtime clean.
+/// Helper methods for calling message, enum, and map witness functions to keep the call sites within the rest of the
+/// runtime clean.
 ///
 // -----------------------------------------------------------------------------
 
@@ -80,7 +80,7 @@ extension MessageStorage {
                 if !isPresent(field) {
                     // If the field is not present, clear any other populated member of the same oneof
                     // before initializing it and updating its presence.
-                    let presence = field.presence
+                    let presence = withSchema { $0.presence(of: field) }
                     if case .oneOfMember(let oneofOffset) = presence {
                         clearPopulatedOneofMember(at: oneofOffset)
                     }
@@ -191,7 +191,7 @@ extension MessageStorage {
             if !isPresent(field) {
                 // If the field is not present, initialize it with an empty array and update its presence.
                 submessageSchema.invokeWitness(.arrayInitialize(pointer: pointer))
-                switch field.presence {
+                switch withSchema({ $0.presence(of: field) }) {
                 case .hasBit(let hasByteOffset, let hasMask):
                     _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
                 case .oneOfMember(let oneofOffset):
@@ -216,7 +216,7 @@ extension MessageStorage {
     func clearSingularMessageField(_ field: MessageSchema.Field) {
         guard isPresent(field) else { return }
 
-        switch field.presence {
+        switch withSchema({ $0.presence(of: field) }) {
         case .hasBit(let hasByteOffset, let hasMask):
             let wasSet = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: false)
             if wasSet {
@@ -237,7 +237,7 @@ extension MessageStorage {
         precondition(field.fieldMode.cardinality != .scalar)
         guard isPresent(field) else { return }
 
-        switch field.presence {
+        switch withSchema({ $0.presence(of: field) }) {
         case .hasBit(let hasByteOffset, let hasMask):
             let wasSet = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: false)
             if wasSet {
@@ -338,7 +338,7 @@ extension MessageStorage {
             if !isPresent(field) {
                 // If the field is not present, initialize it with an empty array and update its presence.
                 enumSchema.invokeWitness(.arrayInitialize(pointer: pointer))
-                switch field.presence {
+                switch withSchema({ $0.presence(of: field) }) {
                 case .hasBit(let hasByteOffset, let hasMask):
                     _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
                 case .oneOfMember(let oneofOffset):
@@ -362,8 +362,8 @@ extension MessageStorage {
     ///   - useDeterministicOrdering: If true, the iteration order is deterministic.
     ///   - descending: When `useDeterministicOrdering` is true, iterates in descending key order instead of ascending
     ///     key order.
-    ///   - workingSpace: The map-entry-shaped `MessageStorage` that will be used to hold the
-    ///     key and value of each entry during the iteration.
+    ///   - workingSpace: The map-entry-shaped `MessageStorage` that will be used to hold the key and value of each
+    ///     entry during the iteration.
     ///   - perform: The closure to perform for each map entry.
     @inline(never)
     func forEachMapEntry(
@@ -415,18 +415,18 @@ extension MessageStorage {
         }
     }
 
-    /// Initializes a map iterator in the given memory, performs the given closure for each entry in
-    /// the map, and then deinitializes the iterator.
+    /// Initializes a map iterator in the given memory, performs the given closure for each entry in the map, and then
+    /// deinitializes the iterator.
     ///
     /// - Parameters:
     ///   - pointer: The raw pointer to the map field's storage.
     ///   - mapSchema: The schema of the map entry message.
-    ///   - iterator: Uninitialized memory, sized and aligned for the map iterator, that will hold the
-    ///     iterator during the iteration.
+    ///   - iterator: Uninitialized memory, sized and aligned for the map iterator, that will hold the iterator during
+    ///     the iteration.
     ///   - useDeterministicOrdering: If true, the iteration order is deterministic.
     ///   - descending: When `useDeterministicOrdering` is true, iterates in descending key order.
-    ///   - workingSpace: The map-entry-shaped `MessageStorage` that will be used to hold the
-    ///     key and value of each entry during the iteration.
+    ///   - workingSpace: The map-entry-shaped `MessageStorage` that will be used to hold the key and value of each
+    ///     entry during the iteration.
     ///   - perform: The closure to perform for each map entry.
     private func iterateMapEntries(
         pointer: UnsafeMutableRawPointer,
@@ -477,8 +477,8 @@ extension MessageStorage {
         }
     }
 
-    /// Ensures the dictionary storage for `field` has been initialized and its presence updated,
-    /// then invokes `body` with its raw pointer and map entry schema while keeping `self` alive.
+    /// Ensures the dictionary storage for `field` has been initialized and its presence updated, then invokes `body`
+    /// with its raw pointer and map entry schema while keeping `self` alive.
     ///
     /// - Precondition: The field must be a map field.
     private func withInitializedMap<Result>(
@@ -493,7 +493,7 @@ extension MessageStorage {
             if !isPresent(field) {
                 // If the field is not present, initialize it with an empty dictionary and update its presence.
                 mapSchema.invokeWitness(.mapInitialize(pointer: pointer))
-                switch field.presence {
+                switch withSchema({ $0.presence(of: field) }) {
                 case .hasBit(let hasByteOffset, let hasMask):
                     _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
                 case .oneOfMember(let oneofOffset):
@@ -504,8 +504,8 @@ extension MessageStorage {
         }
     }
 
-    /// Inserts a new entry into the map field that has been read into the given working space,
-    /// overwriting any existing value for the same key.
+    /// Inserts a new entry into the map field that has been read into the given working space, overwriting any existing
+    /// value for the same key.
     ///
     /// If the field is not yet present, its map value will be initialized first.
     ///
@@ -519,9 +519,8 @@ extension MessageStorage {
         }
     }
 
-    /// Inserts a new entry into the map field that has been read into the given working space,
-    /// returning `true` if the key was not already present or `false` if an existing entry with
-    /// the same key was overwritten.
+    /// Inserts a new entry into the map field that has been read into the given working space, returning `true` if the
+    /// key was not already present or `false` if an existing entry with the same key was overwritten.
     ///
     /// If the field is not yet present, its map value will be initialized first.
     ///
@@ -543,8 +542,7 @@ extension MessageStorage {
         }
     }
 
-    /// Returns `true` if the map field is present and contains an entry for the key currently
-    /// stored in `workingSpace`.
+    /// Returns `true` if the map field is present and contains an entry for the key currently stored in `workingSpace`.
     ///
     /// - Precondition: The field must be a map field.
     @inline(never)
@@ -591,8 +589,8 @@ extension MessageStorage {
 
     /// Hashes the map field in this storage into the given hasher.
     ///
-    /// The hash is computed by the underlying Swift `Dictionary`, so it is independent of the
-    /// dictionary's iteration order and consistent with `isMapField(_:equalToSameFieldIn:)`.
+    /// The hash is computed by the underlying Swift `Dictionary`, so it is independent of the dictionary's iteration
+    /// order and consistent with `isMapField(_:equalToSameFieldIn:)`.
     ///
     /// - Precondition: The field must be present and must be a map field.
     func hashMapField(_ field: MessageSchema.Field, into hasher: inout Hasher) {

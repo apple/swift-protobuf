@@ -26,8 +26,8 @@ private import _SwiftProtobufAtomics
 private import Synchronization
 #endif
 
-/// Describes the layout of a message with enough detail that the runtime library can serialize and
-/// parse the message in all the required formats and manage its internal storage.
+/// Describes the layout of a message with enough detail that the runtime library can serialize and parse the message in
+/// all the required formats and manage its internal storage.
 public final class MessageSchema: @unchecked Sendable {
     // Using `UnsafeRawBufferPointer` requires that we declare the `Sendable` conformance as
     // `@unchecked`. Clearly this is safe because the pointer obtained from a `StaticString` is an
@@ -36,19 +36,17 @@ public final class MessageSchema: @unchecked Sendable {
 
     /// The encoded schema of the fields of the message.
     ///
-    /// The message schema is encoded in UTF-8-compatible form as a `StaticString`. It is
-    /// represented by a fixed size "header" followed by a sequence of fixed size field schema
-    /// descriptors. This allows for fast lookup of those fields (constant time in some cases,
-    /// falling back to binary search when needed).
+    /// The message schema is encoded in UTF-8-compatible form as a `StaticString`. It is represented by a fixed size
+    /// "header" followed by a sequence of fixed size field schema descriptors. This allows for fast lookup of those
+    /// fields (constant time in some cases, falling back to binary search when needed).
     ///
     /// ## General integer encoding
     ///
-    /// Since the string must be valid UTF-8, it is simplest to restrict all bytes in the string to
-    /// 7-bit ASCII (0x00...0x7F). Therefore, we encode larger integers in a fixed base-128 format;
-    /// no continuation bit is used (the MSB is always 0) and the schema specification determines
-    /// the expected width of any encoded integers. For example, if we were encoding 16-bit
-    /// integers, we would need 3 bytes, because 65536 would be encoded as
-    /// 00000011 01111111 01111111.
+    /// Since the string must be valid UTF-8, it is simplest to restrict all bytes in the string to 7-bit ASCII
+    /// (0x00...0x7F). Therefore, we encode larger integers in a fixed base-128 format; no continuation bit is used (the
+    /// MSB is always 0) and the schema specification determines the expected width of any encoded integers. For
+    /// example, if we were encoding 16-bit integers, we would need 3 bytes, because 65536 would be encoded as 00000011
+    /// 01111111 01111111.
     ///
     /// ## Message schema header
     ///
@@ -65,29 +63,25 @@ public final class MessageSchema: @unchecked Sendable {
     ///     < # repeated fields | # map fields | # message fields  | # string fields | # bytes fields |
     ///     <-------------------+--------------+-------------------+-----------------+----------------+
     /// ```
-    /// *   Byte 0: A `UInt8` that describes the version of the schema. Currently, this is always 0.
-    ///     This value allows for future enhancements to be made to the schema but preserving
-    ///     backward compatibility.
-    /// *   Bytes 1-3: The byte offset of the first non-trivial field in the message storage, as a
-    ///     base-128 integer. If the message contains only trivial fields, this value is equal to the
-    ///     total message size. The message's extensibility mode is also packed into bits 19 and 20
-    ///     of the base-128 integer.
-    /// *   Bytes 4-6: The number of fields defined by the message, as a base-128 integer.
-    ///     65536 is an upper bound imposed in practice by the core protobuf implementation
-    ///     (https://github.com/protocolbuffers/protobuf/commit/90824aaa69000452bff5ad8db3240215a3b9a595)
-    ///     since larger messages would overflow various data structures.
-    /// *   Bytes 7-9: The number of required fields defined by the message, as a base-128 integer
-    ///     in bits 0-19. Bit 20 (`0x40` of Byte 9) is set to `1` when neither this message's
-    ///     non-extension fields nor any transitively reachable submessage (or extensible submessage)
-    ///     can contain required fields; `0` means initialization must be checked.
-    /// *   Bytes 10-12: The number of fields that are not `oneof` members and have explicit
-    ///     presence, as a base-128 integer.
-    ///     Note that this will always be greater than or equal to the required count, because
-    ///     required fields also have explicit presence.
-    /// *   Bytes 13-15: The largest field number `N` for which all fields in the range `1..<N` are
-    ///     inhabited, as a base-128 integer. We only need three bytes to represent this because the
-    ///     largest possible number is 65537; otherwise, it would imply that the message had more
-    ///     than 65536 fields in violation of the bound above.
+    /// *   Byte 0: A `UInt8` that describes the version of the schema. Currently, this is always 0. This value allows
+    ///     for future enhancements to be made to the schema but preserving backward compatibility.
+    /// *   Bytes 1-3: The byte offset of the first non-trivial field in the message storage, as a base-128 integer. If
+    ///     the message contains only trivial fields, this value is equal to the total message size. The message's
+    ///     extensibility mode is also packed into bits 19 and 20 of the base-128 integer.
+    /// *   Bytes 4-6: The number of fields defined by the message, as a base-128 integer. 65536 is an upper bound
+    ///     imposed in practice by the core protobuf implementation
+    ///     (https://github.com/protocolbuffers/protobuf/commit/90824aaa69000452bff5ad8db3240215a3b9a595) since larger
+    ///     messages would overflow various data structures.
+    /// *   Bytes 7-9: The number of required fields defined by the message, as a base-128 integer in bits 0-19. Bit 20
+    ///     (`0x40` of Byte 9) is set to `1` when neither this message's non-extension fields nor any transitively
+    ///     reachable submessage (or extensible submessage) can contain required fields; `0` means initialization must
+    ///     be checked.
+    /// *   Bytes 10-12: The number of fields that are not `oneof` members and have explicit presence, as a base-128
+    ///     integer. Note that this will always be greater than or equal to the required count, because required fields
+    ///     also have explicit presence.
+    /// *   Bytes 13-15: The largest field number `N` for which all fields in the range `1..<N` are inhabited, as a
+    ///     base-128 integer. We only need three bytes to represent this because the largest possible number is 65537;
+    ///     otherwise, it would imply that the message had more than 65536 fields in violation of the bound above.
     /// *   Bytes 16-18: The number of repeated fields in the message, as a base-128 integer.
     /// *   Bytes 19-21: The number of map fields in the message, as a base-128 integer.
     /// *   Bytes 22-24: The number of singular submessage fields in the message, as a base-128 integer.
@@ -96,9 +90,8 @@ public final class MessageSchema: @unchecked Sendable {
     ///
     /// ## Field schemas
     ///
-    /// After the header above, starting at byte offset 31, is a sequence of encoded field schemas.
-    /// Each field schema is 13 bytes long and they are written in field number order. Each entry
-    /// encodes the following information:
+    /// After the header above, starting at byte offset 31, is a sequence of encoded field schemas. Each field schema is
+    /// 13 bytes long and they are written in field number order. Each entry encodes the following information:
     ///
     /// ```
     /// +---------------------+-----------------+-----------+------------------+------------+
@@ -107,29 +100,26 @@ public final class MessageSchema: @unchecked Sendable {
     /// +---------------------+-----------------+-----------+------------------+------------+
     /// ```
     ///
-    /// *   Bytes 0-4: A packed value where the low 31 bits of the base-128 integer encode the field
-    ///     number (bytes 0-3 and bits 0-2 of byte 4), and bits 3-6 of byte 4 represent the field
-    ///     mode. Regular fields are limited to 29-bit field numbers, but extensions of messages that
-    ///     use the message set wire format can use any positive 32-bit signed integer (31 bits).
-    /// *   Bytes 5-7: The byte offset or index of the field in in-memory storage, as a base-128
-    ///     integer. For fields with sizes that are architecture-agnostic and ABI-stable, this is
-    ///     the byte offset into the storage buffer. For other fields that need their size computed
-    ///     at runtime on the target platform, this is an index into the bucket for that field type.
-    ///     To match µpb's layout constraints, this value will never be larger than 2^16 - 1.
+    /// *   Bytes 0-4: A packed value where the low 31 bits of the base-128 integer encode the field number (bytes 0-3
+    ///     and bits 0-2 of byte 4), and bits 3-6 of byte 4 represent the field mode. Regular fields are limited to
+    ///     29-bit field numbers, but extensions of messages that use the message set wire format can use any positive
+    ///     32-bit signed integer (31 bits).
+    /// *   Bytes 5-7: The byte offset or index of the field in in-memory storage, as a base-128 integer. For fields
+    ///     with sizes that are architecture-agnostic and ABI-stable, this is the byte offset into the storage buffer.
+    ///     For other fields that need their size computed at runtime on the target platform, this is an index into the
+    ///     bucket for that field type. To match µpb's layout constraints, this value will never be larger than 2^16 -
+    ///     1.
     /// *   Bytes 8-9: Information about the field's presence. Specifically,
-    ///     *   If this field is a member of a `oneof`, then the bitwise inverse of this value is
-    ///         the byte offset into in-memory storage where the field number of the populated
-    ///         `oneof` field is stored.
-    ///     *   Otherwise, the value is the index of the has-bit used to store the presence of the
-    ///         field.
-    /// *   Bytes 10-11: For message/group/enum fields, an opaque index as a base-128 integer used
-    ///     to perform operations on submessage or enum fields that require the concrete type hint.
+    ///     *   If this field is a member of a `oneof`, then the bitwise inverse of this value is the byte offset into
+    ///         in-memory storage where the field number of the populated `oneof` field is stored.
+    ///     *   Otherwise, the value is the index of the has-bit used to store the presence of the field.
+    /// *   Bytes 10-11: For message/group/enum fields, an opaque index as a base-128 integer used to perform operations
+    ///     on submessage or enum fields that require the concrete type hint.
     /// *   Byte 12: The type of the field.
     ///
     /// ## Message name
     ///
-    /// After the sequence of field schemas, the schema string contains the fully-qualified name of
-    /// the message:
+    /// After the sequence of field schemas, the schema string contains the fully-qualified name of the message:
     ///
     /// ```
     /// +-------------+--------------+
@@ -158,8 +148,14 @@ public final class MessageSchema: @unchecked Sendable {
 
     let submessageOrEnumResolver: SubmessageOrEnumResolver
 
-    /// The offset of the first non-trivial field in the storage buffer; in other words, the size of
-    /// the fixed/stable portion of the buffer (including has-bits and oneof field numbers).
+    /// The byte offset of the has-bits subregion within the storage buffer.
+    ///
+    /// Has-bits are packed at the end of the alignment-descending fixed-size prefix immediately before
+    /// `firstNontrivialOffset`.
+    @usableFromInline let hasBitsOffset: Int
+
+    /// The offset of the first non-trivial field in the storage buffer; in other words, the size of the fixed/stable
+    /// portion of the buffer (including has-bits and oneof field numbers).
     ///
     /// If the message contains only trivial fields, this value will be equal to `storageSize`.
     @usableFromInline let firstNontrivialOffset: Int
@@ -175,8 +171,8 @@ public final class MessageSchema: @unchecked Sendable {
 
     /// The strides of the six storage buckets, packed into a single 64-bit integer.
     ///
-    /// This can be static because the value will be the same for all schemas. The compiler will
-    /// optimize the code below to a single `UInt64` constant.
+    /// This can be static because the value will be the same for all schemas. The compiler will optimize the code below
+    /// to a single `UInt64` constant.
     @_alwaysEmitIntoClient @inline(__always)
     static var packedBucketStrides: UInt64 {
         // While the use of runtime-computed bucket sizes has been done to avoid making assumptions
@@ -201,12 +197,10 @@ public final class MessageSchema: @unchecked Sendable {
             | bytesBucketStride
     }
 
-    /// The low 64-bits of the packed computed offsets of the six unstable storage buckets
-    /// (i.e., buckets 0-3).
+    /// The low 64-bits of the packed computed offsets of the six unstable storage buckets (i.e., buckets 0-3).
     @usableFromInline let packedBucketOffsetsLo: UInt64
 
-    /// The high 64-bits of the packed computed offsets of the six unstable storage buckets
-    /// (i.e., buckets 4 and 5).
+    /// The high 64-bits of the packed computed offsets of the six unstable storage buckets (i.e., buckets 4 and 5).
     @usableFromInline let packedBucketOffsetsHi: UInt64
 
     // Keep cold reflection state at the end so hot binary encode/decode fields stay tightly packed
@@ -226,8 +220,8 @@ public final class MessageSchema: @unchecked Sendable {
 
     /// Lazily allocated shared empty `MessageStorage` returned by `defaultStorage`.
     ///
-    /// All access to this field is guarded by `defaultStorageLock` (except on single-threaded WebAssembly).
-    /// Once initialized, this storage is never mutated or replaced.
+    /// All access to this field is guarded by `defaultStorageLock` (except on single-threaded WebAssembly). Once
+    /// initialized, this storage is never mutated or replaced.
     private var _defaultStorage: MessageStorage?
 
     #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
@@ -243,8 +237,8 @@ public final class MessageSchema: @unchecked Sendable {
 
     /// A shared, immutable empty `MessageStorage` instance for messages with this schema.
     ///
-    /// Generated `init()` methods and unset submessage getters return this shared storage with zero
-    /// heap allocations; the first mutation copies it into a fresh unique `MessageStorage`.
+    /// Generated `init()` methods and unset submessage getters return this shared storage with zero heap allocations;
+    /// the first mutation copies it into a fresh unique `MessageStorage`.
     @_spi(ForGeneratedCodeOnly)
     public var defaultStorage: MessageStorage {
         defer { withExtendedLifetime(self) {} }
@@ -352,8 +346,8 @@ public final class MessageSchema: @unchecked Sendable {
 
     /// Creates a new message schema from the given schema string.
     ///
-    /// Schemas created with this initalizer must have no submessage fields because the invalid
-    /// submessage operation placeholder will be used.
+    /// Schemas created with this initalizer must have no submessage fields because the invalid submessage operation
+    /// placeholder will be used.
     @_spi(ForGeneratedCodeOnly)
     public convenience init(
         schema: StaticString,
@@ -372,8 +366,8 @@ public final class MessageSchema: @unchecked Sendable {
         )
     }
 
-    /// Creates a new message schema and submessage operations from the given values,
-    /// resolving the witness function dynamically by symbol name.
+    /// Creates a new message schema and submessage operations from the given values, resolving the witness function
+    /// dynamically by symbol name.
     @_spi(ForGeneratedCodeOnly)
     public convenience init(
         schema: StaticString,
@@ -392,8 +386,8 @@ public final class MessageSchema: @unchecked Sendable {
         )
     }
 
-    /// Creates a new message schema from the given schema string, resolving the witness function
-    /// dynamically by symbol name.
+    /// Creates a new message schema from the given schema string, resolving the witness function dynamically by symbol
+    /// name.
     @_spi(ForGeneratedCodeOnly)
     public convenience init(
         schema: StaticString,
@@ -413,8 +407,8 @@ public final class MessageSchema: @unchecked Sendable {
     }
 
     #if canImport(Darwin)
-    /// Creates a new message schema and submessage operations from the given values,
-    /// resolving the reflection table and witness function dynamically by symbol name.
+    /// Creates a new message schema and submessage operations from the given values, resolving the reflection table and
+    /// witness function dynamically by symbol name.
     @_spi(ForGeneratedCodeOnly)
     public convenience init(
         schema: StaticString,
@@ -433,8 +427,8 @@ public final class MessageSchema: @unchecked Sendable {
         )
     }
 
-    /// Creates a new message schema from the given schema string, resolving the reflection table
-    /// and witness function dynamically by symbol name.
+    /// Creates a new message schema from the given schema string, resolving the reflection table and witness function
+    /// dynamically by symbol name.
     @_spi(ForGeneratedCodeOnly)
     public convenience init(
         schema: StaticString,
@@ -454,8 +448,8 @@ public final class MessageSchema: @unchecked Sendable {
     }
     #endif
 
-    /// Creates a new message schema for the message-like storage used to encode and decode map
-    /// entries where the value type is neither a message nor an enum.
+    /// Creates a new message schema for the message-like storage used to encode and decode map entries where the value
+    /// type is neither a message nor an enum.
     @_spi(ForGeneratedCodeOnly)
     public convenience init<K: ProtobufMapKey, V: ProtobufMapParticipant>(
         schema: StaticString,
@@ -488,8 +482,8 @@ public final class MessageSchema: @unchecked Sendable {
         )
     }
 
-    /// Creates a new message schema for the message-like storage used to encode and decode map
-    /// entries where the value type is a message.
+    /// Creates a new message schema for the message-like storage used to encode and decode map entries where the value
+    /// type is a message.
     @_spi(ForGeneratedCodeOnly)
     public convenience init<K: ProtobufMapKey, M: GeneratedMessage>(
         schema: StaticString,
@@ -509,8 +503,8 @@ public final class MessageSchema: @unchecked Sendable {
         )
     }
 
-    /// Creates a new message schema for the message-like storage used to encode and decode map
-    /// entries where the value type is an enum.
+    /// Creates a new message schema for the message-like storage used to encode and decode map entries where the value
+    /// type is an enum.
     @_spi(ForGeneratedCodeOnly)
     public convenience init<K: ProtobufMapKey, E: Enum>(
         schema: StaticString,
@@ -532,8 +526,7 @@ public final class MessageSchema: @unchecked Sendable {
 
     /// Creates a new message schema from raw schema and compressed reflection buffers for testing.
     ///
-    /// Both `schemaBuffer` and `compressedReflection` must remain valid for the lifetime of the
-    /// returned schema.
+    /// Both `schemaBuffer` and `compressedReflection` must remain valid for the lifetime of the returned schema.
     package convenience init(
         schemaBuffer: UnsafeRawBufferPointer,
         compressedReflection: UnsafeRawBufferPointer
@@ -662,6 +655,28 @@ public final class MessageSchema: @unchecked Sendable {
         let firstNontrivialOffset =
             fixed3ByteBase128(in: schemaBuffer, atByteOffset: 1) & ~(Int(ExtensibilityMode.bitMask) << 14)
         self.firstNontrivialOffset = firstNontrivialOffset
+        let totalFields = Self.fieldCount(from: schemaBuffer)
+        let explicitCount = fixed3ByteBase128(in: schemaBuffer, atByteOffset: 10)
+        let nonOneofFieldCount: Int
+        if explicitCount == totalFields {
+            nonOneofFieldCount = totalFields
+        } else {
+            var count = 0
+            for i in 0..<totalFields {
+                let fieldOffset = messageSchemaHeaderSize + i * fieldSchemaSize
+                // Bit 6 of byte 9 (bit 13 of the 2-byte base-128 presence) is 1 iff the field is a oneof member.
+                if (schemaBuffer.load(fromByteOffset: fieldOffset + 9, as: UInt8.self) & 0x40) == 0 {
+                    count += 1
+                }
+            }
+            nonOneofFieldCount = max(count, explicitCount)
+        }
+        let hasBitByteCount = (nonOneofFieldCount + 7) >> 3
+        assert(
+            firstNontrivialOffset >= hasBitByteCount,
+            "The schema stable size is smaller than its has-bits region; this is a generator bug"
+        )
+        self.hasBitsOffset = firstNontrivialOffset - hasBitByteCount
 
         let repeatedCount = fixed3ByteBase128(in: schemaBuffer, atByteOffset: 16)
         let mapCount = fixed3ByteBase128(in: schemaBuffer, atByteOffset: 19)
@@ -802,8 +817,8 @@ extension MessageSchema {
     struct Key: Hashable, Equatable, @unchecked Sendable {
         /// The pointer to the static string data that defines the message schema.
         ///
-        /// Since this is constant read-only data, it's suitable for use as a key for in-process
-        /// hashed container lookups.
+        /// Since this is constant read-only data, it's suitable for use as a key for in-process hashed container
+        /// lookups.
         private let value: UnsafeRawPointer
 
         init(value: UnsafeRawPointer) {
@@ -828,18 +843,16 @@ extension MessageSchema {
 
     /// Helper function to read the version of the given schema string.
     ///
-    /// Currently, the runtime only supports version 0. If the schema needs to change in a breaking
-    /// way, the generator should increment the version and the runtime implementation should detect
-    /// the new version while maintaining the ability to read the older schemas.
+    /// Currently, the runtime only supports version 0. If the schema needs to change in a breaking way, the generator
+    /// should increment the version and the runtime implementation should detect the new version while maintaining the
+    /// ability to read the older schemas.
     private static func version(from schema: UnsafeRawBufferPointer) -> UInt8 {
         schema.load(fromByteOffset: 0, as: UInt8.self)
     }
 
-    /// Asserts in debug builds that a computed storage bucket offset fits in the 16 bits used to
-    /// store it.
+    /// Asserts in debug builds that a computed storage bucket offset fits in the 16 bits used to store it.
     ///
-    /// The generator rejects messages whose layout would exceed this, so this only guards against
-    /// malformed schemas.
+    /// The generator rejects messages whose layout would exceed this, so this only guards against malformed schemas.
     @inline(__always)
     private static func checkBucketOffset(_ offset: Int) {
         assert(offset <= Int(UInt16.max), "The message storage layout is too large; this is a generator bug")
@@ -859,32 +872,31 @@ extension MessageSchema {
 
     /// The number of required fields defined by the message.
     ///
-    /// Required fields have their has-bits arranged first in storage so that the runtime can
-    /// efficiently compute whether the message is definitely not initialized.
+    /// Required fields have their has-bits arranged first in storage so that the runtime can efficiently compute
+    /// whether the message is definitely not initialized.
     var requiredCount: Int {
         fixed3ByteBase128(in: schema, atByteOffset: 7) & ~hasNoTransitiveRequiredFieldsWordMask
     }
 
-    /// Whether the message's non-extension fields are guaranteed to contain no required fields
-    /// directly or transitively (including through extensible submessages).
+    /// Whether the message's non-extension fields are guaranteed to contain no required fields directly or transitively
+    /// (including through extensible submessages).
     package var hasNoTransitiveRequiredFields: Bool {
         (schema.load(fromByteOffset: 9, as: UInt8.self) & hasNoTransitiveRequiredFieldsBitMask) != 0
     }
 
-    /// The number of fields defined by the message that are not `oneof` members and have explicit
-    /// presence.
+    /// The number of fields defined by the message that are not `oneof` members and have explicit presence.
     ///
-    /// Fields with explicit presence have their has-bits arranged after the required has-bits but
-    /// before those with implicit presence so that we can determine the nature of a field's
-    /// presence without increasing the size of field schemas.
+    /// Fields with explicit presence have their has-bits arranged after the required has-bits but before those with
+    /// implicit presence so that we can determine the nature of a field's presence without increasing the size of field
+    /// schemas.
     var explicitPresenceCount: Int {
         fixed3ByteBase128(in: schema, atByteOffset: 10)
     }
 
     /// The largest field number `N` for which all fields in the range `1..<N` are inhabited.
     ///
-    /// Looking up the field schema for a field below `N` can be done via constant-time random
-    /// access; fields numbered `N` or higher must be found via binary search.
+    /// Looking up the field schema for a field below `N` can be done via constant-time random access; fields numbered
+    /// `N` or higher must be found via binary search.
     var denseBelow: UInt32 {
         UInt32(fixed3ByteBase128(in: schema, atByteOffset: 13))
     }
@@ -897,16 +909,23 @@ extension MessageSchema {
         return UTF8Name(start: schema.baseAddress! + nameStart, count: length)
     }
 
-    /// Returns a value indicating whether ot not the given field has explicit presence.
+    /// Returns a value indicating whether or not the given field has explicit presence.
     func fieldHasPresence(_ field: Field) -> Bool {
         let raw = field.rawPresence
         return 0 <= raw && raw < explicitPresenceCount
     }
 
+    /// Returns the presence information for the given field, translating has-bit indices into absolute byte offsets
+    /// within in-memory storage.
+    @inline(__always)
+    func presence(of field: Field) -> Field.Presence {
+        Field.Presence(rawValue: field.rawPresence, hasBitsOffset: hasBitsOffset)
+    }
+
     /// Returns the byte offset of the repeated field at the given index in storage.
     ///
-    /// This is used by the `MessageStorage` methods that are called by generated getters/setters,
-    /// since they already know statically what type and index they're operating on.
+    /// This is used by the `MessageStorage` methods that are called by generated getters/setters, since they already
+    /// know statically what type and index they're operating on.
     @_alwaysEmitIntoClient @inline(__always)
     func byteOffset(ofRepeatedFieldAtIndex index: Int) -> Int {
         Int((packedBucketOffsetsLo &>> 16) & 0xffff) + index * MemoryLayout<RepeatedFieldForLayout>.stride
@@ -914,8 +933,8 @@ extension MessageSchema {
 
     /// Returns the byte offset of the map field at the given index in storage.
     ///
-    /// This is used by the `MessageStorage` methods that are called by generated getters/setters,
-    /// since they already know statically what type and index they're operating on.
+    /// This is used by the `MessageStorage` methods that are called by generated getters/setters, since they already
+    /// know statically what type and index they're operating on.
     @_alwaysEmitIntoClient @inline(__always)
     func byteOffset(ofMapFieldAtIndex index: Int) -> Int {
         Int((packedBucketOffsetsLo &>> 32) & 0xffff) + index * MemoryLayout<MapFieldForLayout>.stride
@@ -923,8 +942,8 @@ extension MessageSchema {
 
     /// Returns the byte offset of the singular message field at the given index in storage.
     ///
-    /// This is used by the `MessageStorage` methods that are called by generated getters/setters,
-    /// since they already know statically what type and index they're operating on.
+    /// This is used by the `MessageStorage` methods that are called by generated getters/setters, since they already
+    /// know statically what type and index they're operating on.
     @_alwaysEmitIntoClient @inline(__always)
     func byteOffset(ofMessageFieldAtIndex index: Int) -> Int {
         Int((packedBucketOffsetsLo &>> 48) & 0xffff) + index * MemoryLayout<SingularMessageFieldForLayout>.stride
@@ -932,8 +951,8 @@ extension MessageSchema {
 
     /// Returns the byte offset of the string field at the given index in storage.
     ///
-    /// This is used by the `MessageStorage` methods that are called by generated getters/setters,
-    /// since they already know statically what type and index they're operating on.
+    /// This is used by the `MessageStorage` methods that are called by generated getters/setters, since they already
+    /// know statically what type and index they're operating on.
     @_alwaysEmitIntoClient @inline(__always)
     func byteOffset(ofStringFieldAtIndex index: Int) -> Int {
         Int(packedBucketOffsetsHi & 0xffff) + index * MemoryLayout<String>.stride
@@ -941,8 +960,8 @@ extension MessageSchema {
 
     /// Returns the byte offset of the bytes field at the given index in storage.
     ///
-    /// This is used by the `MessageStorage` methods that are called by generated getters/setters,
-    /// since they already know statically what type and index they're operating on.
+    /// This is used by the `MessageStorage` methods that are called by generated getters/setters, since they already
+    /// know statically what type and index they're operating on.
     @_alwaysEmitIntoClient @inline(__always)
     func byteOffset(ofBytesFieldAtIndex index: Int) -> Int {
         Int((packedBucketOffsetsHi &>> 16) & 0xffff) + index * MemoryLayout<Data>.stride
@@ -1027,8 +1046,8 @@ extension MessageSchema {
 /// The size, in bytes, of the header the describes the overall message schema.
 private var messageSchemaHeaderSize: Int { 31 }
 
-/// Bit 6 of byte 9 (bit 20 of the 3-byte base-128 integer at bytes 7-9), set when no non-extension
-/// field of the message can directly or transitively be uninitialized.
+/// Bit 6 of byte 9 (bit 20 of the 3-byte base-128 integer at bytes 7-9), set when no non-extension field of the message
+/// can directly or transitively be uninitialized.
 private let hasNoTransitiveRequiredFieldsBitMask: UInt8 = 0x40
 private let hasNoTransitiveRequiredFieldsWordMask = Int(hasNoTransitiveRequiredFieldsBitMask) << 14
 
@@ -1064,16 +1083,14 @@ extension MessageSchema {
         return FieldIterator(fields: self.schema[messageSchemaHeaderSize..<endOffset])
     }
 
-    /// Returns a sequence that represents the schemas of the fields in the message, in field number
-    /// order.
+    /// Returns a sequence that represents the schemas of the fields in the message, in field number order.
     package var fields: IteratorSequence<FieldIterator> {
         // For ease of iteration, we strip off the message schema header at the beginning and the
         // message name at the end, leaving only the slice containing the fixed-size field schemas.
         IteratorSequence(makeFieldIterator())
     }
 
-    /// Returns the schema for the field with the given number in the message, or nil if the field
-    /// is not defined.
+    /// Returns the schema for the field with the given number in the message, or nil if the field is not defined.
     @usableFromInline package subscript(fieldNumber number: UInt32) -> Field? {
         guard number > 0 else { return nil }
         if number < denseBelow {
@@ -1209,9 +1226,9 @@ extension MessageSchema {
 
     /// Compares two messages of this schema for equality.
     ///
-    /// This method is used when weak imports are enabled; it accesses the message storage of
-    /// the operands via message witnesses rather than calling `==` directly on the messages,
-    /// avoiding strong references to weakly imported message types and their `Equatable` conformance.
+    /// This method is used when weak imports are enabled; it accesses the message storage of the operands via message
+    /// witnesses rather than calling `==` directly on the messages, avoiding strong references to weakly imported
+    /// message types and their `Equatable` conformance.
     @_spi(ForGeneratedCodeOnly)
     public func areEqual(_ lhs: UnsafeRawPointer, _ rhs: UnsafeRawPointer) -> Bool {
         var lStorage: Unmanaged<MessageStorage>? = nil
@@ -1226,8 +1243,7 @@ extension MessageSchema {
     }
 }
 
-/// An opaque token that is used to ask a message for the metatype of one of its submessage
-/// or enum fields.
+/// An opaque token that is used to ask a message for the metatype of one of its submessage or enum fields.
 @_spi(ForGeneratedCodeOnly)
 public struct SubmessageOrEnumToken: Sendable, Equatable {
     /// The index that identifies the submessage or enum type being requested.
@@ -1242,21 +1258,18 @@ public enum SubmessageOrEnumSchema {
 }
 
 extension MessageSchema {
-    /// Provides access to the properties of a field's schema based on a slice of the raw message
-    /// schema string.
+    /// Provides access to the properties of a field's schema based on a slice of the raw message schema string.
     @usableFromInline
     package struct Field {
-        /// Describes the presence information of a field, translated from its raw bytecode
-        /// representation.
+        /// Describes the presence information of a field, translated from its raw bytecode representation.
         enum Presence: Sendable, Equatable {
             /// The byte offset and mask of the has-bit for this field that is not a oneof member.
             case hasBit(byteOffset: Int, mask: UInt8)
 
-            /// The byte offset of the 32-bit integer that holds the field number of the currently set
-            /// oneof member.
+            /// The byte offset of the 32-bit integer that holds the field number of the currently set oneof member.
             case oneOfMember(Int)
 
-            fileprivate init(rawValue: Int) {
+            fileprivate init(rawValue: Int, hasBitsOffset: Int) {
                 // The raw value needs to be treated as a 14-bit signed integer where the MSB (bit 13)
                 // acts as the sign bit. Therefore, we need to check the range of the value to
                 // determine if it's a oneof (0x2000...0x3fff) or not (0x0000...0x1fff), then
@@ -1264,7 +1277,7 @@ extension MessageSchema {
                 if rawValue >= 0x2000 {
                     self = .oneOfMember(Int(~(UInt16(rawValue) | 0xc000)))
                 } else {
-                    self = .hasBit(byteOffset: rawValue >> 3, mask: 1 << UInt8(rawValue & 7))
+                    self = .hasBit(byteOffset: hasBitsOffset + (rawValue >> 3), mask: 1 << UInt8(rawValue & 7))
                 }
             }
         }
@@ -1303,23 +1316,13 @@ extension MessageSchema {
 
         /// The raw presence value.
         ///
-        /// For `oneof` fields, this is the bitwise inverse of the _byte_ offset in storage where the
-        /// populated `oneof` member's field number is stored. For non-`oneof` fields, this is the index
-        /// of the has-bit for this field.
+        /// For `oneof` fields, this is the bitwise inverse of the _byte_ offset in storage where the populated `oneof`
+        /// member's field number is stored. For non-`oneof` fields, this is the index of the has-bit for this field.
         var rawPresence: Int {
             fixed2ByteBase128(in: buffer, atByteOffset: 8)
         }
 
-        /// The presence information for this field.
-        ///
-        /// This value is an enum that provides structured access to the information based on whether it
-        /// is a `oneof` member or a regular field.
-        var presence: Presence {
-            Presence(rawValue: rawPresence)
-        }
-
-        /// The index that is used when requesting the metatype of this field from its containing
-        /// message.
+        /// The index that is used when requesting the metatype of this field from its containing message.
         var submessageIndex: Int {
             fixed2ByteBase128(in: buffer, atByteOffset: 10)
         }
@@ -1423,11 +1426,11 @@ package struct RawFieldType: RawRepresentable, Equatable, Hashable, Sendable {
     }
 }
 
-/// Note that the three least-significant bits of this value are not used because this value is
-/// packed into the high byte of the field number, which uses those bits.
+/// Note that the three least-significant bits of this value are not used because this value is packed into the high
+/// byte of the field number, which uses those bits.
 package struct FieldMode: RawRepresentable, Equatable, Hashable, Sendable {
-    /// Describes the cardinality of a field (whether it represents a scalar value, an array of
-    /// values, or a mapping between values).
+    /// Describes the cardinality of a field (whether it represents a scalar value, an array of values, or a mapping
+    /// between values).
     package struct Cardinality: RawRepresentable, Equatable, Hashable, Sendable {
         package static var scalar: Self { .init(rawValue: 0b000_0000) }
         package static var array: Self { .init(rawValue: 0b000_1000) }
@@ -1489,8 +1492,8 @@ package struct ExtensibilityMode: RawRepresentable, Equatable, Hashable, Sendabl
     }
 }
 
-/// The indices of buckets in the storage buffer that hold values with unstable sizes (i.e., sizes
-/// not known when the code is generated).
+/// The indices of buckets in the storage buffer that hold values with unstable sizes (i.e., sizes not known when the
+/// code is generated).
 package struct StorageBucket: RawRepresentable, Equatable, Hashable, Sendable {
     /// Primitive values have their offsets precomputed.
     package static var stable: Self { .init(rawValue: 0) }
@@ -1501,8 +1504,7 @@ package struct StorageBucket: RawRepresentable, Equatable, Hashable, Sendable {
     /// The bucket for map fields (represented in Swift as `Dictionary`).
     package static var map: Self { .init(rawValue: 2) }
 
-    /// The bucket for singular message fields (represented in Swift as their concrete message
-    /// type).
+    /// The bucket for singular message fields (represented in Swift as their concrete message type).
     package static var message: Self { .init(rawValue: 3) }
 
     /// The bucket for singular string fields (represented in Swift as `String`).

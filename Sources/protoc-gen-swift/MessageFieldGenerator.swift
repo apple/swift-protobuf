@@ -28,18 +28,9 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
     private let swiftDefaultValue: String
     private let comments: String
 
-    var presence: FieldPresence = .hasBit(0)
+    var presence: FieldPresence = .hasBit(index: 0, byteOffset: 0)
 
     var oneofIndex: Int? { nil }
-
-    private var hasBitIndex: Int {
-        switch presence {
-        case .hasBit(let index):
-            return Int(index)
-        case .oneofMember:
-            preconditionFailure("oneof members should be handled by OneofGenerator.MemberFieldGenerator")
-        }
-    }
 
     private var isMap: Bool { fieldDescriptor.isMap }
 
@@ -125,8 +116,15 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
 
     func generateInterface(printer p: inout SourcePrinter) {
         // Compute the byte offset and mask for the field's has-bit.
-        let hasByte = hasBitIndex / 8
-        let hasMask = 1 << (hasBitIndex & 7)
+        let hasByte: Int
+        let hasMask: Int
+        switch presence {
+        case .hasBit(let index, let byteOffset):
+            hasByte = byteOffset
+            hasMask = 1 << (Int(index) & 7)
+        case .oneofMember:
+            preconditionFailure("oneof members should be handled by OneofGenerator.MemberFieldGenerator")
+        }
         let hasBitArgument = "hasBit: (\(hasByte), \(hasMask))"
 
         // The `willBeSet` argument to `MessageStorage.updateValue` depends on a variety of

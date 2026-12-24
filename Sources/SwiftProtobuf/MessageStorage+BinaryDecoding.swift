@@ -530,7 +530,7 @@ extension MessageStorage {
             withUnsafeMutablePointerToElements { elements in
                 withSchema { schema in
                     let offset = schema.byteOffset(of: field)
-                    switch field.presence {
+                    switch schema.presence(of: field) {
                     case .hasBit(let hasByteOffset, let hasMask):
                         (UnsafeMutableRawPointer(elements) + offset).storeBytes(of: bits, as: Bits.self)
                         _ = updatePresence(
@@ -929,7 +929,8 @@ extension MessageStorage {
 
     /// Marks the given repeated field as present after its array has been initialized.
     private func markArrayFieldPresent(_ field: MessageSchema.Field) {
-        switch field.presence {
+        let presence = withSchema { $0.presence(of: field) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
         case .oneOfMember(let oneofOffset):

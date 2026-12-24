@@ -412,7 +412,7 @@ extension MessageStorage {
     /// Generated accessors do not use this function. Since they can encode their presence information directly, they
     /// use more efficient code paths that do not require the full field layout.
     func isPresent(_ field: MessageSchema.Field) -> Bool {
-        let presence = field.presence
+        let presence = withSchema { $0.presence(of: field) }
         switch presence {
         case .oneOfMember(let oneofOffset):
             return populatedOneofMember(at: oneofOffset) == field.fieldNumber
@@ -1352,8 +1352,8 @@ extension MessageStorage {
     /// Returns the `Bool` value of the given field, or the default value if it is not present.
     func value(of field: MessageSchema.Field, default: Bool = false) -> Bool {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1364,8 +1364,8 @@ extension MessageStorage {
     /// Returns the `Int32` value of the given field, or the default value if it is not present.
     func value(of field: MessageSchema.Field, default: Int32 = 0) -> Int32 {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1376,8 +1376,8 @@ extension MessageStorage {
     /// Returns the `UInt32` value of the given field, or the default value if it is not present.
     func value(of field: MessageSchema.Field, default: UInt32 = 0) -> UInt32 {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1388,8 +1388,8 @@ extension MessageStorage {
     /// Returns the `Int64` value of the given field, or the default value if it is not present.
     func value(of field: MessageSchema.Field, default: Int64 = 0) -> Int64 {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1400,8 +1400,8 @@ extension MessageStorage {
     /// Returns the `UInt64` value of the given field, or the default value if it is not present.
     func value(of field: MessageSchema.Field, default: UInt64 = 0) -> UInt64 {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1412,8 +1412,8 @@ extension MessageStorage {
     /// Returns the `Float` value of the given field, or the default value if it is not present.
     func value(of field: MessageSchema.Field, default: Float = 0) -> Float {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1424,8 +1424,8 @@ extension MessageStorage {
     /// Returns the `Double` value of the given field, or the default value if it is not present.
     func value(of field: MessageSchema.Field, default: Double = 0) -> Double {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1436,8 +1436,8 @@ extension MessageStorage {
     /// Returns the `String` value of the given field, or the default value if it is not present.
     func value(of field: MessageSchema.Field, default: String = "") -> String {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, default: `default`, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1448,8 +1448,8 @@ extension MessageStorage {
     /// Returns the `Data` value of the given field, or the default value if it is not present.
     func value(of field: MessageSchema.Field, default: Data = Data()) -> Data {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, default: `default`, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1460,8 +1460,8 @@ extension MessageStorage {
     /// Returns the enum value of the given field, or the default value if it is not present.
     func value<T: Enum>(of field: MessageSchema.Field, default: T = .init()) -> T {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, default: `default`, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1472,8 +1472,8 @@ extension MessageStorage {
     /// Returns the array value of the given field, or the default value if it is not present.
     func value<T>(of field: MessageSchema.Field, default: [T] = []) -> [T] {
         guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             return value(at: offset, default: `default`, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember:
@@ -1484,7 +1484,7 @@ extension MessageStorage {
     /// Returns the field number of the oneof member that is populated, using the given field to look up its containing
     /// oneof.
     func populatedOneofMember(of field: MessageSchema.Field) -> UInt32 {
-        switch field.presence {
+        switch withSchema({ $0.presence(of: field) }) {
         case .hasBit:
             preconditionFailure("field was not a member of a oneof")
         case .oneOfMember(let oneofOffset):
@@ -1496,7 +1496,7 @@ extension MessageStorage {
     func updateValue(of field: MessageSchema.Field, to newValue: Bool) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1514,7 +1514,7 @@ extension MessageStorage {
     func updateValue(of field: MessageSchema.Field, to newValue: Int32) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1532,7 +1532,7 @@ extension MessageStorage {
     func updateValue(of field: MessageSchema.Field, to newValue: UInt32) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1550,7 +1550,7 @@ extension MessageStorage {
     func updateValue(of field: MessageSchema.Field, to newValue: Int64) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1568,7 +1568,7 @@ extension MessageStorage {
     func updateValue(of field: MessageSchema.Field, to newValue: UInt64) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1589,7 +1589,7 @@ extension MessageStorage {
     func updateValue(of field: MessageSchema.Field, to newValue: Float) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1610,7 +1610,7 @@ extension MessageStorage {
     func updateValue(of field: MessageSchema.Field, to newValue: Double) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1628,7 +1628,7 @@ extension MessageStorage {
     func updateValue(of field: MessageSchema.Field, to newValue: String) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1646,7 +1646,7 @@ extension MessageStorage {
     func updateValue(of field: MessageSchema.Field, to newValue: Data) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1664,7 +1664,7 @@ extension MessageStorage {
     func updateValue<T: Enum>(of field: MessageSchema.Field, to newValue: T) {
         withSchema { schema in
             let offset = schema.byteOffset(of: field)
-            switch field.presence {
+            switch schema.presence(of: field) {
             case .hasBit(let hasByteOffset, let hasMask):
                 updateValue(
                     at: offset,
@@ -1684,7 +1684,7 @@ extension MessageStorage {
         withTypedPointer(for: field, as: [T].self) { pointer in
             if !isPresent(field) {
                 pointer.initialize(to: [value])
-                switch field.presence {
+                switch withSchema({ $0.presence(of: field) }) {
                 case .hasBit(let hasByteOffset, let hasMask):
                     _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
                 case .oneOfMember(let oneofOffset):
@@ -1698,8 +1698,8 @@ extension MessageStorage {
 
     /// Clears the given non-enum field, tracking its presence accordingly.
     func clearValue<T>(of field: MessageSchema.Field, type: T.Type = T.self) {
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             clearValue(at: offset, type: T.self, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -1711,8 +1711,8 @@ extension MessageStorage {
     ///
     /// This specialization is necessary since enums are stored as their raw values in memory.
     func clearValue<T: Enum>(of field: MessageSchema.Field, type: T.Type = T.self) {
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
+        let (offset, presence) = withSchema { ($0.byteOffset(of: field), $0.presence(of: field)) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             clearEnumValue(at: offset, hasBit: (hasByteOffset, hasMask))
         case .oneOfMember(let oneofOffset):
@@ -2205,8 +2205,9 @@ extension MessageStorage {
 
     @inline(never)
     func isMessageInitializedShallow(requiredCount: Int) -> Bool {
-        withUnsafeMutablePointerToElements { elements in
-            let bytes = UnsafeRawPointer(elements)
+        let hasBitsOffset = withSchema { $0.hasBitsOffset }
+        return withUnsafeMutablePointerToElements { elements in
+            let bytes = UnsafeRawPointer(elements) + hasBitsOffset
             // The has-bits for the required fields have been ordered first in storage, so we can
             // quickly determine whether a message is initialized by checking full bytes of 0xff
             // followed by at most one masked trailing byte.

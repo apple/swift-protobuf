@@ -37,7 +37,7 @@ class ExtensionSetGenerator {
         // For `FieldGenerator` conformance; extension fields track presence differently so we
         // just zero it out in the field layout.
         var presence: FieldPresence {
-            get { .hasBit(0) }
+            get { .hasBit(index: 0, byteOffset: 0) }
             set { preconditionFailure("this should be unreachable; it is a generator bug") }
         }
 

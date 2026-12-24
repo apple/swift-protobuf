@@ -751,7 +751,7 @@ extension MessageStorage {
     /// Replaces a singular message or group field in this storage with a CoW copy of the present field in `source`,
     /// properly deinitializing any previously set field or oneof member.
     private func copySingularMessageField(_ field: MessageSchema.Field, from source: MessageStorage) {
-        switch field.presence {
+        switch withSchema({ $0.presence(of: field) }) {
         case .hasBit:
             if isPresent(field) {
                 deinitializeFieldForced(field)
@@ -818,7 +818,7 @@ extension MessageStorage {
 
     /// Updates the presence of the given field to indicate that it is set.
     private func setPresence(of field: MessageSchema.Field) {
-        switch field.presence {
+        switch withSchema({ $0.presence(of: field) }) {
         case .hasBit(let byteOffset, let mask):
             _ = updatePresence(hasBit: (byteOffset, mask), willBeSet: true)
         case .oneOfMember(let oneofOffset):
@@ -831,7 +831,7 @@ extension MessageStorage {
     private func clearValue(of field: MessageSchema.Field) -> Bool {
         guard isPresent(field) else { return false }
 
-        switch field.presence {
+        switch withSchema({ $0.presence(of: field) }) {
         case .hasBit(let byteOffset, let mask):
             deinitializeFieldForced(field)
             _ = updatePresence(hasBit: (byteOffset, mask), willBeSet: false)

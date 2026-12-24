@@ -27,8 +27,8 @@ private func storageID(_ message: some Message) -> ObjectIdentifier {
 /// `generated_swift_names_*.pb.swift` (which sanitizer CI strips before testing).
 private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
     private static let _protobuf_messageSchemaString: StaticString = """
-        \0\u{8}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\
-        \u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{1}\0K
+        \0\u{5}\0\0\u{1}\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\
+        \u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{1}\0K
         """
     private static let _protobuf_reflectionData: StaticString =
         "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}Wp\u{1f}>3\rN%6c'\0\0"
@@ -40,8 +40,8 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
     )
 
     var k: Int32 {
-        get { _storage.value(at: 4, hasBit: (0, 1)) }
-        set { _uniqueStorage().updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1)) }
+        get { _storage.value(at: 0, hasBit: (4, 1)) }
+        set { _uniqueStorage().updateValue(at: 0, to: newValue, willBeSet: newValue != 0, hasBit: (4, 1)) }
     }
 
     init() { self._storage = Self.messageSchema.defaultStorage }

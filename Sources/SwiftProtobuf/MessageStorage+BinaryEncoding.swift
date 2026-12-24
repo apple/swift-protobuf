@@ -218,7 +218,7 @@ extension MessageStorage {
             fieldOffset -= fieldSchemaSize
             let field = MessageSchema.Field(start: forward.baseAddress + fieldOffset, count: fieldSchemaSize)
             let isFieldPresent: Bool
-            switch field.presence {
+            switch unmanagedSchema._withUnsafeGuaranteedRef({ $0.presence(of: field) }) {
             case .oneOfMember(let oneofOffset):
                 isFieldPresent = base.load(fromByteOffset: oneofOffset, as: UInt32.self) == field.fieldNumber
             case .hasBit(let hasByteOffset, let mask):

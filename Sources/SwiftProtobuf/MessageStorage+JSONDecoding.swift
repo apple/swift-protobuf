@@ -182,7 +182,7 @@ extension MessageStorage {
 
             // It is an error in JSON if we encounter values for more than one member of the same
             // `oneof`.
-            if case .oneOfMember(let oneOfOffset) = field.presence {
+            if case .oneOfMember(let oneOfOffset) = withSchema({ $0.presence(of: field) }) {
                 if populatedOneofMember(at: oneOfOffset) != 0 {
                     // JSON only allows multiple keys from a `oneof` to be set if at most one is
                     // not `null`. For `NullValue` and `Value` fields, `null` is a real value, so it
@@ -403,7 +403,7 @@ extension MessageStorage {
                 let submessageStorage = uniqueMessageStorage(forSingularMessageField: field)
                 submessageStorage.withSchema { submessageSchema in
                     let nullValueField = KnownField.valueNullValue(in: submessageSchema)
-                    guard case .oneOfMember(let oneofOffset) = nullValueField.presence else {
+                    guard case .oneOfMember(let oneofOffset) = submessageSchema.presence(of: nullValueField) else {
                         preconditionFailure("expected nullValue to be a oneof member; this is a generator bug")
                     }
                     submessageStorage.updateValue(

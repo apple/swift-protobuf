@@ -18,8 +18,9 @@ import SwiftProtobufPluginLibrary
 
 /// Represents the presence information for a field in memory.
 package enum FieldPresence {
-    /// The field is not a member of a `oneof` and this is the index of its has-bit.
-    case hasBit(UInt16)
+    /// The field is not a member of a `oneof`. `index` is the zero-based has-bit index encoded in the schema, and
+    /// `byteOffset` is the byte offset of that has-bit in in-memory storage.
+    case hasBit(index: UInt16, byteOffset: Int)
 
     /// The field is a member of a `oneof` and this is the offset of the `UInt32` that records the field number of its
     /// currently set field.
@@ -31,7 +32,7 @@ package enum FieldPresence {
     /// `0...0x1FFF`; the inverted `oneof` offset is masked to those 14 bits.
     package var rawPresence: UInt16 {
         switch self {
-        case .hasBit(let index):
+        case .hasBit(let index, _):
             precondition(index <= 0x1FFF, "Has-bit index \(index) exceeds the schema limit of 8191")
             return index
         case .oneofMember(let offset):

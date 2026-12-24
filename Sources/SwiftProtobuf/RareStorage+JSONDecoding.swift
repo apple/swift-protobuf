@@ -19,8 +19,8 @@ import Foundation
 #endif
 
 extension RareStorage {
-    /// Decodes the next value from the reader, which has already been determined to be for the
-    /// extension field with the given schema.
+    /// Decodes the next value from the reader, which has already been determined to be for the extension field with the
+    /// given schema.
     ///
     /// - Parameters:
     ///   - schema: The ``ExtensionSchema`` of the extension field being decoded.
@@ -146,9 +146,8 @@ extension RareStorage {
 
     /// Handles a JSON `null` for a singular extension field.
     ///
-    /// For most fields, `null` clears the extension. The exceptions are `google.protobuf.NullValue`
-    /// and `google.protobuf.Value`, where `null` is a real value and must be stored, just as for
-    /// regular fields.
+    /// For most fields, `null` clears the extension. The exceptions are `google.protobuf.NullValue` and
+    /// `google.protobuf.Value`, where `null` is a real value and must be stored, just as for regular fields.
     ///
     /// - Parameters:
     ///   - schema: The ``ExtensionSchema`` of the extension being scanned.
@@ -177,7 +176,7 @@ extension RareStorage {
 
             let submessageStorage = uniqueMessageStorage(forSingularMessageField: schema)
             let nullValueField = KnownField.valueNullValue(in: submessageStorage.schema)
-            guard case .oneOfMember(let oneofOffset) = nullValueField.presence else {
+            guard case .oneOfMember(let oneofOffset) = submessageStorage.schema.presence(of: nullValueField) else {
                 preconditionFailure("expected nullValue to be a oneof member; this is a generator bug")
             }
             submessageStorage.updateValue(

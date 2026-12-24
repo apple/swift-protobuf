@@ -42,7 +42,7 @@ extension MessageStorage {
                             throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
                         }
                     }
-                    if case .oneOfMember(let oneOfOffset) = field.presence,
+                    if case .oneOfMember(let oneOfOffset) = withSchema({ $0.presence(of: field) }),
                         populatedOneofMember(at: oneOfOffset) != 0
                     {
                         throw reader.parsingError(reason: "Conflicting oneof values")

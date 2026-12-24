@@ -8,18 +8,16 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Operations performed by the runtime on map entries without knowing their
-/// concrete key and value types at compile time.
+/// Operations performed by the runtime on map entries without knowing their concrete key and value types at compile
+/// time.
 ///
 // -----------------------------------------------------------------------------
 
-/// The set of operations that the runtime requests generated code to perform on
-/// map entries without knowing their concrete key and value types at compile
-/// time.
+/// The set of operations that the runtime requests generated code to perform on map entries without knowing their
+/// concrete key and value types at compile time.
 ///
-/// Since functions cannot be specialized directly in Swift, this enum acts as
-/// a generic namespace for runtime support functions that operate on concrete
-/// dictionary types.
+/// Since functions cannot be specialized directly in Swift, this enum acts as a generic namespace for runtime support
+/// functions that operate on concrete dictionary types.
 @_spi(ForGeneratedCodeOnly)
 public enum MapEntryWitnesses<K: ProtobufMapKey, V: ProtobufMapParticipant> {
     public static func perform(_ operation: MessageWitnessOperation) {
@@ -79,8 +77,8 @@ public enum MapEntryWitnesses<K: ProtobufMapKey, V: ProtobufMapParticipant> {
                 let keyField = KnownField.mapEntryKey(in: schema)
                 let valueField = KnownField.mapEntryValue(in: schema)
                 guard
-                    case .hasBit(let keyHasByteOffset, let keyHasBitMask) = keyField.presence,
-                    case .hasBit(let valueHasByteOffset, let valueHasBitMask) = valueField.presence
+                    case .hasBit(let keyHasByteOffset, let keyHasBitMask) = schema.presence(of: keyField),
+                    case .hasBit(let valueHasByteOffset, let valueHasBitMask) = schema.presence(of: valueField)
                 else {
                     preconditionFailure("unreachable")
                 }
@@ -115,8 +113,8 @@ public enum MapEntryWitnesses<K: ProtobufMapKey, V: ProtobufMapParticipant> {
                 let keyField = KnownField.mapEntryKey(in: schema)
                 let valueField = KnownField.mapEntryValue(in: schema)
                 guard
-                    case .hasBit(let keyHasByteOffset, let keyHasBitMask) = keyField.presence,
-                    case .hasBit(let valueHasByteOffset, let valueHasBitMask) = valueField.presence
+                    case .hasBit(let keyHasByteOffset, let keyHasBitMask) = schema.presence(of: keyField),
+                    case .hasBit(let valueHasByteOffset, let valueHasBitMask) = schema.presence(of: valueField)
                 else {
                     preconditionFailure("unreachable")
                 }
@@ -137,7 +135,7 @@ public enum MapEntryWitnesses<K: ProtobufMapKey, V: ProtobufMapParticipant> {
         case .mapContainsKey(let pointer, let workingSpace, let result):
             workingSpace.withSchema { schema in
                 let keyField = KnownField.mapEntryKey(in: schema)
-                guard case .hasBit(let keyHasByteOffset, let keyHasBitMask) = keyField.presence else {
+                guard case .hasBit(let keyHasByteOffset, let keyHasBitMask) = schema.presence(of: keyField) else {
                     preconditionFailure("unreachable")
                 }
                 let keyHasBit = (keyHasByteOffset, keyHasBitMask)
