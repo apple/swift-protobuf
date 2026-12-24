@@ -42,7 +42,11 @@ nonisolated struct Proto2Unittest_TestOneRepeatedField: @unchecked Swift.Sendabl
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -52,7 +56,4 @@ nonisolated extension Proto2Unittest_TestOneRepeatedField: SwiftProtobuf.Generat
   private static let _protobuf_reflectionData: Swift.StaticString = "H\0\0\0`nI3ZLIJww:\u{16}+|8_hZ\u{4}W8[D\u{18}f/9!r\u{15}|CF(m\"\u{14}\u{4}l)6\u{15}c\u{4}z\u{1}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

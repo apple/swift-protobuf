@@ -42,24 +42,16 @@ package nonisolated struct Pb_Enumvalue_JsonEnumValueOptions: @unchecked Swift.S
   /// }
   package var string: String {
     get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    set { _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1)) }
   }
   /// Returns true if `string` has been explicitly set.
   package var hasString: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
   /// Clears the value of `string`. Subsequent reads from it will return its default value.
-  package mutating func clearString() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
-  }
+  package mutating func clearString() { _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1)) }
 
-  package init() { self._storage = Self.messageSchema.defaultStorage }
+  package init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  package mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T8_S1()
 }
 
 // MARK: - Extension support defined in json_enumvalue_options.proto.
@@ -118,8 +110,5 @@ nonisolated extension Pb_Enumvalue_JsonEnumValueOptions: SwiftProtobuf.Generated
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}!\0pb.enumvalue.JsonEnumValueOptions"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\0\0\0\0?k,%\u{7}&p\u{1d}-`\u{15}Wpo\\(\u{1}Vf\u{3}\u{1a}\\\u{1c}v@\u{16}/\0\0"
 
-  package static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  package func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  package static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8_S1>.perform)
 }

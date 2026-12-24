@@ -26,46 +26,50 @@ nonisolated struct Proto2Unittest_RepeatedFieldProxyTestSimpleMessage: @unchecke
   // methods supported on all messages.
 
   var value: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1))
     }
   }
   /// Returns true if `value` has been explicitly set.
-  var hasValue: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasValue: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `value`. Subsequent reads from it will return its default value.
   mutating func clearValue() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (4, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1))
   }
 
   var nested: Proto2Unittest_RepeatedFieldProxyTestSimpleMessage {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
+    get { _storage.messageValue(atIndex: 0, hasBit: (4, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (4, 2))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: Proto2Unittest_RepeatedFieldProxyTestSimpleMessage.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (4, 2), as: Proto2Unittest_RepeatedFieldProxyTestSimpleMessage.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `nested` has been explicitly set.
-  var hasNested: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasNested: Swift.Bool { _storage.isPresent(hasBit: (4, 2)) }
   /// Clears the value of `nested`. Subsequent reads from it will return its default value.
   mutating func clearNested() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (4, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: Proto2Unittest_RepeatedFieldProxyTestSimpleMessage.self, hasBit: (0, 2))
+    _storage.clearValue(atIndex: 0, type: Proto2Unittest_RepeatedFieldProxyTestSimpleMessage.self, hasBit: (4, 2))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestRepeatedMessageProxy: @unchecked Swift.Sendable {
@@ -105,31 +109,27 @@ nonisolated struct Proto2Unittest_TestRepeatedMessageProxy: @unchecked Swift.Sen
     // methods supported on all messages.
 
     var value: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-      }
+      get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+      set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
     }
     /// Returns true if `value` has been explicitly set.
-    var hasValue: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasValue: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
     /// Clears the value of `value`. Subsequent reads from it will return its default value.
-    mutating func clearValue() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-    }
+    mutating func clearValue() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T8()
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestRepeatedImportMessageProxy: @unchecked Swift.Sendable {
@@ -153,7 +153,11 @@ nonisolated struct Proto2Unittest_TestRepeatedImportMessageProxy: @unchecked Swi
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestRepeatedIntProxy: @unchecked Swift.Sendable {
@@ -190,7 +194,11 @@ nonisolated struct Proto2Unittest_TestRepeatedIntProxy: @unchecked Swift.Sendabl
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestRepeatedEnumProxy: @unchecked Swift.Sendable {
@@ -269,7 +277,11 @@ nonisolated struct Proto2Unittest_TestRepeatedEnumProxy: @unchecked Swift.Sendab
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// Exercises having an incomplete enum type in the generated .proto.h.
@@ -294,7 +306,11 @@ nonisolated struct Proto2Unittest_TestRepeatedImportEnumProxy: @unchecked Swift.
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestRepeatedStdStringProxy: @unchecked Swift.Sendable {
@@ -331,7 +347,11 @@ nonisolated struct Proto2Unittest_TestRepeatedStdStringProxy: @unchecked Swift.S
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestRepeatedStringViewProxy: @unchecked Swift.Sendable {
@@ -368,13 +388,17 @@ nonisolated struct Proto2Unittest_TestRepeatedStringViewProxy: @unchecked Swift.
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Proto2Unittest_RepeatedFieldProxyTestSimpleMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{f}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}3\0proto2_unittest.RepeatedFieldProxyTestSimpleMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{f}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}3\0proto2_unittest.RepeatedFieldProxyTestSimpleMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "@\0\0\0\u{10}\u{7f}Bo\r\u{7}*(\u{11}$\u{1d}Mo\u{8}HYH(\u{8}N\tcK=t'X\u{7}V1-=]0#w\0Ns[@\u{19}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -385,9 +409,6 @@ nonisolated extension Proto2Unittest_RepeatedFieldProxyTestSimpleMessage: SwiftP
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestRepeatedMessageProxy: SwiftProtobuf.GeneratedMessage {
@@ -402,19 +423,13 @@ nonisolated extension Proto2Unittest_TestRepeatedMessageProxy: SwiftProtobuf.Gen
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestRepeatedMessageProxy.NestedMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{f}6\0proto2_unittest.TestRepeatedMessageProxy.NestedMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{f}6\0proto2_unittest.TestRepeatedMessageProxy.NestedMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "(\0\0\0\0?k,%\u{7}&p\u{1d}-`\u{15}Wp\u{7}u\u{1e}\u{11}fq.r\u{3}~;T\u{8}\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension Proto2Unittest_TestRepeatedImportMessageProxy: SwiftProtobuf.GeneratedMessage {
@@ -429,9 +444,6 @@ nonisolated extension Proto2Unittest_TestRepeatedImportMessageProxy: SwiftProtob
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestRepeatedIntProxy: SwiftProtobuf.GeneratedMessage {
@@ -439,9 +451,6 @@ nonisolated extension Proto2Unittest_TestRepeatedIntProxy: SwiftProtobuf.Generat
   private static let _protobuf_reflectionData: Swift.StaticString = "T\0\0\0PTZ-~LI\u{1a}\u{3}\u{14}MX$R\u{4}$/{zKp!vV\r;\u{1d}0IQ\u{1c}'t\u{1c} v\u{1b}k\u{5}nX7m\u{f}XxfLn\u{3}\nl\u{7f}o\u{3}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestRepeatedEnumProxy: SwiftProtobuf.GeneratedMessage {
@@ -456,9 +465,6 @@ nonisolated extension Proto2Unittest_TestRepeatedEnumProxy: SwiftProtobuf.Genera
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestRepeatedEnumProxy.Enum {
@@ -479,9 +485,6 @@ nonisolated extension Proto2Unittest_TestRepeatedImportEnumProxy: SwiftProtobuf.
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestRepeatedStdStringProxy: SwiftProtobuf.GeneratedMessage {
@@ -489,9 +492,6 @@ nonisolated extension Proto2Unittest_TestRepeatedStdStringProxy: SwiftProtobuf.G
   private static let _protobuf_reflectionData: Swift.StaticString = "\\\0\0\0@\u{18}{)\u{16}MI\u{1a}\u{3}\u{14}MX$R\u{4}$/{\u{7f}r?[U@1t.vq\u{c}o0`\u{8}3F\u{1c}E~\u{c}(GdqcJ<4A\u{15}kV\u{1f}_~mh\u{13}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestRepeatedStringViewProxy: SwiftProtobuf.GeneratedMessage {
@@ -499,7 +499,4 @@ nonisolated extension Proto2Unittest_TestRepeatedStringViewProxy: SwiftProtobuf.
   private static let _protobuf_reflectionData: Swift.StaticString = "\0\u{1}\0\0 \u{7f}\u{1}pEZ[,%L\u{6}\u{10}al;tEH:\u{19}S1\u{5}IT\u{6}vUK(p\"\t?(U\u{f}P/4boV{~\u{17}\u{c}6-\u{b}LQOkYZvK;3\u{18}n#\u{1e}?@/\u{13}\u{1c}b2\u{5}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

@@ -37,54 +37,33 @@ nonisolated struct Pb_JavaFeatures: @unchecked Swift.Sendable {
   /// consistent with the legacy behavior of using proto3 enum types for proto2
   /// fields.
   var legacyClosedEnum: Bool {
-    get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 8, default: false, hasBit: (11, 1)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (11, 1)) }
   }
   /// Returns true if `legacyClosedEnum` has been explicitly set.
-  var hasLegacyClosedEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasLegacyClosedEnum: Swift.Bool { _storage.isPresent(hasBit: (11, 1)) }
   /// Clears the value of `legacyClosedEnum`. Subsequent reads from it will return its default value.
-  mutating func clearLegacyClosedEnum() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
-  }
+  mutating func clearLegacyClosedEnum() { _storage.clearValue(at: 8, type: Bool.self, hasBit: (11, 1)) }
 
   var utf8Validation: Pb_JavaFeatures.Utf8Validation {
-    get { _storage.value(at: 4, default: .unknown, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 0, default: .unknown, hasBit: (11, 2)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (11, 2)) }
   }
   /// Returns true if `utf8Validation` has been explicitly set.
-  var hasUtf8Validation: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasUtf8Validation: Swift.Bool { _storage.isPresent(hasBit: (11, 2)) }
   /// Clears the value of `utf8Validation`. Subsequent reads from it will return its default value.
-  mutating func clearUtf8Validation() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 4, hasBit: (0, 2))
-  }
+  mutating func clearUtf8Validation() { _storage.clearEnumValue(at: 0, hasBit: (11, 2)) }
 
   /// Allows creation of large Java enums, extending beyond the standard
   /// constant limits imposed by the Java language.
   var largeEnum: Bool {
-    get { _storage.value(at: 2, default: false, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 9, default: false, hasBit: (11, 4)) }
+    set { _storage.updateValue(at: 9, to: newValue, willBeSet: true, hasBit: (11, 4)) }
   }
   /// Returns true if `largeEnum` has been explicitly set.
-  var hasLargeEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasLargeEnum: Swift.Bool { _storage.isPresent(hasBit: (11, 4)) }
   /// Clears the value of `largeEnum`. Subsequent reads from it will return its default value.
-  mutating func clearLargeEnum() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 2, type: Bool.self, hasBit: (0, 4))
-  }
+  mutating func clearLargeEnum() { _storage.clearValue(at: 9, type: Bool.self, hasBit: (11, 4)) }
 
   /// Whether to use the old default outer class name scheme, or the new feature
   /// which adds a "Proto" suffix to the outer class name.
@@ -93,38 +72,24 @@ nonisolated struct Pb_JavaFeatures: @unchecked Swift.Sendable {
   /// same edition that it was introduced. But we use it to determine which
   /// naming scheme to use for outer class name defaults.
   var useOldOuterClassnameDefault: Bool {
-    get { _storage.value(at: 3, default: false, hasBit: (0, 8)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 3, to: newValue, willBeSet: true, hasBit: (0, 8))
-    }
+    get { _storage.value(at: 10, default: false, hasBit: (11, 8)) }
+    set { _storage.updateValue(at: 10, to: newValue, willBeSet: true, hasBit: (11, 8)) }
   }
   /// Returns true if `useOldOuterClassnameDefault` has been explicitly set.
-  var hasUseOldOuterClassnameDefault: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  var hasUseOldOuterClassnameDefault: Swift.Bool { _storage.isPresent(hasBit: (11, 8)) }
   /// Clears the value of `useOldOuterClassnameDefault`. Subsequent reads from it will return its default value.
-  mutating func clearUseOldOuterClassnameDefault() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 3, type: Bool.self, hasBit: (0, 8))
-  }
+  mutating func clearUseOldOuterClassnameDefault() { _storage.clearValue(at: 10, type: Bool.self, hasBit: (11, 8)) }
 
   /// Whether to nest the generated class in the generated file class. This is
   /// only applicable to *top-level* messages, enums, and services.
   var nestInFileClass: Pb_JavaFeatures.NestInFileClassFeature.NestInFileClass {
-    get { _storage.value(at: 8, default: .unknown, hasBit: (0, 16)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 16))
-    }
+    get { _storage.value(at: 4, default: .unknown, hasBit: (11, 16)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (11, 16)) }
   }
   /// Returns true if `nestInFileClass` has been explicitly set.
-  var hasNestInFileClass: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
+  var hasNestInFileClass: Swift.Bool { _storage.isPresent(hasBit: (11, 16)) }
   /// Clears the value of `nestInFileClass`. Subsequent reads from it will return its default value.
-  mutating func clearNestInFileClass() {
-    guard _storage.isPresent(hasBit: (0, 16)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 8, hasBit: (0, 16))
-  }
+  mutating func clearNestInFileClass() { _storage.clearEnumValue(at: 4, hasBit: (11, 16)) }
 
   /// The UTF8 validation strategy to use.
   nonisolated enum Utf8Validation: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
@@ -172,16 +137,14 @@ nonisolated struct Pb_JavaFeatures: @unchecked Swift.Sendable {
 
     }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T0()
   }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T16()
 }
 
 // MARK: - Extension support defined in java_features.proto.
@@ -237,10 +200,10 @@ nonisolated let Pb_Extensions_java = SwiftProtobuf.MessageExtension<SwiftProtobu
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Pb_JavaFeatures: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{5}\0\0\0\0@\u{5}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{1}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\0\u{2}\0\0\u{2}\0\0\0\u{8}\u{4}\0\0\0\0\u{3}\0\0\u{3}\0\0\0\u{8}\u{5}\0\0\0\0\u{8}\0\0\u{4}\0\u{2}\0\u{e}\u{f}\0pb.JavaFeatures"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{5}\0\0\0\0@\u{5}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\0\0\0\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\0\u{9}\0\0\u{2}\0\0\0\u{8}\u{4}\0\0\0\0\u{a}\0\0\u{3}\0\0\0\u{8}\u{5}\0\0\0\0\u{4}\0\0\u{4}\0\u{2}\0\u{e}\u{f}\0pb.JavaFeatures"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\u{2}\0\0\u{10}\u{7f}CI\tZO\u{2}+\rPLN1,V2\u{7f}7+3qyU\n\u{1b}.H\u{1}&\u{15}\u{14}]\u{2}X\u{19}yQFhI\u{1f}\u{1f}tvVyCI\u{2}@\u{7}ZIj>\u{c}\u{16}]\u{3}6H_0Y\u{1c}\"Hy:\u{c}?tW\u{13}\t~sD\u{14}\u{16}U\u{c}LZW7VJVy\u{10}~\t/@U:Td1\u{14}&W#\u{6}\n\u{3}\u{1b}sPY\u{10}\u{1d}\u{16}D+Kjv\u{12}\"\u{11}FVLC.szK\u{1d}b_=`$;|jD\u{8}\u{2}dF\u{e}C.O7\u{8}yy\u{b}P\u{1d}]x?Q7\u{3}\u{1d}`_U]cJ\u{1e}L\u{17}/@D\u{4}\u{3}\ti5\u{1b}4O\u{1a}\u{15}\u{4}\0~1ERJ{\u{1e}:\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T16>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 
   private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {
     switch token.index {
@@ -249,9 +212,6 @@ nonisolated extension Pb_JavaFeatures: SwiftProtobuf.GeneratedMessage {
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Pb_JavaFeatures.Utf8Validation {
@@ -264,10 +224,7 @@ nonisolated extension Pb_JavaFeatures.NestInFileClassFeature: SwiftProtobuf.Gene
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\0\0\0\0\0\0\0\0@\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0&\0pb.JavaFeatures.NestInFileClassFeature"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{1c}\0\0\0\0_Si=A~a\u{12}5U\u{3}\u{19})0\u{1}$z^C\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T0>.perform)
 }
 
 nonisolated extension Pb_JavaFeatures.NestInFileClassFeature.NestInFileClass {

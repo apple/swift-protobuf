@@ -95,7 +95,11 @@ nonisolated struct SwiftProtoTesting_SwiftJSONTest: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct SwiftProtoTesting_SwiftJSONOneofNullTest: @unchecked Swift.Sendable {
@@ -166,7 +170,11 @@ nonisolated struct SwiftProtoTesting_SwiftJSONOneofNullTest: @unchecked Swift.Se
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct SwiftProtoTesting_TestMessage: @unchecked Swift.Sendable {
@@ -175,81 +183,85 @@ nonisolated struct SwiftProtoTesting_TestMessage: @unchecked Swift.Sendable {
   // methods supported on all messages.
 
   var boolValue: Bool {
-    get { _storage.value(at: 2, hasBit: (0, 1)) }
+    get { _storage.value(at: 36, hasBit: (37, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 2, to: newValue, willBeSet: newValue != false, hasBit: (0, 1))
+      _storage.updateValue(at: 36, to: newValue, willBeSet: newValue != false, hasBit: (37, 1))
     }
   }
 
   var int32Value: Int32 {
-    get { _storage.value(at: 4, hasBit: (0, 2)) }
+    get { _storage.value(at: 24, hasBit: (37, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2))
+      _storage.updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (37, 2))
     }
   }
 
   var int64Value: Int64 {
-    get { _storage.value(at: 16, hasBit: (0, 4)) }
+    get { _storage.value(at: 0, hasBit: (37, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: newValue != 0, hasBit: (0, 4))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != 0, hasBit: (37, 4))
     }
   }
 
   var uint32Value: UInt32 {
-    get { _storage.value(at: 8, hasBit: (0, 8)) }
+    get { _storage.value(at: 28, hasBit: (37, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 8))
+      _storage.updateValue(at: 28, to: newValue, willBeSet: newValue != 0, hasBit: (37, 8))
     }
   }
 
   var uint64Value: UInt64 {
-    get { _storage.value(at: 24, hasBit: (0, 16)) }
+    get { _storage.value(at: 8, hasBit: (37, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (0, 16))
+      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (37, 16))
     }
   }
 
   var floatValue: Float {
-    get { _storage.value(at: 12, hasBit: (0, 32)) }
+    get { _storage.value(at: 32, hasBit: (37, 32)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (0, 32))
+      _storage.updateValue(at: 32, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (37, 32))
     }
   }
 
   var doubleValue: Double {
-    get { _storage.value(at: 32, hasBit: (0, 64)) }
+    get { _storage.value(at: 16, hasBit: (37, 64)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 32, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (0, 64))
+      _storage.updateValue(at: 16, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (37, 64))
     }
   }
 
   var stringValue: String {
-    get { _storage.value(atIndex: 0, hasBit: (0, 128)) }
+    get { _storage.value(atIndex: 0, hasBit: (37, 128)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (37, 128))
     }
   }
 
   var bytesValue: Data {
-    get { _storage.value(atIndex: 0, hasBit: (1, 1)) }
+    get { _storage.value(atIndex: 0, hasBit: (38, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 1))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (38, 1))
     }
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct SwiftProtoTesting_TestEvilJson: @unchecked Swift.Sendable {
@@ -258,73 +270,48 @@ nonisolated struct SwiftProtoTesting_TestEvilJson: @unchecked Swift.Sendable {
   // methods supported on all messages.
 
   var regularValue: Int32 {
-    get { _storage.value(at: 4, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, hasBit: (32, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != 0, hasBit: (32, 1)) }
   }
 
   var script: Int32 {
-    get { _storage.value(at: 8, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 4, hasBit: (32, 2)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (32, 2)) }
   }
 
   var quotes: Int32 {
-    get { _storage.value(at: 12, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: newValue != 0, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 8, hasBit: (32, 4)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (32, 4)) }
   }
 
   var scriptAndQuotes: Int32 {
-    get { _storage.value(at: 16, hasBit: (0, 8)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: newValue != 0, hasBit: (0, 8))
-    }
+    get { _storage.value(at: 12, hasBit: (32, 8)) }
+    set { _storage.updateValue(at: 12, to: newValue, willBeSet: newValue != 0, hasBit: (32, 8)) }
   }
 
   var emptyString: Int32 {
-    get { _storage.value(at: 20, hasBit: (0, 16)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 20, to: newValue, willBeSet: newValue != 0, hasBit: (0, 16))
-    }
+    get { _storage.value(at: 16, hasBit: (32, 16)) }
+    set { _storage.updateValue(at: 16, to: newValue, willBeSet: newValue != 0, hasBit: (32, 16)) }
   }
 
   var backslash: Int32 {
-    get { _storage.value(at: 24, hasBit: (0, 32)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (0, 32))
-    }
+    get { _storage.value(at: 20, hasBit: (32, 32)) }
+    set { _storage.updateValue(at: 20, to: newValue, willBeSet: newValue != 0, hasBit: (32, 32)) }
   }
 
   var lowCodepoint: Int32 {
-    get { _storage.value(at: 28, hasBit: (0, 64)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 28, to: newValue, willBeSet: newValue != 0, hasBit: (0, 64))
-    }
+    get { _storage.value(at: 24, hasBit: (32, 64)) }
+    set { _storage.updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (32, 64)) }
   }
 
   var nonAscii: Int32 {
-    get { _storage.value(at: 32, hasBit: (0, 128)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 32, to: newValue, willBeSet: newValue != 0, hasBit: (0, 128))
-    }
+    get { _storage.value(at: 28, hasBit: (32, 128)) }
+    set { _storage.updateValue(at: 28, to: newValue, willBeSet: newValue != 0, hasBit: (32, 128)) }
   }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T40()
 }
 
 /// protoc only checks a json_name against the other fields' json_names and
@@ -336,75 +323,50 @@ nonisolated struct SwiftProtoTesting_TestJSONNameCollision: @unchecked Swift.Sen
   // methods supported on all messages.
 
   var a: Int32 {
-    get { _storage.value(at: 4, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, hasBit: (32, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != 0, hasBit: (32, 1)) }
   }
 
   var b: Int32 {
-    get { _storage.value(at: 8, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 4, hasBit: (32, 2)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (32, 2)) }
   }
 
   var cD: Int32 {
-    get { _storage.value(at: 12, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: newValue != 0, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 8, hasBit: (32, 4)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (32, 4)) }
   }
 
   var e: Int32 {
-    get { _storage.value(at: 16, hasBit: (0, 8)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: newValue != 0, hasBit: (0, 8))
-    }
+    get { _storage.value(at: 12, hasBit: (32, 8)) }
+    set { _storage.updateValue(at: 12, to: newValue, willBeSet: newValue != 0, hasBit: (32, 8)) }
   }
 
   var f: Int32 {
-    get { _storage.value(at: 20, hasBit: (0, 16)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 20, to: newValue, willBeSet: newValue != 0, hasBit: (0, 16))
-    }
+    get { _storage.value(at: 16, hasBit: (32, 16)) }
+    set { _storage.updateValue(at: 16, to: newValue, willBeSet: newValue != 0, hasBit: (32, 16)) }
   }
 
   var g: Int32 {
-    get { _storage.value(at: 24, hasBit: (0, 32)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (0, 32))
-    }
+    get { _storage.value(at: 20, hasBit: (32, 32)) }
+    set { _storage.updateValue(at: 20, to: newValue, willBeSet: newValue != 0, hasBit: (32, 32)) }
   }
 
   /// x_y has no json_name of its own, so "x_y" is only its proto name while
   /// also being z's json_name.
   var xY: Int32 {
-    get { _storage.value(at: 28, hasBit: (0, 64)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 28, to: newValue, willBeSet: newValue != 0, hasBit: (0, 64))
-    }
+    get { _storage.value(at: 24, hasBit: (32, 64)) }
+    set { _storage.updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (32, 64)) }
   }
 
   var z: Int32 {
-    get { _storage.value(at: 32, hasBit: (0, 128)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 32, to: newValue, willBeSet: newValue != 0, hasBit: (0, 128))
-    }
+    get { _storage.value(at: 28, hasBit: (32, 128)) }
+    set { _storage.updateValue(at: 28, to: newValue, willBeSet: newValue != 0, hasBit: (32, 128)) }
   }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T40()
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -424,15 +386,12 @@ nonisolated extension SwiftProtoTesting_SwiftJSONTest: SwiftProtobuf.GeneratedMe
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_MapStringNullValueEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}9\0swift_proto_testing.SwiftJSONTest.MapStringNullValueEntry"
+  private static let _protobuf_mapEntrySchema_MapStringNullValueEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\0\0\0\u{1}\0\u{1}\0\u{e}9\0swift_proto_testing.SwiftJSONTest.MapStringNullValueEntry"
   private static let _protobuf_mapEntrySchema_MapStringNullValueEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringNullValueEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapEnumField<SwiftProtobuf.Google_Protobuf_NullValue>.self)
   private static let _protobuf_mapEntrySchema_MapStringValueEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}5\0swift_proto_testing.SwiftJSONTest.MapStringValueEntry"
   private static let _protobuf_mapEntrySchema_MapStringValueEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringValueEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Value>.self)
   private static let _protobuf_mapEntrySchema_MapStringListValueEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}9\0swift_proto_testing.SwiftJSONTest.MapStringListValueEntry"
   private static let _protobuf_mapEntrySchema_MapStringListValueEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringListValueEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_ListValue>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_SwiftJSONOneofNullTest: SwiftProtobuf.GeneratedMessage {
@@ -448,37 +407,25 @@ nonisolated extension SwiftProtoTesting_SwiftJSONOneofNullTest: SwiftProtobuf.Ge
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_TestMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0\0\u{9}\0\0\0\0@\0\0\0\u{a}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0\0\0\u{2}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{10}\0\0\u{2}\0\0\0\u{3}\u{4}\0\0\0\0\u{8}\0\0\u{3}\0\0\0\u{d}\u{5}\0\0\0\0\u{18}\0\0\u{4}\0\0\0\u{4}\u{6}\0\0\0\0\u{c}\0\0\u{5}\0\0\0\u{2}\u{7}\0\0\0\0 \0\0\u{6}\0\0\0\u{1}\u{8}\0\0\0\0\0\0@\u{7}\0\0\0\u{9}\u{9}\0\0\0\0\0\0P\u{8}\0\0\0\u{c}\u{1f}\0swift_proto_testing.TestMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0'\0\0\u{9}\0\0\0\0@\0\0\0\u{a}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\u{1}\0\0\0\0$\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{18}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\0\0\0\u{2}\0\0\0\u{3}\u{4}\0\0\0\0\u{1c}\0\0\u{3}\0\0\0\u{d}\u{5}\0\0\0\0\u{8}\0\0\u{4}\0\0\0\u{4}\u{6}\0\0\0\0 \0\0\u{5}\0\0\0\u{2}\u{7}\0\0\0\0\u{10}\0\0\u{6}\0\0\0\u{1}\u{8}\0\0\0\0\0\0@\u{7}\0\0\0\u{9}\u{9}\0\0\0\0\0\0P\u{8}\0\0\0\u{c}\u{1f}\0swift_proto_testing.TestMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "@\u{3}\0\00\u{7f}\u{1}Y\t[S:\u{14}\u{10}QLN1,V\"^UB6c5bj\0u\u{7f}4??T1xJ-_G6C\u{7}\"A\u{15}U3G\u{5}@\u{e}6jI\u{1e}N_]\u{12}O91B@_\r\u{14}B\u{1d}U\rk5\u{11}wvVG\u{1e}.~r\u{13}BgBXz\u{7f}n+Da\u{18}\rO\u{f}(z\u{1f}\u{16}.\u{3}hd@E>\u{3}w`=n\u{14}W\u{18}\u{4}\u{6}{\u{1c}V\u{1c}kJS\u{17}t}d[\r$L\u{7}[-x\t\u{16}O9\u{16}Y=\u{8}CMP\u{3}\r\u{f}Pi0ltyH\u{10}\nWA%K&Rnw-$\u{e}@aL#\\\u{15}E\rFj0\u{f}Imk\r\u{5}\u{8}\u{7f}H8\u{b}\u{1a}V'^R\u{7f}&9(OG@2muvtX_g+\u{1}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_TestEvilJson: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{8}\0\0\0\0@\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{1c}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0 \0\0\u{7}\0\0\0\u{5} \0swift_proto_testing.TestEvilJson"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0!\0\0\u{8}\0\0\0\0@\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{14}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{18}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0\u{1c}\0\0\u{7}\0\0\0\u{5} \0swift_proto_testing.TestEvilJson"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{3}\0\0 \u{7f}\n\u{12}A[S\n2w`LN1,V\"^UB6eep\u{14}\u{8}t\u{1c}>\u{2}5\u{18}a['\0DOZO\u{19}(5%\\z\u{2}\u{13}<\u{1e}\u{5}\u{8}QahF\u{11}6R/F8]s|7p\u{12}Xg\u{4}Y\u{18}L8E0\u{11}\"5so\u{1a}\u{e}9G@\\50\u{f}q\t\u{1f}pe6\u{1}\"\nJ)W\u{17}ui56wV2\u{4}b&d\u{13}\u{1}&8\u{4}\\WZDu1B(\u{15}\u{18}\u{10}&j\u{7}0)+L\u{e}n\u{2}(\u{13}A{E\u{13}L$-}\u{7f}\u{1c}\u{15}\tMk8PMvk\u{1}\\?l(\u{e}QR\u{f}TD!\u{1a}24JFCI6P_UD,= \n1\u{6}Y\u{1a}g\u{c}RVk_u?N(H*\u{1d}^xE`\u{7}<JjZ\u{1f}\n\u{17}it3a&qs?\u{1d}q\u{10}m\u{2}At[\u{1e}\u{1d}\u{4}Rv\nU\u{14}jz\u{15}pH\u{1d}d\u{1a}\n\u{1f}>acB\u{19}\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T40>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_TestJSONNameCollision: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0$\0\0\u{8}\0\0\0\0@\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{1c}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0 \0\0\u{7}\0\0\0\u{5})\0swift_proto_testing.TestJSONNameCollision"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0!\0\0\u{8}\0\0\0\0@\0\0\0\u{9}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}\u{5}\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{5}\u{6}\0\0\0\0\u{14}\0\0\u{5}\0\0\0\u{5}\u{7}\0\0\0\0\u{18}\0\0\u{6}\0\0\0\u{5}\u{8}\0\0\0\0\u{1c}\0\0\u{7}\0\0\0\u{5})\0swift_proto_testing.TestJSONNameCollision"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{8}\u{2}\0\0\0\u{7f}L\u{2}AZS:\u{14}\u{10}QLN1,V2\u{7f}w+}0bW\u{6}\n\u{19}n\u{8}oI%J*e\u{15}pk_,\u{1f}p:>!@\u{1}c\u{b}OPCxmz*\nzTL\u{19}\u{f}[)%\u{7}\u{1f})(d\u{3}oErsRDm\u{4}g\u{12}}\u{1a}yvb\u{1c}\u{19}yV9\\e:YuN_\u{1b},0\u{16}BwHrlD>\u{2}{VV *\u{1a} Ly~\u{b}-N4*\u{14}Pch\u{11}b1puV>h6 *.\u{11}\\usw@yb0eRTH\u{2}\0\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T40>.perform)
 }

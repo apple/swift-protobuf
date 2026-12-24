@@ -100,43 +100,43 @@ nonisolated struct JsonEnumvalCustomString_Knight: @unchecked Swift.Sendable {
   // methods supported on all messages.
 
   var armor: JsonEnumvalCustomString_Armor {
-    get { _storage.value(at: 4, default: .unknown, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, default: .unknown, hasBit: (4, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1))
     }
   }
   /// Returns true if `armor` has been explicitly set.
-  var hasArmor: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasArmor: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `armor`. Subsequent reads from it will return its default value.
   mutating func clearArmor() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (4, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 4, hasBit: (0, 1))
+    _storage.clearEnumValue(at: 0, hasBit: (4, 1))
   }
 
   var armors: [JsonEnumvalCustomString_Armor] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
+    get { _storage.value(atIndex: 0, hasBit: (4, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 2))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 2), as: [JsonEnumvalCustomString_Armor].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 2)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (4, 2), as: [JsonEnumvalCustomString_Armor].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 2)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var armorMap: [String: JsonEnumvalCustomString_Armor] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
+    get { _storage.value(atIndex: 0, hasBit: (4, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (0, 4), as: [String: JsonEnumvalCustomString_Armor].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 4)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (4, 4), as: [String: JsonEnumvalCustomString_Armor].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (4, 4)) }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -144,7 +144,11 @@ nonisolated struct JsonEnumvalCustomString_Knight: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -156,7 +160,7 @@ nonisolated extension JsonEnumvalCustomString_Armor {
 }
 
 nonisolated extension JsonEnumvalCustomString_Knight: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{3}\0\0\0\0@\u{1}\0\0\u{4}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0(\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\u{10}\0\0 \u{2}\0\u{2}\0\u{b}!\0json_enumval_custom_string.Knight"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{3}\0\0\0\0@\u{1}\0\0\u{4}\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0(\0\0\u{10}\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\u{10}\0\0 \u{2}\0\u{2}\0\u{b}!\0json_enumval_custom_string.Knight"
   private static let _protobuf_reflectionData: Swift.StaticString = "h\0\0\0p!p\0\u{c}lDg,$H\u{5}Dz\u{f}Y\u{8}:@u\u{13}D/1n\t\u{1e}Do\u{2}\n\u{8}\u{1}kz3f\u{1c}\u{4}\u{8}<]\u{5}sHufxG[5x}.\u{e}o9\u{7f}[\u{c}\u{1d}+lE\t\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -168,9 +172,6 @@ nonisolated extension JsonEnumvalCustomString_Knight: SwiftProtobuf.GeneratedMes
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_ArmorMapEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}/\0json_enumval_custom_string.Knight.ArmorMapEntry"
+  private static let _protobuf_mapEntrySchema_ArmorMapEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\0\0\0\u{1}\0\u{1}\0\u{e}/\0json_enumval_custom_string.Knight.ArmorMapEntry"
   private static let _protobuf_mapEntrySchema_ArmorMapEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_ArmorMapEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapEnumField<JsonEnumvalCustomString_Armor>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

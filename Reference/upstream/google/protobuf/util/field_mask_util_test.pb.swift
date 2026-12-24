@@ -26,14 +26,17 @@ nonisolated struct ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: @uncheck
   // methods supported on all messages.
 
   var nestedMessage: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 0, hasBit: (0, 1), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateBoxedInlineMessageValue(atIndex: 0, to: newValue, hasBit: (0, 1), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -43,7 +46,7 @@ nonisolated struct ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: @uncheck
   mutating func clearNestedMessage() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self, hasBit: (0, 1))
   }
 
   var repeatedNestedMessage: [ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage] {
@@ -60,14 +63,17 @@ nonisolated struct ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: @uncheck
   }
 
   var nestedMessage2: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage {
-    get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 1, hasBit: (0, 2), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateBoxedInlineMessageValue(atIndex: 1, to: newValue, hasBit: (0, 2), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -77,7 +83,7 @@ nonisolated struct ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: @uncheck
   mutating func clearNestedMessage2() {
     guard _storage.isPresent(hasBit: (0, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 1, type: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self, hasBit: (0, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self, hasBit: (0, 2))
   }
 
   nonisolated struct NestedMessage: @unchecked Swift.Sendable {
@@ -86,47 +92,36 @@ nonisolated struct ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: @uncheck
     // methods supported on all messages.
 
     var f1: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-      }
+      get { _storage.value(at: 0, default: 0, hasBit: (8, 1)) }
+      set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (8, 1)) }
     }
     /// Returns true if `f1` has been explicitly set.
-    var hasF1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasF1: Swift.Bool { _storage.isPresent(hasBit: (8, 1)) }
     /// Clears the value of `f1`. Subsequent reads from it will return its default value.
-    mutating func clearF1() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-    }
+    mutating func clearF1() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (8, 1)) }
 
     var f2: Int32 {
-      get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
-      }
+      get { _storage.value(at: 4, default: 0, hasBit: (8, 2)) }
+      set { _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (8, 2)) }
     }
     /// Returns true if `f2` has been explicitly set.
-    var hasF2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+    var hasF2: Swift.Bool { _storage.isPresent(hasBit: (8, 2)) }
     /// Clears the value of `f2`. Subsequent reads from it will return its default value.
-    mutating func clearF2() {
-      guard _storage.isPresent(hasBit: (0, 2)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
-    }
+    mutating func clearF2() { _storage.clearValue(at: 4, type: Int32.self, hasBit: (8, 2)) }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T16()
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -143,17 +138,11 @@ nonisolated extension ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: Swift
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}D\0third_party_protobuf_util.TestTrimMessageRepeatedField.NestedMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{9}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}D\0third_party_protobuf_util.TestTrimMessageRepeatedField.NestedMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "8\0\0\0@<_)1Jl1\u{1f}\u{2}d\u{b}!\u{12}PLUCBU\u{13}iVc=(g\u{14}\u{1d}#D[;\u{8}\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T16>.perform)
 }

@@ -42,99 +42,103 @@ nonisolated struct SwiftDescriptorTest_EditionsMessageForDelimited: @unchecked S
   // methods supported on all messages.
 
   var scalarField: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1))
     }
   }
   /// Returns true if `scalarField` has been explicitly set.
-  var hasScalarField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasScalarField: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `scalarField`. Subsequent reads from it will return its default value.
   mutating func clearScalarField() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (4, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1))
   }
 
   var mapField: [Int32: String] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 8)) }
+    get { _storage.value(atIndex: 0, hasBit: (4, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 8))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (0, 8), as: [Int32: String].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 8)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (4, 8), as: [Int32: String].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (4, 8)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var messageMapField: [Int32: SwiftDescriptorTest_EditionsMessageForDelimited] {
-    get { _storage.value(atIndex: 1, hasBit: (0, 16)) }
+    get { _storage.value(atIndex: 1, hasBit: (4, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 16))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 1, hasBit: (0, 16), as: [Int32: SwiftDescriptorTest_EditionsMessageForDelimited].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 16)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 1, hasBit: (4, 16), as: [Int32: SwiftDescriptorTest_EditionsMessageForDelimited].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (4, 16)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var delimitedField: SwiftDescriptorTest_EditionsMessageForDelimited {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
+    get { _storage.messageValue(atIndex: 0, hasBit: (4, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (4, 2))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: SwiftDescriptorTest_EditionsMessageForDelimited.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (4, 2), as: SwiftDescriptorTest_EditionsMessageForDelimited.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `delimitedField` has been explicitly set.
-  var hasDelimitedField: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasDelimitedField: Swift.Bool { _storage.isPresent(hasBit: (4, 2)) }
   /// Clears the value of `delimitedField`. Subsequent reads from it will return its default value.
   mutating func clearDelimitedField() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (4, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftDescriptorTest_EditionsMessageForDelimited.self, hasBit: (0, 2))
+    _storage.clearValue(atIndex: 0, type: SwiftDescriptorTest_EditionsMessageForDelimited.self, hasBit: (4, 2))
   }
 
   var lengthPrefixedField: SwiftDescriptorTest_EditionsMessageForDelimited {
-    get { _storage.messageValue(atIndex: 1, hasBit: (0, 4)) }
+    get { _storage.messageValue(atIndex: 1, hasBit: (4, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (4, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 4), as: SwiftDescriptorTest_EditionsMessageForDelimited.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (4, 4), as: SwiftDescriptorTest_EditionsMessageForDelimited.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `lengthPrefixedField` has been explicitly set.
-  var hasLengthPrefixedField: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasLengthPrefixedField: Swift.Bool { _storage.isPresent(hasBit: (4, 4)) }
   /// Clears the value of `lengthPrefixedField`. Subsequent reads from it will return its default value.
   mutating func clearLengthPrefixedField() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    guard _storage.isPresent(hasBit: (4, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 1, type: SwiftDescriptorTest_EditionsMessageForDelimited.self, hasBit: (0, 4))
+    _storage.clearValue(atIndex: 1, type: SwiftDescriptorTest_EditionsMessageForDelimited.self, hasBit: (4, 4))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftDescriptorTest_EditionsMessageForDelimited: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{5}\0\0\0\0@\u{3}\0\0\u{6}\0\0\0\0\0\u{2}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{10}\0\0 \u{3}\0\u{1}\0\u{b}\u{3}\0\0\0\u{10}\u{1}\0 \u{4}\0\u{2}\0\u{b}\u{4}\0\0\0\0\0\00\u{1}\0\u{3}\0\u{a}\u{5}\0\0\0\0\u{1}\00\u{2}\0\u{3}\0\u{b}1\0swift_descriptor_test.EditionsMessageForDelimited"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{5}\0\0\0\0@\u{3}\0\0\u{6}\0\0\0\0\0\u{2}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{10}\0\0 \u{3}\0\u{1}\0\u{b}\u{3}\0\0\0\u{10}\u{1}\0 \u{4}\0\u{2}\0\u{b}\u{4}\0\0\0\0\0\00\u{1}\0\u{3}\0\u{a}\u{5}\0\0\0\0\u{1}\00\u{2}\0\u{3}\0\u{b}1\0swift_descriptor_test.EditionsMessageForDelimited"
   private static let _protobuf_reflectionData: Swift.StaticString = " \u{2}\0\0\0?dE)ZO\u{2}+\rPLN1,V2\u{7f}7+3o%B%\u{b}n=gt2*n\u{8}i\\Pw\u{5}cS\u{11}:Ij~#&sP<]\u{1f},gr\u{3}\u{5}\u{8}'m~$6r+,w\\dd$\u{10}~V2@]V\0\u{1f}'\u{c}uQc\u{10}zA./ZV(\u{1}W1Wu*:\u{16}\nH?e6>c\u{10}\"Si_\u{3} R_RIzm\u{e}<xJ|&Kb\u{5}<*-F;7\u{19}az8hK\u{f}y8_:e\u{14}\rn\u{7}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -147,11 +151,8 @@ nonisolated extension SwiftDescriptorTest_EditionsMessageForDelimited: SwiftProt
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_MapFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}?\0swift_descriptor_test.EditionsMessageForDelimited.MapFieldEntry"
+  private static let _protobuf_mapEntrySchema_MapFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}?\0swift_descriptor_test.EditionsMessageForDelimited.MapFieldEntry"
   private static let _protobuf_mapEntrySchema_MapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapStringField.self)
-  private static let _protobuf_mapEntrySchema_MessageMapFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}F\0swift_descriptor_test.EditionsMessageForDelimited.MessageMapFieldEntry"
+  private static let _protobuf_mapEntrySchema_MessageMapFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}F\0swift_descriptor_test.EditionsMessageForDelimited.MessageMapFieldEntry"
   private static let _protobuf_mapEntrySchema_MessageMapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MessageMapFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftDescriptorTest_EditionsMessageForDelimited>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

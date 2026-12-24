@@ -47,75 +47,79 @@ public nonisolated struct Google_Protobuf_Compiler_Version: @unchecked Swift.Sen
   // methods supported on all messages.
 
   public var major: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (12, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (12, 1))
     }
   }
   /// Returns true if `major` has been explicitly set.
-  public var hasMajor: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  public var hasMajor: Swift.Bool { _storage.isPresent(hasBit: (12, 1)) }
   /// Clears the value of `major`. Subsequent reads from it will return its default value.
   public mutating func clearMajor() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (12, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    _storage.clearValue(at: 0, type: Int32.self, hasBit: (12, 1))
   }
 
   public var minor: Int32 {
-    get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
+    get { _storage.value(at: 4, default: 0, hasBit: (12, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (12, 2))
     }
   }
   /// Returns true if `minor` has been explicitly set.
-  public var hasMinor: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  public var hasMinor: Swift.Bool { _storage.isPresent(hasBit: (12, 2)) }
   /// Clears the value of `minor`. Subsequent reads from it will return its default value.
   public mutating func clearMinor() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (12, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (12, 2))
   }
 
   public var patch: Int32 {
-    get { _storage.value(at: 12, default: 0, hasBit: (0, 4)) }
+    get { _storage.value(at: 8, default: 0, hasBit: (12, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (12, 4))
     }
   }
   /// Returns true if `patch` has been explicitly set.
-  public var hasPatch: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  public var hasPatch: Swift.Bool { _storage.isPresent(hasBit: (12, 4)) }
   /// Clears the value of `patch`. Subsequent reads from it will return its default value.
   public mutating func clearPatch() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    guard _storage.isPresent(hasBit: (12, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 12, type: Int32.self, hasBit: (0, 4))
+    _storage.clearValue(at: 8, type: Int32.self, hasBit: (12, 4))
   }
 
   /// A suffix for alpha, beta or rc release, e.g., "alpha-1", "rc2". It should
   /// be empty for mainline stable releases.
   public var suffix: String {
-    get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 8)) }
+    get { _storage.value(atIndex: 0, default: String(), hasBit: (12, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 8))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (12, 8))
     }
   }
   /// Returns true if `suffix` has been explicitly set.
-  public var hasSuffix: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  public var hasSuffix: Swift.Bool { _storage.isPresent(hasBit: (12, 8)) }
   /// Clears the value of `suffix`. Subsequent reads from it will return its default value.
   public mutating func clearSuffix() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    guard _storage.isPresent(hasBit: (12, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 8))
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (12, 8))
   }
 
   public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  public func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  public mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// An encoded CodeGeneratorRequest is written to the plugin's stdin.
@@ -230,7 +234,11 @@ public nonisolated struct Google_Protobuf_Compiler_CodeGeneratorRequest: @unchec
   public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  public func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  public mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// The plugin writes an encoded CodeGeneratorResponse to stdout.
@@ -248,37 +256,37 @@ public nonisolated struct Google_Protobuf_Compiler_CodeGeneratorResponse: @unche
   /// unparseable -- should be reported by writing a message to stderr and
   /// exiting with a non-zero status code.
   public var error: String {
-    get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 1)) }
+    get { _storage.value(atIndex: 0, default: String(), hasBit: (16, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (16, 1))
     }
   }
   /// Returns true if `error` has been explicitly set.
-  public var hasError: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  public var hasError: Swift.Bool { _storage.isPresent(hasBit: (16, 1)) }
   /// Clears the value of `error`. Subsequent reads from it will return its default value.
   public mutating func clearError() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (16, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 1))
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (16, 1))
   }
 
   /// A bitmask of supported features that the code generator supports.
   /// This is a bitwise "or" of values from the Feature enum.
   public var supportedFeatures: UInt64 {
-    get { _storage.value(at: 16, default: 0, hasBit: (0, 2)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (16, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (16, 2))
     }
   }
   /// Returns true if `supportedFeatures` has been explicitly set.
-  public var hasSupportedFeatures: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  public var hasSupportedFeatures: Swift.Bool { _storage.isPresent(hasBit: (16, 2)) }
   /// Clears the value of `supportedFeatures`. Subsequent reads from it will return its default value.
   public mutating func clearSupportedFeatures() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (16, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 16, type: UInt64.self, hasBit: (0, 2))
+    _storage.clearValue(at: 0, type: UInt64.self, hasBit: (16, 2))
   }
 
   /// The minimum edition this plugin supports.  This will be treated as an
@@ -286,19 +294,19 @@ public nonisolated struct Google_Protobuf_Compiler_CodeGeneratorResponse: @unche
   /// according the edition enum value, *not* the edition number.  Only takes
   /// effect for plugins that have FEATURE_SUPPORTS_EDITIONS set.
   public var minimumEdition: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 4)) }
+    get { _storage.value(at: 8, default: 0, hasBit: (16, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (16, 4))
     }
   }
   /// Returns true if `minimumEdition` has been explicitly set.
-  public var hasMinimumEdition: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  public var hasMinimumEdition: Swift.Bool { _storage.isPresent(hasBit: (16, 4)) }
   /// Clears the value of `minimumEdition`. Subsequent reads from it will return its default value.
   public mutating func clearMinimumEdition() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    guard _storage.isPresent(hasBit: (16, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 4))
+    _storage.clearValue(at: 8, type: Int32.self, hasBit: (16, 4))
   }
 
   /// The maximum edition this plugin supports.  This will be treated as an
@@ -306,30 +314,30 @@ public nonisolated struct Google_Protobuf_Compiler_CodeGeneratorResponse: @unche
   /// according the edition enum value, *not* the edition number.  Only takes
   /// effect for plugins that have FEATURE_SUPPORTS_EDITIONS set.
   public var maximumEdition: Int32 {
-    get { _storage.value(at: 8, default: 0, hasBit: (0, 8)) }
+    get { _storage.value(at: 12, default: 0, hasBit: (16, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 8))
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (16, 8))
     }
   }
   /// Returns true if `maximumEdition` has been explicitly set.
-  public var hasMaximumEdition: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  public var hasMaximumEdition: Swift.Bool { _storage.isPresent(hasBit: (16, 8)) }
   /// Clears the value of `maximumEdition`. Subsequent reads from it will return its default value.
   public mutating func clearMaximumEdition() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    guard _storage.isPresent(hasBit: (16, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 8))
+    _storage.clearValue(at: 12, type: Int32.self, hasBit: (16, 8))
   }
 
   public var file: [Google_Protobuf_Compiler_CodeGeneratorResponse.File] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 16)) }
+    get { _storage.value(atIndex: 0, hasBit: (16, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (16, 16))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 16), as: [Google_Protobuf_Compiler_CodeGeneratorResponse.File].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (16, 16), as: [Google_Protobuf_Compiler_CodeGeneratorResponse.File].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (16, 16)) }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -476,25 +484,30 @@ public nonisolated struct Google_Protobuf_Compiler_CodeGeneratorResponse: @unche
     public init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    public func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+    public mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      return _storage
+    }
   }
 
   public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  public func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  public mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Google_Protobuf_Compiler_Version: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{4}\0\0\0\0@\u{4}\0\0\u{5}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\0\0@\u{3}\0\0\0\u{9} \0google.protobuf.compiler.Version"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{d}\0\0\u{4}\0\0\0\0@\u{4}\0\0\u{5}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\0\0@\u{3}\0\0\0\u{9} \0google.protobuf.compiler.Version"
   private static let _protobuf_reflectionData: Swift.StaticString = "l\0\0\0p#$\u{2}\u{1b}KH+\u{1e}\u{17}d GMwQy\u{13}\u{7f}c[)rwJ%\u{10}9><\u{5}]5XP\u{6}\u{7f}V a9c\u{1f}\u{6}\r7[\u{13}Sa\u{1e}\u{1e}UVg\u{3}\u{1}\u{1d}ADtmw\u{16}&\tTG+p\u{2}"
 
   public static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  public func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Google_Protobuf_Compiler_CodeGeneratorRequest: SwiftProtobuf.GeneratedMessage {
@@ -510,13 +523,10 @@ nonisolated extension Google_Protobuf_Compiler_CodeGeneratorRequest: SwiftProtob
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  public func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Google_Protobuf_Compiler_CodeGeneratorResponse: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0\0\u{5}\0\0\0\0@\u{4}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{4}\u{3}\0\0\0\0\u{4}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{8}\0\0\u{3}\0\0\0\u{5}\u{f}\0\0\0\u{8}\0\0\u{10}\u{4}\0\u{1}\0\u{b}.\0google.protobuf.compiler.CodeGeneratorResponse"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{11}\0\0\u{5}\0\0\0\0@\u{4}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\0\0\0\u{1}\0\0\0\u{4}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}\u{f}\0\0\0\u{8}\0\0\u{10}\u{4}\0\u{1}\0\u{b}.\0google.protobuf.compiler.CodeGeneratorResponse"
   private static let _protobuf_reflectionData: Swift.StaticString = "h\u{1}\0\00?h<][o\u{5}J\u{3} \u{17}+rZ\u{1f}+\u{13}\u{19}*q[gVZK\u{1f},GEj7\u{1c}/yHSM-b\u{1f}\u{1e}K^q4Jm2Y\"\u{7f}\u{19}p\u{1b}\u{8}NUq~S1;)l%5K2bt@[_x-MSA\u{b}~\u{2}l\u{18}*D\u{f}\u{1b}_wTh\u{1a}\"bJ |N\r<\u{18}\tPcZz:>,d\u{6}}v\\{\u{8}Kub[5')*bI>\u{b}Ip0\0\0"
 
   public static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -527,9 +537,6 @@ nonisolated extension Google_Protobuf_Compiler_CodeGeneratorResponse: SwiftProto
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  public func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Google_Protobuf_Compiler_CodeGeneratorResponse.Feature {
@@ -550,7 +557,4 @@ nonisolated extension Google_Protobuf_Compiler_CodeGeneratorResponse.File: Swift
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  public func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

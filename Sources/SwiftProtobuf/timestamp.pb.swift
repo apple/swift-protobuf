@@ -125,11 +125,8 @@ public nonisolated struct Google_Protobuf_Timestamp: @unchecked Swift.Sendable {
   /// be between -62135596800 and 253402300799 inclusive (which corresponds to
   /// 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z).
   public var seconds: Int64 {
-    get { _storage.value(at: 8, hasBit: (0, 1)) }
-    set {
-      MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, hasBit: (12, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != 0, hasBit: (12, 1)) }
   }
 
   /// Non-negative fractions of a second at nanosecond resolution. This field is
@@ -138,27 +135,20 @@ public nonisolated struct Google_Protobuf_Timestamp: @unchecked Swift.Sendable {
   /// values that count forward in time. Must be between 0 and 999,999,999
   /// inclusive.
   public var nanos: Int32 {
-    get { _storage.value(at: 4, hasBit: (0, 2)) }
-    set {
-      MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 8, hasBit: (12, 2)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (12, 2)) }
   }
 
-  public init() { self._storage = Self.messageSchema.defaultStorage }
+  public init() {}
 
-  private var _storage: MessageStorage
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
+  private var _storage = InlineStorage_T16()
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Google_Protobuf_Timestamp: GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{19}\0google.protobuf.Timestamp"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{d}\0\0\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{19}\0google.protobuf.Timestamp"
   private static let _protobuf_reflectionData: Swift.StaticString = "@\0\0\0\u{10}\u{7f}Bo\r\u{7}*(\u{11}$\u{1d}Mo\u{8}HqLj\u{1d}N\"Q(x$Py,Fqy1b<\u{14}'X\u{7}NW`\u{4}\0\0"
 
-  public static let messageSchema = MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: MessageWitnesses<Self>.perform)
-
-  public func _protobuf_messageStorage(accessToken: MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  public static let messageSchema = MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: InlineMessageWitnesses<Self, InlineStorage_T16>.perform)
 }

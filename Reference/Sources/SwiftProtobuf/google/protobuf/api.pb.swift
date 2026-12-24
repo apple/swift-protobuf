@@ -49,37 +49,37 @@ nonisolated struct Google_Protobuf_Api: @unchecked Swift.Sendable {
   /// The fully qualified name of this interface, including package name
   /// followed by the interface's simple name.
   var name: String {
-    get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
+    get { _storage.value(atIndex: 0, hasBit: (4, 2)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 2))
     }
   }
 
   /// The methods of this interface, in unspecified order.
   var methods: [Google_Protobuf_Method] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
+    get { _storage.value(atIndex: 0, hasBit: (4, 4)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 4))
     }
     _modify {
-      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 4), as: [Google_Protobuf_Method].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (4, 4), as: [Google_Protobuf_Method].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 4)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   /// Any metadata attached to the interface.
   var options: [Google_Protobuf_Option] {
-    get { _storage.value(atIndex: 1, hasBit: (0, 8)) }
+    get { _storage.value(atIndex: 1, hasBit: (4, 8)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 8))
     }
     _modify {
-      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (0, 8), as: [Google_Protobuf_Option].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (4, 8), as: [Google_Protobuf_Option].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 8)) }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -104,72 +104,79 @@ nonisolated struct Google_Protobuf_Api: @unchecked Swift.Sendable {
   /// be omitted. Zero major versions must only be used for
   /// experimental, non-GA interfaces.
   var version: String {
-    get { _storage.value(atIndex: 1, hasBit: (0, 16)) }
+    get { _storage.value(atIndex: 1, hasBit: (4, 16)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 16))
     }
   }
 
   /// Source context for the protocol buffer service represented by this
   /// message.
   var sourceContext: Google_Protobuf_SourceContext {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 0, hasBit: (4, 1), storage: InlineStorage_T8_S1.self) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateBoxedInlineMessageValue(atIndex: 0, to: newValue, hasBit: (4, 1), storage: InlineStorage_T8_S1.self)
     }
     _modify {
-      let _protobuf_ptr = MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: Google_Protobuf_SourceContext.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 0, hasBit: (4, 1), as: Google_Protobuf_SourceContext.self, storage: InlineStorage_T8_S1.self)
+      defer {
+        MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: InlineStorage_T8_S1.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `sourceContext` has been explicitly set.
-  var hasSourceContext: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasSourceContext: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `sourceContext`. Subsequent reads from it will return its default value.
   mutating func clearSourceContext() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (4, 1)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: Google_Protobuf_SourceContext.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_SourceContext.self, hasBit: (4, 1))
   }
 
   /// Included interfaces. See [Mixin][].
   var mixins: [Google_Protobuf_Mixin] {
-    get { _storage.value(atIndex: 2, hasBit: (0, 32)) }
+    get { _storage.value(atIndex: 2, hasBit: (4, 32)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32))
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 32))
     }
     _modify {
-      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (0, 32), as: [Google_Protobuf_Mixin].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 32)) }
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (4, 32), as: [Google_Protobuf_Mixin].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 32)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   /// The source syntax of the service.
   var syntax: Google_Protobuf_Syntax {
-    get { _storage.value(at: 4, default: .proto2, hasBit: (0, 64)) }
+    get { _storage.value(at: 0, default: .proto2, hasBit: (4, 64)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != .proto2, hasBit: (0, 64))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != .proto2, hasBit: (4, 64))
     }
   }
 
   /// The source edition string, only valid when syntax is SYNTAX_EDITIONS.
   var edition: String {
-    get { _storage.value(atIndex: 2, hasBit: (0, 128)) }
+    get { _storage.value(atIndex: 2, hasBit: (4, 128)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128))
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 128))
     }
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: MessageStorageToken) -> Swift.AnyObject? {
+    MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// Method represents a method of an API interface.
@@ -185,59 +192,59 @@ nonisolated struct Google_Protobuf_Method: @unchecked Swift.Sendable {
 
   /// The simple name of this method.
   var name: String {
-    get { _storage.value(atIndex: 0, hasBit: (0, 1)) }
+    get { _storage.value(atIndex: 0, hasBit: (6, 1)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 1))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 1))
     }
   }
 
   /// A URL of the input message type.
   var requestTypeURL: String {
-    get { _storage.value(atIndex: 1, hasBit: (0, 2)) }
+    get { _storage.value(atIndex: 1, hasBit: (6, 2)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 2))
     }
   }
 
   /// If true, the request is streamed.
   var requestStreaming: Bool {
-    get { _storage.value(at: 1, hasBit: (0, 4)) }
+    get { _storage.value(at: 4, hasBit: (6, 4)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 1, to: newValue, willBeSet: newValue != false, hasBit: (0, 4))
+      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != false, hasBit: (6, 4))
     }
   }
 
   /// The URL of the output message type.
   var responseTypeURL: String {
-    get { _storage.value(atIndex: 2, hasBit: (0, 8)) }
+    get { _storage.value(atIndex: 2, hasBit: (6, 8)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 8))
     }
   }
 
   /// If true, the response is streamed.
   var responseStreaming: Bool {
-    get { _storage.value(at: 2, hasBit: (0, 16)) }
+    get { _storage.value(at: 5, hasBit: (6, 16)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 2, to: newValue, willBeSet: newValue != false, hasBit: (0, 16))
+      _storage.updateValue(at: 5, to: newValue, willBeSet: newValue != false, hasBit: (6, 16))
     }
   }
 
   /// Any metadata attached to the method.
   var options: [Google_Protobuf_Option] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 32)) }
+    get { _storage.value(atIndex: 0, hasBit: (6, 32)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 32))
     }
     _modify {
-      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 32), as: [Google_Protobuf_Option].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 32)) }
+      let _protobuf_ptr = MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (6, 32), as: [Google_Protobuf_Option].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (6, 32)) }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -249,10 +256,10 @@ nonisolated struct Google_Protobuf_Method: @unchecked Swift.Sendable {
   ///
   /// NOTE: This field was marked as deprecated in the .proto file.
   var syntax: Google_Protobuf_Syntax {
-    get { _storage.value(at: 4, default: .proto2, hasBit: (0, 64)) }
+    get { _storage.value(at: 0, default: .proto2, hasBit: (6, 64)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != .proto2, hasBit: (0, 64))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != .proto2, hasBit: (6, 64))
     }
   }
 
@@ -263,17 +270,21 @@ nonisolated struct Google_Protobuf_Method: @unchecked Swift.Sendable {
   ///
   /// NOTE: This field was marked as deprecated in the .proto file.
   var edition: String {
-    get { _storage.value(atIndex: 3, hasBit: (0, 128)) }
+    get { _storage.value(atIndex: 3, hasBit: (6, 128)) }
     set {
       MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 128))
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 128))
     }
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: MessageStorageToken) -> Swift.AnyObject? {
+    MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// Declares an API Interface to be included in this interface. The including
@@ -381,13 +392,17 @@ nonisolated struct Google_Protobuf_Mixin: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: MessageStorageToken) -> Swift.AnyObject? {
+    MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Google_Protobuf_Api: GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{8}\0\0\0\0@\u{1}\0\0\u{9}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{2}\0\u{b}\u{3}\0\0\0\u{8}\u{1}\0\u{10}\u{3}\0\u{3}\0\u{b}\u{4}\0\0\0\0\u{1}\0@\u{4}\0\0\0\u{9}\u{5}\0\0\0\0\0\00\0\0\u{5}\0\u{b}\u{6}\0\0\0\u{8}\u{2}\0\u{10}\u{5}\0\u{4}\0\u{b}\u{7}\0\0\0\0\u{4}\0\0\u{6}\0\u{1}\0\u{e}\u{8}\0\0\0\0\u{2}\0@\u{7}\0\0\0\u{9}\u{13}\0google.protobuf.Api"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{8}\0\0\0\0@\u{1}\0\0\u{9}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\u{3}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{2}\0\u{b}\u{3}\0\0\0\u{8}\u{1}\0\u{10}\u{3}\0\u{3}\0\u{b}\u{4}\0\0\0\0\u{1}\0@\u{4}\0\0\0\u{9}\u{5}\0\0\0\0\0\00\0\0\u{5}\0\u{b}\u{6}\0\0\0\u{8}\u{2}\0\u{10}\u{5}\0\u{4}\0\u{b}\u{7}\0\0\0\0\0\0\0\u{6}\0\u{1}\0\u{e}\u{8}\0\0\0\0\u{2}\0@\u{7}\0\0\0\u{9}\u{13}\0google.protobuf.Api"
   private static let _protobuf_reflectionData: Swift.StaticString = "h\u{1}\0\00?h<][?sGC //?~qIG*X>A\u{14}(\u{12}\u{15}@l!\u{3}oB?\u{18}\u{7}\u{16}\u{6}S\u{11}1\u{1f}\u{15}\u{16};\u{7f}\u{1f}|Pd%\u{15}E|inWx\u{13}\u{17}j\u{16}|m/NOQ\u{6}JGxh^\u{e}u\u{2}.\u{e}1\u{1c}5H\u{6}~\u{7f}\u{b}_\03(`l|;\u{1a}J\r&r\u{6}(\u{11}z)YAzJ~F`5Ra\u{11}U\u{7}\u{14}pV\u{c}\u{13}0O\"):\u{1d}y`1s\u{1c}&\\ 2izl\t3H;\u{3}\0"
 
   static let messageSchema = MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -402,13 +417,10 @@ nonisolated extension Google_Protobuf_Api: GeneratedMessage {
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Google_Protobuf_Method: GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{8}\0\0\0\0@\0\0\0\u{9}\0\0\u{1}\0\0\0\0\0\0\0\0\u{4}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{3}\0\0\0\0\u{1}\0\0\u{2}\0\0\0\u{8}\u{4}\0\0\0\0\u{2}\0@\u{3}\0\0\0\u{9}\u{5}\0\0\0\0\u{2}\0\0\u{4}\0\0\0\u{8}\u{6}\0\0\0\u{8}\0\0\u{10}\u{5}\0\u{2}\0\u{b}\u{7}\0\0\0\0\u{4}\0\0\u{6}\0\u{1}\0\u{e}\u{8}\0\0\0\0\u{3}\0@\u{7}\0\0\0\u{9}\u{16}\0google.protobuf.Method"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{7}\0\0\u{8}\0\0\0\0@\0\0\0\u{9}\0\0\u{1}\0\0\0\0\0\0\0\0\u{4}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}\u{3}\0\0\0\0\u{4}\0\0\u{2}\0\0\0\u{8}\u{4}\0\0\0\0\u{2}\0@\u{3}\0\0\0\u{9}\u{5}\0\0\0\0\u{5}\0\0\u{4}\0\0\0\u{8}\u{6}\0\0\0\u{8}\0\0\u{10}\u{5}\0\u{2}\0\u{b}\u{7}\0\0\0\0\0\0\0\u{6}\0\u{1}\0\u{e}\u{8}\0\0\0\0\u{3}\0@\u{7}\0\0\0\u{9}\u{16}\0google.protobuf.Method"
   private static let _protobuf_reflectionData: Swift.StaticString = "X\u{2}\0\0\07\u{7f}\t\u{11}H.l*q\0A\u{1b}C)wEW\u{14}4`\u{c}mCUfN\u{1}\tu1\u{3}\u{1f}\u{15}\u{f}^J\u{e}\u{14}x`X\u{11}%[.\u{8}jc*}\"\u{16}rzEJLb\u{15}-7\u{1d}\u{1d}\"B\0{|\u{15}\u{17}9C\u{15};t](r9U\t:8cQ8?\u{1d}Nong)\u{f}&8v \u{19}J TL\u{17}P\u{18}aYO2>aH+T`\u{19}aYK#*y1Qh_\u{17}xdR,Y\u{15}\\\u{19}/\u{12}N=7FT$t3*,9O3\u{6}C9\u{c}y>*-,\u{2}\u{1c}x}\u{3}il8yD\u{6}v%B'8\u{13}\0\0"
 
   static let messageSchema = MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -420,9 +432,6 @@ nonisolated extension Google_Protobuf_Method: GeneratedMessage {
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Google_Protobuf_Mixin: GeneratedMessage {
@@ -430,7 +439,4 @@ nonisolated extension Google_Protobuf_Mixin: GeneratedMessage {
   private static let _protobuf_reflectionData: Swift.StaticString = "<\0\0\0@^O'=Jl1\u{1f}\u{2}d\u{b}!\u{12}\u{14}}\u{14}JBU\u{13}i^3?\u{10}HWTf*\u{13}W\u{e}s\nmw\u{1}\0"
 
   static let messageSchema = MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

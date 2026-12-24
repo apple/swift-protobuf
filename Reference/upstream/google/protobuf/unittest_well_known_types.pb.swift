@@ -78,14 +78,17 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   }
 
   var durationField: SwiftProtobuf.Google_Protobuf_Duration {
-    get { _storage.messageValue(atIndex: 2, hasBit: (0, 4)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 2, hasBit: (0, 4), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateBoxedInlineMessageValue(atIndex: 2, to: newValue, hasBit: (0, 4), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 2, hasBit: (0, 4), as: SwiftProtobuf.Google_Protobuf_Duration.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 2, hasBit: (0, 4), as: SwiftProtobuf.Google_Protobuf_Duration.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -95,18 +98,21 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearDurationField() {
     guard _storage.isPresent(hasBit: (0, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 2, type: SwiftProtobuf.Google_Protobuf_Duration.self, hasBit: (0, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: SwiftProtobuf.Google_Protobuf_Duration.self, hasBit: (0, 4))
   }
 
   var emptyField: SwiftProtobuf.Google_Protobuf_Empty {
-    get { _storage.messageValue(atIndex: 3, hasBit: (0, 8)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 3, hasBit: (0, 8), storage: SwiftProtobuf.InlineStorage_T0.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: true, hasBit: (0, 8))
+      _storage.updateBoxedInlineMessageValue(atIndex: 3, to: newValue, hasBit: (0, 8), storage: SwiftProtobuf.InlineStorage_T0.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 3, hasBit: (0, 8), as: SwiftProtobuf.Google_Protobuf_Empty.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 3, hasBit: (0, 8), as: SwiftProtobuf.Google_Protobuf_Empty.self, storage: SwiftProtobuf.InlineStorage_T0.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T0.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -116,7 +122,7 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearEmptyField() {
     guard _storage.isPresent(hasBit: (0, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 3, type: SwiftProtobuf.Google_Protobuf_Empty.self, hasBit: (0, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: SwiftProtobuf.Google_Protobuf_Empty.self, hasBit: (0, 8))
   }
 
   var fieldMaskField: SwiftProtobuf.Google_Protobuf_FieldMask {
@@ -141,14 +147,17 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   }
 
   var sourceContextField: SwiftProtobuf.Google_Protobuf_SourceContext {
-    get { _storage.messageValue(atIndex: 5, hasBit: (0, 32)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 5, hasBit: (0, 32), storage: SwiftProtobuf.InlineStorage_T8_S1.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: true, hasBit: (0, 32))
+      _storage.updateBoxedInlineMessageValue(atIndex: 5, to: newValue, hasBit: (0, 32), storage: SwiftProtobuf.InlineStorage_T8_S1.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 5, hasBit: (0, 32), as: SwiftProtobuf.Google_Protobuf_SourceContext.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 5, hasBit: (0, 32), as: SwiftProtobuf.Google_Protobuf_SourceContext.self, storage: SwiftProtobuf.InlineStorage_T8_S1.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8_S1.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -158,7 +167,7 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearSourceContextField() {
     guard _storage.isPresent(hasBit: (0, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 5, type: SwiftProtobuf.Google_Protobuf_SourceContext.self, hasBit: (0, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 5, type: SwiftProtobuf.Google_Protobuf_SourceContext.self, hasBit: (0, 32))
   }
 
   var structField: SwiftProtobuf.Google_Protobuf_Struct {
@@ -183,14 +192,17 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   }
 
   var timestampField: SwiftProtobuf.Google_Protobuf_Timestamp {
-    get { _storage.messageValue(atIndex: 7, hasBit: (0, 128)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 7, hasBit: (0, 128), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: true, hasBit: (0, 128))
+      _storage.updateBoxedInlineMessageValue(atIndex: 7, to: newValue, hasBit: (0, 128), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 7, hasBit: (0, 128), as: SwiftProtobuf.Google_Protobuf_Timestamp.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 7, hasBit: (0, 128), as: SwiftProtobuf.Google_Protobuf_Timestamp.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -200,7 +212,7 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearTimestampField() {
     guard _storage.isPresent(hasBit: (0, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 7, type: SwiftProtobuf.Google_Protobuf_Timestamp.self, hasBit: (0, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 7, type: SwiftProtobuf.Google_Protobuf_Timestamp.self, hasBit: (0, 128))
   }
 
   var typeField: SwiftProtobuf.Google_Protobuf_Type {
@@ -225,14 +237,17 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   }
 
   var doubleField: SwiftProtobuf.Google_Protobuf_DoubleValue {
-    get { _storage.messageValue(atIndex: 9, hasBit: (1, 2)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 9, hasBit: (1, 2), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: true, hasBit: (1, 2))
+      _storage.updateBoxedInlineMessageValue(atIndex: 9, to: newValue, hasBit: (1, 2), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 9, hasBit: (1, 2), as: SwiftProtobuf.Google_Protobuf_DoubleValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 9, hasBit: (1, 2), as: SwiftProtobuf.Google_Protobuf_DoubleValue.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -242,18 +257,21 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearDoubleField() {
     guard _storage.isPresent(hasBit: (1, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 9, type: SwiftProtobuf.Google_Protobuf_DoubleValue.self, hasBit: (1, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 9, type: SwiftProtobuf.Google_Protobuf_DoubleValue.self, hasBit: (1, 2))
   }
 
   var floatField: SwiftProtobuf.Google_Protobuf_FloatValue {
-    get { _storage.messageValue(atIndex: 10, hasBit: (1, 4)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 10, hasBit: (1, 4), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 10, to: newValue, willBeSet: true, hasBit: (1, 4))
+      _storage.updateBoxedInlineMessageValue(atIndex: 10, to: newValue, hasBit: (1, 4), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 10, hasBit: (1, 4), as: SwiftProtobuf.Google_Protobuf_FloatValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 10, hasBit: (1, 4), as: SwiftProtobuf.Google_Protobuf_FloatValue.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -263,18 +281,21 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearFloatField() {
     guard _storage.isPresent(hasBit: (1, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 10, type: SwiftProtobuf.Google_Protobuf_FloatValue.self, hasBit: (1, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 10, type: SwiftProtobuf.Google_Protobuf_FloatValue.self, hasBit: (1, 4))
   }
 
   var int64Field: SwiftProtobuf.Google_Protobuf_Int64Value {
-    get { _storage.messageValue(atIndex: 11, hasBit: (1, 8)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 11, hasBit: (1, 8), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 11, to: newValue, willBeSet: true, hasBit: (1, 8))
+      _storage.updateBoxedInlineMessageValue(atIndex: 11, to: newValue, hasBit: (1, 8), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 11, hasBit: (1, 8), as: SwiftProtobuf.Google_Protobuf_Int64Value.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 11, hasBit: (1, 8), as: SwiftProtobuf.Google_Protobuf_Int64Value.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -284,18 +305,21 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearInt64Field() {
     guard _storage.isPresent(hasBit: (1, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 11, type: SwiftProtobuf.Google_Protobuf_Int64Value.self, hasBit: (1, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 11, type: SwiftProtobuf.Google_Protobuf_Int64Value.self, hasBit: (1, 8))
   }
 
   var uint64Field: SwiftProtobuf.Google_Protobuf_UInt64Value {
-    get { _storage.messageValue(atIndex: 12, hasBit: (1, 16)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 12, hasBit: (1, 16), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 12, to: newValue, willBeSet: true, hasBit: (1, 16))
+      _storage.updateBoxedInlineMessageValue(atIndex: 12, to: newValue, hasBit: (1, 16), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 12, hasBit: (1, 16), as: SwiftProtobuf.Google_Protobuf_UInt64Value.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 12, hasBit: (1, 16), as: SwiftProtobuf.Google_Protobuf_UInt64Value.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -305,18 +329,21 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearUint64Field() {
     guard _storage.isPresent(hasBit: (1, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 12, type: SwiftProtobuf.Google_Protobuf_UInt64Value.self, hasBit: (1, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 12, type: SwiftProtobuf.Google_Protobuf_UInt64Value.self, hasBit: (1, 16))
   }
 
   var int32Field: SwiftProtobuf.Google_Protobuf_Int32Value {
-    get { _storage.messageValue(atIndex: 13, hasBit: (1, 32)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 13, hasBit: (1, 32), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 13, to: newValue, willBeSet: true, hasBit: (1, 32))
+      _storage.updateBoxedInlineMessageValue(atIndex: 13, to: newValue, hasBit: (1, 32), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 13, hasBit: (1, 32), as: SwiftProtobuf.Google_Protobuf_Int32Value.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 13, hasBit: (1, 32), as: SwiftProtobuf.Google_Protobuf_Int32Value.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -326,18 +353,21 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearInt32Field() {
     guard _storage.isPresent(hasBit: (1, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 13, type: SwiftProtobuf.Google_Protobuf_Int32Value.self, hasBit: (1, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 13, type: SwiftProtobuf.Google_Protobuf_Int32Value.self, hasBit: (1, 32))
   }
 
   var uint32Field: SwiftProtobuf.Google_Protobuf_UInt32Value {
-    get { _storage.messageValue(atIndex: 14, hasBit: (1, 64)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 14, hasBit: (1, 64), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 14, to: newValue, willBeSet: true, hasBit: (1, 64))
+      _storage.updateBoxedInlineMessageValue(atIndex: 14, to: newValue, hasBit: (1, 64), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 14, hasBit: (1, 64), as: SwiftProtobuf.Google_Protobuf_UInt32Value.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 14, hasBit: (1, 64), as: SwiftProtobuf.Google_Protobuf_UInt32Value.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -347,18 +377,21 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearUint32Field() {
     guard _storage.isPresent(hasBit: (1, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 14, type: SwiftProtobuf.Google_Protobuf_UInt32Value.self, hasBit: (1, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 14, type: SwiftProtobuf.Google_Protobuf_UInt32Value.self, hasBit: (1, 64))
   }
 
   var boolField: SwiftProtobuf.Google_Protobuf_BoolValue {
-    get { _storage.messageValue(atIndex: 15, hasBit: (1, 128)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 15, hasBit: (1, 128), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 15, to: newValue, willBeSet: true, hasBit: (1, 128))
+      _storage.updateBoxedInlineMessageValue(atIndex: 15, to: newValue, hasBit: (1, 128), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 15, hasBit: (1, 128), as: SwiftProtobuf.Google_Protobuf_BoolValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 15, hasBit: (1, 128), as: SwiftProtobuf.Google_Protobuf_BoolValue.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -368,18 +401,21 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearBoolField() {
     guard _storage.isPresent(hasBit: (1, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 15, type: SwiftProtobuf.Google_Protobuf_BoolValue.self, hasBit: (1, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 15, type: SwiftProtobuf.Google_Protobuf_BoolValue.self, hasBit: (1, 128))
   }
 
   var stringField: SwiftProtobuf.Google_Protobuf_StringValue {
-    get { _storage.messageValue(atIndex: 16, hasBit: (2, 1)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 16, hasBit: (2, 1), storage: SwiftProtobuf.InlineStorage_T8_S1.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 16, to: newValue, willBeSet: true, hasBit: (2, 1))
+      _storage.updateBoxedInlineMessageValue(atIndex: 16, to: newValue, hasBit: (2, 1), storage: SwiftProtobuf.InlineStorage_T8_S1.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 16, hasBit: (2, 1), as: SwiftProtobuf.Google_Protobuf_StringValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 16, hasBit: (2, 1), as: SwiftProtobuf.Google_Protobuf_StringValue.self, storage: SwiftProtobuf.InlineStorage_T8_S1.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8_S1.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -389,18 +425,21 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearStringField() {
     guard _storage.isPresent(hasBit: (2, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 16, type: SwiftProtobuf.Google_Protobuf_StringValue.self, hasBit: (2, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 16, type: SwiftProtobuf.Google_Protobuf_StringValue.self, hasBit: (2, 1))
   }
 
   var bytesField: SwiftProtobuf.Google_Protobuf_BytesValue {
-    get { _storage.messageValue(atIndex: 17, hasBit: (2, 2)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 17, hasBit: (2, 2), storage: SwiftProtobuf.InlineStorage_T8_D1.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 17, to: newValue, willBeSet: true, hasBit: (2, 2))
+      _storage.updateBoxedInlineMessageValue(atIndex: 17, to: newValue, hasBit: (2, 2), storage: SwiftProtobuf.InlineStorage_T8_D1.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 17, hasBit: (2, 2), as: SwiftProtobuf.Google_Protobuf_BytesValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 17, hasBit: (2, 2), as: SwiftProtobuf.Google_Protobuf_BytesValue.self, storage: SwiftProtobuf.InlineStorage_T8_D1.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8_D1.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -410,7 +449,7 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   mutating func clearBytesField() {
     guard _storage.isPresent(hasBit: (2, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 17, type: SwiftProtobuf.Google_Protobuf_BytesValue.self, hasBit: (2, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 17, type: SwiftProtobuf.Google_Protobuf_BytesValue.self, hasBit: (2, 2))
   }
 
   /// Part of struct, but useful to be able to test separately
@@ -438,7 +477,11 @@ nonisolated struct Proto2Unittest_TestWellKnownTypes: @unchecked Swift.Sendable 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// A repeated field for each well-known type.
@@ -685,7 +728,11 @@ nonisolated struct Proto2Unittest_RepeatedWellKnownTypes: @unchecked Swift.Senda
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_OneofWellKnownTypes: @unchecked Swift.Sendable {
@@ -775,27 +822,33 @@ nonisolated struct Proto2Unittest_OneofWellKnownTypes: @unchecked Swift.Sendable
   }
 
   var durationField: SwiftProtobuf.Google_Protobuf_Duration {
-    get { return _storage.messageValue(atIndex: 2, oneofPresence: (0, 3)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 2, oneofPresence: (0, 3), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 2, to: newValue, oneofPresence: (0, 3))
+      _storage.updateBoxedInlineMessageValue(atIndex: 2, to: newValue, oneofPresence: (0, 3), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 2, oneofPresence: (0, 3), as: SwiftProtobuf.Google_Protobuf_Duration.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 2, oneofPresence: (0, 3), as: SwiftProtobuf.Google_Protobuf_Duration.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var emptyField: SwiftProtobuf.Google_Protobuf_Empty {
-    get { return _storage.messageValue(atIndex: 3, oneofPresence: (0, 4)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 3, oneofPresence: (0, 4), storage: SwiftProtobuf.InlineStorage_T0.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 3, to: newValue, oneofPresence: (0, 4))
+      _storage.updateBoxedInlineMessageValue(atIndex: 3, to: newValue, oneofPresence: (0, 4), storage: SwiftProtobuf.InlineStorage_T0.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 3, oneofPresence: (0, 4), as: SwiftProtobuf.Google_Protobuf_Empty.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 3, oneofPresence: (0, 4), as: SwiftProtobuf.Google_Protobuf_Empty.self, storage: SwiftProtobuf.InlineStorage_T0.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T0.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -814,14 +867,17 @@ nonisolated struct Proto2Unittest_OneofWellKnownTypes: @unchecked Swift.Sendable
   }
 
   var sourceContextField: SwiftProtobuf.Google_Protobuf_SourceContext {
-    get { return _storage.messageValue(atIndex: 5, oneofPresence: (0, 6)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 5, oneofPresence: (0, 6), storage: SwiftProtobuf.InlineStorage_T8_S1.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 5, to: newValue, oneofPresence: (0, 6))
+      _storage.updateBoxedInlineMessageValue(atIndex: 5, to: newValue, oneofPresence: (0, 6), storage: SwiftProtobuf.InlineStorage_T8_S1.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 5, oneofPresence: (0, 6), as: SwiftProtobuf.Google_Protobuf_SourceContext.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 5, oneofPresence: (0, 6), as: SwiftProtobuf.Google_Protobuf_SourceContext.self, storage: SwiftProtobuf.InlineStorage_T8_S1.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8_S1.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -840,14 +896,17 @@ nonisolated struct Proto2Unittest_OneofWellKnownTypes: @unchecked Swift.Sendable
   }
 
   var timestampField: SwiftProtobuf.Google_Protobuf_Timestamp {
-    get { return _storage.messageValue(atIndex: 7, oneofPresence: (0, 8)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 7, oneofPresence: (0, 8), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 7, to: newValue, oneofPresence: (0, 8))
+      _storage.updateBoxedInlineMessageValue(atIndex: 7, to: newValue, oneofPresence: (0, 8), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 7, oneofPresence: (0, 8), as: SwiftProtobuf.Google_Protobuf_Timestamp.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 7, oneofPresence: (0, 8), as: SwiftProtobuf.Google_Protobuf_Timestamp.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -866,118 +925,145 @@ nonisolated struct Proto2Unittest_OneofWellKnownTypes: @unchecked Swift.Sendable
   }
 
   var doubleField: SwiftProtobuf.Google_Protobuf_DoubleValue {
-    get { return _storage.messageValue(atIndex: 9, oneofPresence: (0, 10)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 9, oneofPresence: (0, 10), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 9, to: newValue, oneofPresence: (0, 10))
+      _storage.updateBoxedInlineMessageValue(atIndex: 9, to: newValue, oneofPresence: (0, 10), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 9, oneofPresence: (0, 10), as: SwiftProtobuf.Google_Protobuf_DoubleValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 9, oneofPresence: (0, 10), as: SwiftProtobuf.Google_Protobuf_DoubleValue.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var floatField: SwiftProtobuf.Google_Protobuf_FloatValue {
-    get { return _storage.messageValue(atIndex: 10, oneofPresence: (0, 11)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 10, oneofPresence: (0, 11), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 10, to: newValue, oneofPresence: (0, 11))
+      _storage.updateBoxedInlineMessageValue(atIndex: 10, to: newValue, oneofPresence: (0, 11), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 10, oneofPresence: (0, 11), as: SwiftProtobuf.Google_Protobuf_FloatValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 10, oneofPresence: (0, 11), as: SwiftProtobuf.Google_Protobuf_FloatValue.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var int64Field: SwiftProtobuf.Google_Protobuf_Int64Value {
-    get { return _storage.messageValue(atIndex: 11, oneofPresence: (0, 12)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 11, oneofPresence: (0, 12), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 11, to: newValue, oneofPresence: (0, 12))
+      _storage.updateBoxedInlineMessageValue(atIndex: 11, to: newValue, oneofPresence: (0, 12), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 11, oneofPresence: (0, 12), as: SwiftProtobuf.Google_Protobuf_Int64Value.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 11, oneofPresence: (0, 12), as: SwiftProtobuf.Google_Protobuf_Int64Value.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var uint64Field: SwiftProtobuf.Google_Protobuf_UInt64Value {
-    get { return _storage.messageValue(atIndex: 12, oneofPresence: (0, 13)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 12, oneofPresence: (0, 13), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 12, to: newValue, oneofPresence: (0, 13))
+      _storage.updateBoxedInlineMessageValue(atIndex: 12, to: newValue, oneofPresence: (0, 13), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 12, oneofPresence: (0, 13), as: SwiftProtobuf.Google_Protobuf_UInt64Value.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 12, oneofPresence: (0, 13), as: SwiftProtobuf.Google_Protobuf_UInt64Value.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var int32Field: SwiftProtobuf.Google_Protobuf_Int32Value {
-    get { return _storage.messageValue(atIndex: 13, oneofPresence: (0, 14)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 13, oneofPresence: (0, 14), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 13, to: newValue, oneofPresence: (0, 14))
+      _storage.updateBoxedInlineMessageValue(atIndex: 13, to: newValue, oneofPresence: (0, 14), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 13, oneofPresence: (0, 14), as: SwiftProtobuf.Google_Protobuf_Int32Value.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 13, oneofPresence: (0, 14), as: SwiftProtobuf.Google_Protobuf_Int32Value.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var uint32Field: SwiftProtobuf.Google_Protobuf_UInt32Value {
-    get { return _storage.messageValue(atIndex: 14, oneofPresence: (0, 15)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 14, oneofPresence: (0, 15), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 14, to: newValue, oneofPresence: (0, 15))
+      _storage.updateBoxedInlineMessageValue(atIndex: 14, to: newValue, oneofPresence: (0, 15), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 14, oneofPresence: (0, 15), as: SwiftProtobuf.Google_Protobuf_UInt32Value.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 14, oneofPresence: (0, 15), as: SwiftProtobuf.Google_Protobuf_UInt32Value.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var boolField: SwiftProtobuf.Google_Protobuf_BoolValue {
-    get { return _storage.messageValue(atIndex: 15, oneofPresence: (0, 16)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 15, oneofPresence: (0, 16), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 15, to: newValue, oneofPresence: (0, 16))
+      _storage.updateBoxedInlineMessageValue(atIndex: 15, to: newValue, oneofPresence: (0, 16), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 15, oneofPresence: (0, 16), as: SwiftProtobuf.Google_Protobuf_BoolValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 15, oneofPresence: (0, 16), as: SwiftProtobuf.Google_Protobuf_BoolValue.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var stringField: SwiftProtobuf.Google_Protobuf_StringValue {
-    get { return _storage.messageValue(atIndex: 16, oneofPresence: (0, 17)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 16, oneofPresence: (0, 17), storage: SwiftProtobuf.InlineStorage_T8_S1.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 16, to: newValue, oneofPresence: (0, 17))
+      _storage.updateBoxedInlineMessageValue(atIndex: 16, to: newValue, oneofPresence: (0, 17), storage: SwiftProtobuf.InlineStorage_T8_S1.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 16, oneofPresence: (0, 17), as: SwiftProtobuf.Google_Protobuf_StringValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 16, oneofPresence: (0, 17), as: SwiftProtobuf.Google_Protobuf_StringValue.self, storage: SwiftProtobuf.InlineStorage_T8_S1.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8_S1.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var bytesField: SwiftProtobuf.Google_Protobuf_BytesValue {
-    get { return _storage.messageValue(atIndex: 17, oneofPresence: (0, 18)) }
+    get { return _storage.boxedInlineMessageValue(atIndex: 17, oneofPresence: (0, 18), storage: SwiftProtobuf.InlineStorage_T8_D1.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 17, to: newValue, oneofPresence: (0, 18))
+      _storage.updateBoxedInlineMessageValue(atIndex: 17, to: newValue, oneofPresence: (0, 18), storage: SwiftProtobuf.InlineStorage_T8_D1.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 17, oneofPresence: (0, 18), as: SwiftProtobuf.Google_Protobuf_BytesValue.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: 17, oneofPresence: (0, 18), as: SwiftProtobuf.Google_Protobuf_BytesValue.self, storage: SwiftProtobuf.InlineStorage_T8_D1.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8_D1.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -1006,7 +1092,11 @@ nonisolated struct Proto2Unittest_OneofWellKnownTypes: @unchecked Swift.Sendable
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// A map field for each well-known type. We only
@@ -1254,7 +1344,11 @@ nonisolated struct Proto2Unittest_MapWellKnownTypes: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -1289,9 +1383,6 @@ nonisolated extension Proto2Unittest_TestWellKnownTypes: SwiftProtobuf.Generated
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_RepeatedWellKnownTypes: SwiftProtobuf.GeneratedMessage {
@@ -1323,9 +1414,6 @@ nonisolated extension Proto2Unittest_RepeatedWellKnownTypes: SwiftProtobuf.Gener
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_OneofWellKnownTypes: SwiftProtobuf.GeneratedMessage {
@@ -1357,9 +1445,6 @@ nonisolated extension Proto2Unittest_OneofWellKnownTypes: SwiftProtobuf.Generate
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_MapWellKnownTypes: SwiftProtobuf.GeneratedMessage {
@@ -1391,43 +1476,40 @@ nonisolated extension Proto2Unittest_MapWellKnownTypes: SwiftProtobuf.GeneratedM
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_AnyFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}/\0proto2_unittest.MapWellKnownTypes.AnyFieldEntry"
+  private static let _protobuf_mapEntrySchema_AnyFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}/\0proto2_unittest.MapWellKnownTypes.AnyFieldEntry"
   private static let _protobuf_mapEntrySchema_AnyFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_AnyFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Any>.self)
-  private static let _protobuf_mapEntrySchema_ApiFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}/\0proto2_unittest.MapWellKnownTypes.ApiFieldEntry"
+  private static let _protobuf_mapEntrySchema_ApiFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}/\0proto2_unittest.MapWellKnownTypes.ApiFieldEntry"
   private static let _protobuf_mapEntrySchema_ApiFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_ApiFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Api>.self)
-  private static let _protobuf_mapEntrySchema_DurationFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}4\0proto2_unittest.MapWellKnownTypes.DurationFieldEntry"
-  private static let _protobuf_mapEntrySchema_DurationFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_DurationFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Duration>.self)
-  private static let _protobuf_mapEntrySchema_EmptyFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.EmptyFieldEntry"
-  private static let _protobuf_mapEntrySchema_EmptyFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_EmptyFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Empty>.self)
-  private static let _protobuf_mapEntrySchema_FieldMaskFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}5\0proto2_unittest.MapWellKnownTypes.FieldMaskFieldEntry"
+  private static let _protobuf_mapEntrySchema_DurationFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}4\0proto2_unittest.MapWellKnownTypes.DurationFieldEntry"
+  private static let _protobuf_mapEntrySchema_DurationFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_DurationFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_Duration, SwiftProtobuf.InlineStorage_T16>.self)
+  private static let _protobuf_mapEntrySchema_EmptyFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.EmptyFieldEntry"
+  private static let _protobuf_mapEntrySchema_EmptyFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_EmptyFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.InlineStorage_T0>.self)
+  private static let _protobuf_mapEntrySchema_FieldMaskFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}5\0proto2_unittest.MapWellKnownTypes.FieldMaskFieldEntry"
   private static let _protobuf_mapEntrySchema_FieldMaskFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_FieldMaskFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_FieldMask>.self)
-  private static let _protobuf_mapEntrySchema_SourceContextFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}9\0proto2_unittest.MapWellKnownTypes.SourceContextFieldEntry"
-  private static let _protobuf_mapEntrySchema_SourceContextFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_SourceContextFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_SourceContext>.self)
-  private static let _protobuf_mapEntrySchema_StructFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.StructFieldEntry"
+  private static let _protobuf_mapEntrySchema_SourceContextFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}9\0proto2_unittest.MapWellKnownTypes.SourceContextFieldEntry"
+  private static let _protobuf_mapEntrySchema_SourceContextFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_SourceContextFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_SourceContext, SwiftProtobuf.InlineStorage_T8_S1>.self)
+  private static let _protobuf_mapEntrySchema_StructFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.StructFieldEntry"
   private static let _protobuf_mapEntrySchema_StructFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_StructFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Struct>.self)
-  private static let _protobuf_mapEntrySchema_TimestampFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}5\0proto2_unittest.MapWellKnownTypes.TimestampFieldEntry"
-  private static let _protobuf_mapEntrySchema_TimestampFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_TimestampFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Timestamp>.self)
-  private static let _protobuf_mapEntrySchema_TypeFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}0\0proto2_unittest.MapWellKnownTypes.TypeFieldEntry"
+  private static let _protobuf_mapEntrySchema_TimestampFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}5\0proto2_unittest.MapWellKnownTypes.TimestampFieldEntry"
+  private static let _protobuf_mapEntrySchema_TimestampFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_TimestampFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_Timestamp, SwiftProtobuf.InlineStorage_T16>.self)
+  private static let _protobuf_mapEntrySchema_TypeFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}0\0proto2_unittest.MapWellKnownTypes.TypeFieldEntry"
   private static let _protobuf_mapEntrySchema_TypeFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_TypeFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Type>.self)
-  private static let _protobuf_mapEntrySchema_DoubleFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.DoubleFieldEntry"
-  private static let _protobuf_mapEntrySchema_DoubleFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_DoubleFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_DoubleValue>.self)
-  private static let _protobuf_mapEntrySchema_FloatFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.FloatFieldEntry"
-  private static let _protobuf_mapEntrySchema_FloatFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_FloatFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_FloatValue>.self)
-  private static let _protobuf_mapEntrySchema_Int64FieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.Int64FieldEntry"
-  private static let _protobuf_mapEntrySchema_Int64FieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_Int64FieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Int64Value>.self)
-  private static let _protobuf_mapEntrySchema_Uint64FieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.Uint64FieldEntry"
-  private static let _protobuf_mapEntrySchema_Uint64FieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_Uint64FieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_UInt64Value>.self)
-  private static let _protobuf_mapEntrySchema_Int32FieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.Int32FieldEntry"
-  private static let _protobuf_mapEntrySchema_Int32FieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_Int32FieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_Int32Value>.self)
-  private static let _protobuf_mapEntrySchema_Uint32FieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.Uint32FieldEntry"
-  private static let _protobuf_mapEntrySchema_Uint32FieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_Uint32FieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_UInt32Value>.self)
-  private static let _protobuf_mapEntrySchema_BoolFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}0\0proto2_unittest.MapWellKnownTypes.BoolFieldEntry"
-  private static let _protobuf_mapEntrySchema_BoolFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_BoolFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_BoolValue>.self)
-  private static let _protobuf_mapEntrySchema_StringFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.StringFieldEntry"
-  private static let _protobuf_mapEntrySchema_StringFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_StringFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_StringValue>.self)
-  private static let _protobuf_mapEntrySchema_BytesFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.BytesFieldEntry"
-  private static let _protobuf_mapEntrySchema_BytesFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_BytesFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtobuf.Google_Protobuf_BytesValue>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  private static let _protobuf_mapEntrySchema_DoubleFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.DoubleFieldEntry"
+  private static let _protobuf_mapEntrySchema_DoubleFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_DoubleFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_DoubleValue, SwiftProtobuf.InlineStorage_T16>.self)
+  private static let _protobuf_mapEntrySchema_FloatFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.FloatFieldEntry"
+  private static let _protobuf_mapEntrySchema_FloatFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_FloatFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_FloatValue, SwiftProtobuf.InlineStorage_T8>.self)
+  private static let _protobuf_mapEntrySchema_Int64FieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.Int64FieldEntry"
+  private static let _protobuf_mapEntrySchema_Int64FieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_Int64FieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_Int64Value, SwiftProtobuf.InlineStorage_T16>.self)
+  private static let _protobuf_mapEntrySchema_Uint64FieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.Uint64FieldEntry"
+  private static let _protobuf_mapEntrySchema_Uint64FieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_Uint64FieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_UInt64Value, SwiftProtobuf.InlineStorage_T16>.self)
+  private static let _protobuf_mapEntrySchema_Int32FieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.Int32FieldEntry"
+  private static let _protobuf_mapEntrySchema_Int32FieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_Int32FieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_Int32Value, SwiftProtobuf.InlineStorage_T8>.self)
+  private static let _protobuf_mapEntrySchema_Uint32FieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.Uint32FieldEntry"
+  private static let _protobuf_mapEntrySchema_Uint32FieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_Uint32FieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_UInt32Value, SwiftProtobuf.InlineStorage_T8>.self)
+  private static let _protobuf_mapEntrySchema_BoolFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}0\0proto2_unittest.MapWellKnownTypes.BoolFieldEntry"
+  private static let _protobuf_mapEntrySchema_BoolFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_BoolFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_BoolValue, SwiftProtobuf.InlineStorage_T8>.self)
+  private static let _protobuf_mapEntrySchema_StringFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0proto2_unittest.MapWellKnownTypes.StringFieldEntry"
+  private static let _protobuf_mapEntrySchema_StringFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_StringFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_StringValue, SwiftProtobuf.InlineStorage_T8_S1>.self)
+  private static let _protobuf_mapEntrySchema_BytesFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0proto2_unittest.MapWellKnownTypes.BytesFieldEntry"
+  private static let _protobuf_mapEntrySchema_BytesFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_BytesFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_BytesValue, SwiftProtobuf.InlineStorage_T8_D1>.self)
 }
