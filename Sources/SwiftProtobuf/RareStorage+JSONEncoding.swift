@@ -96,14 +96,38 @@ extension RareStorage {
                 emitRepeatedField { encoder.putFloatValue(value: $0) }
 
             case .group, .message:
-                var firstItem = true
-                try forEachMessage(inAssumedPresentRepeatedMessageField: schema) {
-                    if !firstItem {
-                        encoder.comma()
+                let count = value.elementCountOfRepeatedMessageField
+                try withUnsafeMutablePointer(to: &encoder) { encoderPtr in
+                    var ctx = (encoder: encoderPtr, options: options, error: nil as (any Error)?)
+                    try withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                        for i in 0..<count {
+                            if i > 0 {
+                                encoderPtr.pointee.comma()
+                            }
+                            value.visitRepeatedMessageElementStorageView(
+                                at: i,
+                                context: UnsafeMutableRawPointer(ctxPtr),
+                                visitor: { view, rawCtx in
+                                    let c = rawCtx.assumingMemoryBound(
+                                        to: (
+                                            encoder: UnsafeMutablePointer<JSONEncoder>,
+                                            options: JSONEncodingOptions,
+                                            error: (any Error)?
+                                        ).self
+                                    )
+                                    do {
+                                        try view.pointee.serializeJSON(
+                                            into: &c.pointee.encoder.pointee,
+                                            options: c.pointee.options
+                                        )
+                                    } catch {
+                                        c.pointee.error = error
+                                    }
+                                }
+                            )
+                            if let error = ctxPtr.pointee.error { throw error }
+                        }
                     }
-                    try $0.serializeJSON(into: &encoder, options: options)
-                    firstItem = false
-                    return .continue
                 }
 
             case .int32, .sfixed32, .sint32:
@@ -171,8 +195,9 @@ extension RareStorage {
             encoder.putFloatValue(value: value.value(as: Float.self))
 
         case .group, .message:
-            let subMessageStorage = messageStorage(forAssumedPresentSingularMessageField: schema)
-            try subMessageStorage.serializeJSON(into: &encoder, options: options)
+            try value.withSingularMessageStorageView { view in
+                try view.serializeJSON(into: &encoder, options: options)
+            }
 
         case .int32, .sfixed32, .sint32:
             encoder.putNonQuotedInt32(value: value.value(as: Int32.self))

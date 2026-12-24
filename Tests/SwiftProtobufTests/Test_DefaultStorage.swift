@@ -30,29 +30,46 @@ private struct FoundationOnlyContiguousBytes: ContiguousBytes {
 }
 #endif
 
+private func storageIdentity(_ message: some Message) -> UnsafeRawPointer? {
+    message._protobuf_heapStorage(accessToken: MessageStorageToken()).map(objectPointer)
+}
+
+private func objectPointer(_ object: AnyObject) -> UnsafeRawPointer {
+    UnsafeRawPointer(Unmanaged.passUnretained(object).toOpaque())
+}
+
 @Suite struct Test_DefaultStorage {
     @Test func emptyMessagesShareSchemaDefaultStorage() {
         let a = SwiftProtoTesting_TestAllTypes()
         let b = SwiftProtoTesting_TestAllTypes()
-        let storageA = a._protobuf_messageStorage(accessToken: MessageStorageToken())
-        let storageB = b._protobuf_messageStorage(accessToken: MessageStorageToken())
-        #expect(ObjectIdentifier(storageA) == ObjectIdentifier(storageB))
+        let storageA = storageIdentity(a)
+        let storageB = storageIdentity(b)
+        #expect(storageA != nil)
+        #expect(storageA == storageB)
         #expect(
-            ObjectIdentifier(storageA)
-                == ObjectIdentifier(SwiftProtoTesting_TestAllTypes.messageSchema.defaultStorage)
+            storageA
+                == objectPointer(SwiftProtoTesting_TestAllTypes.messageSchema.defaultStorage)
         )
         #expect(a == b)
         #expect(a.hashValue == b.hashValue)
 
-        // Reading an unset submessage returns the submessage schema's shared default storage.
-        let unsetNested1 = a.optionalNestedMessage
-        let unsetNested2 = b.optionalNestedMessage
-        let nestedStorage1 = unsetNested1._protobuf_messageStorage(accessToken: MessageStorageToken())
-        let nestedStorage2 = unsetNested2._protobuf_messageStorage(accessToken: MessageStorageToken())
-        #expect(ObjectIdentifier(nestedStorage1) == ObjectIdentifier(nestedStorage2))
+        // Reading an unset inline submessage produces an inline value with no heap storage.
+        let unsetNested = a.optionalNestedMessage
+        #expect(storageIdentity(unsetNested) == nil)
+        #expect(unsetNested == SwiftProtoTesting_TestAllTypes.NestedMessage())
+
+        // Reading an unset heap-backed submessage returns its schema's shared default storage.
+        let fuzz1 = SwiftProtoTesting_Fuzz_Message()
+        let fuzz2 = SwiftProtoTesting_Fuzz_Message()
+        let unsetHeap1 = fuzz1.singularMessage
+        let unsetHeap2 = fuzz2.singularMessage
+        let heapStorage1 = storageIdentity(unsetHeap1)
+        let heapStorage2 = storageIdentity(unsetHeap2)
+        #expect(heapStorage1 != nil)
+        #expect(heapStorage1 == heapStorage2)
         #expect(
-            ObjectIdentifier(nestedStorage1)
-                == ObjectIdentifier(SwiftProtoTesting_TestAllTypes.NestedMessage.messageSchema.defaultStorage)
+            heapStorage1
+                == objectPointer(SwiftProtoTesting_Fuzz_Message.messageSchema.defaultStorage)
         )
     }
 
@@ -63,9 +80,9 @@ private struct FoundationOnlyContiguousBytes: ContiguousBytes {
         mutated.optionalNestedMessage.bb = 7
 
         let fresh = SwiftProtoTesting_TestAllTypes()
-        let mutatedStorage = mutated._protobuf_messageStorage(accessToken: MessageStorageToken())
-        let freshStorage = fresh._protobuf_messageStorage(accessToken: MessageStorageToken())
-        #expect(ObjectIdentifier(mutatedStorage) != ObjectIdentifier(freshStorage))
+        let mutatedStorage = storageIdentity(mutated)
+        let freshStorage = storageIdentity(fresh)
+        #expect(mutatedStorage != freshStorage)
         #expect(!fresh.hasOptionalInt32)
         #expect(fresh.optionalInt32 == 0)
         #expect(fresh.optionalString.isEmpty)
@@ -86,8 +103,8 @@ private struct FoundationOnlyContiguousBytes: ContiguousBytes {
 
         let emptyFromBinary = try SwiftProtoTesting_TestAllTypes(serializedBytes: [UInt8]())
         #expect(
-            ObjectIdentifier(emptyFromBinary._protobuf_messageStorage(accessToken: MessageStorageToken()))
-                == ObjectIdentifier(SwiftProtoTesting_TestAllTypes.messageSchema.defaultStorage)
+            storageIdentity(emptyFromBinary)
+                == objectPointer(SwiftProtoTesting_TestAllTypes.messageSchema.defaultStorage)
         )
 
         let json = try source.jsonString()
@@ -128,8 +145,8 @@ private struct FoundationOnlyContiguousBytes: ContiguousBytes {
 final class Test_DeprecatedBinaryInits: XCTestCase {
     @available(*, deprecated)
     func testDeprecatedBinaryInitsUseNewInstancePath() throws {
-        let defaultAllTypes = ObjectIdentifier(SwiftProtoTesting_TestAllTypes.messageSchema.defaultStorage)
-        let defaultRequired = ObjectIdentifier(SwiftProtoTesting_TestRequired.messageSchema.defaultStorage)
+        let defaultAllTypes = objectPointer(SwiftProtoTesting_TestAllTypes.messageSchema.defaultStorage)
+        let defaultRequired = objectPointer(SwiftProtoTesting_TestRequired.messageSchema.defaultStorage)
 
         let source = SwiftProtoTesting_TestAllTypes.with {
             $0.optionalInt32 = 123
@@ -171,7 +188,7 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
             for partial in [false, true] {
                 let empty = try SwiftProtoTesting_TestAllTypes(serializedBytes: [UInt8](), partial: partial)
                 XCTAssertEqual(
-                    ObjectIdentifier(empty._protobuf_messageStorage(accessToken: MessageStorageToken())),
+                    storageIdentity(empty),
                     defaultAllTypes
                 )
             }
@@ -201,10 +218,8 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
             } catch BinaryDecodingError.missingRequiredFields {
             }
             let emptyPartial = try SwiftProtoTesting_TestRequired(serializedBytes: [UInt8](), partial: true)
-            XCTAssertEqual(
-                ObjectIdentifier(emptyPartial._protobuf_messageStorage(accessToken: MessageStorageToken())),
-                defaultRequired
-            )
+            XCTAssertEqual(storageIdentity(emptyPartial), defaultRequired)
+            XCTAssertEqual(emptyPartial, SwiftProtoTesting_TestRequired())
             do {
                 _ = try SwiftProtoTesting_TestRequired(serializedBytes: partialRequiredBytes, partial: false)
                 XCTFail("Expected BinaryDecodingError.missingRequiredFields")
@@ -226,7 +241,7 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
                 let emptyRawSpan = RawSpan()
                 let empty = try SwiftProtoTesting_TestAllTypes(serializedBytes: emptyRawSpan, partial: partial)
                 XCTAssertEqual(
-                    ObjectIdentifier(empty._protobuf_messageStorage(accessToken: MessageStorageToken())),
+                    storageIdentity(empty),
                     defaultAllTypes
                 )
             }
@@ -263,10 +278,8 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
 
             let emptyPartialRawSpan = RawSpan()
             let emptyPartial = try SwiftProtoTesting_TestRequired(serializedBytes: emptyPartialRawSpan, partial: true)
-            XCTAssertEqual(
-                ObjectIdentifier(emptyPartial._protobuf_messageStorage(accessToken: MessageStorageToken())),
-                defaultRequired
-            )
+            XCTAssertEqual(storageIdentity(emptyPartial), defaultRequired)
+            XCTAssertEqual(emptyPartial, SwiftProtoTesting_TestRequired())
 
             do {
                 let partialRequiredRawSpan: RawSpan = partialRequiredData.bytes
@@ -296,7 +309,7 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
             for partial in [false, true] {
                 let empty = try SwiftProtoTesting_TestAllTypes(serializedData: Data(), partial: partial)
                 XCTAssertEqual(
-                    ObjectIdentifier(empty._protobuf_messageStorage(accessToken: MessageStorageToken())),
+                    storageIdentity(empty),
                     defaultAllTypes
                 )
             }
@@ -324,10 +337,8 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
             } catch BinaryDecodingError.missingRequiredFields {
             }
             let emptyPartial = try SwiftProtoTesting_TestRequired(serializedData: Data(), partial: true)
-            XCTAssertEqual(
-                ObjectIdentifier(emptyPartial._protobuf_messageStorage(accessToken: MessageStorageToken())),
-                defaultRequired
-            )
+            XCTAssertEqual(storageIdentity(emptyPartial), defaultRequired)
+            XCTAssertEqual(emptyPartial, SwiftProtoTesting_TestRequired())
             do {
                 _ = try SwiftProtoTesting_TestRequired(serializedData: partialRequiredData)
                 XCTFail("Expected BinaryDecodingError.missingRequiredFields")
@@ -352,7 +363,7 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
             for partial in [false, true] {
                 let empty = try SwiftProtoTesting_TestAllTypes(contiguousBytes: emptyFoundation, partial: partial)
                 XCTAssertEqual(
-                    ObjectIdentifier(empty._protobuf_messageStorage(accessToken: MessageStorageToken())),
+                    storageIdentity(empty),
                     defaultAllTypes
                 )
             }
@@ -380,10 +391,8 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
             } catch BinaryDecodingError.missingRequiredFields {
             }
             let emptyPartial = try SwiftProtoTesting_TestRequired(contiguousBytes: emptyFoundation, partial: true)
-            XCTAssertEqual(
-                ObjectIdentifier(emptyPartial._protobuf_messageStorage(accessToken: MessageStorageToken())),
-                defaultRequired
-            )
+            XCTAssertEqual(storageIdentity(emptyPartial), defaultRequired)
+            XCTAssertEqual(emptyPartial, SwiftProtoTesting_TestRequired())
             do {
                 _ = try SwiftProtoTesting_TestRequired(contiguousBytes: partialRequiredFoundation)
                 XCTFail("Expected BinaryDecodingError.missingRequiredFields")
@@ -401,7 +410,7 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
             for partial in [false, true] {
                 let empty = try SwiftProtoTesting_TestAllTypes(serializedBytes: emptyFoundation, partial: partial)
                 XCTAssertEqual(
-                    ObjectIdentifier(empty._protobuf_messageStorage(accessToken: MessageStorageToken())),
+                    storageIdentity(empty),
                     defaultAllTypes
                 )
             }
@@ -429,10 +438,8 @@ final class Test_DeprecatedBinaryInits: XCTestCase {
             } catch BinaryDecodingError.missingRequiredFields {
             }
             let emptyPartial = try SwiftProtoTesting_TestRequired(serializedBytes: emptyFoundation, partial: true)
-            XCTAssertEqual(
-                ObjectIdentifier(emptyPartial._protobuf_messageStorage(accessToken: MessageStorageToken())),
-                defaultRequired
-            )
+            XCTAssertEqual(storageIdentity(emptyPartial), defaultRequired)
+            XCTAssertEqual(emptyPartial, SwiftProtoTesting_TestRequired())
             do {
                 _ = try SwiftProtoTesting_TestRequired(serializedBytes: partialRequiredFoundation)
                 XCTFail("Expected BinaryDecodingError.missingRequiredFields")

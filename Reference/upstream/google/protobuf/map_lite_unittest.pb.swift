@@ -308,7 +308,11 @@ nonisolated struct Proto2Unittest_TestMapLite: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestArenaMapLite: @unchecked Swift.Sendable {
@@ -540,7 +544,11 @@ nonisolated struct Proto2Unittest_TestArenaMapLite: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// Test embedded message with required fields
@@ -565,7 +573,11 @@ nonisolated struct Proto2Unittest_TestRequiredMessageMapLite: @unchecked Swift.S
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestEnumMapLite: @unchecked Swift.Sendable {
@@ -602,7 +614,11 @@ nonisolated struct Proto2Unittest_TestEnumMapLite: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestEnumMapPlusExtraLite: @unchecked Swift.Sendable {
@@ -639,7 +655,11 @@ nonisolated struct Proto2Unittest_TestEnumMapPlusExtraLite: @unchecked Swift.Sen
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestMessageMapLite: @unchecked Swift.Sendable {
@@ -663,7 +683,11 @@ nonisolated struct Proto2Unittest_TestMessageMapLite: @unchecked Swift.Sendable 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestRequiredLite: @unchecked Swift.Sendable {
@@ -672,57 +696,35 @@ nonisolated struct Proto2Unittest_TestRequiredLite: @unchecked Swift.Sendable {
   // methods supported on all messages.
 
   var a: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (12, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (12, 1)) }
   }
   /// Returns true if `a` has been explicitly set.
-  var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasA: Swift.Bool { _storage.isPresent(hasBit: (12, 1)) }
   /// Clears the value of `a`. Subsequent reads from it will return its default value.
-  mutating func clearA() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (12, 1)) }
 
   var b: Int32 {
-    get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 4, default: 0, hasBit: (12, 2)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (12, 2)) }
   }
   /// Returns true if `b` has been explicitly set.
-  var hasB: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasB: Swift.Bool { _storage.isPresent(hasBit: (12, 2)) }
   /// Clears the value of `b`. Subsequent reads from it will return its default value.
-  mutating func clearB() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
-  }
+  mutating func clearB() { _storage.clearValue(at: 4, type: Int32.self, hasBit: (12, 2)) }
 
   var c: Int32 {
-    get { _storage.value(at: 12, default: 0, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 8, default: 0, hasBit: (12, 4)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (12, 4)) }
   }
   /// Returns true if `c` has been explicitly set.
-  var hasC: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasC: Swift.Bool { _storage.isPresent(hasBit: (12, 4)) }
   /// Clears the value of `c`. Subsequent reads from it will return its default value.
-  mutating func clearC() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 12, type: Int32.self, hasBit: (0, 4))
-  }
+  mutating func clearC() { _storage.clearValue(at: 8, type: Int32.self, hasBit: (12, 4)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T16()
 }
 
 nonisolated struct Proto2Unittest_ForeignMessageArenaLite: @unchecked Swift.Sendable {
@@ -731,25 +733,17 @@ nonisolated struct Proto2Unittest_ForeignMessageArenaLite: @unchecked Swift.Send
   // methods supported on all messages.
 
   var c: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
   }
   /// Returns true if `c` has been explicitly set.
-  var hasC: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasC: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `c`. Subsequent reads from it will return its default value.
-  mutating func clearC() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearC() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T8()
 }
 
 // MARK: - Extension support defined in map_lite_unittest.proto.
@@ -855,45 +849,42 @@ nonisolated extension Proto2Unittest_TestMapLite: SwiftProtobuf.GeneratedMessage
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_MapInt32Int32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}.\0proto2_unittest.TestMapLite.MapInt32Int32Entry"
+  private static let _protobuf_mapEntrySchema_MapInt32Int32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}.\0proto2_unittest.TestMapLite.MapInt32Int32Entry"
   private static let _protobuf_mapEntrySchema_MapInt32Int32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32Int32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapInt64Int64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{3}.\0proto2_unittest.TestMapLite.MapInt64Int64Entry"
+  private static let _protobuf_mapEntrySchema_MapInt64Int64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{3}.\0proto2_unittest.TestMapLite.MapInt64Int64Entry"
   private static let _protobuf_mapEntrySchema_MapInt64Int64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt64Int64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt64Field.self, valueType: SwiftProtobuf.ProtobufMapInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapUint32Uint32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{d}0\0proto2_unittest.TestMapLite.MapUint32Uint32Entry"
+  private static let _protobuf_mapEntrySchema_MapUint32Uint32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{d}0\0proto2_unittest.TestMapLite.MapUint32Uint32Entry"
   private static let _protobuf_mapEntrySchema_MapUint32Uint32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapUint32Uint32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt32Field.self, valueType: SwiftProtobuf.ProtobufMapUInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapUint64Uint64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{4}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{4}0\0proto2_unittest.TestMapLite.MapUint64Uint64Entry"
+  private static let _protobuf_mapEntrySchema_MapUint64Uint64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{4}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{4}0\0proto2_unittest.TestMapLite.MapUint64Uint64Entry"
   private static let _protobuf_mapEntrySchema_MapUint64Uint64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapUint64Uint64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt64Field.self, valueType: SwiftProtobuf.ProtobufMapUInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapSint32Sint32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{11}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{11}0\0proto2_unittest.TestMapLite.MapSint32Sint32Entry"
+  private static let _protobuf_mapEntrySchema_MapSint32Sint32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{11}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{11}0\0proto2_unittest.TestMapLite.MapSint32Sint32Entry"
   private static let _protobuf_mapEntrySchema_MapSint32Sint32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSint32Sint32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapSint64Sint64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{12}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{12}0\0proto2_unittest.TestMapLite.MapSint64Sint64Entry"
+  private static let _protobuf_mapEntrySchema_MapSint64Sint64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{12}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{12}0\0proto2_unittest.TestMapLite.MapSint64Sint64Entry"
   private static let _protobuf_mapEntrySchema_MapSint64Sint64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSint64Sint64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt64Field.self, valueType: SwiftProtobuf.ProtobufMapInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapFixed32Fixed32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{7}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{7}2\0proto2_unittest.TestMapLite.MapFixed32Fixed32Entry"
+  private static let _protobuf_mapEntrySchema_MapFixed32Fixed32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{7}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{7}2\0proto2_unittest.TestMapLite.MapFixed32Fixed32Entry"
   private static let _protobuf_mapEntrySchema_MapFixed32Fixed32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFixed32Fixed32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt32Field.self, valueType: SwiftProtobuf.ProtobufMapUInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapFixed64Fixed64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{6}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{6}2\0proto2_unittest.TestMapLite.MapFixed64Fixed64Entry"
+  private static let _protobuf_mapEntrySchema_MapFixed64Fixed64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{6}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{6}2\0proto2_unittest.TestMapLite.MapFixed64Fixed64Entry"
   private static let _protobuf_mapEntrySchema_MapFixed64Fixed64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFixed64Fixed64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt64Field.self, valueType: SwiftProtobuf.ProtobufMapUInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{f}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{f}4\0proto2_unittest.TestMapLite.MapSfixed32Sfixed32Entry"
+  private static let _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{f}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{f}4\0proto2_unittest.TestMapLite.MapSfixed32Sfixed32Entry"
   private static let _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{10}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{10}4\0proto2_unittest.TestMapLite.MapSfixed64Sfixed64Entry"
+  private static let _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{10}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{10}4\0proto2_unittest.TestMapLite.MapSfixed64Sfixed64Entry"
   private static let _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt64Field.self, valueType: SwiftProtobuf.ProtobufMapInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapInt32FloatEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{2}.\0proto2_unittest.TestMapLite.MapInt32FloatEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32FloatEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{2}.\0proto2_unittest.TestMapLite.MapInt32FloatEntry"
   private static let _protobuf_mapEntrySchema_MapInt32FloatEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32FloatEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapFloatField.self)
-  private static let _protobuf_mapEntrySchema_MapInt32DoubleEntry_string: Swift.StaticString = "\0\u{10}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{1}/\0proto2_unittest.TestMapLite.MapInt32DoubleEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32DoubleEntry_string: Swift.StaticString = "\0\u{d}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0\0\u{1}\0\0\0\u{1}/\0proto2_unittest.TestMapLite.MapInt32DoubleEntry"
   private static let _protobuf_mapEntrySchema_MapInt32DoubleEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32DoubleEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapDoubleField.self)
-  private static let _protobuf_mapEntrySchema_MapBoolBoolEntry_string: Swift.StaticString = "\0\u{3}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{1}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{2}\0\0\u{1}\0\0\0\u{8},\0proto2_unittest.TestMapLite.MapBoolBoolEntry"
+  private static let _protobuf_mapEntrySchema_MapBoolBoolEntry_string: Swift.StaticString = "\0\u{3}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{1}\0\0\u{1}\0\0\0\u{8},\0proto2_unittest.TestMapLite.MapBoolBoolEntry"
   private static let _protobuf_mapEntrySchema_MapBoolBoolEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapBoolBoolEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapBoolField.self, valueType: SwiftProtobuf.ProtobufMapBoolField.self)
   private static let _protobuf_mapEntrySchema_MapStringStringEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}0\0proto2_unittest.TestMapLite.MapStringStringEntry"
   private static let _protobuf_mapEntrySchema_MapStringStringEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringStringEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapStringField.self)
-  private static let _protobuf_mapEntrySchema_MapInt32BytesEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0P\u{1}\0\0\0\u{c}.\0proto2_unittest.TestMapLite.MapInt32BytesEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32BytesEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0P\u{1}\0\0\0\u{c}.\0proto2_unittest.TestMapLite.MapInt32BytesEntry"
   private static let _protobuf_mapEntrySchema_MapInt32BytesEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32BytesEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapDataField.self)
-  private static let _protobuf_mapEntrySchema_MapInt32EnumEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}-\0proto2_unittest.TestMapLite.MapInt32EnumEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32EnumEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}-\0proto2_unittest.TestMapLite.MapInt32EnumEntry"
   private static let _protobuf_mapEntrySchema_MapInt32EnumEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32EnumEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapEnumField<Proto2Unittest_MapEnumLite>.self)
-  private static let _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}7\0proto2_unittest.TestMapLite.MapInt32ForeignMessageEntry"
-  private static let _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<Proto2Unittest_ForeignMessageLite>.self)
-  private static let _protobuf_mapEntrySchema_TeboringEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5})\0proto2_unittest.TestMapLite.TeboringEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}7\0proto2_unittest.TestMapLite.MapInt32ForeignMessageEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<Proto2Unittest_ForeignMessageLite, SwiftProtobuf.InlineStorage_T8>.self)
+  private static let _protobuf_mapEntrySchema_TeboringEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5})\0proto2_unittest.TestMapLite.TeboringEntry"
   private static let _protobuf_mapEntrySchema_TeboringEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_TeboringEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestArenaMapLite: SwiftProtobuf.GeneratedMessage {
@@ -924,43 +915,40 @@ nonisolated extension Proto2Unittest_TestArenaMapLite: SwiftProtobuf.GeneratedMe
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_MapInt32Int32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}3\0proto2_unittest.TestArenaMapLite.MapInt32Int32Entry"
+  private static let _protobuf_mapEntrySchema_MapInt32Int32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}3\0proto2_unittest.TestArenaMapLite.MapInt32Int32Entry"
   private static let _protobuf_mapEntrySchema_MapInt32Int32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32Int32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapInt64Int64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{3}3\0proto2_unittest.TestArenaMapLite.MapInt64Int64Entry"
+  private static let _protobuf_mapEntrySchema_MapInt64Int64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{3}3\0proto2_unittest.TestArenaMapLite.MapInt64Int64Entry"
   private static let _protobuf_mapEntrySchema_MapInt64Int64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt64Int64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt64Field.self, valueType: SwiftProtobuf.ProtobufMapInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapUint32Uint32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{d}5\0proto2_unittest.TestArenaMapLite.MapUint32Uint32Entry"
+  private static let _protobuf_mapEntrySchema_MapUint32Uint32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{d}5\0proto2_unittest.TestArenaMapLite.MapUint32Uint32Entry"
   private static let _protobuf_mapEntrySchema_MapUint32Uint32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapUint32Uint32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt32Field.self, valueType: SwiftProtobuf.ProtobufMapUInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapUint64Uint64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{4}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{4}5\0proto2_unittest.TestArenaMapLite.MapUint64Uint64Entry"
+  private static let _protobuf_mapEntrySchema_MapUint64Uint64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{4}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{4}5\0proto2_unittest.TestArenaMapLite.MapUint64Uint64Entry"
   private static let _protobuf_mapEntrySchema_MapUint64Uint64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapUint64Uint64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt64Field.self, valueType: SwiftProtobuf.ProtobufMapUInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapSint32Sint32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{11}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{11}5\0proto2_unittest.TestArenaMapLite.MapSint32Sint32Entry"
+  private static let _protobuf_mapEntrySchema_MapSint32Sint32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{11}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{11}5\0proto2_unittest.TestArenaMapLite.MapSint32Sint32Entry"
   private static let _protobuf_mapEntrySchema_MapSint32Sint32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSint32Sint32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapSint64Sint64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{12}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{12}5\0proto2_unittest.TestArenaMapLite.MapSint64Sint64Entry"
+  private static let _protobuf_mapEntrySchema_MapSint64Sint64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{12}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{12}5\0proto2_unittest.TestArenaMapLite.MapSint64Sint64Entry"
   private static let _protobuf_mapEntrySchema_MapSint64Sint64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSint64Sint64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt64Field.self, valueType: SwiftProtobuf.ProtobufMapInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapFixed32Fixed32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{7}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{7}7\0proto2_unittest.TestArenaMapLite.MapFixed32Fixed32Entry"
+  private static let _protobuf_mapEntrySchema_MapFixed32Fixed32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{7}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{7}7\0proto2_unittest.TestArenaMapLite.MapFixed32Fixed32Entry"
   private static let _protobuf_mapEntrySchema_MapFixed32Fixed32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFixed32Fixed32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt32Field.self, valueType: SwiftProtobuf.ProtobufMapUInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapFixed64Fixed64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{6}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{6}7\0proto2_unittest.TestArenaMapLite.MapFixed64Fixed64Entry"
+  private static let _protobuf_mapEntrySchema_MapFixed64Fixed64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{6}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{6}7\0proto2_unittest.TestArenaMapLite.MapFixed64Fixed64Entry"
   private static let _protobuf_mapEntrySchema_MapFixed64Fixed64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFixed64Fixed64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt64Field.self, valueType: SwiftProtobuf.ProtobufMapUInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{f}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{f}9\0proto2_unittest.TestArenaMapLite.MapSfixed32Sfixed32Entry"
+  private static let _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{f}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{f}9\0proto2_unittest.TestArenaMapLite.MapSfixed32Sfixed32Entry"
   private static let _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{10}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{10}9\0proto2_unittest.TestArenaMapLite.MapSfixed64Sfixed64Entry"
+  private static let _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{10}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{10}9\0proto2_unittest.TestArenaMapLite.MapSfixed64Sfixed64Entry"
   private static let _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt64Field.self, valueType: SwiftProtobuf.ProtobufMapInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapInt32FloatEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{2}3\0proto2_unittest.TestArenaMapLite.MapInt32FloatEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32FloatEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{2}3\0proto2_unittest.TestArenaMapLite.MapInt32FloatEntry"
   private static let _protobuf_mapEntrySchema_MapInt32FloatEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32FloatEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapFloatField.self)
-  private static let _protobuf_mapEntrySchema_MapInt32DoubleEntry_string: Swift.StaticString = "\0\u{10}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{1}4\0proto2_unittest.TestArenaMapLite.MapInt32DoubleEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32DoubleEntry_string: Swift.StaticString = "\0\u{d}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0\0\u{1}\0\0\0\u{1}4\0proto2_unittest.TestArenaMapLite.MapInt32DoubleEntry"
   private static let _protobuf_mapEntrySchema_MapInt32DoubleEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32DoubleEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapDoubleField.self)
-  private static let _protobuf_mapEntrySchema_MapBoolBoolEntry_string: Swift.StaticString = "\0\u{3}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{1}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{2}\0\0\u{1}\0\0\0\u{8}1\0proto2_unittest.TestArenaMapLite.MapBoolBoolEntry"
+  private static let _protobuf_mapEntrySchema_MapBoolBoolEntry_string: Swift.StaticString = "\0\u{3}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{1}\0\0\u{1}\0\0\0\u{8}1\0proto2_unittest.TestArenaMapLite.MapBoolBoolEntry"
   private static let _protobuf_mapEntrySchema_MapBoolBoolEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapBoolBoolEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapBoolField.self, valueType: SwiftProtobuf.ProtobufMapBoolField.self)
   private static let _protobuf_mapEntrySchema_MapStringStringEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}5\0proto2_unittest.TestArenaMapLite.MapStringStringEntry"
   private static let _protobuf_mapEntrySchema_MapStringStringEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringStringEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapStringField.self)
-  private static let _protobuf_mapEntrySchema_MapInt32BytesEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0P\u{1}\0\0\0\u{c}3\0proto2_unittest.TestArenaMapLite.MapInt32BytesEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32BytesEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0P\u{1}\0\0\0\u{c}3\0proto2_unittest.TestArenaMapLite.MapInt32BytesEntry"
   private static let _protobuf_mapEntrySchema_MapInt32BytesEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32BytesEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapDataField.self)
-  private static let _protobuf_mapEntrySchema_MapInt32EnumEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}2\0proto2_unittest.TestArenaMapLite.MapInt32EnumEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32EnumEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}2\0proto2_unittest.TestArenaMapLite.MapInt32EnumEntry"
   private static let _protobuf_mapEntrySchema_MapInt32EnumEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32EnumEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapEnumField<Proto2Unittest_MapEnumLite>.self)
-  private static let _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}<\0proto2_unittest.TestArenaMapLite.MapInt32ForeignMessageEntry"
-  private static let _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<Proto2Unittest_ForeignMessageArenaLite>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  private static let _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}<\0proto2_unittest.TestArenaMapLite.MapInt32ForeignMessageEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32ForeignMessageEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<Proto2Unittest_ForeignMessageArenaLite, SwiftProtobuf.InlineStorage_T8>.self)
 }
 
 nonisolated extension Proto2Unittest_TestRequiredMessageMapLite: SwiftProtobuf.GeneratedMessage {
@@ -975,11 +963,8 @@ nonisolated extension Proto2Unittest_TestRequiredMessageMapLite: SwiftProtobuf.G
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_MapFieldEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}8\0proto2_unittest.TestRequiredMessageMapLite.MapFieldEntry"
-  private static let _protobuf_mapEntrySchema_MapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<Proto2Unittest_TestRequiredLite>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  private static let _protobuf_mapEntrySchema_MapFieldEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0\0\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}8\0proto2_unittest.TestRequiredMessageMapLite.MapFieldEntry"
+  private static let _protobuf_mapEntrySchema_MapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInlineMessageField<Proto2Unittest_TestRequiredLite, SwiftProtobuf.InlineStorage_T16>.self)
 }
 
 nonisolated extension Proto2Unittest_TestEnumMapLite: SwiftProtobuf.GeneratedMessage {
@@ -995,13 +980,10 @@ nonisolated extension Proto2Unittest_TestEnumMapLite: SwiftProtobuf.GeneratedMes
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_KnownMapFieldEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}2\0proto2_unittest.TestEnumMapLite.KnownMapFieldEntry"
+  private static let _protobuf_mapEntrySchema_KnownMapFieldEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}2\0proto2_unittest.TestEnumMapLite.KnownMapFieldEntry"
   private static let _protobuf_mapEntrySchema_KnownMapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_KnownMapFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapEnumField<Proto2Unittest_Proto2MapEnumLite>.self)
-  private static let _protobuf_mapEntrySchema_UnknownMapFieldEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}4\0proto2_unittest.TestEnumMapLite.UnknownMapFieldEntry"
+  private static let _protobuf_mapEntrySchema_UnknownMapFieldEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}4\0proto2_unittest.TestEnumMapLite.UnknownMapFieldEntry"
   private static let _protobuf_mapEntrySchema_UnknownMapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_UnknownMapFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapEnumField<Proto2Unittest_Proto2MapEnumLite>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestEnumMapPlusExtraLite: SwiftProtobuf.GeneratedMessage {
@@ -1017,13 +999,10 @@ nonisolated extension Proto2Unittest_TestEnumMapPlusExtraLite: SwiftProtobuf.Gen
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_KnownMapFieldEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e};\0proto2_unittest.TestEnumMapPlusExtraLite.KnownMapFieldEntry"
+  private static let _protobuf_mapEntrySchema_KnownMapFieldEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e};\0proto2_unittest.TestEnumMapPlusExtraLite.KnownMapFieldEntry"
   private static let _protobuf_mapEntrySchema_KnownMapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_KnownMapFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapEnumField<Proto2Unittest_Proto2MapEnumPlusExtraLite>.self)
-  private static let _protobuf_mapEntrySchema_UnknownMapFieldEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}=\0proto2_unittest.TestEnumMapPlusExtraLite.UnknownMapFieldEntry"
+  private static let _protobuf_mapEntrySchema_UnknownMapFieldEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}=\0proto2_unittest.TestEnumMapPlusExtraLite.UnknownMapFieldEntry"
   private static let _protobuf_mapEntrySchema_UnknownMapFieldEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_UnknownMapFieldEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapEnumField<Proto2Unittest_Proto2MapEnumPlusExtraLite>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestMessageMapLite: SwiftProtobuf.GeneratedMessage {
@@ -1038,29 +1017,20 @@ nonisolated extension Proto2Unittest_TestMessageMapLite: SwiftProtobuf.Generated
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_MapInt32MessageEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}7\0proto2_unittest.TestMessageMapLite.MapInt32MessageEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32MessageEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{b}7\0proto2_unittest.TestMessageMapLite.MapInt32MessageEntry"
   private static let _protobuf_mapEntrySchema_MapInt32MessageEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32MessageEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<Proto2Unittest_TestAllTypesLite>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestRequiredLite: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{3}\0\0\u{3}\0\0\u{3}\0\0\u{4}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5} \0proto2_unittest.TestRequiredLite"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{d}\0\0\u{3}\0\0\u{3}\0\0\u{3}\0\0\u{4}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5} \0proto2_unittest.TestRequiredLite"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\0\0\0`N\r7]KTZV{n GMwYY&|FK\u{e}gz\u{12}\rb gl^\u{1}K>\u{1c}y;? \u{1d}\u{b}\u{b}\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T16>.perform)
 }
 
 nonisolated extension Proto2Unittest_ForeignMessageArenaLite: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}'\0proto2_unittest.ForeignMessageArenaLite"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}'\0proto2_unittest.ForeignMessageArenaLite"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}Wp_\u{13}X\u{7}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }

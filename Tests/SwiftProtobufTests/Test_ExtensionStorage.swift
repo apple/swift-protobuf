@@ -342,40 +342,35 @@ private func usesSharedEmptyExtensionStorage(_ message: MessageType) -> Bool {
         #expect(dest.SwiftProtoTesting_optionalInt32Extension == 5)
     }
 
+    private func storageID(_ message: some Message) -> UnsafeRawPointer? {
+        message._protobuf_heapStorage(accessToken: MessageStorageToken()).map {
+            UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque())
+        }
+    }
+
     @Test func clearingUnsetExtensionDoesNotAllocateStorageOrCopy() {
         var fresh = MessageType()
-        let initialStorage = fresh._protobuf_messageStorage(accessToken: MessageStorageToken())
+        #expect(storageID(fresh) == nil)
         #expect(usesSharedEmptyExtensionStorage(fresh))
 
-        // Clearing an unset extension leaves both default MessageStorage and shared empty
-        // ExtensionStorage untouched.
+        // Clearing an unset extension leaves the shared empty RareStorage untouched.
         fresh.clearSwiftProtoTesting_optionalInt32Extension()
         fresh.clearSwiftProtoTesting_optionalStringExtension()
         fresh.clearSwiftProtoTesting_optionalNestedMessageExtension()
-        #expect(
-            ObjectIdentifier(fresh._protobuf_messageStorage(accessToken: MessageStorageToken()))
-                == ObjectIdentifier(initialStorage)
-        )
         #expect(usesSharedEmptyExtensionStorage(fresh))
 
-        // Clearing an unset extension on a shared message with another extension set avoids CoW.
+        // Clearing an unset extension on a shared message with another extension set avoids RareStorage CoW.
         var populated = MessageType()
         populated.SwiftProtoTesting_optionalInt32Extension = 42
-        let populatedStorage = populated._protobuf_messageStorage(accessToken: MessageStorageToken())
+        let populatedRareID = ObjectIdentifier(populated._protobuf_extensionStorage())
         var sharedCopy = populated
         sharedCopy.clearSwiftProtoTesting_optionalStringExtension()
-        #expect(
-            ObjectIdentifier(sharedCopy._protobuf_messageStorage(accessToken: MessageStorageToken()))
-                == ObjectIdentifier(populatedStorage)
-        )
+        #expect(ObjectIdentifier(sharedCopy._protobuf_extensionStorage()) == populatedRareID)
         #expect(sharedCopy.SwiftProtoTesting_optionalInt32Extension == 42)
 
-        // Clearing an actually-set extension triggers CoW and removes only from the copy.
+        // Clearing an actually-set extension triggers RareStorage CoW and removes only from the copy.
         sharedCopy.clearSwiftProtoTesting_optionalInt32Extension()
-        #expect(
-            ObjectIdentifier(sharedCopy._protobuf_messageStorage(accessToken: MessageStorageToken()))
-                != ObjectIdentifier(populatedStorage)
-        )
+        #expect(ObjectIdentifier(sharedCopy._protobuf_extensionStorage()) != populatedRareID)
         #expect(!sharedCopy.hasSwiftProtoTesting_optionalInt32Extension)
         #expect(populated.SwiftProtoTesting_optionalInt32Extension == 42)
     }
@@ -595,10 +590,7 @@ private func usesSharedEmptyExtensionStorage(_ message: MessageType) -> Bool {
         let originalRareID = ObjectIdentifier(original._protobuf_extensionStorage())
         // Mutating a regular field copies `MessageStorage` but shares `RareStorage`.
         copy.optionalInt32 = 2
-        #expect(
-            ObjectIdentifier(copy._protobuf_messageStorage(accessToken: MessageStorageToken()))
-                != ObjectIdentifier(original._protobuf_messageStorage(accessToken: MessageStorageToken()))
-        )
+        #expect(storageID(copy) != storageID(original))
         #expect(ObjectIdentifier(copy._protobuf_extensionStorage()) == originalRareID)
         #expect(copy.unknownFields.data == original.unknownFields.data)
 
@@ -627,10 +619,7 @@ private func usesSharedEmptyExtensionStorage(_ message: MessageType) -> Bool {
         copy.myInt = 20
 
         // `MessageStorage` diverged, but `RareStorage` is still shared with zero allocations.
-        #expect(
-            ObjectIdentifier(copy._protobuf_messageStorage(accessToken: MessageStorageToken()))
-                != ObjectIdentifier(original._protobuf_messageStorage(accessToken: MessageStorageToken()))
-        )
+        #expect(storageID(copy) != storageID(original))
         #expect(ObjectIdentifier(copy._protobuf_extensionStorage()) == originalRareID)
 
         // Equal regular fields restore O(1) equality with shared `RareStorage`.
@@ -654,11 +643,8 @@ private func usesSharedEmptyExtensionStorage(_ message: MessageType) -> Bool {
 
     @Test func emptyUnknownFieldsAssignmentIsNoOpOnFreshMessage() {
         var fresh = MessageType()
-        let initialStorageID = ObjectIdentifier(fresh._protobuf_messageStorage(accessToken: MessageStorageToken()))
+        #expect(storageID(fresh) == nil)
         fresh.unknownFields = UnknownStorage()
-        #expect(
-            ObjectIdentifier(fresh._protobuf_messageStorage(accessToken: MessageStorageToken())) == initialStorageID
-        )
         #expect(usesSharedEmptyExtensionStorage(fresh))
 
         // Clearing non-empty unknown fields via assignment isolates and equals an unallocated message.

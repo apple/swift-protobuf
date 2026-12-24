@@ -181,112 +181,116 @@ nonisolated struct ProtobufTestMessages_Editions_TestAllTypesEdition2026: @unche
   // methods supported on all messages.
 
   var optionalInt32: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (16, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (16, 1))
     }
   }
   /// Returns true if `optionalInt32` has been explicitly set.
-  var hasOptionalInt32: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasOptionalInt32: Swift.Bool { _storage.isPresent(hasBit: (16, 1)) }
   /// Clears the value of `optionalInt32`. Subsequent reads from it will return its default value.
   mutating func clearOptionalInt32() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (16, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    _storage.clearValue(at: 0, type: Int32.self, hasBit: (16, 1))
   }
 
   var optionalForeignEnum: ProtobufTestMessages_Editions_ForeignEnumEdition2026 {
-    get { _storage.value(at: 8, default: .foo, hasBit: (0, 2)) }
+    get { _storage.value(at: 4, default: .foo, hasBit: (16, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (16, 2))
     }
   }
   /// Returns true if `optionalForeignEnum` has been explicitly set.
-  var hasOptionalForeignEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasOptionalForeignEnum: Swift.Bool { _storage.isPresent(hasBit: (16, 2)) }
   /// Clears the value of `optionalForeignEnum`. Subsequent reads from it will return its default value.
   mutating func clearOptionalForeignEnum() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (16, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 8, hasBit: (0, 2))
+    _storage.clearEnumValue(at: 4, hasBit: (16, 2))
   }
 
   var repeatedForeignEnum: [ProtobufTestMessages_Editions_ForeignEnumEdition2026] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 16)) }
+    get { _storage.value(atIndex: 0, hasBit: (16, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 16))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (16, 16))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 16), as: [ProtobufTestMessages_Editions_ForeignEnumEdition2026].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 16)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (16, 16), as: [ProtobufTestMessages_Editions_ForeignEnumEdition2026].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (16, 16)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapStringForeignEnum: [String: ProtobufTestMessages_Editions_ForeignEnumEdition2026] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 32)) }
+    get { _storage.value(atIndex: 0, hasBit: (16, 32)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 32))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (16, 32))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (0, 32), as: [String: ProtobufTestMessages_Editions_ForeignEnumEdition2026].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 32)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (16, 32), as: [String: ProtobufTestMessages_Editions_ForeignEnumEdition2026].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (16, 32)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapInt32Int32: [Int32: Int32] {
-    get { _storage.value(atIndex: 1, hasBit: (0, 64)) }
+    get { _storage.value(atIndex: 1, hasBit: (16, 64)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 64))
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (16, 64))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 1, hasBit: (0, 64), as: [Int32: Int32].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (0, 64)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 1, hasBit: (16, 64), as: [Int32: Int32].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (16, 64)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var optionalEmptyOptionEnum: ProtobufTestMessages_Editions_EnumOnlyEmptyOptionEdition2026 {
-    get { _storage.value(at: 12, default: .unspecified, hasBit: (0, 4)) }
+    get { _storage.value(at: 8, default: .unspecified, hasBit: (16, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (16, 4))
     }
   }
   /// Returns true if `optionalEmptyOptionEnum` has been explicitly set.
-  var hasOptionalEmptyOptionEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasOptionalEmptyOptionEnum: Swift.Bool { _storage.isPresent(hasBit: (16, 4)) }
   /// Clears the value of `optionalEmptyOptionEnum`. Subsequent reads from it will return its default value.
   mutating func clearOptionalEmptyOptionEnum() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    guard _storage.isPresent(hasBit: (16, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 12, hasBit: (0, 4))
+    _storage.clearEnumValue(at: 8, hasBit: (16, 4))
   }
 
   var optionalEmptyOptionBeforeEmptyString: ProtobufTestMessages_Editions_EnumEmptyOptionBeforeEmptyStringEdition2026 {
-    get { _storage.value(at: 16, default: .unspecified, hasBit: (0, 8)) }
+    get { _storage.value(at: 12, default: .unspecified, hasBit: (16, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8))
+      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (16, 8))
     }
   }
   /// Returns true if `optionalEmptyOptionBeforeEmptyString` has been explicitly set.
-  var hasOptionalEmptyOptionBeforeEmptyString: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  var hasOptionalEmptyOptionBeforeEmptyString: Swift.Bool { _storage.isPresent(hasBit: (16, 8)) }
   /// Clears the value of `optionalEmptyOptionBeforeEmptyString`. Subsequent reads from it will return its default value.
   mutating func clearOptionalEmptyOptionBeforeEmptyString() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    guard _storage.isPresent(hasBit: (16, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 16, hasBit: (0, 8))
+    _storage.clearEnumValue(at: 12, hasBit: (16, 8))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -310,7 +314,7 @@ nonisolated extension ProtobufTestMessages_Editions_EnumEmptyOptionBeforeEmptySt
 }
 
 nonisolated extension ProtobufTestMessages_Editions_TestAllTypesEdition2026: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0\0\u{7}\0\0\0\0@\u{4}\0\0\u{8}\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0(\0\0\u{10}\u{4}\0\u{1}\0\u{e}\u{4}\0\0\0\u{10}\0\0 \u{5}\0\u{4}\0\u{b}\u{5}\0\0\0\u{10}\u{1}\0 \u{6}\0\u{5}\0\u{b}\u{6}\0\0\0\0\u{c}\0\0\u{2}\0\u{2}\0\u{e}\u{7}\0\0\0\0\u{10}\0\0\u{3}\0\u{3}\0\u{e}7\0protobuf_test_messages.editions.TestAllTypesEdition2026"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{11}\0\0\u{7}\0\0\0\0@\u{4}\0\0\u{8}\0\0\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0(\0\0\u{10}\u{4}\0\u{1}\0\u{e}\u{4}\0\0\0\u{10}\0\0 \u{5}\0\u{4}\0\u{b}\u{5}\0\0\0\u{10}\u{1}\0 \u{6}\0\u{5}\0\u{b}\u{6}\0\0\0\0\u{8}\0\0\u{2}\0\u{2}\0\u{e}\u{7}\0\0\0\0\u{c}\0\0\u{3}\0\u{3}\0\u{e}7\0protobuf_test_messages.editions.TestAllTypesEdition2026"
   private static let _protobuf_reflectionData: Swift.StaticString = "x\u{3}\0\00\u{1f}9 QZOZ_\u{1e}pW M\u{1a}\u{2}*\u{1b}\u{1e}7=oEN!\u{8}n=\u{1d}\u{1c}\u{c}\u{1a}\u{12}\u{8}7\u{e}\u{7f}$7\u{1e};^\u{19}ph\u{1}\u{1e}x_\u{1a}l\u{13}\u{3}-\u{4}?+R\u{12}V[5\u{5}/\u{14}q`\u{14}f8x>H~Z+ok\u{11}$V\u{1}9d+9  e> TZ#l~FPi)!\u{10}2AK\u{e}n{\u{19}>bQ$\u{c}Eo\u{b}ozCe{\u{19}\u{18}\u{2})~]>L,\u{12}<\u{7f}`'^)rSw\u{7f}gm,xX\u{e}or01\r%j\u{3}\r\u{e}C\u{15}]lV\\}pg,\u{1d}\u{1e}{\u{b}UgIf?Dd%sg\u{2}!Z`cq\u{13}Q-OE2T)8\u{1e}WS/\u{1d}\u{16}%c\u{2}T\u{f}z\u{18}en0Xs@6\n5\tv!\u{8}\u{1b}^qB'h\u{11}U`{220p^a\n\u{13}\u{b}\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -325,11 +329,8 @@ nonisolated extension ProtobufTestMessages_Editions_TestAllTypesEdition2026: Swi
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_MapStringForeignEnumEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}Q\0protobuf_test_messages.editions.TestAllTypesEdition2026.MapStringForeignEnumEntry"
+  private static let _protobuf_mapEntrySchema_MapStringForeignEnumEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\0\0\0\u{1}\0\u{1}\0\u{e}Q\0protobuf_test_messages.editions.TestAllTypesEdition2026.MapStringForeignEnumEntry"
   private static let _protobuf_mapEntrySchema_MapStringForeignEnumEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringForeignEnumEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapEnumField<ProtobufTestMessages_Editions_ForeignEnumEdition2026>.self)
-  private static let _protobuf_mapEntrySchema_MapInt32Int32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}J\0protobuf_test_messages.editions.TestAllTypesEdition2026.MapInt32Int32Entry"
+  private static let _protobuf_mapEntrySchema_MapInt32Int32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}J\0protobuf_test_messages.editions.TestAllTypesEdition2026.MapInt32Int32Entry"
   private static let _protobuf_mapEntrySchema_MapInt32Int32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32Int32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

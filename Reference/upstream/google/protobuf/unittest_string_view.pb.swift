@@ -100,7 +100,11 @@ nonisolated struct Proto2Unittest_TestStringView: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct Proto2Unittest_TestStringViewExtension: @unchecked Swift.Sendable {
@@ -108,10 +112,9 @@ nonisolated struct Proto2Unittest_TestStringViewExtension: @unchecked Swift.Send
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T0()
 }
 
 // MARK: - Extension support defined in unittest_string_view.proto.
@@ -216,17 +219,11 @@ nonisolated extension Proto2Unittest_TestStringView: SwiftProtobuf.GeneratedMess
   private static let _protobuf_reflectionData: Swift.StaticString = "$\u{2}\0\0\0?(&%ZO\u{2}+\rPLN1,V2\u{7f}7+3qQH\u{7f}\u{14}t(E~0nn{'~\t\u{16} :S*NS\u{1f}y\u{14}-K~?-\t{uB&X.%\u{2}w#\u{1f}n7h^n$W|zy#b8*mY\u{17}e%\u{b}I\\uhzZQ4_y\u{12}\u{1a} v>e)\u{1f}S{ au\u{6}\u{1d}{fKP\tfs\u{1c};'\u{e}s#NybT]h:/8;'\u{1b}!+(\u{16}D\u{10}\u{7}A1:xiH\u{1a}%\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_TestStringViewExtension: SwiftProtobuf.GeneratedMessage {
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\0\0 \0\0\0\0\0@\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0'\0proto2_unittest.TestStringViewExtension"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\0\0\0\0_Si=ArYy^\u{15}d\0\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T0>.perform)
 }

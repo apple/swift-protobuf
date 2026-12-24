@@ -42,56 +42,56 @@ nonisolated struct SwiftProtoTesting_Order_TestFieldOrderings: @unchecked Swift.
   // methods supported on all messages.
 
   var myString: String {
-    get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 2)) }
+    get { _storage.value(atIndex: 0, default: String(), hasBit: (29, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (29, 2))
     }
   }
   /// Returns true if `myString` has been explicitly set.
-  var hasMyString: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasMyString: Swift.Bool { _storage.isPresent(hasBit: (29, 2)) }
   /// Clears the value of `myString`. Subsequent reads from it will return its default value.
   mutating func clearMyString() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (29, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 2))
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (29, 2))
   }
 
   var myInt: Int64 {
-    get { _storage.value(at: 24, default: 0, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (29, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (29, 1))
     }
   }
   /// Returns true if `myInt` has been explicitly set.
-  var hasMyInt: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasMyInt: Swift.Bool { _storage.isPresent(hasBit: (29, 1)) }
   /// Clears the value of `myInt`. Subsequent reads from it will return its default value.
   mutating func clearMyInt() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (29, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 24, type: Int64.self, hasBit: (0, 1))
+    _storage.clearValue(at: 0, type: Int64.self, hasBit: (29, 1))
   }
 
   var myFloat: Float {
-    get { _storage.value(at: 16, default: 0, hasBit: (0, 4)) }
+    get { _storage.value(at: 24, default: 0, hasBit: (29, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (29, 4))
     }
   }
   /// Returns true if `myFloat` has been explicitly set.
-  var hasMyFloat: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasMyFloat: Swift.Bool { _storage.isPresent(hasBit: (29, 4)) }
   /// Clears the value of `myFloat`. Subsequent reads from it will return its default value.
   mutating func clearMyFloat() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    guard _storage.isPresent(hasBit: (29, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 16, type: Float.self, hasBit: (0, 4))
+    _storage.clearValue(at: 24, type: Float.self, hasBit: (29, 4))
   }
 
   var options: SwiftProtoTesting_Order_TestFieldOrderings.OneOf_Options? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 16)
       switch populatedField {
       case 0: return nil
       case 60: return .oneofInt64(oneofInt64)
@@ -104,9 +104,9 @@ nonisolated struct SwiftProtoTesting_Order_TestFieldOrderings: @unchecked Swift.
     set {
       switch newValue {
       case nil:
-        if _storage.populatedOneofMember(at: 4) != 0 {
+        if _storage.populatedOneofMember(at: 16) != 0 {
           SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-          _storage.clearPopulatedOneofMember(at: 4)
+          _storage.clearPopulatedOneofMember(at: 16)
         }
       case .oneofInt64(let value)?: self.oneofInt64 = value
       case .oneofBool(let value)?: self.oneofBool = value
@@ -117,56 +117,59 @@ nonisolated struct SwiftProtoTesting_Order_TestFieldOrderings: @unchecked Swift.
   }
 
   var oneofInt64: Int64 {
-    get { return _storage.value(at: 32, oneofPresence: (4, 60)) }
+    get { return _storage.value(at: 8, oneofPresence: (16, 60)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 32, to: newValue, oneofPresence: (4, 60))
+      _storage.updateValue(at: 8, to: newValue, oneofPresence: (16, 60))
     }
   }
 
   var oneofBool: Bool {
-    get { return _storage.value(at: 8, oneofPresence: (4, 9)) }
+    get { return _storage.value(at: 28, oneofPresence: (16, 9)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, oneofPresence: (4, 9))
+      _storage.updateValue(at: 28, to: newValue, oneofPresence: (16, 9))
     }
   }
 
   var oneofString: String {
-    get { return _storage.value(atIndex: 1, oneofPresence: (4, 150)) }
+    get { return _storage.value(atIndex: 1, oneofPresence: (16, 150)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (4, 150))
+      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (16, 150))
     }
   }
 
   var oneofInt32: Int32 {
-    get { return _storage.value(at: 12, oneofPresence: (4, 10)) }
+    get { return _storage.value(at: 20, oneofPresence: (16, 10)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, oneofPresence: (4, 10))
+      _storage.updateValue(at: 20, to: newValue, oneofPresence: (16, 10))
     }
   }
 
   var optionalNestedMessage: SwiftProtoTesting_Order_TestFieldOrderings.NestedMessage {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 8)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 0, hasBit: (29, 8), storage: SwiftProtobuf.InlineStorage_T16.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 8))
+      _storage.updateBoxedInlineMessageValue(atIndex: 0, to: newValue, hasBit: (29, 8), storage: SwiftProtobuf.InlineStorage_T16.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 8), as: SwiftProtoTesting_Order_TestFieldOrderings.NestedMessage.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 0, hasBit: (29, 8), as: SwiftProtoTesting_Order_TestFieldOrderings.NestedMessage.self, storage: SwiftProtobuf.InlineStorage_T16.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T16.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `optionalNestedMessage` has been explicitly set.
-  var hasOptionalNestedMessage: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  var hasOptionalNestedMessage: Swift.Bool { _storage.isPresent(hasBit: (29, 8)) }
   /// Clears the value of `optionalNestedMessage`. Subsequent reads from it will return its default value.
   mutating func clearOptionalNestedMessage() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    guard _storage.isPresent(hasBit: (29, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Order_TestFieldOrderings.NestedMessage.self, hasBit: (0, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_Order_TestFieldOrderings.NestedMessage.self, hasBit: (29, 8))
   }
 
   nonisolated enum OneOf_Options: Swift.Equatable, Swift.Sendable {
@@ -182,47 +185,36 @@ nonisolated struct SwiftProtoTesting_Order_TestFieldOrderings: @unchecked Swift.
     // methods supported on all messages.
 
     var oo: Int64 {
-      get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
-      }
+      get { _storage.value(at: 0, default: 0, hasBit: (12, 2)) }
+      set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (12, 2)) }
     }
     /// Returns true if `oo` has been explicitly set.
-    var hasOo: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+    var hasOo: Swift.Bool { _storage.isPresent(hasBit: (12, 2)) }
     /// Clears the value of `oo`. Subsequent reads from it will return its default value.
-    mutating func clearOo() {
-      guard _storage.isPresent(hasBit: (0, 2)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 2))
-    }
+    mutating func clearOo() { _storage.clearValue(at: 0, type: Int64.self, hasBit: (12, 2)) }
 
     var bb: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-      }
+      get { _storage.value(at: 8, default: 0, hasBit: (12, 1)) }
+      set { _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (12, 1)) }
     }
     /// Returns true if `bb` has been explicitly set.
-    var hasBb: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasBb: Swift.Bool { _storage.isPresent(hasBit: (12, 1)) }
     /// Clears the value of `bb`. Subsequent reads from it will return its default value.
-    mutating func clearBb() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-    }
+    mutating func clearBb() { _storage.clearValue(at: 8, type: Int32.self, hasBit: (12, 1)) }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T16()
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// These checks how the traverse() generated for a oneof
@@ -235,7 +227,7 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   /// Gaps, not no issues, no start:end: on traverse().
   var oGood: SwiftProtoTesting_Order_OneofTraversalGeneration.OneOf_OGood? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 4)
+      let populatedField = _storage.populatedOneofMember(at: 0)
       switch populatedField {
       case 0: return nil
       case 1: return .a(a)
@@ -246,9 +238,9 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
     set {
       switch newValue {
       case nil:
-        if _storage.populatedOneofMember(at: 4) != 0 {
+        if _storage.populatedOneofMember(at: 0) != 0 {
           SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-          _storage.clearPopulatedOneofMember(at: 4)
+          _storage.clearPopulatedOneofMember(at: 0)
         }
       case .a(let value)?: self.a = value
       case .b(let value)?: self.b = value
@@ -257,25 +249,25 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   }
 
   var a: Int32 {
-    get { return _storage.value(at: 20, oneofPresence: (4, 1)) }
+    get { return _storage.value(at: 16, oneofPresence: (0, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 20, to: newValue, oneofPresence: (4, 1))
+      _storage.updateValue(at: 16, to: newValue, oneofPresence: (0, 1))
     }
   }
 
   var b: Int32 {
-    get { return _storage.value(at: 24, oneofPresence: (4, 26)) }
+    get { return _storage.value(at: 20, oneofPresence: (0, 26)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 24, to: newValue, oneofPresence: (4, 26))
+      _storage.updateValue(at: 20, to: newValue, oneofPresence: (0, 26))
     }
   }
 
   /// Gaps with a field in the middle of the range.
   var oConflictField: SwiftProtoTesting_Order_OneofTraversalGeneration.OneOf_OConflictField? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 8)
+      let populatedField = _storage.populatedOneofMember(at: 4)
       switch populatedField {
       case 0: return nil
       case 101: return .a2(a2)
@@ -286,9 +278,9 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
     set {
       switch newValue {
       case nil:
-        if _storage.populatedOneofMember(at: 8) != 0 {
+        if _storage.populatedOneofMember(at: 4) != 0 {
           SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-          _storage.clearPopulatedOneofMember(at: 8)
+          _storage.clearPopulatedOneofMember(at: 4)
         }
       case .a2(let value)?: self.a2 = value
       case .b2(let value)?: self.b2 = value
@@ -297,42 +289,42 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   }
 
   var a2: Int32 {
-    get { return _storage.value(at: 28, oneofPresence: (8, 101)) }
+    get { return _storage.value(at: 24, oneofPresence: (4, 101)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 28, to: newValue, oneofPresence: (8, 101))
+      _storage.updateValue(at: 24, to: newValue, oneofPresence: (4, 101))
     }
   }
 
   var b2: Int32 {
-    get { return _storage.value(at: 36, oneofPresence: (8, 126)) }
+    get { return _storage.value(at: 32, oneofPresence: (4, 126)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 36, to: newValue, oneofPresence: (8, 126))
+      _storage.updateValue(at: 32, to: newValue, oneofPresence: (4, 126))
     }
   }
 
   /// In the middle of previous oneof field ranges.
   var m: Int32 {
-    get { _storage.value(at: 32, default: 0, hasBit: (0, 1)) }
+    get { _storage.value(at: 28, default: 0, hasBit: (52, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 32, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 28, to: newValue, willBeSet: true, hasBit: (52, 1))
     }
   }
   /// Returns true if `m` has been explicitly set.
-  var hasM: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasM: Swift.Bool { _storage.isPresent(hasBit: (52, 1)) }
   /// Clears the value of `m`. Subsequent reads from it will return its default value.
   mutating func clearM() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (52, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 32, type: Int32.self, hasBit: (0, 1))
+    _storage.clearValue(at: 28, type: Int32.self, hasBit: (52, 1))
   }
 
   /// Gaps with an extension range in the middle of the range.
   var oConflictExtensionsStart: SwiftProtoTesting_Order_OneofTraversalGeneration.OneOf_OConflictExtensionsStart? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 12)
+      let populatedField = _storage.populatedOneofMember(at: 8)
       switch populatedField {
       case 0: return nil
       case 201: return .a3(a3)
@@ -343,9 +335,9 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
     set {
       switch newValue {
       case nil:
-        if _storage.populatedOneofMember(at: 12) != 0 {
+        if _storage.populatedOneofMember(at: 8) != 0 {
           SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-          _storage.clearPopulatedOneofMember(at: 12)
+          _storage.clearPopulatedOneofMember(at: 8)
         }
       case .a3(let value)?: self.a3 = value
       case .b3(let value)?: self.b3 = value
@@ -354,25 +346,25 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   }
 
   var a3: Int32 {
-    get { return _storage.value(at: 40, oneofPresence: (12, 201)) }
+    get { return _storage.value(at: 36, oneofPresence: (8, 201)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 40, to: newValue, oneofPresence: (12, 201))
+      _storage.updateValue(at: 36, to: newValue, oneofPresence: (8, 201))
     }
   }
 
   var b3: Int32 {
-    get { return _storage.value(at: 44, oneofPresence: (12, 226)) }
+    get { return _storage.value(at: 40, oneofPresence: (8, 226)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 44, to: newValue, oneofPresence: (12, 226))
+      _storage.updateValue(at: 40, to: newValue, oneofPresence: (8, 226))
     }
   }
 
   /// Gaps with an extension range in the middle of the range.
   var oConflictExtensionsEnd: SwiftProtoTesting_Order_OneofTraversalGeneration.OneOf_OConflictExtensionsEnd? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 16)
+      let populatedField = _storage.populatedOneofMember(at: 12)
       switch populatedField {
       case 0: return nil
       case 301: return .a4(a4)
@@ -383,9 +375,9 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
     set {
       switch newValue {
       case nil:
-        if _storage.populatedOneofMember(at: 16) != 0 {
+        if _storage.populatedOneofMember(at: 12) != 0 {
           SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-          _storage.clearPopulatedOneofMember(at: 16)
+          _storage.clearPopulatedOneofMember(at: 12)
         }
       case .a4(let value)?: self.a4 = value
       case .b4(let value)?: self.b4 = value
@@ -394,18 +386,18 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   }
 
   var a4: Int32 {
-    get { return _storage.value(at: 48, oneofPresence: (16, 301)) }
+    get { return _storage.value(at: 44, oneofPresence: (12, 301)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 48, to: newValue, oneofPresence: (16, 301))
+      _storage.updateValue(at: 44, to: newValue, oneofPresence: (12, 301))
     }
   }
 
   var b4: Int32 {
-    get { return _storage.value(at: 52, oneofPresence: (16, 326)) }
+    get { return _storage.value(at: 48, oneofPresence: (12, 326)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 52, to: newValue, oneofPresence: (16, 326))
+      _storage.updateValue(at: 48, to: newValue, oneofPresence: (12, 326))
     }
   }
 
@@ -436,7 +428,11 @@ nonisolated struct SwiftProtoTesting_Order_OneofTraversalGeneration: @unchecked 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Extension support defined in unittest_swift_fieldorder.proto.
@@ -501,7 +497,7 @@ nonisolated let SwiftProtoTesting_Order_Extensions_my_extension_int = SwiftProto
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_Order_TestFieldOrderings: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\0 \u{8}\0\0\0\0@\u{4}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\u{18}\0\0\0\0\0\0\u{3}\u{9}\0\0\0\0\u{8}\0\0{\u{7f}\0\0\u{8}\u{a}\0\0\0\0\u{c}\0\0{\u{7f}\0\0\u{5}\u{b}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}<\0\0\0\0 \0\0{\u{7f}\0\0\u{3}e\0\0\0\0\u{10}\0\0\u{2}\0\0\0\u{2}\u{16}\u{1}\0\0\0\u{1}\0@{\u{7f}\0\0\u{9}H\u{1}\0\0\0\0\00\u{3}\0\u{1}\0\u{b},\0swift_proto_testing.order.TestFieldOrderings"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1e}\0 \u{8}\0\0\0\0@\u{4}\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{3}\u{9}\0\0\0\0\u{1c}\0\0o\u{7f}\0\0\u{8}\u{a}\0\0\0\0\u{14}\0\0o\u{7f}\0\0\u{5}\u{b}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}<\0\0\0\0\u{8}\0\0o\u{7f}\0\0\u{3}e\0\0\0\0\u{18}\0\0\u{2}\0\0\0\u{2}\u{16}\u{1}\0\0\0\u{1}\0@o\u{7f}\0\0\u{9}H\u{1}\0\0\0\0\00\u{3}\0\u{1}\0\u{b},\0swift_proto_testing.order.TestFieldOrderings"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{c}\u{3}\0\0 _Nr=[ky!Vj@4\u{19}Hs\t>\u{1f}8ujI-1\u{14}\nd,^[\u{b}QAQiA\u{1e}\u{c}s\u{8}U1\u{4}@9gNrKe\u{f}-_GTz\u{1e}wfYixc'J\u{14}x^v? ~:1\u{13}6_2\u{1c}\u{f}jw`\0-zHoF;? B.?+?9woGC\u{7f}\u{10}QN[/0v)EPXY\u{1d}x[JDQ\u{5}uC|t\u{7}3\u{1a}:,\u{7f}gWv\u{8}yD{\u{13}QiGUokx\nB\u{8}mRJD\u{c}dcsIQ9o\u{3}V#)\u{1b}x\u{2}\0s)@B\u{19}09S\u{2}@<3h^G$,SEhV\u{3}D`Ah=*9\t\u{6}R\u{10}X|vH5_\u{16}\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -512,27 +508,18 @@ nonisolated extension SwiftProtoTesting_Order_TestFieldOrderings: SwiftProtobuf.
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_Order_TestFieldOrderings.NestedMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{3}:\0swift_proto_testing.order.TestFieldOrderings.NestedMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{d}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0\0\u{1}\0\0\0\u{3}:\0swift_proto_testing.order.TestFieldOrderings.NestedMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "8\0\0\0@<_)1Jl1\u{1f}\u{2}d\u{b}!\u{12}PLUCBU\u{13}iR\u{13}(e<\u{11}dOOnh\u{14}\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T16>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_Order_OneofTraversalGeneration: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\08\0 \u{9}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{14}\0\0{\u{7f}\0\0\u{5}\u{1a}\0\0\0\0\u{18}\0\0{\u{7f}\0\0\u{5}e\0\0\0\0\u{1c}\0\0w\u{7f}\0\0\u{5}q\0\0\0\0 \0\0\0\0\0\0\u{5}~\0\0\0\0$\0\0w\u{7f}\0\0\u{5}I\u{1}\0\0\0(\0\0s\u{7f}\0\0\u{5}b\u{1}\0\0\0,\0\0s\u{7f}\0\0\u{5}-\u{2}\0\0\00\0\0o\u{7f}\0\0\u{5}F\u{2}\0\0\04\0\0o\u{7f}\0\0\u{5}2\0swift_proto_testing.order.OneofTraversalGeneration"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\05\0 \u{9}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{10}\0\0\u{7f}\u{7f}\0\0\u{5}\u{1a}\0\0\0\0\u{14}\0\0\u{7f}\u{7f}\0\0\u{5}e\0\0\0\0\u{18}\0\0{\u{7f}\0\0\u{5}q\0\0\0\0\u{1c}\0\0\0\0\0\0\u{5}~\0\0\0\0 \0\0{\u{7f}\0\0\u{5}I\u{1}\0\0\0$\0\0w\u{7f}\0\0\u{5}b\u{1}\0\0\0(\0\0w\u{7f}\0\0\u{5}-\u{2}\0\0\0,\0\0s\u{7f}\0\0\u{5}F\u{2}\0\0\00\0\0s\u{7f}\0\0\u{5}2\0swift_proto_testing.order.OneofTraversalGeneration"
   private static let _protobuf_reflectionData: Swift.StaticString = "8\u{1}\0\0 \u{1f}y>\u{15}\u{6}. \tF\u{2}\u{11}tt)%\t7[\"j\u{4}\0{ZsB^\u{1e}\u{8}\u{16}wdiD)\u{4}\u{13}'O&7\u{1b}E!B\u{1d}>,R\"k\u{17}{u?\u{15}\u{3}\u{8}>2\rCt\"~OyUa?i\u{c}\u{4}\u{1e}'sC0\u{e}J<5MU\u{1c}$!iTPE\u{5}`8Bhwkp^UCL8ps\u{6}#\u{1}\u{19}\u{1}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

@@ -57,25 +57,17 @@ nonisolated struct SwiftProtoTesting_GroupExtensions: @unchecked Swift.Sendable 
   // methods supported on all messages.
 
   var a: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
   }
   /// Returns true if `a` has been explicitly set.
-  var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `a`. Subsequent reads from it will return its default value.
-  mutating func clearA() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T8()
 }
 
 nonisolated struct SwiftProtoTesting_ExtensionGroup: @unchecked Swift.Sendable {
@@ -84,25 +76,17 @@ nonisolated struct SwiftProtoTesting_ExtensionGroup: @unchecked Swift.Sendable {
   // methods supported on all messages.
 
   var a: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
   }
   /// Returns true if `a` has been explicitly set.
-  var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `a`. Subsequent reads from it will return its default value.
-  mutating func clearA() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T8()
 }
 
 nonisolated struct SwiftProtoTesting_RepeatedExtensionGroup: @unchecked Swift.Sendable {
@@ -111,25 +95,17 @@ nonisolated struct SwiftProtoTesting_RepeatedExtensionGroup: @unchecked Swift.Se
   // methods supported on all messages.
 
   var a: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
   }
   /// Returns true if `a` has been explicitly set.
-  var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `a`. Subsequent reads from it will return its default value.
-  mutating func clearA() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T8()
 }
 
 nonisolated struct SwiftProtoTesting_GroupUnextended: @unchecked Swift.Sendable {
@@ -138,25 +114,17 @@ nonisolated struct SwiftProtoTesting_GroupUnextended: @unchecked Swift.Sendable 
   // methods supported on all messages.
 
   var a: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
   }
   /// Returns true if `a` has been explicitly set.
-  var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `a`. Subsequent reads from it will return its default value.
-  mutating func clearA() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T8()
 }
 
 nonisolated struct SwiftProtoTesting_NestingGroupsMessage: @unchecked Swift.Sendable {
@@ -165,51 +133,51 @@ nonisolated struct SwiftProtoTesting_NestingGroupsMessage: @unchecked Swift.Send
   // methods supported on all messages.
 
   var outerA: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1))
     }
   }
   /// Returns true if `outerA` has been explicitly set.
-  var hasOuterA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasOuterA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `outerA`. Subsequent reads from it will return its default value.
   mutating func clearOuterA() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (4, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1))
   }
 
   var subGroup1: SwiftProtoTesting_NestingGroupsMessage.SubGroup1 {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
+    get { _storage.messageValue(atIndex: 0, hasBit: (4, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (4, 2))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (4, 2), as: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `subGroup1` has been explicitly set.
-  var hasSubGroup1: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasSubGroup1: Swift.Bool { _storage.isPresent(hasBit: (4, 2)) }
   /// Clears the value of `subGroup1`. Subsequent reads from it will return its default value.
   mutating func clearSubGroup1() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (4, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.self, hasBit: (0, 2))
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.self, hasBit: (4, 2))
   }
 
   var subGroup3: [SwiftProtoTesting_NestingGroupsMessage.SubGroup3] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
+    get { _storage.value(atIndex: 0, hasBit: (4, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 4), as: [SwiftProtoTesting_NestingGroupsMessage.SubGroup3].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (4, 4), as: [SwiftProtoTesting_NestingGroupsMessage.SubGroup3].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 4)) }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -220,40 +188,43 @@ nonisolated struct SwiftProtoTesting_NestingGroupsMessage: @unchecked Swift.Send
     // methods supported on all messages.
 
     var sub1A: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+      get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
       set {
         SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+        _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1))
       }
     }
     /// Returns true if `sub1A` has been explicitly set.
-    var hasSub1A: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasSub1A: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
     /// Clears the value of `sub1A`. Subsequent reads from it will return its default value.
     mutating func clearSub1A() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      guard _storage.isPresent(hasBit: (4, 1)) else { return }
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+      _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1))
     }
 
     var subGroup2: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.SubGroup2 {
-      get { _storage.messageValue(atIndex: 0, hasBit: (0, 2)) }
+      get { _storage.boxedInlineMessageValue(atIndex: 0, hasBit: (4, 2), storage: SwiftProtobuf.InlineStorage_T8.self) }
       set {
         SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+        _storage.updateBoxedInlineMessageValue(atIndex: 0, to: newValue, hasBit: (4, 2), storage: SwiftProtobuf.InlineStorage_T8.self)
       }
       _modify {
-        let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 2), as: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.SubGroup2.self)
-        defer { Swift.withExtendedLifetime(_storage) {} }
+        let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 0, hasBit: (4, 2), as: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.SubGroup2.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+        defer {
+          SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+          Swift.withExtendedLifetime(_storage) {}
+        }
         yield &_protobuf_ptr.pointee
       }
     }
     /// Returns true if `subGroup2` has been explicitly set.
-    var hasSubGroup2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+    var hasSubGroup2: Swift.Bool { _storage.isPresent(hasBit: (4, 2)) }
     /// Clears the value of `subGroup2`. Subsequent reads from it will return its default value.
     mutating func clearSubGroup2() {
-      guard _storage.isPresent(hasBit: (0, 2)) else { return }
+      guard _storage.isPresent(hasBit: (4, 2)) else { return }
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.SubGroup2.self, hasBit: (0, 2))
+      _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.SubGroup2.self, hasBit: (4, 2))
     }
 
     nonisolated struct SubGroup2: @unchecked Swift.Sendable {
@@ -262,31 +233,27 @@ nonisolated struct SwiftProtoTesting_NestingGroupsMessage: @unchecked Swift.Send
       // methods supported on all messages.
 
       var sub2A: Int32 {
-        get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-        set {
-          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-          _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-        }
+        get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+        set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
       }
       /// Returns true if `sub2A` has been explicitly set.
-      var hasSub2A: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+      var hasSub2A: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
       /// Clears the value of `sub2A`. Subsequent reads from it will return its default value.
-      mutating func clearSub2A() {
-        guard _storage.isPresent(hasBit: (0, 1)) else { return }
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-      }
+      mutating func clearSub2A() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-      init() { self._storage = Self.messageSchema.defaultStorage }
+      init() {}
 
-      private var _storage: SwiftProtobuf.MessageStorage
-      mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+      private var _storage = SwiftProtobuf.InlineStorage_T8()
     }
 
     init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+    mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      return _storage
+    }
   }
 
   nonisolated struct SubGroup3: @unchecked Swift.Sendable {
@@ -295,30 +262,30 @@ nonisolated struct SwiftProtoTesting_NestingGroupsMessage: @unchecked Swift.Send
     // methods supported on all messages.
 
     var sub3A: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+      get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
       set {
         SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+        _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1))
       }
     }
     /// Returns true if `sub3A` has been explicitly set.
-    var hasSub3A: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasSub3A: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
     /// Clears the value of `sub3A`. Subsequent reads from it will return its default value.
     mutating func clearSub3A() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
+      guard _storage.isPresent(hasBit: (4, 1)) else { return }
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+      _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1))
     }
 
     var subGroup4: [SwiftProtoTesting_NestingGroupsMessage.SubGroup3.SubGroup4] {
-      get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
+      get { _storage.value(atIndex: 0, hasBit: (4, 2)) }
       set {
         SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+        _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 2))
       }
       _modify {
-        let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 2), as: [SwiftProtoTesting_NestingGroupsMessage.SubGroup3.SubGroup4].self)
-        defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 2)) }
+        let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (4, 2), as: [SwiftProtoTesting_NestingGroupsMessage.SubGroup3.SubGroup4].self)
+        defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 2)) }
         yield &_protobuf_ptr.pointee
       }
     }
@@ -329,37 +296,37 @@ nonisolated struct SwiftProtoTesting_NestingGroupsMessage: @unchecked Swift.Send
       // methods supported on all messages.
 
       var sub4A: Int32 {
-        get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-        set {
-          SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-          _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-        }
+        get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+        set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
       }
       /// Returns true if `sub4A` has been explicitly set.
-      var hasSub4A: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+      var hasSub4A: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
       /// Clears the value of `sub4A`. Subsequent reads from it will return its default value.
-      mutating func clearSub4A() {
-        guard _storage.isPresent(hasBit: (0, 1)) else { return }
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-      }
+      mutating func clearSub4A() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-      init() { self._storage = Self.messageSchema.defaultStorage }
+      init() {}
 
-      private var _storage: SwiftProtobuf.MessageStorage
-      mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+      private var _storage = SwiftProtobuf.InlineStorage_T8()
     }
 
     init() { self._storage = Self.messageSchema.defaultStorage }
 
     private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+    mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+      return _storage
+    }
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// Groups whose proto names, text format names, and JSON names all differ.
@@ -369,14 +336,17 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
   // methods supported on all messages.
 
   var myGroup: SwiftProtoTesting_GroupNamesMessage.My_Group {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 0, hasBit: (0, 1), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateBoxedInlineMessageValue(atIndex: 0, to: newValue, hasBit: (0, 1), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_GroupNamesMessage.My_Group.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_GroupNamesMessage.My_Group.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -386,18 +356,21 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
   mutating func clearMyGroup() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_GroupNamesMessage.My_Group.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_GroupNamesMessage.My_Group.self, hasBit: (0, 1))
   }
 
   var optGroup: SwiftProtoTesting_GroupNamesMessage.OptGroup {
-    get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 1, hasBit: (0, 2), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateBoxedInlineMessageValue(atIndex: 1, to: newValue, hasBit: (0, 2), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SwiftProtoTesting_GroupNamesMessage.OptGroup.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SwiftProtoTesting_GroupNamesMessage.OptGroup.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -407,18 +380,21 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
   mutating func clearOptGroup() {
     guard _storage.isPresent(hasBit: (0, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 1, type: SwiftProtoTesting_GroupNamesMessage.OptGroup.self, hasBit: (0, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: SwiftProtoTesting_GroupNamesMessage.OptGroup.self, hasBit: (0, 2))
   }
 
   var emptyJsonGroup: SwiftProtoTesting_GroupNamesMessage.EmptyJsonGroup {
-    get { _storage.messageValue(atIndex: 2, hasBit: (0, 4)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 2, hasBit: (0, 4), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateBoxedInlineMessageValue(atIndex: 2, to: newValue, hasBit: (0, 4), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 2, hasBit: (0, 4), as: SwiftProtoTesting_GroupNamesMessage.EmptyJsonGroup.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 2, hasBit: (0, 4), as: SwiftProtoTesting_GroupNamesMessage.EmptyJsonGroup.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -428,7 +404,7 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
   mutating func clearEmptyJsonGroup() {
     guard _storage.isPresent(hasBit: (0, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 2, type: SwiftProtoTesting_GroupNamesMessage.EmptyJsonGroup.self, hasBit: (0, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: SwiftProtoTesting_GroupNamesMessage.EmptyJsonGroup.self, hasBit: (0, 4))
   }
 
   /// Proto name "my_group", text format name "My_Group", JSON name "myGroup".
@@ -438,25 +414,17 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
     // methods supported on all messages.
 
     var a: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-      }
+      get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+      set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
     }
     /// Returns true if `a` has been explicitly set.
-    var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-    }
+    mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T8()
   }
 
   /// Proto name "optgroup", text format name "OptGroup", JSON name "customGroup".
@@ -466,25 +434,17 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
     // methods supported on all messages.
 
     var a: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-      }
+      get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+      set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
     }
     /// Returns true if `a` has been explicitly set.
-    var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-    }
+    mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T8()
   }
 
   /// Proto name "emptyjsongroup", text format name "EmptyJsonGroup", JSON name "".
@@ -494,31 +454,27 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
     // methods supported on all messages.
 
     var a: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-      }
+      get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+      set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
     }
     /// Returns true if `a` has been explicitly set.
-    var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-    }
+    mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T8()
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// Another field's json_name may match a group's text format name or proto name.
@@ -528,77 +484,83 @@ nonisolated struct SwiftProtoTesting_GroupJSONNameCollisions: @unchecked Swift.S
   // methods supported on all messages.
 
   var optionalGroup: SwiftProtoTesting_GroupJSONNameCollisions.OptionalGroup {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 0, hasBit: (8, 1), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateBoxedInlineMessageValue(atIndex: 0, to: newValue, hasBit: (8, 1), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_GroupJSONNameCollisions.OptionalGroup.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 0, hasBit: (8, 1), as: SwiftProtoTesting_GroupJSONNameCollisions.OptionalGroup.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `optionalGroup` has been explicitly set.
-  var hasOptionalGroup: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasOptionalGroup: Swift.Bool { _storage.isPresent(hasBit: (8, 1)) }
   /// Clears the value of `optionalGroup`. Subsequent reads from it will return its default value.
   mutating func clearOptionalGroup() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (8, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_GroupJSONNameCollisions.OptionalGroup.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_GroupJSONNameCollisions.OptionalGroup.self, hasBit: (8, 1))
   }
 
   var myGroup: SwiftProtoTesting_GroupJSONNameCollisions.My_Group {
-    get { _storage.messageValue(atIndex: 1, hasBit: (0, 2)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 1, hasBit: (8, 2), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateBoxedInlineMessageValue(atIndex: 1, to: newValue, hasBit: (8, 2), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 1, hasBit: (0, 2), as: SwiftProtoTesting_GroupJSONNameCollisions.My_Group.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 1, hasBit: (8, 2), as: SwiftProtoTesting_GroupJSONNameCollisions.My_Group.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `myGroup` has been explicitly set.
-  var hasMyGroup: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasMyGroup: Swift.Bool { _storage.isPresent(hasBit: (8, 2)) }
   /// Clears the value of `myGroup`. Subsequent reads from it will return its default value.
   mutating func clearMyGroup() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (8, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 1, type: SwiftProtoTesting_GroupJSONNameCollisions.My_Group.self, hasBit: (0, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: SwiftProtoTesting_GroupJSONNameCollisions.My_Group.self, hasBit: (8, 2))
   }
 
   var other: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 4)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (8, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (8, 4))
     }
   }
   /// Returns true if `other` has been explicitly set.
-  var hasOther: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasOther: Swift.Bool { _storage.isPresent(hasBit: (8, 4)) }
   /// Clears the value of `other`. Subsequent reads from it will return its default value.
   mutating func clearOther() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    guard _storage.isPresent(hasBit: (8, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 4))
+    _storage.clearValue(at: 0, type: Int32.self, hasBit: (8, 4))
   }
 
   var other2: Int32 {
-    get { _storage.value(at: 8, default: 0, hasBit: (0, 8)) }
+    get { _storage.value(at: 4, default: 0, hasBit: (8, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 8))
+      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (8, 8))
     }
   }
   /// Returns true if `other2` has been explicitly set.
-  var hasOther2: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  var hasOther2: Swift.Bool { _storage.isPresent(hasBit: (8, 8)) }
   /// Clears the value of `other2`. Subsequent reads from it will return its default value.
   mutating func clearOther2() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
+    guard _storage.isPresent(hasBit: (8, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 8))
+    _storage.clearValue(at: 4, type: Int32.self, hasBit: (8, 8))
   }
 
   nonisolated struct OptionalGroup: @unchecked Swift.Sendable {
@@ -607,25 +569,17 @@ nonisolated struct SwiftProtoTesting_GroupJSONNameCollisions: @unchecked Swift.S
     // methods supported on all messages.
 
     var a: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-      }
+      get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+      set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
     }
     /// Returns true if `a` has been explicitly set.
-    var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-    }
+    mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T8()
   }
 
   nonisolated struct My_Group: @unchecked Swift.Sendable {
@@ -634,31 +588,27 @@ nonisolated struct SwiftProtoTesting_GroupJSONNameCollisions: @unchecked Swift.S
     // methods supported on all messages.
 
     var a: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-      }
+      get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+      set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
     }
     /// Returns true if `a` has been explicitly set.
-    var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-    }
+    mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T8()
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// protoc checks reserved names against the proto name of a group ("optionalgroup"), so the
@@ -669,14 +619,17 @@ nonisolated struct SwiftProtoTesting_GroupReservedTextName: @unchecked Swift.Sen
   // methods supported on all messages.
 
   var optionalGroup: SwiftProtoTesting_GroupReservedTextName.OptionalGroup {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
+    get { _storage.boxedInlineMessageValue(atIndex: 0, hasBit: (0, 1), storage: SwiftProtobuf.InlineStorage_T8.self) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateBoxedInlineMessageValue(atIndex: 0, to: newValue, hasBit: (0, 1), storage: SwiftProtobuf.InlineStorage_T8.self)
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_GroupReservedTextName.OptionalGroup.self)
-      defer { Swift.withExtendedLifetime(_storage) {} }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_GroupReservedTextName.OptionalGroup.self, storage: SwiftProtobuf.InlineStorage_T8.self)
+      defer {
+        SwiftProtobuf.MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: SwiftProtobuf.InlineStorage_T8.self)
+        Swift.withExtendedLifetime(_storage) {}
+      }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -686,7 +639,7 @@ nonisolated struct SwiftProtoTesting_GroupReservedTextName: @unchecked Swift.Sen
   mutating func clearOptionalGroup() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_GroupReservedTextName.OptionalGroup.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_GroupReservedTextName.OptionalGroup.self, hasBit: (0, 1))
   }
 
   nonisolated struct OptionalGroup: @unchecked Swift.Sendable {
@@ -695,31 +648,27 @@ nonisolated struct SwiftProtoTesting_GroupReservedTextName: @unchecked Swift.Sen
     // methods supported on all messages.
 
     var a: Int32 {
-      get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-      set {
-        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-        _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-      }
+      get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
+      set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1)) }
     }
     /// Returns true if `a` has been explicitly set.
-    var hasA: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+    var hasA: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
     /// Clears the value of `a`. Subsequent reads from it will return its default value.
-    mutating func clearA() {
-      guard _storage.isPresent(hasBit: (0, 1)) else { return }
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-    }
+    mutating func clearA() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1)) }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T8()
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Extension support defined in unittest_swift_groups.proto.
@@ -794,47 +743,35 @@ nonisolated let SwiftProtoTesting_Extensions_RepeatedExtensionGroup = SwiftProto
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_GroupExtensions: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0 \u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}#\0swift_proto_testing.GroupExtensions"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0 \u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.GroupExtensions"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_ExtensionGroup: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.ExtensionGroup"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\"\0swift_proto_testing.ExtensionGroup"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_RepeatedExtensionGroup: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}*\0swift_proto_testing.RepeatedExtensionGroup"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}*\0swift_proto_testing.RepeatedExtensionGroup"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_GroupUnextended: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}#\0swift_proto_testing.GroupUnextended"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}#\0swift_proto_testing.GroupUnextended"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_NestingGroupsMessage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{3}\0\0\0\0@\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{2}\0\u{a}\u{3}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{a}(\0swift_proto_testing.NestingGroupsMessage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{3}\0\0\0\0@\u{2}\0\0\u{4}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{2}\0\u{a}\u{3}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{a}(\0swift_proto_testing.NestingGroupsMessage"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\u{1}\0\0 _\u{11}r5ZC#D\u{3} \u{1c}\u{6}y\u{10}7 Ug\u{18}g+iz2))u?T\u{8}zI\u{1b}#n)\u{1d}>_*\u{12}\u{4}\"d\u{15}1;D^zbFEqq\t\u{7}\u{1f}o\u{14}\u{18}#?H\u{1d}8 =i@G:Adi\u{13}\u{6}'uXV\u{8}7m-\r4|\u{2}e\u{1d}\n\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -846,13 +783,10 @@ nonisolated extension SwiftProtoTesting_NestingGroupsMessage: SwiftProtobuf.Gene
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_NestingGroupsMessage.SubGroup1: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{a}2\0swift_proto_testing.NestingGroupsMessage.SubGroup1"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\00\u{1}\0\u{1}\0\u{a}2\0swift_proto_testing.NestingGroupsMessage.SubGroup1"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\0\0\0\u{10}?fLaZC#D\u{3} \u{15}\u{c}\\\u{1e}=r\\71K*\u{12}!,'&+;4h4\u{17}xdveP\u{b}`LZ*\u{1f}~:\u{12}*co.`.\\O'\u{1}q\n6fO1G\u{1e}[^Zs]W\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -863,23 +797,17 @@ nonisolated extension SwiftProtoTesting_NestingGroupsMessage.SubGroup1: SwiftPro
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_NestingGroupsMessage.SubGroup1.SubGroup2: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}<\0swift_proto_testing.NestingGroupsMessage.SubGroup1.SubGroup2"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}<\0swift_proto_testing.NestingGroupsMessage.SubGroup1.SubGroup2"
   private static let _protobuf_reflectionData: Swift.StaticString = "8\0\0\0@\\[%.MIJww:\u{16}+|8_X\u{1a}w? C}*&7\u{f}8v\u{1b}\u{1f}Oh\u{3}'u\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_NestingGroupsMessage.SubGroup3: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{8}\0\0\u{10}\u{1}\0\u{1}\0\u{a}2\0swift_proto_testing.NestingGroupsMessage.SubGroup3"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\u{8}\0\0\u{10}\u{1}\0\u{1}\0\u{a}2\0swift_proto_testing.NestingGroupsMessage.SubGroup3"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\0\0\0\u{10}?fLaZC#D\u{3} \u{15}\u{c}\\\u{1e}=r\\71K*\u{12}!,'&+;4h4\u{17}xdveP\u{b}`LZ*\u{1f}~:r\u{14}Fd.`.\\O'\u{1}1\u{b}\u{7}\u{1c}X\u{5}\u{3}`\u{1c}tZs]W\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -890,19 +818,13 @@ nonisolated extension SwiftProtoTesting_NestingGroupsMessage.SubGroup3: SwiftPro
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_NestingGroupsMessage.SubGroup3.SubGroup4: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}<\0swift_proto_testing.NestingGroupsMessage.SubGroup3.SubGroup4"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}<\0swift_proto_testing.NestingGroupsMessage.SubGroup3.SubGroup4"
   private static let _protobuf_reflectionData: Swift.StaticString = "8\0\0\0@\\[%.MIJww:\u{16}+|8_X\u{1a}w? C}\u{1a}'\"Cpd\u{19}n\r`R\u{1e}\u{1c}\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_GroupNamesMessage: SwiftProtobuf.GeneratedMessage {
@@ -919,43 +841,31 @@ nonisolated extension SwiftProtoTesting_GroupNamesMessage: SwiftProtobuf.Generat
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_GroupNamesMessage.My_Group: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}.\0swift_proto_testing.GroupNamesMessage.My_Group"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.GroupNamesMessage.My_Group"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_GroupNamesMessage.OptGroup: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}.\0swift_proto_testing.GroupNamesMessage.OptGroup"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}.\0swift_proto_testing.GroupNamesMessage.OptGroup"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_GroupNamesMessage.EmptyJsonGroup: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}4\0swift_proto_testing.GroupNamesMessage.EmptyJsonGroup"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}4\0swift_proto_testing.GroupNamesMessage.EmptyJsonGroup"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_GroupJSONNameCollisions: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{4}\0\0\0\0@\u{4}\0\0\u{5}\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{a}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{2}\0\u{a}\u{3}\0\0\0\0\u{4}\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{8}\0\0\u{3}\0\0\0\u{5}+\0swift_proto_testing.GroupJSONNameCollisions"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{9}\0\0\u{4}\0\0\0\0@\u{4}\0\0\u{5}\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\00\0\0\u{1}\0\u{a}\u{2}\0\0\0\0\u{1}\00\u{1}\0\u{2}\0\u{a}\u{3}\0\0\0\0\0\0\0\u{2}\0\0\0\u{5}\u{4}\0\0\0\0\u{4}\0\0\u{3}\0\0\0\u{5}+\0swift_proto_testing.GroupJSONNameCollisions"
   private static let _protobuf_reflectionData: Swift.StaticString = "T\u{1}\0\00_\u{14}Zq[o\u{5}JC_c82 ]#\u{1c}*TB{8k}OY\u{15}iP,?\u{1d}u%zHPt\u{7}G@[\u{3}mUe\u{11}KAR'<yongR/l2p\u{f}\u{1}}\u{1c}n av\u{8}q\u{b}d\u{6}DqAo\u{8}9\n<)\u{16}\u{1}\u{f}\u{12}\u{1b}\u{1a} \u{7f}yo\u{1}!\u{10}C|\n|Xm5m\u{1f}9\u{11}~M,X|2\u{7f}0HCX\rhd\u{14}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -967,29 +877,20 @@ nonisolated extension SwiftProtoTesting_GroupJSONNameCollisions: SwiftProtobuf.G
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_GroupJSONNameCollisions.OptionalGroup: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}9\0swift_proto_testing.GroupJSONNameCollisions.OptionalGroup"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}9\0swift_proto_testing.GroupJSONNameCollisions.OptionalGroup"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_GroupJSONNameCollisions.My_Group: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}4\0swift_proto_testing.GroupJSONNameCollisions.My_Group"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}4\0swift_proto_testing.GroupJSONNameCollisions.My_Group"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_GroupReservedTextName: SwiftProtobuf.GeneratedMessage {
@@ -1004,17 +905,11 @@ nonisolated extension SwiftProtoTesting_GroupReservedTextName: SwiftProtobuf.Gen
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_GroupReservedTextName.OptionalGroup: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}7\0swift_proto_testing.GroupReservedTextName.OptionalGroup"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{1}\0\0\0\0@\u{1}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}7\0swift_proto_testing.GroupReservedTextName.OptionalGroup"
   private static let _protobuf_reflectionData: Swift.StaticString = "$\0\0\0\0?'L)\u{7}&p\u{1d}-`\u{15}WpK\u{b}}\u{1d}N%6c'\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T8>.perform)
 }

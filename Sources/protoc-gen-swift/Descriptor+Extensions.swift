@@ -189,17 +189,146 @@ extension FileDescriptor {
     }
 }
 
+/// The fixed-size inline storage struct used for small generated messages that do not require a heap-allocated
+/// `MessageStorage`.
+package enum InlineStorageKind: Equatable {
+    /// Zero-field messages (`InlineStorage_T0`).
+    case t0
+    /// Trivial-only messages with `stableSize <= 8` (`InlineStorage_T8`).
+    case t8
+    /// Trivial-only messages with `stableSize <= 16` (`InlineStorage_T16`).
+    case t16
+    /// Trivial-only messages with `stableSize <= 24` (`InlineStorage_T24`).
+    case t24
+    /// Trivial-only messages with `stableSize <= 40` (`InlineStorage_T40`).
+    case t40
+    /// Messages with `stableSize <= 8` and a single `String` field (`InlineStorage_T8_S1`).
+    case t8_s1
+    /// Messages with `stableSize <= 8` and a single `Data` field (`InlineStorage_T8_D1`).
+    case t8_d1
+
+    /// The unqualified Swift type name of the corresponding runtime storage struct in `SwiftProtobuf`.
+    var runtimeTypeName: String {
+        switch self {
+        case .t0: return "InlineStorage_T0"
+        case .t8: return "InlineStorage_T8"
+        case .t16: return "InlineStorage_T16"
+        case .t24: return "InlineStorage_T24"
+        case .t40: return "InlineStorage_T40"
+        case .t8_s1: return "InlineStorage_T8_S1"
+        case .t8_d1: return "InlineStorage_T8_D1"
+        }
+    }
+
+    /// Maximum trivial prefix byte count that fits in this inline storage shape.
+    var maxTrivialBytes: Int {
+        switch self {
+        case .t0: return 0
+        case .t8, .t8_s1, .t8_d1: return 8
+        case .t16: return 16
+        case .t24: return 24
+        case .t40: return 40
+        }
+    }
+}
+
 extension Descriptor {
     /// Returns true if the message should use the message set wireformat.
     var useMessageSetWireFormat: Bool { options.messageSetWireFormat }
 
-    /// Returns true if any non-extension field of this message is required or transitively
-    /// references a message that has required fields or extension ranges.
+    /// Returns the inline storage shape for this message if it qualifies for inline storage, or `nil` if it uses
+    /// heap-allocated `MessageStorage`.
     ///
-    /// This does not return true solely because `self` itself has extension ranges, because
-    /// runtime initialization checks inspect `self`'s own `extensionStorage` separately. Any
-    /// reachable submessage (including `self` if reachable through a cycle) that has extension
-    /// ranges returns true because an extension on that nested message could be uninitialized.
+    /// Qualification depends on the message's `Descriptor` and the build-wide `experimentalWeakImports` flag so callers
+    /// in other modules always agree with the defining module on whether a referenced message type is stored inline.
+    ///
+    /// Non-bundled messages compiled with `experimentalWeakImports` keep 1-word `MessageStorage` because dead-stripped
+    /// weakly-linked submessages fall back to `SwiftProtobuf_ImplicitWeakMessage`, which relies on 1-pointer
+    /// `MessageStorage` layout compatibility. Bundled well-known types live in `SwiftProtobuf` (compiled without weak
+    /// imports) and therefore still use inline storage.
+    package func inlineStorageKind(experimentalWeakImports: Bool) -> InlineStorageKind? {
+        // `swift_protobuf.ImplicitWeakMessage` holds an arbitrary runtime schema passed to `init(schema:)`,
+        // and map entries are decoded directly on the stack via `MapEntryWorkingSpace`.
+        if fullName == "swift_protobuf.ImplicitWeakMessage" || options.mapEntry {
+            return nil
+        }
+        if experimentalWeakImports && !file.isBundledProto {
+            return nil
+        }
+
+        var stable8Count = 0
+        var stable4Count = 0
+        var stable1Count = 0
+        var stringCount = 0
+        var bytesCount = 0
+        var nonOneofCount = 0
+        var maxOneofIndex = -1
+
+        for field in fields {
+            if field.isMap || field.isRepeated {
+                return nil
+            }
+            switch field.type {
+            case .message, .group:
+                return nil
+            case .string:
+                stringCount += 1
+            case .bytes:
+                bytesCount += 1
+            case .double, .int64, .uint64, .fixed64, .sfixed64, .sint64:
+                stable8Count += 1
+            case .float, .int32, .uint32, .fixed32, .sfixed32, .sint32, .enum:
+                stable4Count += 1
+            case .bool:
+                stable1Count += 1
+            }
+
+            if let oneof = field.realContainingOneof {
+                maxOneofIndex = max(maxOneofIndex, oneof.index)
+            } else {
+                nonOneofCount += 1
+            }
+        }
+
+        if stringCount + bytesCount > 1 {
+            return nil
+        }
+
+        // Exact alignment-descending `stableSize` matching `MessageSchemaCalculator`:
+        // `8-byte -> oneofs -> 4-byte -> 1-byte -> has-bits` (no internal padding between sections).
+        // Any message that would trigger the >8191B oneof fallback already has `stableSize > 24`.
+        let oneofCount = maxOneofIndex + 1
+        let stableSize =
+            stable8Count * 8
+            + oneofCount * 4
+            + stable4Count * 4
+            + stable1Count
+            + (nonOneofCount + 7) / 8
+
+        if stringCount == 1 {
+            return stableSize <= 8 ? .t8_s1 : nil
+        }
+        if bytesCount == 1 {
+            return stableSize <= 8 ? .t8_d1 : nil
+        }
+
+        switch stableSize {
+        case 0: return .t0
+        case 1...8: return .t8
+        case 9...16: return .t16
+        case 17...24: return .t24
+        case 25...40: return .t40
+        default: return nil
+        }
+    }
+
+    /// Returns true if any non-extension field of this message is required or transitively references a message that
+    /// has required fields or extension ranges.
+    ///
+    /// This does not return true solely because `self` itself has extension ranges, because runtime initialization
+    /// checks inspect `self`'s own `extensionStorage` separately. Any reachable submessage (including `self` if
+    /// reachable through a cycle) that has extension ranges returns true because an extension on that nested message
+    /// could be uninitialized.
     func fieldsMayContainRequiredFields() -> Bool {
         var visited = Set<ObjectIdentifier>()
         return fieldsMayContainRequiredFields(visited: &visited)
@@ -233,8 +362,8 @@ extension Descriptor {
 
     /// Returns true if the file will need to import Foundation.
     ///
-    /// `bytes` fields are modeled as `Data`, that is currently the only reason
-    /// why the generated sources need to `import Foundation`.
+    /// `bytes` fields are modeled as `Data`, that is currently the only reason why the generated sources need to
+    /// `import Foundation`.
     var needsFoundationImport: Bool {
         if fields.contains(where: { $0.type == .bytes }) {
             return true
@@ -251,23 +380,21 @@ extension Descriptor {
         return false
     }
 
-    /// The `extensionRanges` are in the order they appear in the original .proto
-    /// file; this orders them and then merges any ranges that are actually
-    /// contiguous (i.e. - [(21,30),(10,20)] -> [(10,30)])
+    /// The `extensionRanges` are in the order they appear in the original .proto file; this orders them and then merges
+    /// any ranges that are actually contiguous (i.e. - [(21,30),(10,20)] -> [(10,30)])
     ///
-    /// This also uses Range<> since the options that could be on
-    /// `extensionRanges` no longer can apply as the things have been merged.
+    /// This also uses Range<> since the options that could be on `extensionRanges` no longer can apply as the things
+    /// have been merged.
     package var _normalizedExtensionRanges: [Range<Int32>] {
         self.messageExtensionRanges.map({ $0.start..<$0.end }).sortAndMergeContinuous()
     }
 
-    /// The `extensionRanges` from `normalizedExtensionRanges`, but takes a step
-    /// further in that any ranges that do _not_ have any fields inbetween them
-    /// are also merged together. These can then be used in context where it is
-    /// ok to include field numbers that have to be extension or unknown fields.
+    /// The `extensionRanges` from `normalizedExtensionRanges`, but takes a step further in that any ranges that do
+    /// _not_ have any fields inbetween them are also merged together. These can then be used in context where it is ok
+    /// to include field numbers that have to be extension or unknown fields.
     ///
-    /// This also uses Range<> since the options that could be on
-    /// `extensionRanges` no longer can apply as the things have been merged.
+    /// This also uses Range<> since the options that could be on `extensionRanges` no longer can apply as the things
+    /// have been merged.
     package var _ambitiousExtensionRanges: [Range<Int32>] {
         var merged = self._normalizedExtensionRanges
         if merged.count > 1 {
@@ -426,18 +553,17 @@ extension EnumDescriptor {
         return nil
     }
 
-    /// Helper object that computes the alias relationships of
-    /// `EnumValueDescriptor`s for a given `EnumDescriptor`.
+    /// Helper object that computes the alias relationships of `EnumValueDescriptor`s for a given `EnumDescriptor`.
     package final class ValueAliasInfo {
-        /// The `EnumValueDescriptor`s that are not aliases of another value. In
-        /// the same order as the values on the `EnumDescriptor`.
+        /// The `EnumValueDescriptor`s that are not aliases of another value. In the same order as the values on the
+        /// `EnumDescriptor`.
         package let mainValues: [EnumValueDescriptor]
 
         /// Find the alias values for the given value.
         ///
         /// - Parameter value: The value descriptor to look up.
-        /// - Returns The list of value descriptors that are aliases for this
-        ///     value, or `nil` if there are no alias (or if this was an alias).
+        /// - Returns The list of value descriptors that are aliases for this value, or `nil` if there are no alias (or
+        ///   if this was an alias).
         package func aliases(_ value: EnumValueDescriptor) -> [EnumValueDescriptor]? {
             assert(mainValues.first!.enumType === value.enumType)
             return aliasesMap[value.index]
@@ -481,4 +607,25 @@ extension EnumDescriptor {
         }
     }
 
+}
+
+extension FieldDescriptor {
+    /// Returns `true` if `experimentalWeakImports` applies to the message, enum, or map-value type referenced by this
+    /// field.
+    ///
+    /// Bundled well-known types live inside `SwiftProtobuf`, which is always strongly linked and does not export
+    /// weak-import dynamic lookup symbols.
+    var usesWeakImportReference: Bool {
+        if isMap {
+            guard let valueField = messageType?.mapKeyAndValue?.value else { return false }
+            return valueField.usesWeakImportReference
+        }
+        if let messageType {
+            return !messageType.file.isBundledProto
+        }
+        if let enumType {
+            return !enumType.file.isBundledProto
+        }
+        return false
+    }
 }

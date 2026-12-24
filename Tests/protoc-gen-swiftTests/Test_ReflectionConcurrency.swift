@@ -8,15 +8,13 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Tests that concurrent first-touch decompression and lookups on freshly
-/// constructed `MessageSchema` and `EnumSchema` instances are thread-safe,
-/// that warmed lookups run without acquiring `ReflectionTable.decompressionLock`,
-/// that owning tables outlive short-lived schemas, and that tables owned by
-/// short-lived schemas are freed when no longer referenced.
+/// Tests that concurrent first-touch decompression and lookups on freshly constructed `MessageSchema` and `EnumSchema`
+/// instances are thread-safe, that warmed lookups run without acquiring `ReflectionTable.decompressionLock`, that
+/// owning tables outlive short-lived schemas, and that tables owned by short-lived schemas are freed when no longer
+/// referenced.
 ///
-/// Schema and compressed reflection buffers are generated programmatically
-/// using `MessageSchemaCalculator`, `EnumSchemaCalculator`, and
-/// `ReflectionTableCalculator` so they stay in sync with encoding changes.
+/// Schema and compressed reflection buffers are generated programmatically using `MessageSchemaCalculator`,
+/// `EnumSchemaCalculator`, and `ReflectionTableCalculator` so they stay in sync with encoding changes.
 ///
 // -----------------------------------------------------------------------------
 
@@ -31,7 +29,7 @@ private final class ConcurrencyTestField: FieldGenerator {
     let protoName: String
     let textName: String
     let jsonName: String
-    var presence: FieldPresence = .hasBit(0)
+    var presence: FieldPresence = .hasBit(index: 0, byteOffset: 0)
     var storageOffsetOrIndex = 0
 
     init(number: Int, name: String, jsonName: String? = nil, textName: String? = nil) {

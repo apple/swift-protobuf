@@ -24,7 +24,7 @@ class DummyFieldGenerator: FieldGenerator {
     var fieldMode: FieldMode { .init(rawValue: 0) }
     var stableStride: Int { 0 }
     var oneofIndex: Int? { nil }
-    var presence: FieldPresence = .hasBit(0)
+    var presence: FieldPresence = .hasBit(index: 0, byteOffset: 0)
     var storageOffsetOrIndex: Int = 0
     var needsIsInitializedGeneration: Bool { false }
     func generateInterface(printer: inout SourcePrinter) {}

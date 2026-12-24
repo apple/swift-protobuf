@@ -269,7 +269,11 @@ nonisolated struct Google_Protobuf_FieldMask: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) { MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: MessageStorageToken) -> Swift.AnyObject? {
+    MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -279,7 +283,4 @@ nonisolated extension Google_Protobuf_FieldMask: GeneratedMessage {
   private static let _protobuf_reflectionData: Swift.StaticString = "(\0\0\0\0?k,%\u{7}&p\u{1d}-`\u{15}WpOt-SU=oR\u{2}\u{1e}N\01\0\0\0"
 
   static let messageSchema = MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

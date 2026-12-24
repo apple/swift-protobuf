@@ -36,81 +36,85 @@ nonisolated struct Proto3Unittest_TestNoPresenceField: @unchecked Swift.Sendable
   // methods supported on all messages.
 
   var noPresenceBool: Bool {
-    get { _storage.value(at: 1, hasBit: (0, 2)) }
+    get { _storage.value(at: 0, hasBit: (3, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 1, to: newValue, willBeSet: newValue != false, hasBit: (0, 2))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != false, hasBit: (3, 2))
     }
   }
 
   var noPresenceNested: Proto3Unittest_TestNoPresenceField {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
+    get { _storage.messageValue(atIndex: 0, hasBit: (3, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (3, 1))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: Proto3Unittest_TestNoPresenceField.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (3, 1), as: Proto3Unittest_TestNoPresenceField.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `noPresenceNested` has been explicitly set.
-  var hasNoPresenceNested: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasNoPresenceNested: Swift.Bool { _storage.isPresent(hasBit: (3, 1)) }
   /// Clears the value of `noPresenceNested`. Subsequent reads from it will return its default value.
   mutating func clearNoPresenceNested() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (3, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: Proto3Unittest_TestNoPresenceField.self, hasBit: (0, 1))
+    _storage.clearValue(atIndex: 0, type: Proto3Unittest_TestNoPresenceField.self, hasBit: (3, 1))
   }
 
   var noPresenceRepeatedNested: [Proto3Unittest_TestNoPresenceField] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 4)) }
+    get { _storage.value(atIndex: 0, hasBit: (3, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 4))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 4), as: [Proto3Unittest_TestNoPresenceField].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 4)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (3, 4), as: [Proto3Unittest_TestNoPresenceField].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (3, 4)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var noPresenceString: String {
-    get { _storage.value(atIndex: 0, hasBit: (0, 8)) }
+    get { _storage.value(atIndex: 0, hasBit: (3, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 8))
     }
   }
 
   var noPresenceBool2: Bool {
-    get { _storage.value(at: 2, hasBit: (0, 16)) }
+    get { _storage.value(at: 1, hasBit: (3, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 2, to: newValue, willBeSet: newValue != false, hasBit: (0, 16))
+      _storage.updateValue(at: 1, to: newValue, willBeSet: newValue != false, hasBit: (3, 16))
     }
   }
 
   var noPresenceBool3: Bool {
-    get { _storage.value(at: 3, hasBit: (0, 32)) }
+    get { _storage.value(at: 2, hasBit: (3, 32)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 3, to: newValue, willBeSet: newValue != false, hasBit: (0, 32))
+      _storage.updateValue(at: 2, to: newValue, willBeSet: newValue != false, hasBit: (3, 32))
     }
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Proto3Unittest_TestNoPresenceField: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0\u{6}\0\0\0\0@\u{1}\0\0\u{7}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\u{1}\0\0\u{1}\0\0\0\u{8}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{3}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{b}\u{4}\0\0\0\0\0\0@\u{3}\0\0\0\u{9}\u{5}\0\0\0\0\u{2}\0\0\u{4}\0\0\0\u{8}\u{6}\0\0\0\0\u{3}\0\0\u{5}\0\0\0\u{8}#\0proto3_unittest.TestNoPresenceField"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{4}\0\0\u{6}\0\0\0\0@\u{1}\0\0\u{7}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{8}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}\u{3}\0\0\0\u{8}\0\0\u{10}\u{2}\0\u{1}\0\u{b}\u{4}\0\0\0\0\0\0@\u{3}\0\0\0\u{9}\u{5}\0\0\0\0\u{1}\0\0\u{4}\0\0\0\u{8}\u{6}\0\0\0\0\u{2}\0\0\u{5}\0\0\0\u{8}#\0proto3_unittest.TestNoPresenceField"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{4}\u{3}\0\0 \u{7f}F1E[O2\r&@LKM\u{19}r\t_we=qxdI\u{11}\u{1f}\u{1c}Uj)&gXUv\u{14}4?\u{e}\u{c}(^8\u{16}})\u{1a}{\u{10}~Z6l#Mg\u{19}G\u{16}N\u{14}(=u#2^k<qdaj<;x\u{6}m\u{1b}c2\u{14}?97?sfWDq\u{8};Ny8\u{1}? X\u{1}\u{c}u&j\u{8}\u{7f}ER\u{1}@Z\u{11}9wc\u{e})\u{5}\u{7}\u{17}k\0^ku\u{4}\u{6}D~}\u{19}YH7\u{12}Mj\u{6}\u{2}mgq:14q@W4\u{1a}}`\0\n\re\u{1d}\u{11}UDfg\u{7}z>`\u{1a}\u{1d}O\t\0\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -121,7 +125,4 @@ nonisolated extension Proto3Unittest_TestNoPresenceField: SwiftProtobuf.Generate
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

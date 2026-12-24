@@ -22,6 +22,7 @@ class MessageGenerator {
     private let generatorOptions: GeneratorOptions
     private let namer: SwiftProtobufNamer
     private let isImplicitWeakMessage: Bool
+    private let inlineStorageKind: InlineStorageKind?
     private let swiftFullName: String
     private let swiftRelativeName: String
     private let fields: [any FieldGenerator]
@@ -51,6 +52,10 @@ class MessageGenerator {
         // visibility (keeping it out of `SwiftProtobuf`'s public API) and adds its `init(schema:)`
         // initializer.
         self.isImplicitWeakMessage = (descriptor.fullName == "swift_protobuf.ImplicitWeakMessage")
+        self.inlineStorageKind = descriptor.inlineStorageKind(
+            experimentalWeakImports: generatorOptions.experimentalWeakImports
+        )
+        let ownerUsesInlineStorage = (inlineStorageKind != nil)
         swiftRelativeName = namer.relativeName(message: descriptor)
         swiftFullName = namer.fullName(message: descriptor)
 
@@ -58,14 +63,16 @@ class MessageGenerator {
             OneofGenerator(
                 descriptor: $0,
                 generatorOptions: generatorOptions,
-                namer: namer
+                namer: namer,
+                ownerUsesInlineStorage: ownerUsesInlineStorage
             )
         }
 
         let factory = MessageFieldFactory(
             generatorOptions: generatorOptions,
             namer: namer,
-            oneofGenerators: oneofs
+            oneofGenerators: oneofs,
+            ownerUsesInlineStorage: ownerUsesInlineStorage
         )
         fields = descriptor.fields.map {
             factory.make(forFieldDescriptor: $0)
@@ -115,6 +122,12 @@ class MessageGenerator {
             extensibilityMode: extensibilityMode,
             hasNoTransitiveRequiredFields: !descriptor.fieldsMayContainRequiredFields()
         )
+        if let inlineStorageKind {
+            precondition(
+                messageSchemaCalculator.stableSize <= inlineStorageKind.maxTrivialBytes,
+                "\(descriptor.fullName): computed stableSize \(messageSchemaCalculator.stableSize) exceeds \(inlineStorageKind.runtimeTypeName) capacity \(inlineStorageKind.maxTrivialBytes)"
+            )
+        }
         // TODO: Look at using sortAndMergeContinuous like we do for extension ranges to potentially
         // shrink them further.
         self.compressedReflectionData = ReflectionTableCalculator(
@@ -199,13 +212,38 @@ class MessageGenerator {
         }
 
         withEffectiveVisibility(in: &p) { p in
-            let implicitWeakInit = p.capture { p in
-                guard isImplicitWeakMessage else { return }
-                p.emit { v in
-                    """
-                    \(v.visibility) init(schema: \(v.pb)MessageSchema) { self._storage = \(v.pb)MessageStorage.create(schema: schema) }
-                    \(v.visibility) init(defaultStorageFor schema: \(v.pb)MessageSchema) { self._storage = schema.defaultStorage }
-                    """
+            let storageSection = p.capture { p in
+                if let inlineKind = inlineStorageKind {
+                    p.emit { v in
+                        """
+                        \(v.visibility) init() {}
+
+                        private var _storage = \(v.pb)\(inlineKind.runtimeTypeName)()
+                        """
+                    }
+                } else {
+                    let implicitWeakInit = p.capture { p in
+                        guard isImplicitWeakMessage else { return }
+                        p.emit { v in
+                            """
+                            \(v.visibility) init(schema: \(v.pb)MessageSchema) { self._storage = \(v.pb)MessageStorage.create(schema: schema) }
+                            \(v.visibility) init(defaultStorageFor schema: \(v.pb)MessageSchema) { self._storage = schema.defaultStorage }
+                            """
+                        }
+                    }
+                    p.emit { v in
+                        """
+                        \(v.visibility) init() { self._storage = Self.messageSchema.defaultStorage }
+                        \(implicitWeakInit)
+
+                        private var _storage: \(v.pb)MessageStorage
+                        \(v.visibility) func _protobuf_heapStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject? { _storage }
+                        \(v.visibility) mutating func _protobuf_ensureUniqueHeapStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject? {
+                          \(v.pb)MessageStorage.ensureUnique(&_storage)
+                          return _storage
+                        }
+                        """
+                    }
                 }
             }
 
@@ -220,11 +258,7 @@ class MessageGenerator {
                   // methods supported on all messages.
                   \(bodyMembers)
 
-                  \(v.visibility) init() { self._storage = Self.messageSchema.defaultStorage }
-                  \(implicitWeakInit)
-
-                  private var _storage: \(v.pb)MessageStorage
-                  \(v.visibility) mutating func _protobuf_ensureUniqueStorage(accessToken: \(v.pb)MessageStorageToken) { \(v.pb)MessageStorage.ensureUnique(&_storage) }
+                  \(storageSection)
                 }
                 """
             }
@@ -244,6 +278,7 @@ class MessageGenerator {
     func generateRuntimeSupport(printer p: inout SourcePrinter, file: FileGenerator, parent: MessageGenerator?) {
         withEffectiveVisibility(in: &p) { p in
             let annotatedFullName = p.annotatedTypeName(swiftFullName, for: descriptor)
+
             if generatorOptions.experimentalWeakImports {
                 let getterSymbol = namer.dynamicSymbolName(
                     forProtoFullName: descriptor.fullName,
@@ -259,27 +294,37 @@ class MessageGenerator {
                 )
                 let spiAttribute: String? =
                     p.environment.visibility == "public" ? "@_spi(ForGeneratedCodeOnly)" : nil
+                let witnessFunction: String
+                let mapWitnessCall: String
+                if let inlineKind = inlineStorageKind {
+                    let storageType = "\(p.environment.pb)\(inlineKind.runtimeTypeName)"
+                    witnessFunction =
+                        "\(p.environment.pb)InlineMessageWitnesses<\(swiftFullName), \(storageType)>.perform"
+                    mapWitnessCall =
+                        "\(swiftFullName)._protobuf_inlineMapWitness(for: \(p.environment.pb)ProtobufMapKeyKind(rawValue: keyKindRaw)!, storage: \(storageType).self)"
+                } else {
+                    witnessFunction = "\(p.environment.pb)MessageWitnesses<\(swiftFullName)>.perform"
+                    mapWitnessCall =
+                        "\(swiftFullName)._protobuf_mapWitness(for: \(p.environment.pb)ProtobufMapKeyKind(rawValue: keyKindRaw)!)"
+                }
 
                 p.emit { v in
                     """
 
                     nonisolated extension \(annotatedFullName): \(v.pb)GeneratedMessage {
                       \(v.visibility) static let messageSchema = \(v.pb)MessageSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))
-
-                      \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }
-
                     }
 
                     \(spiAttribute)
                     @_silgen_name("\(witnessSymbol)")
                     @Sendable \(v.visibility) func __\(witnessSymbol)(_ out: UnsafeMutableRawPointer) {
-                        out.assumingMemoryBound(to: (\(v.pb)MessageSchema.InvokeWitnessFunction?).self).pointee = \(v.pb)MessageWitnesses<\(swiftFullName)>.perform
+                        out.assumingMemoryBound(to: (\(v.pb)MessageSchema.InvokeWitnessFunction?).self).pointee = \(witnessFunction)
                     }
 
                     \(spiAttribute)
                     @_silgen_name("\(mapWitnessSymbol)")
                     @Sendable \(v.visibility) func __\(mapWitnessSymbol)(_ keyKindRaw: UInt8, _ out: UnsafeMutableRawPointer) {
-                        out.assumingMemoryBound(to: (\(v.pb)MessageSchema.InvokeWitnessFunction?).self).pointee = \(swiftFullName)._protobuf_mapWitness(for: \(v.pb)ProtobufMapKeyKind(rawValue: keyKindRaw)!)
+                        out.assumingMemoryBound(to: (\(v.pb)MessageSchema.InvokeWitnessFunction?).self).pointee = \(mapWitnessCall)
                     }
                     """
                 }
@@ -290,9 +335,6 @@ class MessageGenerator {
 
                     nonisolated extension \(annotatedFullName): \(v.pb)GeneratedMessage {
                       \(schema)
-
-                      \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }
-
                     }
                     """
                 }
@@ -365,8 +407,10 @@ class MessageGenerator {
             }
             for field in submessageOrEnumFields {
                 switch field.kind {
-                case .enum(_, let protoFullName), .message(_, let protoFullName):
-                    addReferencedProtoFullName(protoFullName)
+                case .enum(_, let protoFullName, let isBundled), .message(_, let protoFullName, let isBundled):
+                    if !isBundled {
+                        addReferencedProtoFullName(protoFullName)
+                    }
                 case .map(let schemaName, _):
                     if let entryGenerator = mapEntries[schemaName],
                         let valueProtoFullName = entryGenerator.referencedValueProtoFullName
@@ -479,12 +523,19 @@ class MessageGenerator {
             }
         }
 
+        let invokeWitnessArg: String
+        if let inlineKind = inlineStorageKind {
+            invokeWitnessArg =
+                "\(p.environment.pb)InlineMessageWitnesses<Self, \(p.environment.pb)\(inlineKind.runtimeTypeName)>.perform"
+        } else {
+            invokeWitnessArg = "\(p.environment.pb)MessageWitnesses<Self>.perform"
+        }
         p.emit { v in
             """
             private static let _protobuf_messageSchemaString: Swift.StaticString = "\(messageSchemaCalculator.schemaLiteral)"
             private static let _protobuf_reflectionData: Swift.StaticString = "\(compressedReflectionData)"
 
-            \(v.visibility) static let messageSchema = \(v.pb)MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(v.pb)MessageWitnesses<Self>.perform\(resolverArg))
+            \(v.visibility) static let messageSchema = \(v.pb)MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: \(invokeWitnessArg)\(resolverArg))
             \(resolverAndMaps)
             """
         }
@@ -495,9 +546,9 @@ class MessageGenerator {
         printer p: inout SourcePrinter
     ) {
         switch field.kind {
-        case .enum(let swiftTypeName, _):
+        case .enum(let swiftTypeName, _, _):
             p.emit("case \(field.index): return .enum(\(swiftTypeName).enumSchema)")
-        case .message(let swiftTypeName, _):
+        case .message(let swiftTypeName, _, _):
             p.emit("case \(field.index): return .message(\(swiftTypeName).messageSchema)")
         case .map(let schemaName, _):
             p.emit("case \(field.index): return .message(\(schemaName))")
@@ -510,12 +561,16 @@ class MessageGenerator {
         printer p: inout SourcePrinter
     ) {
         switch field.kind {
-        case .enum(_, let protoFullName):
+        case .enum(let swiftTypeName, _, true):
+            p.emit("case \(field.index): return .enum(\(swiftTypeName).enumSchema)")
+        case .enum(_, let protoFullName, false):
             let symbol = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getEnumSchema")
             p.emit { v in
                 "case \(field.index): return \(v.pb)EnumSchema.resolveLazy(named: \"\(symbol)\").map(\(v.pb)SubmessageOrEnumSchema.enum)"
             }
-        case .message(_, let protoFullName):
+        case .message(let swiftTypeName, _, true):
+            p.emit("case \(field.index): return .message(\(swiftTypeName).messageSchema)")
+        case .message(_, let protoFullName, false):
             let symbol = namer.dynamicSymbolName(forProtoFullName: protoFullName, suffix: "_getMessageSchema")
             p.emit { v in
                 "case \(field.index): return \(v.pb)MessageSchema.resolveLazy(named: \"\(symbol)\").map(\(v.pb)SubmessageOrEnumSchema.message)"
@@ -523,11 +578,11 @@ class MessageGenerator {
         case .map(let schemaName, let valueKind):
             let fullSchemaName = "\(mapNamePrefix)\(schemaName)"
             switch valueKind {
-            case .message, .enum:
+            case .message(_, false), .enum(_, false):
                 p.emit { v in
                     "case \(field.index): return \(fullSchemaName).map(\(v.pb)SubmessageOrEnumSchema.message)"
                 }
-            case .other:
+            case .message(_, true), .enum(_, true), .other:
                 p.emit("case \(field.index): return .message(\(fullSchemaName))")
             }
         }
@@ -538,15 +593,18 @@ private struct MessageFieldFactory {
     private let generatorOptions: GeneratorOptions
     private let namer: SwiftProtobufNamer
     private let oneofs: [OneofGenerator]
+    private let ownerUsesInlineStorage: Bool
 
     init(
         generatorOptions: GeneratorOptions,
         namer: SwiftProtobufNamer,
-        oneofGenerators: [OneofGenerator]
+        oneofGenerators: [OneofGenerator],
+        ownerUsesInlineStorage: Bool
     ) {
         self.generatorOptions = generatorOptions
         self.namer = namer
         oneofs = oneofGenerators
+        self.ownerUsesInlineStorage = ownerUsesInlineStorage
     }
 
     func make(forFieldDescriptor field: FieldDescriptor) -> any FieldGenerator {
@@ -556,7 +614,8 @@ private struct MessageFieldFactory {
         return MessageFieldGenerator(
             descriptor: field,
             generatorOptions: generatorOptions,
-            namer: namer
+            namer: namer,
+            ownerUsesInlineStorage: ownerUsesInlineStorage
         )
     }
 }

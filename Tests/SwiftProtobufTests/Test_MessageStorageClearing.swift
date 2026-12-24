@@ -8,8 +8,8 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Tests that clearing message, repeated, map, and enum fields in `MessageStorage`
-/// releases referenced storage without leaking or overwriting adjacent fields.
+/// Tests that clearing message, repeated, map, and enum fields in `MessageStorage` releases referenced storage without
+/// leaking or overwriting adjacent fields.
 ///
 // -----------------------------------------------------------------------------
 
@@ -17,58 +17,70 @@ import Testing
 
 @_spi(ForGeneratedCodeOnly) @testable import SwiftProtobuf
 
+private func storageObject(_ message: some Message) -> AnyObject? {
+    message._protobuf_heapStorage(accessToken: MessageStorageToken())
+}
+
 @Suite struct Test_MessageStorageClearing {
     @Test func clearSingularMessageFieldReleasesSubmessageStorage() {
-        var message = SwiftProtoTesting_TestAllTypes()
+        var message = SwiftProtoTesting_Fuzz_Message()
         weak var childStorage: AnyObject?
         do {
-            var nested = SwiftProtoTesting_TestAllTypes.NestedMessage()
-            nested.bb = 42
-            childStorage = nested._protobuf_messageStorage(accessToken: MessageStorageToken())
-            message.optionalNestedMessage = nested
+            var nested = SwiftProtoTesting_Fuzz_Message()
+            nested.singularInt32 = 42
+            childStorage = storageObject(nested)
+            message.singularMessage = nested
         }
         #expect(childStorage != nil)
 
-        let field = SwiftProtoTesting_TestAllTypes.messageSchema[fieldNumber: 18]!
-        message.storageForRuntime.clearSingularMessageField(field)
+        let field = SwiftProtoTesting_Fuzz_Message.messageSchema[fieldNumber: 19]!
+        message.withMutableStorageView { $0.clearSingularMessageField(field) }
 
-        #expect(!message.hasOptionalNestedMessage)
+        #expect(!message.hasSingularMessage)
         #expect(childStorage == nil)
+
+        // Clearing a boxed inline singular submessage field also resets presence cleanly.
+        var allTypes = SwiftProtoTesting_TestAllTypes()
+        allTypes.optionalNestedMessage.bb = 42
+        let nestedField = SwiftProtoTesting_TestAllTypes.messageSchema[fieldNumber: 18]!
+        allTypes.withMutableStorageView { $0.clearSingularMessageField(nestedField) }
+        #expect(!allTypes.hasOptionalNestedMessage)
+        #expect(allTypes.optionalNestedMessage.bb == 0)
     }
 
     @Test func clearRepeatedMessageFieldReleasesElementStorage() {
-        var message = SwiftProtoTesting_TestAllTypes()
+        var message = SwiftProtoTesting_Fuzz_Message()
         weak var elemStorage: AnyObject?
         do {
-            var nested = SwiftProtoTesting_TestAllTypes.NestedMessage()
-            nested.bb = 99
-            elemStorage = nested._protobuf_messageStorage(accessToken: MessageStorageToken())
-            message.repeatedNestedMessage = [nested]
+            var nested = SwiftProtoTesting_Fuzz_Message()
+            nested.singularInt32 = 99
+            elemStorage = storageObject(nested)
+            message.repeatedMessage = [nested]
         }
         #expect(elemStorage != nil)
 
-        let field = SwiftProtoTesting_TestAllTypes.messageSchema[fieldNumber: 48]!
-        message.storageForRuntime.clearRepeatedOrMapField(field)
+        let field = SwiftProtoTesting_Fuzz_Message.messageSchema[fieldNumber: 49]!
+        message.withMutableStorageView { $0.clearRepeatedOrMapField(field) }
 
-        #expect(message.repeatedNestedMessage.isEmpty)
+        #expect(message.repeatedMessage.isEmpty)
         #expect(elemStorage == nil)
     }
 
     @Test func clearMapFieldReleasesValueStorage() {
-        var message = SwiftProtoTesting_TestMap()
+        var message = SwiftProtoTesting_Fuzz_Message()
         weak var valStorage: AnyObject?
         do {
-            var foreign = SwiftProtoTesting_ForeignMessage()
-            foreign.c = 7
-            valStorage = foreign._protobuf_messageStorage(accessToken: MessageStorageToken())
-            message.mapInt32ForeignMessage = [1: foreign]
+            var nested = SwiftProtoTesting_Fuzz_Message()
+            nested.singularInt32 = 7
+            valStorage = storageObject(nested)
+            message.mapInt32Message = [1: nested]
         }
         #expect(valStorage != nil)
 
-        let field = SwiftProtoTesting_TestMap.messageSchema[fieldNumber: 17]!
-        message.storageForRuntime.clearRepeatedOrMapField(field)
+        let field = SwiftProtoTesting_Fuzz_Message.messageSchema[fieldNumber: 116]!
+        message.withMutableStorageView { $0.clearRepeatedOrMapField(field) }
 
-        #expect(message.mapInt32ForeignMessage.isEmpty)
+        #expect(message.mapInt32Message.isEmpty)
         #expect(valStorage == nil)
     }
 
@@ -89,10 +101,12 @@ import Testing
         message.optionalNestedEnum = .UNRECOGNIZED(12345)
 
         let enumField = SwiftProtoTesting_Proto3_TestAllTypes.messageSchema[fieldNumber: 21]!
-        message.storageForRuntime.clearValue(
-            of: enumField,
-            type: SwiftProtoTesting_Proto3_TestAllTypes.NestedEnum.self
-        )
+        message.withMutableStorageView {
+            $0.clearValue(
+                of: enumField,
+                type: SwiftProtoTesting_Proto3_TestAllTypes.NestedEnum.self
+            )
+        }
 
         #expect(message.optionalNestedEnum == .zero)
         #expect(message.optionalInt32 == 0x1122_3344)

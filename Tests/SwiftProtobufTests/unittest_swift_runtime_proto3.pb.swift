@@ -60,380 +60,380 @@ nonisolated struct SwiftProtoTesting_Message3: @unchecked Swift.Sendable {
   // methods supported on all messages.
 
   var optionalInt32: Int32 {
-    get { _storage.value(at: 16, hasBit: (0, 2)) }
+    get { _storage.value(at: 100, hasBit: (158, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2))
+      _storage.updateValue(at: 100, to: newValue, willBeSet: newValue != 0, hasBit: (158, 2))
     }
   }
 
   var optionalInt64: Int64 {
-    get { _storage.value(at: 72, hasBit: (0, 4)) }
+    get { _storage.value(at: 0, hasBit: (158, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 72, to: newValue, willBeSet: newValue != 0, hasBit: (0, 4))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != 0, hasBit: (158, 4))
     }
   }
 
   var optionalUint32: UInt32 {
-    get { _storage.value(at: 20, hasBit: (0, 8)) }
+    get { _storage.value(at: 104, hasBit: (158, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 20, to: newValue, willBeSet: newValue != 0, hasBit: (0, 8))
+      _storage.updateValue(at: 104, to: newValue, willBeSet: newValue != 0, hasBit: (158, 8))
     }
   }
 
   var optionalUint64: UInt64 {
-    get { _storage.value(at: 80, hasBit: (0, 16)) }
+    get { _storage.value(at: 8, hasBit: (158, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 80, to: newValue, willBeSet: newValue != 0, hasBit: (0, 16))
+      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (158, 16))
     }
   }
 
   var optionalSint32: Int32 {
-    get { _storage.value(at: 24, hasBit: (0, 32)) }
+    get { _storage.value(at: 108, hasBit: (158, 32)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (0, 32))
+      _storage.updateValue(at: 108, to: newValue, willBeSet: newValue != 0, hasBit: (158, 32))
     }
   }
 
   var optionalSint64: Int64 {
-    get { _storage.value(at: 88, hasBit: (0, 64)) }
+    get { _storage.value(at: 16, hasBit: (158, 64)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 88, to: newValue, willBeSet: newValue != 0, hasBit: (0, 64))
+      _storage.updateValue(at: 16, to: newValue, willBeSet: newValue != 0, hasBit: (158, 64))
     }
   }
 
   var optionalFixed32: UInt32 {
-    get { _storage.value(at: 28, hasBit: (0, 128)) }
+    get { _storage.value(at: 112, hasBit: (158, 128)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 28, to: newValue, willBeSet: newValue != 0, hasBit: (0, 128))
+      _storage.updateValue(at: 112, to: newValue, willBeSet: newValue != 0, hasBit: (158, 128))
     }
   }
 
   var optionalFixed64: UInt64 {
-    get { _storage.value(at: 96, hasBit: (1, 1)) }
+    get { _storage.value(at: 24, hasBit: (159, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 96, to: newValue, willBeSet: newValue != 0, hasBit: (1, 1))
+      _storage.updateValue(at: 24, to: newValue, willBeSet: newValue != 0, hasBit: (159, 1))
     }
   }
 
   var optionalSfixed32: Int32 {
-    get { _storage.value(at: 32, hasBit: (1, 2)) }
+    get { _storage.value(at: 116, hasBit: (159, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 32, to: newValue, willBeSet: newValue != 0, hasBit: (1, 2))
+      _storage.updateValue(at: 116, to: newValue, willBeSet: newValue != 0, hasBit: (159, 2))
     }
   }
 
   var optionalSfixed64: Int64 {
-    get { _storage.value(at: 104, hasBit: (1, 4)) }
+    get { _storage.value(at: 32, hasBit: (159, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 104, to: newValue, willBeSet: newValue != 0, hasBit: (1, 4))
+      _storage.updateValue(at: 32, to: newValue, willBeSet: newValue != 0, hasBit: (159, 4))
     }
   }
 
   var optionalFloat: Float {
-    get { _storage.value(at: 36, hasBit: (1, 8)) }
+    get { _storage.value(at: 120, hasBit: (159, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 36, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (1, 8))
+      _storage.updateValue(at: 120, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (159, 8))
     }
   }
 
   var optionalDouble: Double {
-    get { _storage.value(at: 112, hasBit: (1, 16)) }
+    get { _storage.value(at: 40, hasBit: (159, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 112, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (1, 16))
+      _storage.updateValue(at: 40, to: newValue, willBeSet: newValue.bitPattern != 0, hasBit: (159, 16))
     }
   }
 
   var optionalBool: Bool {
-    get { _storage.value(at: 12, hasBit: (1, 32)) }
+    get { _storage.value(at: 156, hasBit: (159, 32)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: newValue != false, hasBit: (1, 32))
+      _storage.updateValue(at: 156, to: newValue, willBeSet: newValue != false, hasBit: (159, 32))
     }
   }
 
   var optionalString: String {
-    get { _storage.value(atIndex: 0, hasBit: (1, 64)) }
+    get { _storage.value(atIndex: 0, hasBit: (159, 64)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 64))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (159, 64))
     }
   }
 
   var optionalBytes: Data {
-    get { _storage.value(atIndex: 0, hasBit: (1, 128)) }
+    get { _storage.value(atIndex: 0, hasBit: (159, 128)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (1, 128))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (159, 128))
     }
   }
 
   /// No 'group' in proto3.
   var optionalMessage: SwiftProtoTesting_Message3 {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
+    get { _storage.messageValue(atIndex: 0, hasBit: (158, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (158, 1))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_Message3.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (158, 1), as: SwiftProtoTesting_Message3.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `optionalMessage` has been explicitly set.
-  var hasOptionalMessage: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasOptionalMessage: Swift.Bool { _storage.isPresent(hasBit: (158, 1)) }
   /// Clears the value of `optionalMessage`. Subsequent reads from it will return its default value.
   mutating func clearOptionalMessage() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (158, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Message3.self, hasBit: (0, 1))
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Message3.self, hasBit: (158, 1))
   }
 
   var optionalEnum: SwiftProtoTesting_Message3.Enum {
-    get { _storage.value(at: 40, default: .foo, hasBit: (2, 1)) }
+    get { _storage.value(at: 124, default: .foo, hasBit: (160, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 40, to: newValue, willBeSet: newValue != .foo, hasBit: (2, 1))
+      _storage.updateValue(at: 124, to: newValue, willBeSet: newValue != .foo, hasBit: (160, 1))
     }
   }
 
   var repeatedInt32: [Int32] {
-    get { _storage.value(atIndex: 0, hasBit: (2, 2)) }
+    get { _storage.value(atIndex: 0, hasBit: (160, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (160, 2))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (2, 2), as: [Int32].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 2)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (160, 2), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (160, 2)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedInt64: [Int64] {
-    get { _storage.value(atIndex: 1, hasBit: (2, 4)) }
+    get { _storage.value(atIndex: 1, hasBit: (160, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 4))
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (160, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (2, 4), as: [Int64].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 4)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 1, hasBit: (160, 4), as: [Int64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (160, 4)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedUint32: [UInt32] {
-    get { _storage.value(atIndex: 2, hasBit: (2, 8)) }
+    get { _storage.value(atIndex: 2, hasBit: (160, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 8))
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (160, 8))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (2, 8), as: [UInt32].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 8)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 2, hasBit: (160, 8), as: [UInt32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (160, 8)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedUint64: [UInt64] {
-    get { _storage.value(atIndex: 3, hasBit: (2, 16)) }
+    get { _storage.value(atIndex: 3, hasBit: (160, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 16))
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (160, 16))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 3, hasBit: (2, 16), as: [UInt64].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 16)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 3, hasBit: (160, 16), as: [UInt64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (160, 16)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedSint32: [Int32] {
-    get { _storage.value(atIndex: 4, hasBit: (2, 32)) }
+    get { _storage.value(atIndex: 4, hasBit: (160, 32)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 32))
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (160, 32))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 4, hasBit: (2, 32), as: [Int32].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 32)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 4, hasBit: (160, 32), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (160, 32)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedSint64: [Int64] {
-    get { _storage.value(atIndex: 5, hasBit: (2, 64)) }
+    get { _storage.value(atIndex: 5, hasBit: (160, 64)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 64))
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (160, 64))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 5, hasBit: (2, 64), as: [Int64].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 64)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 5, hasBit: (160, 64), as: [Int64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (160, 64)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedFixed32: [UInt32] {
-    get { _storage.value(atIndex: 6, hasBit: (2, 128)) }
+    get { _storage.value(atIndex: 6, hasBit: (160, 128)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (2, 128))
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (160, 128))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 6, hasBit: (2, 128), as: [UInt32].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (2, 128)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 6, hasBit: (160, 128), as: [UInt32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (160, 128)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedFixed64: [UInt64] {
-    get { _storage.value(atIndex: 7, hasBit: (3, 1)) }
+    get { _storage.value(atIndex: 7, hasBit: (161, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 1))
+      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (161, 1))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 7, hasBit: (3, 1), as: [UInt64].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (3, 1)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 7, hasBit: (161, 1), as: [UInt64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (161, 1)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedSfixed32: [Int32] {
-    get { _storage.value(atIndex: 8, hasBit: (3, 2)) }
+    get { _storage.value(atIndex: 8, hasBit: (161, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 2))
+      _storage.updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (161, 2))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 8, hasBit: (3, 2), as: [Int32].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (3, 2)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 8, hasBit: (161, 2), as: [Int32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (161, 2)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedSfixed64: [Int64] {
-    get { _storage.value(atIndex: 9, hasBit: (3, 4)) }
+    get { _storage.value(atIndex: 9, hasBit: (161, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 4))
+      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (161, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 9, hasBit: (3, 4), as: [Int64].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (3, 4)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 9, hasBit: (161, 4), as: [Int64].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (161, 4)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedFloat: [Float] {
-    get { _storage.value(atIndex: 10, hasBit: (3, 8)) }
+    get { _storage.value(atIndex: 10, hasBit: (161, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 8))
+      _storage.updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (161, 8))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 10, hasBit: (3, 8), as: [Float].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (3, 8)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 10, hasBit: (161, 8), as: [Float].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (161, 8)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedDouble: [Double] {
-    get { _storage.value(atIndex: 11, hasBit: (3, 16)) }
+    get { _storage.value(atIndex: 11, hasBit: (161, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 16))
+      _storage.updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (161, 16))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 11, hasBit: (3, 16), as: [Double].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (3, 16)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 11, hasBit: (161, 16), as: [Double].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (161, 16)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedBool: [Bool] {
-    get { _storage.value(atIndex: 12, hasBit: (3, 32)) }
+    get { _storage.value(atIndex: 12, hasBit: (161, 32)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 32))
+      _storage.updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (161, 32))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 12, hasBit: (3, 32), as: [Bool].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (3, 32)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 12, hasBit: (161, 32), as: [Bool].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (161, 32)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedString: [String] {
-    get { _storage.value(atIndex: 13, hasBit: (3, 64)) }
+    get { _storage.value(atIndex: 13, hasBit: (161, 64)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 64))
+      _storage.updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (161, 64))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 13, hasBit: (3, 64), as: [String].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (3, 64)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 13, hasBit: (161, 64), as: [String].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (161, 64)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedBytes: [Data] {
-    get { _storage.value(atIndex: 14, hasBit: (3, 128)) }
+    get { _storage.value(atIndex: 14, hasBit: (161, 128)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (3, 128))
+      _storage.updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (161, 128))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 14, hasBit: (3, 128), as: [Data].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (3, 128)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 14, hasBit: (161, 128), as: [Data].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (161, 128)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   /// No 'group' in proto3.
   var repeatedMessage: [SwiftProtoTesting_Message3] {
-    get { _storage.value(atIndex: 15, hasBit: (4, 1)) }
+    get { _storage.value(atIndex: 15, hasBit: (162, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 1))
+      _storage.updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (162, 1))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 15, hasBit: (4, 1), as: [SwiftProtoTesting_Message3].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 1)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 15, hasBit: (162, 1), as: [SwiftProtoTesting_Message3].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (162, 1)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var repeatedEnum: [SwiftProtoTesting_Message3.Enum] {
-    get { _storage.value(atIndex: 16, hasBit: (4, 2)) }
+    get { _storage.value(atIndex: 16, hasBit: (162, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 2))
+      _storage.updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (162, 2))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 16, hasBit: (4, 2), as: [SwiftProtoTesting_Message3.Enum].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 2)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 16, hasBit: (162, 2), as: [SwiftProtoTesting_Message3.Enum].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (162, 2)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var o: SwiftProtoTesting_Message3.OneOf_O? {
     get {
-      let populatedField = _storage.populatedOneofMember(at: 8)
+      let populatedField = _storage.populatedOneofMember(at: 96)
       switch populatedField {
       case 0: return nil
       case 51: return .oneofInt32(oneofInt32)
@@ -459,9 +459,9 @@ nonisolated struct SwiftProtoTesting_Message3: @unchecked Swift.Sendable {
     set {
       switch newValue {
       case nil:
-        if _storage.populatedOneofMember(at: 8) != 0 {
+        if _storage.populatedOneofMember(at: 96) != 0 {
           SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-          _storage.clearPopulatedOneofMember(at: 8)
+          _storage.clearPopulatedOneofMember(at: 96)
         }
       case .oneofInt32(let value)?: self.oneofInt32 = value
       case .oneofInt64(let value)?: self.oneofInt64 = value
@@ -485,391 +485,391 @@ nonisolated struct SwiftProtoTesting_Message3: @unchecked Swift.Sendable {
   }
 
   var oneofInt32: Int32 {
-    get { return _storage.value(at: 44, oneofPresence: (8, 51)) }
+    get { return _storage.value(at: 128, oneofPresence: (96, 51)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 44, to: newValue, oneofPresence: (8, 51))
+      _storage.updateValue(at: 128, to: newValue, oneofPresence: (96, 51))
     }
   }
 
   var oneofInt64: Int64 {
-    get { return _storage.value(at: 120, oneofPresence: (8, 52)) }
+    get { return _storage.value(at: 48, oneofPresence: (96, 52)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 120, to: newValue, oneofPresence: (8, 52))
+      _storage.updateValue(at: 48, to: newValue, oneofPresence: (96, 52))
     }
   }
 
   var oneofUint32: UInt32 {
-    get { return _storage.value(at: 48, oneofPresence: (8, 53)) }
+    get { return _storage.value(at: 132, oneofPresence: (96, 53)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 48, to: newValue, oneofPresence: (8, 53))
+      _storage.updateValue(at: 132, to: newValue, oneofPresence: (96, 53))
     }
   }
 
   var oneofUint64: UInt64 {
-    get { return _storage.value(at: 128, oneofPresence: (8, 54)) }
+    get { return _storage.value(at: 56, oneofPresence: (96, 54)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 128, to: newValue, oneofPresence: (8, 54))
+      _storage.updateValue(at: 56, to: newValue, oneofPresence: (96, 54))
     }
   }
 
   var oneofSint32: Int32 {
-    get { return _storage.value(at: 52, oneofPresence: (8, 55)) }
+    get { return _storage.value(at: 136, oneofPresence: (96, 55)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 52, to: newValue, oneofPresence: (8, 55))
+      _storage.updateValue(at: 136, to: newValue, oneofPresence: (96, 55))
     }
   }
 
   var oneofSint64: Int64 {
-    get { return _storage.value(at: 136, oneofPresence: (8, 56)) }
+    get { return _storage.value(at: 64, oneofPresence: (96, 56)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 136, to: newValue, oneofPresence: (8, 56))
+      _storage.updateValue(at: 64, to: newValue, oneofPresence: (96, 56))
     }
   }
 
   var oneofFixed32: UInt32 {
-    get { return _storage.value(at: 56, oneofPresence: (8, 57)) }
+    get { return _storage.value(at: 140, oneofPresence: (96, 57)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 56, to: newValue, oneofPresence: (8, 57))
+      _storage.updateValue(at: 140, to: newValue, oneofPresence: (96, 57))
     }
   }
 
   var oneofFixed64: UInt64 {
-    get { return _storage.value(at: 144, oneofPresence: (8, 58)) }
+    get { return _storage.value(at: 72, oneofPresence: (96, 58)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 144, to: newValue, oneofPresence: (8, 58))
+      _storage.updateValue(at: 72, to: newValue, oneofPresence: (96, 58))
     }
   }
 
   var oneofSfixed32: Int32 {
-    get { return _storage.value(at: 60, oneofPresence: (8, 59)) }
+    get { return _storage.value(at: 144, oneofPresence: (96, 59)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 60, to: newValue, oneofPresence: (8, 59))
+      _storage.updateValue(at: 144, to: newValue, oneofPresence: (96, 59))
     }
   }
 
   var oneofSfixed64: Int64 {
-    get { return _storage.value(at: 152, oneofPresence: (8, 60)) }
+    get { return _storage.value(at: 80, oneofPresence: (96, 60)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 152, to: newValue, oneofPresence: (8, 60))
+      _storage.updateValue(at: 80, to: newValue, oneofPresence: (96, 60))
     }
   }
 
   var oneofFloat: Float {
-    get { return _storage.value(at: 64, oneofPresence: (8, 61)) }
+    get { return _storage.value(at: 148, oneofPresence: (96, 61)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 64, to: newValue, oneofPresence: (8, 61))
+      _storage.updateValue(at: 148, to: newValue, oneofPresence: (96, 61))
     }
   }
 
   var oneofDouble: Double {
-    get { return _storage.value(at: 160, oneofPresence: (8, 62)) }
+    get { return _storage.value(at: 88, oneofPresence: (96, 62)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 160, to: newValue, oneofPresence: (8, 62))
+      _storage.updateValue(at: 88, to: newValue, oneofPresence: (96, 62))
     }
   }
 
   var oneofBool: Bool {
-    get { return _storage.value(at: 13, oneofPresence: (8, 63)) }
+    get { return _storage.value(at: 157, oneofPresence: (96, 63)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 13, to: newValue, oneofPresence: (8, 63))
+      _storage.updateValue(at: 157, to: newValue, oneofPresence: (96, 63))
     }
   }
 
   var oneofString: String {
-    get { return _storage.value(atIndex: 1, oneofPresence: (8, 64)) }
+    get { return _storage.value(atIndex: 1, oneofPresence: (96, 64)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (8, 64))
+      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (96, 64))
     }
   }
 
   var oneofBytes: Data {
-    get { return _storage.value(atIndex: 1, oneofPresence: (8, 65)) }
+    get { return _storage.value(atIndex: 1, oneofPresence: (96, 65)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (8, 65))
+      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (96, 65))
     }
   }
 
   /// No 'group' in proto3.
   var oneofMessage: SwiftProtoTesting_Message3 {
-    get { return _storage.messageValue(atIndex: 1, oneofPresence: (8, 68)) }
+    get { return _storage.messageValue(atIndex: 1, oneofPresence: (96, 68)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (8, 68))
+      _storage.updateValue(atIndex: 1, to: newValue, oneofPresence: (96, 68))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 1, oneofPresence: (8, 68), as: SwiftProtoTesting_Message3.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: 1, oneofPresence: (96, 68), as: SwiftProtoTesting_Message3.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var oneofEnum: SwiftProtoTesting_Message3.Enum {
-    get { return _storage.value(at: 68, default: .foo, oneofPresence: (8, 69)) }
+    get { return _storage.value(at: 152, default: .foo, oneofPresence: (96, 69)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 68, to: newValue, oneofPresence: (8, 69))
+      _storage.updateValue(at: 152, to: newValue, oneofPresence: (96, 69))
     }
   }
 
   /// Some token map cases, too many combinations to list them all.
   var mapInt32Int32: [Int32: Int32] {
-    get { _storage.value(atIndex: 0, hasBit: (4, 4)) }
+    get { _storage.value(atIndex: 0, hasBit: (162, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 4))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (162, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (4, 4), as: [Int32: Int32].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (4, 4)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 0, hasBit: (162, 4), as: [Int32: Int32].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (162, 4)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapInt64Int64: [Int64: Int64] {
-    get { _storage.value(atIndex: 1, hasBit: (4, 8)) }
+    get { _storage.value(atIndex: 1, hasBit: (162, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 8))
+      _storage.updateValue(atIndex: 1, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (162, 8))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 1, hasBit: (4, 8), as: [Int64: Int64].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (4, 8)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 1, hasBit: (162, 8), as: [Int64: Int64].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (162, 8)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapUint32Uint32: [UInt32: UInt32] {
-    get { _storage.value(atIndex: 2, hasBit: (4, 16)) }
+    get { _storage.value(atIndex: 2, hasBit: (162, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 16))
+      _storage.updateValue(atIndex: 2, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (162, 16))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 2, hasBit: (4, 16), as: [UInt32: UInt32].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (4, 16)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 2, hasBit: (162, 16), as: [UInt32: UInt32].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (162, 16)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapUint64Uint64: [UInt64: UInt64] {
-    get { _storage.value(atIndex: 3, hasBit: (4, 32)) }
+    get { _storage.value(atIndex: 3, hasBit: (162, 32)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 32))
+      _storage.updateValue(atIndex: 3, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (162, 32))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 3, hasBit: (4, 32), as: [UInt64: UInt64].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (4, 32)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 3, hasBit: (162, 32), as: [UInt64: UInt64].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (162, 32)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapSint32Sint32: [Int32: Int32] {
-    get { _storage.value(atIndex: 4, hasBit: (4, 64)) }
+    get { _storage.value(atIndex: 4, hasBit: (162, 64)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 64))
+      _storage.updateValue(atIndex: 4, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (162, 64))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 4, hasBit: (4, 64), as: [Int32: Int32].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (4, 64)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 4, hasBit: (162, 64), as: [Int32: Int32].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (162, 64)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapSint64Sint64: [Int64: Int64] {
-    get { _storage.value(atIndex: 5, hasBit: (4, 128)) }
+    get { _storage.value(atIndex: 5, hasBit: (162, 128)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 128))
+      _storage.updateValue(atIndex: 5, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (162, 128))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 5, hasBit: (4, 128), as: [Int64: Int64].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (4, 128)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 5, hasBit: (162, 128), as: [Int64: Int64].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (162, 128)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapFixed32Fixed32: [UInt32: UInt32] {
-    get { _storage.value(atIndex: 6, hasBit: (5, 1)) }
+    get { _storage.value(atIndex: 6, hasBit: (163, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (5, 1))
+      _storage.updateValue(atIndex: 6, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (163, 1))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 6, hasBit: (5, 1), as: [UInt32: UInt32].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (5, 1)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 6, hasBit: (163, 1), as: [UInt32: UInt32].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (163, 1)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapFixed64Fixed64: [UInt64: UInt64] {
-    get { _storage.value(atIndex: 7, hasBit: (5, 2)) }
+    get { _storage.value(atIndex: 7, hasBit: (163, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (5, 2))
+      _storage.updateValue(atIndex: 7, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (163, 2))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 7, hasBit: (5, 2), as: [UInt64: UInt64].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (5, 2)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 7, hasBit: (163, 2), as: [UInt64: UInt64].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (163, 2)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapSfixed32Sfixed32: [Int32: Int32] {
-    get { _storage.value(atIndex: 8, hasBit: (5, 4)) }
+    get { _storage.value(atIndex: 8, hasBit: (163, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (5, 4))
+      _storage.updateValue(atIndex: 8, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (163, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 8, hasBit: (5, 4), as: [Int32: Int32].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (5, 4)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 8, hasBit: (163, 4), as: [Int32: Int32].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (163, 4)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapSfixed64Sfixed64: [Int64: Int64] {
-    get { _storage.value(atIndex: 9, hasBit: (5, 8)) }
+    get { _storage.value(atIndex: 9, hasBit: (163, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (5, 8))
+      _storage.updateValue(atIndex: 9, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (163, 8))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 9, hasBit: (5, 8), as: [Int64: Int64].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (5, 8)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 9, hasBit: (163, 8), as: [Int64: Int64].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (163, 8)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapInt32Float: [Int32: Float] {
-    get { _storage.value(atIndex: 10, hasBit: (5, 16)) }
+    get { _storage.value(atIndex: 10, hasBit: (163, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (5, 16))
+      _storage.updateValue(atIndex: 10, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (163, 16))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 10, hasBit: (5, 16), as: [Int32: Float].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (5, 16)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 10, hasBit: (163, 16), as: [Int32: Float].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (163, 16)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapInt32Double: [Int32: Double] {
-    get { _storage.value(atIndex: 11, hasBit: (5, 32)) }
+    get { _storage.value(atIndex: 11, hasBit: (163, 32)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (5, 32))
+      _storage.updateValue(atIndex: 11, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (163, 32))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 11, hasBit: (5, 32), as: [Int32: Double].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (5, 32)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 11, hasBit: (163, 32), as: [Int32: Double].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (163, 32)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapBoolBool: [Bool: Bool] {
-    get { _storage.value(atIndex: 12, hasBit: (5, 64)) }
+    get { _storage.value(atIndex: 12, hasBit: (163, 64)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (5, 64))
+      _storage.updateValue(atIndex: 12, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (163, 64))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 12, hasBit: (5, 64), as: [Bool: Bool].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (5, 64)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 12, hasBit: (163, 64), as: [Bool: Bool].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (163, 64)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapStringString: [String: String] {
-    get { _storage.value(atIndex: 13, hasBit: (5, 128)) }
+    get { _storage.value(atIndex: 13, hasBit: (163, 128)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (5, 128))
+      _storage.updateValue(atIndex: 13, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (163, 128))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 13, hasBit: (5, 128), as: [String: String].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (5, 128)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 13, hasBit: (163, 128), as: [String: String].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (163, 128)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapStringBytes: [String: Data] {
-    get { _storage.value(atIndex: 14, hasBit: (6, 1)) }
+    get { _storage.value(atIndex: 14, hasBit: (164, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 1))
+      _storage.updateValue(atIndex: 14, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (164, 1))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 14, hasBit: (6, 1), as: [String: Data].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (6, 1)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 14, hasBit: (164, 1), as: [String: Data].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (164, 1)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapStringMessage: [String: SwiftProtoTesting_Message3] {
-    get { _storage.value(atIndex: 15, hasBit: (6, 2)) }
+    get { _storage.value(atIndex: 15, hasBit: (164, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 2))
+      _storage.updateValue(atIndex: 15, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (164, 2))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 15, hasBit: (6, 2), as: [String: SwiftProtoTesting_Message3].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (6, 2)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 15, hasBit: (164, 2), as: [String: SwiftProtoTesting_Message3].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (164, 2)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapInt32Bytes: [Int32: Data] {
-    get { _storage.value(atIndex: 16, hasBit: (6, 4)) }
+    get { _storage.value(atIndex: 16, hasBit: (164, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 4))
+      _storage.updateValue(atIndex: 16, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (164, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 16, hasBit: (6, 4), as: [Int32: Data].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (6, 4)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 16, hasBit: (164, 4), as: [Int32: Data].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (164, 4)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapInt32Enum: [Int32: SwiftProtoTesting_Message3.Enum] {
-    get { _storage.value(atIndex: 17, hasBit: (6, 8)) }
+    get { _storage.value(atIndex: 17, hasBit: (164, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 17, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 8))
+      _storage.updateValue(atIndex: 17, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (164, 8))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 17, hasBit: (6, 8), as: [Int32: SwiftProtoTesting_Message3.Enum].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (6, 8)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 17, hasBit: (164, 8), as: [Int32: SwiftProtoTesting_Message3.Enum].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (164, 8)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var mapInt32Message: [Int32: SwiftProtoTesting_Message3] {
-    get { _storage.value(atIndex: 18, hasBit: (6, 16)) }
+    get { _storage.value(atIndex: 18, hasBit: (164, 16)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 18, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (6, 16))
+      _storage.updateValue(atIndex: 18, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (164, 16))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 18, hasBit: (6, 16), as: [Int32: SwiftProtoTesting_Message3].self)
-      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (6, 16)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMap(&_storage, atIndex: 18, hasBit: (164, 16), as: [Int32: SwiftProtoTesting_Message3].self)
+      defer { _storage.finishMutableMap(at: _protobuf_ptr, hasBit: (164, 16)) }
       yield &_protobuf_ptr.pointee
     }
   }
@@ -940,7 +940,11 @@ nonisolated struct SwiftProtoTesting_Message3: @unchecked Swift.Sendable {
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 nonisolated struct SwiftProtoTesting_Msg3NoStorage: @unchecked Swift.Sendable {
@@ -948,10 +952,9 @@ nonisolated struct SwiftProtoTesting_Msg3NoStorage: @unchecked Swift.Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T0()
 }
 
 nonisolated struct SwiftProtoTesting_Msg3UsesStorage: @unchecked Swift.Sendable {
@@ -984,7 +987,11 @@ nonisolated struct SwiftProtoTesting_Msg3UsesStorage: @unchecked Swift.Sendable 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// Names that match protocols - No Storage
@@ -994,33 +1001,23 @@ nonisolated struct SwiftProtoTesting_Msg3NamesNoStorage: @unchecked Swift.Sendab
   // methods supported on all messages.
 
   var isInitialized_p: Int32 {
-    get { _storage.value(at: 4, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, hasBit: (12, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != 0, hasBit: (12, 1)) }
   }
 
   var debugDescription_p: Int32 {
-    get { _storage.value(at: 8, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 4, hasBit: (12, 2)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (12, 2)) }
   }
 
   var hasValue_p: Int32 {
-    get { _storage.value(at: 12, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: newValue != 0, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 8, hasBit: (12, 4)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (12, 4)) }
   }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T16()
 }
 
 /// Names that match protocols - No Storage
@@ -1030,53 +1027,57 @@ nonisolated struct SwiftProtoTesting_Msg3NamesUsesStorage: @unchecked Swift.Send
   // methods supported on all messages.
 
   var isInitialized_p: Int32 {
-    get { _storage.value(at: 4, hasBit: (0, 2)) }
+    get { _storage.value(at: 0, hasBit: (8, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 2))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != 0, hasBit: (8, 2))
     }
   }
 
   var debugDescription_p: Int32 {
-    get { _storage.value(at: 8, hasBit: (0, 4)) }
+    get { _storage.value(at: 4, hasBit: (8, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: newValue != 0, hasBit: (0, 4))
+      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (8, 4))
     }
   }
 
   /// Recursive class, forces _StorageClass
   var value: SwiftProtoTesting_Msg3UsesStorage {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 1)) }
+    get { _storage.messageValue(atIndex: 0, hasBit: (8, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (8, 1))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 1), as: SwiftProtoTesting_Msg3UsesStorage.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (8, 1), as: SwiftProtoTesting_Msg3UsesStorage.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `value` has been explicitly set.
-  var hasValue: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasValue: Swift.Bool { _storage.isPresent(hasBit: (8, 1)) }
   /// Clears the value of `value`. Subsequent reads from it will return its default value.
   mutating func clearValue() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (8, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Msg3UsesStorage.self, hasBit: (0, 1))
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Msg3UsesStorage.self, hasBit: (8, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftProtoTesting_Message3: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0(\u{1}\0F\0\0\0\0@\u{1}\0\0\u{10}\0\0\u{11}\0\0\u{13}\0\0\u{2}\0\0\u{2}\0\0\u{2}\0\0\u{1}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0H\0\0\u{2}\0\0\0\u{3}\u{3}\0\0\0\0\u{14}\0\0\u{3}\0\0\0\u{d}\u{4}\0\0\0\0P\0\0\u{4}\0\0\0\u{4}\u{5}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{11}\u{6}\0\0\0\0X\0\0\u{6}\0\0\0\u{12}\u{7}\0\0\0\0\u{1c}\0\0\u{7}\0\0\0\u{7}\u{8}\0\0\0\0`\0\0\u{8}\0\0\0\u{6}\u{9}\0\0\0\0 \0\0\u{9}\0\0\0\u{f}\u{a}\0\0\0\0h\0\0\u{a}\0\0\0\u{10}\u{b}\0\0\0\0$\0\0\u{b}\0\0\0\u{2}\u{c}\0\0\0\0p\0\0\u{c}\0\0\0\u{1}\u{d}\0\0\0\0\u{c}\0\0\u{d}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{e}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{f}\0\0\0\u{c}\u{12}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{13}\0\0\0\0(\0\0\u{10}\0\u{1}\0\u{e}\u{1f}\0\0\0(\0\0\u{10}\u{11}\0\0\0\u{5} \0\0\0(\u{1}\0\u{10}\u{12}\0\0\0\u{3}!\0\0\0(\u{2}\0\u{10}\u{13}\0\0\0\u{d}\"\0\0\0(\u{3}\0\u{10}\u{14}\0\0\0\u{4}#\0\0\0(\u{4}\0\u{10}\u{15}\0\0\0\u{11}$\0\0\0(\u{5}\0\u{10}\u{16}\0\0\0\u{12}%\0\0\0(\u{6}\0\u{10}\u{17}\0\0\0\u{7}&\0\0\0(\u{7}\0\u{10}\u{18}\0\0\0\u{6}'\0\0\0(\u{8}\0\u{10}\u{19}\0\0\0\u{f}(\0\0\0(\u{9}\0\u{10}\u{1a}\0\0\0\u{10})\0\0\0(\u{a}\0\u{10}\u{1b}\0\0\0\u{2}*\0\0\0(\u{b}\0\u{10}\u{1c}\0\0\0\u{1}+\0\0\0(\u{c}\0\u{10}\u{1d}\0\0\0\u{8},\0\0\0\u{8}\u{d}\0\u{10}\u{1e}\0\0\0\u{9}-\0\0\0\u{8}\u{e}\0\u{10}\u{1f}\0\0\0\u{c}0\0\0\0\u{8}\u{f}\0\u{10} \0\u{2}\0\u{b}1\0\0\0(\u{10}\0\u{10}!\0\u{1}\0\u{e}3\0\0\0\0,\0\0w\u{7f}\0\0\u{5}4\0\0\0\0x\0\0w\u{7f}\0\0\u{3}5\0\0\0\00\0\0w\u{7f}\0\0\u{d}6\0\0\0\0\0\u{1}\0w\u{7f}\0\0\u{4}7\0\0\0\04\0\0w\u{7f}\0\0\u{11}8\0\0\0\0\u{8}\u{1}\0w\u{7f}\0\0\u{12}9\0\0\0\08\0\0w\u{7f}\0\0\u{7}:\0\0\0\0\u{10}\u{1}\0w\u{7f}\0\0\u{6};\0\0\0\0<\0\0w\u{7f}\0\0\u{f}<\0\0\0\0\u{18}\u{1}\0w\u{7f}\0\0\u{10}=\0\0\0\0@\0\0w\u{7f}\0\0\u{2}>\0\0\0\0 \u{1}\0w\u{7f}\0\0\u{1}?\0\0\0\0\u{d}\0\0w\u{7f}\0\0\u{8}@\0\0\0\0\u{1}\0@w\u{7f}\0\0\u{9}A\0\0\0\0\u{1}\0Pw\u{7f}\0\0\u{c}D\0\0\0\0\u{1}\00w\u{7f}\u{2}\0\u{b}E\0\0\0\0D\0\0w\u{7f}\u{1}\0\u{e}F\0\0\0\u{10}\0\0 \"\0\u{3}\0\u{b}G\0\0\0\u{10}\u{1}\0 #\0\u{4}\0\u{b}H\0\0\0\u{10}\u{2}\0 $\0\u{5}\0\u{b}I\0\0\0\u{10}\u{3}\0 %\0\u{6}\0\u{b}J\0\0\0\u{10}\u{4}\0 &\0\u{7}\0\u{b}K\0\0\0\u{10}\u{5}\0 '\0\u{8}\0\u{b}L\0\0\0\u{10}\u{6}\0 (\0\u{9}\0\u{b}M\0\0\0\u{10}\u{7}\0 )\0\u{a}\0\u{b}N\0\0\0\u{10}\u{8}\0 *\0\u{b}\0\u{b}O\0\0\0\u{10}\u{9}\0 +\0\u{c}\0\u{b}P\0\0\0\u{10}\u{a}\0 ,\0\u{d}\0\u{b}Q\0\0\0\u{10}\u{b}\0 -\0\u{e}\0\u{b}R\0\0\0\u{10}\u{c}\0 .\0\u{f}\0\u{b}S\0\0\0\u{10}\u{d}\0 /\0\u{10}\0\u{b}T\0\0\0\u{10}\u{e}\0 0\0\u{11}\0\u{b}U\0\0\0\u{10}\u{f}\0 1\0\u{12}\0\u{b}V\0\0\0\u{10}\u{10}\0 2\0\u{13}\0\u{b}W\0\0\0\u{10}\u{11}\0 3\0\u{14}\0\u{b}X\0\0\0\u{10}\u{12}\0 4\0\u{15}\0\u{b}\u{1c}\0swift_proto_testing.Message3"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0%\u{1}\0F\0\0\0\0@\u{1}\0\0\u{10}\0\0\u{11}\0\0\u{13}\0\0\u{2}\0\0\u{2}\0\0\u{2}\0\0\u{1}\0\0\0\0d\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\0\0\u{2}\0\0\0\u{3}\u{3}\0\0\0\0h\0\0\u{3}\0\0\0\u{d}\u{4}\0\0\0\0\u{8}\0\0\u{4}\0\0\0\u{4}\u{5}\0\0\0\0l\0\0\u{5}\0\0\0\u{11}\u{6}\0\0\0\0\u{10}\0\0\u{6}\0\0\0\u{12}\u{7}\0\0\0\0p\0\0\u{7}\0\0\0\u{7}\u{8}\0\0\0\0\u{18}\0\0\u{8}\0\0\0\u{6}\u{9}\0\0\0\0t\0\0\u{9}\0\0\0\u{f}\u{a}\0\0\0\0 \0\0\u{a}\0\0\0\u{10}\u{b}\0\0\0\0x\0\0\u{b}\0\0\0\u{2}\u{c}\0\0\0\0(\0\0\u{c}\0\0\0\u{1}\u{d}\0\0\0\0\u{1c}\u{1}\0\u{d}\0\0\0\u{8}\u{e}\0\0\0\0\0\0@\u{e}\0\0\0\u{9}\u{f}\0\0\0\0\0\0P\u{f}\0\0\0\u{c}\u{12}\0\0\0\0\0\00\0\0\u{2}\0\u{b}\u{13}\0\0\0\0|\0\0\u{10}\0\u{1}\0\u{e}\u{1f}\0\0\0(\0\0\u{10}\u{11}\0\0\0\u{5} \0\0\0(\u{1}\0\u{10}\u{12}\0\0\0\u{3}!\0\0\0(\u{2}\0\u{10}\u{13}\0\0\0\u{d}\"\0\0\0(\u{3}\0\u{10}\u{14}\0\0\0\u{4}#\0\0\0(\u{4}\0\u{10}\u{15}\0\0\0\u{11}$\0\0\0(\u{5}\0\u{10}\u{16}\0\0\0\u{12}%\0\0\0(\u{6}\0\u{10}\u{17}\0\0\0\u{7}&\0\0\0(\u{7}\0\u{10}\u{18}\0\0\0\u{6}'\0\0\0(\u{8}\0\u{10}\u{19}\0\0\0\u{f}(\0\0\0(\u{9}\0\u{10}\u{1a}\0\0\0\u{10})\0\0\0(\u{a}\0\u{10}\u{1b}\0\0\0\u{2}*\0\0\0(\u{b}\0\u{10}\u{1c}\0\0\0\u{1}+\0\0\0(\u{c}\0\u{10}\u{1d}\0\0\0\u{8},\0\0\0\u{8}\u{d}\0\u{10}\u{1e}\0\0\0\u{9}-\0\0\0\u{8}\u{e}\0\u{10}\u{1f}\0\0\0\u{c}0\0\0\0\u{8}\u{f}\0\u{10} \0\u{2}\0\u{b}1\0\0\0(\u{10}\0\u{10}!\0\u{1}\0\u{e}3\0\0\0\0\0\u{1}\0\u{1f}\u{7f}\0\0\u{5}4\0\0\0\00\0\0\u{1f}\u{7f}\0\0\u{3}5\0\0\0\0\u{4}\u{1}\0\u{1f}\u{7f}\0\0\u{d}6\0\0\0\08\0\0\u{1f}\u{7f}\0\0\u{4}7\0\0\0\0\u{8}\u{1}\0\u{1f}\u{7f}\0\0\u{11}8\0\0\0\0@\0\0\u{1f}\u{7f}\0\0\u{12}9\0\0\0\0\u{c}\u{1}\0\u{1f}\u{7f}\0\0\u{7}:\0\0\0\0H\0\0\u{1f}\u{7f}\0\0\u{6};\0\0\0\0\u{10}\u{1}\0\u{1f}\u{7f}\0\0\u{f}<\0\0\0\0P\0\0\u{1f}\u{7f}\0\0\u{10}=\0\0\0\0\u{14}\u{1}\0\u{1f}\u{7f}\0\0\u{2}>\0\0\0\0X\0\0\u{1f}\u{7f}\0\0\u{1}?\0\0\0\0\u{1d}\u{1}\0\u{1f}\u{7f}\0\0\u{8}@\0\0\0\0\u{1}\0@\u{1f}\u{7f}\0\0\u{9}A\0\0\0\0\u{1}\0P\u{1f}\u{7f}\0\0\u{c}D\0\0\0\0\u{1}\00\u{1f}\u{7f}\u{2}\0\u{b}E\0\0\0\0\u{18}\u{1}\0\u{1f}\u{7f}\u{1}\0\u{e}F\0\0\0\u{10}\0\0 \"\0\u{3}\0\u{b}G\0\0\0\u{10}\u{1}\0 #\0\u{4}\0\u{b}H\0\0\0\u{10}\u{2}\0 $\0\u{5}\0\u{b}I\0\0\0\u{10}\u{3}\0 %\0\u{6}\0\u{b}J\0\0\0\u{10}\u{4}\0 &\0\u{7}\0\u{b}K\0\0\0\u{10}\u{5}\0 '\0\u{8}\0\u{b}L\0\0\0\u{10}\u{6}\0 (\0\u{9}\0\u{b}M\0\0\0\u{10}\u{7}\0 )\0\u{a}\0\u{b}N\0\0\0\u{10}\u{8}\0 *\0\u{b}\0\u{b}O\0\0\0\u{10}\u{9}\0 +\0\u{c}\0\u{b}P\0\0\0\u{10}\u{a}\0 ,\0\u{d}\0\u{b}Q\0\0\0\u{10}\u{b}\0 -\0\u{e}\0\u{b}R\0\0\0\u{10}\u{c}\0 .\0\u{f}\0\u{b}S\0\0\0\u{10}\u{d}\0 /\0\u{10}\0\u{b}T\0\0\0\u{10}\u{e}\0 0\0\u{11}\0\u{b}U\0\0\0\u{10}\u{f}\0 1\0\u{12}\0\u{b}V\0\0\0\u{10}\u{10}\0 2\0\u{13}\0\u{b}W\0\0\0\u{10}\u{11}\0 3\0\u{14}\0\u{b}X\0\0\0\u{10}\u{12}\0 4\0\u{15}\0\u{b}\u{1c}\0swift_proto_testing.Message3"
   private static let _protobuf_reflectionData: Swift.StaticString = "`\u{1d}\0\00?a]u!n \u{7f}\u{1}\u{1c}\u{14}k\u{1e}\u{b}\r\t _\u{19}\r\u{1a}$\u{7}8\u{2}2yE\u{b})\nE|\u{18}\u{1c}<\u{11}V\u{6}@+F\u{16}k\u{14}\t8\tMj\u{4}\nW%z~\u{5}-\\&tUN\u{10}'\u{13}\r>)\u{12}{\u{18}\u{6}i\u{1b}\u{11}\u{f}hp\u{2};I\u{6}YbU\u{e}zZ\u{14}m\u{1a}URd3\u{e}\u{13}&\u{4}w\u{7}\"\u{f}kiy0VU\u{14}\u{13}+Mc\0aK<'4\u{15}\u{b}U*-\u{1}8h\u{16}SS[dQ\u{3}\u{7f}gD\u{f}y\u{e}Ro\u{13},E2n\u{17}cal>,\u{7f}1p\u{17}[)$b\0j8_!\u{1a}W+x\u{1b}ARB23[!2f\tKY\u{4}VOl/\0M;!q8,\u{5}=@\u{3}\u{3}pfe*\u{1a}s+\u{15}w^\u{1b} q\"ww\n\u{19},\u{18}6<q`\u{1a}(\03g-ITp]BNL\u{1d}\u{1c}R}i#\u{c}9[|#\u{7}E\u{12}Xd?J?u\u{4}#o\u{14}G]V\u{1a}2y\u{1b}\rN74\u{b}?\u{14}\\,9`\u{1b}\"KMO\u{7f}_\u{15}#,\u{6}G\u{f}V\u{f}gp\u{10}D\u{1c}\u{e}[\u{1a}\u{4}xB\u{1b}`{\u{16}CI?KW\u{1d}:\u{1f}h%(griXh\u{5}\0<7Ctq\\|q[\u{b}r!\nhv2UOvzPjKZ\u{18}[hG-q$cut!\u{18}&'0\u{12}A#sl2y\u{6}a?y|TC8\u{14}g6?1\u{8}[%I\u{12}#q\u{11}hBh\0?,1k {|WS0xW7c0\u{6}U\u{e}D%\u{1d}A6\u{4}32vZZ.?T@pZ>><EAr7wm\u{5}z\\Wv6c_\u{13}\\\u{1c}GE\u{16}I;e\u{1}D)d\u{10}y\u{f}#62U*+(\u{1c}h\tm#o\u{1},&4\u{18}=n\u{18}\"\u{6}T\01\u{17}\u{5}T:\u{7}AVCT\u{1e}\u{8}f\0\t6`9\u{1}#@mR_r\u{1c}b\u{12}\0(4Jz#-ZU@0/A\u{12}Fey\u{1f}4X?96e\0n2 0\u{7f}$(\u{1e}Gm |\u{17}\u{3}P\u{13}.\u{16}\u{15}\\F 1\u{14}\u{1}9%k\u{17} !\u{1}3}|lPx\u{7f}\u{2}\re\u{e}:'R\u{1f}O$\u{15}lC\u{7}\u{19}>\u{7f}%T,)O\r,H j\nP\u{1f}c\u{c}\u{14}\u{18}PZN]wy=cZY4<\r7}#J\tTt7oPpd+I;\u{1f}-M`\u{4}t\t|\u{1a}wX#]\\5g>\u{7}<\u{8}\u{7}s\"is4/^iUR;%&\u{18}`l\u{6}v7b\u{14}O#\u{1}DuJO\u{19}\u{4}_vX9i?wD\u{16}\u{5}X?\u{1c}dKdT\u{1f}\u{2}\u{12}\u{f}\u{f};Q6`HG#Zwz7\nHtb\u{2}$?n\u{1b}r,\"0\u{4}X'cEwt)L&L2-HD;ElPD\u{1b}Hq[Va4\u{c}\u{b}\u{3}+\u{18}=\u{e}#}@E5{b\u{8}\u{1d}B't\nc\u{16}'LY_ phK0\u{19}\u{1e}=,|W\u{13}Y/r\u{e}6v9\u{6}~Y\u{12}\u{19}.s \u{17}\u{3}su`\u{10}2C\u{1d}\"N\u{e}*l8\u{1e}E\u{5}>zs<9f0T\u{1a}S\u{3}\u{b}xc\"T3e!Kc\u{7f}nN\u{16}m\u{2}$\u{1b}C\u{1e}$T%\u{11}I\n\u{16}%B?+F\u{16}w9GEH+QUma\u{10}+\0i\u{16}!i:,\u{8}\u{18}\u{13}\u{15}RZ`\u{1e}e}h\u{1}R/sZ\u{1f}9\u{1b}\u{10}\u{12}\u{11}0^D=:D)\u{4}\u{1}*fk;\u{1d}MaEX\u{18},;~x2U*1f5\u{11}|)F\\SxLQ\u{1}.$5o\u{1b}W0\u{c}@4$hS\u{19}\"R#usn\rrH\u{f}eoCzIM0\u{b}gf<\u{f}8A5W\u{6}e0zn(\u{1e})ewe<\u{1d}CWbgL/\u{15}\"mRH+\u{7f}\u{10}\0b2Mf (^\u{c}v61q\u{2}[z\n\u{7}=\\UE3\u{14}&<-V,X\u{16}A\u{11}M,1\u{b}<\u{11}\u{1f}\n\"{kg(_\u{1d}\u{17}\\kv1\u{b})\u{1a}nQ\u{16}Fb`\u{e}\u{2}>\0\0*J\u{14}k@g\u{e}[\u{11}tZe\u{1a}K8(\u{3}9(:\u{c}'&WR+\u{1e}\u{1a}\tB&\u{6}):L`\u{b}:3j\"\u{7}L\u{16}\u{18}a~\u{1f}$bCLKgH\u{1d}k\u{6}/\u{b}>\u{17}\u{1a}\u{7f}r\u{3}e-+\u{17}6\u{e}u9-fGrx-\u{3}uGsiM<dvU\nh\u{1e};D+\u{1d}\u{17}s\u{7f}=k\u{f}@T\u{12}orN\u{7f}\"oc\u{1b}:\u{11}\u{8}gp{X(!1ag3BkA\u{2}O\u{14}2*F\u{1d}\u{7f}~<'jO\u{5}Y\u{c}\u{14}\u{7}cLY\u{15}\u{15})LKyX\u{1f}LI\tPv\u{c}Rzp2\u{6}\u{e}k\u{3}\u{15}\rP@e,zmr\u{1f}><\u{1e}\u{15}\n\u{2}wwXUbVk6EXyC2Fg\u{c}7\u{e},Z\u{1b}\u{15}7LX#};\u{2}3[\u{14}y#W\u{14}i*JdoYCG8Af\u{10}!a>L9\u{3}Sj\u{10}\u{19}TT6o^~$H3)G0?.f\u{8}ye\u{b};ckR%\u{19}w]v\u{6}\u{17}M\08\u{17}\u{13}>kb\u{7},Q81c%&\u{18}L\u{7f}*M,ol \u{1d};Y~A+Ny\u{f}f\u{7}F \u{17}\u{14}!\rJ(.#L 3Wh/\u{4}%neB]X\u{14}1$\u{17}\u{7}_@6CF:IM\"\u{8}ms\u{1b}EfI2\u{6}k\u{19}\u{5}na(|\u{13}SV_x/Yr,>-O5st\u{b}^gR/#,FaW\u{5}sf:\u{15}Bc4oiej\n=A.q\u{1a}\"\u{1d}j\u{4}cu)P s\u{e}P\\\u{8}'Jj>\u{6}\u{1c}u`b0\u{7}WWA95\u{1e}F\u{e}nl\u{1d}\u{c}P&\u{10}2\rSLJMo-\u{16}{w\"tr*2y\u{10}g\u{1d}=ZG=a\u{3}*nu^\u{14}7@F\u{1f}%]\u{e}P\t\u{16}\u{18}X\u{13}_ra\u{1c}\u{3}@Fp\u{1f}x e\u{5}\u{19}VwDYw*$v\u{6}T,\u{1e}NI\0\0\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -1107,31 +1108,31 @@ nonisolated extension SwiftProtoTesting_Message3: SwiftProtobuf.GeneratedMessage
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-  private static let _protobuf_mapEntrySchema_MapInt32Int32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}/\0swift_proto_testing.Message3.MapInt32Int32Entry"
+  private static let _protobuf_mapEntrySchema_MapInt32Int32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}/\0swift_proto_testing.Message3.MapInt32Int32Entry"
   private static let _protobuf_mapEntrySchema_MapInt32Int32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32Int32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapInt64Int64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{3}/\0swift_proto_testing.Message3.MapInt64Int64Entry"
+  private static let _protobuf_mapEntrySchema_MapInt64Int64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{3}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{3}/\0swift_proto_testing.Message3.MapInt64Int64Entry"
   private static let _protobuf_mapEntrySchema_MapInt64Int64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt64Int64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt64Field.self, valueType: SwiftProtobuf.ProtobufMapInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapUint32Uint32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{d}1\0swift_proto_testing.Message3.MapUint32Uint32Entry"
+  private static let _protobuf_mapEntrySchema_MapUint32Uint32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{d}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{d}1\0swift_proto_testing.Message3.MapUint32Uint32Entry"
   private static let _protobuf_mapEntrySchema_MapUint32Uint32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapUint32Uint32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt32Field.self, valueType: SwiftProtobuf.ProtobufMapUInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapUint64Uint64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{4}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{4}1\0swift_proto_testing.Message3.MapUint64Uint64Entry"
+  private static let _protobuf_mapEntrySchema_MapUint64Uint64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{4}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{4}1\0swift_proto_testing.Message3.MapUint64Uint64Entry"
   private static let _protobuf_mapEntrySchema_MapUint64Uint64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapUint64Uint64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt64Field.self, valueType: SwiftProtobuf.ProtobufMapUInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapSint32Sint32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{11}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{11}1\0swift_proto_testing.Message3.MapSint32Sint32Entry"
+  private static let _protobuf_mapEntrySchema_MapSint32Sint32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{11}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{11}1\0swift_proto_testing.Message3.MapSint32Sint32Entry"
   private static let _protobuf_mapEntrySchema_MapSint32Sint32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSint32Sint32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapSint64Sint64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{12}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{12}1\0swift_proto_testing.Message3.MapSint64Sint64Entry"
+  private static let _protobuf_mapEntrySchema_MapSint64Sint64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{12}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{12}1\0swift_proto_testing.Message3.MapSint64Sint64Entry"
   private static let _protobuf_mapEntrySchema_MapSint64Sint64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSint64Sint64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt64Field.self, valueType: SwiftProtobuf.ProtobufMapInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapFixed32Fixed32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{7}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{7}3\0swift_proto_testing.Message3.MapFixed32Fixed32Entry"
+  private static let _protobuf_mapEntrySchema_MapFixed32Fixed32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{7}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{7}3\0swift_proto_testing.Message3.MapFixed32Fixed32Entry"
   private static let _protobuf_mapEntrySchema_MapFixed32Fixed32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFixed32Fixed32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt32Field.self, valueType: SwiftProtobuf.ProtobufMapUInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapFixed64Fixed64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{6}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{6}3\0swift_proto_testing.Message3.MapFixed64Fixed64Entry"
+  private static let _protobuf_mapEntrySchema_MapFixed64Fixed64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{6}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{6}3\0swift_proto_testing.Message3.MapFixed64Fixed64Entry"
   private static let _protobuf_mapEntrySchema_MapFixed64Fixed64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapFixed64Fixed64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapUInt64Field.self, valueType: SwiftProtobuf.ProtobufMapUInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{f}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{f}5\0swift_proto_testing.Message3.MapSfixed32Sfixed32Entry"
+  private static let _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{f}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{f}5\0swift_proto_testing.Message3.MapSfixed32Sfixed32Entry"
   private static let _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSfixed32Sfixed32Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapInt32Field.self)
-  private static let _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry_string: Swift.StaticString = "\0\u{18}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{10}\u{2}\0\0\0\0\u{10}\0\0\u{1}\0\0\0\u{10}5\0swift_proto_testing.Message3.MapSfixed64Sfixed64Entry"
+  private static let _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry_string: Swift.StaticString = "\0\u{11}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{10}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{10}5\0swift_proto_testing.Message3.MapSfixed64Sfixed64Entry"
   private static let _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapSfixed64Sfixed64Entry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt64Field.self, valueType: SwiftProtobuf.ProtobufMapInt64Field.self)
-  private static let _protobuf_mapEntrySchema_MapInt32FloatEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{2}/\0swift_proto_testing.Message3.MapInt32FloatEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32FloatEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{2}/\0swift_proto_testing.Message3.MapInt32FloatEntry"
   private static let _protobuf_mapEntrySchema_MapInt32FloatEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32FloatEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapFloatField.self)
-  private static let _protobuf_mapEntrySchema_MapInt32DoubleEntry_string: Swift.StaticString = "\0\u{10}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{1}0\0swift_proto_testing.Message3.MapInt32DoubleEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32DoubleEntry_string: Swift.StaticString = "\0\u{d}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0\0\u{1}\0\0\0\u{1}0\0swift_proto_testing.Message3.MapInt32DoubleEntry"
   private static let _protobuf_mapEntrySchema_MapInt32DoubleEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32DoubleEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapDoubleField.self)
-  private static let _protobuf_mapEntrySchema_MapBoolBoolEntry_string: Swift.StaticString = "\0\u{3}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{1}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{2}\0\0\u{1}\0\0\0\u{8}-\0swift_proto_testing.Message3.MapBoolBoolEntry"
+  private static let _protobuf_mapEntrySchema_MapBoolBoolEntry_string: Swift.StaticString = "\0\u{3}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{1}\0\0\u{1}\0\0\0\u{8}-\0swift_proto_testing.Message3.MapBoolBoolEntry"
   private static let _protobuf_mapEntrySchema_MapBoolBoolEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapBoolBoolEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapBoolField.self, valueType: SwiftProtobuf.ProtobufMapBoolField.self)
   private static let _protobuf_mapEntrySchema_MapStringStringEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\u{2}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\0\0\0\0\u{9}\u{2}\0\0\0\0\u{1}\0@\u{1}\0\0\0\u{9}1\0swift_proto_testing.Message3.MapStringStringEntry"
   private static let _protobuf_mapEntrySchema_MapStringStringEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringStringEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapStringField.self)
@@ -1139,15 +1140,12 @@ nonisolated extension SwiftProtoTesting_Message3: SwiftProtobuf.GeneratedMessage
   private static let _protobuf_mapEntrySchema_MapStringBytesEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringBytesEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapDataField.self)
   private static let _protobuf_mapEntrySchema_MapStringMessageEntry_string: Swift.StaticString = "\0\u{1}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}2\0swift_proto_testing.Message3.MapStringMessageEntry"
   private static let _protobuf_mapEntrySchema_MapStringMessageEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapStringMessageEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapStringField.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtoTesting_Message3>.self)
-  private static let _protobuf_mapEntrySchema_MapInt32BytesEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0P\u{1}\0\0\0\u{c}/\0swift_proto_testing.Message3.MapInt32BytesEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32BytesEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\0\0P\u{1}\0\0\0\u{c}/\0swift_proto_testing.Message3.MapInt32BytesEntry"
   private static let _protobuf_mapEntrySchema_MapInt32BytesEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32BytesEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapDataField.self)
-  private static let _protobuf_mapEntrySchema_MapInt32EnumEntry_string: Swift.StaticString = "\0\u{c}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}.\0swift_proto_testing.Message3.MapInt32EnumEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32EnumEntry_string: Swift.StaticString = "\0\u{9}\0@\u{2}\0\0\0\0@\0\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}.\0swift_proto_testing.Message3.MapInt32EnumEntry"
   private static let _protobuf_mapEntrySchema_MapInt32EnumEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32EnumEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapEnumField<SwiftProtoTesting_Message3.Enum>.self)
-  private static let _protobuf_mapEntrySchema_MapInt32MessageEntry_string: Swift.StaticString = "\0\u{8}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0swift_proto_testing.Message3.MapInt32MessageEntry"
+  private static let _protobuf_mapEntrySchema_MapInt32MessageEntry_string: Swift.StaticString = "\0\u{5}\0@\u{2}\0\0\0\0@\u{1}\0\0\u{3}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\0\00\0\0\u{1}\0\u{b}1\0swift_proto_testing.Message3.MapInt32MessageEntry"
   private static let _protobuf_mapEntrySchema_MapInt32MessageEntry = SwiftProtobuf.MessageSchema(schema: _protobuf_mapEntrySchema_MapInt32MessageEntry_string, forMapEntryWithKeyType: SwiftProtobuf.ProtobufMapInt32Field.self, valueType: SwiftProtobuf.ProtobufMapMessageField<SwiftProtoTesting_Message3>.self)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_Message3.Enum {
@@ -1160,10 +1158,7 @@ nonisolated extension SwiftProtoTesting_Msg3NoStorage: SwiftProtobuf.GeneratedMe
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\0\0\0\0\0\0\0\0@\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0!\0swift_proto_testing.Msg3NoStorage"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\0\0\0\0_Si=ArYy^\u{15}d\0\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T0>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_Msg3UsesStorage: SwiftProtobuf.GeneratedMessage {
@@ -1178,23 +1173,17 @@ nonisolated extension SwiftProtoTesting_Msg3UsesStorage: SwiftProtobuf.Generated
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_Msg3NamesNoStorage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{3}\0\0\0\0@\0\0\0\u{4}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}&\0swift_proto_testing.Msg3NamesNoStorage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{d}\0\0\u{3}\0\0\0\0@\0\0\0\u{4}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5}&\0swift_proto_testing.Msg3NamesNoStorage"
   private static let _protobuf_reflectionData: Swift.StaticString = ",\u{1}\0\0 ?m\u{15}\u{19}Zs5&L\u{6}\u{10}al;tE#CwgH\u{f}.\u{19}94(: s%\u{1f}\u{18}[c\u{b}*NIKd,8\u{19}CIX\u{13}\u{15}=zHAN\u{7f}'_\u{5}8\u{7f}\u{15}B:}dt%B\t,\u{1c}\u{19}IBC#\u{13}?O{\u{7f}$<\u{f}Jy{\u{6}RI.F\u{11}\u{18}\u{11}\u{1d}w'\u{8}P&`\u{3}j+1\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T16>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_Msg3NamesUsesStorage: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0\0\u{3}\0\0\0\0@\u{1}\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5}\u{3}\0\0\0\0\0\00\0\0\u{1}\0\u{b}(\0swift_proto_testing.Msg3NamesUsesStorage"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{9}\0\0\u{3}\0\0\0\0@\u{1}\0\0\u{4}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\u{1}\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{2}\0\0\0\u{5}\u{3}\0\0\0\0\0\00\0\0\u{1}\0\u{b}(\0swift_proto_testing.Msg3NamesUsesStorage"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{18}\u{1}\0\0 _\u{19}3-Z[,E\u{3} r4S/sdWie\u{3}[8\u{14}\u{13}vg\u{15}!<\u{b}&F\u{7f}?@C\u{3}\u{7}Uh^F`\u{6}\0:I\u{8}XunQ%G}\u{17}+N0.Y{\u{13}tr\u{1}\u{3}\u{3})\u{1d}n\u{19}8\u{c}\u{1}%\u{b}1 \n!G~!\u{2}@ox\u{1f}?&#;@~\u{b}\0"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -1205,7 +1194,4 @@ nonisolated extension SwiftProtoTesting_Msg3NamesUsesStorage: SwiftProtobuf.Gene
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

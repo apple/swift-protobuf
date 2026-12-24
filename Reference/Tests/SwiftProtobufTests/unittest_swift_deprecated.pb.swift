@@ -78,78 +78,82 @@ nonisolated struct SwiftProtoTesting_Deprecated_MyMsg: @unchecked Swift.Sendable
   ///
   /// NOTE: This field was marked as deprecated in the .proto file.
   var stringField: String {
-    get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 2)) }
+    get { _storage.value(atIndex: 0, default: String(), hasBit: (4, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (4, 2))
     }
   }
   /// Returns true if `stringField` has been explicitly set.
-  var hasStringField: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasStringField: Swift.Bool { _storage.isPresent(hasBit: (4, 2)) }
   /// Clears the value of `stringField`. Subsequent reads from it will return its default value.
   mutating func clearStringField() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (4, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 2))
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (4, 2))
   }
 
   /// NOTE: This field was marked as deprecated in the .proto file.
   var intField: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1))
     }
   }
   /// Returns true if `intField` has been explicitly set.
-  var hasIntField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasIntField: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `intField`. Subsequent reads from it will return its default value.
   mutating func clearIntField() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (4, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1))
   }
 
   /// NOTE: This field was marked as deprecated in the .proto file.
   var fixedField: [UInt32] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 8)) }
+    get { _storage.value(atIndex: 0, hasBit: (4, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 8))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 8), as: [UInt32].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (4, 8), as: [UInt32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 8)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   /// NOTE: This field was marked as deprecated in the .proto file.
   var msgField: SwiftProtoTesting_Deprecated_MyMsg {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 4)) }
+    get { _storage.messageValue(atIndex: 0, hasBit: (4, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (4, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 4), as: SwiftProtoTesting_Deprecated_MyMsg.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (4, 4), as: SwiftProtoTesting_Deprecated_MyMsg.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `msgField` has been explicitly set.
-  var hasMsgField: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasMsgField: Swift.Bool { _storage.isPresent(hasBit: (4, 4)) }
   /// Clears the value of `msgField`. Subsequent reads from it will return its default value.
   mutating func clearMsgField() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    guard _storage.isPresent(hasBit: (4, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Deprecated_MyMsg.self, hasBit: (0, 4))
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Deprecated_MyMsg.self, hasBit: (4, 4))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 /// Marking extension fields (scoped to a message) as deprecated.
@@ -158,10 +162,9 @@ nonisolated struct SwiftProtoTesting_Deprecated_MsgScope: @unchecked Swift.Senda
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T0()
 }
 
 /// Whole message marked as deprecated.
@@ -173,75 +176,79 @@ nonisolated struct SwiftProtoTesting_Deprecated_MyMsg2: @unchecked Swift.Sendabl
   // methods supported on all messages.
 
   var stringField: String {
-    get { _storage.value(atIndex: 0, default: String(), hasBit: (0, 2)) }
+    get { _storage.value(atIndex: 0, default: String(), hasBit: (4, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (4, 2))
     }
   }
   /// Returns true if `stringField` has been explicitly set.
-  var hasStringField: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasStringField: Swift.Bool { _storage.isPresent(hasBit: (4, 2)) }
   /// Clears the value of `stringField`. Subsequent reads from it will return its default value.
   mutating func clearStringField() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
+    guard _storage.isPresent(hasBit: (4, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (0, 2))
+    _storage.clearValue(atIndex: 0, type: String.self, hasBit: (4, 2))
   }
 
   var intField: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, default: 0, hasBit: (4, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (4, 1))
     }
   }
   /// Returns true if `intField` has been explicitly set.
-  var hasIntField: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasIntField: Swift.Bool { _storage.isPresent(hasBit: (4, 1)) }
   /// Clears the value of `intField`. Subsequent reads from it will return its default value.
   mutating func clearIntField() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
+    guard _storage.isPresent(hasBit: (4, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
+    _storage.clearValue(at: 0, type: Int32.self, hasBit: (4, 1))
   }
 
   var fixedField: [UInt32] {
-    get { _storage.value(atIndex: 0, hasBit: (0, 8)) }
+    get { _storage.value(atIndex: 0, hasBit: (4, 8)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 8))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 8))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (0, 8), as: [UInt32].self)
-      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (0, 8)) }
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableRepeated(&_storage, atIndex: 0, hasBit: (4, 8), as: [UInt32].self)
+      defer { _storage.finishMutableRepeated(at: _protobuf_ptr, hasBit: (4, 8)) }
       yield &_protobuf_ptr.pointee
     }
   }
 
   var msgField: SwiftProtoTesting_Deprecated_MyMsg2 {
-    get { _storage.messageValue(atIndex: 0, hasBit: (0, 4)) }
+    get { _storage.messageValue(atIndex: 0, hasBit: (4, 4)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (0, 4))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: true, hasBit: (4, 4))
     }
     _modify {
-      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (0, 4), as: SwiftProtoTesting_Deprecated_MyMsg2.self)
+      let _protobuf_ptr = SwiftProtobuf.MessageStorage.prepareMutableMessage(&_storage, atIndex: 0, hasBit: (4, 4), as: SwiftProtoTesting_Deprecated_MyMsg2.self)
       defer { Swift.withExtendedLifetime(_storage) {} }
       yield &_protobuf_ptr.pointee
     }
   }
   /// Returns true if `msgField` has been explicitly set.
-  var hasMsgField: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasMsgField: Swift.Bool { _storage.isPresent(hasBit: (4, 4)) }
   /// Clears the value of `msgField`. Subsequent reads from it will return its default value.
   mutating func clearMsgField() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
+    guard _storage.isPresent(hasBit: (4, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Deprecated_MyMsg2.self, hasBit: (0, 4))
+    _storage.clearValue(atIndex: 0, type: SwiftProtoTesting_Deprecated_MyMsg2.self, hasBit: (4, 4))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Extension support defined in unittest_swift_deprecated.proto.
@@ -466,7 +473,7 @@ nonisolated extension SwiftProtoTesting_Deprecated_MyEnum2 {
 }
 
 nonisolated extension SwiftProtoTesting_Deprecated_MyMsg: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0 \u{4}\0\0\u{1}\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{3}\0\0\0\u{8}\0\0\u{10}\u{3}\0\0\0\u{7}\u{4}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}$\0swift_proto_testing.deprecated.MyMsg"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0 \u{4}\0\0\u{1}\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{3}\0\0\0\u{8}\0\0\u{10}\u{3}\0\0\0\u{7}\u{4}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}$\0swift_proto_testing.deprecated.MyMsg"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\u{1}\0\00\u{7f}H8}[\u{7}\u{f}+l\u{5}dS&\t\u{16}}COH{Z*d\u{1a}\u{1e}\u{e}r\u{1b}Z_\u{c}veWwzyTD\u{12}#Do7\u{c}3\"G@\u{1f}@B\"$6u86d*ySIDD~9\u{6}#\u{16}=\u{19}a|C#[QYD\u{1}xI6\n\u{14}<a3\u{e}\u{15}\u{8}J.\u{3}/*\u{7f}NLNVz qD~,p\u{2}"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -477,23 +484,17 @@ nonisolated extension SwiftProtoTesting_Deprecated_MyMsg: SwiftProtobuf.Generate
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftProtoTesting_Deprecated_MsgScope: SwiftProtobuf.GeneratedMessage {
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\0\0\0\0\0\0\0\0@\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0'\0swift_proto_testing.deprecated.MsgScope"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\0\0\0\0_Si=ArYy^\u{15}d\0\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T0>.perform)
 }
 
 nonisolated extension SwiftProtoTesting_Deprecated_MyMsg2: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{8}\0\0\u{4}\0\0\u{1}\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{3}\0\0\0\u{8}\0\0\u{10}\u{3}\0\0\0\u{7}\u{4}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}%\0swift_proto_testing.deprecated.MyMsg2"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{5}\0\0\u{4}\0\0\u{1}\0\0\u{3}\0\0\u{5}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\u{1}\0\0\0\0\0\u{1}\0\0\0\0\0\0@\u{1}\0\0\0\u{9}\u{2}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{3}\0\0\0\u{8}\0\0\u{10}\u{3}\0\0\0\u{7}\u{4}\0\0\0\0\0\00\u{2}\0\u{1}\0\u{b}%\0swift_proto_testing.deprecated.MyMsg2"
   private static let _protobuf_reflectionData: Swift.StaticString = "H\u{1}\0\00\u{7f}H8}[\u{7}\u{f}+l\u{5}dS&\t\u{16}}COH{Z*d\u{1a}\u{1e}\u{e}r\u{1b}Z_\u{c}veWwzyTD\u{12}#Do7\u{c}3\"G@\u{1f}@B\"$6u86d*ySIDD~9\u{6}#\u{16}=\u{19}a|C#[QYD\u{1}xI6\n\u{14}<a3\u{e}\u{15}\u{8}J.\u{3}/*\u{7f}NLNVz qD~,p\u{2}"
 
   static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
@@ -504,7 +505,4 @@ nonisolated extension SwiftProtoTesting_Deprecated_MyMsg2: SwiftProtobuf.Generat
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }

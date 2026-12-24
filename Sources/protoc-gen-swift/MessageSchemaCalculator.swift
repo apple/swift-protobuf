@@ -8,26 +8,22 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Implements the logic that computes the in-memory layout of a message and
-/// the string representation used to encode it in the generated message.
+/// Implements the logic that computes the in-memory layout of a message and the string representation used to encode it
+/// in the generated message.
 ///
 // -----------------------------------------------------------------------------
 
 import SwiftProtobuf
 
-/// Iterates over the fields of a message to compute the encoded schema string that will be emitted
-/// into generated code.
+/// Iterates over the fields of a message to compute the encoded schema string that will be emitted into generated code.
 package struct MessageSchemaCalculator {
-    /// Manages the generation of the Swift string literal that encodes the message schema in the
-    /// generated source.
+    /// Manages the generation of the Swift string literal that encodes the message schema in the generated source.
     private var schemaWriter: SchemaWriter
 
-    /// Collects submessage information as it is encountered while iterating over the fields of the
-    /// message.
+    /// Collects submessage information as it is encountered while iterating over the fields of the message.
     private var submessageOrEnumCollector = SubmessageOrEnumCollector()
 
-    /// The Swift string literal (without surrounding quotes) that encodes the message schema in
-    /// the generated source.
+    /// The Swift string literal (without surrounding quotes) that encodes the message schema in the generated source.
     var schemaLiteral: String {
         schemaWriter.schemaCode
     }
@@ -35,19 +31,23 @@ package struct MessageSchemaCalculator {
     /// The raw UTF-8 bytes of the encoded message schema, exposed for testing.
     package var schemaBytes: [UInt8] { schemaWriter.bytes }
 
-    /// The fully-qualified names of all submessages used by the message whose schema is being
-    /// calculated.
+    /// The byte offset of the has-bits subregion within the message's in-memory storage.
+    package let hasBitsOffset: Int
+
+    /// The total byte size of the fixed-size trivial storage region (scalars, oneof discriminators, and has-bits).
+    package let stableSize: Int
+
+    /// The fully-qualified names of all submessages used by the message whose schema is being calculated.
     ///
-    /// The first element in this array corresponds to the submessage with index 1, and the rest
-    /// increase accordingly.
+    /// The first element in this array corresponds to the submessage with index 1, and the rest increase accordingly.
     var submessageOrEnumFields: [SubmessageOrEnumField] {
         submessageOrEnumCollector.usedFields.sorted { $0.value.index < $1.value.index }.map { $0.value }
     }
 
     /// Creates a new message schema calculator for a message containing the given fields.
     ///
-    /// - Throws: `GenerationError` if the message cannot be represented by the schema encoding
-    ///   (for example, if it has too many fields or its storage layout is too large).
+    /// - Throws: `GenerationError` if the message cannot be represented by the schema encoding (for example, if it has
+    ///   too many fields or its storage layout is too large).
     package init(
         fullyQualifiedName: String,
         fieldsSortedByNumber: [any FieldGenerator],
@@ -95,6 +95,7 @@ package struct MessageSchemaCalculator {
         var requiredCount = 0
         var explicitPresenceCount = 0
         var hasBitIndex: UInt16 = 0
+        var nonOneofFields = [(field: any FieldGenerator, index: UInt16)]()
         var deferredOneofMembers = [any FieldGenerator]()
         let nonOneofFieldCount = fieldsSortedByNumber.lazy.filter { $0.oneofIndex == nil }.count
         guard nonOneofFieldCount <= maxHasBitCount else {
@@ -106,8 +107,7 @@ package struct MessageSchemaCalculator {
             if field.oneofIndex != nil {
                 deferredOneofMembers.append(field)
             } else {
-                // The presence is just the has-bit index.
-                field.presence = .hasBit(hasBitIndex)
+                nonOneofFields.append((field, hasBitIndex))
                 hasBitIndex += 1
 
                 if field.isRequired {
@@ -127,37 +127,10 @@ package struct MessageSchemaCalculator {
             "internal error: explicitPresenceCount should not be higher than the number of fields outside of a oneof"
         )
 
-        // Compute the byte offset following the has-bits. Only fields outside of a oneof have
-        // has-bits.
-        var byteOffset = (nonOneofFieldCount + 7) / 8
-
-        // If any oneofs are present in the message, allocate a `UInt32` for each one that will be
-        // used to record the field number of the currently set member field. These are placed
-        // immediately after the has-bits (modulo alignment).
-        if !deferredOneofMembers.isEmpty {
-            let misalignment = byteOffset % MemoryLayout<UInt32>.alignment
-            if misalignment != 0 {
-                byteOffset += MemoryLayout<UInt32>.alignment - misalignment
-            }
-            var maxOneofIndex = -1
-            for field in deferredOneofMembers {
-                let oneofIndex = field.oneofIndex!
-                precondition(oneofIndex >= 0, "internal error: oneof index should not be negative")
-                let (scaledOneofIndex, overflowedMultiply) = oneofIndex.multipliedReportingOverflow(
-                    by: MemoryLayout<UInt32>.stride
-                )
-                let (oneofOffset, overflowedAdd) = byteOffset.addingReportingOverflow(scaledOneofIndex)
-                guard !overflowedMultiply, !overflowedAdd, oneofOffset <= maxPresenceValue else {
-                    throw layoutError("the storage offset for a oneof exceeds \(maxPresenceValue) bytes.")
-                }
-                field.presence = .oneofMember(UInt16(oneofOffset))
-                maxOneofIndex = max(maxOneofIndex, oneofIndex)
-            }
-            byteOffset += (maxOneofIndex + 1) * MemoryLayout<UInt32>.stride
-        }
-
         // Group fields into their respective storage buckets.
-        var stableFields = [any FieldGenerator]()
+        var stable8Fields = [any FieldGenerator]()
+        var stable4Fields = [any FieldGenerator]()
+        var stable1Fields = [any FieldGenerator]()
         var repeatedFields = [any FieldGenerator]()
         var mapFields = [any FieldGenerator]()
         var messageFields = [any FieldGenerator]()
@@ -167,7 +140,12 @@ package struct MessageSchemaCalculator {
         for field in fieldsSortedByNumber {
             switch field.storageBucket {
             case .stable:
-                stableFields.append(field)
+                switch field.stableStride {
+                case 8: stable8Fields.append(field)
+                case 4: stable4Fields.append(field)
+                case 1: stable1Fields.append(field)
+                default: preconditionFailure("Unexpected stable stride \(field.stableStride)")
+                }
             case .repeated:
                 repeatedFields.append(field)
             case .map:
@@ -183,26 +161,99 @@ package struct MessageSchemaCalculator {
             }
         }
 
-        // Lay out stable-size fields. Since stable-size fields only have sizes of 1, 4, or 8 bytes
-        // (which are identical on 32-bit and 64-bit platforms), their layout is 100% target-independent.
-        let stableFieldsSortedByStorage = stableFields.sorted { $0.stableStride < $1.stableStride }
-        for field in stableFieldsSortedByStorage {
-            let stride = field.stableStride
+        // Lay out the trivial prefix alignment-descending (`8-byte -> oneofs -> 4-byte -> 1-byte ->
+        // has-bits`) to eliminate leading padding before 64-bit fields and pack small messages
+        // tightly. If a message has so many 64-bit fields that placing oneof discriminators after
+        // them would exceed the 14-bit oneof offset limit (8,191 bytes), place the oneof
+        // discriminators at offset 0 before the 64-bit fields instead.
+        var byteOffset = 0
+        var maxOneofIndex = -1
+        for field in deferredOneofMembers {
+            let oneofIndex = field.oneofIndex!
+            precondition(oneofIndex >= 0, "internal error: oneof index should not be negative")
+            let (scaledOneofIndex, overflowedMultiply) = oneofIndex.multipliedReportingOverflow(
+                by: MemoryLayout<UInt32>.stride
+            )
+            guard !overflowedMultiply, scaledOneofIndex <= maxPresenceValue else {
+                throw layoutError("the storage offset for a oneof exceeds \(maxPresenceValue) bytes.")
+            }
+            maxOneofIndex = max(maxOneofIndex, oneofIndex)
+        }
+
+        let stable8Bytes = stable8Fields.count * MemoryLayout<UInt64>.stride
+        let placeOneofsFirst: Bool
+        if !deferredOneofMembers.isEmpty {
+            let (maxOneofOffsetAfterStable8, overflowed) = stable8Bytes.addingReportingOverflow(
+                maxOneofIndex * MemoryLayout<UInt32>.stride
+            )
+            placeOneofsFirst = overflowed || maxOneofOffsetAfterStable8 > maxPresenceValue
+        } else {
+            placeOneofsFirst = false
+        }
+
+        func layOutOneofs() throws {
+            guard !deferredOneofMembers.isEmpty else { return }
+            let misalignment = byteOffset % MemoryLayout<UInt32>.alignment
+            if misalignment != 0 {
+                byteOffset += MemoryLayout<UInt32>.alignment - misalignment
+            }
+            for field in deferredOneofMembers {
+                let oneofIndex = field.oneofIndex!
+                let (scaledOneofIndex, overflowedMultiply) = oneofIndex.multipliedReportingOverflow(
+                    by: MemoryLayout<UInt32>.stride
+                )
+                let (oneofOffset, overflowedAdd) = byteOffset.addingReportingOverflow(scaledOneofIndex)
+                guard !overflowedMultiply, !overflowedAdd, oneofOffset <= maxPresenceValue else {
+                    throw layoutError("the storage offset for a oneof exceeds \(maxPresenceValue) bytes.")
+                }
+                field.presence = .oneofMember(UInt16(oneofOffset))
+            }
+            byteOffset += (maxOneofIndex + 1) * MemoryLayout<UInt32>.stride
+        }
+
+        var collector = SubmessageOrEnumCollector()
+
+        func layOutStable(_ fields: [any FieldGenerator], stride: Int) throws {
+            guard !fields.isEmpty else { return }
             let misalignment = byteOffset % stride
             if misalignment != 0 {
                 byteOffset += stride - misalignment
             }
-            guard byteOffset <= maxStableFieldOffset else {
-                throw layoutError("the storage offset for field \(field.number) exceeds \(maxStableFieldOffset) bytes.")
+            for field in fields {
+                guard byteOffset <= maxStableFieldOffset else {
+                    throw layoutError(
+                        "the storage offset for field \(field.number) exceeds \(maxStableFieldOffset) bytes."
+                    )
+                }
+                field.storageOffsetOrIndex = byteOffset
+                byteOffset += stride
+                collector.collect(field)
             }
-            field.storageOffsetOrIndex = byteOffset
-            byteOffset += stride
-            submessageOrEnumCollector.collect(field)
         }
+
+        if placeOneofsFirst {
+            try layOutOneofs()
+            try layOutStable(stable8Fields, stride: 8)
+        } else {
+            try layOutStable(stable8Fields, stride: 8)
+            try layOutOneofs()
+        }
+        try layOutStable(stable4Fields, stride: 4)
+        try layOutStable(stable1Fields, stride: 1)
+
+        // Place has-bits at the end of the trivial prefix (1-byte aligned, no trailing padding).
+        let hasBitsOffset = byteOffset
+        self.hasBitsOffset = hasBitsOffset
+        for (field, index) in nonOneofFields {
+            field.presence = .hasBit(index: index, byteOffset: hasBitsOffset + Int(index) / 8)
+        }
+        byteOffset += (nonOneofFieldCount + 7) / 8
+
         let stableSize = byteOffset
         guard stableSize <= maxStableSize else {
             throw layoutError("the fixed-size storage exceeds \(maxStableSize) bytes.")
         }
+        self.stableSize = stableSize
 
         // The runtime computes the starting offset of each non-empty unstable-size bucket and
         // stores it in 16 bits, so check that those offsets fit using the largest (64-bit)
@@ -223,7 +274,7 @@ package struct MessageSchemaCalculator {
         func assignIndices(to bucket: [any FieldGenerator]) {
             for (index, field) in bucket.enumerated() {
                 field.storageOffsetOrIndex = index
-                submessageOrEnumCollector.collect(field)
+                collector.collect(field)
             }
         }
         assignIndices(to: repeatedFields)
@@ -231,6 +282,7 @@ package struct MessageSchemaCalculator {
         assignIndices(to: messageFields)
         assignIndices(to: stringFields)
         assignIndices(to: bytesFields)
+        self.submessageOrEnumCollector = collector
         guard submessageOrEnumCollector.usedFields.count <= maxSubmessageOrEnumIndex else {
             throw layoutError("references more than \(maxSubmessageOrEnumIndex) distinct message or enum types.")
         }
@@ -283,9 +335,9 @@ package struct MessageSchemaCalculator {
     /// - Parameters:
     ///   - extensionField: The extension field whose schema should be written.
     ///   - extensionName: The fully-qualified name of the extension.
-    ///   - isMessageSetExtension: Whether the extension extends a message that uses the message
-    ///     set wire format. Such extensions can use field numbers up to `Int32.max`, since their
-    ///     field number is encoded as the `type_id` of a message set item rather than in a tag.
+    ///   - isMessageSetExtension: Whether the extension extends a message that uses the message set wire format. Such
+    ///     extensions can use field numbers up to `Int32.max`, since their field number is encoded as the `type_id` of
+    ///     a message set item rather than in a tag.
     /// - Throws: `GenerationError` if the extension cannot be represented by the schema encoding.
     package init(extensionField: any FieldGenerator, extensionName: String, isMessageSetExtension: Bool = false) throws
     {
@@ -302,6 +354,8 @@ package struct MessageSchemaCalculator {
         }
         submessageOrEnumCollector.collect(extensionField)
 
+        self.hasBitsOffset = 0
+        self.stableSize = 0
         self.schemaWriter = .init()
         schemaWriter.writeBase128Int(0, byteWidth: 1)
         schemaWriter.writeBase128Int(packedFieldNumberAndMode(of: extensionField), byteWidth: 5)
@@ -318,12 +372,11 @@ package struct MessageSchemaCalculator {
     }
 }
 
-/// Returns the 35-bit value that is written as the 5-byte base-128 integer at the start of a field
-/// schema.
+/// Returns the 35-bit value that is written as the 5-byte base-128 integer at the start of a field schema.
 ///
-/// The field number occupies the low 31 bits (bytes 0-3 and bits 0-2 of byte 4), and the field mode
-/// occupies bits 3-6 of byte 4. Since byte 4 holds bits 28-34 of the value, the raw field mode (whose
-/// bits are already positioned relative to byte 4) is shifted left by 28.
+/// The field number occupies the low 31 bits (bytes 0-3 and bits 0-2 of byte 4), and the field mode occupies bits 3-6
+/// of byte 4. Since byte 4 holds bits 28-34 of the value, the raw field mode (whose bits are already positioned
+/// relative to byte 4) is shifted left by 28.
 private func packedFieldNumberAndMode(of field: any FieldGenerator) -> UInt64 {
     UInt64(field.number) | (UInt64(field.fieldMode.rawValue) << 28)
 }
@@ -331,17 +384,16 @@ private func packedFieldNumberAndMode(of field: any FieldGenerator) -> UInt64 {
 /// The maximum number of fields in a message.
 private let maxFieldCount = 65_536
 
-/// The largest field number for regular fields and extensions, which is the largest field number
-/// that fits in a wire format tag.
+/// The largest field number for regular fields and extensions, which is the largest field number that fits in a wire
+/// format tag.
 private let maxFieldNumber = 0x1FFF_FFFF
 
-/// The largest field number for extensions of messages that use the message set wire format. Their
-/// field numbers are encoded as the `int32` `type_id` of a message set item, and the field schema
-/// has room for 31 bits.
+/// The largest field number for extensions of messages that use the message set wire format. Their field numbers are
+/// encoded as the `int32` `type_id` of a message set item, and the field schema has room for 31 bits.
 private let maxMessageSetExtensionFieldNumber = Int(Int32.max)
 
-/// The largest value that can be stored in the 14-bit presence slot of a field schema (has-bit
-/// indices and `oneof` offsets are encoded as signed 14-bit values).
+/// The largest value that can be stored in the 14-bit presence slot of a field schema (has-bit indices and `oneof`
+/// offsets are encoded as signed 14-bit values).
 private let maxPresenceValue = 0x1FFF
 
 /// The maximum number of has-bits (i.e., fields that are not `oneof` members) in a message.
@@ -350,8 +402,7 @@ private let maxHasBitCount = maxPresenceValue + 1
 /// The largest byte offset of a stable-size field (18 bits; the storage bucket uses the rest).
 private let maxStableFieldOffset = 0x3_FFFF
 
-/// The largest size of the stable-size storage region (19 bits; the extensibility mode uses the
-/// rest).
+/// The largest size of the stable-size storage region (19 bits; the extensibility mode uses the rest).
 private let maxStableSize = 0x7_FFFF
 
 /// The largest submessage or enum index (a 2-byte base-128 integer).
@@ -360,15 +411,13 @@ private let maxSubmessageOrEnumIndex = 0x3FFF
 /// The longest fully-qualified message or extension name (a 2-byte base-128 length).
 private let maxNameLength = 0x3FFF
 
-/// Collects the message and enum types referenced by a message whose schema is being generated,
-/// assigning each one a unique index that will be used when looking them up by the runtime.
+/// Collects the message and enum types referenced by a message whose schema is being generated, assigning each one a
+/// unique index that will be used when looking them up by the runtime.
 private struct SubmessageOrEnumCollector {
-    /// Tracks the field numbers of any submessage fields and the corresponding index of that
-    /// submessage.
+    /// Tracks the field numbers of any submessage fields and the corresponding index of that submessage.
     var fieldNumberToIndexMap: [Int: Int] = [:]
 
-    /// Tracks which submessage types have already been encountered, along with their field
-    /// generator and index.
+    /// Tracks which submessage types have already been encountered, along with their field generator and index.
     var usedFields: [SubmessageOrEnumReference: SubmessageOrEnumField] = [:]
 
     /// Tracks the index that will be assigned to the next newly encountered submessage.

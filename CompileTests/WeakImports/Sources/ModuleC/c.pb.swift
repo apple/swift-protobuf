@@ -60,25 +60,29 @@ public nonisolated struct Test_MessageC: @unchecked Swift.Sendable {
   // methods supported on all messages.
 
   public var id: Int32 {
-    get { _storage.value(at: 4, hasBit: (0, 1)) }
+    get { _storage.value(at: 0, hasBit: (4, 1)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: newValue != 0, hasBit: (0, 1))
+      _storage.updateValue(at: 0, to: newValue, willBeSet: newValue != 0, hasBit: (4, 1))
     }
   }
 
   public var detail: String {
-    get { _storage.value(atIndex: 0, hasBit: (0, 2)) }
+    get { _storage.value(atIndex: 0, hasBit: (4, 2)) }
     set {
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (0, 2))
+      _storage.updateValue(atIndex: 0, to: newValue, willBeSet: !newValue.isEmpty, hasBit: (4, 2))
     }
   }
 
   public init() { self._storage = Self.messageSchema.defaultStorage }
 
   private var _storage: SwiftProtobuf.MessageStorage
-  public mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  public func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+  public mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? {
+    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+    return _storage
+  }
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -101,9 +105,6 @@ nonisolated extension Test_EnumC {
 
 nonisolated extension Test_MessageC: SwiftProtobuf.GeneratedMessage {
   public static let messageSchema = SwiftProtobuf.MessageSchema.resolveGenerated(getter: __test_DMessageC_getMessageSchema, witnessThunk: __test_DMessageC_getMessageWitness, mapWitnessThunk: __test_DMessageC_getMapWitness)
-
-  public func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 @_spi(ForGeneratedCodeOnly)

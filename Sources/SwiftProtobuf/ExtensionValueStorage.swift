@@ -67,11 +67,8 @@ import Foundation
         case .string:
             return (MemoryLayout<String>.size, MemoryLayout<String>.alignment)
         case .group, .message:
-            // Every table-driven `Message` struct wraps a single `MessageStorage` reference.
-            return (
-                MemoryLayout<SwiftProtobuf_ImplicitWeakMessage>.size,
-                MemoryLayout<SwiftProtobuf_ImplicitWeakMessage>.alignment
-            )
+            let msgSchema = schema.messageSchema
+            return (msgSchema.messageSize, msgSchema.messageAlignment)
         default:
             // All remaining scalar types (`Bool`, 32-bit/64-bit numbers, enum raw values) are at
             // most 8 bytes and always fit in `InlineStorage`.
@@ -89,7 +86,10 @@ import Foundation
         switch field.rawFieldType {
         case .bytes: return isStoredInline(Data.self)
         case .string: return isStoredInline(String.self)
-        case .group, .message: return isStoredInline(SwiftProtobuf_ImplicitWeakMessage.self)
+        case .group, .message:
+            let msgSchema = schema.messageSchema
+            return msgSchema.messageSize <= MemoryLayout<InlineStorage>.size
+                && msgSchema.messageAlignment <= MemoryLayout<InlineStorage>.alignment
         default: return true
         }
     }
@@ -153,27 +153,34 @@ import Foundation
     /// storage for `schema`.
     ///
     /// The closure must initialize the pointed-to storage with a valid value matching `schema` (for example via a
-    /// message or enum witness) before returning, because `deinit` will deinitialize that storage when this value is
-    /// destroyed.
+    /// message or enum witness) before returning normally, because `deinit` will deinitialize that storage when this
+    /// value is destroyed. If `initializer` throws, it must leave the pointed-to storage uninitialized; any fallback
+    /// heap allocation is freed and `deinit` is not called.
     @usableFromInline
     init(
         initializingSchema schema: ExtensionSchema,
-        with initializer: (UnsafeMutableRawPointer) -> Void
-    ) {
+        with initializer: (UnsafeMutableRawPointer) throws -> Void
+    ) rethrows {
         self.schema = schema
         if Self.isValueStoredInline(for: schema) {
-            self.storage = (0, 0, 0)
-            withUnsafeMutableBytes(of: &self.storage) { bytes in
-                initializer(bytes.baseAddress!)
-                _ = bytes.bindMemory(to: InlineStorage.self)
+            var inlineStorage: InlineStorage = (0, 0, 0)
+            try withUnsafeMutableBytes(of: &inlineStorage) { bytes in
+                defer { _ = bytes.bindMemory(to: InlineStorage.self) }
+                try initializer(bytes.baseAddress!)
             }
+            self.storage = inlineStorage
         } else {
             let layout = Self.valueLayout(for: schema)
             let pointer = UnsafeMutableRawPointer.allocate(
                 byteCount: layout.size,
                 alignment: layout.alignment
             )
-            initializer(pointer)
+            do {
+                try initializer(pointer)
+            } catch {
+                pointer.deallocate()
+                throw error
+            }
             self.storage = Self.packHeapPointer(pointer)
         }
     }
@@ -234,7 +241,7 @@ import Foundation
             case .bytes: pointer.bindMemory(to: Data.self, capacity: 1).deinitialize(count: 1)
             case .string: pointer.bindMemory(to: String.self, capacity: 1).deinitialize(count: 1)
             case .group, .message:
-                ext.messageSchema.invokeWitness(.messageDeinitialize(pointer: pointer))
+                ext.messageSchema.invokeWitness(.directMessageDeinitialize(pointer: pointer))
             default:
                 // Ignore trivial fields; no deinitialization is necessary.
                 break
@@ -268,7 +275,7 @@ import Foundation
                 return rebound.baseAddress!.pointee
             }
         } else {
-            return Self.unpackHeapPointer(from: storage).assumingMemoryBound(to: Value.self).pointee
+            return Self.unpackHeapPointer(from: storage).bindMemory(to: Value.self, capacity: 1).pointee
         }
     }
 
@@ -324,7 +331,7 @@ import Foundation
                 return try body(rebound.baseAddress!)
             }
         } else {
-            return try body(Self.unpackHeapPointer(from: storage).assumingMemoryBound(to: Value.self))
+            return try body(Self.unpackHeapPointer(from: storage).bindMemory(to: Value.self, capacity: 1))
         }
     }
 }

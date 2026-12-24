@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Any is tricky.  Some of the more interesting cases:
+/// Any is tricky. Some of the more interesting cases:
 /// * Transcoding protobuf to/from JSON with or without the schema being known
 /// * Any fields that contain well-known or user-defined types
 /// * Any fields that contain Any fields
@@ -59,9 +59,9 @@ final class Test_Any: XCTestCase {
         XCTAssertEqual(encoded, recoded)
     }
 
-    /// The typeURL prefix should be ignored for purposes of determining the actual type.
-    /// The prefix is only used for dynamically loading type data from a remote server
-    /// (There are currently no such servers, and no plans to build any.)
+    /// The typeURL prefix should be ignored for purposes of determining the actual type. The prefix is only used for
+    /// dynamically loading type data from a remote server (There are currently no such servers, and no plans to build
+    /// any.)
     ///
     /// This test verifies that we can decode an Any with a different prefix
     func test_Any_different_prefix() throws {
@@ -93,9 +93,9 @@ final class Test_Any: XCTestCase {
         XCTAssertEqual(encoded, recoded)
     }
 
-    /// The typeURL prefix should be ignored for purposes of determining the actual type.
-    /// The prefix is only used for dynamically loading type data from a remote server
-    /// (There are currently no such servers, and no plans to build any.)
+    /// The typeURL prefix should be ignored for purposes of determining the actual type. The prefix is only used for
+    /// dynamically loading type data from a remote server (There are currently no such servers, and no plans to build
+    /// any.)
     ///
     /// This test verifies that we can decode an Any with an empty prefix
     func test_Any_noprefix() throws {
@@ -127,8 +127,8 @@ final class Test_Any: XCTestCase {
         XCTAssertEqual(encoded, recoded)
     }
 
-    /// Though Google discourages this, we should be able to match and decode an Any
-    /// if the typeURL holds just the type name:
+    /// Though Google discourages this, we should be able to match and decode an Any if the typeURL holds just the type
+    /// name:
     func test_Any_shortesttype() throws {
         let encoded: [UInt8] = [
             8, 12, 18, 38, 10, 32, 115, 119, 105, 102, 116, 95, 112, 114, 111, 116, 111, 95, 116, 101, 115, 116, 105,
@@ -2586,10 +2586,6 @@ struct ConflictingImportMessage: SwiftProtobuf.Message, Sendable {
     var unknownFields = SwiftProtobuf.UnknownStorage()
 
     init() {}
-
-    func _protobuf_messageStorage(accessToken: MessageStorageToken) -> AnyObject { fatalError() }
-
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken) {}
 
     func _protobuf_extensionStorageImpl() -> AnyObject { fatalError() }
 

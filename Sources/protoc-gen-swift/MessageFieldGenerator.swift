@@ -19,6 +19,7 @@ import SwiftProtobufPluginLibrary
 class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
     private let generatorOptions: GeneratorOptions
     private let namer: SwiftProtobufNamer
+    private let ownerUsesInlineStorage: Bool
 
     private let hasFieldPresence: Bool
     private let swiftName: String
@@ -28,18 +29,9 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
     private let swiftDefaultValue: String
     private let comments: String
 
-    var presence: FieldPresence = .hasBit(0)
+    var presence: FieldPresence = .hasBit(index: 0, byteOffset: 0)
 
     var oneofIndex: Int? { nil }
-
-    private var hasBitIndex: Int {
-        switch presence {
-        case .hasBit(let index):
-            return Int(index)
-        case .oneofMember:
-            preconditionFailure("oneof members should be handled by OneofGenerator.MemberFieldGenerator")
-        }
-    }
 
     private var isMap: Bool { fieldDescriptor.isMap }
 
@@ -62,12 +54,14 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
     init(
         descriptor: FieldDescriptor,
         generatorOptions: GeneratorOptions,
-        namer: SwiftProtobufNamer
+        namer: SwiftProtobufNamer,
+        ownerUsesInlineStorage: Bool = false
     ) {
         precondition(descriptor.realContainingOneof == nil)
 
         self.generatorOptions = generatorOptions
         self.namer = namer
+        self.ownerUsesInlineStorage = ownerUsesInlineStorage
 
         hasFieldPresence = descriptor.hasPresence
         let names = namer.messagePropertyNames(
@@ -87,7 +81,8 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             let swiftSingularType = descriptor.swiftSingularType(namer: namer)
             submessageOrEnumReference = .message(
                 swiftTypeName: swiftSingularType,
-                protoFullName: descriptor.messageType!.fullName
+                protoFullName: descriptor.messageType!.fullName,
+                isBundled: descriptor.messageType!.file.isBundledProto
             )
         case .message:
             if descriptor.isMap {
@@ -96,9 +91,15 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
                 let valueKind: SubmessageOrEnumReference.MapValueKind
                 switch valueDescriptor.type {
                 case .group, .message:
-                    valueKind = .message(protoFullName: valueDescriptor.messageType!.fullName)
+                    valueKind = .message(
+                        protoFullName: valueDescriptor.messageType!.fullName,
+                        isBundled: valueDescriptor.messageType!.file.isBundledProto
+                    )
                 case .enum:
-                    valueKind = .enum(protoFullName: valueDescriptor.enumType!.fullName)
+                    valueKind = .enum(
+                        protoFullName: valueDescriptor.enumType!.fullName,
+                        isBundled: valueDescriptor.enumType!.file.isBundledProto
+                    )
                 default:
                     valueKind = .other
                 }
@@ -107,14 +108,16 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
                 let swiftSingularType = descriptor.swiftSingularType(namer: namer)
                 submessageOrEnumReference = .message(
                     swiftTypeName: swiftSingularType,
-                    protoFullName: descriptor.messageType!.fullName
+                    protoFullName: descriptor.messageType!.fullName,
+                    isBundled: descriptor.messageType!.file.isBundledProto
                 )
             }
         case .enum:
             let swiftSingularType = descriptor.swiftSingularType(namer: namer)
             submessageOrEnumReference = .enum(
                 swiftTypeName: swiftSingularType,
-                protoFullName: descriptor.enumType!.fullName
+                protoFullName: descriptor.enumType!.fullName,
+                isBundled: descriptor.enumType!.file.isBundledProto
             )
         default:
             submessageOrEnumReference = nil
@@ -125,8 +128,15 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
 
     func generateInterface(printer p: inout SourcePrinter) {
         // Compute the byte offset and mask for the field's has-bit.
-        let hasByte = hasBitIndex / 8
-        let hasMask = 1 << (hasBitIndex & 7)
+        let hasByte: Int
+        let hasMask: Int
+        switch presence {
+        case .hasBit(let index, let byteOffset):
+            hasByte = byteOffset
+            hasMask = 1 << (Int(index) & 7)
+        case .oneofMember:
+            preconditionFailure("oneof members should be handled by OneofGenerator.MemberFieldGenerator")
+        }
         let hasBitArgument = "hasBit: (\(hasByte), \(hasMask))"
 
         // The `willBeSet` argument to `MessageStorage.updateValue` depends on a variety of
@@ -170,33 +180,56 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
         }
 
         let atLabel = storageBucket == .stable ? "at" : "atIndex"
+        let useWeakImport = generatorOptions.experimentalWeakImports && fieldDescriptor.usesWeakImportReference
+        let inlineSubmessageKind =
+            storageBucket == .message
+            ? fieldDescriptor.messageType?.inlineStorageKind(
+                experimentalWeakImports: generatorOptions.experimentalWeakImports
+            )
+            : nil
+        let isInlineSubmessage = inlineSubmessageKind != nil
         let getCall: String
         let setCall: String
         let modifyPrepareCall: String?
         let modifyFinishCall: String?
+        var modifyIsBoxedInline = false
         switch storageBucket {
         case .message:
             // When weak imports are enabled, we generate different accessors
             // that delegate to a witness to initialize the default value (when
             // the field is not set) and to deinitialize existing values.
-            // Without weak imports, we prefer the more efficient approach of
-            // passing the metatype directly to the runtime.
-            if generatorOptions.experimentalWeakImports {
+            // Without weak imports (or for bundled well-known types, which live
+            // in `SwiftProtobuf` and are always strongly linked), we prefer the
+            // more efficient approach of passing the metatype directly to the
+            // runtime.
+            if let inlineKind = inlineSubmessageKind {
+                modifyIsBoxedInline = true
+                let storageType = "\(p.environment.pb)\(inlineKind.runtimeTypeName).self"
+                getCall =
+                    "boxedInlineMessageValue(atIndex: \(storageOffsetOrIndex), \(hasBitArgument), storage: \(storageType))"
+                setCall =
+                    "updateBoxedInlineMessageValue(atIndex: \(storageOffsetOrIndex), to: newValue, \(hasBitArgument), storage: \(storageType))"
+                modifyPrepareCall =
+                    "MessageStorage.prepareMutableBoxedInlineMessage(&_storage, atIndex: \(storageOffsetOrIndex), \(hasBitArgument), as: \(swiftType).self, storage: \(storageType))"
+                modifyFinishCall =
+                    "MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: \(storageType))"
+            } else if useWeakImport {
                 getCall = "messageValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), \(hasBitArgument))"
                 setCall =
                     "updateMessageValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasBitArgument))"
                 modifyPrepareCall =
                     "MessageStorage.prepareMutableWeakMessage(&_storage, fieldNumber: \(number), \(hasBitArgument), as: \(swiftType).self)"
+                modifyFinishCall = nil
             } else {
                 getCall = "messageValue(atIndex: \(storageOffsetOrIndex), \(hasBitArgument))"
                 setCall =
                     "updateValue(\(atLabel): \(storageOffsetOrIndex), to: newValue, \(willBeSetArgument)\(hasBitArgument))"
                 modifyPrepareCall =
                     "MessageStorage.prepareMutableMessage(&_storage, atIndex: \(storageOffsetOrIndex), \(hasBitArgument), as: \(swiftType).self)"
+                modifyFinishCall = nil
             }
-            modifyFinishCall = nil
         case .repeated
-        where generatorOptions.experimentalWeakImports
+        where useWeakImport
             && (fieldDescriptor.type == .message || fieldDescriptor.type == .group):
             getCall = "value(atIndex: \(storageOffsetOrIndex), \(hasBitArgument))"
             setCall =
@@ -205,7 +238,7 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
                 "MessageStorage.prepareMutableRepeated(&_storage, atIndex: \(storageOffsetOrIndex), \(hasBitArgument), as: \(swiftType).self)"
             modifyFinishCall =
                 "finishMutableWeakRepeated(at: _protobuf_ptr, fieldNumber: \(number), \(hasBitArgument))"
-        case .repeated where generatorOptions.experimentalWeakImports && fieldDescriptor.type == .enum:
+        case .repeated where useWeakImport && fieldDescriptor.type == .enum:
             getCall = "value(atIndex: \(storageOffsetOrIndex), \(hasBitArgument))"
             setCall =
                 "updateRepeatedEnumValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasBitArgument))"
@@ -220,7 +253,7 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             modifyPrepareCall =
                 "MessageStorage.prepareMutableRepeated(&_storage, atIndex: \(storageOffsetOrIndex), \(hasBitArgument), as: \(swiftType).self)"
             modifyFinishCall = "finishMutableRepeated(at: _protobuf_ptr, \(hasBitArgument))"
-        case .map where generatorOptions.experimentalWeakImports && isMapValueNonNativeType:
+        case .map where useWeakImport && isMapValueNonNativeType:
             getCall = "mapValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), \(hasBitArgument))"
             setCall =
                 "updateMapValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasBitArgument))"
@@ -246,15 +279,16 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
                 "updateValue(\(atLabel): \(storageOffsetOrIndex), to: newValue, \(willBeSetArgument)\(hasBitArgument))"
             modifyPrepareCall = nil
             modifyFinishCall = nil
-        case .stable where fieldDescriptor.type == .enum && generatorOptions.experimentalWeakImports:
+        case .stable where fieldDescriptor.type == .enum && useWeakImport:
             // When weak imports are enabled, we generate different accessors
             // that delegate to a witness to initialize the enum from its raw
             // value and to extract the raw value in the setter.
             let hasPresenceArgument = hasFieldPresence ? "" : "hasPresence: false, "
+            let schemaArgument = ownerUsesInlineStorage ? "schema: Self.messageSchema, " : ""
             getCall =
-                "enumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), \(defaultValueArgument)\(hasBitArgument))"
+                "enumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), \(schemaArgument)\(defaultValueArgument)\(hasBitArgument))"
             setCall =
-                "updateEnumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasPresenceArgument)\(hasBitArgument))"
+                "updateEnumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), \(schemaArgument)to: newValue, \(hasPresenceArgument)\(hasBitArgument))"
             modifyPrepareCall = nil
             modifyFinishCall = nil
         default:
@@ -267,7 +301,20 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
 
         let modifyAccessor = p.capture { p in
             guard let modifyPrepareCall else { return }
-            if let modifyFinishCall {
+            if modifyIsBoxedInline, let modifyFinishCall {
+                p.emit { v in
+                    """
+                    _modify {
+                      let _protobuf_ptr = \(v.pb)\(modifyPrepareCall)
+                      defer {
+                        \(v.pb)\(modifyFinishCall)
+                        Swift.withExtendedLifetime(_storage) {}
+                      }
+                      yield &_protobuf_ptr.pointee
+                    }
+                    """
+                }
+            } else if let modifyFinishCall {
                 p.emit { v in
                     """
                     _modify {
@@ -289,6 +336,20 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
                 }
             }
         }
+        let setterBody = p.capture { p in
+            if ownerUsesInlineStorage {
+                p.emit("set { _storage.\(setCall) }")
+            } else {
+                p.emit { v in
+                    """
+                    set {
+                      \(v.pb)MessageStorage.ensureUnique(&_storage)
+                      _storage.\(setCall)
+                    }
+                    """
+                }
+            }
+        }
         let fieldAnnotation = p.annotation(for: fieldDescriptor)
         p.emit { v in
             """
@@ -296,10 +357,7 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             \(comments)
             \(v.visibility) var \(swiftName, annotatedWith: fieldAnnotation): \(swiftType) {
               get { _storage.\(getCall) }
-              set {
-                \(v.pb)MessageStorage.ensureUnique(&_storage)
-                _storage.\(setCall)
-              }
+              \(setterBody)
               \(modifyAccessor)
             }
             """
@@ -314,9 +372,12 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             // functions that delegate to a witness to deinitialize the value.
             // Without weak imports, we prefer the more efficient approach of
             // passing the metatype directly to the runtime.
-            if generatorOptions.experimentalWeakImports {
+            if useWeakImport {
                 clearCall =
                     "clearMessageValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), \(hasBitArgument))"
+            } else if isInlineSubmessage {
+                clearCall =
+                    "clearBoxedInlineMessageValue(atIndex: \(storageOffsetOrIndex), type: \(swiftType).self, \(hasBitArgument))"
             } else {
                 clearCall =
                     "clearValue(\(atLabel): \(storageOffsetOrIndex), type: \(swiftType).self, \(hasBitArgument))"
@@ -331,17 +392,28 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
         }
 
         let clearAnnotation = p.annotation(for: fieldDescriptor, semantic: .set)
-        p.emit { v in
-            """
-            /// Returns true if `\(swiftName)` has been explicitly set.
-            \(v.visibility) var \(swiftHasName, annotatedWith: fieldAnnotation): Swift.Bool { _storage.isPresent(\(hasBitArgument)) }
-            /// Clears the value of `\(swiftName)`. Subsequent reads from it will return its default value.
-            \(v.visibility) mutating func \(swiftClearName, annotatedWith: clearAnnotation)() {
-              guard _storage.isPresent(\(hasBitArgument)) else { return }
-              \(v.pb)MessageStorage.ensureUnique(&_storage)
-              _storage.\(clearCall)
+        if ownerUsesInlineStorage {
+            p.emit { v in
+                """
+                /// Returns true if `\(swiftName)` has been explicitly set.
+                \(v.visibility) var \(swiftHasName, annotatedWith: fieldAnnotation): Swift.Bool { _storage.isPresent(\(hasBitArgument)) }
+                /// Clears the value of `\(swiftName)`. Subsequent reads from it will return its default value.
+                \(v.visibility) mutating func \(swiftClearName, annotatedWith: clearAnnotation)() { _storage.\(clearCall) }
+                """
             }
-            """
+        } else {
+            p.emit { v in
+                """
+                /// Returns true if `\(swiftName)` has been explicitly set.
+                \(v.visibility) var \(swiftHasName, annotatedWith: fieldAnnotation): Swift.Bool { _storage.isPresent(\(hasBitArgument)) }
+                /// Clears the value of `\(swiftName)`. Subsequent reads from it will return its default value.
+                \(v.visibility) mutating func \(swiftClearName, annotatedWith: clearAnnotation)() {
+                  guard _storage.isPresent(\(hasBitArgument)) else { return }
+                  \(v.pb)MessageStorage.ensureUnique(&_storage)
+                  _storage.\(clearCall)
+                }
+                """
+            }
         }
     }
 }

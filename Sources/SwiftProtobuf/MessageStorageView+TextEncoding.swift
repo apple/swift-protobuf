@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/MessageStorage+TextEncoding.swift - Text format encoding for messages
+// Sources/SwiftProtobuf/MessageStorageView+TextEncoding.swift - Text format encoding for messages
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Text format encoding support for `MessageStorage.`
+/// Text format encoding support for `MessageStorageView`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -18,7 +18,11 @@ import FoundationEssentials
 import Foundation
 #endif
 
-extension MessageStorage {
+extension MessageStorageView {
+    private struct TextEncodeContext {
+        var encoder: UnsafeMutablePointer<TextFormatEncoder>
+        var options: TextFormatEncodingOptions
+    }
     /// Encodes the fields in the receiver into the given text format encoder..
     func serializeText(into encoder: inout TextFormatEncoder, options: TextFormatEncodingOptions) {
         if withSchema({ $0.isGoogleProtobufAny }) {
@@ -58,31 +62,29 @@ extension MessageStorage {
         // Unlike C++, we follow upb's behavior which does not interleave extension fields with
         // normal fields in numeric order. Instead, we emit all normal fields first in numeric
         // order, then all extension fields in numeric order, and finally any unknown fields.
-        if let rare = withUnsafeMutablePointerToHeader({ $0.pointee.rareStorage }) {
-            rare.serializeText(into: &encoder, options: options)
-            if options.printUnknownFields {
-                emitUnknownFields(bytes: rare.unknownFields.data, into: &encoder)
+        if let unmanagedRare {
+            unmanagedRare._withUnsafeGuaranteedRef { rare in
+                rare.serializeText(into: &encoder, options: options)
+                if options.printUnknownFields {
+                    emitUnknownFields(bytes: rare.unknownFields.data, into: &encoder)
+                }
             }
         }
     }
 
-    /// Emits the text format representation of the receiver as a well-known-type `Any` to the
-    /// encoder.
+    /// Emits the text format representation of the receiver as a well-known-type `Any` to the encoder.
     ///
-    /// If the message type is in the global registry, this function parses it and emits the
-    /// verbose form of `Any` text encoding, which renders the type URL like an extension field (in
-    /// square brackets) and then prints the value as a fully expanded message. If the type is not
-    /// registered, emit it in standard form.
+    /// If the message type is in the global registry, this function parses it and emits the verbose form of `Any` text
+    /// encoding, which renders the type URL like an extension field (in square brackets) and then prints the value as a
+    /// fully expanded message. If the type is not registered, emit it in standard form.
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Any`.
     private func emitAsAny(
         into encoder: inout TextFormatEncoder,
         options: TextFormatEncodingOptions
     ) {
-        let (typeURLField, valueField, valueOffset) = withSchema { schema in
-            let t = KnownField.anyTypeURL(in: schema)
-            let v = KnownField.anyValue(in: schema)
-            return (t, v, schema.byteOffset(of: v))
+        let (typeURLField, valueField) = withSchema { schema in
+            (KnownField.anyTypeURL(in: schema), KnownField.anyValue(in: schema))
         }
 
         // If we can unpack it and the URL prefix is valid for the verbose
@@ -92,25 +94,26 @@ extension MessageStorage {
             canUseVerboseTextForm(typeURL: typeURL),
             let messageSchema = Google_Protobuf_Any.messageSchema(forTypeURL: typeURL)
         {
-            let messageStorage = MessageStorage.create(schema: messageSchema)
             let bytes: Data = value(of: valueField)
             do {
-                try bytes.withUnsafeBytes { buffer in
-                    // We still want the expanded verbose output even if the submessage is partial.
-                    var decodingOptions = BinaryDecodingOptions()
-                    decodingOptions.allowPartial = true
-                    decodingOptions.messageDepthLimit = encoder.recursionBudget
-                    try messageStorage.merge(
-                        byReadingFrom: buffer,
-                        extensions: options.extensions,
-                        options: decodingOptions,
-                        target: .newInstance
-                    )
+                try messageSchema.withTemporaryMutableStorageView { mutableView in
+                    try bytes.withUnsafeBytes { buffer in
+                        // We still want the expanded verbose output even if the submessage is partial.
+                        var decodingOptions = BinaryDecodingOptions()
+                        decodingOptions.allowPartial = true
+                        decodingOptions.messageDepthLimit = encoder.recursionBudget
+                        try mutableView.merge(
+                            byReadingFrom: buffer,
+                            extensions: options.extensions,
+                            options: decodingOptions,
+                            target: .newInstance
+                        )
+                    }
+                    encoder.emitExtensionFieldName(name: typeURL)
+                    encoder.startMessageField()
+                    mutableView.readOnly.serializeText(into: &encoder, options: options)
+                    encoder.endMessageField()
                 }
-                encoder.emitExtensionFieldName(name: typeURL)
-                encoder.startMessageField()
-                messageStorage.serializeText(into: &encoder, options: options)
-                encoder.endMessageField()
                 return
             } catch {
                 // Fall back to emitting the standard form below.
@@ -132,7 +135,7 @@ extension MessageStorage {
                         )
                     }
                     if hasValue {
-                        let bytes = assumedPresentValue(at: valueOffset) as Data
+                        let bytes = assumedPresentValue(for: valueField) as Data
                         emitName(
                             reflectionTable.textName(forFieldNumber: valueField.fieldNumber),
                             fallbackFieldNumber: valueField.fieldNumber,
@@ -182,37 +185,28 @@ extension MessageStorage {
     ) {
         let fieldNumber = field.fieldNumber
         let fieldType = field.rawFieldType
-        let offset = withSchema { $0.byteOffset(of: field) }
         let fieldName = reflectionTable.textName(forFieldNumber: fieldNumber)
 
         switch field.fieldMode.cardinality {
         case .map:
-            guard
-                let workingSpace = withSchema({
-                    MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: $0)
-                })
-            else {
-                return
-            }
-            let (keyField, valueField) = workingSpace.withSchema {
-                (KnownField.mapEntryKey(in: $0), KnownField.mapEntryValue(in: $0))
-            }
-            let keyName = ReflectionTable.mapEntry.textName(forFieldNumber: keyField.fieldNumber)
-            let valueName = ReflectionTable.mapEntry.textName(forFieldNumber: valueField.fieldNumber)
+            let keyName = ReflectionTable.mapEntry.textName(forFieldNumber: KnownField.mapEntryKey.number)
+            let valueName = ReflectionTable.mapEntry.textName(forFieldNumber: KnownField.mapEntryValue.number)
             forEachMapEntry(
                 in: field,
-                useDeterministicOrdering: options.useDeterministicOrdering,
-                workingSpace: workingSpace
-            ) {
+                useDeterministicOrdering: options.useDeterministicOrdering
+            ) { entryView in
+                let (keyField, valueField) = entryView.withSchema {
+                    (KnownField.mapEntryKey(in: $0), KnownField.mapEntryValue(in: $0))
+                }
                 emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoder)
                 encoder.startMessageField()
-                $0.serializeScalarField(
+                entryView.serializeScalarField(
                     keyField,
                     fieldName: keyName,
                     into: &encoder,
                     options: options
                 )
-                $0.serializeScalarField(
+                entryView.serializeScalarField(
                     valueField,
                     fieldName: valueName,
                     into: &encoder,
@@ -226,7 +220,7 @@ extension MessageStorage {
             let isPacked = field.fieldMode.isPacked
 
             func emitRepeatedField<Value>(_ emitValue: (Value) -> Void) {
-                let values = assumedPresentValue(at: offset, as: [Value].self)
+                let values = assumedPresentValue(for: field, as: [Value].self)
                 if isPacked {
                     // Use the shorthand representation, "fieldName: [...]".
                     emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoder)
@@ -278,12 +272,28 @@ extension MessageStorage {
 
             case .group, .message:
                 precondition(!isPacked, "a packed group/message field should not be reachable")
-                forEachMessage(inAssumedPresentRepeatedMessageField: field) {
-                    emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoder)
-                    encoder.startMessageField()
-                    $0.serializeText(into: &encoder, options: options)
-                    encoder.endMessageField()
-                    return .continue
+                let count = elementCount(forAssumedPresentRepeatedMessageField: field)
+                withUnsafeMutablePointer(to: &encoder) { encoderPtr in
+                    var ctx = TextEncodeContext(encoder: encoderPtr, options: options)
+                    withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                        for i in 0..<count {
+                            emitName(fieldName, fallbackFieldNumber: fieldNumber, into: &encoderPtr.pointee)
+                            encoderPtr.pointee.startMessageField()
+                            visitAssumedPresentRepeatedMessageElement(
+                                at: i,
+                                in: field,
+                                context: UnsafeMutableRawPointer(ctxPtr),
+                                visitor: { view, rawCtx in
+                                    let c = rawCtx.assumingMemoryBound(to: TextEncodeContext.self)
+                                    view.pointee.serializeText(
+                                        into: &c.pointee.encoder.pointee,
+                                        options: c.pointee.options
+                                    )
+                                }
+                            )
+                            encoderPtr.pointee.endMessageField()
+                        }
+                    }
                 }
 
             case .int32, .sfixed32, .sint32:
@@ -314,7 +324,6 @@ extension MessageStorage {
         options: TextFormatEncodingOptions
     ) {
         let fieldType = field.rawFieldType
-        let offset = withSchema { $0.byteOffset(of: field) }
 
         emitName(fieldName, fallbackFieldNumber: field.fieldNumber, into: &encoder)
 
@@ -322,9 +331,9 @@ extension MessageStorage {
         // fields.
         switch fieldType {
         case .group, .message:
-            let submessageStorage = messageStorage(forAssumedPresentSingularMessageField: field)
             encoder.startMessageField()
-            submessageStorage.serializeText(into: &encoder, options: options)
+            singularSubmessageStorageView(forAssumedPresentField: field)
+                .serializeText(into: &encoder, options: options)
             encoder.endMessageField()
             return
 
@@ -337,35 +346,35 @@ extension MessageStorage {
 
         switch fieldType {
         case .bool:
-            encoder.putBoolValue(value: assumedPresentValue(at: offset))
+            encoder.putBoolValue(value: assumedPresentValue(for: field))
 
         case .bytes:
-            encoder.putBytesValue(value: assumedPresentValue(at: offset))
+            encoder.putBytesValue(value: assumedPresentValue(for: field))
 
         case .double:
-            encoder.putDoubleValue(value: assumedPresentValue(at: offset))
+            encoder.putDoubleValue(value: assumedPresentValue(for: field))
 
         case .enum:
             let resolvedEnumSchema = enumSchema(for: field)
-            encoder.putEnumValue(rawValue: assumedPresentValue(at: offset), enumSchema: resolvedEnumSchema)
+            encoder.putEnumValue(rawValue: assumedPresentValue(for: field), enumSchema: resolvedEnumSchema)
 
         case .fixed32, .uint32:
-            encoder.putUInt64(value: UInt64(assumedPresentValue(at: offset) as UInt32))
+            encoder.putUInt64(value: UInt64(assumedPresentValue(for: field) as UInt32))
 
         case .fixed64, .uint64:
-            encoder.putUInt64(value: assumedPresentValue(at: offset))
+            encoder.putUInt64(value: assumedPresentValue(for: field))
 
         case .float:
-            encoder.putFloatValue(value: assumedPresentValue(at: offset))
+            encoder.putFloatValue(value: assumedPresentValue(for: field))
 
         case .int32, .sfixed32, .sint32:
-            encoder.putInt64(value: Int64(assumedPresentValue(at: offset) as Int32))
+            encoder.putInt64(value: Int64(assumedPresentValue(for: field) as Int32))
 
         case .int64, .sfixed64, .sint64:
-            encoder.putInt64(value: assumedPresentValue(at: offset))
+            encoder.putInt64(value: assumedPresentValue(for: field))
 
         case .string:
-            encoder.putStringValue(value: assumedPresentValue(at: offset))
+            encoder.putStringValue(value: assumedPresentValue(for: field))
 
         default: preconditionFailure("Unreachable")
         }
@@ -436,15 +445,14 @@ extension MessageStorage {
         }
     }
 
-    /// Helper for printing out unknown fields by decoding them from the given wire format reader
-    /// (which wraps the original unknown fields binary blob).
+    /// Helper for printing out unknown fields by decoding them from the given wire format reader (which wraps the
+    /// original unknown fields binary blob).
     ///
-    /// The implementation tries to be "helpful" and if a length delimited field appears to be a
-    /// submessage, it prints it as such. However, that opens the door to someone sending a message
-    /// with an unknown field that is a stack bomb; i.e., it causes this code to recurse, exhausting
-    /// the stack and thus opening up an attack vector. To keep this "help" but avoid the attack, a
-    /// limit is placed on how many times it will recurse before just treating the length delimited
-    /// fields as bytes and not trying to decode them.
+    /// The implementation tries to be "helpful" and if a length delimited field appears to be a submessage, it prints
+    /// it as such. However, that opens the door to someone sending a message with an unknown field that is a stack
+    /// bomb; i.e., it causes this code to recurse, exhausting the stack and thus opening up an attack vector. To keep
+    /// this "help" but avoid the attack, a limit is placed on how many times it will recurse before just treating the
+    /// length delimited fields as bytes and not trying to decode them.
     private func emitUnknownFields(reader: inout WireFormatReader, into encoder: inout TextFormatEncoder) {
         // This stack serves to avoid recursion for groups within groups within groups, avoiding
         // the stack attack that the message detection hits. No limit is placed on this because

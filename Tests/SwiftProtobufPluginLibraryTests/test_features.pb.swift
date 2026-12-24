@@ -38,84 +38,49 @@ nonisolated struct SwiftFeatureTest_TestFeatures: @unchecked Swift.Sendable {
   // methods supported on all messages.
 
   var feature1: SwiftFeatureTest_TestFeatures.EnumFeature {
-    get { _storage.value(at: 4, default: .unknown, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: .unknown, hasBit: (20, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (20, 1)) }
   }
   /// Returns true if `feature1` has been explicitly set.
-  var hasFeature1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasFeature1: Swift.Bool { _storage.isPresent(hasBit: (20, 1)) }
   /// Clears the value of `feature1`. Subsequent reads from it will return its default value.
-  mutating func clearFeature1() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 4, hasBit: (0, 1))
-  }
+  mutating func clearFeature1() { _storage.clearEnumValue(at: 0, hasBit: (20, 1)) }
 
   var feature2: SwiftFeatureTest_TestFeatures.EnumFeature {
-    get { _storage.value(at: 8, default: .unknown, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 4, default: .unknown, hasBit: (20, 2)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (20, 2)) }
   }
   /// Returns true if `feature2` has been explicitly set.
-  var hasFeature2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasFeature2: Swift.Bool { _storage.isPresent(hasBit: (20, 2)) }
   /// Clears the value of `feature2`. Subsequent reads from it will return its default value.
-  mutating func clearFeature2() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 8, hasBit: (0, 2))
-  }
+  mutating func clearFeature2() { _storage.clearEnumValue(at: 4, hasBit: (20, 2)) }
 
   var feature3: SwiftFeatureTest_TestFeatures.EnumFeature {
-    get { _storage.value(at: 12, default: .unknown, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 8, default: .unknown, hasBit: (20, 4)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (20, 4)) }
   }
   /// Returns true if `feature3` has been explicitly set.
-  var hasFeature3: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasFeature3: Swift.Bool { _storage.isPresent(hasBit: (20, 4)) }
   /// Clears the value of `feature3`. Subsequent reads from it will return its default value.
-  mutating func clearFeature3() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 12, hasBit: (0, 4))
-  }
+  mutating func clearFeature3() { _storage.clearEnumValue(at: 8, hasBit: (20, 4)) }
 
   var feature4: SwiftFeatureTest_TestFeatures.EnumFeature {
-    get { _storage.value(at: 16, default: .unknown, hasBit: (0, 8)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8))
-    }
+    get { _storage.value(at: 12, default: .unknown, hasBit: (20, 8)) }
+    set { _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (20, 8)) }
   }
   /// Returns true if `feature4` has been explicitly set.
-  var hasFeature4: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  var hasFeature4: Swift.Bool { _storage.isPresent(hasBit: (20, 8)) }
   /// Clears the value of `feature4`. Subsequent reads from it will return its default value.
-  mutating func clearFeature4() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 16, hasBit: (0, 8))
-  }
+  mutating func clearFeature4() { _storage.clearEnumValue(at: 12, hasBit: (20, 8)) }
 
   var feature5: SwiftFeatureTest_TestFeatures.EnumFeature {
-    get { _storage.value(at: 20, default: .unknown, hasBit: (0, 16)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 16))
-    }
+    get { _storage.value(at: 16, default: .unknown, hasBit: (20, 16)) }
+    set { _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (20, 16)) }
   }
   /// Returns true if `feature5` has been explicitly set.
-  var hasFeature5: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
+  var hasFeature5: Swift.Bool { _storage.isPresent(hasBit: (20, 16)) }
   /// Clears the value of `feature5`. Subsequent reads from it will return its default value.
-  mutating func clearFeature5() {
-    guard _storage.isPresent(hasBit: (0, 16)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 20, hasBit: (0, 16))
-  }
+  mutating func clearFeature5() { _storage.clearEnumValue(at: 16, hasBit: (20, 16)) }
 
   nonisolated enum EnumFeature: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
     case unknown = 0
@@ -132,10 +97,9 @@ nonisolated struct SwiftFeatureTest_TestFeatures: @unchecked Swift.Sendable {
 
   }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T24()
 }
 
 // MARK: - Extension support defined in test_features.proto.
@@ -191,10 +155,10 @@ nonisolated let SwiftFeatureTest_Extensions_test = SwiftProtobuf.MessageExtensio
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension SwiftFeatureTest_TestFeatures: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{18}\0\0\u{5}\0\0\0\0@\u{5}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\0\u{10}\0\0\u{3}\0\u{1}\0\u{e}\u{5}\0\0\0\0\u{14}\0\0\u{4}\0\u{1}\0\u{e}\u{1f}\0swift_feature_test.TestFeatures"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{15}\0\0\u{5}\0\0\0\0@\u{5}\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\u{1}\0\u{e}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\u{1}\0\u{e}\u{4}\0\0\0\0\u{c}\0\0\u{3}\0\u{1}\0\u{e}\u{5}\0\0\0\0\u{10}\0\0\u{4}\0\u{1}\0\u{e}\u{1f}\0swift_feature_test.TestFeatures"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\u{1}\0\0 _Qy=\u{6}*HKI\u{13}\u{11}|xa\u{15}X\"llA\u{f}s\u{11}stf\u{14}\u{7}+K\u{6}\u{f}\u{5}Pc2c\\\u{f}z\u{19}V$w\u{2}i1Z. i;\u{1f}_'?G\n\u{18}s\u{7f}\u{2}\u{c}~G;^@%\u{8}|\u{e}7 \u{b}|\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T24>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 
   private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {
     switch token.index {
@@ -202,9 +166,6 @@ nonisolated extension SwiftFeatureTest_TestFeatures: SwiftProtobuf.GeneratedMess
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension SwiftFeatureTest_TestFeatures.EnumFeature {
