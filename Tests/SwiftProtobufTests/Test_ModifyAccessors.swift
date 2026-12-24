@@ -20,25 +20,35 @@ import Testing
 
 private struct TestMutationError: Error {}
 
+private func storageID(_ message: some Message) -> UnsafeRawPointer? {
+    message._protobuf_heapStorage(accessToken: MessageStorageToken()).map {
+        UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque())
+    }
+}
+
 @Suite struct Test_ModifyAccessors {
     @Test func nestedSubmessageMutatesInPlaceWithoutExtraCopy() {
+        // Heap-backed submessage mutates in place preserving storage identity.
+        var heapMsg = SwiftProtoTesting_Fuzz_Message()
+        heapMsg.singularMessage.singularInt32 = 1
+        let heapNestedBefore = storageID(heapMsg.singularMessage)
+        #expect(heapNestedBefore != nil)
+        heapMsg.singularMessage.singularInt32 = 2
+        let heapNestedAfter = storageID(heapMsg.singularMessage)
+        #expect(heapNestedBefore == heapNestedAfter)
+        #expect(heapMsg.singularMessage.singularInt32 == 2)
+
+        let heapCopy = heapMsg
+        heapMsg.singularMessage.singularInt32 = 3
+        #expect(heapMsg.singularMessage.singularInt32 == 3)
+        #expect(heapCopy.singularMessage.singularInt32 == 2)
+
+        // Boxed inline submessage mutates via `_modify` and isolates via CoW.
         var msg = SwiftProtoTesting_TestAllTypes()
         msg.optionalNestedMessage.bb = 1
-        let nestedStorageBefore = ObjectIdentifier(
-            msg.optionalNestedMessage._protobuf_messageStorage(
-                accessToken: MessageStorageToken()
-            )
-        )
         msg.optionalNestedMessage.bb = 2
-        let nestedStorageAfter = ObjectIdentifier(
-            msg.optionalNestedMessage._protobuf_messageStorage(
-                accessToken: MessageStorageToken()
-            )
-        )
-        #expect(nestedStorageBefore == nestedStorageAfter)
         #expect(msg.optionalNestedMessage.bb == 2)
 
-        // Sharing the outer message still isolates via CoW on mutation.
         let copy = msg
         msg.optionalNestedMessage.bb = 3
         #expect(msg.optionalNestedMessage.bb == 3)
@@ -182,16 +192,20 @@ private struct TestMutationError: Error {}
     }
 
     @Test func oneofNonTrivialFieldsMutateInPlaceAndSwitchCleanly() {
+        // Heap-backed oneof submessage preserves storage identity across `_modify`.
+        var heapMsg = SwiftProtoTesting_Fuzz_Message()
+        heapMsg.oneofMessage.singularInt32 = 10
+        let heapBefore = storageID(heapMsg.oneofMessage)
+        #expect(heapBefore != nil)
+        heapMsg.oneofMessage.singularInt32 = 20
+        let heapAfter = storageID(heapMsg.oneofMessage)
+        #expect(heapBefore == heapAfter)
+        #expect(heapMsg.oneofMessage.singularInt32 == 20)
+
+        // Boxed inline oneof submessage mutates cleanly and switches to string/bytes cases.
         var msg = SwiftProtoTesting_TestAllTypes()
         msg.oneofNestedMessage.bb = 10
-        let nestedBefore = ObjectIdentifier(
-            msg.oneofNestedMessage._protobuf_messageStorage(accessToken: MessageStorageToken())
-        )
         msg.oneofNestedMessage.bb = 20
-        let nestedAfter = ObjectIdentifier(
-            msg.oneofNestedMessage._protobuf_messageStorage(accessToken: MessageStorageToken())
-        )
-        #expect(nestedBefore == nestedAfter)
         #expect(msg.oneofNestedMessage.bb == 20)
 
         msg.oneofString.append("hello")
@@ -202,20 +216,20 @@ private struct TestMutationError: Error {}
     }
 
     @Test func extensionsMutateInPlace() {
+        // Heap-backed extension submessage preserves storage identity across `_modify`.
+        var heapMsg = SwiftProtoTesting_Fuzz_Message()
+        heapMsg.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt32 = 1
+        let heapExtBefore = storageID(heapMsg.SwiftProtoTesting_Fuzz_singularMessageExt)
+        #expect(heapExtBefore != nil)
+        heapMsg.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt32 = 2
+        let heapExtAfter = storageID(heapMsg.SwiftProtoTesting_Fuzz_singularMessageExt)
+        #expect(heapExtBefore == heapExtAfter)
+        #expect(heapMsg.SwiftProtoTesting_Fuzz_singularMessageExt.singularInt32 == 2)
+
+        // Inline extension submessage mutates cleanly in place inside `ExtensionValueStorage`.
         var msg = SwiftProtoTesting_TestAllExtensions()
         msg.SwiftProtoTesting_optionalNestedMessageExtension.bb = 1
-        let extNestedBefore = ObjectIdentifier(
-            msg.SwiftProtoTesting_optionalNestedMessageExtension._protobuf_messageStorage(
-                accessToken: MessageStorageToken()
-            )
-        )
         msg.SwiftProtoTesting_optionalNestedMessageExtension.bb = 2
-        let extNestedAfter = ObjectIdentifier(
-            msg.SwiftProtoTesting_optionalNestedMessageExtension._protobuf_messageStorage(
-                accessToken: MessageStorageToken()
-            )
-        )
-        #expect(extNestedBefore == extNestedAfter)
         #expect(msg.SwiftProtoTesting_optionalNestedMessageExtension.bb == 2)
 
         for i: Int32 in 0..<32 {
@@ -252,11 +266,11 @@ private struct TestMutationError: Error {}
 
         // Clearing an already-unset field or nil oneof on a shared message does not trigger a copy.
         var empty = SwiftProtoTesting_TestAllTypes()
-        let beforeClear = empty._protobuf_messageStorage(accessToken: MessageStorageToken())
+        let beforeClear = storageID(empty)
         empty.clearOptionalInt32()
         empty.clearOptionalString()
         empty.oneofField = nil
-        let afterClear = empty._protobuf_messageStorage(accessToken: MessageStorageToken())
-        #expect(ObjectIdentifier(beforeClear) == ObjectIdentifier(afterClear))
+        let afterClear = storageID(empty)
+        #expect(beforeClear == afterClear)
     }
 }

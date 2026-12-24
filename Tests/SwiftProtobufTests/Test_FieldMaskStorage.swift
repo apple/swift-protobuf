@@ -19,8 +19,10 @@ import Foundation
 @testable @_spi(ForGeneratedCodeOnly) import SwiftProtobuf
 import Testing
 
-private func storageID(_ message: some Message) -> ObjectIdentifier {
-    ObjectIdentifier(message.storageForRuntime)
+private func storageID(_ message: some Message) -> UnsafeRawPointer? {
+    message._protobuf_heapStorage(accessToken: MessageStorageToken()).map {
+        UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque())
+    }
 }
 
 /// Minimal self-contained `GeneratedMessage` with a single `int32 K = 1` field, avoiding any dependency on
@@ -51,11 +53,11 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
         if !isKnownUniquelyReferenced(&_storage) { _storage = _storage.copy() }
         return _storage
     }
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) {
-        _ = _uniqueStorage()
-    }
-    func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> AnyObject {
-        _storage
+    func _protobuf_heapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject? { _storage }
+    mutating func _protobuf_ensureUniqueHeapStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject?
+    {
+        SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
+        return _storage
     }
 }
 
@@ -75,7 +77,7 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
         }
         let uniqueRootBefore = storageID(unique)
         let uniqueNestedBefore = storageID(unique.singularMessage)
-        let uniqueGroupBefore = storageID(unique.singularGroup)
+        #expect(storageID(unique.singularGroup) == nil)
 
         let uniqueChanged = unique.trim(
             keeping: .init(protoPaths: ["singular_message.singular_int32", "singulargroup"])
@@ -87,7 +89,7 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
         #expect(unique.singularGroup.groupField == 4)
         #expect(storageID(unique) == uniqueRootBefore)
         #expect(storageID(unique.singularMessage) == uniqueNestedBefore)
-        #expect(storageID(unique.singularGroup) == uniqueGroupBefore)
+        #expect(storageID(unique.singularGroup) == nil)
 
         // 2. Shared message where trim makes no changes: returns false with zero CoW copies.
         var sharedNoOp = SwiftProtoTesting_Fuzz_Message.with {
@@ -115,25 +117,31 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
                 $0.singularInt32 = 10
                 $0.singularInt64 = 20
             }
+            $0.oneofMessage = .with {
+                $0.singularInt32 = 30
+            }
             $0.singularGroup = .with {
-                $0.groupField = 30
+                $0.groupField = 40
             }
         }
         let snapshotPartial = sharedPartial
         let partialRootBefore = storageID(sharedPartial)
         let partialMsgBefore = storageID(sharedPartial.singularMessage)
-        let partialGroupBefore = storageID(sharedPartial.singularGroup)
+        let partialOneofBefore = storageID(sharedPartial.oneofMessage)
 
         let partialChanged = sharedPartial.trim(
-            keeping: .init(protoPaths: ["singular_message.singular_int32", "singulargroup.group_field"])
+            keeping: .init(protoPaths: [
+                "singular_message.singular_int32", "oneof_message.singular_int32", "singulargroup.group_field",
+            ])
         )
         #expect(partialChanged)
         #expect(storageID(sharedPartial) != partialRootBefore)
         #expect(storageID(sharedPartial.singularMessage) != partialMsgBefore)
-        #expect(storageID(sharedPartial.singularGroup) == partialGroupBefore)
+        #expect(storageID(sharedPartial.oneofMessage) == partialOneofBefore)
         #expect(sharedPartial.singularMessage.singularInt32 == 10)
         #expect(!sharedPartial.singularMessage.hasSingularInt64)
-        #expect(sharedPartial.singularGroup.groupField == 30)
+        #expect(sharedPartial.oneofMessage.singularInt32 == 30)
+        #expect(sharedPartial.singularGroup.groupField == 40)
         #expect(snapshotPartial.singularMessage.singularInt64 == 20)
 
         // 4. DAG-shared submessage referenced by two fields on a uniquely-owned root

@@ -59,15 +59,27 @@ public protocol Message: Sendable, Equatable, Hashable, CustomDebugStringConvert
     /// provided with specific generated types.
     func isEqualTo(message: any Message) -> Bool
 
-    /// This is an implementation detail of the runtime; users should not call it. The return type is a class-bound
-    /// existential because the true SPI type cannot be used in a protocol requirement.
-    func _protobuf_messageStorage(accessToken: MessageStorageToken) -> AnyObject
+    /// Returns the backing `MessageStorage` object for heap-backed messages, or `nil` for inline-stored messages.
+    ///
+    /// This is an implementation detail of the runtime; users should not call it. The return type is an optional
+    /// class-bound existential because the true SPI type cannot be used in a protocol requirement.
+    func _protobuf_heapStorage(accessToken: MessageStorageToken) -> AnyObject?
 
+    /// Ensures unique ownership of the backing `MessageStorage` for heap-backed messages and returns it, or `nil` for
+    /// inline-stored messages.
+    ///
     /// This is an implementation detail of the runtime; users should not call it.
-    mutating func _protobuf_ensureUniqueStorage(accessToken: MessageStorageToken)
+    mutating func _protobuf_ensureUniqueHeapStorage(accessToken: MessageStorageToken) -> AnyObject?
 }
 
 extension Message {
+    public func _protobuf_heapStorage(accessToken: MessageStorageToken) -> AnyObject? {
+        nil
+    }
+
+    public mutating func _protobuf_ensureUniqueHeapStorage(accessToken: MessageStorageToken) -> AnyObject? {
+        nil
+    }
     public static var protoMessageName: String {
         fatalError("protoMessageName is only supported on GeneratedMessage")
     }
@@ -80,46 +92,60 @@ extension Message {
     }
 
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        let lhsStorage = lhs._protobuf_messageStorage(accessToken: MessageStorageToken())
-        let rhsStorage = rhs._protobuf_messageStorage(accessToken: MessageStorageToken())
-        if lhsStorage === rhsStorage {
-            return true
+        if let l = lhs._protobuf_heapStorage(accessToken: MessageStorageToken()) {
+            let r = rhs._protobuf_heapStorage(accessToken: MessageStorageToken())!
+            if l === r {
+                return true
+            }
+            let ls = unsafeDowncast(l, to: MessageStorage.self)
+            let rs = unsafeDowncast(r, to: MessageStorage.self)
+            defer {
+                _fixLifetime(ls)
+                _fixLifetime(rs)
+            }
+            return ls.makeStorageView().isEqual(to: rs.makeStorageView())
         }
-        return unsafeDowncast(lhsStorage, to: MessageStorage.self).isEqual(
-            to: unsafeDowncast(rhsStorage, to: MessageStorage.self)
-        )
+        let schema = lhs.messageSchema
+        precondition(!schema.isHeapBacked)
+        return withUnsafePointer(to: lhs) { lPtr in
+            withUnsafePointer(to: rhs) { rPtr in
+                let lView = MessageStorageView(
+                    unmanagedSchema: .passUnretained(schema),
+                    base: UnsafeRawPointer(lPtr)
+                )
+                let rView = MessageStorageView(
+                    unmanagedSchema: .passUnretained(schema),
+                    base: UnsafeRawPointer(rPtr)
+                )
+                return lView.isEqual(to: rView)
+            }
+        }
     }
 
     public func hash(into hasher: inout Hasher) {
-        self.storageForRuntime.hash(into: &hasher)
+        withStorageView { $0.hash(into: &hasher) }
     }
 
     /// True if all required fields (if any) on this message and any nested messages (recursively) have values set;
     /// otherwise, false.
     public var isInitialized: Bool {
-        storageForRuntime.isMessageInitializedRecursive
+        withStorageView { $0.isMessageInitializedRecursive }
     }
 
     /// Some formats include enough information to transport fields that were not known at generation time. When
     /// encountered, they are stored here.
     public var unknownFields: UnknownStorage {
         get {
-            storageForRuntime.withUnsafeMutablePointerToHeader {
-                $0.pointee.rareStorage?.unknownFields ?? UnknownStorage()
-            }
+            withStorageView { $0.rareStorage?.unknownFields ?? UnknownStorage() }
         }
         set {
-            if newValue.data.isEmpty
-                && storageForRuntime.withUnsafeMutablePointerToHeader({ $0.pointee.rareStorage == nil })
-            {
+            if newValue.data.isEmpty && withStorageView({ $0.rareStorage == nil }) {
                 return
             }
-            _protobuf_ensureUniqueStorage(accessToken: .init())
-            storageForRuntime.uniqueRareStorage().unknownFields = newValue
+            withMutableStorageView { $0.uniqueRareStorage().unknownFields = newValue }
         }
         _modify {
-            _protobuf_ensureUniqueStorage(accessToken: .init())
-            let rare = storageForRuntime.uniqueRareStorage()
+            let rare = withMutableStorageView { $0.uniqueRareStorage() }
             yield &rare.unknownFields
         }
     }
@@ -168,9 +194,49 @@ extension Message {
 }
 
 extension Message {
-    /// Convenience property for the runtime to retrieve the underlying storage for a concretely typed message.
-    internal var storageForRuntime: MessageStorage {
-        unsafeDowncast(_protobuf_messageStorage(accessToken: MessageStorageToken()), to: MessageStorage.self)
+    /// Convenience wrapper for internal runtime code to borrow a read-only `MessageStorageView` and return a value from
+    /// `body`.
+    @inline(__always)
+    internal func withStorageView<Result>(
+        _ body: (MessageStorageView) throws -> Result
+    ) rethrows -> Result {
+        if let raw = _protobuf_heapStorage(accessToken: MessageStorageToken()) {
+            let storage = unsafeDowncast(raw, to: MessageStorage.self)
+            defer { _fixLifetime(storage) }
+            return try body(storage.makeStorageView())
+        }
+        let schema = messageSchema
+        precondition(!schema.isHeapBacked)
+        return try withUnsafePointer(to: self) { ptr in
+            let view = MessageStorageView(
+                unmanagedSchema: .passUnretained(schema),
+                base: UnsafeRawPointer(ptr)
+            )
+            return try body(view)
+        }
+    }
+
+    /// Convenience wrapper for internal runtime code to borrow a `MutableMessageStorageView` and return a value from
+    /// `body`.
+    @inline(__always)
+    internal mutating func withMutableStorageView<Result>(
+        _ body: (inout MutableMessageStorageView) throws -> Result
+    ) rethrows -> Result {
+        if let raw = _protobuf_ensureUniqueHeapStorage(accessToken: MessageStorageToken()) {
+            let storage = unsafeDowncast(raw, to: MessageStorage.self)
+            defer { _fixLifetime(storage) }
+            var view = storage.makeUniqueMutableStorageView()
+            return try body(&view)
+        }
+        let schema = messageSchema
+        precondition(!schema.isHeapBacked)
+        return try withUnsafeMutablePointer(to: &self) { ptr in
+            var view = MutableMessageStorageView(
+                unmanagedSchema: .passUnretained(schema),
+                base: UnsafeMutableRawPointer(ptr)
+            )
+            return try body(&view)
+        }
     }
 
     /// Convenience method for generated code to retrieve the underlying storage for the extensions of a message.
@@ -178,24 +244,21 @@ extension Message {
     public func _protobuf_extensionStorage() -> RareStorage {
         // If the message has never allocated rare storage, return the shared empty storage
         // instead of allocating; callers only read from it.
-        storageForRuntime.withUnsafeMutablePointerToHeader { $0.pointee.rareStorage ?? .empty }
+        withStorageView { $0.rareStorage ?? .empty }
     }
 
     /// Convenience method for generated code to retrieve the underlying storage for the extensions of a message,
     /// ensuring that it is unique for mutation.
     @_spi(ForGeneratedCodeOnly)
     public mutating func _protobuf_uniqueExtensionStorage() -> RareStorage {
-        _protobuf_ensureUniqueStorage(accessToken: .init())
-        return storageForRuntime.uniqueRareStorage()
+        withMutableStorageView { $0.uniqueRareStorage() }
     }
 
-    /// Convenience method for generated code to clear an extension field without allocating rare storage or
-    /// triggering a copy-on-write copy if the extension is not set.
+    /// Convenience method for generated code to clear an extension field without allocating rare storage or triggering
+    /// a copy-on-write copy if the extension is not set.
     @_spi(ForGeneratedCodeOnly)
     public mutating func _protobuf_clearExtensionValue(of ext: ExtensionSchema) {
-        guard
-            storageForRuntime.withUnsafeMutablePointerToHeader({ $0.pointee.rareStorage?.hasValue(for: ext) == true })
-        else {
+        guard withStorageView({ $0.rareStorage?.hasValue(for: ext) == true }) else {
             return
         }
         _protobuf_uniqueExtensionStorage().clearValue(of: ext)

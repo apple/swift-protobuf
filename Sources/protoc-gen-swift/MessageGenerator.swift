@@ -224,7 +224,11 @@ class MessageGenerator {
                   \(implicitWeakInit)
 
                   private var _storage: \(v.pb)MessageStorage
-                  \(v.visibility) mutating func _protobuf_ensureUniqueStorage(accessToken: \(v.pb)MessageStorageToken) { \(v.pb)MessageStorage.ensureUnique(&_storage) }
+                  \(v.visibility) func _protobuf_heapStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject? { _storage }
+                  \(v.visibility) mutating func _protobuf_ensureUniqueHeapStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject? {
+                    \(v.pb)MessageStorage.ensureUnique(&_storage)
+                    return _storage
+                  }
                 }
                 """
             }
@@ -266,8 +270,6 @@ class MessageGenerator {
                     nonisolated extension \(annotatedFullName): \(v.pb)GeneratedMessage {
                       \(v.visibility) static let messageSchema = \(v.pb)MessageSchema.resolveGenerated(getter: __\(getterSymbol), witnessThunk: __\(witnessSymbol), mapWitnessThunk: __\(mapWitnessSymbol))
 
-                      \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }
-
                     }
 
                     \(spiAttribute)
@@ -290,8 +292,6 @@ class MessageGenerator {
 
                     nonisolated extension \(annotatedFullName): \(v.pb)GeneratedMessage {
                       \(schema)
-
-                      \(v.visibility) func _protobuf_messageStorage(accessToken: \(v.pb)MessageStorageToken) -> Swift.AnyObject { _storage }
 
                     }
                     """

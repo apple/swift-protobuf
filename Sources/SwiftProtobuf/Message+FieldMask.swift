@@ -18,18 +18,14 @@ extension Google_Protobuf_FieldMask {
 
     /// Defines available options for merging two messages.
     public struct MergeOptions {
-        /// The default merging behavior will append entries from the source
-        /// repeated field to the destination repeated field. If you only want
-        /// to keep the entries from the source repeated field, set this flag
-        /// to true.
+        /// The default merging behavior will append entries from the source repeated field to the destination repeated
+        /// field. If you only want to keep the entries from the source repeated field, set this flag to true.
         public var replaceRepeatedFields: Bool
 
-        /// When merging message fields, the default behavior is to merge the
-        /// content of two message fields together. If you instead want to use
-        /// the field from the source message to replace the corresponding field
-        /// in the destination message, set this flag to true. When this flag is
-        /// set, specified submessage fields that are missing in source will be
-        /// cleared in destination.
+        /// When merging message fields, the default behavior is to merge the content of two message fields together. If
+        /// you instead want to use the field from the source message to replace the corresponding field in the
+        /// destination message, set this flag to true. When this flag is set, specified submessage fields that are
+        /// missing in source will be cleared in destination.
         public var replaceMessageFields: Bool
 
         public init() {
@@ -61,30 +57,57 @@ extension Message {
         mergeOption: Google_Protobuf_FieldMask.MergeOptions = .init()
     ) throws {
         guard !fieldMask.paths.isEmpty else { return }
-        let trie = try FieldMaskTrie(mergePaths: fieldMask.paths, rootSchema: storageForRuntime.schema)
+        let trie = try withStorageView { try FieldMaskTrie(mergePaths: fieldMask.paths, rootSchema: $0.schema) }
         guard trie.hasResolvedLeaf else { return }
-        _protobuf_ensureUniqueStorage(accessToken: .init())
-        storageForRuntime.merge(from: source.storageForRuntime, trie: trie, mergeOptions: mergeOption)
+        if let destRaw = _protobuf_ensureUniqueHeapStorage(accessToken: MessageStorageToken()),
+            let srcRaw = source._protobuf_heapStorage(accessToken: MessageStorageToken())
+        {
+            MessageStorage.merge(
+                into: unsafeDowncast(destRaw, to: MessageStorage.self),
+                from: unsafeDowncast(srcRaw, to: MessageStorage.self),
+                trie: trie,
+                mergeOptions: mergeOption
+            )
+            return
+        }
+        withMutableStorageView { destView in
+            source.withStorageView { srcView in
+                destView.merge(from: srcView, trie: trie, mergeOptions: mergeOption)
+            }
+        }
     }
 
-    /// Removes from 'message' any field that is not represented in the given
-    /// FieldMask. If the FieldMask is empty, does nothing.
+    /// Removes from 'message' any field that is not represented in the given FieldMask. If the FieldMask is empty, does
+    /// nothing.
     ///
     /// - Parameter fieldMask: FieldMask specifies which fields should be kept.
     /// - Returns: Boolean determines if the message is modified
     @discardableResult
     public mutating func trim(keeping fieldMask: Google_Protobuf_FieldMask) -> Bool {
-        guard let trie = FieldMaskTrie(trimPaths: fieldMask.paths, rootSchema: storageForRuntime.schema) else {
+        guard let trie = withStorageView({ FieldMaskTrie(trimPaths: fieldMask.paths, rootSchema: $0.schema) }) else {
             return false
         }
-        return MessageStorage.trim(
-            root: { self.storageForRuntime },
-            ensureUniqueRoot: {
-                self._protobuf_ensureUniqueStorage(accessToken: .init())
-                return self.storageForRuntime
-            },
-            keeping: trie
-        )
+        if _protobuf_heapStorage(accessToken: MessageStorageToken()) != nil {
+            return MessageStorage.trim(
+                root: {
+                    unsafeDowncast(
+                        self._protobuf_heapStorage(accessToken: MessageStorageToken())!,
+                        to: MessageStorage.self
+                    )
+                },
+                ensureUniqueRoot: {
+                    unsafeDowncast(
+                        self._protobuf_ensureUniqueHeapStorage(accessToken: MessageStorageToken())!,
+                        to: MessageStorage.self
+                    )
+                },
+                keeping: trie
+            )
+        }
+        guard withStorageView({ $0.needsTrim(keeping: trie) }) else {
+            return false
+        }
+        return withMutableStorageView { $0.trim(keeping: trie) }
     }
 }
 

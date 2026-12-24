@@ -1,6 +1,6 @@
-// Sources/SwiftProtobuf/MapEntryWorkingSpace.swift - Temporary storage cache for map entries
+// Sources/SwiftProtobuf/MapEntryWorkingSpace.swift - Temporary stack storage for map entries
 //
-// Copyright (c) 2014 - 2025 Apple Inc. and the project authors
+// Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See LICENSE.txt for license information:
@@ -8,51 +8,36 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Manages temporary message storage objects used to encode and decode map
-/// entries.
+/// Manages stack-allocated temporary message storage views used to encode, decode, merge, and validate map entries with
+/// zero heap allocations.
 ///
 // -----------------------------------------------------------------------------
 
-/// Manages temporary message storage objects used to encode and decode map entries.
+/// Provides temporary stack-allocated `MutableMessageStorageView` buffers for map entries.
 ///
-/// Map entries are represented on the wire as messages with two fields -- the key and the value.
-/// We don't want to generate full message types for these because they would be mostly bloat. The
-/// key observation is that we still store maps as Swift `Dictionary`s in memory; the message
-/// representation is only used when encoding/decoding.
-///
-/// The encode/decode loop for a message creates an instance of this type to get the
-/// `MessageStorage` objects that it uses as temporary workspace before/after transferring the key
-/// and value into/out of the dictionary. This allows map entry serialization to be implemented in
-/// essentially the same fashion as other types.
-struct MapEntryWorkingSpace {
-    /// Lazily allocated cache box so messages without map fields pay only a single `nil` pointer
-    /// check on the stack.
-    private final class Cache {
-        var cachedIndex: Int
-        var cachedStorage: MessageStorage
-        var overflow: [(index: Int, storage: MessageStorage)] = []
+/// Map entries are represented on the wire as messages with two fields (key and value), so their storage size is
+/// strictly bounded (at most ~48 bytes). Using `withUnsafeTemporaryAllocation` avoids heap allocations for temporary
+/// map-entry storage during encode, decode, `FieldMask` merging, and `isInitialized` checks.
+enum MapEntryWorkingSpace {
+    /// Leading prefix reserved immediately before `base` to hold the working space's `RareStorage?` slot while keeping
+    /// `base` 8-byte aligned.
+    static let rarePrefixSize = MemoryLayout<UInt64>.stride
 
-        init(index: Int, storage: MessageStorage) {
-            self.cachedIndex = index
-            self.cachedStorage = storage
-        }
-    }
+    /// Negative byte offset from `base` to the leading `RareStorage?` slot stored in `MessageSchema.rareOffset`.
+    static let rareOffsetFromBase = -Int16(rarePrefixSize)
 
-    /// The schema of the message that contains the map field being encoded/decoded.
-    private let ownerSchema: MessageSchema
-
-    /// Lazily allocated cache of reusable map-entry `MessageStorage` instances.
-    private var cache: Cache? = nil
-
-    /// Creates a new map entry working space for the message with the given schema.
-    init(ownerSchema: MessageSchema) {
-        self.ownerSchema = ownerSchema
-    }
-
-    /// Creates a fresh `MessageStorage` for a map entry without allocating a cache, for callers
-    /// that iterate a map field at most once (such as encoding, FieldMask merging, or
-    /// initialization checks).
-    static func makeStorage(for submessageOrEnumIndex: Int, in ownerSchema: MessageSchema) -> MessageStorage? {
+    /// Resolves the map entry schema for `submessageOrEnumIndex` in `ownerSchema`, allocates a temporary
+    /// zero-initialized buffer (typically on the stack), and invokes `body` with a `MutableMessageStorageView` backed
+    /// by that buffer.
+    ///
+    /// Returns `nil` without invoking `body` if the map entry schema cannot be resolved (for example, if the value type
+    /// is a weakly-imported message or enum that was not linked).
+    @discardableResult
+    static func withWorkingSpace<Result>(
+        for submessageOrEnumIndex: Int,
+        in ownerSchema: MessageSchema,
+        _ body: (inout MutableMessageStorageView) throws -> Result
+    ) rethrows -> Result? {
         let token = SubmessageOrEnumToken(index: submessageOrEnumIndex)
         guard let resolved = ownerSchema.submessageOrEnumResolver(token) else {
             return nil
@@ -60,34 +45,50 @@ struct MapEntryWorkingSpace {
         guard case .message(let mapEntrySchema) = resolved else {
             preconditionFailure("map entry should have resolved to a message schema; this is a generator bug")
         }
-        return MessageStorage.create(schema: mapEntrySchema)
+        return try withWorkingSpace(schema: mapEntrySchema, body)
     }
 
-    /// Returns a clean `MessageStorage` used to encode/decode map entries with the given
-    /// submessage/enum index, creating it if necessary or resetting a cached instance for reuse.
-    /// Returns `nil` if the map entry schema cannot be resolved (e.g. if the value type is a
-    /// weak-imported message/enum that is not linked).
-    mutating func storage(for submessageOrEnumIndex: Int) -> MessageStorage? {
-        if let cache {
-            if submessageOrEnumIndex == cache.cachedIndex {
-                cache.cachedStorage.resetForReuse()
-                return cache.cachedStorage
-            }
-            for entry in cache.overflow where entry.index == submessageOrEnumIndex {
-                entry.storage.resetForReuse()
-                return entry.storage
-            }
-            guard let storage = Self.makeStorage(for: submessageOrEnumIndex, in: ownerSchema) else {
-                return nil
-            }
-            cache.overflow.append((index: submessageOrEnumIndex, storage: storage))
-            return storage
+    /// Allocates a temporary zero-initialized buffer for `mapEntrySchema` and invokes `body` with a
+    /// `MutableMessageStorageView` backed by that buffer, deinitializing any present non-trivial fields before
+    /// returning.
+    static func withWorkingSpace<Result>(
+        schema mapEntrySchema: MessageSchema,
+        _ body: (inout MutableMessageStorageView) throws -> Result
+    ) rethrows -> Result {
+        let byteCount = Self.rarePrefixSize + max(mapEntrySchema.storageSize, 1)
+        return try withUnsafeTemporaryAllocation(
+            byteCount: byteCount,
+            alignment: MemoryLayout<UInt64>.alignment
+        ) { buffer in
+            try runWithBuffer(buffer, byteCount: mapEntrySchema.storageSize, schema: mapEntrySchema, body)
         }
+    }
 
-        guard let storage = Self.makeStorage(for: submessageOrEnumIndex, in: ownerSchema) else {
-            return nil
+    /// Kept in a separate method outside `withUnsafeTemporaryAllocation` to work around the Swift 6.3/6.4 SILGen
+    /// throwing-closure lowering bug documented in `MessageStorageView+Witnesses.swift`.
+    private static func runWithBuffer<Result>(
+        _ buffer: UnsafeMutableRawBufferPointer,
+        byteCount: Int,
+        schema mapEntrySchema: MessageSchema,
+        _ body: (inout MutableMessageStorageView) throws -> Result
+    ) rethrows -> Result {
+        let rawStart = buffer.baseAddress!
+        let rarePtr = rawStart.bindMemory(to: RareStorage?.self, capacity: 1)
+        rarePtr.initialize(to: nil)
+        let base = rawStart + Self.rarePrefixSize
+        if byteCount > 0 {
+            base.withMemoryRebound(to: UInt8.self, capacity: byteCount) {
+                $0.initialize(repeating: 0, count: byteCount)
+            }
         }
-        self.cache = Cache(index: submessageOrEnumIndex, storage: storage)
-        return storage
+        var view = MutableMessageStorageView(
+            unmanagedSchema: .passUnretained(mapEntrySchema),
+            base: base
+        )
+        defer {
+            view.deinitializeAllNontrivialFields()
+            rarePtr.deinitialize(count: 1)
+        }
+        return try body(&view)
     }
 }

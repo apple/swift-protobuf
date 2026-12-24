@@ -34,7 +34,7 @@ extension ExtensionValueStorage {
                 return rebound.baseAddress!.move()
             }
         } else {
-            return Self.unpackHeapPointer(from: storage).assumingMemoryBound(to: Value.self).move()
+            return Self.unpackHeapPointer(from: storage).bindMemory(to: Value.self, capacity: 1).move()
         }
     }
 
@@ -48,7 +48,7 @@ extension ExtensionValueStorage {
                 rebound.baseAddress!.initialize(to: value)
             }
         } else {
-            Self.unpackHeapPointer(from: storage).assumingMemoryBound(to: Value.self).initialize(to: value)
+            Self.unpackHeapPointer(from: storage).bindMemory(to: Value.self, capacity: 1).initialize(to: value)
         }
     }
 }

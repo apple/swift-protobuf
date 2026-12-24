@@ -20,8 +20,8 @@ import Foundation
 
 /// Lazily allocated side-table storage for a message's rarely populated state: unknown fields and extension values.
 ///
-/// Keeping unknown fields and extensions behind a single optional reference on `MessageStorage` shrinks every
-/// message's header without adding an extra pointer hop or wrapper allocation for extensions.
+/// Keeping unknown fields and extensions behind a single optional reference on `MessageStorage` shrinks every message's
+/// header without adding an extra pointer hop or wrapper allocation for extensions.
 ///
 /// This class is not thread-safe; it contains mutable state and participates in nested copy-on-write managed by its
 /// owning `MessageStorage`. Callers must obtain a uniquely referenced instance via `MessageStorage.uniqueRareStorage()`
@@ -344,7 +344,7 @@ public final class RareStorage {
                     destinationValue = ExtensionValueStorage(initializingSchema: ext) { destPtr in
                         value.withUnsafeStoragePointer { srcPtr in
                             ext.messageSchema.invokeWitness(
-                                .messageCopyInitialize(source: srcPtr, destination: destPtr)
+                                .directMessageCopyInitialize(source: srcPtr, destination: destPtr)
                             )
                         }
                     }
@@ -391,21 +391,13 @@ public final class RareStorage {
                 case .array:
                     let count = entries.unsafelyUnwrapped[i].value.elementCountOfRepeatedMessageField
                     for j in 0..<count {
-                        guard
-                            entries.unsafelyUnwrapped[i].value
-                                .messageStorage(atRepeatedMessageFieldIndex: j)
-                                .isMessageInitializedRecursive
-                        else {
+                        guard entries.unsafelyUnwrapped[i].value.isRepeatedMessageElementInitialized(at: j) else {
                             return false
                         }
                     }
 
                 case .scalar:
-                    guard
-                        entries.unsafelyUnwrapped[i].value
-                            .messageStorageOfSingularMessageField
-                            .isMessageInitializedRecursive
-                    else {
+                    guard entries.unsafelyUnwrapped[i].value.isSingularMessageFieldInitialized else {
                         return false
                     }
 
@@ -492,7 +484,7 @@ extension RareStorage {
         }
         return withUnsafeTemporaryAllocation(of: Value.self, capacity: 1) { buffer in
             ext.messageSchema.invokeWitness(
-                .messageInitializeDefault(pointer: buffer.baseAddress!)
+                .directMessageInitializeDefault(pointer: buffer.baseAddress!)
             )
             return buffer.baseAddress!.move()
         }
@@ -568,7 +560,7 @@ extension RareStorage {
     @usableFromInline @inline(never)
     func insertDefaultMessageEntry(for ext: ExtensionSchema, at index: Int) {
         let value = ExtensionValueStorage(initializingSchema: ext) { pointer in
-            ext.messageSchema.invokeWitness(.messageInitializeDefault(pointer: pointer))
+            ext.messageSchema.invokeWitness(.directMessageInitializeDefault(pointer: pointer))
         }
         insertEntry(Entry(fieldNumber: ext.cachedFieldNumber, value: value), at: index)
     }
@@ -657,9 +649,7 @@ extension RareStorage {
                     return false
                 }
                 for i in 0..<lhsCount {
-                    let lhsStorage = lhs.messageStorage(atRepeatedMessageFieldIndex: i)
-                    let rhsStorage = rhs.messageStorage(atRepeatedMessageFieldIndex: i)
-                    guard lhsStorage.isEqual(to: rhsStorage) else {
+                    guard ExtensionValueStorage.areRepeatedMessageElementsEqual(lhs, rhs, at: i) else {
                         return false
                     }
                 }
@@ -682,7 +672,7 @@ extension RareStorage {
                 // Singular enum fields are stored as their raw value.
                 return isExtensionValue(lhs, equalTo: rhs, type: Int32.self)
             case .group, .message:
-                return lhs.messageStorageOfSingularMessageField.isEqual(to: rhs.messageStorageOfSingularMessageField)
+                return ExtensionValueStorage.areSingularMessagesEqual(lhs, rhs)
             case .fixed32, .uint32: return isExtensionValue(lhs, equalTo: rhs, type: UInt32.self)
             case .fixed64, .uint64: return isExtensionValue(lhs, equalTo: rhs, type: UInt64.self)
             case .float: return isExtensionValue(lhs, equalTo: rhs, type: Float.self)
@@ -756,7 +746,7 @@ extension RareStorage {
                     let count = value.elementCountOfRepeatedMessageField
                     hasher.combine(count)
                     for i in 0..<count {
-                        value.messageStorage(atRepeatedMessageFieldIndex: i).hash(into: &hasher)
+                        value.hashRepeatedMessageElement(at: i, into: &hasher)
                     }
                 case .fixed32, .uint32: Self.hashExtensionValue(value, type: [UInt32].self, into: &hasher)
                 case .fixed64, .uint64: Self.hashExtensionValue(value, type: [UInt64].self, into: &hasher)
@@ -776,7 +766,7 @@ extension RareStorage {
                     // Singular enum fields are stored as their raw value.
                     hasher.combine(value.value(as: Int32.self))
                 case .group, .message:
-                    value.messageStorageOfSingularMessageField.hash(into: &hasher)
+                    value.hashSingularMessage(into: &hasher)
                 case .fixed32, .uint32: hasher.combine(value.value(as: UInt32.self))
                 case .fixed64, .uint64: hasher.combine(value.value(as: UInt64.self))
                 case .float: hasher.combine(value.value(as: Float.self))

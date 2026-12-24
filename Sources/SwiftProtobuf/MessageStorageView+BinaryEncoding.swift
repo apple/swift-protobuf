@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/MessageStorage+BinaryEncoding.swift - Binary encoding for messages
+// Sources/SwiftProtobuf/MessageStorageView+BinaryEncoding.swift - Binary encoding for messages
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Binary encoding support for `MessageStorage`.
+/// Binary encoding support for `MessageStorageView`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -36,8 +36,8 @@ import FoundationEssentials
 import Foundation
 #endif
 
-extension MessageStorage {
-    /// Serializes the message represented by this storage into binary format and returns the corresponding bytes.
+extension MessageStorageView {
+    /// Serializes the message represented by this view into binary format and returns the corresponding bytes.
     func serializedBytes<Bytes: SwiftProtobufContiguousBytes>(
         options: BinaryEncodingOptions
     ) throws -> Bytes {
@@ -104,10 +104,6 @@ extension MessageStorage {
     #if !hasFeature(Embedded) && (canImport(Darwin) || canImport(Glibc) || canImport(Musl) || canImport(Android) || canImport(Bionic) || canImport(WASILibc) || os(Windows))
     /// Attempts to adopt a `malloc`-allocated buffer whose valid payload occupies `buffer[startOffset..<buffer.count]`
     /// into a `Data` without copying.
-    ///
-    /// Returns `nil` (leaving ownership with the caller) if `startOffset` is out of bounds or if payload utilization is
-    /// below 50%. Otherwise takes ownership of `buffer` and ensures `buffer.baseAddress` is eventually released via C
-    /// `free` (including freeing immediately when the payload is empty).
     static func adoptMallocBufferAsData(
         _ buffer: UnsafeMutableRawBufferPointer,
         startOffset: Int
@@ -126,9 +122,6 @@ extension MessageStorage {
             free(base)
             return Data()
         }
-        // Require at least 50% utilization (`count * 2 >= buffer.count`, written as
-        // `count >= startOffset` to avoid arithmetic overflow) so long-lived `Data` values
-        // bound unused leading slack at <= 2x and fall back to an exact-sized copy otherwise.
         guard count >= startOffset else {
             return nil
         }
@@ -142,11 +135,8 @@ extension MessageStorage {
     }
     #endif
 
-    /// Serializes the message represented by this storage into a temporary backwards-grown binary buffer and passes the
+    /// Serializes the message represented by this view into a temporary backwards-grown binary buffer and passes the
     /// resulting wire bytes to `body`.
-    ///
-    /// When `prependLength` is `true`, the message's byte length is prepended as a varint before the serialized message
-    /// bytes (used by `BinaryDelimited`).
     func withSerializedBytes(
         options: BinaryEncodingOptions,
         prependLength: Bool = false,
@@ -157,7 +147,6 @@ extension MessageStorage {
         }
     }
 
-    /// Allocates the root stack scratch buffer and invokes `serializeWithScratchBuffer`.
     private func withEncoder(
         options: BinaryEncodingOptions,
         prependLength: Bool = false,
@@ -173,10 +162,6 @@ extension MessageStorage {
         }
     }
 
-    /// Runs binary serialization using the given initial scratch buffer and passes the populated encoder to `body`.
-    ///
-    /// Kept in a separate method outside `withUnsafeTemporaryAllocation` to work around the Swift 6.3/6.4 SILGen
-    /// throwing-closure lowering bug documented in `MessageStorage+Witnesses.swift`.
     private func serializeWithScratchBuffer(
         _ scratch: UnsafeMutableRawBufferPointer,
         options: BinaryEncodingOptions,
@@ -191,100 +176,139 @@ extension MessageStorage {
         try body(&encoder)
     }
 
-    /// A recursion helper that serializes the message represented by this storage into the given binary encoder.
+    /// A recursion helper that serializes the message represented by this view into the given binary encoder.
     func serializeBytes(into encoder: inout BinaryEncoder, options: BinaryEncodingOptions) throws {
-        defer { _fixLifetime(self) }
-        let (headerPtr, elementsPtr) = unsafePointers()
-        let unmanagedSchema = headerPtr.pointee.unmanagedSchema
-
-        if !options.allowPartial {
-            let requiredCount = withSchema { $0.requiredCount }
-            if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
-                throw BinaryEncodingError.missingRequiredFields
-            }
-        }
-
-        // Write sections in reverse wire order so the final bytes appear as:
-        // [normal fields (ascending)] [unknown fields] [extensions (ascending)].
-        if let rare = headerPtr.pointee.rareStorage {
-            try rare.serializeBytes(into: &encoder, options: options)
-            try encoder.prependUnknown(data: rare.unknownFields.data)
-        }
-
-        let base = UnsafeRawPointer(elementsPtr)
-        let forward = withSchema { $0.makeFieldIterator() }
-        var fieldOffset = forward.end
-        while fieldOffset > forward.offset {
-            fieldOffset -= fieldSchemaSize
-            let field = MessageSchema.Field(start: forward.baseAddress + fieldOffset, count: fieldSchemaSize)
-            let isFieldPresent: Bool
-            switch unmanagedSchema._withUnsafeGuaranteedRef({ $0.presence(of: field) }) {
-            case .oneOfMember(let oneofOffset):
-                isFieldPresent = base.load(fromByteOffset: oneofOffset, as: UInt32.self) == field.fieldNumber
-            case .hasBit(let hasByteOffset, let mask):
-                isFieldPresent = (base.load(fromByteOffset: hasByteOffset, as: UInt8.self) & mask) != 0
-            }
-            guard isFieldPresent else { continue }
-            if field.fieldMode.cardinality == .map {
-                try serializeMapField(
-                    field,
-                    into: &encoder,
-                    options: options
-                )
-            } else if field.fieldMode.cardinality == .scalar
-                && (field.rawFieldType == .message || field.rawFieldType == .group)
-            {
-                let submessageStorage = messageStorage(forAssumedPresentSingularMessageField: field)
-                let fieldNumber = Int(field.fieldNumber)
-                if field.rawFieldType == .group {
-                    try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
-                    try submessageStorage.serializeBytes(into: &encoder, options: options)
-                    try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
-                } else {
-                    let mark = encoder.usedCount
-                    try submessageStorage.serializeBytes(into: &encoder, options: options)
-                    try encoder.prependFieldVarInt(
-                        fieldNumber: fieldNumber,
-                        wireFormat: .lengthDelimited,
-                        value: UInt64(encoder.usedCount - mark)
-                    )
+        try withSchema { schema in
+            if !options.allowPartial {
+                let requiredCount = schema.requiredCount
+                if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
+                    throw BinaryEncodingError.missingRequiredFields
                 }
-            } else {
-                let byteOffset = withSchema { $0.byteOffset(of: field) }
-                let value = PresentFieldValue(
-                    field: field,
-                    pointer: base + byteOffset,
-                    subschemaSource: .containingMessage(unmanagedSchema)
-                )
-                try value.serializeBytes(into: &encoder, options: options)
+            }
+
+            // Write sections in reverse wire order so the final bytes appear as:
+            // [normal fields (ascending)] [unknown fields] [extensions (ascending)].
+            if let rareRaw = (base + Int(schema.rareOffset)).load(as: UnsafeRawPointer?.self) {
+                try Unmanaged<RareStorage>.fromOpaque(rareRaw)._withUnsafeGuaranteedRef { rare in
+                    try rare.serializeBytes(into: &encoder, options: options)
+                    try encoder.prependUnknown(data: rare.unknownFields.data)
+                }
+            }
+
+            let forward = schema.makeFieldIterator()
+            let hasBitsOffset = schema.hasBitsOffset
+            var fieldOffset = forward.end
+            while fieldOffset > forward.offset {
+                fieldOffset -= fieldSchemaSize
+                let field = MessageSchema.Field(start: forward.baseAddress + fieldOffset, count: fieldSchemaSize)
+                let rawPresence = field.rawPresence
+                let isFieldPresent: Bool
+                if rawPresence >= 0x2000 {
+                    let oneofOffset = Int(~(UInt16(rawPresence) | 0xc000))
+                    isFieldPresent = base.load(fromByteOffset: oneofOffset, as: UInt32.self) == field.fieldNumber
+                } else {
+                    isFieldPresent =
+                        (base.load(fromByteOffset: hasBitsOffset &+ (rawPresence &>> 3), as: UInt8.self)
+                            & (1 &<< UInt8(rawPresence & 7))) != 0
+                }
+                guard isFieldPresent else { continue }
+                if field.fieldMode.cardinality == .map {
+                    if case .message(let mapSchema)? = schema.submessageOrEnumResolver(
+                        SubmessageOrEnumToken(index: field.submessageIndex)
+                    ) {
+                        try serializeMapField(
+                            field,
+                            at: base + schema.byteOffset(of: field),
+                            mapSchema: mapSchema,
+                            into: &encoder,
+                            options: options
+                        )
+                    }
+                } else if field.fieldMode.cardinality == .scalar
+                    && (field.rawFieldType == .message || field.rawFieldType == .group)
+                {
+                    let fieldNumber = Int(field.fieldNumber)
+                    let subView = singularSubmessageStorageView(
+                        forAssumedPresentField: field,
+                        at: base + schema.byteOffset(of: field),
+                        parentSchema: schema
+                    )
+                    if field.rawFieldType == .group {
+                        try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
+                        try subView.serializeBytes(into: &encoder, options: options)
+                        try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
+                    } else {
+                        let mark = encoder.usedCount
+                        try subView.serializeBytes(into: &encoder, options: options)
+                        try encoder.prependFieldVarInt(
+                            fieldNumber: fieldNumber,
+                            wireFormat: .lengthDelimited,
+                            value: UInt64(encoder.usedCount - mark)
+                        )
+                    }
+                } else {
+                    let value = PresentFieldValue(
+                        field: field,
+                        pointer: base + schema.byteOffset(of: field),
+                        subschemaSource: .containingMessage(unmanagedSchema)
+                    )
+                    try value.serializeBytes(into: &encoder, options: options)
+                }
             }
         }
     }
 
-    /// Serializes a single map field in the storage into the given binary encoder.
     private func serializeMapField(
         _ field: MessageSchema.Field,
+        at pointer: UnsafeRawPointer,
+        mapSchema: MessageSchema,
         into encoder: inout BinaryEncoder,
         options: BinaryEncodingOptions
     ) throws {
-        guard
-            let workingSpace = withSchema({
-                MapEntryWorkingSpace.makeStorage(for: field.submessageIndex, in: $0)
-            })
-        else {
-            return
-        }
         let fieldNumber = Int(field.fieldNumber)
+        let keyField = KnownField.mapEntryKey(in: mapSchema)
+        let valueField = KnownField.mapEntryValue(in: mapSchema)
+        let keyOffset = mapSchema.byteOffset(of: keyField)
+        let valueOffset = mapSchema.byteOffset(of: valueField)
+        let valueIsMessage = valueField.rawFieldType == .message || valueField.rawFieldType == .group
+        let valueSubmessageSchema: MessageSchema? = valueIsMessage ? mapSchema.messageSchema(for: valueField) : nil
+        let unmanagedMapSchema = Unmanaged.passUnretained(mapSchema)
         // When deterministic ordering is enabled, iterate keys in descending order so backwards
         // emission produces ascending key order on the wire.
         try forEachMapEntry(
-            in: field,
+            at: pointer,
+            mapSchema: mapSchema,
             useDeterministicOrdering: options.useDeterministicOrdering,
-            descending: true,
-            workingSpace: workingSpace
-        ) { entryStorage in
+            descending: true
+        ) { entryView in
             let mark = encoder.usedCount
-            try entryStorage.serializeBytes(into: &encoder, options: options)
+            // Map entry fields are encoded in descending field-number order (value=2, then key=1).
+            if let valueSubmessageSchema {
+                let subView = entryView.singularSubmessageStorageView(
+                    forAssumedPresentFieldAt: entryView.base + valueOffset,
+                    schema: valueSubmessageSchema
+                )
+                let valueMark = encoder.usedCount
+                try subView.serializeBytes(into: &encoder, options: options)
+                try encoder.prependFieldVarInt(
+                    fieldNumber: 2,
+                    wireFormat: .lengthDelimited,
+                    value: UInt64(encoder.usedCount - valueMark)
+                )
+            } else {
+                let value = PresentFieldValue(
+                    field: valueField,
+                    pointer: entryView.base + valueOffset,
+                    subschemaSource: .containingMessage(unmanagedMapSchema)
+                )
+                try value.serializeBytes(into: &encoder, options: options)
+            }
+            let key = PresentFieldValue(
+                field: keyField,
+                pointer: entryView.base + keyOffset,
+                subschemaSource: .containingMessage(unmanagedMapSchema)
+            )
+            try key.serializeBytes(into: &encoder, options: options)
             try encoder.prependFieldVarInt(
                 fieldNumber: fieldNumber,
                 wireFormat: .lengthDelimited,

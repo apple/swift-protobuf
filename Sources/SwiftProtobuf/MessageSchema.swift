@@ -144,7 +144,83 @@ public final class MessageSchema: @unchecked Sendable {
     @_spi(ForGeneratedCodeOnly)
     public typealias DynamicMapWitnessThunk = @convention(thin) @Sendable (UInt8, UnsafeMutableRawPointer) -> Void
 
-    @_spi(ForGeneratedCodeOnly) public private(set) var invokeWitness: InvokeWitnessFunction
+    private let _invokeWitness: InvokeWitnessFunction?
+
+    /// The in-memory size of the concrete `Message` struct described by this schema.
+    @usableFromInline let messageSize: Int
+
+    /// The in-memory alignment of the concrete `Message` struct described by this schema.
+    @usableFromInline let messageAlignment: Int
+
+    /// Byte offset of `rare: RareStorage?` relative to the storage buffer base (`>= 0` for inline shapes, `< 0` for
+    /// heap `MessageStorage` and `MapEntryWorkingSpace`).
+    @usableFromInline let rareOffset: Int16
+
+    /// Byte offset of the `Storage` element inside `BoxedInlineStorage<Storage>`, or `0` for heap-backed messages.
+    @usableFromInline let inlineBoxStorageOffset: Int16
+
+    /// `true` when the concrete `Message` struct is backed by raw non-preinitialized storage (heap `MessageStorage` or
+    /// `MapEntryWorkingSpace`), `false` for inline-stored messages.
+    @usableFromInline @inline(__always)
+    var isHeapBacked: Bool { rareOffset < 0 }
+
+    /// Invokes a witness operation for this message schema.
+    @_spi(ForGeneratedCodeOnly) @inline(__always)
+    public func invokeWitness(_ operation: MessageWitnessOperation) {
+        if let _invokeWitness {
+            _invokeWitness(operation)
+        } else {
+            invokeImplicitWeakWitness(operation)
+        }
+    }
+
+    @inline(never)
+    private func invokeImplicitWeakWitness(_ operation: MessageWitnessOperation) {
+        #if arch(wasm32) || hasFeature(Embedded)
+        preconditionFailure(
+            "Missing message witness; implicit weak linkage fallbacks are not supported on this platform"
+        )
+        #else
+        switch operation {
+        case .slotMessageInitializeAndVisit(let pointer, let request),
+            .directMessageInitializeAndVisit(let pointer, let request):
+            var message = SwiftProtobuf_ImplicitWeakMessage(schema: self)
+            let succeeded = message.withMutableStorageView { view in
+                withUnsafeMutablePointer(to: &view) { request.pointee.visitor($0, request.pointee.context) }
+            }
+            request.pointee.succeeded = succeeded
+            if succeeded {
+                pointer.bindMemory(to: SwiftProtobuf_ImplicitWeakMessage.self, capacity: 1).initialize(to: message)
+            }
+        case .slotMessageInitializeDefault(let pointer),
+            .directMessageInitializeDefault(let pointer):
+            pointer.bindMemory(
+                to: SwiftProtobuf_ImplicitWeakMessage.self,
+                capacity: 1
+            ).initialize(to: SwiftProtobuf_ImplicitWeakMessage(defaultStorageFor: self))
+        case .arrayAppendAndVisit(let pointer, let context, let visitor):
+            let arrayPointer = pointer.bindMemory(
+                to: [SwiftProtobuf_ImplicitWeakMessage].self,
+                capacity: 1
+            )
+            let index = arrayPointer.pointee.count
+            arrayPointer.pointee.append(SwiftProtobuf_ImplicitWeakMessage(schema: self))
+            _ = arrayPointer.pointee[index].withMutableStorageView { view in
+                withUnsafeMutablePointer(to: &view) { visitor($0, context) }
+            }
+        case .arrayAppendUniqueHeapStorage(let pointer, let result):
+            let message = SwiftProtobuf_ImplicitWeakMessage(schema: self)
+            let raw = message._protobuf_heapStorage(accessToken: MessageStorageToken())!
+            pointer.bindMemory(
+                to: [SwiftProtobuf_ImplicitWeakMessage].self,
+                capacity: 1
+            ).pointee.append(message)
+            result.pointee = Unmanaged.passUnretained(unsafeDowncast(raw, to: MessageStorage.self))
+        default:
+            MessageWitnesses<SwiftProtobuf_ImplicitWeakMessage>.perform(operation)
+        }
+        #endif
+    }
 
     let submessageOrEnumResolver: SubmessageOrEnumResolver
 
@@ -542,7 +618,7 @@ public final class MessageSchema: @unchecked Sendable {
     }
 
     /// Creates a new message schema and submessage operations from the given values.
-    private convenience init(
+    convenience init(
         schema: StaticString,
         reflection: ReflectionTable.State,
         invokeWitness: InvokeWitnessFunction?,
@@ -603,12 +679,12 @@ public final class MessageSchema: @unchecked Sendable {
         self.reflection = reflection
         self.reflectionCache = ReflectionTable.Cache(for: reflection)
         self._defaultStorage = nil
-        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
-        // Single-threaded WebAssembly: no slot needed.
-        #elseif canImport(Darwin)
         let isMapEntry =
             (schemaBuffer.load(fromByteOffset: 3, as: UInt8.self) & ExtensibilityMode.bitMask)
             == ExtensibilityMode.mapEntry.rawValue
+        #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
+        // Single-threaded WebAssembly: no slot needed.
+        #elseif canImport(Darwin)
         if isMapEntry {
             self._defaultStorageSlot = nil
         } else {
@@ -625,11 +701,9 @@ public final class MessageSchema: @unchecked Sendable {
                 "Missing message witness; implicit weak linkage fallbacks are not supported on this platform"
             )
         }
-        self.invokeWitness = invokeWitness
+        self._invokeWitness = invokeWitness
         #else
-        // Use a placeholder if nil so all stored properties are initialized before
-        // `self` is captured by the fallback closure below.
-        self.invokeWitness = invokeWitness ?? { _ in }
+        self._invokeWitness = invokeWitness
         #endif
         self.submessageOrEnumResolver = submessageOrEnumResolver
         if cacheSubschemas {
@@ -743,7 +817,10 @@ public final class MessageSchema: @unchecked Sendable {
 
         // Bucket 4: string fields
         if stringCount > 0 {
-            let alignment = MemoryLayout<String>.alignment
+            // Align to at least 8 bytes so `InlineStorage_T8_S1` (which places `s0: String`
+            // immediately after `trivial: UInt64` at byte offset 8) matches `MessageSchema`'s
+            // bucket layout on both 64-bit and 32-bit platforms.
+            let alignment = max(MemoryLayout<String>.alignment, MemoryLayout<UInt64>.alignment)
             computedSize = (computedSize + alignment - 1) & ~(alignment - 1)
             Self.checkBucketOffset(computedSize)
             packedBucketOffsetsHi |= UInt64(computedSize)
@@ -752,54 +829,34 @@ public final class MessageSchema: @unchecked Sendable {
 
         // Bucket 5: bytes fields
         if bytesCount > 0 {
-            let alignment = MemoryLayout<Data>.alignment
+            let alignment = max(MemoryLayout<Data>.alignment, MemoryLayout<UInt64>.alignment)
             computedSize = (computedSize + alignment - 1) & ~(alignment - 1)
             Self.checkBucketOffset(computedSize)
             packedBucketOffsetsHi |= (UInt64(computedSize) &<< 16)
             computedSize += bytesCount * MemoryLayout<Data>.stride
         }
 
+        var layout = DirectMessageLayout(
+            size: MemoryLayout<MessageStorage>.size,
+            alignment: MemoryLayout<MessageStorage>.alignment,
+            rareOffset: isMapEntry
+                ? MapEntryWorkingSpace.rareOffsetFromBase
+                : MessageStorage.rareOffsetFromElements,
+            inlineBoxStorageOffset: 0
+        )
+        if !isMapEntry, let invokeWitness {
+            withUnsafeMutablePointer(to: &layout) { layoutPtr in
+                invokeWitness(.directMessageGetLayout(result: layoutPtr))
+            }
+        }
+        self.messageSize = layout.size
+        self.messageAlignment = layout.alignment
+        self.rareOffset = layout.rareOffset
+        self.inlineBoxStorageOffset = layout.inlineBoxStorageOffset
+
         self.storageSize = computedSize
         self.packedBucketOffsetsLo = packedBucketOffsetsLo
         self.packedBucketOffsetsHi = packedBucketOffsetsHi
-
-        #if !arch(wasm32) && !hasFeature(Embedded)
-        if invokeWitness == nil {
-            // If this schema belongs to a weakly-imported message whose concrete Swift type
-            // and witness table (`.pb.o`) were dead-stripped, use `SwiftProtobuf_ImplicitWeakMessage`
-            // as a layout-compatible wrapper around `MessageStorage`.
-            //
-            // `.messageInitialize` and `.arrayAppendNew` are handled specially so that new
-            // storage instances are bound to `self` (the real message schema and reflection
-            // table) rather than `SwiftProtobuf_ImplicitWeakMessage`'s empty schema; all
-            // other operations act on the existing `MessageStorage` and can delegate directly.
-            self.invokeWitness = { [unowned(unsafe) self] operation in
-                switch operation {
-                case .messageInitialize(let pointer, let result):
-                    let messagePointer = pointer.bindMemory(
-                        to: SwiftProtobuf_ImplicitWeakMessage.self,
-                        capacity: 1
-                    )
-                    messagePointer.initialize(to: SwiftProtobuf_ImplicitWeakMessage(schema: self))
-                    result.pointee = Unmanaged.passUnretained(messagePointer.pointee.storageForRuntime)
-                case .messageInitializeDefault(let pointer):
-                    pointer.bindMemory(
-                        to: SwiftProtobuf_ImplicitWeakMessage.self,
-                        capacity: 1
-                    ).initialize(to: SwiftProtobuf_ImplicitWeakMessage(defaultStorageFor: self))
-                case .arrayAppendNew(let pointer, let result):
-                    let arrayPointer = pointer.bindMemory(
-                        to: [SwiftProtobuf_ImplicitWeakMessage].self,
-                        capacity: 1
-                    )
-                    arrayPointer.pointee.append(SwiftProtobuf_ImplicitWeakMessage(schema: self))
-                    result.pointee = Unmanaged.passUnretained(arrayPointer.pointee.last!.storageForRuntime)
-                default:
-                    MessageWitnesses<SwiftProtobuf_ImplicitWeakMessage>.perform(operation)
-                }
-            }
-        }
-        #endif
     }
 
     #if canImport(Darwin)
@@ -920,6 +977,17 @@ extension MessageSchema {
     @inline(__always)
     func presence(of field: Field) -> Field.Presence {
         Field.Presence(rawValue: field.rawPresence, hasBitsOffset: hasBitsOffset)
+    }
+
+    /// Returns whether `field` is present in the storage buffer rooted at `base`.
+    @inline(__always)
+    func isPresent(_ field: Field, in base: UnsafeRawPointer) -> Bool {
+        let raw = field.rawPresence
+        if raw >= 0x2000 {
+            let oneofOffset = Int(~(UInt16(raw) | 0xc000))
+            return base.load(fromByteOffset: oneofOffset, as: UInt32.self) == field.fieldNumber
+        }
+        return (base.load(fromByteOffset: hasBitsOffset &+ (raw &>> 3), as: UInt8.self) & (1 &<< UInt8(raw & 7))) != 0
     }
 
     /// Returns the byte offset of the repeated field at the given index in storage.
@@ -1231,15 +1299,21 @@ extension MessageSchema {
     /// message types and their `Equatable` conformance.
     @_spi(ForGeneratedCodeOnly)
     public func areEqual(_ lhs: UnsafeRawPointer, _ rhs: UnsafeRawPointer) -> Bool {
-        var lStorage: Unmanaged<MessageStorage>? = nil
-        var rStorage: Unmanaged<MessageStorage>? = nil
-        withUnsafeMutablePointer(to: &lStorage) {
-            invokeWitness(.messageGetStorage(pointer: lhs, result: $0))
+        if isHeapBacked {
+            let ls = lhs.load(as: Unmanaged<MessageStorage>.self)
+            let rs = rhs.load(as: Unmanaged<MessageStorage>.self)
+            if ls.toOpaque() == rs.toOpaque() {
+                return true
+            }
+            return ls._withUnsafeGuaranteedRef { l in
+                rs._withUnsafeGuaranteedRef { r in
+                    l.makeStorageView().isEqual(to: r.makeStorageView())
+                }
+            }
         }
-        withUnsafeMutablePointer(to: &rStorage) {
-            invokeWitness(.messageGetStorage(pointer: rhs, result: $0))
-        }
-        return lStorage!.takeUnretainedValue().isEqual(to: rStorage!.takeUnretainedValue())
+        let lView = MessageStorageView(unmanagedSchema: .passUnretained(self), base: lhs)
+        let rView = MessageStorageView(unmanagedSchema: .passUnretained(self), base: rhs)
+        return lView.isEqual(to: rView)
     }
 }
 

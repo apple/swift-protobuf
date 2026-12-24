@@ -79,15 +79,34 @@ struct PresentFieldValue {
         pointer.bindMemory(to: Value.self, capacity: 1).pointee
     }
 
-    /// The storage of the submessage held by this value.
+    /// Returns a read-only `MessageStorageView` of the singular submessage held by this value without witness dispatch.
     ///
     /// - Precondition: The field must be a singular message or group field.
-    var submessageStorage: MessageStorage {
-        var submessageStorage: Unmanaged<MessageStorage>? = nil
-        withUnsafeMutablePointer(to: &submessageStorage) {
-            messageSchema.invokeWitness(.messageGetStorage(pointer: pointer, result: $0))
+    func singularSubmessageStorageView() -> MessageStorageView {
+        switch subschemaSource {
+        case .containingMessage(let unmanagedSchema):
+            let rawObj = pointer.load(as: Unmanaged<AnyObject>.self)
+            if rawObj._withUnsafeGuaranteedRef({ type(of: $0) == MessageStorage.self }) {
+                return unsafeBitCast(rawObj, to: Unmanaged<MessageStorage>.self)._withUnsafeGuaranteedRef {
+                    $0.makeStorageView()
+                }
+            }
+            let submessageSchema = unmanagedSchema._withUnsafeGuaranteedRef { $0.messageSchema(for: field) }
+            return MessageStorageView(
+                unmanagedSchema: .passUnretained(submessageSchema),
+                base: rawObj.toOpaque() + Int(submessageSchema.inlineBoxStorageOffset)
+            )
+        case .extensionField(let unmanagedExt):
+            let submessageSchema = unmanagedExt._withUnsafeGuaranteedRef { $0.messageSchema }
+            if submessageSchema.isHeapBacked {
+                let storage = pointer.load(as: Unmanaged<MessageStorage>.self)
+                return storage._withUnsafeGuaranteedRef { $0.makeStorageView() }
+            }
+            return MessageStorageView(
+                unmanagedSchema: .passUnretained(submessageSchema),
+                base: pointer
+            )
         }
-        return submessageStorage!.takeUnretainedValue()
     }
 
     /// Calls the given function with the raw bytes of the elements of the repeated numeric (non-enum) field whose array
@@ -155,7 +174,7 @@ struct PresentFieldValue {
     }
 }
 
-extension MessageStorage {
+extension MessageStorageView {
     /// Calls the given closure with a reference to the value of the given regular field and returns its result.
     ///
     /// - Precondition: The field must be present and must not be a map field.
@@ -164,17 +183,13 @@ extension MessageStorage {
         of field: MessageSchema.Field,
         _ body: (PresentFieldValue) throws -> Result
     ) rethrows -> Result {
-        try withUnsafeMutablePointers { headerPtr, elements in
-            let unmanagedSchema = headerPtr.pointee.unmanagedSchema
-            let offset = withSchema { $0.byteOffset(of: field) }
-            return try body(
-                PresentFieldValue(
-                    field: field,
-                    pointer: UnsafeRawPointer(UnsafeMutableRawPointer(elements) + offset),
-                    subschemaSource: .containingMessage(unmanagedSchema)
-                )
+        try body(
+            PresentFieldValue(
+                field: field,
+                pointer: rawPointer(for: field),
+                subschemaSource: .containingMessage(unmanagedSchema)
             )
-        }
+        )
     }
 }
 

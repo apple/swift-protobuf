@@ -28,7 +28,7 @@ extension PresentFieldValue {
             switch field.rawFieldType {
             case .bytes:
                 precondition(!isPacked, "a packed bytes field should not be reachable")
-                for value in value(as: [Data].self).reversed() {
+                for value in pointer.bindMemory(to: [Data].self, capacity: 1).pointee.reversed() {
                     try encoder.serializeBytesField(value, for: fieldNumber)
                 }
 
@@ -37,27 +37,25 @@ extension PresentFieldValue {
 
             case .group:
                 precondition(!isPacked, "a packed group field should not be reachable")
-                try forEachSubmessageStorageReversed { groupStorage in
-                    try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
-                    try groupStorage.serializeBytes(into: &encoder, options: options)
-                    try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
-                }
+                try serializeRepeatedSubmessagesReversed(
+                    fieldNumber: fieldNumber,
+                    isGroup: true,
+                    into: &encoder,
+                    options: options
+                )
 
             case .message:
                 precondition(!isPacked, "a packed message field should not be reachable")
-                try forEachSubmessageStorageReversed { subMessageStorage in
-                    let mark = encoder.usedCount
-                    try subMessageStorage.serializeBytes(into: &encoder, options: options)
-                    try encoder.prependFieldVarInt(
-                        fieldNumber: fieldNumber,
-                        wireFormat: .lengthDelimited,
-                        value: UInt64(encoder.usedCount - mark)
-                    )
-                }
+                try serializeRepeatedSubmessagesReversed(
+                    fieldNumber: fieldNumber,
+                    isGroup: false,
+                    into: &encoder,
+                    options: options
+                )
 
             case .string:
                 precondition(!isPacked, "a packed string field should not be reachable")
-                for value in value(as: [String].self).reversed() {
+                for value in pointer.bindMemory(to: [String].self, capacity: 1).pointee.reversed() {
                     try encoder.serializeStringField(value, for: fieldNumber)
                 }
 
@@ -80,16 +78,19 @@ extension PresentFieldValue {
         case .scalar:
             switch field.rawFieldType {
             case .bytes:
-                try encoder.serializeBytesField(value(as: Data.self), for: fieldNumber)
+                try encoder.serializeBytesField(
+                    pointer.bindMemory(to: Data.self, capacity: 1).pointee,
+                    for: fieldNumber
+                )
 
             case .group:
                 try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
-                try submessageStorage.serializeBytes(into: &encoder, options: options)
+                try singularSubmessageStorageView().serializeBytes(into: &encoder, options: options)
                 try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
 
             case .message:
                 let mark = encoder.usedCount
-                try submessageStorage.serializeBytes(into: &encoder, options: options)
+                try singularSubmessageStorageView().serializeBytes(into: &encoder, options: options)
                 try encoder.prependFieldVarInt(
                     fieldNumber: fieldNumber,
                     wireFormat: .lengthDelimited,
@@ -97,7 +98,10 @@ extension PresentFieldValue {
                 )
 
             case .string:
-                try encoder.serializeStringField(value(as: String.self), for: fieldNumber)
+                try encoder.serializeStringField(
+                    pointer.bindMemory(to: String.self, capacity: 1).pointee,
+                    for: fieldNumber
+                )
 
             default:
                 // Types that are identical on the wire share a single path: `fixed32`, `sfixed32`,
@@ -275,21 +279,124 @@ extension PresentFieldValue {
         }
     }
 
-    /// Calls the given closure with the storage of each submessage held by this value, in reverse order.
-    ///
-    /// - Precondition: The field must be a repeated message or group field.
-    private func forEachSubmessageStorageReversed(_ body: (MessageStorage) throws -> Void) rethrows {
+    /// Serializes each submessage in a repeated message or group field in reverse order.
+    private func serializeRepeatedSubmessagesReversed(
+        fieldNumber: Int,
+        isGroup: Bool,
+        into encoder: inout BinaryEncoder,
+        options: BinaryEncodingOptions
+    ) throws {
         let submessageSchema = messageSchema
         var count = 0
         withUnsafeMutablePointer(to: &count) {
             submessageSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
         }
-        for index in (0..<count).reversed() {
-            var submessageStorage: Unmanaged<MessageStorage>? = nil
-            withUnsafeMutablePointer(to: &submessageStorage) {
-                submessageSchema.invokeWitness(.arrayGetElementStorage(pointer: pointer, index: index, result: $0))
+        if submessageSchema.isHeapBacked {
+            for index in (0..<count).reversed() {
+                var submessageStorage: Unmanaged<MessageStorage>?
+                withUnsafeMutablePointer(to: &submessageStorage) {
+                    submessageSchema.invokeWitness(
+                        .arrayElementGetHeapStorage(pointer: pointer, index: index, result: $0)
+                    )
+                }
+                if let submessageStorage {
+                    if isGroup {
+                        try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
+                        try submessageStorage._withUnsafeGuaranteedRef {
+                            try $0.makeStorageView().serializeBytes(into: &encoder, options: options)
+                        }
+                        try encoder.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
+                    } else {
+                        let mark = encoder.usedCount
+                        try submessageStorage._withUnsafeGuaranteedRef {
+                            try $0.makeStorageView().serializeBytes(into: &encoder, options: options)
+                        }
+                        try encoder.prependFieldVarInt(
+                            fieldNumber: fieldNumber,
+                            wireFormat: .lengthDelimited,
+                            value: UInt64(encoder.usedCount - mark)
+                        )
+                    }
+                    continue
+                }
             }
-            try body(submessageStorage!.takeUnretainedValue())
+            return
+        }
+        try serializeRepeatedInlineSubmessagesReversed(
+            submessageSchema: submessageSchema,
+            count: count,
+            fieldNumber: fieldNumber,
+            isGroup: isGroup,
+            into: &encoder,
+            options: options
+        )
+    }
+
+    private struct RepeatedBinaryEncodeContext {
+        var encoderPtr: UnsafeMutablePointer<BinaryEncoder>
+        var options: BinaryEncodingOptions
+        var error: (any Error)?
+    }
+
+    @inline(never)
+    private func serializeRepeatedInlineSubmessagesReversed(
+        submessageSchema: MessageSchema,
+        count: Int,
+        fieldNumber: Int,
+        isGroup: Bool,
+        into encoder: inout BinaryEncoder,
+        options: BinaryEncodingOptions
+    ) throws {
+        try withUnsafeMutablePointer(to: &encoder) { encoderPtr in
+            var ctx = RepeatedBinaryEncodeContext(encoderPtr: encoderPtr, options: options, error: nil)
+            try withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                let visitor: MessageWitnessOperation.StorageViewVisitor = { view, rawCtx in
+                    let ctx = rawCtx.assumingMemoryBound(to: RepeatedBinaryEncodeContext.self)
+                    do {
+                        try view.pointee.serializeBytes(
+                            into: &ctx.pointee.encoderPtr.pointee,
+                            options: ctx.pointee.options
+                        )
+                    } catch {
+                        ctx.pointee.error = error
+                    }
+                }
+                for index in (0..<count).reversed() {
+                    if isGroup {
+                        try encoderPtr.pointee.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
+                        var req = ArrayElementVisitRequest(
+                            index: index,
+                            context: UnsafeMutableRawPointer(ctxPtr),
+                            visitor: visitor
+                        )
+                        withUnsafePointer(to: &req) { reqPtr in
+                            submessageSchema.invokeWitness(
+                                .arrayElementWithStorageView(pointer: pointer, request: reqPtr)
+                            )
+                        }
+                        if let error = ctxPtr.pointee.error { throw error }
+                        try encoderPtr.pointee.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
+                    } else {
+                        let mark = encoderPtr.pointee.usedCount
+                        var req = ArrayElementVisitRequest(
+                            index: index,
+                            context: UnsafeMutableRawPointer(ctxPtr),
+                            visitor: visitor
+                        )
+                        withUnsafePointer(to: &req) { reqPtr in
+                            submessageSchema.invokeWitness(
+                                .arrayElementWithStorageView(pointer: pointer, request: reqPtr)
+                            )
+                        }
+                        if let error = ctxPtr.pointee.error { throw error }
+                        try encoderPtr.pointee.prependFieldVarInt(
+                            fieldNumber: fieldNumber,
+                            wireFormat: .lengthDelimited,
+                            value: UInt64(encoderPtr.pointee.usedCount - mark)
+                        )
+                    }
+                }
+            }
         }
     }
 
