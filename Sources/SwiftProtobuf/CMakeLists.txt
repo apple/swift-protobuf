@@ -37,6 +37,7 @@ add_library(SwiftProtobuf
   Google_Protobuf_Value+Extensions.swift
   Google_Protobuf_Wrappers+Extensions.swift
   implicit_weak_message.pb.swift
+  InlineStorage.swift
   JSONDecodingError.swift
   JSONDecodingOptions.swift
   JSONEncoder.swift
