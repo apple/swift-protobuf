@@ -35,69 +35,41 @@ nonisolated struct Pb_GoFeatures: @unchecked Swift.Sendable {
   /// Whether or not to generate the deprecated UnmarshalJSON method for enums.
   /// Can only be true for proto using the Open Struct api.
   var legacyUnmarshalJsonEnum: Bool {
-    get { _storage.value(at: 1, default: false, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 1, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 12, default: false, hasBit: (13, 1)) }
+    set { _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (13, 1)) }
   }
   /// Returns true if `legacyUnmarshalJsonEnum` has been explicitly set.
-  var hasLegacyUnmarshalJsonEnum: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasLegacyUnmarshalJsonEnum: Swift.Bool { _storage.isPresent(hasBit: (13, 1)) }
   /// Clears the value of `legacyUnmarshalJsonEnum`. Subsequent reads from it will return its default value.
-  mutating func clearLegacyUnmarshalJsonEnum() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 1, type: Bool.self, hasBit: (0, 1))
-  }
+  mutating func clearLegacyUnmarshalJsonEnum() { _storage.clearValue(at: 12, type: Bool.self, hasBit: (13, 1)) }
 
   /// One of OPEN, HYBRID or OPAQUE.
   var apiLevel: Pb_GoFeatures.APILevel {
-    get { _storage.value(at: 4, default: .unspecified, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 0, default: .unspecified, hasBit: (13, 2)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (13, 2)) }
   }
   /// Returns true if `apiLevel` has been explicitly set.
-  var hasApiLevel: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasApiLevel: Swift.Bool { _storage.isPresent(hasBit: (13, 2)) }
   /// Clears the value of `apiLevel`. Subsequent reads from it will return its default value.
-  mutating func clearApiLevel() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 4, hasBit: (0, 2))
-  }
+  mutating func clearApiLevel() { _storage.clearEnumValue(at: 0, hasBit: (13, 2)) }
 
   var stripEnumPrefix: Pb_GoFeatures.StripEnumPrefix {
-    get { _storage.value(at: 8, default: .unspecified, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 4, default: .unspecified, hasBit: (13, 4)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (13, 4)) }
   }
   /// Returns true if `stripEnumPrefix` has been explicitly set.
-  var hasStripEnumPrefix: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasStripEnumPrefix: Swift.Bool { _storage.isPresent(hasBit: (13, 4)) }
   /// Clears the value of `stripEnumPrefix`. Subsequent reads from it will return its default value.
-  mutating func clearStripEnumPrefix() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 8, hasBit: (0, 4))
-  }
+  mutating func clearStripEnumPrefix() { _storage.clearEnumValue(at: 4, hasBit: (13, 4)) }
 
   var optimizeMode: Pb_GoFeatures.OptimizeModeFeature.OptimizeMode {
-    get { _storage.value(at: 12, default: .unspecified, hasBit: (0, 8)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 8))
-    }
+    get { _storage.value(at: 8, default: .unspecified, hasBit: (13, 8)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (13, 8)) }
   }
   /// Returns true if `optimizeMode` has been explicitly set.
-  var hasOptimizeMode: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  var hasOptimizeMode: Swift.Bool { _storage.isPresent(hasBit: (13, 8)) }
   /// Clears the value of `optimizeMode`. Subsequent reads from it will return its default value.
-  mutating func clearOptimizeMode() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 12, hasBit: (0, 8))
-  }
+  mutating func clearOptimizeMode() { _storage.clearEnumValue(at: 8, hasBit: (13, 8)) }
 
   nonisolated enum APILevel: Swift.Int, SwiftProtobuf.Enum, Swift.CaseIterable {
 
@@ -153,16 +125,14 @@ nonisolated struct Pb_GoFeatures: @unchecked Swift.Sendable {
 
     }
 
-    init() { self._storage = Self.messageSchema.defaultStorage }
+    init() {}
 
-    private var _storage: SwiftProtobuf.MessageStorage
-    mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+    private var _storage = SwiftProtobuf.InlineStorage_T0()
   }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T16()
 }
 
 // MARK: - Extension support defined in go_features.proto.
@@ -218,10 +188,10 @@ nonisolated let Pb_Extensions_go = SwiftProtobuf.MessageExtension<SwiftProtobuf.
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 nonisolated extension Pb_GoFeatures: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{4}\0\0\0\0@\u{4}\0\0\u{5}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{1}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\u{2}\0\u{e}\u{4}\0\0\0\0\u{c}\0\0\u{3}\0\u{3}\0\u{e}\u{d}\0pb.GoFeatures"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{e}\0\0\u{4}\0\0\0\0@\u{4}\0\0\u{5}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{c}\0\0\0\0\0\0\u{8}\u{2}\0\0\0\0\0\0\0\u{1}\0\u{1}\0\u{e}\u{3}\0\0\0\0\u{4}\0\0\u{2}\0\u{2}\0\u{e}\u{4}\0\0\0\0\u{8}\0\0\u{3}\0\u{3}\0\u{e}\u{d}\0pb.GoFeatures"
   private static let _protobuf_reflectionData: Swift.StaticString = "t\u{1}\0\00\u{1f}4^Q[\u{7}\u{f}+l\u{5}dS&\t\u{16}}COHzNsso\u{2}GFz\u{18}\u{1f}C(83h\u{1d}Y\u{1c}\u{1d}@n r4\u{1}#\u{8}a(H&wb\".fLQ.]:b2\u{f}4(Q\u{c}}A\u{17}w_\u{13}\u{12}:\u{14}\u{1a}p\u{15}V\u{10}$I/\u{19}\u{15}Ju'v\u{6}D}\t\u{13}l)K\u{3}Q6qaD)Y\rE6P\u{1d}9I\r\u{1b}(\"#/%\u{1e}iC9\u{14}z \\j_\u{3}\u{1e}HUJ,TNTVF\u{1b}X\u{4} \0\0\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T16>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 
   private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {
     switch token.index {
@@ -231,9 +201,6 @@ nonisolated extension Pb_GoFeatures: SwiftProtobuf.GeneratedMessage {
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Pb_GoFeatures.APILevel {
@@ -252,10 +219,7 @@ nonisolated extension Pb_GoFeatures.OptimizeModeFeature: SwiftProtobuf.Generated
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\0\0\0\0\0\0\0\0@\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0!\0pb.GoFeatures.OptimizeModeFeature"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{10}\0\0\0\0_Si=ArYy^\u{15}d\0\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T0>.perform)
 }
 
 nonisolated extension Pb_GoFeatures.OptimizeModeFeature.OptimizeMode {

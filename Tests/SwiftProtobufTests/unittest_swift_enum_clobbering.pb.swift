@@ -84,41 +84,26 @@ nonisolated struct SwiftProtoTesting_EnumClobbering_EnumHolder: @unchecked Swift
   // methods supported on all messages.
 
   var foo: SwiftProtoTesting_EnumClobbering_Foo {
-    get { _storage.value(at: 4, default: .foo, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 8, default: .foo, hasBit: (12, 1)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (12, 1)) }
   }
   /// Returns true if `foo` has been explicitly set.
-  var hasFoo: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasFoo: Swift.Bool { _storage.isPresent(hasBit: (12, 1)) }
   /// Clears the value of `foo`. Subsequent reads from it will return its default value.
-  mutating func clearFoo() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 4, hasBit: (0, 1))
-  }
+  mutating func clearFoo() { _storage.clearEnumValue(at: 8, hasBit: (12, 1)) }
 
   var bar: Int64 {
-    get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (12, 2)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (12, 2)) }
   }
   /// Returns true if `bar` has been explicitly set.
-  var hasBar: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasBar: Swift.Bool { _storage.isPresent(hasBit: (12, 2)) }
   /// Clears the value of `bar`. Subsequent reads from it will return its default value.
-  mutating func clearBar() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 8, type: Int64.self, hasBit: (0, 2))
-  }
+  mutating func clearBar() { _storage.clearValue(at: 0, type: Int64.self, hasBit: (12, 2)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T16()
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -130,10 +115,10 @@ nonisolated extension SwiftProtoTesting_EnumClobbering_Foo {
 }
 
 nonisolated extension SwiftProtoTesting_EnumClobbering_EnumHolder: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\u{1}\0\u{e}\u{3}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{3}.\0swift_proto_testing.enum_clobbering.EnumHolder"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{d}\0\0\u{2}\0\0\0\0@\u{2}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{8}\0\0\0\0\u{1}\0\u{e}\u{3}\0\0\0\0\0\0\0\u{1}\0\0\0\u{3}.\0swift_proto_testing.enum_clobbering.EnumHolder"
   private static let _protobuf_reflectionData: Swift.StaticString = "8\0\0\0@<_)1Jl1\u{1f}\u{2}d\u{b}\u{1d}*7pE\\ok\u{11}r|}B[7m\u{c}\u{13}}Cn\u{17}u{m\u{18}\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T16>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 
   private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {
     switch token.index {
@@ -141,7 +126,4 @@ nonisolated extension SwiftProtoTesting_EnumClobbering_EnumHolder: SwiftProtobuf
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
