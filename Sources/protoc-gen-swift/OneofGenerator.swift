@@ -64,12 +64,14 @@ class OneofGenerator {
             case .group, .message:
                 submessageOrEnumReference = .message(
                     swiftTypeName: swiftType,
-                    protoFullName: descriptor.messageType!.fullName
+                    protoFullName: descriptor.messageType!.fullName,
+                    isBundled: descriptor.messageType!.file.isBundledProto
                 )
             case .enum:
                 submessageOrEnumReference = .enum(
                     swiftTypeName: swiftType,
-                    protoFullName: descriptor.enumType!.fullName
+                    protoFullName: descriptor.enumType!.fullName,
+                    isBundled: descriptor.enumType!.file.isBundledProto
                 )
             default:
                 submessageOrEnumReference = nil
@@ -92,6 +94,7 @@ class OneofGenerator {
     private let oneofDescriptor: OneofDescriptor
     private let generatorOptions: GeneratorOptions
     private let namer: SwiftProtobufNamer
+    private let ownerUsesInlineStorage: Bool
 
     private let fields: [MemberFieldGenerator]
     private let swiftRelativeName: String
@@ -103,11 +106,13 @@ class OneofGenerator {
     init(
         descriptor: OneofDescriptor,
         generatorOptions: GeneratorOptions,
-        namer: SwiftProtobufNamer
+        namer: SwiftProtobufNamer,
+        ownerUsesInlineStorage: Bool
     ) {
         self.oneofDescriptor = descriptor
         self.generatorOptions = generatorOptions
         self.namer = namer
+        self.ownerUsesInlineStorage = ownerUsesInlineStorage
 
         comments = descriptor.protoSourceComments(generatorOptions: generatorOptions)
 
@@ -178,14 +183,18 @@ class OneofGenerator {
             } else {
                 let switchCases = p.captureList(fields, style: .lines) { p, f in
                     let comparison: String
-                    switch f.rawFieldType {
-                    case .group, .message:
-                        comparison =
-                            "withUnsafePointer(to: l) { lPtr in withUnsafePointer(to: r) { rPtr in \(parentMessage).messageSchema.submessageSchema(for: \(f.number)).areEqual(lPtr, rPtr) } }"
-                    case .enum:
-                        comparison =
-                            "withUnsafePointer(to: l) { lPtr in withUnsafePointer(to: r) { rPtr in \(parentMessage).messageSchema.enumSchema(for: \(f.number)).areEqual(lPtr, rPtr) } }"
-                    default:
+                    if f.fieldDescriptor.usesWeakImportReference {
+                        switch f.rawFieldType {
+                        case .group, .message:
+                            comparison =
+                                "withUnsafePointer(to: l) { lPtr in withUnsafePointer(to: r) { rPtr in \(parentMessage).messageSchema.submessageSchema(for: \(f.number)).areEqual(lPtr, rPtr) } }"
+                        case .enum:
+                            comparison =
+                                "withUnsafePointer(to: l) { lPtr in withUnsafePointer(to: r) { rPtr in \(parentMessage).messageSchema.enumSchema(for: \(f.number)).areEqual(lPtr, rPtr) } }"
+                        default:
+                            comparison = "l == r"
+                        }
+                    } else {
                         comparison = "l == r"
                     }
                     p.emit("case (.\(f.swiftName)(let l), .\(f.swiftName)(let r)): return \(comparison)")
@@ -221,6 +230,21 @@ class OneofGenerator {
             p.emit("case .\(f.swiftName)(let value)?: self.\(f.swiftName) = value")
         }
 
+        let clearNilCase = p.capture { p in
+            if ownerUsesInlineStorage {
+                p.emit("_storage.clearPopulatedOneofMember(at: \(Int(oneofOffset)), schema: Self.messageSchema)")
+            } else {
+                p.emit { v in
+                    """
+                    if _storage.populatedOneofMember(at: \(Int(oneofOffset))) != 0 {
+                      \(v.pb)MessageStorage.ensureUnique(&_storage)
+                      _storage.clearPopulatedOneofMember(at: \(Int(oneofOffset)))
+                    }
+                    """
+                }
+            }
+        }
+
         let oneofAnnotation = p.annotation(for: oneofDescriptor)
         p.emit { v in
             """
@@ -238,10 +262,7 @@ class OneofGenerator {
               set {
                 switch newValue {
                 case nil:
-                  if _storage.populatedOneofMember(at: \(Int(oneofOffset))) != 0 {
-                    \(v.pb)MessageStorage.ensureUnique(&_storage)
-                    _storage.clearPopulatedOneofMember(at: \(Int(oneofOffset)))
-                  }
+                  \(clearNilCase)
                 \(setCases)
                 }
               }
@@ -272,72 +293,132 @@ class OneofGenerator {
         }
 
         let atLabel = field.storageBucket == .stable ? "at" : "atIndex"
+        let useWeakImport = generatorOptions.experimentalWeakImports && field.fieldDescriptor.usesWeakImportReference
+        let inlineSubmessageKind =
+            field.storageBucket == .message
+            ? field.fieldDescriptor.messageType?.inlineStorageKind(
+                experimentalWeakImports: generatorOptions.experimentalWeakImports
+            )
+            : nil
         let getCall: String
         let setCall: String
         let modifyPrepareCall: String?
+        let modifyFinishCall: String?
+        var modifyIsBoxedInline = false
         switch field.storageBucket {
         case .message:
             // When weak imports are enabled, we generate different accessors
             // that delegate to a witness to initialize the default value (when
-            // the field is not set). Without weak imports, we prefer the more
-            // efficient approach of passing the metatype directly to the
-            // runtime.
+            // the field is not set). Without weak imports (or for bundled
+            // well-known types, which live in `SwiftProtobuf` and are always
+            // strongly linked), we prefer the more efficient approach of
+            // passing the metatype directly to the runtime.
             //
             // Unlike regular message fields, setters of oneof fields already
             // delegate to the message witness to deinitialize the old value,
             // because the type of the currently populated oneof case can only
             // be known at runtime (it may be different than the field being
             // set).
-            if generatorOptions.experimentalWeakImports {
+            if let inlineKind = inlineSubmessageKind {
+                modifyIsBoxedInline = true
+                let storageType = "\(p.environment.pb)\(inlineKind.runtimeTypeName).self"
+                getCall =
+                    "boxedInlineMessageValue(atIndex: \(field.storageOffsetOrIndex), oneofPresence: \(oneofPresence), storage: \(storageType))"
+                setCall =
+                    "updateBoxedInlineMessageValue(atIndex: \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence), storage: \(storageType))"
+                modifyPrepareCall =
+                    "MessageStorage.prepareMutableOneofBoxedInlineMessage(&_storage, atIndex: \(field.storageOffsetOrIndex), oneofPresence: \(oneofPresence), as: \(field.swiftType).self, storage: \(storageType))"
+                modifyFinishCall =
+                    "MessageStorage.finishMutableBoxedInlineMessage(_protobuf_ptr, storage: \(storageType))"
+            } else if useWeakImport {
                 getCall =
                     "messageValue(atIndex: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), oneofPresence: \(oneofPresence))"
+                setCall =
+                    "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence))"
                 modifyPrepareCall =
                     "MessageStorage.prepareMutableOneofWeakMessage(&_storage, fieldNumber: \(field.number), oneofPresence: \(oneofPresence), as: \(field.swiftType).self)"
+                modifyFinishCall = nil
             } else {
                 getCall = "messageValue(atIndex: \(field.storageOffsetOrIndex), oneofPresence: \(oneofPresence))"
+                setCall =
+                    "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence))"
                 modifyPrepareCall =
                     "MessageStorage.prepareMutableOneofMessage(&_storage, atIndex: \(field.storageOffsetOrIndex), oneofPresence: \(oneofPresence), as: \(field.swiftType).self)"
+                modifyFinishCall = nil
             }
-            setCall =
-                "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence))"
         case .string, .bytes:
             // Intentionally omit `_modify` for `String` and `Data` oneof fields. In-place
             // mutation of string/bytes fields is much rarer than mutating nested submessages,
             // while emitting `_modify` coroutines and unwind tables for every string/bytes field
             // adds significant generated binary size in large schemas.
+            let inlineSchemaArg = ownerUsesInlineStorage ? ", schema: Self.messageSchema" : ""
             getCall =
                 "value(\(atLabel): \(field.storageOffsetOrIndex), \(defaultValueArgument)oneofPresence: \(oneofPresence))"
             setCall =
-                "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence))"
+                "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence)\(inlineSchemaArg))"
             modifyPrepareCall = nil
-        case .stable where field.rawFieldType == .enum && generatorOptions.experimentalWeakImports:
+            modifyFinishCall = nil
+        case .stable where field.rawFieldType == .enum && useWeakImport:
             // When weak imports are enabled, we generate different accessors
             // that delegate to a witness to initialize the enum from its raw
             // value and to extract the raw value in the setter.
+            let schemaArgument = ownerUsesInlineStorage ? "schema: Self.messageSchema, " : ""
             getCall =
-                "enumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), \(defaultValueArgument)oneofPresence: \(oneofPresence))"
+                "enumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), \(schemaArgument)\(defaultValueArgument)oneofPresence: \(oneofPresence))"
             setCall =
-                "updateEnumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), to: newValue, oneofPresence: \(oneofPresence))"
+                "updateEnumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), \(schemaArgument)to: newValue, oneofPresence: \(oneofPresence))"
             modifyPrepareCall = nil
+            modifyFinishCall = nil
         default:
+            let inlineSchemaArg = ownerUsesInlineStorage ? ", schema: Self.messageSchema" : ""
             getCall =
                 "value(\(atLabel): \(field.storageOffsetOrIndex), \(defaultValueArgument)oneofPresence: \(oneofPresence))"
             setCall =
-                "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence))"
+                "updateValue(\(atLabel): \(field.storageOffsetOrIndex), to: newValue, oneofPresence: \(oneofPresence)\(inlineSchemaArg))"
             modifyPrepareCall = nil
+            modifyFinishCall = nil
         }
 
         // The individual member accessors manipulate the underlying storage directly.
         let modifyAccessor = p.capture { p in
             guard let modifyPrepareCall else { return }
-            p.emit { v in
-                """
-                _modify {
-                  let _protobuf_ptr = \(v.pb)\(modifyPrepareCall)
-                  defer { Swift.withExtendedLifetime(_storage) {} }
-                  yield &_protobuf_ptr.pointee
+            if modifyIsBoxedInline, let modifyFinishCall {
+                p.emit { v in
+                    """
+                    _modify {
+                      let _protobuf_ptr = \(v.pb)\(modifyPrepareCall)
+                      defer {
+                        \(v.pb)\(modifyFinishCall)
+                        Swift.withExtendedLifetime(_storage) {}
+                      }
+                      yield &_protobuf_ptr.pointee
+                    }
+                    """
                 }
-                """
+            } else {
+                p.emit { v in
+                    """
+                    _modify {
+                      let _protobuf_ptr = \(v.pb)\(modifyPrepareCall)
+                      defer { Swift.withExtendedLifetime(_storage) {} }
+                      yield &_protobuf_ptr.pointee
+                    }
+                    """
+                }
+            }
+        }
+        let setterBody = p.capture { p in
+            if ownerUsesInlineStorage {
+                p.emit("set { _storage.\(setCall) }")
+            } else {
+                p.emit { v in
+                    """
+                    set {
+                      \(v.pb)MessageStorage.ensureUnique(&_storage)
+                      _storage.\(setCall)
+                    }
+                    """
+                }
             }
         }
         let fieldAnnotation = p.annotation(for: field.fieldDescriptor)
@@ -347,10 +428,7 @@ class OneofGenerator {
             \(field.comments)
             \(v.visibility) var \(field.swiftName, annotatedWith: fieldAnnotation): \(field.swiftType) {
               get { return _storage.\(getCall) }
-              set {
-                \(v.pb)MessageStorage.ensureUnique(&_storage)
-                _storage.\(setCall)
-              }
+              \(setterBody)
               \(modifyAccessor)
             }
             """

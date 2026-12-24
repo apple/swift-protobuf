@@ -111,10 +111,98 @@ func `generated code uses the custom SwiftProtobuf module name`(weakImports: Boo
     #expect(pbSwift.contains("CustomProtobuf.MessageStorageToken"))
     #expect(pbSwift.contains("CustomProtobuf.SimpleExtensionMap"))
     if !weakImports {
+        #expect(pbSwift.contains("CustomProtobuf.InlineStorage_T8"))
+        #expect(pbSwift.contains("CustomProtobuf.InlineMessageWitnesses"))
         #expect(pbSwift.contains("CustomProtobuf.MessageWitnesses<Self>.perform"))
         #expect(pbSwift.contains("CustomProtobuf.EnumWitnesses<Self>.perform"))
         #expect(pbSwift.contains("CustomProtobuf.SubmessageOrEnumToken"))
         #expect(pbSwift.contains("forMapEntryWithKeyType: CustomProtobuf.ProtobufMapStringField.self"))
+        #expect(
+            pbSwift.contains(
+                "valueType: CustomProtobuf.ProtobufMapInlineMessageField<Pkg_Outer.Nested, CustomProtobuf.InlineStorage_T8>.self"
+            )
+        )
         #expect(pbSwift.contains("forMapEntryWithKeyType: CustomProtobuf.ProtobufMapInt32Field.self"))
     }
+}
+
+@Test func `bundled well-known types use strong references under ExperimentalWeakImports`() throws {
+    let timestampProto = try Google_Protobuf_FileDescriptorProto(
+        textFormatString: """
+            name: "google/protobuf/timestamp.proto"
+            package: "google.protobuf"
+            syntax: "proto3"
+            message_type {
+              name: "Timestamp"
+              field { name: "seconds" number: 1 label: LABEL_OPTIONAL type: TYPE_INT64 json_name: "seconds" }
+              field { name: "nanos" number: 2 label: LABEL_OPTIONAL type: TYPE_INT32 json_name: "nanos" }
+            }
+            """
+    )
+    let userProto = try Google_Protobuf_FileDescriptorProto(
+        textFormatString: """
+            name: "uses_wkt.proto"
+            package: "pkg"
+            syntax: "proto2"
+            dependency: "google/protobuf/timestamp.proto"
+            message_type {
+              name: "Holder"
+              field { name: "ts" number: 1 label: LABEL_OPTIONAL type: TYPE_MESSAGE type_name: ".google.protobuf.Timestamp" json_name: "ts" }
+              field { name: "by_name" number: 2 label: LABEL_REPEATED type: TYPE_MESSAGE type_name: ".pkg.Holder.ByNameEntry" json_name: "byName" }
+              field { name: "oneof_ts" number: 3 label: LABEL_OPTIONAL type: TYPE_MESSAGE type_name: ".google.protobuf.Timestamp" oneof_index: 0 json_name: "oneofTs" }
+              nested_type {
+                name: "ByNameEntry"
+                field { name: "key" number: 1 label: LABEL_OPTIONAL type: TYPE_STRING json_name: "key" }
+                field { name: "value" number: 2 label: LABEL_OPTIONAL type: TYPE_MESSAGE type_name: ".google.protobuf.Timestamp" json_name: "value" }
+                options { map_entry: true }
+              }
+              oneof_decl { name: "choice" }
+              extension_range { start: 100 end: 200 }
+            }
+            extension { name: "ext_ts" number: 100 label: LABEL_OPTIONAL type: TYPE_MESSAGE type_name: ".google.protobuf.Timestamp" extendee: ".pkg.Holder" json_name: "extTs" }
+            """
+    )
+
+    let descriptorSet = DescriptorSet(protos: [timestampProto, userProto])
+    let file = try #require(descriptorSet.fileDescriptor(named: "uses_wkt.proto"))
+    let options = try GeneratorOptions(
+        parameter: ModuleNameParameter(parsedPairs: [(key: "ExperimentalWeakImports", value: "true")])
+    )
+    let generator = FileGenerator(fileDescriptor: file, generatorOptions: options)
+
+    var pbPrinter = SourcePrinter()
+    var errorString: String? = nil
+    generator.generateOutputFile(printer: &pbPrinter, errorString: &errorString)
+    #expect(errorString == nil)
+
+    var schemaPrinter = SourcePrinter()
+    try generator.generateOutputSchemaFile(printer: &schemaPrinter)
+
+    let pbSwift = pbPrinter.content
+    let schemaSwift = schemaPrinter.content
+
+    // Bundled inline WKT fields must use strong boxed-inline accessors, never weak dlsym lookup.
+    #expect(pbSwift.contains("boxedInlineMessageValue(atIndex: 0, hasBit:"))
+    #expect(
+        pbSwift.contains("clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtobuf.Google_Protobuf_Timestamp.self")
+    )
+    #expect(!pbSwift.contains("boxedInlineMessageValue(atIndex: 0, fieldNumber:"))
+    #expect(!pbSwift.contains("Google_Protobuf_Timestamp_getMessageSchema"))
+    #expect(!pbSwift.contains("google_Dprotobuf_DTimestamp"))
+    #expect(
+        pbSwift.contains(
+            "submessageOrEnumResolver: { .message(SwiftProtobuf.Google_Protobuf_Timestamp.messageSchema) }"
+        )
+    )
+
+    // Schema file must resolve bundled WKT strongly (both singular and map entry) with no extern reflection symbol.
+    #expect(schemaSwift.contains("return .message(SwiftProtobuf.Google_Protobuf_Timestamp.messageSchema)"))
+    #expect(
+        schemaSwift.contains(
+            "valueType: SwiftProtobuf.ProtobufMapInlineMessageField<SwiftProtobuf.Google_Protobuf_Timestamp, SwiftProtobuf.InlineStorage_T16>.self"
+        )
+    )
+    #expect(!schemaSwift.contains("google_Dprotobuf_DTimestamp"))
+    #expect(!schemaSwift.contains("resolveLazy"))
+    #expect(!schemaSwift.contains("forLazyMapEntry"))
 }

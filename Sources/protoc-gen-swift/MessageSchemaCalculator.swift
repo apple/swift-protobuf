@@ -34,6 +34,9 @@ package struct MessageSchemaCalculator {
     /// The byte offset of the has-bits subregion within the message's in-memory storage.
     package let hasBitsOffset: Int
 
+    /// The total byte size of the fixed-size trivial storage region (scalars, oneof discriminators, and has-bits).
+    package let stableSize: Int
+
     /// The fully-qualified names of all submessages used by the message whose schema is being calculated.
     ///
     /// The first element in this array corresponds to the submessage with index 1, and the rest increase accordingly.
@@ -250,6 +253,7 @@ package struct MessageSchemaCalculator {
         guard stableSize <= maxStableSize else {
             throw layoutError("the fixed-size storage exceeds \(maxStableSize) bytes.")
         }
+        self.stableSize = stableSize
 
         // The runtime computes the starting offset of each non-empty unstable-size bucket and
         // stores it in 16 bits, so check that those offsets fit using the largest (64-bit)
@@ -351,6 +355,7 @@ package struct MessageSchemaCalculator {
         submessageOrEnumCollector.collect(extensionField)
 
         self.hasBitsOffset = 0
+        self.stableSize = 0
         self.schemaWriter = .init()
         schemaWriter.writeBase128Int(0, byteWidth: 1)
         schemaWriter.writeBase128Int(packedFieldNumberAndMode(of: extensionField), byteWidth: 5)

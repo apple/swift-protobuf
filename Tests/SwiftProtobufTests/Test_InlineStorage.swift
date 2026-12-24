@@ -241,4 +241,144 @@ private struct InlineT8Msg: GeneratedMessage, @unchecked Sendable {
         UnsafeRawPointer(slotBuf2).load(as: Unmanaged<AnyObject>.self).release()
     }
 
+    @Test func generatedInlineMessagesLayoutsAndRoundTrips() throws {
+        // Verify generated small WKTs and test messages use the expected inline storage shapes.
+        #expect(MemoryLayout<Google_Protobuf_Empty>.size == MemoryLayout<InlineStorage_T0>.size)
+        #expect(MemoryLayout<SwiftProtoTesting_TestAllExtensions>.size == MemoryLayout<InlineStorage_T0>.size)
+        #expect(MemoryLayout<Google_Protobuf_BoolValue>.size == MemoryLayout<InlineStorage_T8>.size)
+        #expect(MemoryLayout<Google_Protobuf_Int32Value>.size == MemoryLayout<InlineStorage_T8>.size)
+        #expect(MemoryLayout<SwiftProtoTesting_TestAllTypes.NestedMessage>.size == MemoryLayout<InlineStorage_T8>.size)
+        #expect(MemoryLayout<Google_Protobuf_Int64Value>.size == MemoryLayout<InlineStorage_T16>.size)
+        #expect(MemoryLayout<Google_Protobuf_Timestamp>.size == MemoryLayout<InlineStorage_T16>.size)
+        #expect(MemoryLayout<Google_Protobuf_Duration>.size == MemoryLayout<InlineStorage_T16>.size)
+        #expect(MemoryLayout<SwiftProtoTesting_ForeignMessage>.size == MemoryLayout<InlineStorage_T16>.size)
+        #expect(MemoryLayout<Google_Protobuf_StringValue>.size == MemoryLayout<InlineStorage_T8_S1>.size)
+        #expect(MemoryLayout<Google_Protobuf_BytesValue>.size == MemoryLayout<InlineStorage_T8_D1>.size)
+
+        // Larger or multi-string/bytes messages remain heap-backed (1-word pointer).
+        #expect(MemoryLayout<Google_Protobuf_Any>.size == MemoryLayout<UnsafeRawPointer>.stride)
+        #expect(MemoryLayout<SwiftProtoTesting_TestAllTypes>.size == MemoryLayout<UnsafeRawPointer>.stride)
+
+        // End-to-end binary, JSON, and text round-trips across inline shapes, maps, and arrays.
+        var ts = Google_Protobuf_Timestamp()
+        ts.seconds = 1_700_000_000
+        ts.nanos = 123_456_789
+        #expect(ts._protobuf_heapStorage(accessToken: MessageStorageToken()) == nil)
+        #expect(try Google_Protobuf_Timestamp(serializedBytes: try ts.serializedBytes() as [UInt8]) == ts)
+        #expect(try Google_Protobuf_Timestamp(jsonString: try ts.jsonString()) == ts)
+        #expect(try Google_Protobuf_Timestamp(textFormatString: ts.textFormatString()) == ts)
+
+        let sv = Google_Protobuf_StringValue(String(repeating: "inline-string-", count: 4))
+        #expect(try Google_Protobuf_StringValue(serializedBytes: try sv.serializedBytes() as [UInt8]) == sv)
+        #expect(try Google_Protobuf_StringValue(jsonString: try sv.jsonString()) == sv)
+
+        let bv = Google_Protobuf_BytesValue(Data(repeating: 0xCD, count: 48))
+        #expect(try Google_Protobuf_BytesValue(serializedBytes: try bv.serializedBytes() as [UInt8]) == bv)
+        #expect(try Google_Protobuf_BytesValue(jsonString: try bv.jsonString()) == bv)
+
+        var parent = SwiftProtoTesting_TestMap()
+        parent.mapInt32ForeignMessage[1] = .with { $0.c = 11 }
+        parent.mapStringForeignMessage["k"] = .with { $0.c = 22 }
+        #expect(parent.isInitialized)
+        let parentDecoded = try SwiftProtoTesting_TestMap(serializedBytes: try parent.serializedBytes() as [UInt8])
+        #expect(parentDecoded == parent)
+        #expect(parentDecoded.mapInt32ForeignMessage[1]?.c == 11)
+        #expect(parentDecoded.mapStringForeignMessage["k"]?.c == 22)
+        #expect(try SwiftProtoTesting_TestMap(jsonString: try parent.jsonString()) == parent)
+        #expect(try SwiftProtoTesting_TestMap(textFormatString: parent.textFormatString()) == parent)
+
+        // Rvalue temporary inline message with uniquely-owned RareStorage (unknown fields + extensions).
+        func makeInlineWithRare() -> SwiftProtoTesting_TestAllExtensions {
+            var m = SwiftProtoTesting_TestAllExtensions()
+            m.SwiftProtoTesting_optionalInt32Extension = 77
+            m.unknownFields.append(protobufData: Data([0xF8, 0x07, 0x01]))
+            return m
+        }
+        let rareBytes: [UInt8] = try makeInlineWithRare().serializedBytes()
+        let decodedRare = try SwiftProtoTesting_TestAllExtensions(
+            serializedBytes: rareBytes,
+            extensions: SwiftProtoTesting_Unittest_Extensions
+        )
+        #expect(decodedRare.SwiftProtoTesting_optionalInt32Extension == 77)
+        #expect(decodedRare.unknownFields.data == Data([0xF8, 0x07, 0x01]))
+        #expect(makeInlineWithRare() == decodedRare)
+    }
+
+    @Test func consecutiveInlineMapEntriesResetReusedBox() throws {
+        // Build a wire payload for `TestMap.map_int32_foreign_message` (field 17, tag 0x8A 0x01)
+        // with three consecutive entries:
+        //   1) key=1, value={c=99, unknown varint field 99=5}
+        //   2) key=2, value omitted (must decode to default empty ForeignMessage, not leak entry 1)
+        //   3) key=3, value={c=7}
+        var firstVal = SwiftProtoTesting_ForeignMessage()
+        firstVal.c = 99
+        firstVal.unknownFields.append(protobufData: Data([0x98, 0x06, 0x05]))
+        let firstValBytes: [UInt8] = try firstVal.serializedBytes()
+
+        var thirdVal = SwiftProtoTesting_ForeignMessage()
+        thirdVal.c = 7
+        let thirdValBytes: [UInt8] = try thirdVal.serializedBytes()
+
+        func mapEntry(key: UInt8, valueBytes: [UInt8]?) -> [UInt8] {
+            var entry: [UInt8] = [0x08, key]  // field 1 (key)
+            if let valueBytes {
+                entry.append(0x12)  // field 2 (value), length-delimited
+                entry.append(UInt8(valueBytes.count))
+                entry.append(contentsOf: valueBytes)
+            }
+            return [0x8A, 0x01, UInt8(entry.count)] + entry
+        }
+
+        let payload =
+            mapEntry(key: 1, valueBytes: firstValBytes)
+            + mapEntry(key: 2, valueBytes: nil)
+            + mapEntry(key: 3, valueBytes: thirdValBytes)
+
+        let decoded = try SwiftProtoTesting_TestMap(serializedBytes: payload)
+        #expect(decoded.mapInt32ForeignMessage.count == 3)
+        #expect(decoded.mapInt32ForeignMessage[1] == firstVal)
+        #expect(decoded.mapInt32ForeignMessage[2] == SwiftProtoTesting_ForeignMessage())
+        #expect(decoded.mapInt32ForeignMessage[2]?.hasC == false)
+        #expect(decoded.mapInt32ForeignMessage[2]?.unknownFields.data.isEmpty == true)
+        #expect(decoded.mapInt32ForeignMessage[3] == thirdVal)
+    }
+
+    @Test func anyTranscodingOfInlineMessages() throws {
+        Google_Protobuf_Any.register(messageType: SwiftProtoTesting_ForeignMessage.self)
+
+        // Inline string-bearing WKT packed into Any: JSON and text round-trips.
+        let stringVal = Google_Protobuf_StringValue(String(repeating: "inline-any-string-", count: 3))
+        let anyString = try Google_Protobuf_Any(packing: stringVal)
+        let anyStringFromJSON = try Google_Protobuf_Any(jsonString: try anyString.jsonString())
+        #expect(try Google_Protobuf_StringValue(unpackingAny: anyStringFromJSON) == stringVal)
+        let anyStringFromText = try Google_Protobuf_Any(textFormatString: anyString.textFormatString())
+        #expect(try Google_Protobuf_StringValue(unpackingAny: anyStringFromText) == stringVal)
+
+        // Inline message with unknown fields packed into Any: ensures `withTemporaryMutableStorageView`
+        // resolves `rareOffset` properly during Any JSON and text transcoding.
+        var foreign = SwiftProtoTesting_ForeignMessage()
+        foreign.c = 42
+        foreign.unknownFields.append(protobufData: Data([0x98, 0x06, 0x05]))
+        let anyForeign = try Google_Protobuf_Any(packing: foreign)
+        let anyForeignText = anyForeign.textFormatString()
+        #expect(anyForeignText.contains("c: 42"))
+        let anyForeignJSON = try anyForeign.jsonString()
+        #expect(anyForeignJSON.contains("\"c\":42"))
+        let unpackedFromJSON = try SwiftProtoTesting_ForeignMessage(
+            unpackingAny: try Google_Protobuf_Any(jsonString: anyForeignJSON)
+        )
+        #expect(unpackedFromJSON.c == 42)
+
+        // Default/empty inline WKTs packed into Any (where Any.value has-bit is unset):
+        // JSON encoding must use stack-allocated storage rather than `MessageSchema.defaultStorage`.
+        #expect(try Google_Protobuf_Any(packing: Google_Protobuf_Duration()).jsonString().contains("\"value\":\"0s\""))
+        #expect(
+            try Google_Protobuf_Any(packing: Google_Protobuf_Timestamp()).jsonString().contains(
+                "\"value\":\"1970-01-01T00:00:00Z\""
+            )
+        )
+        #expect(try Google_Protobuf_Any(packing: Google_Protobuf_Int32Value()).jsonString().contains("\"value\":0"))
+        #expect(try Google_Protobuf_Any(packing: Google_Protobuf_StringValue()).jsonString().contains("\"value\":\"\""))
+        #expect(try Google_Protobuf_Any(packing: Google_Protobuf_BytesValue()).jsonString().contains("\"value\":\"\""))
+    }
 }
