@@ -120,6 +120,9 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeSucceeds("optional_int32:0x1234") { (o: MessageTestType) in
             o.optionalInt32 == 0x1234
         }
+        assertTextFormatDecodeSucceeds("optional_int32: 0X1aF") { (o: MessageTestType) in
+            o.optionalInt32 == 0x1af
+        }
         assertTextFormatDecodeSucceeds("optional_int32:41") { (o: MessageTestType) in
             o.optionalInt32 == 41
         }
@@ -140,7 +143,11 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
             o.optionalInt32 == -0x8000_0000
         }
         assertTextFormatDecodeFails("optional_int32: -0x80000001\n")
+        assertTextFormatDecodeSucceeds("optional_int32: -0X80000000\n") { (o: MessageTestType) in
+            o.optionalInt32 == -0x8000_0000
+        }
         assertTextFormatDecodeFails("optional_int32: 0x\n")
+        assertTextFormatDecodeFails("optional_int32: 0X\n")
         assertTextFormatDecodeFails("optional_int32: 0x optional_int64: 1\n")
         assertTextFormatDecodeFails("optional_int32: 1optional_int64: 2\n")
         assertTextFormatDecodeFails("optional_int32: -1optional_int64: 2\n")
@@ -242,6 +249,9 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         }
 
         assertTextFormatDecodeSucceeds("optional_uint64: 0xf234567812345678\n") { (o: MessageTestType) in
+            o.optionalUint64 == 0xf234_5678_1234_5678
+        }
+        assertTextFormatDecodeSucceeds("optional_uint64: 0XF234567812345678\n") { (o: MessageTestType) in
             o.optionalUint64 == 0xf234_5678_1234_5678
         }
         assertTextFormatDecodeFails("optional_uint64: a\n")
