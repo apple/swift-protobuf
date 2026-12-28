@@ -78,15 +78,40 @@ final class Test_GeneratorOptions: XCTestCase {
             mapping { module_name: "Two" proto_file_path: "a.proto" }
             """
         )
-        XCTAssertThrowsError(try loadMappings([path])) { error in
-            let expected = ProtoFileToModuleMappings.LoadError.duplicateProtoPathMapping(
-                path: "a.proto",
-                firstModule: "One",
-                secondModule: "Two"
-            )
-            let message = String(describing: error)
-            XCTAssertTrue(message.contains(path))
-            XCTAssertTrue(message.contains(String(describing: expected)))
+        let valid = try mappingFile(#"mapping { module_name: "Three" proto_file_path: "b.proto" }"#)
+        let expected = ProtoFileToModuleMappings.LoadError.duplicateProtoPathMapping(
+            path: "a.proto",
+            firstModule: "One",
+            secondModule: "Two"
+        )
+        for paths in [[path], [valid, path]] {
+            XCTAssertThrowsError(try loadMappings(paths)) { error in
+                let message = String(describing: error)
+                XCTAssertTrue(message.contains(path))
+                XCTAssertFalse(message.contains(valid))
+                XCTAssertTrue(message.contains(String(describing: expected)))
+            }
+        }
+    }
+
+    func testMergingRejectsMalformedModuleMappings() throws {
+        typealias LoadError = ProtoFileToModuleMappings.LoadError
+        let valid = #"mapping { module_name: "One" proto_file_path: "a.proto" }"#
+        let cases: [(String, LoadError)] = [
+            (#"mapping { proto_file_path: "b.proto" }"#, .entryMissingModuleName(mappingIndex: 1)),
+            (#"mapping { module_name: "Two" }"#, .entryHasNoProtoPaths(mappingIndex: 1)),
+        ]
+        for (malformed, expected) in cases {
+            let first = try SwiftProtobuf_GenSwift_ModuleMappings(textFormatString: valid)
+            let second = try SwiftProtobuf_GenSwift_ModuleMappings(textFormatString: valid + malformed)
+            XCTAssertThrowsError(
+                try ProtoFileToModuleMappings(
+                    mergingModuleMappings: [(path: "first", mappings: first), (path: "second", mappings: second)],
+                    swiftProtobufModuleName: nil
+                )
+            ) { error in
+                XCTAssertEqual(error as? LoadError, expected)
+            }
         }
     }
 

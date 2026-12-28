@@ -130,7 +130,13 @@ public struct ProtoFileToModuleMappings {
         let initialCount = builder.count
         var mappingFileForProtoPath: [String: String] = [:]
         for (mappingFile, mappings) in mappingsByFile {
-            for mapping in mappings.mapping {
+            for (idx, mapping) in mappings.mapping.lazy.enumerated() {
+                if mapping.moduleName.isEmpty {
+                    throw LoadError.entryMissingModuleName(mappingIndex: idx)
+                }
+                if mapping.protoFilePath.isEmpty {
+                    throw LoadError.entryHasNoProtoPaths(mappingIndex: idx)
+                }
                 for path in mapping.protoFilePath {
                     if let existing = builder[path] {
                         if existing != mapping.moduleName {
