@@ -402,7 +402,7 @@ internal struct BinaryEncoder: ~Copyable {
 extension BinaryEncoder {
     /// Serializes the field tag, length, and payload for a `bytes` field.
     @inline(__always)
-    mutating func serializeBytesField(_ value: Data, for fieldNumber: Int) throws {
+    mutating func serializeBytesField(_ value: borrowing Data, for fieldNumber: Int) throws {
         try prependRawBytes(value)
         try prependFieldVarInt(fieldNumber: fieldNumber, wireFormat: .lengthDelimited, value: UInt64(value.count))
     }
@@ -436,7 +436,7 @@ extension BinaryEncoder {
     }
 
     /// Serializes the field tag, length, and UTF-8 bytes for a `string` field.
-    mutating func serializeStringField(_ value: String, for fieldNumber: Int) throws {
+    mutating func serializeStringField(_ value: borrowing String, for fieldNumber: Int) throws {
         let utf8 = value.utf8
         let count = try utf8.withContiguousStorageIfAvailable { utf8Buffer -> Int in
             try prependRawBytes(UnsafeRawBufferPointer(utf8Buffer))

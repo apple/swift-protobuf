@@ -68,12 +68,21 @@ class MapEntryGenerator {
         )
 
         entrySchemaName = Self.schemaName(for: descriptor)
-        keyParticipantType = participantTypeName(for: keyDescriptor, namer: namer)
-        valueParticipantType = participantTypeName(for: valueDescriptor, namer: namer)
+        keyParticipantType = participantTypeName(
+            for: keyDescriptor,
+            namer: namer,
+            experimentalWeakImports: generatorOptions.experimentalWeakImports
+        )
+        valueParticipantType = participantTypeName(
+            for: valueDescriptor,
+            namer: namer,
+            experimentalWeakImports: generatorOptions.experimentalWeakImports
+        )
     }
 
     var referencedValueProtoFullName: String? {
         let valueDescriptor = descriptor.mapKeyAndValue!.value
+        guard valueDescriptor.usesWeakImportReference else { return nil }
         switch valueDescriptor.type {
         case .group, .message:
             return valueDescriptor.messageType!.fullName
@@ -93,7 +102,7 @@ class MapEntryGenerator {
         let keyDescriptor = descriptor.mapKeyAndValue!.key
         let valueDescriptor = descriptor.mapKeyAndValue!.value
 
-        if generatorOptions.experimentalWeakImports {
+        if generatorOptions.experimentalWeakImports && valueDescriptor.usesWeakImportReference {
             let keyKind: String?
             switch keyDescriptor.type {
             case .bool: keyKind = ".bool"
@@ -150,7 +159,11 @@ class MapEntryGenerator {
 }
 
 /// Returns the name of the participant/proxy type that generalizes memory access to the key or value of a map entry.
-private func participantTypeName(for field: FieldDescriptor, namer: SwiftProtobufNamer) -> String {
+private func participantTypeName(
+    for field: FieldDescriptor,
+    namer: SwiftProtobufNamer,
+    experimentalWeakImports: Bool
+) -> String {
     switch field.type {
     case .bool:
         return "ProtobufMapBoolField"
@@ -167,6 +180,10 @@ private func participantTypeName(for field: FieldDescriptor, namer: SwiftProtobu
     case .float:
         return "ProtobufMapFloatField"
     case .group, .message:
+        if let inlineKind = field.messageType?.inlineStorageKind(experimentalWeakImports: experimentalWeakImports) {
+            return
+                "ProtobufMapInlineMessageField<\(field.swiftType(namer: namer)), \(namer.swiftProtobufModulePrefix)\(inlineKind.runtimeTypeName)>"
+        }
         return "ProtobufMapMessageField<\(field.swiftType(namer: namer))>"
     case .int32, .sfixed32, .sint32:
         return "ProtobufMapInt32Field"

@@ -16,8 +16,7 @@
 extension Message {
     /// Returns a string containing the JSON serialization of the messages.
     ///
-    /// Unlike binary encoding, presence of required fields is not enforced when
-    /// serializing to JSON.
+    /// Unlike binary encoding, presence of required fields is not enforced when serializing to JSON.
     ///
     /// - Returns: A string containing the JSON serialization of the messages.
     /// - Parameters:
@@ -34,8 +33,7 @@ extension Message {
 
     /// Returns a ``SwiftProtobufContiguousBytes`` containing the UTF-8 JSON serialization of the messages.
     ///
-    /// Unlike binary encoding, presence of required fields is not enforced when
-    /// serializing to JSON.
+    /// Unlike binary encoding, presence of required fields is not enforced when serializing to JSON.
     ///
     /// - Returns: A ``SwiftProtobufContiguousBytes`` containing the JSON serialization of the messages.
     /// - Parameters:
@@ -53,15 +51,15 @@ extension Message {
             if !firstItem {
                 encoder.comma()
             }
-            try message.storageForRuntime.serializeJSON(into: &encoder, options: options)
+            try message.withStorageView { try $0.serializeJSON(into: &encoder, options: options) }
             firstItem = false
         }
         encoder.endArray()
         return Bytes(encoder.bytesResult)
     }
 
-    /// Creates a new array of messages by decoding the given string containing a
-    /// serialized array of messages in JSON format.
+    /// Creates a new array of messages by decoding the given string containing a serialized array of messages in JSON
+    /// format.
     ///
     /// - Parameter jsonString: The JSON-formatted string to decode.
     /// - Parameter extensions: The extension map to use with this decode
@@ -86,12 +84,10 @@ extension Message {
         }
     }
 
-    /// Creates a new array of messages by decoding the given ``SwiftProtobufContiguousBytes``
-    /// containing a serialized array of messages in JSON format, interpreting the data as
-    /// UTF-8 encoded text.
+    /// Creates a new array of messages by decoding the given ``SwiftProtobufContiguousBytes`` containing a serialized
+    /// array of messages in JSON format, interpreting the data as UTF-8 encoded text.
     ///
-    /// - Parameter jsonUTF8Bytes: The JSON-formatted data to decode, represented
-    ///   as UTF-8 encoded text.
+    /// - Parameter jsonUTF8Bytes: The JSON-formatted data to decode, represented as UTF-8 encoded text.
     /// - Parameter extensions: The extension map to use with this decode
     /// - Parameter options: The JSONDecodingOptions to use.
     /// - Throws: ``SwiftProtobufError`` or ``JSONDecodingError`` if decoding fails.
@@ -134,9 +130,10 @@ extension Message {
                     throw reader.parsingError(reason: "null is not allowed here")
                 }
                 var message = Self()
-                message._protobuf_ensureUniqueStorage(accessToken: MessageStorageToken())
-                try reader.withReaderForNextObject(expectedSchema: message.messageSchema) { subReader in
-                    try message.storageForRuntime.merge(byParsingJSONFrom: &subReader)
+                try message.withMutableStorageView { view in
+                    try reader.withReaderForNextObject(expectedSchema: view.schema) { subReader in
+                        try view.merge(byParsingJSONFrom: &subReader)
+                    }
                 }
                 array.append(message)
             }

@@ -56,41 +56,26 @@ nonisolated struct Proto2Unittest_AbseilFlagTestProto: @unchecked Swift.Sendable
   // methods supported on all messages.
 
   var i: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (8, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (8, 1)) }
   }
   /// Returns true if `i` has been explicitly set.
-  var hasI: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasI: Swift.Bool { _storage.isPresent(hasBit: (8, 1)) }
   /// Clears the value of `i`. Subsequent reads from it will return its default value.
-  mutating func clearI() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearI() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (8, 1)) }
 
   var e: Proto2Unittest_OpenEnumForFlagTest {
-    get { _storage.value(at: 8, default: .default, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 4, default: .default, hasBit: (8, 2)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (8, 2)) }
   }
   /// Returns true if `e` has been explicitly set.
-  var hasE: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasE: Swift.Bool { _storage.isPresent(hasBit: (8, 2)) }
   /// Clears the value of `e`. Subsequent reads from it will return its default value.
-  mutating func clearE() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearEnumValue(at: 8, hasBit: (0, 2))
-  }
+  mutating func clearE() { _storage.clearEnumValue(at: 4, hasBit: (8, 2)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T16()
 }
 
 nonisolated struct Proto2Unittest_MessageWithConflictingFlagPrefixes: @unchecked Swift.Sendable {
@@ -99,57 +84,35 @@ nonisolated struct Proto2Unittest_MessageWithConflictingFlagPrefixes: @unchecked
   // methods supported on all messages.
 
   var text: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (12, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (12, 1)) }
   }
   /// Returns true if `text` has been explicitly set.
-  var hasText: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasText: Swift.Bool { _storage.isPresent(hasBit: (12, 1)) }
   /// Clears the value of `text`. Subsequent reads from it will return its default value.
-  mutating func clearText() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearText() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (12, 1)) }
 
   var base64Text: Int32 {
-    get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 4, default: 0, hasBit: (12, 2)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (12, 2)) }
   }
   /// Returns true if `base64Text` has been explicitly set.
-  var hasBase64Text: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasBase64Text: Swift.Bool { _storage.isPresent(hasBit: (12, 2)) }
   /// Clears the value of `base64Text`. Subsequent reads from it will return its default value.
-  mutating func clearBase64Text() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
-  }
+  mutating func clearBase64Text() { _storage.clearValue(at: 4, type: Int32.self, hasBit: (12, 2)) }
 
   var base64Serialized: Int32 {
-    get { _storage.value(at: 12, default: 0, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 8, default: 0, hasBit: (12, 4)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (12, 4)) }
   }
   /// Returns true if `base64Serialized` has been explicitly set.
-  var hasBase64Serialized: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasBase64Serialized: Swift.Bool { _storage.isPresent(hasBit: (12, 4)) }
   /// Clears the value of `base64Serialized`. Subsequent reads from it will return its default value.
-  mutating func clearBase64Serialized() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 12, type: Int32.self, hasBit: (0, 4))
-  }
+  mutating func clearBase64Serialized() { _storage.clearValue(at: 8, type: Int32.self, hasBit: (12, 4)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T16()
 }
 
 // MARK: - Extension support defined in abseil_flag_test.proto.
@@ -207,10 +170,10 @@ nonisolated extension Proto2Unittest_OpenEnumForFlagTest {
 }
 
 nonisolated extension Proto2Unittest_AbseilFlagTestProto: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{c}\0 \u{2}\0\0\0\0@\u{2}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}d\0\0\0\0\u{8}\0\0\u{1}\0\u{1}\0\u{e}#\0proto2_unittest.AbseilFlagTestProto"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{9}\0 \u{2}\0\0\0\0@\u{2}\0\0\u{2}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}d\0\0\0\0\u{4}\0\0\u{1}\0\u{1}\0\u{e}#\0proto2_unittest.AbseilFlagTestProto"
   private static let _protobuf_reflectionData: Swift.StaticString = "4\0\0\0@\u{1a}o+%Jl1\u{1f}\u{2}d\u{b}\u{1d}X\05w;\u{17}02PxKv|5u\u{19}a\u{1e}L\u{5}\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T16>.perform, submessageOrEnumResolver: _protobuf_resolveSubmessageOrEnum)
 
   private static func _protobuf_resolveSubmessageOrEnum(for token: SwiftProtobuf.SubmessageOrEnumToken) -> SwiftProtobuf.SubmessageOrEnumSchema? {
     switch token.index {
@@ -218,17 +181,11 @@ nonisolated extension Proto2Unittest_AbseilFlagTestProto: SwiftProtobuf.Generate
     default: preconditionFailure("invalid submessage/enum token; this is a generator bug")
     }
   }
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
 }
 
 nonisolated extension Proto2Unittest_MessageWithConflictingFlagPrefixes: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{10}\0\0\u{3}\0\0\0\0@\u{3}\0\0\u{4}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}2\0proto2_unittest.MessageWithConflictingFlagPrefixes"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{d}\0\0\u{3}\0\0\0\0@\u{3}\0\0\u{4}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{3}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5}2\0proto2_unittest.MessageWithConflictingFlagPrefixes"
   private static let _protobuf_reflectionData: Swift.StaticString = "d\0\0\0\u{10}?&Ti\u{6}*X$\u{1b}\u{1c}\u{11}|xa\u{15}X\",Sb6\tx;\u{15}\u{17}\u{5}a0;>%\u{1c}3D .y.T\t!%i$qp\u{7}Q\u{5}FI\u{1c}mpF)N'T\0\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T16>.perform)
 }

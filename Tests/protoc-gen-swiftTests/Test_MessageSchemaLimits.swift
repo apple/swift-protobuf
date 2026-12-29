@@ -20,7 +20,7 @@ private final class LayoutField: FieldGenerator {
     let fieldMode: FieldMode
     let oneofIndex: Int?
     let submessageOrEnumReference: SubmessageOrEnumReference?
-    var presence: FieldPresence = .hasBit(0)
+    var presence: FieldPresence = .hasBit(index: 0, byteOffset: 0)
     var storageOffsetOrIndex = 0
 
     init(
@@ -111,14 +111,18 @@ struct MessageSchemaLimitsTests: ~Copyable {
         expectError(containing: "oneof") { _ = try calculate(oneofs(2_049)) }
     }
 
-    @Test func `oneof offsets account for the has-bits of other fields`() throws {
-        // 8,192 has-bits take 1,024 bytes, so the discriminator of the 1,793rd oneof would be stored
-        // at offset 8,192.
-        func fields(oneofCount: Int) -> [LayoutField] {
-            makeFields(8_192) + (0..<oneofCount).map { LayoutField(number: 8_193 + $0, type: .int32, oneofIndex: $0) }
-        }
-        _ = try calculate(fields(oneofCount: 1_792))
-        expectError(containing: "oneof") { _ = try calculate(fields(oneofCount: 1_793)) }
+    @Test func `oneof discriminators fall back to offset 0 when 64-bit fields would exceed 8191`() throws {
+        // 1,024 int64 fields occupy 8,192 bytes, which would push a trailing oneof past 8,191.
+        // Placing oneofs at offset 0 keeps up to 2,048 oneofs representable even alongside large
+        // 64-bit field counts.
+        let int64Fields = makeFields(1_024) { LayoutField(number: $0 + 1, type: .int64) }
+        let oneofs = (0..<2_048).map { LayoutField(number: 1_025 + $0, type: .int32, oneofIndex: $0) }
+        _ = try calculate(int64Fields + oneofs)
+        #expect(oneofOffset(of: oneofs[0]) == 0)
+        #expect(oneofOffset(of: oneofs[2_047]) == 8_188)
+
+        let tooManyOneofs = (0..<2_049).map { LayoutField(number: 1_025 + $0, type: .int32, oneofIndex: $0) }
+        expectError(containing: "oneof") { _ = try calculate(int64Fields + tooManyOneofs) }
     }
 
     @Test func `an extreme oneof index is rejected instead of overflowing`() {
@@ -154,7 +158,7 @@ struct MessageSchemaLimitsTests: ~Copyable {
                     number: $0 + 1,
                     type: .enum,
                     oneofIndex: 0,
-                    reference: .enum(swiftTypeName: "E\($0)", protoFullName: "pkg.E\($0)")
+                    reference: .enum(swiftTypeName: "E\($0)", protoFullName: "pkg.E\($0)", isBundled: false)
                 )
             }
         }
@@ -325,8 +329,14 @@ private func oneofOffset(of field: LayoutField) -> Int? {
 
 /// Returns the has-bit index of the given field that is not a oneof member.
 private func hasBitIndex(of field: LayoutField) -> Int? {
-    guard case .hasBit(let index) = field.presence else { return nil }
+    guard case .hasBit(let index, _) = field.presence else { return nil }
     return Int(index)
+}
+
+/// Returns the storage byte offset of the has-bit for the given non-oneof field.
+private func hasBitByteOffset(of field: LayoutField) -> Int? {
+    guard case .hasBit(_, let byteOffset) = field.presence else { return nil }
+    return byteOffset
 }
 
 /// Decodes the size of the stable-size storage region (the offset of the first nontrivial field) from the schema
@@ -337,15 +347,49 @@ private func stableSize(of calculator: MessageSchemaCalculator) -> Int {
 }
 
 struct MessageSchemaLayoutTests {
+    @Test func `small messages pack alignment-descending with has-bits at the end`() throws {
+        // Int64Value shape: int64 (8B) + 1 has-bit (1B) = 9B (no leading padding).
+        let singleInt64 = LayoutField(number: 1, type: .int64)
+        let int64Calc = try calculate([singleInt64])
+        #expect(int64Calc.schemaBytes[0] == 0)
+        #expect(singleInt64.storageOffsetOrIndex == 0)
+        #expect(hasBitIndex(of: singleInt64) == 0)
+        #expect(hasBitByteOffset(of: singleInt64) == 8)
+        #expect(int64Calc.hasBitsOffset == 8)
+        #expect(stableSize(of: int64Calc) == 9)
+
+        // Timestamp/Duration shape: int64 (8B) + int32 (4B) + 2 has-bits (1B) = 13B.
+        let seconds = LayoutField(number: 1, type: .int64)
+        let nanos = LayoutField(number: 2, type: .int32)
+        let tsCalc = try calculate([seconds, nanos])
+        #expect(seconds.storageOffsetOrIndex == 0)
+        #expect(nanos.storageOffsetOrIndex == 8)
+        #expect(hasBitByteOffset(of: seconds) == 12)
+        #expect(hasBitByteOffset(of: nanos) == 12)
+        #expect(tsCalc.hasBitsOffset == 12)
+        #expect(stableSize(of: tsCalc) == 13)
+
+        // LatLng shape: 2x int64/double (16B) + 2 has-bits (1B) = 17B.
+        let lat = LayoutField(number: 1, type: .int64)
+        let lng = LayoutField(number: 2, type: .int64)
+        let latLngCalc = try calculate([lat, lng])
+        #expect(lat.storageOffsetOrIndex == 0)
+        #expect(lng.storageOffsetOrIndex == 8)
+        #expect(latLngCalc.hasBitsOffset == 16)
+        #expect(stableSize(of: latLngCalc) == 17)
+    }
+
     @Test func `a message with only oneof members has no has-bits`() throws {
         let int32Member = LayoutField(number: 1, type: .int32, oneofIndex: 0)
         let int64Member = LayoutField(number: 2, type: .int64, oneofIndex: 0)
         let calculator = try calculate([int32Member, int64Member])
 
-        #expect(oneofOffset(of: int32Member) == 0)
-        #expect(oneofOffset(of: int64Member) == 0)
-        #expect(int32Member.storageOffsetOrIndex == 4)
-        #expect(int64Member.storageOffsetOrIndex == 8)
+        // 8-byte fields come first, followed by the 4-byte discriminator and 4-byte fields.
+        #expect(int64Member.storageOffsetOrIndex == 0)
+        #expect(oneofOffset(of: int32Member) == 8)
+        #expect(oneofOffset(of: int64Member) == 8)
+        #expect(int32Member.storageOffsetOrIndex == 12)
+        #expect(calculator.hasBitsOffset == 16)
         #expect(stableSize(of: calculator) == 16)
     }
 
@@ -364,18 +408,17 @@ struct MessageSchemaLayoutTests {
         let third = LayoutField(number: 3, type: .int64, oneofIndex: 1)
         let calculator = try calculate([first, second, third])
 
-        #expect(oneofOffset(of: second) == 0)
-        #expect(oneofOffset(of: first) == 4)
-        #expect(oneofOffset(of: third) == 4)
-
-        // Stable fields start after the two discriminators.
-        #expect(first.storageOffsetOrIndex == 8)
-        #expect(second.storageOffsetOrIndex == 12)
-        #expect(third.storageOffsetOrIndex == 16)
-        #expect(stableSize(of: calculator) == 24)
+        // 8-byte field at 0, then the two discriminators at 8 and 12, then 4-byte at 16, then 1-byte at 20.
+        #expect(third.storageOffsetOrIndex == 0)
+        #expect(oneofOffset(of: second) == 8)
+        #expect(oneofOffset(of: first) == 12)
+        #expect(oneofOffset(of: third) == 12)
+        #expect(second.storageOffsetOrIndex == 16)
+        #expect(first.storageOffsetOrIndex == 20)
+        #expect(stableSize(of: calculator) == 21)
     }
 
-    @Test func `oneof discriminators follow the has-bits of other fields`() throws {
+    @Test func `has-bits follow alignment-descending fields and oneof discriminators`() throws {
         let bools = makeFields(3) { LayoutField(number: $0 + 1) }
         let firstOneof = [
             LayoutField(number: 4, type: .int32, oneofIndex: 0),
@@ -384,16 +427,17 @@ struct MessageSchemaLayoutTests {
         let secondOneof = LayoutField(number: 6, type: .int64, oneofIndex: 1)
         let calculator = try calculate(bools + firstOneof + [secondOneof])
 
-        // Three has-bits fit in one byte, which is padded to the alignment of the discriminators.
-        #expect(bools.compactMap { hasBitIndex(of: $0) }.sorted() == [0, 1, 2])
-        #expect(firstOneof.allSatisfy { oneofOffset(of: $0) == 4 })
-        #expect(oneofOffset(of: secondOneof) == 8)
-
-        // Stable fields start after the two discriminators, ordered by stride.
-        #expect(bools.map(\.storageOffsetOrIndex).sorted() == [12, 13, 14])
+        // Layout: int64 [0..8), oneof 0 [8..12), oneof 1 [12..16), 2x int32 [16..24), 3x bool [24..27), has-bits
+        // [27..28).
+        #expect(secondOneof.storageOffsetOrIndex == 0)
+        #expect(firstOneof.allSatisfy { oneofOffset(of: $0) == 8 })
+        #expect(oneofOffset(of: secondOneof) == 12)
         #expect(firstOneof.map(\.storageOffsetOrIndex).sorted() == [16, 20])
-        #expect(secondOneof.storageOffsetOrIndex == 24)
-        #expect(stableSize(of: calculator) == 32)
+        #expect(bools.map(\.storageOffsetOrIndex).sorted() == [24, 25, 26])
+        #expect(bools.compactMap { hasBitIndex(of: $0) }.sorted() == [0, 1, 2])
+        #expect(bools.compactMap { hasBitByteOffset(of: $0) } == [27, 27, 27])
+        #expect(calculator.hasBitsOffset == 27)
+        #expect(stableSize(of: calculator) == 28)
     }
 }
 

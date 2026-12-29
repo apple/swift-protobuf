@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/MessageStorage+JSONDecoding.swift - JSON decoding for messages
+// Sources/SwiftProtobuf/MessageStorageView+JSONDecoding.swift - JSON decoding for messages
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// JSON decoding support for `MessageStorage.`
+/// JSON decoding support for `MutableMessageStorageView`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -18,10 +18,9 @@ import FoundationEssentials
 import Foundation
 #endif
 
-extension MessageStorage {
-    /// Decodes field values from the given JSON reader into this storage class.
+extension MutableMessageStorageView {
+    /// Decodes field values from the given JSON reader into this storage view.
     func merge(byParsingJSONFrom reader: inout JSONReader) throws {
-        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         // Helper function that throws an appropriate error if `null` is encountered as the next
         // value. `null` is disallowed at the top-level but allowed as the value of a keyed field
         // (this is handled in `scanSingularValue`).
@@ -132,16 +131,12 @@ extension MessageStorage {
 
         case .notWellKnown:
             // This is the common case.
-            var mapEntryWorkingSpace = withSchema {
-                MapEntryWorkingSpace(ownerSchema: $0)
-            }
             var seenFields = FieldBitSet()
 
             try reader.consumeObject(impactsRecursionDepth: false) { reader in
                 try decodeKeyValuePair(
                     from: &reader,
-                    seenFields: &seenFields,
-                    mapEntryWorkingSpace: &mapEntryWorkingSpace
+                    seenFields: &seenFields
                 )
             }
         }
@@ -150,16 +145,14 @@ extension MessageStorage {
     /// Decodes the next key-value pair from a regular JSON object in the reader.
     private func decodeKeyValuePair(
         from reader: inout JSONReader,
-        seenFields: inout FieldBitSet,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace
+        seenFields: inout FieldBitSet
     ) throws {
         let fieldOrExtension = try reader.consumeFieldOrExtension()
         try reader.consume(.colon)
         try decodeFieldOrExtensionValue(
             fieldOrExtension,
             from: &reader,
-            seenFields: &seenFields,
-            mapEntryWorkingSpace: &mapEntryWorkingSpace
+            seenFields: &seenFields
         )
     }
 
@@ -167,8 +160,7 @@ extension MessageStorage {
     private func decodeFieldOrExtensionValue(
         _ fieldOrExtension: FieldOrExtensionSchema,
         from reader: inout JSONReader,
-        seenFields: inout FieldBitSet,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace
+        seenFields: inout FieldBitSet
     ) throws {
         switch fieldOrExtension {
         case .field(let field):
@@ -182,7 +174,7 @@ extension MessageStorage {
 
             // It is an error in JSON if we encounter values for more than one member of the same
             // `oneof`.
-            if case .oneOfMember(let oneOfOffset) = field.presence {
+            if case .oneOfMember(let oneOfOffset) = withSchema({ $0.presence(of: field) }) {
                 if populatedOneofMember(at: oneOfOffset) != 0 {
                     // JSON only allows multiple keys from a `oneof` to be set if at most one is
                     // not `null`. For `NullValue` and `Value` fields, `null` is a real value, so it
@@ -193,7 +185,7 @@ extension MessageStorage {
                     throw reader.parsingError(reason: "Conflicting oneof values")
                 }
             }
-            try decodeNextFieldValue(from: &reader, field: field, mapEntryWorkingSpace: &mapEntryWorkingSpace)
+            try decodeNextFieldValue(from: &reader, field: field)
         case .extension(let ext):
             guard seenFields.insert(extensionFieldNumber: ext.cachedFieldNumber) else {
                 throw reader.parsingError(reason: "Field '\(ext.fieldName)' specified more than once")
@@ -219,8 +211,7 @@ extension MessageStorage {
     /// Decodes the value of the next regular (non-extension) field from the JSON reader.
     private func decodeNextFieldValue(
         from reader: inout JSONReader,
-        field: MessageSchema.Field,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace
+        field: MessageSchema.Field
     ) throws {
         let fieldType = field.rawFieldType
 
@@ -232,7 +223,7 @@ extension MessageStorage {
                 // merge and init for JSON.
                 return
             }
-            try scanMapField(field, from: &reader, mapEntryWorkingSpace: &mapEntryWorkingSpace)
+            try scanMapField(field, from: &reader)
 
         case .array:
             try reader.consumeArray { reader in
@@ -397,19 +388,29 @@ extension MessageStorage {
 
                 // A `null` value for `google.protobuf.Value` decodes to a message whose
                 // `nullValue` field is set to `google.protobuf.NullValue.nullValue`.
-                //
-                // This is safe to force-unwrap because it would only return nil if the schema
-                // wasn't found, which is checked above.
-                let submessageStorage = uniqueMessageStorage(forSingularMessageField: field)
-                submessageStorage.withSchema { submessageSchema in
-                    let nullValueField = KnownField.valueNullValue(in: submessageSchema)
-                    guard case .oneOfMember(let oneofOffset) = nullValueField.presence else {
-                        preconditionFailure("expected nullValue to be a oneof member; this is a generator bug")
-                    }
-                    submessageStorage.updateValue(
-                        at: submessageSchema.byteOffset(of: nullValueField),
-                        to: Int32(0),
-                        oneofPresence: (oneofOffset, 1)
+                var dummy: UInt8 = 0
+                withUnsafeMutablePointer(to: &dummy) { dummyPtr in
+                    visitMutableSingularMessageField(
+                        field,
+                        context: UnsafeMutableRawPointer(dummyPtr),
+                        visitor: { (submessageView, _) in
+                            submessageView.pointee.withSchema { submessageSchema in
+                                let nullValueField = KnownField.valueNullValue(in: submessageSchema)
+                                guard
+                                    case .oneOfMember(let oneofOffset) = submessageSchema.presence(of: nullValueField)
+                                else {
+                                    preconditionFailure(
+                                        "expected nullValue to be a oneof member; this is a generator bug"
+                                    )
+                                }
+                                submessageView.pointee.updateValue(
+                                    at: submessageSchema.byteOffset(of: nullValueField),
+                                    to: Int32(0),
+                                    oneofPresence: (oneofOffset, 1)
+                                )
+                            }
+                            return true
+                        }
                     )
                 }
 
@@ -446,55 +447,64 @@ extension MessageStorage {
     }
 
     /// Scans a map represented as a JSON object from the reader.
-    ///
-    /// - Parameters:
-    ///   - field: The ``MessageSchema.Field`` of the field being scanned.
-    ///   - reader: The ``JSONReader`` from which to scan the value.
-    ///   - mapEntryWorkingSpace: The working space that manages reusable map storage objects during decoding.
     private func scanMapField(
         _ field: MessageSchema.Field,
-        from reader: inout JSONReader,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace
+        from reader: inout JSONReader
     ) throws {
         var ignoredEnumKeys = IgnoredMapKeys()
 
-        try reader.consumeObject { reader in
-            guard let submessageStorage = mapEntryWorkingSpace.storage(for: field.submessageIndex) else {
-                throw reader.parsingError(reason: "Could not resolve schema for map entry field \(field.fieldNumber)")
-            }
-            let (keyField, valueField) = submessageStorage.withSchema {
+        let resolved: Void? = try MapEntryWorkingSpace.withWorkingSpace(
+            for: field.submessageIndex,
+            in: schema
+        ) { submessageView in
+            let (keyField, valueField) = submessageView.withSchema {
                 (KnownField.mapEntryKey(in: $0), KnownField.mapEntryValue(in: $0))
             }
+            var firstEntry = true
+            try reader.consumeObject { reader in
+                if !firstEntry {
+                    submessageView.resetForReuse()
+                }
+                firstEntry = false
 
-            // The next value must be a double-quoted string, because map keys must always be
-            // strings.
-            guard reader.at(.string, .stringWithEscapes) else {
-                throw reader.parsingError(expected: "a string map key")
+                // The next value must be a double-quoted string, because map keys must always be
+                // strings.
+                guard reader.at(.string, .stringWithEscapes) else {
+                    throw reader.parsingError(expected: "a string map key")
+                }
+                let keyToken = reader.tokenizer.current
+                try submessageView.scanSingularValue(
+                    of: keyField,
+                    from: &reader,
+                    requireQuotedBool: true
+                )
+                try reader.consume(.colon)
+
+                let success = try submessageView.scanSingularValue(
+                    of: valueField,
+                    from: &reader
+                )
+                if success {
+                    let readOnly = submessageView.readOnly
+                    if ignoredEnumKeys.containsKey(from: readOnly)
+                        || !insertUniqueMapEntry(in: field, from: readOnly)
+                    {
+                        throw reader.parsingError(reason: "Duplicate key in map", at: keyToken)
+                    }
+                } else {
+                    if containsMapKey(in: field, from: submessageView.readOnly)
+                        || !ignoredEnumKeys.insertUniqueKey(from: &submessageView)
+                    {
+                        throw reader.parsingError(reason: "Duplicate key in map", at: keyToken)
+                    }
+                }
             }
-            let keyToken = reader.tokenizer.current
-            try submessageStorage.scanSingularValue(
-                of: keyField,
-                from: &reader,
-                requireQuotedBool: true
-            )
-            try reader.consume(.colon)
-
-            let success = try submessageStorage.scanSingularValue(
-                of: valueField,
-                from: &reader
-            )
-            if success {
-                if ignoredEnumKeys.containsKey(from: submessageStorage)
-                    || !insertUniqueMapEntry(in: field, from: submessageStorage)
-                {
-                    throw reader.parsingError(reason: "Duplicate key in map", at: keyToken)
-                }
-            } else {
-                if containsMapKey(in: field, from: submessageStorage)
-                    || !ignoredEnumKeys.insertUniqueKey(from: submessageStorage)
-                {
-                    throw reader.parsingError(reason: "Duplicate key in map", at: keyToken)
-                }
+        }
+        if resolved == nil {
+            try reader.consumeObject { reader in
+                throw reader.parsingError(
+                    reason: "Could not resolve schema for map entry field \(field.fieldNumber)"
+                )
             }
         }
     }
@@ -511,7 +521,7 @@ extension MessageStorage {
     ///
     /// The single pointer-sized `MapFieldForLayout` slot is allocated with raw heap allocation on the cold path rather
     /// than `try withUnsafeTemporaryAllocation` to avoid allocating on the common path and to stay clear of the Swift
-    /// 6.3/6.4 SILGen throwing-closure bug noted in `MessageStorage+Witnesses.swift`.
+    /// 6.3/6.4 SILGen throwing-closure bug noted in `MessageStorageView+Witnesses.swift`.
     private struct IgnoredMapKeys: ~Copyable {
         private var storage: UnsafeMutableRawPointer? = nil
         private var schema: MessageSchema? = nil
@@ -524,17 +534,18 @@ extension MessageStorage {
         }
 
         /// Returns `true` if `workingSpace`'s key was previously recorded as an ignored enum entry.
-        func containsKey(from workingSpace: MessageStorage) -> Bool {
+        func containsKey(from workingSpace: MessageStorageView) -> Bool {
             guard let storage, let schema else { return false }
+            let layout = MapEntryLayout(schema: schema)
+            var ws = workingSpace
             var result = false
-            withUnsafeMutablePointer(to: &result) { resultPointer in
-                schema.invokeWitness(
-                    .mapContainsKey(
-                        pointer: storage,
-                        workingSpace: workingSpace,
-                        result: resultPointer
-                    )
-                )
+            withUnsafePointer(to: &ws) { wsPtr in
+                withUnsafeMutablePointer(to: &result) { resultPointer in
+                    var params = MapContainsKeyParams(workingSpace: wsPtr, layout: layout, result: resultPointer)
+                    withUnsafePointer(to: &params) { paramsPtr in
+                        schema.invokeWitness(.mapContainsKey(pointer: storage, params: paramsPtr))
+                    }
+                }
             }
             return result
         }
@@ -542,9 +553,9 @@ extension MessageStorage {
         /// Records `workingSpace`'s key as an ignored unknown enum entry, returning `true` if the key was not already
         /// recorded or `false` if it is a duplicate.
         ///
-        /// - Precondition: `workingSpace` must be a map-entry `MessageStorage` for an enum-valued map whose key field
-        ///   has been decoded and whose unknown enum value was ignored.
-        mutating func insertUniqueKey(from workingSpace: MessageStorage) -> Bool {
+        /// - Precondition: `workingSpace` must be a map-entry view for an enum-valued map whose key field has been
+        ///   decoded and whose unknown enum value was ignored.
+        mutating func insertUniqueKey(from workingSpace: inout MutableMessageStorageView) -> Bool {
             let mapSchema = workingSpace.schema
             let pointer: UnsafeMutableRawPointer
             if let storage {
@@ -563,37 +574,59 @@ extension MessageStorage {
             // value field untouched. Clear it explicitly so the map witness reads the enum's default
             // value (`E()`) as a dummy payload when inserting the key into the scratch dictionary.
             workingSpace.clearValue(of: KnownField.mapEntryValue(in: mapSchema), type: Int32.self)
+            let layout = MapEntryLayout(schema: mapSchema)
+            var ws = workingSpace.readOnly
             var wasDuplicate = false
-            withUnsafeMutablePointer(to: &wasDuplicate) { wasDuplicatePointer in
-                mapSchema.invokeWitness(
-                    .mapInsertElement(
-                        pointer: pointer,
-                        workingSpace: workingSpace,
+            withUnsafePointer(to: &ws) { wsPtr in
+                withUnsafeMutablePointer(to: &wasDuplicate) { wasDuplicatePointer in
+                    var params = MapInsertElementParams(
+                        workingSpace: wsPtr,
+                        layout: layout,
                         wasDuplicate: wasDuplicatePointer
                     )
-                )
+                    withUnsafePointer(to: &params) { paramsPtr in
+                        mapSchema.invokeWitness(.mapInsertElement(pointer: pointer, params: paramsPtr))
+                    }
+                }
             }
             return !wasDuplicate
         }
     }
 
+    private struct JSONDecodeContext {
+        var reader: UnsafeMutablePointer<JSONReader>
+        var error: (any Error)? = nil
+    }
+
     /// Scans the next message from the JSON reader into the storage of the given field.
-    ///
-    /// - Parameters:
-    ///   - field: The ``MessageSchema.Field`` of the field being scanned.
-    ///   - reader: The ``JSONReader`` from which to scan the value.
     private func scanSingularMessageField(_ field: MessageSchema.Field, from reader: inout JSONReader) throws {
-        let submessageStorage = uniqueMessageStorage(forSingularMessageField: field)
-        try reader.withReaderForNextObject(expectedSchema: submessageStorage.schema) { subReader in
-            try submessageStorage.merge(byParsingJSONFrom: &subReader)
+        try withUnsafeMutablePointer(to: &reader) { readerPtr in
+            var ctx = JSONDecodeContext(reader: readerPtr)
+            withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                visitMutableSingularMessageField(
+                    field,
+                    context: UnsafeMutableRawPointer(ctxPtr),
+                    visitor: { submessageView, rawCtx in
+                        let c = rawCtx.assumingMemoryBound(to: JSONDecodeContext.self)
+                        do {
+                            try c.pointee.reader.pointee.withReaderForNextObject(
+                                expectedSchema: submessageView.pointee.schema
+                            ) { subReader in
+                                try submessageView.pointee.merge(byParsingJSONFrom: &subReader)
+                            }
+                            return true
+                        } catch {
+                            c.pointee.error = error
+                            return false
+                        }
+                    }
+                )
+            }
+            if let error = ctx.error { throw error }
         }
     }
 
     /// Scans the next message from the JSON reader and appends it to the repeated message field.
-    ///
-    /// - Parameters:
-    ///   - field: The ``MessageSchema.Field`` of the field being scanned.
-    ///   - reader: The ``JSONReader`` from which to scan the value.
     private func scanRepeatedMessageField(_ field: MessageSchema.Field, from reader: inout JSONReader) throws {
         // `null` is only a valid array element for types whose JSON form can itself be `null` (like
         // `google.protobuf.Value`). Reject it before appending so other types (like `ListValue`, which
@@ -604,9 +637,29 @@ extension MessageStorage {
         {
             throw reader.parsingError(reason: "null is not allowed here")
         }
-        let submessageStorage = messageStorage(forNewlyAppendedElementOfRepeatedMessageField: field)
-        try reader.withReaderForNextObject(expectedSchema: submessageStorage.schema) { subReader in
-            try submessageStorage.merge(byParsingJSONFrom: &subReader)
+        try withUnsafeMutablePointer(to: &reader) { readerPtr in
+            var ctx = JSONDecodeContext(reader: readerPtr)
+            withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                visitNewlyAppendedRepeatedMessageElement(
+                    in: field,
+                    context: UnsafeMutableRawPointer(ctxPtr),
+                    visitor: { submessageView, rawCtx in
+                        let c = rawCtx.assumingMemoryBound(to: JSONDecodeContext.self)
+                        do {
+                            try c.pointee.reader.pointee.withReaderForNextObject(
+                                expectedSchema: submessageView.pointee.schema
+                            ) { subReader in
+                                try submessageView.pointee.merge(byParsingJSONFrom: &subReader)
+                            }
+                            return true
+                        } catch {
+                            c.pointee.error = error
+                            return false
+                        }
+                    }
+                )
+            }
+            if let error = ctx.error { throw error }
         }
     }
 
@@ -732,66 +785,67 @@ extension MessageStorage {
             throw SwiftProtobufError.JSONDecoding.unknownAnyTypeURL(type_url: typeURL)
         }
 
-        let messageStorage = MessageStorage.create(schema: messageSchema)
-        try reader.withReaderForNextObject(expectedSchema: messageSchema) { subReader in
-            switch CustomJSONWKTClassification(messageSchema: messageSchema) {
-            case .notWellKnown:
-                // Account for the packed message itself in addition to the enclosing `Any`
-                // object so JSON decoding matches the Protobuf-message depth model used by
-                // binary decoding, TextFormat encoding, and JSON encoding.
-                try subReader.decrementRecursionBudget()
-                defer { subReader.incrementRecursionBudget() }
+        var serialized = Data()
+        try messageSchema.withTemporaryMutableStorageView { messageView in
+            try reader.withReaderForNextObject(expectedSchema: messageSchema) { subReader in
+                switch CustomJSONWKTClassification(messageSchema: messageSchema) {
+                case .notWellKnown:
+                    // Account for the packed message itself in addition to the enclosing `Any`
+                    // object so JSON decoding matches the Protobuf-message depth model used by
+                    // binary decoding, TextFormat encoding, and JSON encoding.
+                    try subReader.decrementRecursionBudget()
+                    defer { subReader.incrementRecursionBudget() }
 
-                var mapEntryWorkingSpace = MapEntryWorkingSpace(ownerSchema: messageSchema)
-                var seenFields = FieldBitSet()
-                try replayAndStreamAnyFields(
-                    from: &subReader,
-                    typeURL: typeURL,
-                    preTypeStartTokenizer: preTypeStartTokenizer,
-                    preTypeEndOffset: preTypeEndOffset
-                ) { key, subReader in
-                    let fieldOrExtension = try subReader.resolveFieldOrExtension(named: key)
-                    try messageStorage.decodeFieldOrExtensionValue(
-                        fieldOrExtension,
+                    var seenFields = FieldBitSet()
+                    try replayAndStreamAnyFields(
                         from: &subReader,
-                        seenFields: &seenFields,
-                        mapEntryWorkingSpace: &mapEntryWorkingSpace
-                    )
-                }
+                        typeURL: typeURL,
+                        preTypeStartTokenizer: preTypeStartTokenizer,
+                        preTypeEndOffset: preTypeEndOffset
+                    ) { key, subReader in
+                        let fieldOrExtension = try subReader.resolveFieldOrExtension(named: key)
+                        try messageView.decodeFieldOrExtensionValue(
+                            fieldOrExtension,
+                            from: &subReader,
+                            seenFields: &seenFields
+                        )
+                    }
 
-            default:
-                var sawValueKey = false
-                try replayAndStreamAnyFields(
-                    from: &subReader,
-                    typeURL: typeURL,
-                    preTypeStartTokenizer: preTypeStartTokenizer,
-                    preTypeEndOffset: preTypeEndOffset
-                ) { key, subReader in
-                    if key == "value" {
-                        guard !sawValueKey else {
-                            throw subReader.parsingError(reason: "Field 'value' specified more than once")
+                default:
+                    var sawValueKey = false
+                    try replayAndStreamAnyFields(
+                        from: &subReader,
+                        typeURL: typeURL,
+                        preTypeStartTokenizer: preTypeStartTokenizer,
+                        preTypeEndOffset: preTypeEndOffset
+                    ) { key, subReader in
+                        if key == "value" {
+                            guard !sawValueKey else {
+                                throw subReader.parsingError(reason: "Field 'value' specified more than once")
+                            }
+                            sawValueKey = true
+                            try messageView.merge(byParsingJSONFrom: &subReader)
+                        } else if subReader.options.ignoreUnknownFields {
+                            try subReader.skipField(wereNameAndColonAlreadyConsumed: true)
+                        } else {
+                            throw AnyUnpackError.malformedWellKnownTypeJSON
                         }
-                        sawValueKey = true
-                        try messageStorage.merge(byParsingJSONFrom: &subReader)
-                    } else if subReader.options.ignoreUnknownFields {
-                        try subReader.skipField(wereNameAndColonAlreadyConsumed: true)
-                    } else {
-                        throw AnyUnpackError.malformedWellKnownTypeJSON
+                    }
+                    if !sawValueKey {
+                        // Omitting `"value"` still materializes a default-initialized packed WKT
+                        // message inside the `Any`.
+                        try subReader.decrementRecursionBudget()
+                        subReader.incrementRecursionBudget()
                     }
                 }
-                if !sawValueKey {
-                    // Omitting `"value"` still materializes a default-initialized packed WKT
-                    // message inside the `Any`.
-                    try subReader.decrementRecursionBudget()
-                    subReader.incrementRecursionBudget()
-                }
             }
+            var options = BinaryEncodingOptions()
+            options.allowPartial = true
+            serialized = try messageView.readOnly.serializedBytes(options: options)
         }
 
         updateValue(of: typeURLField, to: typeURL)
-        var options = BinaryEncodingOptions()
-        options.allowPartial = true
-        updateValue(of: valueField, to: try messageStorage.serializedBytes(options: options))
+        updateValue(of: valueField, to: serialized)
     }
 
     /// Parses the next quoted string from the input and interprets it as the JSON representation of a well-known type
@@ -835,37 +889,48 @@ extension MessageStorage {
     ///
     /// - Precondition: The receiver must be the storage for `google.protobuf.Value`.
     private func parseAsStruct(from reader: inout JSONReader) throws {
-        var mapEntryWorkingSpace = withSchema { MapEntryWorkingSpace(ownerSchema: $0) }
         let fieldsField = withSchema { KnownField.structFields(in: $0) }
 
-        try reader.consumeObject(impactsRecursionDepth: false) { reader in
-            guard reader.at(.string, .stringWithEscapes) else {
-                throw reader.parsingError(expected: "a string key")
-            }
-
-            guard let submessageStorage = mapEntryWorkingSpace.storage(for: fieldsField.submessageIndex) else {
-                throw reader.parsingError(reason: "Could not resolve schema for struct fields")
-            }
-            let (keyField, valueField) = submessageStorage.withSchema {
+        let resolved: Void? = try MapEntryWorkingSpace.withWorkingSpace(
+            for: fieldsField.submessageIndex,
+            in: schema
+        ) { submessageView in
+            let (keyField, valueField) = submessageView.withSchema {
                 (KnownField.mapEntryKey(in: $0), KnownField.mapEntryValue(in: $0))
             }
-
-            let keyToken = reader.tokenizer.current
-            try submessageStorage.scanSingularValue(
-                of: keyField,
-                from: &reader,
-                requireQuotedBool: true
-            )
-            try reader.consume(.colon)
-
-            let success = try submessageStorage.scanSingularValue(
-                of: valueField,
-                from: &reader
-            )
-            if success {
-                if !insertUniqueMapEntry(in: fieldsField, from: submessageStorage) {
-                    throw reader.parsingError(reason: "Duplicate key in Struct", at: keyToken)
+            var firstEntry = true
+            try reader.consumeObject(impactsRecursionDepth: false) { reader in
+                if !firstEntry {
+                    submessageView.resetForReuse()
                 }
+                firstEntry = false
+
+                guard reader.at(.string, .stringWithEscapes) else {
+                    throw reader.parsingError(expected: "a string key")
+                }
+
+                let keyToken = reader.tokenizer.current
+                try submessageView.scanSingularValue(
+                    of: keyField,
+                    from: &reader,
+                    requireQuotedBool: true
+                )
+                try reader.consume(.colon)
+
+                let success = try submessageView.scanSingularValue(
+                    of: valueField,
+                    from: &reader
+                )
+                if success {
+                    if !insertUniqueMapEntry(in: fieldsField, from: submessageView.readOnly) {
+                        throw reader.parsingError(reason: "Duplicate key in Struct", at: keyToken)
+                    }
+                }
+            }
+        }
+        if resolved == nil {
+            try reader.consumeObject(impactsRecursionDepth: false) { reader in
+                throw reader.parsingError(reason: "Could not resolve schema for struct fields")
             }
         }
     }

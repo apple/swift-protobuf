@@ -42,10 +42,9 @@ nonisolated struct SwiftDescriptorTest_MsgExtensionRangeOrdering: @unchecked Swi
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T0()
 }
 
 /// To check handling of extension ranges that are out of order, have fields or
@@ -56,73 +55,44 @@ nonisolated struct SwiftDescriptorTest_MsgExtensionRangeOrderingWithFields: @unc
   // methods supported on all messages.
 
   var field6: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (16, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (16, 1)) }
   }
   /// Returns true if `field6` has been explicitly set.
-  var hasField6: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasField6: Swift.Bool { _storage.isPresent(hasBit: (16, 1)) }
   /// Clears the value of `field6`. Subsequent reads from it will return its default value.
-  mutating func clearField6() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearField6() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (16, 1)) }
 
   var field124: Int32 {
-    get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 4, default: 0, hasBit: (16, 2)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (16, 2)) }
   }
   /// Returns true if `field124` has been explicitly set.
-  var hasField124: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasField124: Swift.Bool { _storage.isPresent(hasBit: (16, 2)) }
   /// Clears the value of `field124`. Subsequent reads from it will return its default value.
-  mutating func clearField124() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
-  }
+  mutating func clearField124() { _storage.clearValue(at: 4, type: Int32.self, hasBit: (16, 2)) }
 
   var field125: Int32 {
-    get { _storage.value(at: 12, default: 0, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 8, default: 0, hasBit: (16, 4)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (16, 4)) }
   }
   /// Returns true if `field125` has been explicitly set.
-  var hasField125: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasField125: Swift.Bool { _storage.isPresent(hasBit: (16, 4)) }
   /// Clears the value of `field125`. Subsequent reads from it will return its default value.
-  mutating func clearField125() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 12, type: Int32.self, hasBit: (0, 4))
-  }
+  mutating func clearField125() { _storage.clearValue(at: 8, type: Int32.self, hasBit: (16, 4)) }
 
   var field200: Int32 {
-    get { _storage.value(at: 16, default: 0, hasBit: (0, 8)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8))
-    }
+    get { _storage.value(at: 12, default: 0, hasBit: (16, 8)) }
+    set { _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (16, 8)) }
   }
   /// Returns true if `field200` has been explicitly set.
-  var hasField200: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  var hasField200: Swift.Bool { _storage.isPresent(hasBit: (16, 8)) }
   /// Clears the value of `field200`. Subsequent reads from it will return its default value.
-  mutating func clearField200() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 16, type: Int32.self, hasBit: (0, 8))
-  }
+  mutating func clearField200() { _storage.clearValue(at: 12, type: Int32.self, hasBit: (16, 8)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T24()
 }
 
 /// Intermixed ranges and fields so help ensure no merge issues
@@ -132,105 +102,62 @@ nonisolated struct SwiftDescriptorTest_MsgExtensionRangeOrderingNoMerging: @unch
   // methods supported on all messages.
 
   var field1: Int32 {
-    get { _storage.value(at: 4, default: 0, hasBit: (0, 1)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (0, 1))
-    }
+    get { _storage.value(at: 0, default: 0, hasBit: (24, 1)) }
+    set { _storage.updateValue(at: 0, to: newValue, willBeSet: true, hasBit: (24, 1)) }
   }
   /// Returns true if `field1` has been explicitly set.
-  var hasField1: Swift.Bool { _storage.isPresent(hasBit: (0, 1)) }
+  var hasField1: Swift.Bool { _storage.isPresent(hasBit: (24, 1)) }
   /// Clears the value of `field1`. Subsequent reads from it will return its default value.
-  mutating func clearField1() {
-    guard _storage.isPresent(hasBit: (0, 1)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 4, type: Int32.self, hasBit: (0, 1))
-  }
+  mutating func clearField1() { _storage.clearValue(at: 0, type: Int32.self, hasBit: (24, 1)) }
 
   var field2: Int32 {
-    get { _storage.value(at: 8, default: 0, hasBit: (0, 2)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (0, 2))
-    }
+    get { _storage.value(at: 4, default: 0, hasBit: (24, 2)) }
+    set { _storage.updateValue(at: 4, to: newValue, willBeSet: true, hasBit: (24, 2)) }
   }
   /// Returns true if `field2` has been explicitly set.
-  var hasField2: Swift.Bool { _storage.isPresent(hasBit: (0, 2)) }
+  var hasField2: Swift.Bool { _storage.isPresent(hasBit: (24, 2)) }
   /// Clears the value of `field2`. Subsequent reads from it will return its default value.
-  mutating func clearField2() {
-    guard _storage.isPresent(hasBit: (0, 2)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 8, type: Int32.self, hasBit: (0, 2))
-  }
+  mutating func clearField2() { _storage.clearValue(at: 4, type: Int32.self, hasBit: (24, 2)) }
 
   var field6: Int32 {
-    get { _storage.value(at: 12, default: 0, hasBit: (0, 4)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (0, 4))
-    }
+    get { _storage.value(at: 8, default: 0, hasBit: (24, 4)) }
+    set { _storage.updateValue(at: 8, to: newValue, willBeSet: true, hasBit: (24, 4)) }
   }
   /// Returns true if `field6` has been explicitly set.
-  var hasField6: Swift.Bool { _storage.isPresent(hasBit: (0, 4)) }
+  var hasField6: Swift.Bool { _storage.isPresent(hasBit: (24, 4)) }
   /// Clears the value of `field6`. Subsequent reads from it will return its default value.
-  mutating func clearField6() {
-    guard _storage.isPresent(hasBit: (0, 4)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 12, type: Int32.self, hasBit: (0, 4))
-  }
+  mutating func clearField6() { _storage.clearValue(at: 8, type: Int32.self, hasBit: (24, 4)) }
 
   var field13: Int32 {
-    get { _storage.value(at: 16, default: 0, hasBit: (0, 8)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (0, 8))
-    }
+    get { _storage.value(at: 12, default: 0, hasBit: (24, 8)) }
+    set { _storage.updateValue(at: 12, to: newValue, willBeSet: true, hasBit: (24, 8)) }
   }
   /// Returns true if `field13` has been explicitly set.
-  var hasField13: Swift.Bool { _storage.isPresent(hasBit: (0, 8)) }
+  var hasField13: Swift.Bool { _storage.isPresent(hasBit: (24, 8)) }
   /// Clears the value of `field13`. Subsequent reads from it will return its default value.
-  mutating func clearField13() {
-    guard _storage.isPresent(hasBit: (0, 8)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 16, type: Int32.self, hasBit: (0, 8))
-  }
+  mutating func clearField13() { _storage.clearValue(at: 12, type: Int32.self, hasBit: (24, 8)) }
 
   var field15: Int32 {
-    get { _storage.value(at: 20, default: 0, hasBit: (0, 16)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (0, 16))
-    }
+    get { _storage.value(at: 16, default: 0, hasBit: (24, 16)) }
+    set { _storage.updateValue(at: 16, to: newValue, willBeSet: true, hasBit: (24, 16)) }
   }
   /// Returns true if `field15` has been explicitly set.
-  var hasField15: Swift.Bool { _storage.isPresent(hasBit: (0, 16)) }
+  var hasField15: Swift.Bool { _storage.isPresent(hasBit: (24, 16)) }
   /// Clears the value of `field15`. Subsequent reads from it will return its default value.
-  mutating func clearField15() {
-    guard _storage.isPresent(hasBit: (0, 16)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 20, type: Int32.self, hasBit: (0, 16))
-  }
+  mutating func clearField15() { _storage.clearValue(at: 16, type: Int32.self, hasBit: (24, 16)) }
 
   var field21: Int32 {
-    get { _storage.value(at: 24, default: 0, hasBit: (0, 32)) }
-    set {
-      SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.updateValue(at: 24, to: newValue, willBeSet: true, hasBit: (0, 32))
-    }
+    get { _storage.value(at: 20, default: 0, hasBit: (24, 32)) }
+    set { _storage.updateValue(at: 20, to: newValue, willBeSet: true, hasBit: (24, 32)) }
   }
   /// Returns true if `field21` has been explicitly set.
-  var hasField21: Swift.Bool { _storage.isPresent(hasBit: (0, 32)) }
+  var hasField21: Swift.Bool { _storage.isPresent(hasBit: (24, 32)) }
   /// Clears the value of `field21`. Subsequent reads from it will return its default value.
-  mutating func clearField21() {
-    guard _storage.isPresent(hasBit: (0, 32)) else { return }
-    SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearValue(at: 24, type: Int32.self, hasBit: (0, 32))
-  }
+  mutating func clearField21() { _storage.clearValue(at: 20, type: Int32.self, hasBit: (24, 32)) }
 
-  init() { self._storage = Self.messageSchema.defaultStorage }
+  init() {}
 
-  private var _storage: SwiftProtobuf.MessageStorage
-  mutating func _protobuf_ensureUniqueStorage(accessToken: SwiftProtobuf.MessageStorageToken) { SwiftProtobuf.MessageStorage.ensureUnique(&_storage) }
+  private var _storage = SwiftProtobuf.InlineStorage_T40()
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -239,28 +166,19 @@ nonisolated extension SwiftDescriptorTest_MsgExtensionRangeOrdering: SwiftProtob
   private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\0\0 \0\0\0\0\0@\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0/\0swift_descriptor_test.MsgExtensionRangeOrdering"
   private static let _protobuf_reflectionData: Swift.StaticString = " \0\0\0\0_Si=A\u{2}:`P\u{19}Mm,,Qy7\u{1e}/\u{4}#!\u{10}lK."
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T0>.perform)
 }
 
 nonisolated extension SwiftDescriptorTest_MsgExtensionRangeOrderingWithFields: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{14}\0 \u{4}\0\0\0\0@\u{4}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{6}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}|\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}H\u{1}\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}9\0swift_descriptor_test.MsgExtensionRangeOrderingWithFields"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{11}\0 \u{4}\0\0\0\0@\u{4}\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{6}\0\0\0\0\0\0\0\0\0\0\0\u{5}|\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5}H\u{1}\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}9\0swift_descriptor_test.MsgExtensionRangeOrderingWithFields"
   private static let _protobuf_reflectionData: Swift.StaticString = "\u{4}\u{1}\0\0pG\u{4}~3K\u{4}#Q,E\n\u{2}=\r_]Dvf1\u{1a}[\u{16}z&\u{12}_s[B\u{19}Cf\u{4}\ra#\\,0\u{12}Cm4|\u{12}BV\u{1b}\u{1d}#2dX/Pz%)k\u{17}:GQyC6JZiaO]g%yBOE\u{2}"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T24>.perform)
 }
 
 nonisolated extension SwiftDescriptorTest_MsgExtensionRangeOrderingNoMerging: SwiftProtobuf.GeneratedMessage {
-  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{1c}\0 \u{6}\0\0\0\0@\u{6}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\u{4}\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{8}\0\0\u{1}\0\0\0\u{5}\u{6}\0\0\0\0\u{c}\0\0\u{2}\0\0\0\u{5}\u{d}\0\0\0\0\u{10}\0\0\u{3}\0\0\0\u{5}\u{f}\0\0\0\0\u{14}\0\0\u{4}\0\0\0\u{5}\u{15}\0\0\0\0\u{18}\0\0\u{5}\0\0\0\u{5}8\0swift_descriptor_test.MsgExtensionRangeOrderingNoMerging"
+  private static let _protobuf_messageSchemaString: Swift.StaticString = "\0\u{19}\0 \u{6}\0\0\0\0@\u{6}\0\0\u{3}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\u{1}\0\0\0\0\0\0\0\0\0\0\0\u{5}\u{2}\0\0\0\0\u{4}\0\0\u{1}\0\0\0\u{5}\u{6}\0\0\0\0\u{8}\0\0\u{2}\0\0\0\u{5}\u{d}\0\0\0\0\u{c}\0\0\u{3}\0\0\0\u{5}\u{f}\0\0\0\0\u{10}\0\0\u{4}\0\0\0\u{5}\u{15}\0\0\0\0\u{14}\0\0\u{5}\0\0\0\u{5}8\0swift_descriptor_test.MsgExtensionRangeOrderingNoMerging"
   private static let _protobuf_reflectionData: Swift.StaticString = " \u{1}\0\0 ?a{-\u{6}*\0_ \u{f}\u{11}|xa\u{15}X\",`!Xs/rZG+\u{4}o\\t+\u{f}9F+y\u{7}\u{1d}VBcoe3?\0\u{13}]I3\u{7}\u{12}{_ym\u{11}\u{7}[\\^']K\u{15}\u{13}h4(<U@gOs\\p@\u{6}j$q\u{6}\u{10}\u{2}\0"
 
-  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.MessageWitnesses<Self>.perform)
-
-  func _protobuf_messageStorage(accessToken: SwiftProtobuf.MessageStorageToken) -> Swift.AnyObject { _storage }
-
+  static let messageSchema = SwiftProtobuf.MessageSchema(schema: _protobuf_messageSchemaString, reflection: _protobuf_reflectionData, invokeWitness: SwiftProtobuf.InlineMessageWitnesses<Self, SwiftProtobuf.InlineStorage_T40>.perform)
 }

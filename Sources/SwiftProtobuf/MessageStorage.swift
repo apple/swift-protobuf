@@ -102,7 +102,32 @@ import Foundation
 ///
 /// This type is public because it needs to be referenced and initialized from generated messages. Clients should not
 /// access it or its members directly.
+private struct _MessageStorageHeaderLayoutProbe {
+    var firstWord: UnsafeRawPointer?
+    var rareStorage: RareStorage?
+}
+
+private final class _MessageStorageRareOffsetProbe: ManagedBuffer<_MessageStorageHeaderLayoutProbe, UInt64> {}
+
 @_spi(ForGeneratedCodeOnly) public final class MessageStorage: ManagedBuffer<MessageStorageHeader, UInt64> {
+    /// Negative byte offset from `elements` (`base`) to `MessageStorageHeader.rareStorage` inside `MessageStorage`.
+    static let rareOffsetFromElements: Int16 = {
+        precondition(
+            MemoryLayout<MessageStorageHeader>.size == MemoryLayout<_MessageStorageHeaderLayoutProbe>.size
+                && MemoryLayout<MessageStorageHeader>.alignment
+                    == MemoryLayout<_MessageStorageHeaderLayoutProbe>.alignment
+                && MemoryLayout<MessageStorageHeader>.offset(of: \.rareStorage)
+                    == MemoryLayout<_MessageStorageHeaderLayoutProbe>.offset(of: \.rareStorage)
+        )
+        let probe = _MessageStorageRareOffsetProbe.create(minimumCapacity: 0) { _ in
+            _MessageStorageHeaderLayoutProbe(firstWord: nil, rareStorage: nil)
+        }
+        return probe.withUnsafeMutablePointers { headerPtr, elementsPtr in
+            let diff = Int(bitPattern: headerPtr.pointer(to: \.rareStorage)!) - Int(bitPattern: elementsPtr)
+            precondition(diff < 0 && diff >= Int(Int16.min))
+            return Int16(diff)
+        }
+    }()
     /// Returns raw pointers to the header and tail element storage without holding a closure frame open.
     ///
     /// Callers must ensure `self` stays alive across all uses of the returned pointers (for example, by placing
@@ -138,8 +163,8 @@ import Foundation
 
     /// Lazily allocated side-table holding unknown fields and extension values.
     ///
-    /// This may be shared across `MessageStorage` instances via nested copy-on-write; use `uniqueRareStorage()` before
-    /// mutating unknown fields or extension values.
+    /// This may be shared across `MessageStorage` instances via nested copy-on-write; use
+    /// `MutableMessageStorageView.uniqueRareStorage()` before mutating unknown fields or extension values.
     @_alwaysEmitIntoClient @inline(__always)
     var rareStorage: RareStorage? {
         withUnsafeMutablePointerToHeader { $0.pointee.rareStorage }
@@ -159,6 +184,7 @@ import Foundation
     /// Creates a new zero-initialized message storage instance for a message with the given layout.
     @_spi(ForGeneratedCodeOnly)
     public static func create(schema: MessageSchema) -> MessageStorage {
+        precondition(schema.isHeapBacked, "MessageStorage.create(schema:) requires a heap-backed schema")
         let wordCount = tailWordCount(forByteCount: schema.storageSize)
         let storage = unsafeDowncast(
             MessageStorage.create(minimumCapacity: wordCount) { _ in
@@ -177,77 +203,49 @@ import Foundation
     deinit {
         let (headerPtr, elementsPtr) = unsafePointers()
         let unmanagedSchema = headerPtr.pointee.unmanagedSchema
-        // Extract the field iterator before recursing into field deinitialization so Debug (`-Onone`) builds do not
-        // hold pointer/schema closure frames open across deeply nested message graphs.
-        var fieldIterator: MessageSchema.FieldIterator? = withSchema { schema in
-            guard schema.firstNontrivialOffset != schema.storageSize else {
-                return nil
-            }
-            return schema.makeFieldIterator()
-        }
-        let base = UnsafeMutableRawPointer(elementsPtr)
-        while let field = fieldIterator?.next() {
-            guard isPresent(field) else { continue }
-            if field.fieldMode.cardinality == .scalar
-                && (field.rawFieldType == .message || field.rawFieldType == .group)
-            {
-                let (submessageSchema, offset) = withSchema {
-                    ($0.messageSchema(for: field), $0.byteOffset(of: field))
+        // Extract the field iterator and scalar layout metadata before recursing into field deinitialization so Debug
+        // (`-Onone`) builds do not hold pointer/schema closure frames open across deeply nested message graphs.
+        let (hasBitsOffset, fieldIterator): (Int, MessageSchema.FieldIterator?) =
+            unmanagedSchema
+            ._withUnsafeGuaranteedRef { schema in
+                guard schema.firstNontrivialOffset != schema.storageSize else {
+                    return (0, nil)
                 }
-                submessageSchema.invokeWitness(.messageDeinitialize(pointer: base + offset))
-            } else {
-                deinitializeFieldForced(field)
+                return (schema.hasBitsOffset, schema.makeFieldIterator())
+            }
+        if var iterator = fieldIterator {
+            let base = UnsafeMutableRawPointer(elementsPtr)
+            let rawBase = UnsafeRawPointer(elementsPtr)
+            while let field = iterator.next() {
+                guard field.storageBucket != .stable else { continue }
+                let raw = field.rawPresence
+                let present: Bool
+                if raw >= 0x2000 {
+                    let oneofOffset = Int(~(UInt16(raw) | 0xc000))
+                    present = rawBase.load(fromByteOffset: oneofOffset, as: UInt32.self) == field.fieldNumber
+                } else {
+                    present =
+                        (rawBase.load(fromByteOffset: hasBitsOffset &+ (raw &>> 3), as: UInt8.self)
+                            & (1 &<< UInt8(raw & 7))) != 0
+                }
+                guard present else { continue }
+                let offset = unmanagedSchema._withUnsafeGuaranteedRef { $0.byteOffset(of: field) }
+                let pointer = base + offset
+                switch field.storageBucket {
+                case .message:
+                    (rawBase + offset).load(as: Unmanaged<AnyObject>.self).release()
+                case .string:
+                    pointer.bindMemory(to: String.self, capacity: 1).deinitialize(count: 1)
+                case .bytes:
+                    pointer.bindMemory(to: Data.self, capacity: 1).deinitialize(count: 1)
+                default:
+                    unmanagedSchema._withUnsafeGuaranteedRef { schema in
+                        MutableMessageStorageView.deinitializeRawField(field, at: pointer, schema: schema)
+                    }
+                }
             }
         }
         unmanagedSchema.release()
-    }
-
-    /// Resets this storage instance to its empty initial state so it can be reused without reallocating its backing
-    /// buffer.
-    ///
-    /// This must only be called on a uniquely owned storage instance (such as a temporary map entry working space).
-    func resetForReuse() {
-        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
-        withUnsafeMutablePointerToHeader { headerPtr in
-            let wordCount = withSchema { schema -> Int in
-                if schema.firstNontrivialOffset != schema.storageSize {
-                    for field in schema.fields {
-                        deinitializeField(field)
-                    }
-                }
-                return Self.tailWordCount(forByteCount: schema.storageSize)
-            }
-            if wordCount > 0 {
-                withUnsafeMutablePointerToElements { elements in
-                    elements.initialize(repeating: 0, count: wordCount)
-                }
-            }
-            if headerPtr.pointee.rareStorage != nil {
-                if isKnownUniquelyReferenced(&headerPtr.pointee.rareStorage),
-                    !headerPtr.pointee.rareStorage!.hasExtensions
-                {
-                    headerPtr.pointee.rareStorage!.unknownFields.clearKeepingCapacity()
-                } else {
-                    headerPtr.pointee.rareStorage = nil
-                }
-            }
-        }
-    }
-}
-
-extension MessageStorage {
-    /// Returns the rare storage for this message, allocating or copying it if necessary so that it is uniquely
-    /// referenced for mutation.
-    ///
-    /// This must only be called when the receiver is already known to be uniquely referenced.
-    func uniqueRareStorage() -> RareStorage {
-        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
-        return withUnsafeMutablePointerToHeader { headerPtr in
-            if !isKnownUniquelyReferenced(&headerPtr.pointee.rareStorage) {
-                headerPtr.pointee.rareStorage = headerPtr.pointee.rareStorage?.copy() ?? RareStorage()
-            }
-            return headerPtr.pointee.rareStorage!
-        }
     }
 }
 
@@ -257,22 +255,11 @@ extension MessageStorage {
     /// Returns a raw pointer to the given byte offset in the storage buffer.
     ///
     /// - Important: Reserved for `_modify` helpers in `MessageStorage+ModifyHelpers.swift` whose callers keep `self`
-    ///   alive across `yield` via `withExtendedLifetime`. All other callers must use the scoped `withRawPointer` or
-    ///   `withTypedPointer` helpers below.
+    ///   alive across `yield` via `withExtendedLifetime`. All other callers must use the scoped `withTypedPointer`
+    ///   helper below.
     @_alwaysEmitIntoClient @inline(__always)
     func rawPointer(at offset: Int) -> UnsafeMutableRawPointer {
         UnsafeMutableRawPointer(withUnsafeMutablePointerToElements { $0 }) + offset
-    }
-
-    /// Invokes `body` with a raw pointer to the given byte offset in the storage buffer while keeping `self` alive.
-    @inline(__always)
-    func withRawPointer<Result>(
-        at offset: Int,
-        _ body: (UnsafeMutableRawPointer) throws -> Result
-    ) rethrows -> Result {
-        try withUnsafeMutablePointerToElements { elements in
-            try body(UnsafeMutableRawPointer(elements) + offset)
-        }
     }
 
     /// Invokes `body` with a typed pointer to the given byte offset in the storage buffer while keeping `self` alive.
@@ -302,125 +289,11 @@ extension MessageStorage {
             zeroOut(pointer: UnsafeMutableRawPointer(elements) + offset, count: count)
         }
     }
-
-    /// Invokes `body` with a raw pointer to the memory backing the given field while keeping `self` alive.
-    @inline(__always)
-    func withRawPointer<Result>(
-        for field: MessageSchema.Field,
-        _ body: (UnsafeMutableRawPointer) throws -> Result
-    ) rethrows -> Result {
-        let offset = withSchema { $0.byteOffset(of: field) }
-        return try withRawPointer(at: offset, body)
-    }
-
-    /// Invokes `body` with a typed pointer to the memory backing the given field while keeping `self` alive.
-    @inline(__always)
-    func withTypedPointer<T, Result>(
-        for field: MessageSchema.Field,
-        as type: T.Type,
-        _ body: (UnsafeMutablePointer<T>) throws -> Result
-    ) rethrows -> Result {
-        let offset = withSchema { $0.byteOffset(of: field) }
-        return try withTypedPointer(at: offset, as: type, body)
-    }
 }
 
 // MARK: - Whole-message operations
 
 extension MessageStorage {
-    /// Deinitializes the given field if it is present.
-    @usableFromInline func deinitializeField(_ field: MessageSchema.Field) {
-        guard isPresent(field) else { return }
-        deinitializeFieldForced(field)
-    }
-
-    @usableFromInline func deinitializeFieldForced(_ field: MessageSchema.Field) {
-        switch field.fieldMode.cardinality {
-        case .map:
-            defer { _fixLifetime(self) }
-            let (_, elements) = unsafePointers()
-            let (submessageSchema, offset) = withSchema {
-                ($0.messageSchema(for: field), $0.byteOffset(of: field))
-            }
-            submessageSchema.invokeWitness(.mapDeinitialize(pointer: UnsafeMutableRawPointer(elements) + offset))
-
-        case .array:
-            switch field.rawFieldType {
-            case .bool: deinitializeField(field, type: [Bool].self)
-            case .bytes: deinitializeField(field, type: [Data].self)
-            case .double: deinitializeField(field, type: [Double].self)
-            case .enum:
-                let resolvedEnumSchema = enumSchema(for: field)
-                withRawPointer(for: field) { pointer in
-                    resolvedEnumSchema.invokeWitness(.arrayDeinitialize(pointer: pointer))
-                }
-            case .group, .message:
-                defer { _fixLifetime(self) }
-                let (_, elements) = unsafePointers()
-                let (submessageSchema, offset) = withSchema {
-                    ($0.messageSchema(for: field), $0.byteOffset(of: field))
-                }
-                submessageSchema.invokeWitness(
-                    .arrayDeinitialize(pointer: UnsafeMutableRawPointer(elements) + offset)
-                )
-            case .fixed32, .uint32: deinitializeField(field, type: [UInt32].self)
-            case .fixed64, .uint64: deinitializeField(field, type: [UInt64].self)
-            case .float: deinitializeField(field, type: [Float].self)
-            case .int32, .sfixed32, .sint32: deinitializeField(field, type: [Int32].self)
-            case .int64, .sfixed64, .sint64: deinitializeField(field, type: [Int64].self)
-            case .string: deinitializeField(field, type: [String].self)
-            default: preconditionFailure("Unreachable")
-            }
-
-        case .scalar:
-            switch field.rawFieldType {
-            case .bytes: deinitializeField(field, type: Data.self)
-            case .string: deinitializeField(field, type: String.self)
-            case .group, .message: deinitializeSubmessage(field: field)
-            default:
-                // Ignore trivial fields; no deinitialization is necessary.
-                break
-            }
-
-        default:
-            preconditionFailure("Unreachable")
-        }
-    }
-
-    @usableFromInline @inline(__always)
-    func deinitializeSubmessage(field: MessageSchema.Field) {
-        defer { _fixLifetime(self) }
-        let (_, elements) = unsafePointers()
-        let (submessageSchema, offset) = withSchema {
-            ($0.messageSchema(for: field), $0.byteOffset(of: field))
-        }
-        submessageSchema.invokeWitness(.messageDeinitialize(pointer: UnsafeMutableRawPointer(elements) + offset))
-    }
-
-    /// Deinitializes the field associated with the given concrete type information.
-    private func deinitializeField<T>(_ field: MessageSchema.Field, type: T.Type) {
-        withTypedPointer(for: field, as: T.self) { pointer in
-            _ = pointer.deinitialize(count: 1)
-        }
-    }
-
-    /// Returns a value indicating whether the field with the given presence has been explicitly set.
-    ///
-    /// For oneof fields, this checks the currently set field against the field number being queried. For other fields,
-    /// it checks the appropriate has-bit.
-    ///
-    /// Generated accessors do not use this function. Since they can encode their presence information directly, they
-    /// use more efficient code paths that do not require the full field layout.
-    func isPresent(_ field: MessageSchema.Field) -> Bool {
-        let presence = field.presence
-        switch presence {
-        case .oneOfMember(let oneofOffset):
-            return populatedOneofMember(at: oneofOffset) == field.fieldNumber
-        case .hasBit(let byteOffset, let mask):
-            return isPresent(hasBit: (byteOffset, mask))
-        }
-    }
-
     /// Ensures that `storage` is uniquely referenced, copying it if it is shared.
     ///
     /// Sharing this out-of-line helper across generated messages avoids inlining the copy-on-write uniqueness check and
@@ -480,8 +353,22 @@ extension MessageStorage {
 
             // Copy-initialize the remaining non-trivial fields.
             let srcBase = UnsafeMutableRawPointer(srcElements)
-            for field in schema.fields {
-                guard isPresent(field) else { continue }
+            let srcRawBase = UnsafeRawPointer(srcElements)
+            let hasBitsOffset = schema.hasBitsOffset
+            var iterator = schema.makeFieldIterator()
+            while let field = iterator.next() {
+                guard field.storageBucket != .stable else { continue }
+                let rawPresence = field.rawPresence
+                let present: Bool
+                if rawPresence >= 0x2000 {
+                    let oneofOffset = Int(~(UInt16(rawPresence) | 0xc000))
+                    present = srcRawBase.load(fromByteOffset: oneofOffset, as: UInt32.self) == field.fieldNumber
+                } else {
+                    present =
+                        (srcRawBase.load(fromByteOffset: hasBitsOffset &+ (rawPresence &>> 3), as: UInt8.self)
+                            & (1 &<< UInt8(rawPresence & 7))) != 0
+                }
+                guard present else { continue }
                 let offset = schema.byteOffset(of: field)
                 let source = srcBase + offset
                 let target = dstRaw + offset
@@ -519,10 +406,9 @@ extension MessageStorage {
                     switch field.rawFieldType {
                     case .bytes: Self.copyInitialize(Data.self, from: source, to: target)
                     case .group, .message:
-                        let submessageSchema = schema.messageSchema(for: field)
-                        submessageSchema.invokeWitness(
-                            .messageCopyInitialize(source: source, destination: target)
-                        )
+                        let obj = UnsafeRawPointer(source).load(as: Unmanaged<AnyObject>.self)
+                        _ = obj.retain()
+                        target.storeBytes(of: obj, as: Unmanaged<AnyObject>.self)
                     case .string: Self.copyInitialize(String.self, from: source, to: target)
                     default:
                         // Do nothing. Trivial fields were already bitwise-copied as a block above.
@@ -730,6 +616,18 @@ extension MessageStorage {
         }
     }
 
+    /// Returns the message schema for the given message, group, or map field.
+    @usableFromInline @inline(__always)
+    func messageSchema(for field: MessageSchema.Field) -> MessageSchema {
+        withSchema { $0.messageSchema(for: field) }
+    }
+
+    /// Returns the enum schema for the given enum field.
+    @usableFromInline @inline(__always)
+    func enumSchema(for field: MessageSchema.Field) -> EnumSchema {
+        withSchema { $0.enumSchema(for: field) }
+    }
+
     @usableFromInline @inline(never)
     func initializeWeakEnum(at offset: Int, fieldNumber: Int, into pointer: UnsafeMutableRawPointer) {
         let rawValue = withTypedPointer(at: offset, as: Int32.self) { $0.pointee }
@@ -746,7 +644,7 @@ extension MessageStorage {
             preconditionFailure("Missing schema for field \(fieldNumber)")
         }
         let submessageSchema = messageSchema(for: field)
-        submessageSchema.invokeWitness(.messageInitializeDefault(pointer: pointer))
+        submessageSchema.invokeWitness(.directMessageInitializeDefault(pointer: pointer))
     }
 
     @usableFromInline @inline(never)
@@ -1228,11 +1126,12 @@ extension MessageStorage {
     ) {
         let offset = withSchema { $0.byteOffset(ofMessageFieldAtIndex: index) }
         let wasSet = updatePresence(hasBit: hasBit, willBeSet: true)
-        if wasSet, let field = withSchema({ $0[fieldNumber: UInt32(fieldNumber)] }) {
-            deinitializeSubmessage(field: field)
-        }
         withUnsafeMutablePointerToElements { elements in
-            (UnsafeMutableRawPointer(elements) + offset).bindMemory(to: T.self, capacity: 1).initialize(to: newValue)
+            let pointer = UnsafeMutableRawPointer(elements) + offset
+            if wasSet {
+                UnsafeRawPointer(pointer).load(as: Unmanaged<AnyObject>.self).release()
+            }
+            pointer.bindMemory(to: T.self, capacity: 1).initialize(to: newValue)
         }
     }
 
@@ -1328,10 +1227,13 @@ extension MessageStorage {
     public func clearMessageValue(atIndex index: Int, fieldNumber: Int, hasBit: HasBit) {
         let offset = withSchema { $0.byteOffset(ofMessageFieldAtIndex: index) }
         let wasSet = updatePresence(hasBit: hasBit, willBeSet: false)
-        if wasSet, let field = withSchema({ $0[fieldNumber: UInt32(fieldNumber)] }) {
-            deinitializeSubmessage(field: field)
+        withUnsafeMutablePointerToElements { elements in
+            let pointer = UnsafeMutableRawPointer(elements) + offset
+            if wasSet {
+                UnsafeRawPointer(pointer).load(as: Unmanaged<AnyObject>.self).release()
+            }
+            zeroOut(pointer: pointer, count: MemoryLayout<SingularMessageFieldForLayout>.stride)
         }
-        zeroOut(at: offset, count: MemoryLayout<SingularMessageFieldForLayout>.stride)
     }
 
     /// Clears the submessage value at the given zero-based index in the message bucket.
@@ -1339,385 +1241,6 @@ extension MessageStorage {
     public func clearValue<T: Message>(atIndex index: Int, type: T.Type, hasBit: HasBit) {
         let offset = withSchema { $0.byteOffset(ofMessageFieldAtIndex: index) }
         clearValue(at: offset, type: T.self, hasBit: hasBit)
-    }
-}
-
-// MARK: - Field accessors and mutators used for parsing and reflection APIs
-
-// Unlike the above APIs, these only take a `MessageSchema.Field` as an argument. These are used
-// when parsing messages and in reflection APIs, where we don't know the nature of an arbitrary
-// field's explicit presence (or lack of it) as we do when we generate accessors directly.
-
-extension MessageStorage {
-    /// Returns the `Bool` value of the given field, or the default value if it is not present.
-    func value(of field: MessageSchema.Field, default: Bool = false) -> Bool {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the `Int32` value of the given field, or the default value if it is not present.
-    func value(of field: MessageSchema.Field, default: Int32 = 0) -> Int32 {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the `UInt32` value of the given field, or the default value if it is not present.
-    func value(of field: MessageSchema.Field, default: UInt32 = 0) -> UInt32 {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the `Int64` value of the given field, or the default value if it is not present.
-    func value(of field: MessageSchema.Field, default: Int64 = 0) -> Int64 {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the `UInt64` value of the given field, or the default value if it is not present.
-    func value(of field: MessageSchema.Field, default: UInt64 = 0) -> UInt64 {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the `Float` value of the given field, or the default value if it is not present.
-    func value(of field: MessageSchema.Field, default: Float = 0) -> Float {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the `Double` value of the given field, or the default value if it is not present.
-    func value(of field: MessageSchema.Field, default: Double = 0) -> Double {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the `String` value of the given field, or the default value if it is not present.
-    func value(of field: MessageSchema.Field, default: String = "") -> String {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, default: `default`, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, default: `default`, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the `Data` value of the given field, or the default value if it is not present.
-    func value(of field: MessageSchema.Field, default: Data = Data()) -> Data {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, default: `default`, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, default: `default`, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the enum value of the given field, or the default value if it is not present.
-    func value<T: Enum>(of field: MessageSchema.Field, default: T = .init()) -> T {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, default: `default`, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            return value(at: offset, default: `default`, oneofPresence: (oneofOffset, field.fieldNumber))
-        }
-    }
-
-    /// Returns the array value of the given field, or the default value if it is not present.
-    func value<T>(of field: MessageSchema.Field, default: [T] = []) -> [T] {
-        guard isPresent(field) else { return `default` }
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            return value(at: offset, default: `default`, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember:
-            preconditionFailure("Unreachable")
-        }
-    }
-
-    /// Returns the field number of the oneof member that is populated, using the given field to look up its containing
-    /// oneof.
-    func populatedOneofMember(of field: MessageSchema.Field) -> UInt32 {
-        switch field.presence {
-        case .hasBit:
-            preconditionFailure("field was not a member of a oneof")
-        case .oneOfMember(let oneofOffset):
-            return populatedOneofMember(at: oneofOffset)
-        }
-    }
-
-    /// Updates the `Bool` value of the given field, tracking its presence accordingly.
-    func updateValue(of field: MessageSchema.Field, to newValue: Bool) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : newValue,
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Updates the `Int32` value of the given field, tracking its presence accordingly.
-    func updateValue(of field: MessageSchema.Field, to newValue: Int32) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : (newValue != 0),
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Updates the `UInt32` value of the given field, tracking its presence accordingly.
-    func updateValue(of field: MessageSchema.Field, to newValue: UInt32) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : (newValue != 0),
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Updates the `Int64` value of the given field, tracking its presence accordingly.
-    func updateValue(of field: MessageSchema.Field, to newValue: Int64) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : (newValue != 0),
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Updates the `UInt64` value of the given field, tracking its presence accordingly.
-    func updateValue(of field: MessageSchema.Field, to newValue: UInt64) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : (newValue != 0),
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Updates the `Float` value of the given field, tracking its presence accordingly.
-    ///
-    /// For fields without explicit presence, `-0.0` is treated as a non-default value (by comparing the bit pattern) so
-    /// that it is preserved.
-    func updateValue(of field: MessageSchema.Field, to newValue: Float) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : (newValue.bitPattern != 0),
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Updates the `Double` value of the given field, tracking its presence accordingly.
-    ///
-    /// For fields without explicit presence, `-0.0` is treated as a non-default value (by comparing the bit pattern) so
-    /// that it is preserved.
-    func updateValue(of field: MessageSchema.Field, to newValue: Double) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : (newValue.bitPattern != 0),
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Updates the `String` value of the given field, tracking its presence accordingly.
-    func updateValue(of field: MessageSchema.Field, to newValue: String) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : !newValue.isEmpty,
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Updates the `Data` value of the given field, tracking its presence accordingly.
-    func updateValue(of field: MessageSchema.Field, to newValue: Data) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : !newValue.isEmpty,
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Updates the protobuf enum value of the given field, tracking its presence accordingly.
-    func updateValue<T: Enum>(of field: MessageSchema.Field, to newValue: T) {
-        withSchema { schema in
-            let offset = schema.byteOffset(of: field)
-            switch field.presence {
-            case .hasBit(let hasByteOffset, let hasMask):
-                updateValue(
-                    at: offset,
-                    to: newValue,
-                    willBeSet: schema.fieldHasPresence(field) ? true : newValue != T(),
-                    hasBit: (hasByteOffset, hasMask)
-                )
-            case .oneOfMember(let oneofOffset):
-                updateValue(at: offset, to: newValue, oneofPresence: (oneofOffset, field.fieldNumber))
-            }
-        }
-    }
-
-    /// Appends the given value to the values already present in the field, initializing the field if necessary.
-    func appendValue<T>(_ value: T, to field: MessageSchema.Field) {
-        // If the field isn't already present, we need to initialize a new array first.
-        withTypedPointer(for: field, as: [T].self) { pointer in
-            if !isPresent(field) {
-                pointer.initialize(to: [value])
-                switch field.presence {
-                case .hasBit(let hasByteOffset, let hasMask):
-                    _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
-                case .oneOfMember(let oneofOffset):
-                    _ = updatePopulatedOneofMember((oneofOffset, field.fieldNumber))
-                }
-            } else {
-                pointer.pointee.append(value)
-            }
-        }
-    }
-
-    /// Clears the given non-enum field, tracking its presence accordingly.
-    func clearValue<T>(of field: MessageSchema.Field, type: T.Type = T.self) {
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            clearValue(at: offset, type: T.self, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            clearPopulatedOneofMember(at: oneofOffset)
-        }
-    }
-
-    /// Clears the given enum field, tracking its presence accordingly.
-    ///
-    /// This specialization is necessary since enums are stored as their raw values in memory.
-    func clearValue<T: Enum>(of field: MessageSchema.Field, type: T.Type = T.self) {
-        let offset = withSchema { $0.byteOffset(of: field) }
-        switch field.presence {
-        case .hasBit(let hasByteOffset, let hasMask):
-            clearEnumValue(at: offset, hasBit: (hasByteOffset, hasMask))
-        case .oneOfMember(let oneofOffset):
-            clearPopulatedOneofMember(at: oneofOffset)
-        }
     }
 }
 
@@ -2182,175 +1705,10 @@ extension MessageStorage {
             let field = schema[fieldNumber: oldFieldNumber]!
             let offset = schema.byteOffset(of: field)
             if offset >= schema.firstNontrivialOffset {
-                deinitializeFieldForced(field)
+                MutableMessageStorageView.deinitializeRawField(field, at: rawPointer(at: offset), schema: schema)
             }
             zeroOut(at: offset, count: field.scalarStride)
         }
-    }
-}
-
-// MARK: - Message equality
-
-// MARK: - Message initialized (i.e., required fields) check
-
-extension MessageStorage {
-    /// Indicates whether all required fields are present in this message.
-    ///
-    /// This is a shallow check; it does not recurse into submessages to check their initialized state.
-    var isMessageInitializedShallow: Bool {
-        let requiredCount = withSchema { $0.requiredCount }
-        guard requiredCount > 0 else { return true }
-        return isMessageInitializedShallow(requiredCount: requiredCount)
-    }
-
-    @inline(never)
-    func isMessageInitializedShallow(requiredCount: Int) -> Bool {
-        withUnsafeMutablePointerToElements { elements in
-            let bytes = UnsafeRawPointer(elements)
-            // The has-bits for the required fields have been ordered first in storage, so we can
-            // quickly determine whether a message is initialized by checking full bytes of 0xff
-            // followed by at most one masked trailing byte.
-            let requiredByteCount = requiredCount / 8
-            for i in 0..<requiredByteCount {
-                if bytes.load(fromByteOffset: i, as: UInt8.self) != 0xff {
-                    return false
-                }
-            }
-
-            // If the number of required has-bits is not a multiple of 8, check the remaining bits.
-            // These may be followed immediately by has-bits for non-required fields so we need to mask
-            // off just the required ones.
-            let remainingBits = UInt8(requiredCount & 7)
-            guard remainingBits != 0 else { return true }
-
-            let remainingMask: UInt8 = (1 << remainingBits) - 1
-            return bytes.load(fromByteOffset: requiredByteCount, as: UInt8.self) & remainingMask == remainingMask
-        }
-    }
-
-    /// Indicates whether all required fields are present in this message, recursively checking submessages.
-    public var isMessageInitializedRecursive: Bool {
-        // Extract header metadata and the field iterator before recursing so Debug (`-Onone`) builds do not hold
-        // `withUnsafeMutablePointerToHeader` / `_withUnsafeGuaranteedRef` frames open across deeply nested messages.
-        let (rare, hasNoTransitiveRequiredFields, requiredCount, fieldIterator) = withUnsafeMutablePointerToHeader {
-            headerPtr -> (RareStorage?, Bool, Int, MessageSchema.FieldIterator?) in
-            let (noTransitive, required, iterator) =
-                withSchema { schema in
-                    let noTransitive = schema.hasNoTransitiveRequiredFields
-                    if noTransitive {
-                        return (true, 0, nil as MessageSchema.FieldIterator?)
-                    }
-                    return (false, schema.requiredCount, schema.makeFieldIterator())
-                }
-            return (headerPtr.pointee.rareStorage, noTransitive, required, iterator)
-        }
-
-        // Fast path: if no non-extension field can directly or transitively be uninitialized, only
-        // extensions (if any are present) need to be checked.
-        if hasNoTransitiveRequiredFields {
-            return rare?.allSubmessagesAreInitialized ?? true
-        }
-
-        // Quickly check all required local fields.
-        if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
-            return false
-        }
-
-        // Now recurse through any field type that could hold Messages.
-        if var iterator = fieldIterator {
-            while let field = iterator.next() {
-                switch field.rawFieldType {
-                case .message, .group:
-                    // The shallow check above already catches if this was required but not set, here
-                    // all that has to be done is check if it was set before recursing through it.
-                    guard isPresent(field) else {
-                        continue
-                    }
-                    switch field.fieldMode.cardinality {
-                    case .map:
-                        let mapEntrySchema = messageSchema(for: field)
-                        guard !mapEntrySchema.hasNoTransitiveRequiredFields else {
-                            continue
-                        }
-                        let workingSpace = MessageStorage.create(schema: mapEntrySchema)
-                        var areAllInitialized = true
-                        forEachMapEntry(in: field, useDeterministicOrdering: false, workingSpace: workingSpace) {
-                            if !$0.isMessageInitializedRecursive {
-                                areAllInitialized = false
-                                return .stop
-                            }
-                            return .continue
-                        }
-                        guard areAllInitialized else {
-                            return false
-                        }
-
-                    case .array:
-                        let submessageSchema = messageSchema(for: field)
-                        if submessageSchema.hasNoTransitiveRequiredFields
-                            && submessageSchema.extensibilityMode == .nonextensible
-                        {
-                            continue
-                        }
-                        let count = withRawPointer(for: field) { pointer -> Int in
-                            var count = 0
-                            withUnsafeMutablePointer(to: &count) {
-                                submessageSchema.invokeWitness(.arrayGetCount(pointer: pointer, result: $0))
-                            }
-                            return count
-                        }
-                        for i in 0..<count {
-                            let submessage = withRawPointer(for: field) { pointer -> MessageStorage in
-                                var submessageStorage: Unmanaged<MessageStorage>? = nil
-                                withUnsafeMutablePointer(to: &submessageStorage) {
-                                    submessageSchema.invokeWitness(
-                                        .arrayGetElementStorage(pointer: pointer, index: i, result: $0)
-                                    )
-                                }
-                                return submessageStorage!.takeUnretainedValue()
-                            }
-                            guard submessage.isMessageInitializedRecursive else {
-                                return false
-                            }
-                        }
-
-                    case .scalar:
-                        let submessageSchema = messageSchema(for: field)
-                        if submessageSchema.hasNoTransitiveRequiredFields
-                            && submessageSchema.extensibilityMode == .nonextensible
-                        {
-                            continue
-                        }
-                        let submessage = withRawPointer(for: field) { pointer -> MessageStorage in
-                            var submessageStorage: Unmanaged<MessageStorage>? = nil
-                            withUnsafeMutablePointer(to: &submessageStorage) {
-                                submessageSchema.invokeWitness(.messageGetStorage(pointer: pointer, result: $0))
-                            }
-                            return submessageStorage!.takeUnretainedValue()
-                        }
-                        guard submessage.isMessageInitializedRecursive else {
-                            return false
-                        }
-
-                    default:
-                        preconditionFailure("Unreachable")
-                    }
-
-                default:
-                    // Nothing to do for other types of fields; they've already been considered by
-                    // the shallow check.
-                    break
-                }
-            }
-        }
-
-        // If any extension fields are groups or messages, we need to check their initialization
-        // state.
-        guard rare?.allSubmessagesAreInitialized ?? true else {
-            return false
-        }
-
-        return true
     }
 }
 

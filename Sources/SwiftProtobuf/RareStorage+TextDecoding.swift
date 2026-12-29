@@ -19,8 +19,8 @@ import Foundation
 #endif
 
 extension RareStorage {
-    /// Decodes the next value from the reader, which has already been determined to be for the
-    /// extension field with the given schema.
+    /// Decodes the next value from the reader, which has already been determined to be for the extension field with the
+    /// given schema.
     ///
     /// - Parameters:
     ///   - schema: The ``ExtensionSchema`` of the extension field being decoded.
@@ -70,9 +70,31 @@ extension RareStorage {
                     appendValue(try Float(reader.consumeDouble()), to: schema)
 
                 case .group, .message:
-                    let submessageStorage = messageStorage(forNewlyAppendedElementOfRepeatedMessageField: schema)
-                    try reader.withReaderForNextObject(expectedSchema: submessageStorage.schema) { subReader in
-                        try submessageStorage.merge(byParsingTextFormatFrom: &subReader)
+                    try withUnsafeMutablePointer(to: &reader) { readerPtr in
+                        var ctx = (reader: readerPtr, error: nil as (any Error)?)
+                        withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                            visitNewlyAppendedRepeatedMessageElement(
+                                in: schema,
+                                context: UnsafeMutableRawPointer(ctxPtr),
+                                visitor: { submessageView, rawCtx in
+                                    let c = rawCtx.assumingMemoryBound(
+                                        to: (reader: UnsafeMutablePointer<TextFormatReader>, error: (any Error)?).self
+                                    )
+                                    do {
+                                        try c.pointee.reader.pointee.withReaderForNextObject(
+                                            expectedSchema: submessageView.pointee.schema
+                                        ) { subReader in
+                                            try submessageView.pointee.merge(byParsingTextFormatFrom: &subReader)
+                                        }
+                                        return true
+                                    } catch {
+                                        c.pointee.error = error
+                                        return false
+                                    }
+                                }
+                            )
+                        }
+                        if let error = ctx.error { throw error }
                     }
 
                 case .int32, .sfixed32, .sint32:
@@ -115,9 +137,31 @@ extension RareStorage {
                 updateValue(of: schema, to: try Float(reader.consumeDouble()))
 
             case .group, .message:
-                let submessageStorage = uniqueMessageStorage(forSingularMessageField: schema)
-                try reader.withReaderForNextObject(expectedSchema: submessageStorage.schema) { subReader in
-                    try submessageStorage.merge(byParsingTextFormatFrom: &subReader)
+                try withUnsafeMutablePointer(to: &reader) { readerPtr in
+                    var ctx = (reader: readerPtr, error: nil as (any Error)?)
+                    withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                        visitMutableSingularMessageField(
+                            schema,
+                            context: UnsafeMutableRawPointer(ctxPtr),
+                            visitor: { submessageView, rawCtx in
+                                let c = rawCtx.assumingMemoryBound(
+                                    to: (reader: UnsafeMutablePointer<TextFormatReader>, error: (any Error)?).self
+                                )
+                                do {
+                                    try c.pointee.reader.pointee.withReaderForNextObject(
+                                        expectedSchema: submessageView.pointee.schema
+                                    ) { subReader in
+                                        try submessageView.pointee.merge(byParsingTextFormatFrom: &subReader)
+                                    }
+                                    return true
+                                } catch {
+                                    c.pointee.error = error
+                                    return false
+                                }
+                            }
+                        )
+                    }
+                    if let error = ctx.error { throw error }
                 }
 
             case .int32, .sfixed32, .sint32:

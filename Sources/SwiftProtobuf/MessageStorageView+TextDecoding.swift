@@ -1,4 +1,4 @@
-// Sources/SwiftProtobuf/MessageStorage+TextDecoding.swift - Text format decoding for messages
+// Sources/SwiftProtobuf/MessageStorageView+TextDecoding.swift - Text format decoding for messages
 //
 // Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Text format decoding support for `MessageStorage.`
+/// Text format decoding support for `MutableMessageStorageView`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -18,12 +18,10 @@ import FoundationEssentials
 import Foundation
 #endif
 
-extension MessageStorage {
+extension MutableMessageStorageView {
     /// Decodes values from the given text format reader into the receiver.
     func merge(byParsingTextFormatFrom reader: inout TextFormatReader) throws {
-        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         let isAny = withSchema { $0.isGoogleProtobufAny }
-        var mapEntryWorkingSpace = withSchema { MapEntryWorkingSpace(ownerSchema: $0) }
         var seenSingularFields = FieldBitSet()
         while true {
             if isAny && reader.at(.leftBracket) {
@@ -42,15 +40,14 @@ extension MessageStorage {
                             throw SwiftProtobufError.TextFormatDecoding.duplicateSingularField()
                         }
                     }
-                    if case .oneOfMember(let oneOfOffset) = field.presence,
+                    if case .oneOfMember(let oneOfOffset) = withSchema({ $0.presence(of: field) }),
                         populatedOneofMember(at: oneOfOffset) != 0
                     {
                         throw reader.parsingError(reason: "Conflicting oneof values")
                     }
                     try decodeNextFieldValue(
                         from: &reader,
-                        field: field,
-                        mapEntryWorkingSpace: &mapEntryWorkingSpace
+                        field: field
                     )
                 case .extension(let ext):
                     if ext.field.fieldMode.cardinality == .scalar {
@@ -71,8 +68,7 @@ extension MessageStorage {
 
     private func decodeNextFieldValue(
         from reader: inout TextFormatReader,
-        field: MessageSchema.Field,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace
+        field: MessageSchema.Field
     ) throws {
         let fieldType = field.rawFieldType
 
@@ -86,16 +82,28 @@ extension MessageStorage {
 
         switch field.fieldMode.cardinality {
         case .map:
-            try reader.consumePossibleArray { reader in
-                guard let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) else {
+            let resolved: Void? = try MapEntryWorkingSpace.withWorkingSpace(
+                for: field.submessageIndex,
+                in: schema
+            ) { workingSpace in
+                var firstEntry = true
+                try reader.consumePossibleArray { reader in
+                    if !firstEntry {
+                        workingSpace.resetForReuse()
+                    }
+                    firstEntry = false
+                    try reader.withReaderForNextObject(expectedSchema: workingSpace.schema) { subReader in
+                        try workingSpace.merge(byParsingTextFormatFrom: &subReader)
+                    }
+                    insertMapEntry(in: field, from: workingSpace.readOnly)
+                }
+            }
+            if resolved == nil {
+                try reader.consumePossibleArray { reader in
                     throw reader.parsingError(
                         reason: "Could not resolve schema for map entry field \(field.fieldNumber)"
                     )
                 }
-                try reader.withReaderForNextObject(expectedSchema: workingSpace.schema) { subReader in
-                    try workingSpace.merge(byParsingTextFormatFrom: &subReader)
-                }
-                insertMapEntry(in: field, from: workingSpace)
             }
 
         case .array:
@@ -128,9 +136,31 @@ extension MessageStorage {
                     appendValue(try Float(reader.consumeDouble()), to: field)
 
                 case .group, .message:
-                    let submessageStorage = messageStorage(forNewlyAppendedElementOfRepeatedMessageField: field)
-                    try reader.withReaderForNextObject(expectedSchema: submessageStorage.schema) { subReader in
-                        try submessageStorage.merge(byParsingTextFormatFrom: &subReader)
+                    try withUnsafeMutablePointer(to: &reader) { readerPtr in
+                        var ctx = (reader: readerPtr, error: nil as (any Error)?)
+                        withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                            visitNewlyAppendedRepeatedMessageElement(
+                                in: field,
+                                context: UnsafeMutableRawPointer(ctxPtr),
+                                visitor: { submessageView, rawCtx in
+                                    let c = rawCtx.assumingMemoryBound(
+                                        to: (reader: UnsafeMutablePointer<TextFormatReader>, error: (any Error)?).self
+                                    )
+                                    do {
+                                        try c.pointee.reader.pointee.withReaderForNextObject(
+                                            expectedSchema: submessageView.pointee.schema
+                                        ) { subReader in
+                                            try submessageView.pointee.merge(byParsingTextFormatFrom: &subReader)
+                                        }
+                                        return true
+                                    } catch {
+                                        c.pointee.error = error
+                                        return false
+                                    }
+                                }
+                            )
+                        }
+                        if let error = ctx.error { throw error }
                     }
 
                 case .int32, .sfixed32, .sint32:
@@ -174,9 +204,31 @@ extension MessageStorage {
                 updateValue(of: field, to: Float(try reader.consumeDouble()))
 
             case .group, .message:
-                let submessageStorage = uniqueMessageStorage(forSingularMessageField: field)
-                try reader.withReaderForNextObject(expectedSchema: submessageStorage.schema) { subReader in
-                    try submessageStorage.merge(byParsingTextFormatFrom: &subReader)
+                try withUnsafeMutablePointer(to: &reader) { readerPtr in
+                    var ctx = (reader: readerPtr, error: nil as (any Error)?)
+                    withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                        visitMutableSingularMessageField(
+                            field,
+                            context: UnsafeMutableRawPointer(ctxPtr),
+                            visitor: { submessageView, rawCtx in
+                                let c = rawCtx.assumingMemoryBound(
+                                    to: (reader: UnsafeMutablePointer<TextFormatReader>, error: (any Error)?).self
+                                )
+                                do {
+                                    try c.pointee.reader.pointee.withReaderForNextObject(
+                                        expectedSchema: submessageView.pointee.schema
+                                    ) { subReader in
+                                        try submessageView.pointee.merge(byParsingTextFormatFrom: &subReader)
+                                    }
+                                    return true
+                                } catch {
+                                    c.pointee.error = error
+                                    return false
+                                }
+                            }
+                        )
+                    }
+                    if let error = ctx.error { throw error }
                 }
 
             case .int32, .sfixed32, .sint32:
@@ -227,18 +279,20 @@ extension MessageStorage {
         // A colon after the type URL is optional, just like for message fields.
         try reader.consumeIfPresent(.colon)
 
-        let messageStorage = MessageStorage.create(schema: messageSchema)
-
-        try reader.withReaderForNextObject(expectedSchema: messageSchema) { subReader in
-            try messageStorage.merge(byParsingTextFormatFrom: &subReader)
+        var serialized = Data()
+        try messageSchema.withTemporaryMutableStorageView { messageView in
+            try reader.withReaderForNextObject(expectedSchema: messageSchema) { subReader in
+                try messageView.merge(byParsingTextFormatFrom: &subReader)
+            }
+            var options = BinaryEncodingOptions()
+            options.allowPartial = true
+            serialized = try messageView.readOnly.serializedBytes(options: options)
         }
 
         updateValue(of: typeURLField, to: typeURL)
-        var options = BinaryEncodingOptions()
-        options.allowPartial = true
         updateValue(
             of: valueField,
-            to: try messageStorage.serializedBytes(options: options)
+            to: serialized
         )
     }
 }

@@ -1,6 +1,6 @@
-// Sources/SwiftProtobuf/MessageStorage+BinaryDecoding.swift - Binary decoding for messages
+// Sources/SwiftProtobuf/MessageStorageView+BinaryDecoding.swift - Binary decoding for messages
 //
-// Copyright (c) 2014 - 2025 Apple Inc. and the project authors
+// Copyright (c) 2014 - 2026 Apple Inc. and the project authors
 // Licensed under Apache License v2.0 with Runtime Library Exception
 //
 // See LICENSE.txt for license information:
@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Binary decoding support for `MessageStorage.`
+/// Binary decoding support for `MutableMessageStorageView`.
 ///
 // -----------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
-extension MessageStorage {
+extension MutableMessageStorageView {
     /// The target state to use when decoding a message from binary format.
     enum DecodingTarget {
         /// Decode into a new message instance.
@@ -44,7 +44,17 @@ extension MessageStorage {
         static let hasUnknownMapEntryEnum = Self(rawValue: 1 << 1)
     }
 
-    /// Decodes field values from the given binary-encoded buffer into this storage class.
+    /// Context passed through a `@convention(thin)` witness visitor when recursively decoding a submessage.
+    private struct BinarySubmessageContext {
+        var reader: UnsafeMutablePointer<WireFormatReader>
+        var extensions: (any ExtensionMap)?
+        var options: BinaryDecodingOptions
+        var flags: UnsafeMutablePointer<DecodingFlags>
+        var groupFieldNumber: UInt32
+        var error: (any Error)? = nil
+    }
+
+    /// Decodes field values from the given binary-encoded buffer into this storage view.
     ///
     /// - Parameters:
     ///   - buffer: The binary-encoded message data to decode.
@@ -58,7 +68,6 @@ extension MessageStorage {
         options: BinaryDecodingOptions,
         target: DecodingTarget
     ) throws {
-        assert(!isDefaultStorage, "The shared default message storage must not be mutated")
         var reader = WireFormatReader(buffer: buffer, recursionBudget: options.messageDepthLimit)
         switch target {
         case .newInstance:
@@ -92,14 +101,7 @@ extension MessageStorage {
     // out of line. Otherwise the inliner unrolls the cycle into `decodeMessageSetItem` and
     // duplicates the decode loop at each call site; this way `decodeNextField` is inlined once,
     // into this loop.
-    /// Decodes field values from the given wire format reader into this storage class.
-    ///
-    /// - Parameters:
-    ///   - reader: The wire format reader from which to decode fields.
-    ///   - extensions: The extension map to use.
-    ///   - options: The decoding options.
-    ///   - flags: The decoding state shared with the caller (see `DecodingFlags`). If partial decoding is not allowed
-    ///     and this message is missing required fields, `.isInitializedShallow` is removed.
+    /// Decodes field values from the given wire format reader into this storage view.
     @inline(never)
     private func merge(
         byReadingFrom reader: inout WireFormatReader,
@@ -107,9 +109,6 @@ extension MessageStorage {
         options: BinaryDecodingOptions,
         flags: inout DecodingFlags
     ) throws {
-        // Keep the `Unmanaged` handle in a local and run recursive `decodeNextField` calls outside
-        // `withSchema` so Debug (`-Onone`) builds do not accumulate extra closure frames per recursion level.
-        var mapEntryWorkingSpace = withSchema { MapEntryWorkingSpace(ownerSchema: $0) }
         while reader.hasAvailableData {
             let tag = try reader.nextTag()
             let consumed = try decodeNextField(
@@ -117,7 +116,6 @@ extension MessageStorage {
                 tag: tag,
                 extensions: extensions,
                 options: options,
-                mapEntryWorkingSpace: &mapEntryWorkingSpace,
                 flags: &flags
             )
             if !consumed {
@@ -133,31 +131,18 @@ extension MessageStorage {
         // is not initialized.
         if !options.allowPartial && flags.contains(.isInitializedShallow) {
             let requiredCount = withSchema { $0.requiredCount }
-            if requiredCount > 0 && !isMessageInitializedShallow(requiredCount: requiredCount) {
+            if requiredCount > 0 && !readOnly.isMessageInitializedShallow(requiredCount: requiredCount) {
                 flags.remove(.isInitializedShallow)
             }
         }
     }
 
     /// Decodes the next field from the binary reader, assuming that its tag has already been read.
-    ///
-    /// - Parameters:
-    ///   - reader: The reader from which to read the next field's data.
-    ///   - tag: The tag that was just read from the reader.
-    ///   - extensions: The extension map to use.
-    ///   - options: The decoding options.
-    ///   - mapEntryWorkingSpace: Temporary storage used for map entries.
-    ///   - flags: The decoding state shared with the caller (see `DecodingFlags`). Any missing required field in a
-    ///     nested submessage removes `.isInitializedShallow`, bubbling all the way up to the top-level caller, whereas
-    ///     the return value represents exclusively whether the field was successfully consumed by the parser.
-    /// - Returns: True if the field was consumed, or false to indicate that it should be stored in unknown fields (for
-    ///   example, because the field did not exist or the data on the wire did not match the expected wire format)).
     private func decodeNextField(
         from reader: inout WireFormatReader,
         tag: FieldTag,
         extensions: (any ExtensionMap)?,
         options: BinaryDecodingOptions,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace,
         flags: inout DecodingFlags
     ) throws -> Bool {
         guard tag.wireFormat != .endGroup else {
@@ -219,7 +204,6 @@ extension MessageStorage {
                 tag: tag,
                 extensions: extensions,
                 options: options,
-                mapEntryWorkingSpace: &mapEntryWorkingSpace,
                 flags: &flags
             )
 
@@ -235,66 +219,162 @@ extension MessageStorage {
         }
     }
 
-    /// Decodes a single map entry field from the binary reader.
+    /// Appends an unconsumed or unknown-enum map entry slice back to unknown fields.
+    @inline(never)
+    private func appendUnknownMapEntry(tag: FieldTag, slice: UnsafeRawBufferPointer) {
+        let fieldTag = FieldTag(fieldNumber: tag.fieldNumber, wireFormat: .lengthDelimited)
+        let bodySize = UInt64(slice.count)
+        // A field tag (up to 5 bytes) and length varint (up to 10 bytes) always fit in 16 bytes.
+        let rare = uniqueRareStorage()
+        withUnsafeTemporaryAllocation(byteCount: 16, alignment: 1) { buffer in
+            let base = buffer.baseAddress!
+            var ptr = Varint.encode(fieldTag.rawValue, to: base)
+            ptr = Varint.encode(bodySize, to: ptr)
+            rare.unknownFields.append(
+                protobufBytes: UnsafeRawBufferPointer(start: base, count: base.distance(to: ptr))
+            )
+        }
+        rare.unknownFields.append(protobufBytes: slice)
+    }
+
+    /// Decodes one or more consecutive map entries for `field` sharing `tag` from the binary reader, reusing the stack
+    /// working space, resolved map schema, layout, and (for inline value messages) `BoxedInlineStorage` across entries.
     private func decodeMapField(
         _ field: MessageSchema.Field,
         from reader: inout WireFormatReader,
         tag: FieldTag,
         extensions: (any ExtensionMap)?,
         options: BinaryDecodingOptions,
-        mapEntryWorkingSpace: inout MapEntryWorkingSpace,
         flags: inout DecodingFlags
     ) throws -> Bool {
         guard tag.wireFormat == .lengthDelimited else { return false }
-        let slice = try reader.nextLengthDelimitedSlice()
-        var success = false
-        if let workingSpace = mapEntryWorkingSpace.storage(for: field.submessageIndex) {
-            var subReader = WireFormatReader(buffer: slice, recursionBudget: reader.recursionBudget)
-            // Decode the entry with its own flags so `.hasUnknownMapEntryEnum` stays isolated to
-            // this entry.
-            var entryFlags = flags.intersection(.isInitializedShallow)
-            try workingSpace.merge(
-                byReadingFrom: &subReader,
-                extensions: extensions,
-                options: options,
-                flags: &entryFlags
-            )
-            if !entryFlags.contains(.isInitializedShallow) {
-                flags.remove(.isInitializedShallow)
-            }
-            if !entryFlags.contains(.hasUnknownMapEntryEnum) {
-                if !options.allowPartial && flags.contains(.isInitializedShallow) {
-                    // If the entry omitted its value, nothing was decoded into it and so the
-                    // shallow check above never saw it. If the value type has required fields,
-                    // the default value that gets inserted is not initialized, so force the
-                    // deep check at the end of decoding.
-                    let valueField = workingSpace.withSchema { KnownField.mapEntryValue(in: $0) }
-                    if !workingSpace.isPresent(valueField)
-                        && (valueField.rawFieldType == .message || valueField.rawFieldType == .group)
-                        && workingSpace.messageSchema(for: valueField).requiredCount > 0
-                    {
-                        flags.remove(.isInitializedShallow)
+        let mapPointer = rawPointer(for: field)
+        var didResolveMap = false
+        try withSchema { ownerSchema in
+            try MapEntryWorkingSpace.withWorkingSpace(for: field.submessageIndex, in: ownerSchema) { workingSpace in
+                didResolveMap = true
+                try workingSpace.withSchema { mapSchema in
+                    let layout = MapEntryLayout(schema: mapSchema)
+                    let keyField = KnownField.mapEntryKey(in: mapSchema)
+                    let valueField = KnownField.mapEntryValue(in: mapSchema)
+                    let isMessageValue = valueField.rawFieldType == .message || valueField.rawFieldType == .group
+                    let valueSchema: MessageSchema? = isMessageValue ? mapSchema.messageSchema(for: valueField) : nil
+                    let valueNeedsRequiredCheck = !options.allowPartial && (valueSchema?.requiredCount ?? 0) > 0
+                    let canReuseInlineValueBox =
+                        valueSchema != nil && !valueSchema!.isHeapBacked && !valueNeedsRequiredCheck
+                    var mapInitialized = isPresent(field)
+                    var isFirstEntry = true
+
+                    while true {
+                        if !isFirstEntry {
+                            if canReuseInlineValueBox && workingSpace.isPresent(hasBit: layout.valueHasBit) {
+                                if workingSpace.isPresent(hasBit: layout.keyHasBit) {
+                                    if keyField.storageBucket != .stable {
+                                        MutableMessageStorageView.deinitializeRawField(
+                                            keyField,
+                                            at: workingSpace.base + layout.keyOffset,
+                                            schema: mapSchema
+                                        )
+                                    }
+                                    workingSpace.zeroOut(
+                                        pointer: workingSpace.base + layout.keyOffset,
+                                        count: keyField.scalarStride
+                                    )
+                                    _ = workingSpace.updatePresence(hasBit: layout.keyHasBit, willBeSet: false)
+                                }
+                                let wsRarePtr = workingSpace.rarePtr
+                                if wsRarePtr.pointee != nil {
+                                    if isKnownUniquelyReferenced(&wsRarePtr.pointee),
+                                        !wsRarePtr.pointee!.hasExtensions
+                                    {
+                                        wsRarePtr.pointee!.unknownFields.clearKeepingCapacity()
+                                    } else {
+                                        wsRarePtr.pointee = nil
+                                    }
+                                }
+                                let vSchema = valueSchema!
+                                let valueSlot = workingSpace.base + layout.valueOffset
+                                let reused = valueSlot.withMemoryRebound(to: AnyObject.self, capacity: 1) {
+                                    objSlot -> Bool in
+                                    guard isKnownUniquelyReferenced(&objSlot.pointee) else { return false }
+                                    let boxPtr = UnsafeMutableRawPointer(
+                                        Unmanaged.passUnretained(objSlot.pointee).toOpaque()
+                                    )
+                                    let subView = MutableMessageStorageView(
+                                        unmanagedSchema: .passUnretained(vSchema),
+                                        base: boxPtr + Int(vSchema.inlineBoxStorageOffset)
+                                    )
+                                    subView.resetPreinitializedInlineForReuse()
+                                    return true
+                                }
+                                if !reused {
+                                    MutableMessageStorageView.deinitializeRawField(
+                                        valueField,
+                                        at: valueSlot,
+                                        schema: mapSchema
+                                    )
+                                    workingSpace.zeroOut(
+                                        pointer: valueSlot,
+                                        count: MemoryLayout<UnsafeRawPointer>.stride
+                                    )
+                                    _ = workingSpace.updatePresence(hasBit: layout.valueHasBit, willBeSet: false)
+                                }
+                            } else {
+                                workingSpace.resetForReuse()
+                            }
+                        }
+                        isFirstEntry = false
+
+                        let slice = try reader.nextLengthDelimitedSlice()
+                        var subReader = WireFormatReader(buffer: slice, recursionBudget: reader.recursionBudget)
+                        // Decode the entry with its own flags so `.hasUnknownMapEntryEnum` stays isolated to
+                        // this entry.
+                        var entryFlags = flags.intersection(.isInitializedShallow)
+                        try workingSpace.merge(
+                            byReadingFrom: &subReader,
+                            extensions: extensions,
+                            options: options,
+                            flags: &entryFlags
+                        )
+                        if !entryFlags.contains(.isInitializedShallow) {
+                            flags.remove(.isInitializedShallow)
+                        }
+                        if !entryFlags.contains(.hasUnknownMapEntryEnum) {
+                            if valueNeedsRequiredCheck && flags.contains(.isInitializedShallow)
+                                && !workingSpace.isPresent(hasBit: layout.valueHasBit)
+                            {
+                                flags.remove(.isInitializedShallow)
+                            }
+                            if !mapInitialized {
+                                initializeMap(at: mapPointer, field: field, mapSchema: mapSchema)
+                                mapInitialized = true
+                            }
+                            insertMapEntry(
+                                at: mapPointer,
+                                mapSchema: mapSchema,
+                                layout: layout,
+                                from: workingSpace.readOnly
+                            )
+                        } else if !options.discardUnknownFields {
+                            appendUnknownMapEntry(tag: tag, slice: slice)
+                        }
+
+                        guard reader.hasAvailableData else { break }
+                        let savedReader = reader
+                        if let nextTag = try? reader.nextTag(), nextTag == tag {
+                            continue
+                        }
+                        reader = savedReader
+                        break
                     }
                 }
-                insertMapEntry(in: field, from: workingSpace)
-                success = true
             }
         }
-        if !success && !options.discardUnknownFields {
-            // Re-parse the entire map entry as unknown fields.
-            let fieldTag = FieldTag(fieldNumber: tag.fieldNumber, wireFormat: .lengthDelimited)
-            let bodySize = UInt64(slice.count)
-            // A field tag (up to 5 bytes) and length varint (up to 10 bytes) always fit in 16 bytes.
-            let rare = uniqueRareStorage()
-            withUnsafeTemporaryAllocation(byteCount: 16, alignment: 1) { buffer in
-                let base = buffer.baseAddress!
-                var ptr = Varint.encode(fieldTag.rawValue, to: base)
-                ptr = Varint.encode(bodySize, to: ptr)
-                rare.unknownFields.append(
-                    protobufBytes: UnsafeRawBufferPointer(start: base, count: base.distance(to: ptr))
-                )
+        if !didResolveMap {
+            let slice = try reader.nextLengthDelimitedSlice()
+            if !options.discardUnknownFields {
+                appendUnknownMapEntry(tag: tag, slice: slice)
             }
-            rare.unknownFields.append(protobufBytes: slice)
         }
         return true
     }
@@ -356,27 +436,25 @@ extension MessageStorage {
 
             case .group:
                 guard tag.wireFormat == .startGroup else { return false }
-                let submessageStorage = uniqueMessageStorage(forSingular: slot)
-                try reader.withReaderForNextGroup(withFieldNumber: UInt32(tag.fieldNumber)) { subReader in
-                    try submessageStorage.merge(
-                        byReadingFrom: &subReader,
-                        extensions: extensions,
-                        options: options,
-                        flags: &flags
-                    )
-                }
+                try decodeSingularSubmessage(
+                    into: slot,
+                    groupFieldNumber: UInt32(tag.fieldNumber),
+                    from: &reader,
+                    extensions: extensions,
+                    options: options,
+                    flags: &flags
+                )
 
             case .message:
                 guard tag.wireFormat == .lengthDelimited else { return false }
-                let submessageStorage = uniqueMessageStorage(forSingular: slot)
-                try reader.withReaderForNextLengthDelimitedSlice { subReader in
-                    try submessageStorage.merge(
-                        byReadingFrom: &subReader,
-                        extensions: extensions,
-                        options: options,
-                        flags: &flags
-                    )
-                }
+                try decodeSingularSubmessage(
+                    into: slot,
+                    groupFieldNumber: nil,
+                    from: &reader,
+                    extensions: extensions,
+                    options: options,
+                    flags: &flags
+                )
 
             case .string:
                 guard tag.wireFormat == .lengthDelimited else { return false }
@@ -436,27 +514,25 @@ extension MessageStorage {
 
         case .group:
             guard tag.wireFormat == .startGroup else { return false }
-            let submessageStorage = messageStorage(forNewlyAppendedElementOf: slot)
-            try reader.withReaderForNextGroup(withFieldNumber: UInt32(tag.fieldNumber)) { subReader in
-                try submessageStorage.merge(
-                    byReadingFrom: &subReader,
-                    extensions: extensions,
-                    options: options,
-                    flags: &flags
-                )
-            }
+            try decodeRepeatedSubmessage(
+                into: slot,
+                groupFieldNumber: UInt32(tag.fieldNumber),
+                from: &reader,
+                extensions: extensions,
+                options: options,
+                flags: &flags
+            )
 
         case .message:
             guard tag.wireFormat == .lengthDelimited else { return false }
-            let submessageStorage = messageStorage(forNewlyAppendedElementOf: slot)
-            try reader.withReaderForNextLengthDelimitedSlice { subReader in
-                try submessageStorage.merge(
-                    byReadingFrom: &subReader,
-                    extensions: extensions,
-                    options: options,
-                    flags: &flags
-                )
-            }
+            try decodeRepeatedSubmessage(
+                into: slot,
+                groupFieldNumber: nil,
+                from: &reader,
+                extensions: extensions,
+                options: options,
+                flags: &flags
+            )
 
         case .string:
             guard tag.wireFormat == .lengthDelimited else { return false }
@@ -527,19 +603,17 @@ extension MessageStorage {
     ) {
         switch slot {
         case .field(let field):
-            withUnsafeMutablePointerToElements { elements in
-                withSchema { schema in
-                    let offset = schema.byteOffset(of: field)
-                    switch field.presence {
-                    case .hasBit(let hasByteOffset, let hasMask):
-                        (UnsafeMutableRawPointer(elements) + offset).storeBytes(of: bits, as: Bits.self)
-                        _ = updatePresence(
-                            hasBit: (hasByteOffset, hasMask),
-                            willBeSet: schema.fieldHasPresence(field) || bits != 0
-                        )
-                    case .oneOfMember(let oneofOffset):
-                        updateValue(at: offset, to: bits, oneofPresence: (oneofOffset, field.fieldNumber))
-                    }
+            withSchema { schema in
+                let offset = schema.byteOffset(of: field)
+                switch schema.presence(of: field) {
+                case .hasBit(let hasByteOffset, let hasMask):
+                    (base + offset).storeBytes(of: bits, as: Bits.self)
+                    _ = updatePresence(
+                        hasBit: (hasByteOffset, hasMask),
+                        willBeSet: schema.fieldHasPresence(field) || bits != 0
+                    )
+                case .oneOfMember(let oneofOffset):
+                    updateValue(at: offset, to: bits, oneofPresence: (oneofOffset, field.fieldNumber))
                 }
             }
 
@@ -916,20 +990,19 @@ extension MessageStorage {
         as type: T.Type,
         _ body: (inout [T]) throws -> Void
     ) rethrows {
-        let offset = withSchema { $0.byteOffset(of: field) }
-        try withUnsafeMutablePointerToElements { elements in
-            let pointer = (UnsafeMutableRawPointer(elements) + offset).bindMemory(to: [T].self, capacity: 1)
-            if !isPresent(field) {
-                pointer.initialize(to: [])
-                markArrayFieldPresent(field)
-            }
-            try body(&pointer.pointee)
+        assert(!slotsArePreinitialized)
+        let pointer = rawPointer(for: field).bindMemory(to: [T].self, capacity: 1)
+        if !isPresent(field) {
+            pointer.initialize(to: [])
+            markArrayFieldPresent(field)
         }
+        try body(&pointer.pointee)
     }
 
     /// Marks the given repeated field as present after its array has been initialized.
     private func markArrayFieldPresent(_ field: MessageSchema.Field) {
-        switch field.presence {
+        let presence = withSchema { $0.presence(of: field) }
+        switch presence {
         case .hasBit(let hasByteOffset, let hasMask):
             _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
         case .oneOfMember(let oneofOffset):
@@ -1158,23 +1231,47 @@ extension MessageStorage {
         guard reader.recursionBudget > 1 else {
             throw BinaryDecodingError.messageDepthLimit
         }
-        let submessageStorage = uniqueRareStorage().uniqueMessageStorage(
-            forSingularMessageField: extensionSchema
-        )
         var subReader = WireFormatReader(buffer: messageBytes, recursionBudget: reader.recursionBudget &- 1)
-        try submessageStorage.merge(
-            byReadingFrom: &subReader,
-            extensions: extensions,
-            options: options,
-            flags: &flags
-        )
+        try withUnsafeMutablePointer(to: &subReader) { readerPtr in
+            try withUnsafeMutablePointer(to: &flags) { flagsPtr in
+                var ctx = BinarySubmessageContext(
+                    reader: readerPtr,
+                    extensions: extensions,
+                    options: options,
+                    flags: flagsPtr,
+                    groupFieldNumber: 0
+                )
+                withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                    uniqueRareStorage().visitMutableSingularMessageField(
+                        extensionSchema,
+                        context: UnsafeMutableRawPointer(ctxPtr),
+                        visitor: { subView, rawCtx in
+                            let c = rawCtx.assumingMemoryBound(to: BinarySubmessageContext.self)
+                            do {
+                                try subView.pointee.merge(
+                                    byReadingFrom: &c.pointee.reader.pointee,
+                                    extensions: c.pointee.extensions,
+                                    options: c.pointee.options,
+                                    flags: &c.pointee.flags.pointee
+                                )
+                                return true
+                            } catch {
+                                c.pointee.error = error
+                                return false
+                            }
+                        }
+                    )
+                }
+                if let error = ctx.error { throw error }
+            }
+        }
         return true
     }
 }
 
 // MARK: - Field slots
 
-extension MessageStorage {
+extension MutableMessageStorageView {
     /// The storage slot into which a binary-decoded field value is written: either a regular field of this message or
     /// an extension field.
     ///
@@ -1266,22 +1363,294 @@ extension MessageStorage {
         }
     }
 
-    /// Returns the storage of the given singular message or group field, ensuring that it is unique for mutation and
-    /// initializing it if necessary.
-    private func uniqueMessageStorage(forSingular slot: FieldSlot) -> MessageStorage {
-        switch slot {
-        case .field(let field): return uniqueMessageStorage(forSingularMessageField: field)
-        case .extensionField(let ext, let storage): return storage.uniqueMessageStorage(forSingularMessageField: ext)
+    /// Decodes a singular submessage or group into `slot`, using a low-stack direct `MessageStorage` path for
+    /// heap-backed regular fields so deeply nested messages stay well within tight worker-thread stacks.
+    private func decodeSingularSubmessage(
+        into slot: FieldSlot,
+        groupFieldNumber: UInt32?,
+        from reader: inout WireFormatReader,
+        extensions: (any ExtensionMap)?,
+        options: BinaryDecodingOptions,
+        flags: inout DecodingFlags
+    ) throws {
+        if case .field(let field) = slot {
+            let submessageSchema = messageSchema(for: field)
+            if submessageSchema.isHeapBacked {
+                let pointer = rawPointer(for: field)
+                let wasPresent = isPresent(field)
+                let slotPtr = pointer.bindMemory(to: MessageStorage.self, capacity: 1)
+                let subStorage: MessageStorage
+                if !wasPresent {
+                    subStorage = MessageStorage.create(schema: submessageSchema)
+                    slotPtr.initialize(to: subStorage)
+                } else {
+                    MessageStorage.ensureUnique(&slotPtr.pointee)
+                    subStorage = slotPtr.pointee
+                }
+                let subView = subStorage.makeUniqueMutableStorageView()
+                do {
+                    if let groupFieldNumber {
+                        try reader.withReaderForNextGroup(withFieldNumber: groupFieldNumber) { subReader in
+                            try subView.merge(
+                                byReadingFrom: &subReader,
+                                extensions: extensions,
+                                options: options,
+                                flags: &flags
+                            )
+                        }
+                    } else {
+                        try reader.withReaderForNextLengthDelimitedSlice { subReader in
+                            try subView.merge(
+                                byReadingFrom: &subReader,
+                                extensions: extensions,
+                                options: options,
+                                flags: &flags
+                            )
+                        }
+                    }
+                } catch {
+                    if !wasPresent {
+                        slotPtr.deinitialize(count: 1)
+                        zeroOut(pointer: pointer, count: MemoryLayout<UnsafeRawPointer>.stride)
+                    }
+                    throw error
+                }
+                if !wasPresent {
+                    switch withSchema({ $0.presence(of: field) }) {
+                    case .hasBit(let hasByteOffset, let hasMask):
+                        _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
+                    case .oneOfMember(let oneofOffset):
+                        clearPopulatedOneofMember(at: oneofOffset)
+                        _ = updatePopulatedOneofMember((oneofOffset, field.fieldNumber))
+                    }
+                }
+                return
+            }
+        }
+        try decodeSingularSubmessageViaVisitor(
+            into: slot,
+            groupFieldNumber: groupFieldNumber,
+            from: &reader,
+            extensions: extensions,
+            options: options,
+            flags: &flags
+        )
+    }
+
+    @inline(never)
+    private func decodeSingularSubmessageViaVisitor(
+        into slot: FieldSlot,
+        groupFieldNumber: UInt32?,
+        from reader: inout WireFormatReader,
+        extensions: (any ExtensionMap)?,
+        options: BinaryDecodingOptions,
+        flags: inout DecodingFlags
+    ) throws {
+        try withUnsafeMutablePointer(to: &reader) { readerPtr in
+            try withUnsafeMutablePointer(to: &flags) { flagsPtr in
+                var ctx = BinarySubmessageContext(
+                    reader: readerPtr,
+                    extensions: extensions,
+                    options: options,
+                    flags: flagsPtr,
+                    groupFieldNumber: groupFieldNumber ?? 0
+                )
+                withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                    if groupFieldNumber != nil {
+                        visitMutableSingular(
+                            slot,
+                            context: UnsafeMutableRawPointer(ctxPtr),
+                            visitor: { subView, rawCtx in
+                                let c = rawCtx.assumingMemoryBound(to: BinarySubmessageContext.self)
+                                do {
+                                    try c.pointee.reader.pointee.withReaderForNextGroup(
+                                        withFieldNumber: c.pointee.groupFieldNumber
+                                    ) { subReader in
+                                        try subView.pointee.merge(
+                                            byReadingFrom: &subReader,
+                                            extensions: c.pointee.extensions,
+                                            options: c.pointee.options,
+                                            flags: &c.pointee.flags.pointee
+                                        )
+                                    }
+                                    return true
+                                } catch {
+                                    c.pointee.error = error
+                                    return false
+                                }
+                            }
+                        )
+                    } else {
+                        visitMutableSingular(
+                            slot,
+                            context: UnsafeMutableRawPointer(ctxPtr),
+                            visitor: { subView, rawCtx in
+                                let c = rawCtx.assumingMemoryBound(to: BinarySubmessageContext.self)
+                                do {
+                                    try c.pointee.reader.pointee.withReaderForNextLengthDelimitedSlice { subReader in
+                                        try subView.pointee.merge(
+                                            byReadingFrom: &subReader,
+                                            extensions: c.pointee.extensions,
+                                            options: c.pointee.options,
+                                            flags: &c.pointee.flags.pointee
+                                        )
+                                    }
+                                    return true
+                                } catch {
+                                    c.pointee.error = error
+                                    return false
+                                }
+                            }
+                        )
+                    }
+                }
+                if let error = ctx.error { throw error }
+            }
         }
     }
 
-    /// Appends a new element to the given repeated message or group field and returns its storage.
-    private func messageStorage(forNewlyAppendedElementOf slot: FieldSlot) -> MessageStorage {
+    /// Decodes a repeated submessage or group element into `slot`, using a low-stack direct `MessageStorage` path for
+    /// heap-backed regular fields.
+    private func decodeRepeatedSubmessage(
+        into slot: FieldSlot,
+        groupFieldNumber: UInt32?,
+        from reader: inout WireFormatReader,
+        extensions: (any ExtensionMap)?,
+        options: BinaryDecodingOptions,
+        flags: inout DecodingFlags
+    ) throws {
+        if case .field(let field) = slot,
+            let heapStorage = appendUniqueHeapStorage(toRepeatedMessageField: field)
+        {
+            let subView = heapStorage._withUnsafeGuaranteedRef { $0.makeUniqueMutableStorageView() }
+            if let groupFieldNumber {
+                try reader.withReaderForNextGroup(withFieldNumber: groupFieldNumber) { subReader in
+                    try subView.merge(
+                        byReadingFrom: &subReader,
+                        extensions: extensions,
+                        options: options,
+                        flags: &flags
+                    )
+                }
+            } else {
+                try reader.withReaderForNextLengthDelimitedSlice { subReader in
+                    try subView.merge(
+                        byReadingFrom: &subReader,
+                        extensions: extensions,
+                        options: options,
+                        flags: &flags
+                    )
+                }
+            }
+            return
+        }
+        try decodeRepeatedSubmessageViaVisitor(
+            into: slot,
+            groupFieldNumber: groupFieldNumber,
+            from: &reader,
+            extensions: extensions,
+            options: options,
+            flags: &flags
+        )
+    }
+
+    @inline(never)
+    private func decodeRepeatedSubmessageViaVisitor(
+        into slot: FieldSlot,
+        groupFieldNumber: UInt32?,
+        from reader: inout WireFormatReader,
+        extensions: (any ExtensionMap)?,
+        options: BinaryDecodingOptions,
+        flags: inout DecodingFlags
+    ) throws {
+        try withUnsafeMutablePointer(to: &reader) { readerPtr in
+            try withUnsafeMutablePointer(to: &flags) { flagsPtr in
+                var ctx = BinarySubmessageContext(
+                    reader: readerPtr,
+                    extensions: extensions,
+                    options: options,
+                    flags: flagsPtr,
+                    groupFieldNumber: groupFieldNumber ?? 0
+                )
+                withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                    if groupFieldNumber != nil {
+                        visitNewlyAppendedRepeated(
+                            slot,
+                            context: UnsafeMutableRawPointer(ctxPtr),
+                            visitor: { subView, rawCtx in
+                                let c = rawCtx.assumingMemoryBound(to: BinarySubmessageContext.self)
+                                do {
+                                    try c.pointee.reader.pointee.withReaderForNextGroup(
+                                        withFieldNumber: c.pointee.groupFieldNumber
+                                    ) { subReader in
+                                        try subView.pointee.merge(
+                                            byReadingFrom: &subReader,
+                                            extensions: c.pointee.extensions,
+                                            options: c.pointee.options,
+                                            flags: &c.pointee.flags.pointee
+                                        )
+                                    }
+                                    return true
+                                } catch {
+                                    c.pointee.error = error
+                                    return false
+                                }
+                            }
+                        )
+                    } else {
+                        visitNewlyAppendedRepeated(
+                            slot,
+                            context: UnsafeMutableRawPointer(ctxPtr),
+                            visitor: { subView, rawCtx in
+                                let c = rawCtx.assumingMemoryBound(to: BinarySubmessageContext.self)
+                                do {
+                                    try c.pointee.reader.pointee.withReaderForNextLengthDelimitedSlice { subReader in
+                                        try subView.pointee.merge(
+                                            byReadingFrom: &subReader,
+                                            extensions: c.pointee.extensions,
+                                            options: c.pointee.options,
+                                            flags: &c.pointee.flags.pointee
+                                        )
+                                    }
+                                    return true
+                                } catch {
+                                    c.pointee.error = error
+                                    return false
+                                }
+                            }
+                        )
+                    }
+                }
+                if let error = ctx.error { throw error }
+            }
+        }
+    }
+
+    /// Visits the mutable storage view of the given singular message or group field, initializing it if necessary.
+    private func visitMutableSingular(
+        _ slot: FieldSlot,
+        context: UnsafeMutableRawPointer,
+        visitor: MessageWitnessOperation.MutableStorageViewVisitor
+    ) {
         switch slot {
         case .field(let field):
-            return messageStorage(forNewlyAppendedElementOfRepeatedMessageField: field)
+            visitMutableSingularMessageField(field, context: context, visitor: visitor)
         case .extensionField(let ext, let storage):
-            return storage.messageStorage(forNewlyAppendedElementOfRepeatedMessageField: ext)
+            storage.visitMutableSingularMessageField(ext, context: context, visitor: visitor)
+        }
+    }
+
+    /// Appends a new element to the given repeated message or group field and visits its mutable view.
+    private func visitNewlyAppendedRepeated(
+        _ slot: FieldSlot,
+        context: UnsafeMutableRawPointer,
+        visitor: MessageWitnessOperation.MutableStorageViewVisitor
+    ) {
+        switch slot {
+        case .field(let field):
+            visitNewlyAppendedRepeatedMessageElement(in: field, context: context, visitor: visitor)
+        case .extensionField(let ext, let storage):
+            storage.visitNewlyAppendedRepeatedMessageElement(in: ext, context: context, visitor: visitor)
         }
     }
 }

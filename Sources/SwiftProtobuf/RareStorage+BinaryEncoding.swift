@@ -23,10 +23,11 @@ extension RareStorage {
     func serializeBytes(into encoder: inout BinaryEncoder, options: BinaryEncodingOptions) throws {
         try forEachStoredValueReversed { _, value in
             if value.isMessageSetItem {
-                let subMessageStorage = value.messageStorageOfSingularMessageField
                 try encoder.prependTag(messageSetItemEndTag)
                 let mark = encoder.usedCount
-                try subMessageStorage.serializeBytes(into: &encoder, options: options)
+                try value.withSingularMessageStorageView { view in
+                    try view.serializeBytes(into: &encoder, options: options)
+                }
                 try encoder.prependFieldVarInt(
                     tag: messageSetMessageTag,
                     value: UInt64(encoder.usedCount - mark)

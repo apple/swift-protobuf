@@ -458,7 +458,7 @@ private struct DecliningContiguousBytes: SwiftProtobufContiguousBytes {
 
     @Test func directDataOwnershipTransferEdgeCases() throws {
         // 1. nil baseAddress with count == 0 and startOffset == 0 succeeds with empty Data.
-        let emptyNil = MessageStorage.adoptMallocBufferAsData(
+        let emptyNil = MessageStorageView.adoptMallocBufferAsData(
             UnsafeMutableRawBufferPointer(start: nil, count: 0),
             startOffset: 0
         )
@@ -468,7 +468,7 @@ private struct DecliningContiguousBytes: SwiftProtobufContiguousBytes {
         // 2. Non-nil malloc buffer with 0 payload bytes (startOffset == buffer.count) frees buffer and returns empty
         // Data.
         let zeroPayloadPtr = malloc(64)!
-        let zeroPayload = MessageStorage.adoptMallocBufferAsData(
+        let zeroPayload = MessageStorageView.adoptMallocBufferAsData(
             UnsafeMutableRawBufferPointer(start: zeroPayloadPtr, count: 64),
             startOffset: 64
         )
@@ -480,19 +480,19 @@ private struct DecliningContiguousBytes: SwiftProtobufContiguousBytes {
         defer { free(invalidOffsetPtr) }
         invalidOffsetPtr.storeBytes(of: UInt8(0x5a), as: UInt8.self)
         let invalidBuf = UnsafeMutableRawBufferPointer(start: invalidOffsetPtr, count: 64)
-        #expect(MessageStorage.adoptMallocBufferAsData(invalidBuf, startOffset: -1) == nil)
-        #expect(MessageStorage.adoptMallocBufferAsData(invalidBuf, startOffset: 65) == nil)
+        #expect(MessageStorageView.adoptMallocBufferAsData(invalidBuf, startOffset: -1) == nil)
+        #expect(MessageStorageView.adoptMallocBufferAsData(invalidBuf, startOffset: 65) == nil)
         #expect(invalidOffsetPtr.load(as: UInt8.self) == 0x5a)
 
         // Invalid startOffset with nil baseAddress also returns nil.
         #expect(
-            MessageStorage.adoptMallocBufferAsData(
+            MessageStorageView.adoptMallocBufferAsData(
                 UnsafeMutableRawBufferPointer(start: nil, count: 0),
                 startOffset: -1
             ) == nil
         )
         #expect(
-            MessageStorage.adoptMallocBufferAsData(
+            MessageStorageView.adoptMallocBufferAsData(
                 UnsafeMutableRawBufferPointer(start: nil, count: 0),
                 startOffset: 1
             ) == nil
@@ -503,7 +503,7 @@ private struct DecliningContiguousBytes: SwiftProtobufContiguousBytes {
         defer { free(lowUtilPtr) }
         lowUtilPtr.storeBytes(of: UInt8(0xab), toByteOffset: 513, as: UInt8.self)
         let lowUtilBuf = UnsafeMutableRawBufferPointer(start: lowUtilPtr, count: 1024)
-        #expect(MessageStorage.adoptMallocBufferAsData(lowUtilBuf, startOffset: 513) == nil)
+        #expect(MessageStorageView.adoptMallocBufferAsData(lowUtilBuf, startOffset: 513) == nil)
         // Caller still owns the buffer and can read it safely before defer frees it.
         #expect(lowUtilPtr.load(fromByteOffset: 513, as: UInt8.self) == 0xab)
 
@@ -514,7 +514,7 @@ private struct DecliningContiguousBytes: SwiftProtobufContiguousBytes {
             (exactFloorPtr + 512).copyMemory(from: src.baseAddress!, byteCount: 512)
         }
         let exactFloorData = try #require(
-            MessageStorage.adoptMallocBufferAsData(
+            MessageStorageView.adoptMallocBufferAsData(
                 UnsafeMutableRawBufferPointer(start: exactFloorPtr, count: 1024),
                 startOffset: 512
             )
@@ -530,7 +530,7 @@ private struct DecliningContiguousBytes: SwiftProtobufContiguousBytes {
             zeroOffsetPtr.copyMemory(from: src.baseAddress!, byteCount: 64)
         }
         let zeroOffsetData = try #require(
-            MessageStorage.adoptMallocBufferAsData(
+            MessageStorageView.adoptMallocBufferAsData(
                 UnsafeMutableRawBufferPointer(start: zeroOffsetPtr, count: 64),
                 startOffset: 0
             )
@@ -546,7 +546,7 @@ private struct DecliningContiguousBytes: SwiftProtobufContiguousBytes {
             (smallPtr + 4).copyMemory(from: src.baseAddress!, byteCount: 6)
         }
         let smallAdopted = try #require(
-            MessageStorage.adoptMallocBufferAsData(
+            MessageStorageView.adoptMallocBufferAsData(
                 UnsafeMutableRawBufferPointer(start: smallPtr, count: 10),
                 startOffset: 4
             )
