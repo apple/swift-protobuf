@@ -1358,115 +1358,23 @@ extension RareStorage {
                                                     continue
                                                 }
                                             }
-                                            withUnsafeMutablePointer(to: &pendingMerges) { pendingPtr in
-                                                var outerCtx = (
-                                                    destPtr: destPtr,
-                                                    schema: subSchema,
-                                                    pendingPtr: pendingPtr
-                                                )
-                                                withUnsafeMutablePointer(to: &outerCtx) { outerPtr in
-                                                    srcValue.visitRepeatedMessageElementStorageView(
-                                                        at: i,
-                                                        context: UnsafeMutableRawPointer(outerPtr),
-                                                        visitor: { srcElem, rawOuter in
-                                                            let outer = rawOuter.assumingMemoryBound(
-                                                                to: (
-                                                                    destPtr: UnsafeMutableRawPointer,
-                                                                    schema: MessageSchema,
-                                                                    pendingPtr: UnsafeMutablePointer<
-                                                                        [PendingFieldMaskMerge]
-                                                                    >
-                                                                ).self
-                                                            )
-                                                            var innerCtx = (
-                                                                source: srcElem.pointee,
-                                                                pendingPtr: outer.pointee.pendingPtr
-                                                            )
-                                                            withUnsafeMutablePointer(to: &innerCtx) { innerPtr in
-                                                                outer.pointee.schema.invokeWitness(
-                                                                    .arrayAppendAndVisit(
-                                                                        pointer: outer.pointee.destPtr,
-                                                                        context: UnsafeMutableRawPointer(innerPtr),
-                                                                        visitor: { destElem, rawInner in
-                                                                            let inner = rawInner.assumingMemoryBound(
-                                                                                to: (
-                                                                                    source: MessageStorageView,
-                                                                                    pendingPtr: UnsafeMutablePointer<
-                                                                                        [PendingFieldMaskMerge]
-                                                                                    >
-                                                                                ).self
-                                                                            )
-                                                                            destElem.pointee.mergeAllPresentFieldsStep(
-                                                                                from: inner.pointee.source,
-                                                                                pendingMerges:
-                                                                                    &inner.pointee.pendingPtr.pointee
-                                                                            )
-                                                                            return true
-                                                                        }
-                                                                    )
-                                                                )
-                                                            }
-                                                        }
-                                                    )
-                                                }
-                                            }
+                                            Self.appendRepeatedMessageExtensionsViaVisitor(
+                                                indices: i..<(i + 1),
+                                                from: srcValue,
+                                                into: destPtr,
+                                                subSchema: subSchema,
+                                                pendingMerges: &pendingMerges
+                                            )
                                         }
                                     }
                                 } else {
-                                    withUnsafeMutablePointer(to: &pendingMerges) { pendingPtr in
-                                        var outerCtx = (
-                                            destPtr: destPtr,
-                                            schema: subSchema,
-                                            pendingPtr: pendingPtr
-                                        )
-                                        withUnsafeMutablePointer(to: &outerCtx) { outerPtr in
-                                            for i in 0..<count {
-                                                srcValue.visitRepeatedMessageElementStorageView(
-                                                    at: i,
-                                                    context: UnsafeMutableRawPointer(outerPtr),
-                                                    visitor: { srcElem, rawOuter in
-                                                        let outer = rawOuter.assumingMemoryBound(
-                                                            to: (
-                                                                destPtr: UnsafeMutableRawPointer,
-                                                                schema: MessageSchema,
-                                                                pendingPtr: UnsafeMutablePointer<
-                                                                    [PendingFieldMaskMerge]
-                                                                >
-                                                            ).self
-                                                        )
-                                                        var innerCtx = (
-                                                            source: srcElem.pointee,
-                                                            pendingPtr: outer.pointee.pendingPtr
-                                                        )
-                                                        withUnsafeMutablePointer(to: &innerCtx) { innerPtr in
-                                                            outer.pointee.schema.invokeWitness(
-                                                                .arrayAppendAndVisit(
-                                                                    pointer: outer.pointee.destPtr,
-                                                                    context: UnsafeMutableRawPointer(innerPtr),
-                                                                    visitor: { destElem, rawInner in
-                                                                        let inner = rawInner.assumingMemoryBound(
-                                                                            to: (
-                                                                                source: MessageStorageView,
-                                                                                pendingPtr: UnsafeMutablePointer<
-                                                                                    [PendingFieldMaskMerge]
-                                                                                >
-                                                                            ).self
-                                                                        )
-                                                                        destElem.pointee.mergeAllPresentFieldsStep(
-                                                                            from: inner.pointee.source,
-                                                                            pendingMerges:
-                                                                                &inner.pointee.pendingPtr.pointee
-                                                                        )
-                                                                        return true
-                                                                    }
-                                                                )
-                                                            )
-                                                        }
-                                                    }
-                                                )
-                                            }
-                                        }
-                                    }
+                                    Self.appendRepeatedMessageExtensionsViaVisitor(
+                                        indices: 0..<count,
+                                        from: srcValue,
+                                        into: destPtr,
+                                        subSchema: subSchema,
+                                        pendingMerges: &pendingMerges
+                                    )
                                 }
                             }
                             return true
@@ -1575,6 +1483,67 @@ extension RareStorage {
 
             default:
                 preconditionFailure("Unreachable")
+            }
+        }
+    }
+
+    /// Appends each repeated message extension element in `indices` from `srcValue` into the destination array at
+    /// `destPtr` using storage-view visitors, enqueuing any nested merges onto `pendingMerges`.
+    @inline(never)
+    private static func appendRepeatedMessageExtensionsViaVisitor(
+        indices: Range<Int>,
+        from srcValue: borrowing ExtensionValueStorage,
+        into destPtr: UnsafeMutableRawPointer,
+        subSchema: MessageSchema,
+        pendingMerges: inout [PendingFieldMaskMerge]
+    ) {
+        withUnsafeMutablePointer(to: &pendingMerges) { pendingPtr in
+            var outerCtx = (
+                destPtr: destPtr,
+                schema: subSchema,
+                pendingPtr: pendingPtr
+            )
+            withUnsafeMutablePointer(to: &outerCtx) { outerPtr in
+                for i in indices {
+                    srcValue.visitRepeatedMessageElementStorageView(
+                        at: i,
+                        context: UnsafeMutableRawPointer(outerPtr),
+                        visitor: { srcElem, rawOuter in
+                            let outer = rawOuter.assumingMemoryBound(
+                                to: (
+                                    destPtr: UnsafeMutableRawPointer,
+                                    schema: MessageSchema,
+                                    pendingPtr: UnsafeMutablePointer<[PendingFieldMaskMerge]>
+                                ).self
+                            )
+                            var innerCtx = (
+                                source: srcElem.pointee,
+                                pendingPtr: outer.pointee.pendingPtr
+                            )
+                            withUnsafeMutablePointer(to: &innerCtx) { innerPtr in
+                                outer.pointee.schema.invokeWitness(
+                                    .arrayAppendAndVisit(
+                                        pointer: outer.pointee.destPtr,
+                                        context: UnsafeMutableRawPointer(innerPtr),
+                                        visitor: { destElem, rawInner in
+                                            let inner = rawInner.assumingMemoryBound(
+                                                to: (
+                                                    source: MessageStorageView,
+                                                    pendingPtr: UnsafeMutablePointer<[PendingFieldMaskMerge]>
+                                                ).self
+                                            )
+                                            destElem.pointee.mergeAllPresentFieldsStep(
+                                                from: inner.pointee.source,
+                                                pendingMerges: &inner.pointee.pendingPtr.pointee
+                                            )
+                                            return true
+                                        }
+                                    )
+                                )
+                            }
+                        }
+                    )
+                }
             }
         }
     }
