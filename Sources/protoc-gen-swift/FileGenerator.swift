@@ -113,7 +113,7 @@ package class FileGenerator {
             try p.withEnvironment(
                 { $0.configure(generatorOptions: generatorOptions, namer: namer) },
                 body: { p in
-                    try generateOutputFileContents(printer: &p, errorString: &errorString)
+                    try generateOutputFileContents(printer: &p)
                 }
             )
         } catch let error as GenerationError {
@@ -123,7 +123,7 @@ package class FileGenerator {
         }
     }
 
-    private func generateOutputFileContents(printer p: inout SourcePrinter, errorString: inout String?) throws {
+    private func generateOutputFileContents(printer p: inout SourcePrinter) throws {
         guard
             fileDescriptor.options.swiftPrefix.isEmpty
                 || isValidSwiftIdentifier(
@@ -131,9 +131,10 @@ package class FileGenerator {
                     allowQuoted: false
                 )
         else {
-            errorString =
-                "\(fileDescriptor.name) has an 'swift_prefix' that isn't a valid Swift identifier (\(fileDescriptor.options.swiftPrefix))."
-            return
+            throw GenerationError.message(
+                message:
+                    "\(fileDescriptor.name) has an 'swift_prefix' that isn't a valid Swift identifier (\(fileDescriptor.options.swiftPrefix))."
+            )
         }
 
         generateFileHeader(printer: &p)
@@ -223,7 +224,7 @@ package class FileGenerator {
         }
 
         for m in messages {
-            m.generateMainStruct(printer: &p, parent: nil, errorString: &errorString)
+            try m.generateMainStruct(printer: &p, parent: nil)
         }
 
         if !extensionSet.isEmpty {
