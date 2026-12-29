@@ -568,6 +568,85 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
         #expect(mergedInline.SwiftProtoTesting_optionalInt32Extension == 42)
         #expect(mergedInline.unknownFields.data == Data([0xF8, 0x07, 0x09]))
     }
+
+    @Test func fieldMaskMergeRepeatedInlineMessageExtensions() throws {
+        let repeatedForeignInlineExt = SwiftProtobuf.ExtensionSchema(
+            schema: "\0\u{7c}\u{7}\0\0\u{48}\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0test.fuzz_repeated_foreign_m",
+            extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
+            submessageOrEnumResolver: { .message(SwiftProtoTesting_ForeignMessage.messageSchema) }
+        )
+        let repeatedExtensibleInlineExt = SwiftProtobuf.ExtensionSchema(
+            schema: "\0\u{7d}\u{7}\0\0\u{48}\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0test.fuzz_repeated_ext_m_ext",
+            extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
+            submessageOrEnumResolver: { .message(SwiftProtoTesting_TestAllExtensions.messageSchema) }
+        )
+        #expect(!SwiftProtoTesting_ForeignMessage.messageSchema.isHeapBacked)
+        #expect(!SwiftProtoTesting_TestAllExtensions.messageSchema.isHeapBacked)
+
+        var dstExtElem = SwiftProtoTesting_TestAllExtensions()
+        dstExtElem.SwiftProtoTesting_optionalInt32Extension = 1
+        var srcExtElem1 = SwiftProtoTesting_TestAllExtensions()
+        srcExtElem1.SwiftProtoTesting_optionalInt32Extension = 2
+        srcExtElem1.unknownFields.append(protobufData: Data([0xF8, 0x07, 0x09]))
+        var srcExtElem2 = SwiftProtoTesting_TestAllExtensions()
+        srcExtElem2.SwiftProtoTesting_optionalInt64Extension = 3
+
+        var dst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage._protobuf_uniqueExtensionStorage().updateValue(
+                of: repeatedForeignInlineExt,
+                to: [
+                    SwiftProtoTesting_ForeignMessage.with {
+                        $0.c = 10
+                        $0.d = 20
+                    }
+                ]
+            )
+            $0.singularMessage._protobuf_uniqueExtensionStorage().updateValue(
+                of: repeatedExtensibleInlineExt,
+                to: [dstExtElem]
+            )
+        }
+        let dstSnapshot = dst
+        let src = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage._protobuf_uniqueExtensionStorage().updateValue(
+                of: repeatedForeignInlineExt,
+                to: [
+                    SwiftProtoTesting_ForeignMessage.with { $0.c = 30 },
+                    SwiftProtoTesting_ForeignMessage.with {
+                        $0.c = 40
+                        $0.d = 50
+                    },
+                ]
+            )
+            $0.singularMessage._protobuf_uniqueExtensionStorage().updateValue(
+                of: repeatedExtensibleInlineExt,
+                to: [srcExtElem1, srcExtElem2]
+            )
+        }
+
+        try dst.merge(from: src, fieldMask: .init(protoPaths: ["singular_message"]))
+
+        let mergedForeign: [SwiftProtoTesting_ForeignMessage] = dst.singularMessage._protobuf_extensionStorage().value(
+            of: repeatedForeignInlineExt,
+            default: []
+        )
+        #expect(mergedForeign.map(\.c) == [10, 30, 40])
+        #expect(mergedForeign.map(\.d) == [20, 0, 50])
+
+        let mergedExtensible: [SwiftProtoTesting_TestAllExtensions] = dst.singularMessage._protobuf_extensionStorage()
+            .value(of: repeatedExtensibleInlineExt, default: [])
+        #expect(mergedExtensible.count == 3)
+        #expect(mergedExtensible[0].SwiftProtoTesting_optionalInt32Extension == 1)
+        #expect(mergedExtensible[1].SwiftProtoTesting_optionalInt32Extension == 2)
+        #expect(mergedExtensible[1].unknownFields.data == Data([0xF8, 0x07, 0x09]))
+        #expect(mergedExtensible[2].SwiftProtoTesting_optionalInt64Extension == 3)
+
+        // CoW isolation: snapshot keeps only the original single element.
+        let snapshotForeign: [SwiftProtoTesting_ForeignMessage] = dstSnapshot.singularMessage
+            ._protobuf_extensionStorage()
+            .value(of: repeatedForeignInlineExt, default: [])
+        #expect(snapshotForeign.map(\.c) == [10])
+    }
 }
 
 #endif
