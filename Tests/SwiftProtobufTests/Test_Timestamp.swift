@@ -577,6 +577,20 @@ final class Test_Timestamp: XCTestCase, PBTestHelpers {
             Google_Protobuf_Timestamp(seconds: Int64.max, nanos: 999_999_999),
             true
         )
+
+        // Intermediate seconds wraps cancelled by nanos carry fit in Int64 without overflow.
+        assertTimestamp(
+            Google_Protobuf_Timestamp(seconds: Int64.max, nanos: 0)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: -1_000_000_000)),
+            Google_Protobuf_Timestamp(seconds: Int64.max, nanos: 0),
+            false
+        )
+        assertTimestamp(
+            Google_Protobuf_Timestamp(seconds: Int64.min, nanos: 0)
+                .subtractingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: -1_000_000_000)),
+            Google_Protobuf_Timestamp(seconds: Int64.min, nanos: 0),
+            false
+        )
     }
 
     func testInitializationRoundingTimestamps() throws {

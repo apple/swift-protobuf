@@ -427,18 +427,24 @@ public func - (
 }
 
 /// The counterpart of `normalizeForTimestamp(seconds:nanos:)` that wraps on
-/// overflow instead of trapping, reporting whether the whole-second arithmetic
-/// overflowed.
+/// overflow instead of trapping, reporting whether the final normalized
+/// `seconds` overflowed `Int64`.
 private func normalizeForTimestampReportingOverflow(
     seconds: Int64,
+    secondsOverflow: Bool,
     nanos: Int64
 ) -> (seconds: Int64, nanos: Int32, overflow: Bool) {
     // The Timestamp spec says that nanos must be in the range [0, 999999999),
     // as in actual modular arithmetic.
     let nanosPerSecond64 = Int64(nanosPerSecond)
-    let (s, overflow) = seconds.addingReportingOverflow(div(nanos, nanosPerSecond64))
+    var hi = secondsOverflow ? (seconds < 0 ? 1 : -1) : 0
+    let carry = div(nanos, nanosPerSecond64)
+    let (s, carryOverflow) = seconds.addingReportingOverflow(carry)
+    if carryOverflow {
+        hi += carry > 0 ? 1 : -1
+    }
     let n = Int32(truncatingIfNeeded: mod(nanos, nanosPerSecond64))
-    return (seconds: s, nanos: n, overflow: overflow)
+    return (seconds: s, nanos: n, overflow: hi != 0)
 }
 
 extension Google_Protobuf_Timestamp {
@@ -454,13 +460,14 @@ extension Google_Protobuf_Timestamp {
         _ rhs: Google_Protobuf_Duration
     ) -> (partialValue: Google_Protobuf_Timestamp, overflow: Bool) {
         let (seconds, secondsOverflow) = self.seconds.addingReportingOverflow(rhs.seconds)
-        let (s, n, normalizeOverflow) = normalizeForTimestampReportingOverflow(
+        let (s, n, overflow) = normalizeForTimestampReportingOverflow(
             seconds: seconds,
+            secondsOverflow: secondsOverflow,
             nanos: Int64(self.nanos) &+ Int64(rhs.nanos)
         )
         return (
             partialValue: Google_Protobuf_Timestamp(seconds: s, nanos: n),
-            overflow: secondsOverflow || normalizeOverflow
+            overflow: overflow
         )
     }
 
@@ -476,13 +483,14 @@ extension Google_Protobuf_Timestamp {
         _ rhs: Google_Protobuf_Duration
     ) -> (partialValue: Google_Protobuf_Timestamp, overflow: Bool) {
         let (seconds, secondsOverflow) = self.seconds.subtractingReportingOverflow(rhs.seconds)
-        let (s, n, normalizeOverflow) = normalizeForTimestampReportingOverflow(
+        let (s, n, overflow) = normalizeForTimestampReportingOverflow(
             seconds: seconds,
+            secondsOverflow: secondsOverflow,
             nanos: Int64(self.nanos) &- Int64(rhs.nanos)
         )
         return (
             partialValue: Google_Protobuf_Timestamp(seconds: s, nanos: n),
-            overflow: secondsOverflow || normalizeOverflow
+            overflow: overflow
         )
     }
 }

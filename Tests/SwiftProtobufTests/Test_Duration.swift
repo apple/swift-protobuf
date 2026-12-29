@@ -410,6 +410,44 @@ final class Test_Duration: XCTestCase, PBTestHelpers {
             Google_Protobuf_Duration(seconds: Int64.min + 1, nanos: -2),
             true
         )
+        assertDuration(
+            Google_Protobuf_Duration(seconds: Int64.min, nanos: -999_999_999)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: 0, nanos: -999_999_999)),
+            Google_Protobuf_Duration(seconds: Int64.max - 1, nanos: 2),
+            true
+        )
+
+        // Intermediate seconds wraps cancelled by nanos carry/borrow fit in Int64 without overflow.
+        assertDuration(
+            Google_Protobuf_Timestamp(seconds: Int64.max, nanos: 0)
+                .subtractingReportingOverflow(Google_Protobuf_Timestamp(seconds: -1, nanos: 500_000_000)),
+            Google_Protobuf_Duration(seconds: Int64.max, nanos: 500_000_000),
+            false
+        )
+        assertDuration(
+            Google_Protobuf_Timestamp(seconds: Int64.min, nanos: 500_000_000)
+                .subtractingReportingOverflow(Google_Protobuf_Timestamp(seconds: 1, nanos: 0)),
+            Google_Protobuf_Duration(seconds: Int64.min, nanos: -500_000_000),
+            false
+        )
+        assertDuration(
+            Google_Protobuf_Duration(seconds: Int64.max, nanos: 0)
+                .addingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: -1_000_000_000)),
+            Google_Protobuf_Duration(seconds: Int64.max, nanos: 0),
+            false
+        )
+        assertDuration(
+            Google_Protobuf_Duration(seconds: Int64.min, nanos: 0)
+                .subtractingReportingOverflow(Google_Protobuf_Duration(seconds: 1, nanos: -1_000_000_000)),
+            Google_Protobuf_Duration(seconds: Int64.min, nanos: 0),
+            false
+        )
+        assertDuration(
+            Google_Protobuf_Duration()
+                .subtractingReportingOverflow(Google_Protobuf_Duration(seconds: Int64.min, nanos: 500_000_000)),
+            Google_Protobuf_Duration(seconds: Int64.max, nanos: 500_000_000),
+            false
+        )
     }
 
     func testFloatLiteralConvertible() throws {
