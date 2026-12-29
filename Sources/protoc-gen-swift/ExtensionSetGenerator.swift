@@ -32,10 +32,9 @@ class ExtensionSetGenerator {
         let swiftFullExtensionName: String
 
         var extensionFieldType: String {
+            assert(!fieldDescriptor.isRequired, "Extensions cannot be required fields")
             let label: String
-            if fieldDescriptor.isRequired {
-                label = "Required"
-            } else if fieldDescriptor.isRepeated {
+            if fieldDescriptor.isRepeated {
                 label = fieldDescriptor.isPacked ? "Packed" : "Repeated"
             } else {
                 label = "Optional"

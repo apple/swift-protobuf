@@ -365,7 +365,7 @@ extension FieldDescriptor {
         }
     }
 
-    func swiftDefaultValue(namer: SwiftProtobufNamer) -> String {
+    package func swiftDefaultValue(namer: SwiftProtobufNamer) -> String {
         if isMap {
             return "[:]"
         }
@@ -381,6 +381,7 @@ extension FieldDescriptor {
                 case "-inf": return "-Double.infinity"
                 case "nan": return "Double.nan"
                 case "-nan": return "Double.nan"
+                case "-0": return "-0.0"
                 default: return defaultValue
                 }
             case .float:
@@ -389,6 +390,7 @@ extension FieldDescriptor {
                 case "-inf": return "-Float.infinity"
                 case "nan": return "Float.nan"
                 case "-nan": return "Float.nan"
+                case "-0": return "-0.0"
                 default: return defaultValue
                 }
             case .string:

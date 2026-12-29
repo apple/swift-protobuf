@@ -20,7 +20,74 @@ private func openInputStream(_ bytes: [UInt8]) -> InputStream {
     return istream
 }
 
+private func encodeVarint(_ value: UInt64) -> [UInt8] {
+    var remaining = value
+    var bytes = [UInt8]()
+    while remaining >= 0x80 {
+        bytes.append(UInt8(remaining & 0x7f) | 0x80)
+        remaining >>= 7
+    }
+    bytes.append(UInt8(remaining))
+    return bytes
+}
+
 private struct TestStreamError: Error, Equatable {}
+
+/// An `InputStream` that yields at most `maxBytesPerRead` bytes per `read` call and, once `failAfter` bytes have
+/// been read, returns `failureResult` from every later `read` call.
+private final class ChunkedInputStream: InputStream {
+    // All stored properties have defaults and the class only adds a convenience
+    // initializer, so it inherits `init(data:)`.
+    private var sourceBytes: [UInt8] = []
+    private var offset = 0
+    private var maxBytesPerRead = Int.max
+    private var failAfter = Int.max
+    private var failureResult = 0
+    private var reportedError: (any Error)?
+
+    convenience init(
+        bytes: [UInt8],
+        maxBytesPerRead: Int = Int.max,
+        failAfter: Int = Int.max,
+        failureResult: Int = 0,
+        streamError: (any Error)? = nil
+    ) {
+        self.init(data: Data())
+        self.sourceBytes = bytes
+        self.maxBytesPerRead = maxBytesPerRead
+        self.failAfter = failAfter
+        self.failureResult = failureResult
+        self.reportedError = streamError
+    }
+
+    override func open() {}
+
+    override func close() {}
+
+    override func read(_ buffer: UnsafeMutablePointer<UInt8>, maxLength len: Int) -> Int {
+        if offset >= failAfter {
+            return failureResult
+        }
+        let remaining = min(sourceBytes.count - offset, failAfter - offset)
+        if remaining <= 0 {
+            return 0
+        }
+        let count = min(len, maxBytesPerRead, remaining)
+        sourceBytes.withUnsafeBytes { raw in
+            guard let base = raw.baseAddress else { return }
+            UnsafeMutableRawPointer(buffer).copyMemory(
+                from: base.advanced(by: offset),
+                byteCount: count
+            )
+        }
+        offset += count
+        return count
+    }
+
+    override var hasBytesAvailable: Bool { offset < min(sourceBytes.count, failAfter) }
+
+    override var streamError: (any Error)? { reportedError }
+}
 
 /// An `OutputStream` that accepts at most `maxBytesPerWrite` bytes per `write` call and, once `failAfter` bytes have
 /// been written, returns `failureResult` from every later `write` call.
@@ -136,6 +203,170 @@ final class Test_BinaryDelimited: XCTestCase {
         let istream = openInputStream([0x96])  // Needs something like `, 0x01`
 
         assertParsing(failsWithTruncatedStream: istream)
+    }
+
+    func testTruncatedStreamWithLargeClaimedLength() {
+        // Immediate EOF after claiming 16 MiB and 100 MiB lengths.
+        assertParsing(failsWithTruncatedStream: openInputStream(encodeVarint(16 * 1024 * 1024)))
+        assertParsing(failsWithTruncatedStream: openInputStream(encodeVarint(100 * 1024 * 1024)))
+
+        // A few payload bytes followed by EOF after claiming 100 MiB.
+        let partialPayload = encodeVarint(100 * 1024 * 1024) + [0x08, 0x01, 0x10, 0x02]
+        assertParsing(failsWithTruncatedStream: openInputStream(partialPayload))
+    }
+
+    func testBoundaryTruncationAndErrorsAt64KiB() {
+        let claimedLengthPrefix = encodeVarint(100 * 1024 * 1024)
+        let boundaryBytes = claimedLengthPrefix + [UInt8](repeating: 0xab, count: 64 * 1024)
+
+        // Exact 64 KiB payload followed by EOF on byte 64 KiB + 1.
+        assertParsing(failsWithTruncatedStream: openInputStream(boundaryBytes))
+        assertParsing(
+            failsWithTruncatedStream: ChunkedInputStream(bytes: boundaryBytes, maxBytesPerRead: 10_000)
+        )
+
+        // Stream error right on byte 64 KiB + 1 (at the growth probe).
+        let streamWithError = ChunkedInputStream(
+            bytes: boundaryBytes + [0xcd],
+            failAfter: boundaryBytes.count,
+            failureResult: -1,
+            streamError: TestStreamError()
+        )
+        XCTAssertThrowsError(
+            try BinaryDelimited.parse(messageType: SwiftProtoTesting_TestAllTypes.self, from: streamWithError)
+        ) { error in
+            XCTAssertEqual(error as? TestStreamError, TestStreamError())
+        }
+
+        let streamWithUnknownError = ChunkedInputStream(
+            bytes: boundaryBytes + [0xcd],
+            failAfter: boundaryBytes.count,
+            failureResult: -1
+        )
+        XCTAssertThrowsError(
+            try BinaryDelimited.parse(messageType: SwiftProtoTesting_TestAllTypes.self, from: streamWithUnknownError)
+        ) { error in
+            XCTAssertEqual(error as? BinaryDelimited.Error, .unknownStreamError)
+        }
+    }
+
+    func testParseStreamErrors() {
+        // Stream error during varint decoding.
+        let varintErrorStream = ChunkedInputStream(
+            bytes: [0x96, 0x01],
+            failAfter: 1,
+            failureResult: -1,
+            streamError: TestStreamError()
+        )
+        XCTAssertThrowsError(
+            try BinaryDelimited.parse(messageType: SwiftProtoTesting_TestAllTypes.self, from: varintErrorStream)
+        ) { error in
+            XCTAssertEqual(error as? TestStreamError, TestStreamError())
+        }
+
+        let varintUnknownErrorStream = ChunkedInputStream(
+            bytes: [0x96, 0x01],
+            failAfter: 0,
+            failureResult: -1
+        )
+        XCTAssertThrowsError(
+            try BinaryDelimited.parse(messageType: SwiftProtoTesting_TestAllTypes.self, from: varintUnknownErrorStream)
+        ) { error in
+            XCTAssertEqual(error as? BinaryDelimited.Error, .unknownStreamError)
+        }
+
+        // Stream error partway through payload reading.
+        let payloadBytes = encodeVarint(100 * 1024 * 1024) + [0x08, 0x01, 0x10, 0x02]
+        let payloadErrorStream = ChunkedInputStream(
+            bytes: payloadBytes,
+            maxBytesPerRead: 2,
+            failAfter: payloadBytes.count - 1,
+            failureResult: -1,
+            streamError: TestStreamError()
+        )
+        XCTAssertThrowsError(
+            try BinaryDelimited.parse(messageType: SwiftProtoTesting_TestAllTypes.self, from: payloadErrorStream)
+        ) { error in
+            XCTAssertEqual(error as? TestStreamError, TestStreamError())
+        }
+
+        let payloadUnknownErrorStream = ChunkedInputStream(
+            bytes: payloadBytes,
+            maxBytesPerRead: 2,
+            failAfter: payloadBytes.count - 1,
+            failureResult: -1
+        )
+        XCTAssertThrowsError(
+            try BinaryDelimited.parse(
+                messageType: SwiftProtoTesting_TestAllTypes.self,
+                from: payloadUnknownErrorStream
+            )
+        ) { error in
+            XCTAssertEqual(error as? BinaryDelimited.Error, .unknownStreamError)
+        }
+    }
+
+    func testMultiChunkValidMessages() throws {
+        // Exercise exact 64 KiB, 64 KiB + 1, 128 KiB, 128 KiB + 1, and > 128 KiB payloads
+        // (multiple geometric buffer growths and 1-byte boundary probes), followed by a trailing small message.
+        // For optionalBytes (field 15): 1B tag + 3B length varint + payload = serialized size.
+        let exact64KiB = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBytes = Data((0..<65_532).map { UInt8(($0 &* 31) & 0xff) })
+        }
+        let justOver64KiB = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBytes = Data((0..<65_533).map { UInt8(($0 &* 17) & 0xff) })
+        }
+        let exact128KiB = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBytes = Data((0..<131_068).map { UInt8(($0 &* 29) & 0xff) })
+        }
+        let justOver128KiB = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBytes = Data((0..<131_069).map { UInt8(($0 &* 23) & 0xff) })
+        }
+        let over128KiB = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBytes = Data((0..<150_000).map { UInt8(($0 &* 13) & 0xff) })
+        }
+        let trailing = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalInt32 = 42
+            $0.optionalString = "done"
+        }
+
+        XCTAssertEqual((try exact64KiB.serializedBytes() as [UInt8]).count, 64 * 1024)
+        XCTAssertEqual((try justOver64KiB.serializedBytes() as [UInt8]).count, 64 * 1024 + 1)
+        XCTAssertEqual((try exact128KiB.serializedBytes() as [UInt8]).count, 128 * 1024)
+        XCTAssertEqual((try justOver128KiB.serializedBytes() as [UInt8]).count, 128 * 1024 + 1)
+
+        let messages = [exact64KiB, justOver64KiB, exact128KiB, justOver128KiB, over128KiB, trailing]
+
+        let ostream = OutputStream.toMemory()
+        ostream.open()
+        for message in messages {
+            try BinaryDelimited.serialize(message: message, to: ostream)
+        }
+        ostream.close()
+
+        let nsData = ostream.property(forKey: .dataWrittenToMemoryStreamKey) as! NSData
+        let bytes = Array(Data(referencing: nsData))
+
+        // Full-buffer reads from standard InputStream.
+        let fullStream = openInputStream(bytes)
+        for message in messages {
+            assertParse(expected: message, onStream: fullStream)
+        }
+        assertParseFails(atEndOfStream: fullStream)
+
+        // Partial reads crossing every buffer-growth boundary.
+        let chunkedStream = ChunkedInputStream(bytes: bytes, maxBytesPerRead: 10_000)
+        for message in messages {
+            assertParse(expected: message, onStream: chunkedStream)
+        }
+        assertParseFails(atEndOfStream: chunkedStream)
+
+        // Exact 64 KiB reads so each growth boundary is hit in a single read before the 1-byte probe.
+        let exactBoundaryStream = ChunkedInputStream(bytes: bytes, maxBytesPerRead: 64 * 1024)
+        for message in messages {
+            assertParse(expected: message, onStream: exactBoundaryStream)
+        }
+        assertParseFails(atEndOfStream: exactBoundaryStream)
     }
 
     func testTooLarge() {
