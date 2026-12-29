@@ -141,7 +141,7 @@ nonisolated struct Proto2Unittest_CustomOptionLifetimesMessage: @unchecked Swift
   mutating func clearNestedCustomOptionLifetimesMessage() {
     guard _storage.isPresent(hasBit: (0, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2Unittest_NestedCustomOptionLifetimesMessage.self, hasBit: (0, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 4))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -589,7 +589,7 @@ nonisolated struct Proto2Unittest_ComplexOptionType2: @unchecked Swift.Sendable 
   mutating func clearFred() {
     guard _storage.isPresent(hasBit: (4, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: Proto2Unittest_ComplexOptionType2.ComplexOptionType4.self, hasBit: (4, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (4, 4))
   }
 
   var barney: [Proto2Unittest_ComplexOptionType2.ComplexOptionType4] {
@@ -676,7 +676,7 @@ nonisolated struct Proto2Unittest_ComplexOptionType3: @unchecked Swift.Sendable 
   mutating func clearComplexOptionType5() {
     guard _storage.isPresent(hasBit: (4, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2Unittest_ComplexOptionType3.ComplexOptionType5.self, hasBit: (4, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 2))
   }
 
   nonisolated struct ComplexOptionType5: @unchecked Swift.Sendable {
@@ -871,7 +871,7 @@ nonisolated struct Proto2Unittest_Aggregate: @unchecked Swift.Sendable {
   mutating func clearMset() {
     guard _storage.isPresent(hasBit: (4, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: Proto2Unittest_AggregateMessageSet.self, hasBit: (4, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (4, 16))
   }
 
   /// An any

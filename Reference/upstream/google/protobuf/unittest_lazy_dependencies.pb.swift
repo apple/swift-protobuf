@@ -59,7 +59,7 @@ nonisolated struct Proto2Unittest_LazyImports_ImportedMessage: @unchecked Swift.
   mutating func clearLazyMessage() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2Unittest_LazyImports_LazyMessage.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }

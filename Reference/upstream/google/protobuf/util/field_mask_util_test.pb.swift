@@ -46,7 +46,7 @@ nonisolated struct ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: @uncheck
   mutating func clearNestedMessage() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   var repeatedNestedMessage: [ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage] {
@@ -83,7 +83,7 @@ nonisolated struct ThirdPartyProtobufUtil_TestTrimMessageRepeatedField: @uncheck
   mutating func clearNestedMessage2() {
     guard _storage.isPresent(hasBit: (0, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: ThirdPartyProtobufUtil_TestTrimMessageRepeatedField.NestedMessage.self, hasBit: (0, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (0, 2))
   }
 
   nonisolated struct NestedMessage: @unchecked Swift.Sendable {

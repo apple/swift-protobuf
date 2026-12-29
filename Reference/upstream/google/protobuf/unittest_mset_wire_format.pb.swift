@@ -70,7 +70,7 @@ nonisolated struct Proto2WireformatUnittest_TestMessageSetWireFormatContainer: @
   mutating func clearMessageSet() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2WireformatUnittest_TestMessageSet.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }

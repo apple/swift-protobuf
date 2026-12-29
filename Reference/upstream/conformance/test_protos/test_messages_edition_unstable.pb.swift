@@ -132,7 +132,7 @@ nonisolated struct ProtobufTestMessages_EditionUnstable_TestAllTypesEditionUnsta
   mutating func clearOptionalForeignMessage() {
     guard _storage.isPresent(hasBit: (8, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ProtobufTestMessages_EditionUnstable_ForeignMessageEditionUnstable.self, hasBit: (8, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (8, 2))
   }
 
   var optionalForeignEnum: ProtobufTestMessages_EditionUnstable_ForeignEnumEditionUnstable {

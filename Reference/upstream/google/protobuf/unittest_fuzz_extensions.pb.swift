@@ -321,7 +321,7 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalGroup() {
     guard _storage.isPresent(hasBit: (171, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: FuzzUnittest_FuzzMostTypes.OptionalGroup.self, hasBit: (171, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (171, 128))
   }
 
   var optionalNestedMessage: FuzzUnittest_FuzzMostTypes.NestedMessage {
@@ -345,7 +345,7 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalNestedMessage() {
     guard _storage.isPresent(hasBit: (172, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: FuzzUnittest_FuzzMostTypes.NestedMessage.self, hasBit: (172, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (172, 1))
   }
 
   var optionalForeignMessage: FuzzUnittest_ForeignMessage {
@@ -369,7 +369,7 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalForeignMessage() {
     guard _storage.isPresent(hasBit: (172, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: FuzzUnittest_ForeignMessage.self, hasBit: (172, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (172, 2))
   }
 
   var optionalImportMessage: Proto2UnittestImport_ImportMessage {
@@ -393,7 +393,7 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalImportMessage() {
     guard _storage.isPresent(hasBit: (172, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: Proto2UnittestImport_ImportMessage.self, hasBit: (172, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (172, 4))
   }
 
   var optionalNestedEnum: FuzzUnittest_FuzzMostTypes.NestedEnum {
@@ -498,7 +498,7 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalPublicImportMessage() {
     guard _storage.isPresent(hasBit: (172, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: Proto2UnittestImport_PublicImportMessage.self, hasBit: (172, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (172, 128))
   }
 
   var optionalLazyMessage: FuzzUnittest_FuzzMostTypes.NestedMessage {
@@ -522,7 +522,7 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalLazyMessage() {
     guard _storage.isPresent(hasBit: (173, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 5, type: FuzzUnittest_FuzzMostTypes.NestedMessage.self, hasBit: (173, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 5, hasBit: (173, 1))
   }
 
   /// Repeated
@@ -1180,7 +1180,7 @@ nonisolated struct FuzzUnittest_FuzzMostTypes: @unchecked Swift.Sendable {
   mutating func clearSingle() {
     guard _storage.isPresent(hasBit: (175, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 6, type: FuzzUnittest_TestRequired.self, hasBit: (175, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 6, hasBit: (175, 64))
   }
 
   var multi: [FuzzUnittest_TestRequired] {

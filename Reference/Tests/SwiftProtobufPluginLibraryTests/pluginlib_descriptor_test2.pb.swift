@@ -86,7 +86,7 @@ nonisolated struct SwiftDescriptorTest_Proto3MessageForPresence: @unchecked Swif
   mutating func clearMessageField() {
     guard _storage.isPresent(hasBit: (28, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftDescriptorTest_OtherMessage.self, hasBit: (28, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (28, 1))
   }
 
   var optStrField: String {
@@ -158,7 +158,7 @@ nonisolated struct SwiftDescriptorTest_Proto3MessageForPresence: @unchecked Swif
   mutating func clearOptMessageField() {
     guard _storage.isPresent(hasBit: (28, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: SwiftDescriptorTest_OtherMessage.self, hasBit: (28, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (28, 16))
   }
 
   var repeatStrField: [String] {

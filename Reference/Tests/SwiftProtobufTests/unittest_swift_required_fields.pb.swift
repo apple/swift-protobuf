@@ -622,7 +622,7 @@ nonisolated struct SwiftProtoTesting_RequiredWithNested: @unchecked Swift.Sendab
   mutating func clearNested() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_NestedRequired.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -725,7 +725,7 @@ nonisolated struct SwiftProtoTesting_NoneRequired: @unchecked Swift.Sendable {
   mutating func clearOpt2() {
     guard _storage.isPresent(hasBit: (8, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_NestedNoneRequired.self, hasBit: (8, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (8, 2))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -799,7 +799,7 @@ nonisolated struct SwiftProtoTesting_NoneRequiredButNestedRequired: @unchecked S
   mutating func clearOpt2() {
     guard _storage.isPresent(hasBit: (8, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_NestedRequired.self, hasBit: (8, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (8, 2))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }

@@ -179,7 +179,7 @@ nonisolated struct Google_Protobuf_Type: @unchecked Swift.Sendable {
   mutating func clearSourceContext() {
     guard _storage.isPresent(hasBit: (4, 1)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_SourceContext.self, hasBit: (4, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 1))
   }
 
   /// The source syntax.
@@ -590,7 +590,7 @@ nonisolated struct Google_Protobuf_Enum: @unchecked Swift.Sendable {
   mutating func clearSourceContext() {
     guard _storage.isPresent(hasBit: (4, 1)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_SourceContext.self, hasBit: (4, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 1))
   }
 
   /// The source syntax.

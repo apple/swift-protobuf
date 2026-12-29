@@ -324,7 +324,7 @@ nonisolated struct SwiftProtoTesting_TestAllRequiredTypes: @unchecked Swift.Send
   mutating func clearRequiredGroup() {
     guard _storage.isPresent(hasBit: (179, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_TestAllRequiredTypes.RequiredGroup.self, hasBit: (179, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (179, 128))
   }
 
   var requiredNestedMessage: SwiftProtoTesting_TestAllRequiredTypes.NestedMessage {
@@ -348,7 +348,7 @@ nonisolated struct SwiftProtoTesting_TestAllRequiredTypes: @unchecked Swift.Send
   mutating func clearRequiredNestedMessage() {
     guard _storage.isPresent(hasBit: (180, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: SwiftProtoTesting_TestAllRequiredTypes.NestedMessage.self, hasBit: (180, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (180, 1))
   }
 
   var requiredForeignMessage: SwiftProtoTesting_ForeignMessage {
@@ -372,7 +372,7 @@ nonisolated struct SwiftProtoTesting_TestAllRequiredTypes: @unchecked Swift.Send
   mutating func clearRequiredForeignMessage() {
     guard _storage.isPresent(hasBit: (180, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: SwiftProtoTesting_ForeignMessage.self, hasBit: (180, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (180, 2))
   }
 
   var requiredImportMessage: SwiftProtoTesting_Import_ImportMessage {
@@ -396,7 +396,7 @@ nonisolated struct SwiftProtoTesting_TestAllRequiredTypes: @unchecked Swift.Send
   mutating func clearRequiredImportMessage() {
     guard _storage.isPresent(hasBit: (180, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: SwiftProtoTesting_Import_ImportMessage.self, hasBit: (180, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (180, 4))
   }
 
   var requiredNestedEnum: SwiftProtoTesting_TestAllRequiredTypes.NestedEnum {
@@ -469,7 +469,7 @@ nonisolated struct SwiftProtoTesting_TestAllRequiredTypes: @unchecked Swift.Send
   mutating func clearRequiredPublicImportMessage() {
     guard _storage.isPresent(hasBit: (180, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: SwiftProtoTesting_Import_PublicImportMessage.self, hasBit: (180, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (180, 64))
   }
 
   /// Singular with defaults

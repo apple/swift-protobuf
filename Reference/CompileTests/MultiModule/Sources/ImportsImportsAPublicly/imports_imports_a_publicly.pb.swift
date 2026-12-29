@@ -52,7 +52,7 @@ public nonisolated struct ImportsImportsAPublicly: @unchecked Swift.Sendable {
   public mutating func clearA() {
     guard _storage.isPresent(hasBit: (4, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ModuleA.A.self, hasBit: (4, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 1))
   }
 
   public var e: ModuleA.E {

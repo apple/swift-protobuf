@@ -586,7 +586,7 @@ nonisolated struct Proto3_TestMessage: @unchecked Swift.Sendable {
   mutating func clearTimestampValue() {
     guard _storage.isPresent(hasBit: (87, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: SwiftProtobuf.Google_Protobuf_Timestamp.self, hasBit: (87, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (87, 16))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -1033,7 +1033,7 @@ nonisolated struct Proto3_TestWrapper: @unchecked Swift.Sendable {
   mutating func clearBoolValue() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtobuf.Google_Protobuf_BoolValue.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   var int32Value: SwiftProtobuf.Google_Protobuf_Int32Value {
@@ -1057,7 +1057,7 @@ nonisolated struct Proto3_TestWrapper: @unchecked Swift.Sendable {
   mutating func clearInt32Value() {
     guard _storage.isPresent(hasBit: (0, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: SwiftProtobuf.Google_Protobuf_Int32Value.self, hasBit: (0, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (0, 2))
   }
 
   var int64Value: SwiftProtobuf.Google_Protobuf_Int64Value {
@@ -1081,7 +1081,7 @@ nonisolated struct Proto3_TestWrapper: @unchecked Swift.Sendable {
   mutating func clearInt64Value() {
     guard _storage.isPresent(hasBit: (0, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: SwiftProtobuf.Google_Protobuf_Int64Value.self, hasBit: (0, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (0, 4))
   }
 
   var uint32Value: SwiftProtobuf.Google_Protobuf_UInt32Value {
@@ -1105,7 +1105,7 @@ nonisolated struct Proto3_TestWrapper: @unchecked Swift.Sendable {
   mutating func clearUint32Value() {
     guard _storage.isPresent(hasBit: (0, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: SwiftProtobuf.Google_Protobuf_UInt32Value.self, hasBit: (0, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (0, 8))
   }
 
   var uint64Value: SwiftProtobuf.Google_Protobuf_UInt64Value {
@@ -1129,7 +1129,7 @@ nonisolated struct Proto3_TestWrapper: @unchecked Swift.Sendable {
   mutating func clearUint64Value() {
     guard _storage.isPresent(hasBit: (0, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: SwiftProtobuf.Google_Protobuf_UInt64Value.self, hasBit: (0, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (0, 16))
   }
 
   var floatValue: SwiftProtobuf.Google_Protobuf_FloatValue {
@@ -1153,7 +1153,7 @@ nonisolated struct Proto3_TestWrapper: @unchecked Swift.Sendable {
   mutating func clearFloatValue() {
     guard _storage.isPresent(hasBit: (0, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 5, type: SwiftProtobuf.Google_Protobuf_FloatValue.self, hasBit: (0, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 5, hasBit: (0, 32))
   }
 
   var doubleValue: SwiftProtobuf.Google_Protobuf_DoubleValue {
@@ -1177,7 +1177,7 @@ nonisolated struct Proto3_TestWrapper: @unchecked Swift.Sendable {
   mutating func clearDoubleValue() {
     guard _storage.isPresent(hasBit: (0, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 6, type: SwiftProtobuf.Google_Protobuf_DoubleValue.self, hasBit: (0, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 6, hasBit: (0, 64))
   }
 
   var stringValue: SwiftProtobuf.Google_Protobuf_StringValue {
@@ -1201,7 +1201,7 @@ nonisolated struct Proto3_TestWrapper: @unchecked Swift.Sendable {
   mutating func clearStringValue() {
     guard _storage.isPresent(hasBit: (0, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 7, type: SwiftProtobuf.Google_Protobuf_StringValue.self, hasBit: (0, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 7, hasBit: (0, 128))
   }
 
   var bytesValue: SwiftProtobuf.Google_Protobuf_BytesValue {
@@ -1225,7 +1225,7 @@ nonisolated struct Proto3_TestWrapper: @unchecked Swift.Sendable {
   mutating func clearBytesValue() {
     guard _storage.isPresent(hasBit: (1, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 8, type: SwiftProtobuf.Google_Protobuf_BytesValue.self, hasBit: (1, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 8, hasBit: (1, 1))
   }
 
   var repeatedBoolValue: [SwiftProtobuf.Google_Protobuf_BoolValue] {
@@ -1381,7 +1381,7 @@ nonisolated struct Proto3_TestTimestamp: @unchecked Swift.Sendable {
   mutating func clearValue() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtobuf.Google_Protobuf_Timestamp.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   var repeatedValue: [SwiftProtobuf.Google_Protobuf_Timestamp] {
@@ -1433,7 +1433,7 @@ nonisolated struct Proto3_TestDuration: @unchecked Swift.Sendable {
   mutating func clearValue() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtobuf.Google_Protobuf_Duration.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   var repeatedValue: [SwiftProtobuf.Google_Protobuf_Duration] {
@@ -1849,7 +1849,7 @@ nonisolated struct Proto3_TestExtensions: @unchecked Swift.Sendable {
   mutating func clearExtensions() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2Unittest_TestAllExtensions.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -2713,7 +2713,7 @@ nonisolated struct Proto3_MapOutWireFormat: @unchecked Swift.Sendable {
     mutating func clearValue() {
       guard _storage.isPresent(hasBit: (0, 1)) else { return }
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto3_MapM.self, hasBit: (0, 1))
+      _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
     }
 
     init() { self._storage = Self.messageSchema.defaultStorage }

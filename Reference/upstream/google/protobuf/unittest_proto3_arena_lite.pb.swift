@@ -223,7 +223,7 @@ nonisolated struct Proto3ArenaLiteUnittest_TestAllTypes: @unchecked Swift.Sendab
   mutating func clearOptionalNestedMessage() {
     guard _storage.isPresent(hasBit: (89, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto3ArenaLiteUnittest_TestAllTypes.NestedMessage.self, hasBit: (89, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (89, 1))
   }
 
   var optionalForeignMessage: Proto3ArenaLiteUnittest_ForeignMessage {
@@ -247,7 +247,7 @@ nonisolated struct Proto3ArenaLiteUnittest_TestAllTypes: @unchecked Swift.Sendab
   mutating func clearOptionalForeignMessage() {
     guard _storage.isPresent(hasBit: (89, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: Proto3ArenaLiteUnittest_ForeignMessage.self, hasBit: (89, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (89, 2))
   }
 
   var optionalImportMessage: Proto2UnittestImport_ImportMessage {
@@ -271,7 +271,7 @@ nonisolated struct Proto3ArenaLiteUnittest_TestAllTypes: @unchecked Swift.Sendab
   mutating func clearOptionalImportMessage() {
     guard _storage.isPresent(hasBit: (89, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: Proto2UnittestImport_ImportMessage.self, hasBit: (89, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (89, 4))
   }
 
   var optionalNestedEnum: Proto3ArenaLiteUnittest_TestAllTypes.NestedEnum {
@@ -328,7 +328,7 @@ nonisolated struct Proto3ArenaLiteUnittest_TestAllTypes: @unchecked Swift.Sendab
   mutating func clearOptionalPublicImportMessage() {
     guard _storage.isPresent(hasBit: (89, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: Proto2UnittestImport_PublicImportMessage.self, hasBit: (89, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (89, 8))
   }
 
   var optionalLazyMessage: Proto3ArenaLiteUnittest_TestAllTypes.NestedMessage {
@@ -352,7 +352,7 @@ nonisolated struct Proto3ArenaLiteUnittest_TestAllTypes: @unchecked Swift.Sendab
   mutating func clearOptionalLazyMessage() {
     guard _storage.isPresent(hasBit: (89, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: Proto3ArenaLiteUnittest_TestAllTypes.NestedMessage.self, hasBit: (89, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (89, 16))
   }
 
   /// Repeated

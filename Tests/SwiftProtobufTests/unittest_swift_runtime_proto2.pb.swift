@@ -320,7 +320,7 @@ nonisolated struct SwiftProtoTesting_Message2: @unchecked Swift.Sendable {
   mutating func clearOptionalGroup() {
     guard _storage.isPresent(hasBit: (159, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_Message2.OptionalGroup.self, hasBit: (159, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (159, 128))
   }
 
   var optionalMessage: SwiftProtoTesting_Message2 {

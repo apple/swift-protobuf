@@ -131,7 +131,7 @@ nonisolated struct EditionsUnittest_TestDelimited: @unchecked Swift.Sendable {
   mutating func clearLengthprefixed() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionsUnittest_TestDelimited.LengthPrefixed.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   /// Nested field for nested tests.
@@ -178,7 +178,7 @@ nonisolated struct EditionsUnittest_TestDelimited: @unchecked Swift.Sendable {
   mutating func clearGroupLike() {
     guard _storage.isPresent(hasBit: (0, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: EditionsUnittest_TestDelimited.GroupLike.self, hasBit: (0, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (0, 4))
   }
 
   /// Delimited field that isn't group-like solely because of its name.
@@ -203,7 +203,7 @@ nonisolated struct EditionsUnittest_TestDelimited: @unchecked Swift.Sendable {
   mutating func clearNotgrouplike() {
     guard _storage.isPresent(hasBit: (0, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: EditionsUnittest_TestDelimited.GroupLike.self, hasBit: (0, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (0, 8))
   }
 
   /// Delimited field that isn't group-like because of the scope of its type.
@@ -228,7 +228,7 @@ nonisolated struct EditionsUnittest_TestDelimited: @unchecked Swift.Sendable {
   mutating func clearNotgrouplikescope() {
     guard _storage.isPresent(hasBit: (0, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: EditionsUnittest_NotGroupLikeScope.self, hasBit: (0, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (0, 16))
   }
 
   /// Delimited field that's grouplike except that it's an imported type.
@@ -253,7 +253,7 @@ nonisolated struct EditionsUnittest_TestDelimited: @unchecked Swift.Sendable {
   mutating func clearMessageimport() {
     guard _storage.isPresent(hasBit: (0, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 5, type: EditionsUnittest_MessageImport.self, hasBit: (0, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 5, hasBit: (0, 32))
   }
 
   nonisolated struct LengthPrefixed: @unchecked Swift.Sendable {

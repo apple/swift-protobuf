@@ -75,7 +75,7 @@ nonisolated struct Proto2Unittest_TestOptimizedForSize: @unchecked Swift.Sendabl
   mutating func clearMsg() {
     guard _storage.isPresent(hasBit: (12, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2Unittest_ForeignMessage.self, hasBit: (12, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (12, 2))
   }
 
   var foo: Proto2Unittest_TestOptimizedForSize.OneOf_Foo? {
@@ -177,7 +177,7 @@ nonisolated struct Proto2Unittest_TestOptionalOptimizedForSize: @unchecked Swift
   mutating func clearO() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2Unittest_TestRequiredOptimizedForSize.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }

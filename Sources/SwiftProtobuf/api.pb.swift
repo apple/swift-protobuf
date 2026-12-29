@@ -134,7 +134,7 @@ public nonisolated struct Google_Protobuf_Api: @unchecked Swift.Sendable {
   public mutating func clearSourceContext() {
     guard _storage.isPresent(hasBit: (4, 1)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_SourceContext.self, hasBit: (4, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 1))
   }
 
   /// Included interfaces. See [Mixin][].

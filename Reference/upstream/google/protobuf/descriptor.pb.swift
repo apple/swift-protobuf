@@ -718,7 +718,7 @@ nonisolated struct Google_Protobuf_ExtensionRangeOptions: @unchecked Swift.Senda
   mutating func clearFeatures() {
     guard _storage.isPresent(hasBit: (4, 2)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (4, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 2))
   }
 
   /// The verification state of the range.
@@ -2032,7 +2032,7 @@ nonisolated struct Google_Protobuf_FileOptions: @unchecked Swift.Sendable {
   mutating func clearFeatures() {
     guard _storage.isPresent(hasBit: (14, 8)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (14, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (14, 8))
   }
 
   /// The parser stores options it doesn't recognize here.
@@ -2246,7 +2246,7 @@ nonisolated struct Google_Protobuf_MessageOptions: @unchecked Swift.Sendable {
   mutating func clearFeatures() {
     guard _storage.isPresent(hasBit: (5, 32)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (5, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (5, 32))
   }
 
   /// The parser stores options it doesn't recognize here. See above.
@@ -2533,7 +2533,7 @@ nonisolated struct Google_Protobuf_FieldOptions: @unchecked Swift.Sendable {
   mutating func clearFeatures() {
     guard _storage.isPresent(hasBit: (19, 2)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (19, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (19, 2))
   }
 
   var featureSupport: Google_Protobuf_FieldOptions.FeatureSupport {
@@ -2818,7 +2818,7 @@ nonisolated struct Google_Protobuf_OneofOptions: @unchecked Swift.Sendable {
   mutating func clearFeatures() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   /// The parser stores options it doesn't recognize here. See above.
@@ -2937,7 +2937,7 @@ nonisolated struct Google_Protobuf_EnumOptions: @unchecked Swift.Sendable {
   mutating func clearFeatures() {
     guard _storage.isPresent(hasBit: (3, 8)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (3, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (3, 8))
   }
 
   /// The parser stores options it doesn't recognize here. See above.
@@ -3014,7 +3014,7 @@ nonisolated struct Google_Protobuf_EnumValueOptions: @unchecked Swift.Sendable {
   mutating func clearFeatures() {
     guard _storage.isPresent(hasBit: (2, 2)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (2, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (2, 2))
   }
 
   /// Indicate that fields annotated with this enum value should not be printed
@@ -3112,7 +3112,7 @@ nonisolated struct Google_Protobuf_ServiceOptions: @unchecked Swift.Sendable {
   mutating func clearFeatures() {
     guard _storage.isPresent(hasBit: (1, 2)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (1, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (1, 2))
   }
 
   /// Is this service deprecated?
@@ -3225,7 +3225,7 @@ nonisolated struct Google_Protobuf_MethodOptions: @unchecked Swift.Sendable {
   mutating func clearFeatures() {
     guard _storage.isPresent(hasBit: (5, 4)) else { return }
     MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (5, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (5, 4))
   }
 
   /// The parser stores options it doesn't recognize here. See above.
@@ -3778,7 +3778,7 @@ nonisolated struct Google_Protobuf_FeatureSetDefaults: @unchecked Swift.Sendable
     mutating func clearOverridableFeatures() {
       guard _storage.isPresent(hasBit: (4, 2)) else { return }
       MessageStorage.ensureUnique(&_storage)
-      _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Google_Protobuf_FeatureSet.self, hasBit: (4, 2))
+      _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 2))
     }
 
     /// Defaults of features that can't be overridden in this edition.
@@ -3803,7 +3803,7 @@ nonisolated struct Google_Protobuf_FeatureSetDefaults: @unchecked Swift.Sendable
     mutating func clearFixedFeatures() {
       guard _storage.isPresent(hasBit: (4, 4)) else { return }
       MessageStorage.ensureUnique(&_storage)
-      _storage.clearBoxedInlineMessageValue(atIndex: 1, type: Google_Protobuf_FeatureSet.self, hasBit: (4, 4))
+      _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (4, 4))
     }
 
     init() { self._storage = Self.messageSchema.defaultStorage }

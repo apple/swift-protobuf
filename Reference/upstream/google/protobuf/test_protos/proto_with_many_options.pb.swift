@@ -75,7 +75,7 @@ nonisolated struct Proto2Unittest_ProtoWithManyOptions_CustomFieldOption: @unche
   mutating func clearNested() {
     guard _storage.isPresent(hasBit: (0, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2Unittest_ProtoWithManyOptions_CustomFieldOption.NestedOption.self, hasBit: (0, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 2))
   }
 
   nonisolated struct NestedOption: @unchecked Swift.Sendable {

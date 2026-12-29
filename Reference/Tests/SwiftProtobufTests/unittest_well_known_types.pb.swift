@@ -121,7 +121,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearDurationField() {
     guard _storage.isPresent(hasBit: (0, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: SwiftProtobuf.Google_Protobuf_Duration.self, hasBit: (0, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (0, 4))
   }
 
   var emptyField: SwiftProtobuf.Google_Protobuf_Empty {
@@ -145,7 +145,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearEmptyField() {
     guard _storage.isPresent(hasBit: (0, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: SwiftProtobuf.Google_Protobuf_Empty.self, hasBit: (0, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (0, 8))
   }
 
   var fieldMaskField: SwiftProtobuf.Google_Protobuf_FieldMask {
@@ -190,7 +190,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearSourceContextField() {
     guard _storage.isPresent(hasBit: (0, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 5, type: SwiftProtobuf.Google_Protobuf_SourceContext.self, hasBit: (0, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 5, hasBit: (0, 32))
   }
 
   var structField: SwiftProtobuf.Google_Protobuf_Struct {
@@ -235,7 +235,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearTimestampField() {
     guard _storage.isPresent(hasBit: (0, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 7, type: SwiftProtobuf.Google_Protobuf_Timestamp.self, hasBit: (0, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 7, hasBit: (0, 128))
   }
 
   var typeField: SwiftProtobuf.Google_Protobuf_Type {
@@ -280,7 +280,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearDoubleField() {
     guard _storage.isPresent(hasBit: (1, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 9, type: SwiftProtobuf.Google_Protobuf_DoubleValue.self, hasBit: (1, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 9, hasBit: (1, 2))
   }
 
   var floatField: SwiftProtobuf.Google_Protobuf_FloatValue {
@@ -304,7 +304,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearFloatField() {
     guard _storage.isPresent(hasBit: (1, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 10, type: SwiftProtobuf.Google_Protobuf_FloatValue.self, hasBit: (1, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 10, hasBit: (1, 4))
   }
 
   var int64Field: SwiftProtobuf.Google_Protobuf_Int64Value {
@@ -328,7 +328,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearInt64Field() {
     guard _storage.isPresent(hasBit: (1, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 11, type: SwiftProtobuf.Google_Protobuf_Int64Value.self, hasBit: (1, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 11, hasBit: (1, 8))
   }
 
   var uint64Field: SwiftProtobuf.Google_Protobuf_UInt64Value {
@@ -352,7 +352,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearUint64Field() {
     guard _storage.isPresent(hasBit: (1, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 12, type: SwiftProtobuf.Google_Protobuf_UInt64Value.self, hasBit: (1, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 12, hasBit: (1, 16))
   }
 
   var int32Field: SwiftProtobuf.Google_Protobuf_Int32Value {
@@ -376,7 +376,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearInt32Field() {
     guard _storage.isPresent(hasBit: (1, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 13, type: SwiftProtobuf.Google_Protobuf_Int32Value.self, hasBit: (1, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 13, hasBit: (1, 32))
   }
 
   var uint32Field: SwiftProtobuf.Google_Protobuf_UInt32Value {
@@ -400,7 +400,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearUint32Field() {
     guard _storage.isPresent(hasBit: (1, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 14, type: SwiftProtobuf.Google_Protobuf_UInt32Value.self, hasBit: (1, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 14, hasBit: (1, 64))
   }
 
   var boolField: SwiftProtobuf.Google_Protobuf_BoolValue {
@@ -424,7 +424,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearBoolField() {
     guard _storage.isPresent(hasBit: (1, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 15, type: SwiftProtobuf.Google_Protobuf_BoolValue.self, hasBit: (1, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 15, hasBit: (1, 128))
   }
 
   var stringField: SwiftProtobuf.Google_Protobuf_StringValue {
@@ -448,7 +448,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearStringField() {
     guard _storage.isPresent(hasBit: (2, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 16, type: SwiftProtobuf.Google_Protobuf_StringValue.self, hasBit: (2, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 16, hasBit: (2, 1))
   }
 
   var bytesField: SwiftProtobuf.Google_Protobuf_BytesValue {
@@ -472,7 +472,7 @@ nonisolated struct SwiftProtoTesting_TestWellKnownTypes: @unchecked Swift.Sendab
   mutating func clearBytesField() {
     guard _storage.isPresent(hasBit: (2, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 17, type: SwiftProtobuf.Google_Protobuf_BytesValue.self, hasBit: (2, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 17, hasBit: (2, 2))
   }
 
   /// Part of struct, but useful to be able to test separately

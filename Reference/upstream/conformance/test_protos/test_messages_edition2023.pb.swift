@@ -377,7 +377,7 @@ nonisolated struct ProtobufTestMessages_Editions_TestAllTypesEdition2023: @unche
   mutating func clearOptionalForeignMessage() {
     guard _storage.isPresent(hasBit: (116, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: ProtobufTestMessages_Editions_ForeignMessageEdition2023.self, hasBit: (116, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (116, 1))
   }
 
   var optionalNestedEnum: ProtobufTestMessages_Editions_TestAllTypesEdition2023.NestedEnum {
@@ -1488,7 +1488,7 @@ nonisolated struct ProtobufTestMessages_Editions_TestAllTypesEdition2023: @unche
   mutating func clearGroupLikeType() {
     guard _storage.isPresent(hasBit: (116, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: ProtobufTestMessages_Editions_TestAllTypesEdition2023.GroupLikeType.self, hasBit: (116, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (116, 64))
   }
 
   var delimitedField: ProtobufTestMessages_Editions_TestAllTypesEdition2023.GroupLikeType {
@@ -1512,7 +1512,7 @@ nonisolated struct ProtobufTestMessages_Editions_TestAllTypesEdition2023: @unche
   mutating func clearDelimitedField() {
     guard _storage.isPresent(hasBit: (116, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 5, type: ProtobufTestMessages_Editions_TestAllTypesEdition2023.GroupLikeType.self, hasBit: (116, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 5, hasBit: (116, 128))
   }
 
   /// recursive

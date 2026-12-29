@@ -315,7 +315,7 @@ nonisolated struct Proto2Unittest_TestProto3Optional: @unchecked Swift.Sendable 
   mutating func clearOptionalNestedMessage() {
     guard _storage.isPresent(hasBit: (91, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2Unittest_TestProto3Optional.NestedMessage.self, hasBit: (91, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (91, 1))
   }
 
   var lazyNestedMessage: Proto2Unittest_TestProto3Optional.NestedMessage {
@@ -339,7 +339,7 @@ nonisolated struct Proto2Unittest_TestProto3Optional: @unchecked Swift.Sendable 
   mutating func clearLazyNestedMessage() {
     guard _storage.isPresent(hasBit: (91, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: Proto2Unittest_TestProto3Optional.NestedMessage.self, hasBit: (91, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (91, 2))
   }
 
   var optionalNestedEnum: Proto2Unittest_TestProto3Optional.NestedEnum {
@@ -481,7 +481,7 @@ nonisolated struct Proto2Unittest_TestProto3OptionalMessage: @unchecked Swift.Se
   mutating func clearNestedMessage() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2Unittest_TestProto3OptionalMessage.NestedMessage.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   var optionalNestedMessage: Proto2Unittest_TestProto3OptionalMessage.NestedMessage {
@@ -505,7 +505,7 @@ nonisolated struct Proto2Unittest_TestProto3OptionalMessage: @unchecked Swift.Se
   mutating func clearOptionalNestedMessage() {
     guard _storage.isPresent(hasBit: (0, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: Proto2Unittest_TestProto3OptionalMessage.NestedMessage.self, hasBit: (0, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (0, 2))
   }
 
   nonisolated struct NestedMessage: @unchecked Swift.Sendable {

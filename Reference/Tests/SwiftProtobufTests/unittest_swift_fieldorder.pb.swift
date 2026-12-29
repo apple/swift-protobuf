@@ -169,7 +169,7 @@ nonisolated struct SwiftProtoTesting_Order_TestFieldOrderings: @unchecked Swift.
   mutating func clearOptionalNestedMessage() {
     guard _storage.isPresent(hasBit: (29, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_Order_TestFieldOrderings.NestedMessage.self, hasBit: (29, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (29, 8))
   }
 
   nonisolated enum OneOf_Options: Swift.Equatable, Swift.Sendable {

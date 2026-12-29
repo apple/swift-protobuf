@@ -344,7 +344,7 @@ nonisolated struct ProtobufTestMessages_Proto2_TestAllTypesProto2: @unchecked Sw
   mutating func clearOptionalForeignMessage() {
     guard _storage.isPresent(hasBit: (261, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: ProtobufTestMessages_Proto2_ForeignMessageProto2.self, hasBit: (261, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (261, 1))
   }
 
   var optionalNestedEnum: ProtobufTestMessages_Proto2_TestAllTypesProto2.NestedEnum {
@@ -1481,7 +1481,7 @@ nonisolated struct ProtobufTestMessages_Proto2_TestAllTypesProto2: @unchecked Sw
   mutating func clearData() {
     guard _storage.isPresent(hasBit: (261, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: ProtobufTestMessages_Proto2_TestAllTypesProto2.DataMessage.self, hasBit: (261, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (261, 64))
   }
 
   var multiWordGroupField: ProtobufTestMessages_Proto2_TestAllTypesProto2.MultiWordGroupField {
@@ -1505,7 +1505,7 @@ nonisolated struct ProtobufTestMessages_Proto2_TestAllTypesProto2: @unchecked Sw
   mutating func clearMultiWordGroupField() {
     guard _storage.isPresent(hasBit: (261, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 5, type: ProtobufTestMessages_Proto2_TestAllTypesProto2.MultiWordGroupField.self, hasBit: (261, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 5, hasBit: (261, 128))
   }
 
   /// default values
@@ -2060,7 +2060,7 @@ nonisolated struct ProtobufTestMessages_Proto2_TestAllTypesProto2: @unchecked Sw
   mutating func clearMessageSetCorrect() {
     guard _storage.isPresent(hasBit: (266, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 6, type: ProtobufTestMessages_Proto2_TestAllTypesProto2.MessageSetCorrect.self, hasBit: (266, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 6, hasBit: (266, 2))
   }
 
   nonisolated enum OneOf_OneofField: Swift.Equatable, Swift.Sendable {
@@ -2270,7 +2270,7 @@ nonisolated struct ProtobufTestMessages_Proto2_TestAllTypesProto2: @unchecked Sw
     mutating func clearSubMsg() {
       guard _storage.isPresent(hasBit: (4, 2)) else { return }
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ProtobufTestMessages_Proto2_TestAllTypesProto2.MessageSetCorrect.self, hasBit: (4, 2))
+      _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 2))
     }
 
     init() { self._storage = Self.messageSchema.defaultStorage }
@@ -2443,7 +2443,7 @@ nonisolated struct ProtobufTestMessages_Proto2_UnknownToTestAllTypes: @unchecked
   mutating func clearNestedMessage() {
     guard _storage.isPresent(hasBit: (5, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ProtobufTestMessages_Proto2_ForeignMessageProto2.self, hasBit: (5, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (5, 4))
   }
 
   var optionalGroup: ProtobufTestMessages_Proto2_UnknownToTestAllTypes.OptionalGroup {
@@ -2467,7 +2467,7 @@ nonisolated struct ProtobufTestMessages_Proto2_UnknownToTestAllTypes: @unchecked
   mutating func clearOptionalGroup() {
     guard _storage.isPresent(hasBit: (5, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: ProtobufTestMessages_Proto2_UnknownToTestAllTypes.OptionalGroup.self, hasBit: (5, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (5, 8))
   }
 
   var optionalBool: Bool {
@@ -2925,7 +2925,7 @@ nonisolated struct ProtobufTestMessages_Proto2_TestAllRequiredTypesProto2: @unch
   mutating func clearRequiredForeignMessage() {
     guard _storage.isPresent(hasBit: (156, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: ProtobufTestMessages_Proto2_ForeignMessageProto2.self, hasBit: (156, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (156, 1))
   }
 
   var requiredNestedEnum: ProtobufTestMessages_Proto2_TestAllRequiredTypesProto2.NestedEnum {
@@ -3055,7 +3055,7 @@ nonisolated struct ProtobufTestMessages_Proto2_TestAllRequiredTypesProto2: @unch
   mutating func clearData() {
     guard _storage.isPresent(hasBit: (156, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: ProtobufTestMessages_Proto2_TestAllRequiredTypesProto2.DataMessage.self, hasBit: (156, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (156, 64))
   }
 
   /// default values

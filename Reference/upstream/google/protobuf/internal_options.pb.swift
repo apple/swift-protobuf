@@ -101,7 +101,7 @@ nonisolated struct Pb_InternalFieldOptionsCpp: @unchecked Swift.Sendable {
   mutating func clearMicroString() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Pb_InternalFieldOptionsCpp.MicroString.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   nonisolated struct MicroString: @unchecked Swift.Sendable {

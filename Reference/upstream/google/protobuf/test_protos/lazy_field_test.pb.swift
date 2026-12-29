@@ -59,7 +59,7 @@ nonisolated struct ProtobufLazyTest_TestUnverifiedLazyWithExtensions: @unchecked
   mutating func clearField() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -98,7 +98,7 @@ nonisolated struct ProtobufLazyTest_TestVerifiedLazyWithExtensions: @unchecked S
   mutating func clearField() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -137,7 +137,7 @@ nonisolated struct ProtobufLazyTest_TestEagerWithExtensions: @unchecked Swift.Se
   mutating func clearField() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -176,7 +176,7 @@ nonisolated struct ProtobufLazyTest_TestNestedLazyNested: @unchecked Swift.Senda
   mutating func clearSubmessage() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -251,7 +251,7 @@ nonisolated struct ProtobufLazyTest_TestNestedEagerNested: @unchecked Swift.Send
   mutating func clearSubmessage() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ProtobufLazyTest_LazyTestAllExtensions.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }

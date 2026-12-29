@@ -334,7 +334,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearSingularGroup() {
     guard _storage.isPresent(hasBit: (160, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_Fuzz_Message.SingularGroup.self, hasBit: (160, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (160, 1))
   }
 
   var singularMessage: SwiftProtoTesting_Fuzz_Message {
@@ -3485,7 +3485,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktDuration() {
     guard _storage.isPresent(hasBit: (160, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 6, type: SwiftProtobuf.Google_Protobuf_Duration.self, hasBit: (160, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 6, hasBit: (160, 16))
   }
 
   var wktEmpty: SwiftProtobuf.Google_Protobuf_Empty {
@@ -3509,7 +3509,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktEmpty() {
     guard _storage.isPresent(hasBit: (160, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 7, type: SwiftProtobuf.Google_Protobuf_Empty.self, hasBit: (160, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 7, hasBit: (160, 32))
   }
 
   var wktFieldMask: SwiftProtobuf.Google_Protobuf_FieldMask {
@@ -3554,7 +3554,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktSourceContext() {
     guard _storage.isPresent(hasBit: (160, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 9, type: SwiftProtobuf.Google_Protobuf_SourceContext.self, hasBit: (160, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 9, hasBit: (160, 128))
   }
 
   var wktStruct: SwiftProtobuf.Google_Protobuf_Struct {
@@ -3599,7 +3599,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktTimestamp() {
     guard _storage.isPresent(hasBit: (161, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 11, type: SwiftProtobuf.Google_Protobuf_Timestamp.self, hasBit: (161, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 11, hasBit: (161, 2))
   }
 
   var wktType: SwiftProtobuf.Google_Protobuf_Type {
@@ -3644,7 +3644,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktDoubleValue() {
     guard _storage.isPresent(hasBit: (161, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 13, type: SwiftProtobuf.Google_Protobuf_DoubleValue.self, hasBit: (161, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 13, hasBit: (161, 8))
   }
 
   var wktFloatValue: SwiftProtobuf.Google_Protobuf_FloatValue {
@@ -3668,7 +3668,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktFloatValue() {
     guard _storage.isPresent(hasBit: (161, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 14, type: SwiftProtobuf.Google_Protobuf_FloatValue.self, hasBit: (161, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 14, hasBit: (161, 16))
   }
 
   var wktInt64Value: SwiftProtobuf.Google_Protobuf_Int64Value {
@@ -3692,7 +3692,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktInt64Value() {
     guard _storage.isPresent(hasBit: (161, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 15, type: SwiftProtobuf.Google_Protobuf_Int64Value.self, hasBit: (161, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 15, hasBit: (161, 32))
   }
 
   var wktUint64Value: SwiftProtobuf.Google_Protobuf_UInt64Value {
@@ -3716,7 +3716,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktUint64Value() {
     guard _storage.isPresent(hasBit: (161, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 16, type: SwiftProtobuf.Google_Protobuf_UInt64Value.self, hasBit: (161, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 16, hasBit: (161, 64))
   }
 
   var wktInt32Value: SwiftProtobuf.Google_Protobuf_Int32Value {
@@ -3740,7 +3740,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktInt32Value() {
     guard _storage.isPresent(hasBit: (161, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 17, type: SwiftProtobuf.Google_Protobuf_Int32Value.self, hasBit: (161, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 17, hasBit: (161, 128))
   }
 
   var wktUint32Value: SwiftProtobuf.Google_Protobuf_UInt32Value {
@@ -3764,7 +3764,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktUint32Value() {
     guard _storage.isPresent(hasBit: (162, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 18, type: SwiftProtobuf.Google_Protobuf_UInt32Value.self, hasBit: (162, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 18, hasBit: (162, 1))
   }
 
   var wktBoolValue: SwiftProtobuf.Google_Protobuf_BoolValue {
@@ -3788,7 +3788,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktBoolValue() {
     guard _storage.isPresent(hasBit: (162, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 19, type: SwiftProtobuf.Google_Protobuf_BoolValue.self, hasBit: (162, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 19, hasBit: (162, 2))
   }
 
   var wktStringValue: SwiftProtobuf.Google_Protobuf_StringValue {
@@ -3812,7 +3812,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktStringValue() {
     guard _storage.isPresent(hasBit: (162, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 20, type: SwiftProtobuf.Google_Protobuf_StringValue.self, hasBit: (162, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 20, hasBit: (162, 4))
   }
 
   var wktBytesValue: SwiftProtobuf.Google_Protobuf_BytesValue {
@@ -3836,7 +3836,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearWktBytesValue() {
     guard _storage.isPresent(hasBit: (162, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 21, type: SwiftProtobuf.Google_Protobuf_BytesValue.self, hasBit: (162, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 21, hasBit: (162, 8))
   }
 
   /// Get some coverage for the special message_set_wire_format.
@@ -3861,7 +3861,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearSingularMessageSet() {
     guard _storage.isPresent(hasBit: (162, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 22, type: SwiftProtoTesting_Fuzz_AMessageSetMessage.self, hasBit: (162, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 22, hasBit: (162, 16))
   }
 
   var repeatedMessageSet: [SwiftProtoTesting_Fuzz_AMessageSetMessage] {
@@ -3899,7 +3899,7 @@ nonisolated struct SwiftProtoTesting_Fuzz_Message: @unchecked Swift.Sendable {
   mutating func clearSingularRequiredMessage() {
     guard _storage.isPresent(hasBit: (162, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 23, type: SwiftProtoTesting_Fuzz_MessageWithRequired.self, hasBit: (162, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 23, hasBit: (162, 32))
   }
 
   var repeatedRequiredMessage: [SwiftProtoTesting_Fuzz_MessageWithRequired] {

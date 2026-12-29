@@ -65,7 +65,7 @@ nonisolated struct Proto2Unittest_TestMessageSetContainer: @unchecked Swift.Send
   mutating func clearMessageSet() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2WireformatUnittest_TestMessageSet.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -266,7 +266,7 @@ nonisolated struct Proto2Unittest_TestMessageSetExtension1: @unchecked Swift.Sen
   mutating func clearRecursive() {
     guard _storage.isPresent(hasBit: (4, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Proto2WireformatUnittest_TestMessageSet.self, hasBit: (4, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 2))
   }
 
   var testAliasing: String {

@@ -246,7 +246,7 @@ nonisolated struct SwiftProtoTesting_Proto3_TestAllTypes: @unchecked Swift.Senda
   mutating func clearOptionalNestedMessage() {
     guard _storage.isPresent(hasBit: (89, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_Proto3_TestAllTypes.NestedMessage.self, hasBit: (89, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (89, 1))
   }
 
   var optionalForeignMessage: SwiftProtoTesting_Proto3_ForeignMessage {
@@ -270,7 +270,7 @@ nonisolated struct SwiftProtoTesting_Proto3_TestAllTypes: @unchecked Swift.Senda
   mutating func clearOptionalForeignMessage() {
     guard _storage.isPresent(hasBit: (89, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: SwiftProtoTesting_Proto3_ForeignMessage.self, hasBit: (89, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (89, 2))
   }
 
   var optionalImportMessage: SwiftProtoTesting_Import_ImportMessage {
@@ -294,7 +294,7 @@ nonisolated struct SwiftProtoTesting_Proto3_TestAllTypes: @unchecked Swift.Senda
   mutating func clearOptionalImportMessage() {
     guard _storage.isPresent(hasBit: (89, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: SwiftProtoTesting_Import_ImportMessage.self, hasBit: (89, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (89, 4))
   }
 
   var optionalNestedEnum: SwiftProtoTesting_Proto3_TestAllTypes.NestedEnum {
@@ -335,7 +335,7 @@ nonisolated struct SwiftProtoTesting_Proto3_TestAllTypes: @unchecked Swift.Senda
   mutating func clearOptionalPublicImportMessage() {
     guard _storage.isPresent(hasBit: (89, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: SwiftProtoTesting_Import_PublicImportMessage.self, hasBit: (89, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (89, 8))
   }
 
   /// Repeated

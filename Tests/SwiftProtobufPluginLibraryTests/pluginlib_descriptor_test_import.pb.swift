@@ -141,7 +141,7 @@ nonisolated struct SwiftDescriptorTest_Import_ExtendableOne: @unchecked Swift.Se
   mutating func clearSubMsgField() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftDescriptorTest_Import_ExtendableOne.ExtendableTwo.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   nonisolated struct ExtendableTwo: @unchecked Swift.Sendable {

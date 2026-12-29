@@ -88,7 +88,7 @@ nonisolated struct SwiftProtoTesting_TestMessageSetContainer: @unchecked Swift.S
   mutating func clearMessageSet() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_WireFormat_TestMessageSet.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -155,7 +155,7 @@ nonisolated struct SwiftProtoTesting_TestMessageSetExtension1: @unchecked Swift.
   mutating func clearRecursive() {
     guard _storage.isPresent(hasBit: (4, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_WireFormat_TestMessageSet.self, hasBit: (4, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 2))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }

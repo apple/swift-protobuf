@@ -322,7 +322,7 @@ nonisolated struct SwiftProtoTesting_TestProto3Optional: @unchecked Swift.Sendab
   mutating func clearOptionalNestedMessage() {
     guard _storage.isPresent(hasBit: (90, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_TestProto3Optional.NestedMessage.self, hasBit: (90, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (90, 128))
   }
 
   var optionalNestedEnum: SwiftProtoTesting_TestProto3Optional.NestedEnum {

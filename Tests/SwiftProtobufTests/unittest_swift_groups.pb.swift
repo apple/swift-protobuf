@@ -224,7 +224,7 @@ nonisolated struct SwiftProtoTesting_NestingGroupsMessage: @unchecked Swift.Send
     mutating func clearSubGroup2() {
       guard _storage.isPresent(hasBit: (4, 2)) else { return }
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_NestingGroupsMessage.SubGroup1.SubGroup2.self, hasBit: (4, 2))
+      _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 2))
     }
 
     nonisolated struct SubGroup2: @unchecked Swift.Sendable {
@@ -356,7 +356,7 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
   mutating func clearMyGroup() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_GroupNamesMessage.My_Group.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   var optGroup: SwiftProtoTesting_GroupNamesMessage.OptGroup {
@@ -380,7 +380,7 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
   mutating func clearOptGroup() {
     guard _storage.isPresent(hasBit: (0, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: SwiftProtoTesting_GroupNamesMessage.OptGroup.self, hasBit: (0, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (0, 2))
   }
 
   var emptyJsonGroup: SwiftProtoTesting_GroupNamesMessage.EmptyJsonGroup {
@@ -404,7 +404,7 @@ nonisolated struct SwiftProtoTesting_GroupNamesMessage: @unchecked Swift.Sendabl
   mutating func clearEmptyJsonGroup() {
     guard _storage.isPresent(hasBit: (0, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: SwiftProtoTesting_GroupNamesMessage.EmptyJsonGroup.self, hasBit: (0, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (0, 4))
   }
 
   /// Proto name "my_group", text format name "My_Group", JSON name "myGroup".
@@ -504,7 +504,7 @@ nonisolated struct SwiftProtoTesting_GroupJSONNameCollisions: @unchecked Swift.S
   mutating func clearOptionalGroup() {
     guard _storage.isPresent(hasBit: (8, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_GroupJSONNameCollisions.OptionalGroup.self, hasBit: (8, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (8, 1))
   }
 
   var myGroup: SwiftProtoTesting_GroupJSONNameCollisions.My_Group {
@@ -528,7 +528,7 @@ nonisolated struct SwiftProtoTesting_GroupJSONNameCollisions: @unchecked Swift.S
   mutating func clearMyGroup() {
     guard _storage.isPresent(hasBit: (8, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: SwiftProtoTesting_GroupJSONNameCollisions.My_Group.self, hasBit: (8, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (8, 2))
   }
 
   var other: Int32 {
@@ -639,7 +639,7 @@ nonisolated struct SwiftProtoTesting_GroupReservedTextName: @unchecked Swift.Sen
   mutating func clearOptionalGroup() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_GroupReservedTextName.OptionalGroup.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   nonisolated struct OptionalGroup: @unchecked Swift.Sendable {

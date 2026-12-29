@@ -352,7 +352,7 @@ nonisolated struct Conformance_ConformanceRequest: @unchecked Swift.Sendable {
   mutating func clearJspbEncodingOptions() {
     guard _storage.isPresent(hasBit: (13, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: Conformance_JspbEncodingConfig.self, hasBit: (13, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (13, 1))
   }
 
   /// This can be used in json and text format. If true, testee should print

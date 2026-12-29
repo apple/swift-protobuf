@@ -141,7 +141,7 @@ nonisolated struct ExtendMessage: @unchecked Swift.Sendable {
   mutating func clearE() {
     guard _storage.isPresent(hasBit: (16, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: ExtendMessage.NestedMessage.self, hasBit: (16, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (16, 8))
   }
 
   var repeatedMsg: [TestRepeatedMessage] {

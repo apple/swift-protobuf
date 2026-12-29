@@ -63,7 +63,7 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
   mutating func clearGroupLike() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   /// Not group-like because the field name doesn't match the message type name.
@@ -88,7 +88,7 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
   mutating func clearDelimitedField() {
     guard _storage.isPresent(hasBit: (0, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLikeType.self, hasBit: (0, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (0, 2))
   }
 
   /// Not group-like because the field name doesn't match the message type name.
@@ -113,7 +113,7 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
   mutating func clearNotgrouplike() {
     guard _storage.isPresent(hasBit: (0, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.GroupLike.self, hasBit: (0, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (0, 4))
   }
 
   /// Group-like with an underscore in its name.
@@ -138,7 +138,7 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
   mutating func clearDelimitedGroup() {
     guard _storage.isPresent(hasBit: (0, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.Delimited_Group.self, hasBit: (0, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (0, 8))
   }
 
   /// Group-like with a custom JSON name.
@@ -163,7 +163,7 @@ nonisolated struct SwiftProtoTesting_Delimited_DelimitedNamesMessage: @unchecked
   mutating func clearCustomJson() {
     guard _storage.isPresent(hasBit: (0, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: SwiftProtoTesting_Delimited_DelimitedNamesMessage.CustomJson.self, hasBit: (0, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (0, 16))
   }
 
   nonisolated struct GroupLike: @unchecked Swift.Sendable {

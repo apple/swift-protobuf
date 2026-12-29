@@ -474,7 +474,7 @@ nonisolated struct EditionUnittest_TestAllTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalGroup() {
     guard _storage.isPresent(hasBit: (179, 128)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestAllTypes.OptionalGroup.self, hasBit: (179, 128))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (179, 128))
   }
 
   var optionalNestedMessage: EditionUnittest_TestAllTypes.NestedMessage {
@@ -498,7 +498,7 @@ nonisolated struct EditionUnittest_TestAllTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalNestedMessage() {
     guard _storage.isPresent(hasBit: (180, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: EditionUnittest_TestAllTypes.NestedMessage.self, hasBit: (180, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (180, 1))
   }
 
   var optionalForeignMessage: EditionUnittest_ForeignMessage {
@@ -522,7 +522,7 @@ nonisolated struct EditionUnittest_TestAllTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalForeignMessage() {
     guard _storage.isPresent(hasBit: (180, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: EditionUnittest_ForeignMessage.self, hasBit: (180, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (180, 2))
   }
 
   var optionalImportMessage: Proto2UnittestImport_ImportMessage {
@@ -546,7 +546,7 @@ nonisolated struct EditionUnittest_TestAllTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalImportMessage() {
     guard _storage.isPresent(hasBit: (180, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: Proto2UnittestImport_ImportMessage.self, hasBit: (180, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (180, 4))
   }
 
   var optionalNestedEnum: EditionUnittest_TestAllTypes.NestedEnum {
@@ -667,7 +667,7 @@ nonisolated struct EditionUnittest_TestAllTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalPublicImportMessage() {
     guard _storage.isPresent(hasBit: (181, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: Proto2UnittestImport_PublicImportMessage.self, hasBit: (181, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (181, 1))
   }
 
   var optionalLazyMessage: EditionUnittest_TestAllTypes.NestedMessage {
@@ -691,7 +691,7 @@ nonisolated struct EditionUnittest_TestAllTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalLazyMessage() {
     guard _storage.isPresent(hasBit: (181, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 5, type: EditionUnittest_TestAllTypes.NestedMessage.self, hasBit: (181, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 5, hasBit: (181, 2))
   }
 
   var optionalUnverifiedLazyMessage: EditionUnittest_TestAllTypes.NestedMessage {
@@ -715,7 +715,7 @@ nonisolated struct EditionUnittest_TestAllTypes: @unchecked Swift.Sendable {
   mutating func clearOptionalUnverifiedLazyMessage() {
     guard _storage.isPresent(hasBit: (181, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 6, type: EditionUnittest_TestAllTypes.NestedMessage.self, hasBit: (181, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 6, hasBit: (181, 4))
   }
 
   /// Repeated
@@ -1737,7 +1737,7 @@ nonisolated struct EditionUnittest_TestDeprecatedFields: @unchecked Swift.Sendab
   mutating func clearDeprecatedMessage() {
     guard _storage.isPresent(hasBit: (12, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestAllTypes.NestedMessage.self, hasBit: (12, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (12, 2))
   }
 
   var oneofFields: EditionUnittest_TestDeprecatedFields.OneOf_OneofFields? {
@@ -1974,7 +1974,7 @@ nonisolated struct EditionUnittest_TestGroup: @unchecked Swift.Sendable {
   mutating func clearOptionalGroup() {
     guard _storage.isPresent(hasBit: (4, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestGroup.OptionalGroup.self, hasBit: (4, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 1))
   }
 
   var optionalForeignEnum: EditionUnittest_ForeignEnum {
@@ -2129,7 +2129,7 @@ nonisolated struct EditionUnittest_TestChildExtension: @unchecked Swift.Sendable
   mutating func clearOptionalExtension() {
     guard _storage.isPresent(hasBit: (0, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestAllExtensions.self, hasBit: (0, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 4))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -2228,7 +2228,7 @@ nonisolated struct EditionUnittest_TestChildExtensionData: @unchecked Swift.Send
     mutating func clearDynamic() {
       guard _storage.isPresent(hasBit: (0, 1)) else { return }
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestChildExtensionData.NestedTestAllExtensionsData.NestedDynamicExtensions.self, hasBit: (0, 1))
+      _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
     }
 
     nonisolated struct NestedDynamicExtensions: @unchecked Swift.Sendable {
@@ -3170,7 +3170,7 @@ nonisolated struct EditionUnittest_TestRequired: @unchecked Swift.Sendable {
   mutating func clearOptionalForeign() {
     guard _storage.isPresent(hasBit: (136, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_ForeignMessage.self, hasBit: (136, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (136, 2))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -3425,7 +3425,7 @@ nonisolated struct EditionUnittest_TestNestedRequiredForeign: @unchecked Swift.S
   mutating func clearRequiredEnum() {
     guard _storage.isPresent(hasBit: (4, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 2, type: EditionUnittest_TestRequiredEnum.self, hasBit: (4, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 2, hasBit: (4, 8))
   }
 
   var requiredEnumNoMask: EditionUnittest_TestRequiredEnumNoMask {
@@ -3449,7 +3449,7 @@ nonisolated struct EditionUnittest_TestNestedRequiredForeign: @unchecked Swift.S
   mutating func clearRequiredEnumNoMask() {
     guard _storage.isPresent(hasBit: (4, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 3, type: EditionUnittest_TestRequiredEnumNoMask.self, hasBit: (4, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 3, hasBit: (4, 16))
   }
 
   var requiredEnumMulti: EditionUnittest_TestRequiredEnumMulti {
@@ -3473,7 +3473,7 @@ nonisolated struct EditionUnittest_TestNestedRequiredForeign: @unchecked Swift.S
   mutating func clearRequiredEnumMulti() {
     guard _storage.isPresent(hasBit: (4, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 4, type: EditionUnittest_TestRequiredEnumMulti.self, hasBit: (4, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 4, hasBit: (4, 32))
   }
 
   var requiredNoMask: EditionUnittest_TestRequiredNoMaskMulti {
@@ -3497,7 +3497,7 @@ nonisolated struct EditionUnittest_TestNestedRequiredForeign: @unchecked Swift.S
   mutating func clearRequiredNoMask() {
     guard _storage.isPresent(hasBit: (4, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 5, type: EditionUnittest_TestRequiredNoMaskMulti.self, hasBit: (4, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 5, hasBit: (4, 64))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -3537,7 +3537,7 @@ nonisolated struct EditionUnittest_TestForeignNested: @unchecked Swift.Sendable 
   mutating func clearForeignNested() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestAllTypes.NestedMessage.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -4020,7 +4020,7 @@ nonisolated struct EditionUnittest_TestIsInitialized: @unchecked Swift.Sendable 
     mutating func clearSubGroup() {
       guard _storage.isPresent(hasBit: (0, 1)) else { return }
       SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-      _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestIsInitialized.SubMessage.SubGroup.self, hasBit: (0, 1))
+      _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
     }
 
     nonisolated struct SubGroup: @unchecked Swift.Sendable {
@@ -4109,7 +4109,7 @@ nonisolated struct EditionUnittest_TestDupFieldNumber: @unchecked Swift.Sendable
   mutating func clearFoo() {
     guard _storage.isPresent(hasBit: (4, 2)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestDupFieldNumber.Foo.self, hasBit: (4, 2))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (4, 2))
   }
 
   var bar: EditionUnittest_TestDupFieldNumber.Bar {
@@ -4133,7 +4133,7 @@ nonisolated struct EditionUnittest_TestDupFieldNumber: @unchecked Swift.Sendable
   mutating func clearBar() {
     guard _storage.isPresent(hasBit: (4, 4)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: EditionUnittest_TestDupFieldNumber.Bar.self, hasBit: (4, 4))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (4, 4))
   }
 
   nonisolated struct Foo: @unchecked Swift.Sendable {
@@ -4553,7 +4553,7 @@ nonisolated struct EditionUnittest_TestCamelCaseFieldNames: @unchecked Swift.Sen
   mutating func clearMessageField() {
     guard _storage.isPresent(hasBit: (8, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_ForeignMessage.self, hasBit: (8, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (8, 8))
   }
 
   var stringPieceField: String {
@@ -4752,7 +4752,7 @@ nonisolated struct EditionUnittest_TestFieldOrderings: @unchecked Swift.Sendable
   mutating func clearOptionalNestedMessage() {
     guard _storage.isPresent(hasBit: (12, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestFieldOrderings.NestedMessage.self, hasBit: (12, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (12, 8))
   }
 
   nonisolated struct NestedMessage: @unchecked Swift.Sendable {
@@ -6251,7 +6251,7 @@ nonisolated struct EditionUnittest_TestOneofBackwardsCompatible: @unchecked Swif
   mutating func clearFooGroup() {
     guard _storage.isPresent(hasBit: (4, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: EditionUnittest_TestOneofBackwardsCompatible.FooGroup.self, hasBit: (4, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (4, 8))
   }
 
   nonisolated struct FooGroup: @unchecked Swift.Sendable {
@@ -7314,7 +7314,7 @@ nonisolated struct EditionUnittest_TestDynamicExtensions: @unchecked Swift.Senda
   mutating func clearMessageExtension() {
     guard _storage.isPresent(hasBit: (12, 8)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_ForeignMessage.self, hasBit: (12, 8))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (12, 8))
   }
 
   var dynamicMessageExtension: EditionUnittest_TestDynamicExtensions.DynamicMessageType {
@@ -7338,7 +7338,7 @@ nonisolated struct EditionUnittest_TestDynamicExtensions: @unchecked Swift.Senda
   mutating func clearDynamicMessageExtension() {
     guard _storage.isPresent(hasBit: (12, 16)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: EditionUnittest_TestDynamicExtensions.DynamicMessageType.self, hasBit: (12, 16))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (12, 16))
   }
 
   var repeatedExtension: [String] {
@@ -7963,7 +7963,7 @@ nonisolated struct EditionUnittest_TestMergeException: @unchecked Swift.Sendable
   mutating func clearAllExtensions() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestAllExtensions.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   init() { self._storage = Self.messageSchema.defaultStorage }
@@ -8136,7 +8136,7 @@ nonisolated struct EditionUnittest_TestEagerlyVerifiedLazyMessage: @unchecked Sw
   mutating func clearLazyMessage() {
     guard _storage.isPresent(hasBit: (0, 1)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_TestEagerlyVerifiedLazyMessage.LazyMessage.self, hasBit: (0, 1))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (0, 1))
   }
 
   nonisolated struct LazyMessage: @unchecked Swift.Sendable {
@@ -8434,7 +8434,7 @@ nonisolated struct EditionUnittest_TestHugeFieldNumbers: @unchecked Swift.Sendab
   mutating func clearOptionalMessage() {
     guard _storage.isPresent(hasBit: (20, 32)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 0, type: EditionUnittest_ForeignMessage.self, hasBit: (20, 32))
+    _storage.clearBoxedInlineMessageValue(atIndex: 0, hasBit: (20, 32))
   }
 
   var optionalGroup: EditionUnittest_TestHugeFieldNumbers.OptionalGroup {
@@ -8458,7 +8458,7 @@ nonisolated struct EditionUnittest_TestHugeFieldNumbers: @unchecked Swift.Sendab
   mutating func clearOptionalGroup() {
     guard _storage.isPresent(hasBit: (20, 64)) else { return }
     SwiftProtobuf.MessageStorage.ensureUnique(&_storage)
-    _storage.clearBoxedInlineMessageValue(atIndex: 1, type: EditionUnittest_TestHugeFieldNumbers.OptionalGroup.self, hasBit: (20, 64))
+    _storage.clearBoxedInlineMessageValue(atIndex: 1, hasBit: (20, 64))
   }
 
   var stringStringMap: [String: String] {
