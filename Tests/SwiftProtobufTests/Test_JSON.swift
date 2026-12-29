@@ -946,10 +946,43 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{\"optionalBytes\":\"a\\r\"}")
         assertJSONDecodeFails("{\"optionalBytes\":\"a\\t\"}")
         assertJSONDecodeFails("{\"optionalBytes\":\"a\\\"\"}")
+    }
 
-        // TODO: For completeness, we should support \u1234 escapes
-        // assertJSONDecodeSucceeds("{\"optionalBytes\":\"\u0061\u0062\"}")
-        // assertJSONDecodeFails("{\"optionalBytes\":\"\u1234\u5678\"}")
+    func testOptionalBytes_unicodeEscapes() {
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"\u002Bw=="}"#) {
+            $0.optionalBytes == Data([251])
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"\u002F\u0077\u003d\u003D"}"#) {
+            $0.optionalBytes == Data([255])
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"\u002d\u005F8"}"#) {
+            $0.optionalBytes == Data([251, 255])
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"QUJDREU\u003D"}"#) {
+            $0.optionalBytes == Data([65, 66, 67, 68, 69])
+        }
+        assertJSONDecodeSucceeds(#"{"repeatedBytes":["/w=\u003D", "/w=="]}"#) {
+            $0.repeatedBytes == [Data([255]), Data([255])]
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"Q U\u0049 \u003D "}"#) {
+            $0.optionalBytes == Data([65, 66])
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"QQ\u003D ="}"#) {
+            $0.optionalBytes == Data([65])
+        }
+
+        assertJSONDecodeFails(#"{"optionalBytes":"\u002B\u005F8="}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"Q\u003DQ="}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ=\u0051"}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003D"}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u0020=="}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u0021=="}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u0141="}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003"}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003G"}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003D"#)
     }
 
     func testBytes_shortBase64() {
