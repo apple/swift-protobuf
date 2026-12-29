@@ -24,7 +24,7 @@ import Foundation
 /// header without adding an extra pointer hop or wrapper allocation for extensions.
 ///
 /// This class is not thread-safe; it contains mutable state and participates in nested copy-on-write managed by its
-/// owning `MessageStorage`. Callers must obtain a uniquely referenced instance via `MessageStorage.uniqueRareStorage()`
+/// owning `MessageStorage`. Callers must obtain a uniquely referenced instance via `MutableMessageStorageView.uniqueRareStorage()`
 /// before mutating it.
 @_spi(ForGeneratedCodeOnly)
 public final class RareStorage {

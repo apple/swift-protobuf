@@ -283,12 +283,12 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
             // When weak imports are enabled, we generate different accessors
             // that delegate to a witness to initialize the enum from its raw
             // value and to extract the raw value in the setter.
+            precondition(!ownerUsesInlineStorage, "Inline-stored messages cannot reference weakly-imported enums")
             let hasPresenceArgument = hasFieldPresence ? "" : "hasPresence: false, "
-            let schemaArgument = ownerUsesInlineStorage ? "schema: Self.messageSchema, " : ""
             getCall =
-                "enumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), \(schemaArgument)\(defaultValueArgument)\(hasBitArgument))"
+                "enumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), \(defaultValueArgument)\(hasBitArgument))"
             setCall =
-                "updateEnumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), \(schemaArgument)to: newValue, \(hasPresenceArgument)\(hasBitArgument))"
+                "updateEnumValue(at: \(storageOffsetOrIndex), fieldNumber: \(number), to: newValue, \(hasPresenceArgument)\(hasBitArgument))"
             modifyPrepareCall = nil
             modifyFinishCall = nil
         default:
@@ -377,7 +377,7 @@ class MessageFieldGenerator: FieldGeneratorBase, FieldGenerator {
                     "clearMessageValue(atIndex: \(storageOffsetOrIndex), fieldNumber: \(number), \(hasBitArgument))"
             } else if isInlineSubmessage {
                 clearCall =
-                    "clearBoxedInlineMessageValue(atIndex: \(storageOffsetOrIndex), type: \(swiftType).self, \(hasBitArgument))"
+                    "clearBoxedInlineMessageValue(atIndex: \(storageOffsetOrIndex), \(hasBitArgument))"
             } else {
                 clearCall =
                     "clearValue(\(atLabel): \(storageOffsetOrIndex), type: \(swiftType).self, \(hasBitArgument))"

@@ -683,10 +683,23 @@ public final class MessageSchema: @unchecked Sendable {
         let isMapEntry =
             (schemaBuffer.load(fromByteOffset: 3, as: UInt8.self) & ExtensibilityMode.bitMask)
             == ExtensibilityMode.mapEntry.rawValue
+        var layout = DirectMessageLayout(
+            size: MemoryLayout<MessageStorage>.size,
+            alignment: MemoryLayout<MessageStorage>.alignment,
+            rareOffset: isMapEntry
+                ? MapEntryWorkingSpace.rareOffsetFromBase
+                : MessageStorage.rareOffsetFromElements,
+            inlineBoxStorageOffset: 0
+        )
+        if !isMapEntry, let invokeWitness {
+            withUnsafeMutablePointer(to: &layout) { layoutPtr in
+                invokeWitness(.directMessageGetLayout(result: layoutPtr))
+            }
+        }
         #if arch(wasm32) && compiler(>=6.1) && !_runtime(_multithreaded)
         // Single-threaded WebAssembly: no slot needed.
         #elseif canImport(Darwin)
-        if isMapEntry {
+        if isMapEntry || layout.rareOffset >= 0 {
             self._defaultStorageSlot = nil
         } else {
             let slot = UnsafeMutablePointer<UnsafeRawPointer?>.allocate(capacity: 1)
@@ -837,19 +850,6 @@ public final class MessageSchema: @unchecked Sendable {
             computedSize += bytesCount * MemoryLayout<Data>.stride
         }
 
-        var layout = DirectMessageLayout(
-            size: MemoryLayout<MessageStorage>.size,
-            alignment: MemoryLayout<MessageStorage>.alignment,
-            rareOffset: isMapEntry
-                ? MapEntryWorkingSpace.rareOffsetFromBase
-                : MessageStorage.rareOffsetFromElements,
-            inlineBoxStorageOffset: 0
-        )
-        if !isMapEntry, let invokeWitness {
-            withUnsafeMutablePointer(to: &layout) { layoutPtr in
-                invokeWitness(.directMessageGetLayout(result: layoutPtr))
-            }
-        }
         self.messageSize = layout.size
         self.messageAlignment = layout.alignment
         self.rareOffset = layout.rareOffset

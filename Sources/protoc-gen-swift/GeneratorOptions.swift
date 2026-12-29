@@ -131,6 +131,12 @@ package class GeneratorOptions {
     let importDirective: ImportDirective
     let experimentalStripNonfunctionalCodegen: Bool
     package let experimentalHiddenNames: ExperimentalHiddenNames
+    /// Whether to emit weak-import schema lookup thunks and keep non-bundled messages heap-backed so unused submessage
+    /// types can be dead-stripped by the linker.
+    ///
+    /// Because this option changes the generated struct storage layout of non-bundled messages (`MessageStorage` vs.
+    /// inline storage shapes), it must be set uniformly (all-or-nothing) across all non-bundled proto targets in a
+    /// build graph.
     package let experimentalWeakImports: Bool
     package let generatedCodeInfoCommentPrefix: String?
 

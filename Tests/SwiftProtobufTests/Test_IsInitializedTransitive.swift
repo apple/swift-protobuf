@@ -40,8 +40,8 @@ private let offsetTenRequiredFieldsSchemaString: StaticString =
         #expect(fastSchema.requiredCount == 0)
 
         let storage = MessageStorage.create(schema: fastSchema)
-        #expect(storage.isMessageInitializedShallow)
-        #expect(storage.isMessageInitializedRecursive)
+        #expect(withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedShallow })
+        #expect(withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedRecursive })
     }
 
     @Test func shallowInitializationMultiByteLoop() {
@@ -54,31 +54,31 @@ private let offsetTenRequiredFieldsSchemaString: StaticString =
         #expect(schema.requiredCount == 10)
 
         let storage = MessageStorage.create(schema: schema)
-        #expect(!storage.isMessageInitializedShallow)
+        #expect(!withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedShallow })
 
         // Set all 8 bits in the first byte; still missing bits 8 and 9.
         storage.withUnsafeMutablePointerToElements {
             UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0xff), toByteOffset: 0, as: UInt8.self)
         }
-        #expect(!storage.isMessageInitializedShallow)
+        #expect(!withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedShallow })
 
         // Set bit 8 only; still missing bit 9.
         storage.withUnsafeMutablePointerToElements {
             UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0x01), toByteOffset: 1, as: UInt8.self)
         }
-        #expect(!storage.isMessageInitializedShallow)
+        #expect(!withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedShallow })
 
         // Set bits 8 and 9 (plus an unrelated higher bit in byte 1).
         storage.withUnsafeMutablePointerToElements {
             UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0x83), toByteOffset: 1, as: UInt8.self)
         }
-        #expect(storage.isMessageInitializedShallow)
+        #expect(withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedShallow })
 
         // Clear one bit in the first byte -> must fail.
         storage.withUnsafeMutablePointerToElements {
             UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0xef), toByteOffset: 0, as: UInt8.self)
         }
-        #expect(!storage.isMessageInitializedShallow)
+        #expect(!withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedShallow })
     }
 
     @Test func shallowInitializationRespectsHasBitsOffset() {
@@ -91,21 +91,21 @@ private let offsetTenRequiredFieldsSchemaString: StaticString =
         #expect(schema.requiredCount == 10)
 
         let storage = MessageStorage.create(schema: schema)
-        #expect(!storage.isMessageInitializedShallow)
+        #expect(!withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedShallow })
 
         // Writing 0xff to bytes 0..1 (where a 64-bit scalar lives) must not satisfy required has-bits.
         storage.withUnsafeMutablePointerToElements {
             UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0xff), toByteOffset: 0, as: UInt8.self)
             UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0xff), toByteOffset: 1, as: UInt8.self)
         }
-        #expect(!storage.isMessageInitializedShallow)
+        #expect(!withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedShallow })
 
         // Setting the required has-bits at `hasBitsOffset` (bytes 8 and 9) marks the message initialized.
         storage.withUnsafeMutablePointerToElements {
             UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0xff), toByteOffset: 8, as: UInt8.self)
             UnsafeMutableRawPointer($0).storeBytes(of: UInt8(0x03), toByteOffset: 9, as: UInt8.self)
         }
-        #expect(storage.isMessageInitializedShallow)
+        #expect(withExtendedLifetime(storage) { storage.makeStorageView().isMessageInitializedShallow })
     }
 
     @Test func requiredFieldsInSubmessagesMapsAndExtensions() {

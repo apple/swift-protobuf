@@ -8,7 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 ///
-/// Fixed-size `@frozen` inline storage shapes (`InlineStorage_T0`, `T8`, `T16`, `T24`, `T8_S1`, `T8_D1`) and
+/// Fixed-size `@frozen` inline storage shapes (`InlineStorage_T0`, `T8`, `T16`, `T24`, `T40`, `T8_S1`, `T8_D1`) and
 /// `BoxedInlineStorage` for small messages so they live directly inside their message struct with zero heap
 /// allocations.
 ///
@@ -70,10 +70,12 @@ public final class BoxedInlineStorage<Storage: _InlineMessageStorage>: ManagedBu
     }
 
     @usableFromInline
-    static func create<T>(from value: T) -> BoxedInlineStorage<Storage> {
+    static func create<T: GeneratedMessage>(from value: T) -> BoxedInlineStorage<Storage> {
         assert(
-            MemoryLayout<T>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment
+            !T.messageSchema.isHeapBacked
+                && MemoryLayout<T>.size == MemoryLayout<Storage>.size
+                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         let buffer = create(minimumCapacity: 1) { _ in () }
         let box = unsafeDowncast(buffer, to: BoxedInlineStorage<Storage>.self)
@@ -113,7 +115,8 @@ public final class BoxedInlineStorage<Storage: _InlineMessageStorage>: ManagedBu
 // MARK: - Shared trivial-prefix inline storage helpers
 
 /// Shared implementation of trivial scalar, enum, presence, and oneof accessors for inline storage shapes that carry a
-/// `BitwiseCopyable` trivial prefix buffer (`UInt64`, `(UInt64, UInt64)`, or `(UInt64, UInt64, UInt64)`).
+/// `BitwiseCopyable` trivial prefix buffer (`UInt64`, `(UInt64, UInt64)`, `(UInt64, UInt64, UInt64)`, or
+/// `(UInt64, UInt64, UInt64, UInt64, UInt64)`).
 @_spi(ForGeneratedCodeOnly)
 public protocol _TrivialInlineMessageStorage: _InlineMessageStorage {
     associatedtype TrivialBytes: BitwiseCopyable
@@ -276,28 +279,6 @@ extension _TrivialInlineMessageStorage {
         }
     }
 
-    /// Weak-import enum getter for inline storage.
-    @_alwaysEmitIntoClient @inline(__always)
-    public func enumValue<T: Enum>(
-        at offset: Int,
-        fieldNumber: Int,
-        schema: MessageSchema,
-        default defaultValue: T,
-        hasBit: MessageStorage.HasBit
-    ) -> T {
-        guard isPresent(hasBit: hasBit) else { return defaultValue }
-        let rawValue = withUnsafeBytes(of: trivial) { $0.load(fromByteOffset: offset, as: Int32.self) }
-        return withUnsafeTemporaryAllocation(of: T.self, capacity: 1) { buffer in
-            Self.initializeWeakEnum(
-                rawValue: rawValue,
-                fieldNumber: fieldNumber,
-                schema: schema,
-                into: buffer.baseAddress!
-            )
-            return buffer.baseAddress!.move()
-        }
-    }
-
     // MARK: Has-bit scalar setters and clearers
 
     @_alwaysEmitIntoClient @inline(__always)
@@ -345,23 +326,6 @@ extension _TrivialInlineMessageStorage {
             willBeSet: willBeSet,
             hasBit: hasBit
         )
-    }
-
-    /// Weak-import enum setter for inline storage.
-    @_alwaysEmitIntoClient @inline(__always)
-    public mutating func updateEnumValue<T: Enum>(
-        at offset: Int,
-        fieldNumber: Int,
-        schema: MessageSchema,
-        to newValue: T,
-        hasPresence: Bool = true,
-        hasBit: MessageStorage.HasBit
-    ) {
-        let rawValue = withUnsafePointer(to: newValue) { pointer in
-            Self.extractWeakEnumRawValue(fieldNumber: fieldNumber, schema: schema, from: pointer)
-        }
-        let willBeSet = hasPresence ? true : rawValue != 0
-        updateValue(at: offset, to: rawValue, willBeSet: willBeSet, hasBit: hasBit)
     }
 
     @_alwaysEmitIntoClient @inline(__always)
@@ -496,30 +460,6 @@ extension _TrivialInlineMessageStorage {
         }
     }
 
-    /// Weak-import oneof enum getter for inline storage.
-    @_alwaysEmitIntoClient @inline(__always)
-    public func enumValue<T: Enum>(
-        at offset: Int,
-        fieldNumber: Int,
-        schema: MessageSchema,
-        default defaultValue: T,
-        oneofPresence: MessageStorage.OneofPresence
-    ) -> T {
-        guard populatedOneofMember(at: oneofPresence.offset) == oneofPresence.fieldNumber else {
-            return defaultValue
-        }
-        let rawValue = withUnsafeBytes(of: trivial) { $0.load(fromByteOffset: offset, as: Int32.self) }
-        return withUnsafeTemporaryAllocation(of: T.self, capacity: 1) { buffer in
-            Self.initializeWeakEnum(
-                rawValue: rawValue,
-                fieldNumber: fieldNumber,
-                schema: schema,
-                into: buffer.baseAddress!
-            )
-            return buffer.baseAddress!.move()
-        }
-    }
-
     @_alwaysEmitIntoClient @inline(__always)
     public mutating func updateValue<T: BitwiseCopyable>(
         at offset: Int,
@@ -564,52 +504,6 @@ extension _TrivialInlineMessageStorage {
             oneofPresence: oneofPresence,
             schema: schema
         )
-    }
-
-    /// Weak-import oneof enum setter for inline storage.
-    @_alwaysEmitIntoClient @inline(__always)
-    public mutating func updateEnumValue<T: Enum>(
-        at offset: Int,
-        fieldNumber: Int,
-        schema: MessageSchema,
-        to newValue: T,
-        oneofPresence: MessageStorage.OneofPresence
-    ) {
-        let rawValue = withUnsafePointer(to: newValue) { pointer in
-            Self.extractWeakEnumRawValue(fieldNumber: fieldNumber, schema: schema, from: pointer)
-        }
-        updateValue(at: offset, to: rawValue, oneofPresence: oneofPresence, schema: schema)
-    }
-
-    // MARK: Weak-import enum helpers
-
-    @usableFromInline @inline(never)
-    static func initializeWeakEnum(
-        rawValue: Int32,
-        fieldNumber: Int,
-        schema: MessageSchema,
-        into pointer: UnsafeMutableRawPointer
-    ) {
-        guard let field = schema[fieldNumber: UInt32(fieldNumber)] else {
-            preconditionFailure("Missing schema for field \(fieldNumber)")
-        }
-        schema.enumSchema(for: field).invokeWitness(.enumInitialize(rawValue: rawValue, pointer: pointer))
-    }
-
-    @usableFromInline @inline(never)
-    static func extractWeakEnumRawValue(
-        fieldNumber: Int,
-        schema: MessageSchema,
-        from valuePointer: UnsafeRawPointer
-    ) -> Int32 {
-        guard let field = schema[fieldNumber: UInt32(fieldNumber)] else {
-            preconditionFailure("Missing schema for field \(fieldNumber)")
-        }
-        var rawValue: Int32 = 0
-        withUnsafeMutablePointer(to: &rawValue) { result in
-            schema.enumSchema(for: field).invokeWitness(.enumGetRawValue(pointer: valuePointer, result: result))
-        }
-        return rawValue
     }
 }
 
@@ -945,7 +839,8 @@ public enum InlineMessageWitnesses<T: GeneratedMessage, Storage: _InlineMessageS
     public static func perform(_ operation: MessageWitnessOperation) {
         assert(
             MemoryLayout<T>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment
+                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         switch operation {
         case .directMessageGetLayout(let result):
@@ -1010,8 +905,10 @@ public struct ProtobufMapInlineMessageField<
             return M()
         }
         assert(
-            MemoryLayout<M>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<M>.alignment == MemoryLayout<Storage>.alignment
+            !M.messageSchema.isHeapBacked
+                && MemoryLayout<M>.size == MemoryLayout<Storage>.size
+                && MemoryLayout<M>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         let box = (storage.base + offset).load(as: Unmanaged<BoxedInlineStorage<Storage>>.self)
         return box._withUnsafeGuaranteedRef { boxRef in
@@ -1029,8 +926,10 @@ public struct ProtobufMapInlineMessageField<
     ) {
         assert(!storage.slotsArePreinitialized)
         assert(
-            MemoryLayout<M>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<M>.alignment == MemoryLayout<Storage>.alignment
+            !M.messageSchema.isHeapBacked
+                && MemoryLayout<M>.size == MemoryLayout<Storage>.size
+                && MemoryLayout<M>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         let wasSet = storage.updatePresence(hasBit: hasBit, willBeSet: true)
         let slot = (storage.base + offset).bindMemory(
@@ -1108,8 +1007,10 @@ extension MessageStorage {
         storage storageType: Storage.Type
     ) -> T {
         assert(
-            MemoryLayout<T>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment
+            !T.messageSchema.isHeapBacked
+                && MemoryLayout<T>.size == MemoryLayout<Storage>.size
+                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         let offset = withSchema { $0.byteOffset(ofMessageFieldAtIndex: index) }
         return withUnsafeMutablePointerToElements { elements in
@@ -1134,8 +1035,10 @@ extension MessageStorage {
         storage storageType: Storage.Type
     ) {
         assert(
-            MemoryLayout<T>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment
+            !T.messageSchema.isHeapBacked
+                && MemoryLayout<T>.size == MemoryLayout<Storage>.size
+                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         let offset = withSchema { $0.byteOffset(ofMessageFieldAtIndex: index) }
         let wasSet = updatePresence(hasBit: hasBit, willBeSet: true)
@@ -1160,9 +1063,8 @@ extension MessageStorage {
 
     /// Clears the inline-stored submessage at `index` in the message bucket.
     @_alwaysEmitIntoClient @inline(__always)
-    public func clearBoxedInlineMessageValue<T: GeneratedMessage>(
+    public func clearBoxedInlineMessageValue(
         atIndex index: Int,
-        type: T.Type,
         hasBit: HasBit
     ) {
         guard updatePresence(hasBit: hasBit, willBeSet: false) else { return }
@@ -1194,8 +1096,10 @@ extension MessageStorage {
         let boxPtr = UnsafeRawPointer(slot).load(as: Unmanaged<BoxedInlineStorage<Storage>>.self)
         let elemPtr = boxPtr._withUnsafeGuaranteedRef { $0.unsafeStoragePointer() }
         assert(
-            MemoryLayout<T>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment
+            !T.messageSchema.isHeapBacked
+                && MemoryLayout<T>.size == MemoryLayout<Storage>.size
+                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         return UnsafeMutableRawPointer(elemPtr).bindMemory(to: T.self, capacity: 1)
     }
@@ -1218,8 +1122,10 @@ extension MessageStorage {
         storage storageType: Storage.Type
     ) -> T {
         assert(
-            MemoryLayout<T>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment
+            !T.messageSchema.isHeapBacked
+                && MemoryLayout<T>.size == MemoryLayout<Storage>.size
+                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         let offset = withSchema { $0.byteOffset(ofMessageFieldAtIndex: index) }
         return withUnsafeMutablePointerToElements { elements in
@@ -1245,8 +1151,10 @@ extension MessageStorage {
         storage storageType: Storage.Type
     ) {
         assert(
-            MemoryLayout<T>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment
+            !T.messageSchema.isHeapBacked
+                && MemoryLayout<T>.size == MemoryLayout<Storage>.size
+                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         let offset = withSchema { $0.byteOffset(ofMessageFieldAtIndex: index) }
         let oldFieldNumber = updatePopulatedOneofMember(oneofPresence)
@@ -1297,8 +1205,10 @@ extension MessageStorage {
         let boxPtr = UnsafeRawPointer(slot).load(as: Unmanaged<BoxedInlineStorage<Storage>>.self)
         let elemPtr = boxPtr._withUnsafeGuaranteedRef { $0.unsafeStoragePointer() }
         assert(
-            MemoryLayout<T>.size == MemoryLayout<Storage>.size
-                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment
+            !T.messageSchema.isHeapBacked
+                && MemoryLayout<T>.size == MemoryLayout<Storage>.size
+                && MemoryLayout<T>.alignment == MemoryLayout<Storage>.alignment,
+            "Layout mismatch between caller and defining module (check ExperimentalWeakImports consistency)"
         )
         return UnsafeMutableRawPointer(elemPtr).bindMemory(to: T.self, capacity: 1)
     }

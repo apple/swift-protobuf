@@ -246,6 +246,10 @@ extension Descriptor {
     /// weakly-linked submessages fall back to `SwiftProtobuf_ImplicitWeakMessage`, which relies on 1-pointer
     /// `MessageStorage` layout compatibility. Bundled well-known types live in `SwiftProtobuf` (compiled without weak
     /// imports) and therefore still use inline storage.
+    ///
+    /// - Important: Because non-bundled message struct layout depends on `experimentalWeakImports`, all non-bundled
+    ///   proto targets in a build graph must enable or disable `ExperimentalWeakImports` uniformly (all-or-nothing) to
+    ///   avoid ABI/layout mismatches between defining modules and callers.
     package func inlineStorageKind(experimentalWeakImports: Bool) -> InlineStorageKind? {
         // `swift_protobuf.ImplicitWeakMessage` holds an arbitrary runtime schema passed to `init(schema:)`,
         // and map entries are decoded directly on the stack via `MapEntryWorkingSpace`.
@@ -296,7 +300,7 @@ extension Descriptor {
 
         // Exact alignment-descending `stableSize` matching `MessageSchemaCalculator`:
         // `8-byte -> oneofs -> 4-byte -> 1-byte -> has-bits` (no internal padding between sections).
-        // Any message that would trigger the >8191B oneof fallback already has `stableSize > 24`.
+        // Any message that would trigger the >8191B oneof fallback already has `stableSize > 40`.
         let oneofCount = maxOneofIndex + 1
         let stableSize =
             stable8Count * 8

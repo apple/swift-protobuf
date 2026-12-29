@@ -423,9 +423,6 @@ extension MutableMessageStorageView {
         let pointer = rawPointer(for: field)
         if !isPresent(field) {
             let presence = withSchema { $0.presence(of: field) }
-            if case .oneOfMember(let oneofOffset) = presence {
-                clearPopulatedOneofMember(at: oneofOffset)
-            }
             if submessageSchema.isHeapBacked {
                 let slot = pointer.bindMemory(to: MessageStorage.self, capacity: 1)
                 let storage = MessageStorage.create(schema: submessageSchema)
@@ -451,6 +448,7 @@ extension MutableMessageStorageView {
             case .hasBit(let hasByteOffset, let hasMask):
                 _ = updatePresence(hasBit: (hasByteOffset, hasMask), willBeSet: true)
             case .oneOfMember(let oneofOffset):
+                clearPopulatedOneofMember(at: oneofOffset)
                 _ = updatePopulatedOneofMember((oneofOffset, field.fieldNumber))
             }
         } else if submessageSchema.isHeapBacked {

@@ -343,7 +343,7 @@ extension MessageStorage {
         }
 
         var stack: [Frame] = [Frame(dest: destRoot, source: sourceRoot, nodeIndex: 0, nextChildIndex: 0)]
-        var pendingSubmessages: [(dest: MessageStorage, source: MessageStorage)] = []
+        var pendingMerges: [PendingFieldMaskMerge] = []
 
         while !stack.isEmpty {
             let frameIndex = stack.count - 1
@@ -368,7 +368,7 @@ extension MessageStorage {
                                 field,
                                 from: srcView,
                                 mergeOptions: mergeOptions,
-                                pendingSubmessages: &pendingSubmessages
+                                pendingMerges: &pendingMerges
                             )
                         }
                     } else {
@@ -376,12 +376,12 @@ extension MessageStorage {
                             field,
                             from: nil,
                             mergeOptions: mergeOptions,
-                            pendingSubmessages: &pendingSubmessages
+                            pendingMerges: &pendingMerges
                         )
                     }
                 }
-                if !pendingSubmessages.isEmpty {
-                    drainPendingSubmessageMerges(&pendingSubmessages)
+                if !pendingMerges.isEmpty {
+                    drainPendingMerges(&pendingMerges)
                 }
             } else {
                 // Non-leaf path: already validated as a singular message or group field.
@@ -583,19 +583,31 @@ extension MessageStorage {
         return changed
     }
 
-    /// Iteratively merges all present fields, extensions, and unknown fields for each `(dest, source)` message pair on
-    /// `stack`, matching C++ `Message::MergeFrom` semantics.
-    internal static func drainPendingSubmessageMerges(
-        _ stack: inout [(dest: MessageStorage, source: MessageStorage)]
+    /// Iteratively merges all present fields, extensions, and unknown fields for each pending message or `RareStorage`
+    /// pair on `stack`, matching C++ `Message::MergeFrom` semantics in O(1) native stack depth (including deeply nested
+    /// heap-backed and extensible inline-backed extension/MessageSet graphs).
+    internal static func drainPendingMerges(
+        _ stack: inout [PendingFieldMaskMerge]
     ) {
-        while let (dest, source) = stack.popLast() {
-            dest.withUniqueMutableStorageView { destView in
-                source.withStorageView { srcView in
-                    destView.mergeAllPresentFieldsStep(from: srcView, pendingSubmessages: &stack)
+        while let item = stack.popLast() {
+            switch item {
+            case .message(let dest, let source):
+                dest.withUniqueMutableStorageView { destView in
+                    source.withStorageView { srcView in
+                        destView.mergeAllPresentFieldsStep(from: srcView, pendingMerges: &stack)
+                    }
                 }
+            case .rare(let dest, let source):
+                dest.mergeAllPresentExtensions(from: source, pendingMerges: &stack)
             }
         }
     }
+}
+
+/// Worklist entry for iterative `FieldMask` whole-message and extension merges.
+internal enum PendingFieldMaskMerge {
+    case message(dest: MessageStorage, source: MessageStorage)
+    case rare(dest: RareStorage, source: RareStorage)
 }
 
 extension MessageStorageView {
@@ -649,7 +661,7 @@ extension MutableMessageStorageView {
         nodeIndex: Int = 0,
         mergeOptions: Google_Protobuf_FieldMask.MergeOptions
     ) {
-        var pendingSubmessages: [(dest: MessageStorage, source: MessageStorage)] = []
+        var pendingMerges: [PendingFieldMaskMerge] = []
         var childIndex = 0
         while let child = trie.nodes[nodeIndex].children.child(at: childIndex) {
             childIndex &+= 1
@@ -660,10 +672,10 @@ extension MutableMessageStorageView {
                     field,
                     from: source,
                     mergeOptions: mergeOptions,
-                    pendingSubmessages: &pendingSubmessages
+                    pendingMerges: &pendingMerges
                 )
-                if !pendingSubmessages.isEmpty {
-                    MessageStorage.drainPendingSubmessageMerges(&pendingSubmessages)
+                if !pendingMerges.isEmpty {
+                    MessageStorage.drainPendingMerges(&pendingMerges)
                 }
             } else {
                 // Non-leaf path: already validated as a singular message or group field.
@@ -694,7 +706,7 @@ extension MutableMessageStorageView {
         _ field: MessageSchema.Field,
         from source: MessageStorageView?,
         mergeOptions: Google_Protobuf_FieldMask.MergeOptions,
-        pendingSubmessages: inout [(dest: MessageStorage, source: MessageStorage)]
+        pendingMerges: inout [PendingFieldMaskMerge]
     ) {
         let sourceIsPresent = source?.isPresent(field) ?? false
         switch field.fieldMode.cardinality {
@@ -704,7 +716,7 @@ extension MutableMessageStorageView {
                     field,
                     from: source!,
                     replace: mergeOptions.replaceRepeatedFields || !isPresent(field),
-                    pendingSubmessages: &pendingSubmessages
+                    pendingMerges: &pendingMerges
                 )
             } else if mergeOptions.replaceRepeatedFields {
                 clearFieldForMask(field)
@@ -724,7 +736,7 @@ extension MutableMessageStorageView {
                         mergePresentSingularMessageField(
                             field,
                             from: source!,
-                            pendingSubmessages: &pendingSubmessages
+                            pendingMerges: &pendingMerges
                         )
                     } else {
                         copySingularMessageField(field, from: source!)
@@ -861,18 +873,18 @@ extension MutableMessageStorageView {
     }
 
     /// Merges all present fields, extensions, and unknown fields from `source` into `self`, matching C++
-    /// `Message::MergeFrom` semantics, using an iterative worklist for heap-backed nested submessages.
+    /// `Message::MergeFrom` semantics, using an iterative worklist for nested submessages and extensions.
     internal func mergeAllPresentFields(from source: MessageStorageView) {
-        var pendingSubmessages: [(dest: MessageStorage, source: MessageStorage)] = []
-        mergeAllPresentFieldsStep(from: source, pendingSubmessages: &pendingSubmessages)
-        if !pendingSubmessages.isEmpty {
-            MessageStorage.drainPendingSubmessageMerges(&pendingSubmessages)
+        var pendingMerges: [PendingFieldMaskMerge] = []
+        mergeAllPresentFieldsStep(from: source, pendingMerges: &pendingMerges)
+        if !pendingMerges.isEmpty {
+            MessageStorage.drainPendingMerges(&pendingMerges)
         }
     }
 
     internal func mergeAllPresentFieldsStep(
         from source: MessageStorageView,
-        pendingSubmessages: inout [(dest: MessageStorage, source: MessageStorage)]
+        pendingMerges: inout [PendingFieldMaskMerge]
     ) {
         var iterator = withSchema { $0.makeFieldIterator() }
         while let field = iterator.next() {
@@ -884,7 +896,7 @@ extension MutableMessageStorageView {
                     field,
                     from: source,
                     replace: !isPresent(field),
-                    pendingSubmessages: &pendingSubmessages
+                    pendingMerges: &pendingMerges
                 )
 
             case .scalar:
@@ -894,7 +906,7 @@ extension MutableMessageStorageView {
                         mergePresentSingularMessageField(
                             field,
                             from: source,
-                            pendingSubmessages: &pendingSubmessages
+                            pendingMerges: &pendingMerges
                         )
                     } else {
                         copySingularMessageField(field, from: source)
@@ -909,12 +921,15 @@ extension MutableMessageStorageView {
             }
         }
 
-        if let sourceRare = source.rareStorage {
-            if sourceRare.hasExtensions {
-                uniqueRareStorage().mergeAllPresentExtensions(from: sourceRare)
-            }
+        if let sourceRare = source.rareStorage,
+            sourceRare.hasExtensions || !sourceRare.unknownFields.data.isEmpty
+        {
+            let destRare = uniqueRareStorage()
             if !sourceRare.unknownFields.data.isEmpty {
-                uniqueRareStorage().unknownFields.append(protobufData: sourceRare.unknownFields.data)
+                destRare.unknownFields.append(protobufData: sourceRare.unknownFields.data)
+            }
+            if sourceRare.hasExtensions {
+                pendingMerges.append(.rare(dest: destRare, source: sourceRare))
             }
         }
     }
@@ -922,26 +937,36 @@ extension MutableMessageStorageView {
     private func mergePresentSingularMessageField(
         _ field: MessageSchema.Field,
         from source: MessageStorageView,
-        pendingSubmessages: inout [(dest: MessageStorage, source: MessageStorage)]
+        pendingMerges: inout [PendingFieldMaskMerge]
     ) {
         if let srcSub = source.heapStorage(forAssumedPresentSingularMessageField: field)?.takeUnretainedValue(),
             let destSub = uniqueHeapStorage(forSingularMessageField: field)?.takeUnretainedValue()
         {
-            pendingSubmessages.append((dest: destSub, source: srcSub))
+            pendingMerges.append(.message(dest: destSub, source: srcSub))
             return
         }
-        var srcCopy = source.singularSubmessageStorageView(forAssumedPresentField: field)
-        withUnsafeMutablePointer(to: &srcCopy) { srcPtr in
-            visitMutableSingularMessageField(
-                field,
-                context: UnsafeMutableRawPointer(srcPtr),
-                visitor: { destSub, rawSrc in
-                    destSub.pointee.mergeAllPresentFields(
-                        from: rawSrc.assumingMemoryBound(to: MessageStorageView.self).pointee
-                    )
-                    return true
-                }
-            )
+        let srcCopy = source.singularSubmessageStorageView(forAssumedPresentField: field)
+        withUnsafeMutablePointer(to: &pendingMerges) { pendingPtr in
+            var ctx = (source: srcCopy, pendingPtr: pendingPtr)
+            withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                visitMutableSingularMessageField(
+                    field,
+                    context: UnsafeMutableRawPointer(ctxPtr),
+                    visitor: { destSub, rawCtx in
+                        let c = rawCtx.assumingMemoryBound(
+                            to: (
+                                source: MessageStorageView,
+                                pendingPtr: UnsafeMutablePointer<[PendingFieldMaskMerge]>
+                            ).self
+                        )
+                        destSub.pointee.mergeAllPresentFieldsStep(
+                            from: c.pointee.source,
+                            pendingMerges: &c.pointee.pendingPtr.pointee
+                        )
+                        return true
+                    }
+                )
+            }
         }
     }
 
@@ -950,7 +975,7 @@ extension MutableMessageStorageView {
         _ field: MessageSchema.Field,
         from source: MessageStorageView,
         replace: Bool,
-        pendingSubmessages: inout [(dest: MessageStorage, source: MessageStorage)]
+        pendingMerges: inout [PendingFieldMaskMerge]
     ) {
         switch field.fieldMode.cardinality {
         case .map:
@@ -1045,35 +1070,50 @@ extension MutableMessageStorageView {
                                 toRepeatedMessageField: field
                             )?.takeUnretainedValue()
                         {
-                            pendingSubmessages.append((dest: destElem, source: srcElem))
+                            pendingMerges.append(.message(dest: destElem, source: srcElem))
                             continue
                         }
-                        var outerCtx = (destView: self, field: field)
-                        withUnsafeMutablePointer(to: &outerCtx) { outerPtr in
-                            source.visitAssumedPresentRepeatedMessageElement(
-                                at: i,
-                                in: field,
-                                context: UnsafeMutableRawPointer(outerPtr),
-                                visitor: { srcElem, rawOuter in
-                                    let outer = rawOuter.assumingMemoryBound(
-                                        to: (destView: MutableMessageStorageView, field: MessageSchema.Field).self
-                                    )
-                                    var srcCopy = srcElem.pointee
-                                    withUnsafeMutablePointer(to: &srcCopy) { srcPtr in
-                                        outer.pointee.destView.visitNewlyAppendedRepeatedMessageElement(
-                                            in: outer.pointee.field,
-                                            context: UnsafeMutableRawPointer(srcPtr),
-                                            visitor: { destElem, rawSrc in
-                                                destElem.pointee.mergeAllPresentFields(
-                                                    from: rawSrc.assumingMemoryBound(to: MessageStorageView.self)
-                                                        .pointee
-                                                )
-                                                return true
-                                            }
+                        withUnsafeMutablePointer(to: &pendingMerges) { pendingPtr in
+                            var outerCtx = (destView: self, field: field, pendingPtr: pendingPtr)
+                            withUnsafeMutablePointer(to: &outerCtx) { outerPtr in
+                                source.visitAssumedPresentRepeatedMessageElement(
+                                    at: i,
+                                    in: field,
+                                    context: UnsafeMutableRawPointer(outerPtr),
+                                    visitor: { srcElem, rawOuter in
+                                        let outer = rawOuter.assumingMemoryBound(
+                                            to: (
+                                                destView: MutableMessageStorageView,
+                                                field: MessageSchema.Field,
+                                                pendingPtr: UnsafeMutablePointer<[PendingFieldMaskMerge]>
+                                            ).self
                                         )
+                                        var innerCtx = (
+                                            source: srcElem.pointee,
+                                            pendingPtr: outer.pointee.pendingPtr
+                                        )
+                                        withUnsafeMutablePointer(to: &innerCtx) { innerPtr in
+                                            outer.pointee.destView.visitNewlyAppendedRepeatedMessageElement(
+                                                in: outer.pointee.field,
+                                                context: UnsafeMutableRawPointer(innerPtr),
+                                                visitor: { destElem, rawInner in
+                                                    let inner = rawInner.assumingMemoryBound(
+                                                        to: (
+                                                            source: MessageStorageView,
+                                                            pendingPtr: UnsafeMutablePointer<[PendingFieldMaskMerge]>
+                                                        ).self
+                                                    )
+                                                    destElem.pointee.mergeAllPresentFieldsStep(
+                                                        from: inner.pointee.source,
+                                                        pendingMerges: &inner.pointee.pendingPtr.pointee
+                                                    )
+                                                    return true
+                                                }
+                                            )
+                                        }
                                     }
-                                }
-                            )
+                                )
+                            }
                         }
                     }
                 }
@@ -1219,7 +1259,14 @@ extension MutableMessageStorageView {
 
 extension RareStorage {
     /// Merges all extension values from `source` into this storage, matching C++ `ExtensionSet::MergeFrom` semantics.
-    internal func mergeAllPresentExtensions(from source: RareStorage) {
+    ///
+    /// Nested heap-backed message extensions and any nested `RareStorage` on inline-backed message extensions (such as
+    /// `MessageSet` or extensible inline messages) are pushed onto `pendingMerges` so arbitrarily deep extension graphs
+    /// merge iteratively in O(1) native stack depth.
+    internal func mergeAllPresentExtensions(
+        from source: RareStorage,
+        pendingMerges: inout [PendingFieldMaskMerge]
+    ) {
         // `self` is mutated while `source`'s values are borrowed, so they must not be the same storage.
         assert(source !== self, "Cannot merge extension storage into itself")
         source.forEachStoredValue { fieldNumber, srcValue in
@@ -1278,35 +1325,147 @@ extension RareStorage {
                             }
                             let subSchema = ext.messageSchema
                             destValue.withUnsafeMutableStoragePointer { destPtr in
-                                var outerCtx = (destPtr: destPtr, schema: subSchema)
-                                withUnsafeMutablePointer(to: &outerCtx) { outerPtr in
-                                    for i in 0..<count {
-                                        srcValue.visitRepeatedMessageElementStorageView(
-                                            at: i,
-                                            context: UnsafeMutableRawPointer(outerPtr),
-                                            visitor: { srcElem, rawOuter in
-                                                let outer = rawOuter.assumingMemoryBound(
-                                                    to: (destPtr: UnsafeMutableRawPointer, schema: MessageSchema).self
+                                if subSchema.isHeapBacked {
+                                    srcValue.withUnsafeStoragePointer { srcPtr in
+                                        for i in 0..<count {
+                                            var srcStorage: Unmanaged<MessageStorage>?
+                                            withUnsafeMutablePointer(to: &srcStorage) {
+                                                subSchema.invokeWitness(
+                                                    .arrayElementGetHeapStorage(
+                                                        pointer: srcPtr,
+                                                        index: i,
+                                                        result: $0
+                                                    )
                                                 )
-                                                var srcCopy = srcElem.pointee
-                                                withUnsafeMutablePointer(to: &srcCopy) { srcPtr in
-                                                    outer.pointee.schema.invokeWitness(
-                                                        .arrayAppendAndVisit(
-                                                            pointer: outer.pointee.destPtr,
-                                                            context: UnsafeMutableRawPointer(srcPtr),
-                                                            visitor: { destElem, rawSrc in
-                                                                destElem.pointee.mergeAllPresentFields(
-                                                                    from: rawSrc.assumingMemoryBound(
-                                                                        to: MessageStorageView.self
-                                                                    ).pointee
-                                                                )
-                                                                return true
-                                                            }
+                                            }
+                                            if let srcStorage {
+                                                var destStorage: Unmanaged<MessageStorage>?
+                                                withUnsafeMutablePointer(to: &destStorage) {
+                                                    subSchema.invokeWitness(
+                                                        .arrayAppendUniqueHeapStorage(
+                                                            pointer: destPtr,
+                                                            result: $0
                                                         )
                                                     )
                                                 }
+                                                if let destStorage {
+                                                    pendingMerges.append(
+                                                        .message(
+                                                            dest: destStorage.takeUnretainedValue(),
+                                                            source: srcStorage.takeUnretainedValue()
+                                                        )
+                                                    )
+                                                    continue
+                                                }
                                             }
+                                            withUnsafeMutablePointer(to: &pendingMerges) { pendingPtr in
+                                                var outerCtx = (
+                                                    destPtr: destPtr,
+                                                    schema: subSchema,
+                                                    pendingPtr: pendingPtr
+                                                )
+                                                withUnsafeMutablePointer(to: &outerCtx) { outerPtr in
+                                                    srcValue.visitRepeatedMessageElementStorageView(
+                                                        at: i,
+                                                        context: UnsafeMutableRawPointer(outerPtr),
+                                                        visitor: { srcElem, rawOuter in
+                                                            let outer = rawOuter.assumingMemoryBound(
+                                                                to: (
+                                                                    destPtr: UnsafeMutableRawPointer,
+                                                                    schema: MessageSchema,
+                                                                    pendingPtr: UnsafeMutablePointer<
+                                                                        [PendingFieldMaskMerge]
+                                                                    >
+                                                                ).self
+                                                            )
+                                                            var innerCtx = (
+                                                                source: srcElem.pointee,
+                                                                pendingPtr: outer.pointee.pendingPtr
+                                                            )
+                                                            withUnsafeMutablePointer(to: &innerCtx) { innerPtr in
+                                                                outer.pointee.schema.invokeWitness(
+                                                                    .arrayAppendAndVisit(
+                                                                        pointer: outer.pointee.destPtr,
+                                                                        context: UnsafeMutableRawPointer(innerPtr),
+                                                                        visitor: { destElem, rawInner in
+                                                                            let inner = rawInner.assumingMemoryBound(
+                                                                                to: (
+                                                                                    source: MessageStorageView,
+                                                                                    pendingPtr: UnsafeMutablePointer<
+                                                                                        [PendingFieldMaskMerge]
+                                                                                    >
+                                                                                ).self
+                                                                            )
+                                                                            destElem.pointee.mergeAllPresentFieldsStep(
+                                                                                from: inner.pointee.source,
+                                                                                pendingMerges:
+                                                                                    &inner.pointee.pendingPtr.pointee
+                                                                            )
+                                                                            return true
+                                                                        }
+                                                                    )
+                                                                )
+                                                            }
+                                                        }
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    withUnsafeMutablePointer(to: &pendingMerges) { pendingPtr in
+                                        var outerCtx = (
+                                            destPtr: destPtr,
+                                            schema: subSchema,
+                                            pendingPtr: pendingPtr
                                         )
+                                        withUnsafeMutablePointer(to: &outerCtx) { outerPtr in
+                                            for i in 0..<count {
+                                                srcValue.visitRepeatedMessageElementStorageView(
+                                                    at: i,
+                                                    context: UnsafeMutableRawPointer(outerPtr),
+                                                    visitor: { srcElem, rawOuter in
+                                                        let outer = rawOuter.assumingMemoryBound(
+                                                            to: (
+                                                                destPtr: UnsafeMutableRawPointer,
+                                                                schema: MessageSchema,
+                                                                pendingPtr: UnsafeMutablePointer<
+                                                                    [PendingFieldMaskMerge]
+                                                                >
+                                                            ).self
+                                                        )
+                                                        var innerCtx = (
+                                                            source: srcElem.pointee,
+                                                            pendingPtr: outer.pointee.pendingPtr
+                                                        )
+                                                        withUnsafeMutablePointer(to: &innerCtx) { innerPtr in
+                                                            outer.pointee.schema.invokeWitness(
+                                                                .arrayAppendAndVisit(
+                                                                    pointer: outer.pointee.destPtr,
+                                                                    context: UnsafeMutableRawPointer(innerPtr),
+                                                                    visitor: { destElem, rawInner in
+                                                                        let inner = rawInner.assumingMemoryBound(
+                                                                            to: (
+                                                                                source: MessageStorageView,
+                                                                                pendingPtr: UnsafeMutablePointer<
+                                                                                    [PendingFieldMaskMerge]
+                                                                                >
+                                                                            ).self
+                                                                        )
+                                                                        destElem.pointee.mergeAllPresentFieldsStep(
+                                                                            from: inner.pointee.source,
+                                                                            pendingMerges:
+                                                                                &inner.pointee.pendingPtr.pointee
+                                                                        )
+                                                                        return true
+                                                                    }
+                                                                )
+                                                            )
+                                                        }
+                                                    }
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -1350,24 +1509,45 @@ extension RareStorage {
                                 return false
                             }
                             let subSchema = ext.messageSchema
-                            destValue.withUnsafeMutableStoragePointer { destPtr in
-                                srcValue.withSingularMessageStorageView { srcSub in
-                                    var srcCopy = srcSub
-                                    withUnsafeMutablePointer(to: &srcCopy) { srcPtr in
-                                        subSchema.invokeWitness(
-                                            .directMessageWithMutableStorageView(
-                                                pointer: destPtr,
-                                                context: UnsafeMutableRawPointer(srcPtr),
-                                                visitor: { destSub, rawSrc in
-                                                    destSub.pointee.mergeAllPresentFields(
-                                                        from: rawSrc.assumingMemoryBound(
-                                                            to: MessageStorageView.self
-                                                        ).pointee
+                            if subSchema.isHeapBacked {
+                                let destSub: MessageStorage = destValue.withUnsafeMutableStoragePointer { destPtr in
+                                    let slot = destPtr.bindMemory(to: MessageStorage.self, capacity: 1)
+                                    MessageStorage.ensureUnique(&slot.pointee)
+                                    return slot.pointee
+                                }
+                                let srcSub: MessageStorage = srcValue.withUnsafeStoragePointer { srcPtr in
+                                    srcPtr.load(as: Unmanaged<MessageStorage>.self).takeUnretainedValue()
+                                }
+                                pendingMerges.append(.message(dest: destSub, source: srcSub))
+                            } else {
+                                withUnsafeMutablePointer(to: &pendingMerges) { pendingPtr in
+                                    destValue.withUnsafeMutableStoragePointer { destPtr in
+                                        srcValue.withSingularMessageStorageView { srcSub in
+                                            var innerCtx = (source: srcSub, pendingPtr: pendingPtr)
+                                            withUnsafeMutablePointer(to: &innerCtx) { innerPtr in
+                                                subSchema.invokeWitness(
+                                                    .directMessageWithMutableStorageView(
+                                                        pointer: destPtr,
+                                                        context: UnsafeMutableRawPointer(innerPtr),
+                                                        visitor: { destSub, rawInner in
+                                                            let inner = rawInner.assumingMemoryBound(
+                                                                to: (
+                                                                    source: MessageStorageView,
+                                                                    pendingPtr: UnsafeMutablePointer<
+                                                                        [PendingFieldMaskMerge]
+                                                                    >
+                                                                ).self
+                                                            )
+                                                            destSub.pointee.mergeAllPresentFieldsStep(
+                                                                from: inner.pointee.source,
+                                                                pendingMerges: &inner.pointee.pendingPtr.pointee
+                                                            )
+                                                            return true
+                                                        }
                                                     )
-                                                    return true
-                                                }
-                                            )
-                                        )
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             }

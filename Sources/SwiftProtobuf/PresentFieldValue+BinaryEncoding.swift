@@ -317,7 +317,15 @@ extension PresentFieldValue {
                             value: UInt64(encoder.usedCount - mark)
                         )
                     }
-                    continue
+                } else {
+                    try serializeRepeatedSubmessageElementViaVisitor(
+                        at: index,
+                        submessageSchema: submessageSchema,
+                        fieldNumber: fieldNumber,
+                        isGroup: isGroup,
+                        into: &encoder,
+                        options: options
+                    )
                 }
             }
             return
@@ -330,6 +338,66 @@ extension PresentFieldValue {
             into: &encoder,
             options: options
         )
+    }
+
+    @inline(never)
+    private func serializeRepeatedSubmessageElementViaVisitor(
+        at index: Int,
+        submessageSchema: MessageSchema,
+        fieldNumber: Int,
+        isGroup: Bool,
+        into encoder: inout BinaryEncoder,
+        options: BinaryEncodingOptions
+    ) throws {
+        try withUnsafeMutablePointer(to: &encoder) { encoderPtr in
+            var ctx = RepeatedBinaryEncodeContext(encoderPtr: encoderPtr, options: options, error: nil)
+            try withUnsafeMutablePointer(to: &ctx) { ctxPtr in
+                let visitor: MessageWitnessOperation.StorageViewVisitor = { view, rawCtx in
+                    let ctx = rawCtx.assumingMemoryBound(to: RepeatedBinaryEncodeContext.self)
+                    do {
+                        try view.pointee.serializeBytes(
+                            into: &ctx.pointee.encoderPtr.pointee,
+                            options: ctx.pointee.options
+                        )
+                    } catch {
+                        ctx.pointee.error = error
+                    }
+                }
+                if isGroup {
+                    try encoderPtr.pointee.prependTag(fieldNumber: fieldNumber, wireFormat: .endGroup)
+                    var req = ArrayElementVisitRequest(
+                        index: index,
+                        context: UnsafeMutableRawPointer(ctxPtr),
+                        visitor: visitor
+                    )
+                    withUnsafePointer(to: &req) { reqPtr in
+                        submessageSchema.invokeWitness(
+                            .arrayElementWithStorageView(pointer: pointer, request: reqPtr)
+                        )
+                    }
+                    if let error = ctxPtr.pointee.error { throw error }
+                    try encoderPtr.pointee.prependTag(fieldNumber: fieldNumber, wireFormat: .startGroup)
+                } else {
+                    let mark = encoderPtr.pointee.usedCount
+                    var req = ArrayElementVisitRequest(
+                        index: index,
+                        context: UnsafeMutableRawPointer(ctxPtr),
+                        visitor: visitor
+                    )
+                    withUnsafePointer(to: &req) { reqPtr in
+                        submessageSchema.invokeWitness(
+                            .arrayElementWithStorageView(pointer: pointer, request: reqPtr)
+                        )
+                    }
+                    if let error = ctxPtr.pointee.error { throw error }
+                    try encoderPtr.pointee.prependFieldVarInt(
+                        fieldNumber: fieldNumber,
+                        wireFormat: .lengthDelimited,
+                        value: UInt64(encoderPtr.pointee.usedCount - mark)
+                    )
+                }
+            }
+        }
     }
 
     private struct RepeatedBinaryEncodeContext {

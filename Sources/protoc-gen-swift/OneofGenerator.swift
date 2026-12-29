@@ -362,11 +362,11 @@ class OneofGenerator {
             // When weak imports are enabled, we generate different accessors
             // that delegate to a witness to initialize the enum from its raw
             // value and to extract the raw value in the setter.
-            let schemaArgument = ownerUsesInlineStorage ? "schema: Self.messageSchema, " : ""
+            precondition(!ownerUsesInlineStorage, "Inline-stored messages cannot reference weakly-imported enums")
             getCall =
-                "enumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), \(schemaArgument)\(defaultValueArgument)oneofPresence: \(oneofPresence))"
+                "enumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), \(defaultValueArgument)oneofPresence: \(oneofPresence))"
             setCall =
-                "updateEnumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), \(schemaArgument)to: newValue, oneofPresence: \(oneofPresence))"
+                "updateEnumValue(at: \(field.storageOffsetOrIndex), fieldNumber: \(field.number), to: newValue, oneofPresence: \(oneofPresence))"
             modifyPrepareCall = nil
             modifyFinishCall = nil
         default:

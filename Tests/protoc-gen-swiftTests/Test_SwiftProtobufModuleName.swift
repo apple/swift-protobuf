@@ -184,7 +184,7 @@ func `generated code uses the custom SwiftProtobuf module name`(weakImports: Boo
     // Bundled inline WKT fields must use strong boxed-inline accessors, never weak dlsym lookup.
     #expect(pbSwift.contains("boxedInlineMessageValue(atIndex: 0, hasBit:"))
     #expect(
-        pbSwift.contains("clearBoxedInlineMessageValue(atIndex: 0, type: SwiftProtobuf.Google_Protobuf_Timestamp.self")
+        pbSwift.contains("clearBoxedInlineMessageValue(atIndex: 0, hasBit:")
     )
     #expect(!pbSwift.contains("boxedInlineMessageValue(atIndex: 0, fieldNumber:"))
     #expect(!pbSwift.contains("Google_Protobuf_Timestamp_getMessageSchema"))

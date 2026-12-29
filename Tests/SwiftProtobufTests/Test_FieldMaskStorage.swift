@@ -333,6 +333,241 @@ private struct KelvinMessage: @unchecked Sendable, GeneratedMessage {
         #expect(!kelvinTrimmed)
         #expect(kelvinDst.k == 42)
     }
+
+    @Test func fieldMaskOnInlineRootAndSharedParentWithBoxedInlineSubmessage() throws {
+        // 1. FieldMask merge & trim directly on an inline-stored root message (`Google_Protobuf_Timestamp`).
+        var tsDst = Google_Protobuf_Timestamp.with {
+            $0.seconds = 100
+            $0.nanos = 456
+        }
+        let tsSrc = Google_Protobuf_Timestamp.with {
+            $0.seconds = 999
+            $0.nanos = 789
+        }
+        try tsDst.merge(from: tsSrc, fieldMask: .init(protoPaths: ["seconds"]))
+        #expect(tsDst.seconds == 999)
+        #expect(tsDst.nanos == 456)
+
+        let tsSnapshot = tsDst
+        let tsChanged = tsDst.trim(keeping: .init(protoPaths: ["seconds"]))
+        #expect(tsChanged)
+        #expect(tsDst.seconds == 999)
+        #expect(tsDst.nanos == 0)
+        #expect(tsSnapshot.nanos == 456)
+        let tsSecondTrim = tsDst.trim(keeping: .init(protoPaths: ["seconds"]))
+        #expect(!tsSecondTrim)
+
+        // 2. CoW isolation when trimming and merging a shared heap-backed parent (`Google_Protobuf_FileOptions`)
+        // containing a boxed inline submessage (`features: Google_Protobuf_FeatureSet`, `InlineStorage_T40`).
+        var parent = Google_Protobuf_FileOptions.with {
+            $0.javaPackage = "com.example"
+            $0.features = .with {
+                $0.fieldPresence = .explicit
+                $0.enumType = .closed
+            }
+        }
+        let parentSnapshot = parent
+        let parentStorageBefore = storageID(parent)
+
+        let parentChanged = parent.trim(keeping: .init(protoPaths: ["features.field_presence"]))
+        #expect(parentChanged)
+        #expect(storageID(parent) != parentStorageBefore)
+        #expect(!parent.hasJavaPackage)
+        #expect(parent.features.fieldPresence == .explicit)
+        #expect(!parent.features.hasEnumType)
+        // Snapshot and its boxed inline submessage must remain untouched.
+        #expect(parentSnapshot.javaPackage == "com.example")
+        #expect(parentSnapshot.features.fieldPresence == .explicit)
+        #expect(parentSnapshot.features.enumType == .closed)
+
+        // Merging a subfield into a shared parent with a boxed inline submessage also isolates the snapshot.
+        let mergeSnapshot = parent
+        let mergeSrc = Google_Protobuf_FileOptions.with {
+            $0.features = .with {
+                $0.enumType = .open
+            }
+        }
+        try parent.merge(from: mergeSrc, fieldMask: .init(protoPaths: ["features.enum_type"]))
+        #expect(parent.features.fieldPresence == .explicit)
+        #expect(parent.features.enumType == .open)
+        #expect(!mergeSnapshot.features.hasEnumType)
+    }
+
+    @Test func fieldMaskMergeDeepRecursiveHeapExtensionsIteratively() throws {
+        // Build a 250-level chain of recursive heap-backed message extensions (`singular_message_ext`)
+        // inside `singular_message` so `merge(from:fieldMask:)` exercises `mergeAllPresentExtensions`'s
+        // iterative worklist without unbounded stack recursion.
+        let depth = 250
+        func buildHeapChain(leafInt32: Int32?, leafInt64: Int64?, offset: Int) -> SwiftProtoTesting_Fuzz_Message {
+            var node = SwiftProtoTesting_Fuzz_Message()
+            if let leafInt32 { node.singularInt32 = leafInt32 }
+            if let leafInt64 { node.singularInt64 = leafInt64 }
+            for level in (0..<depth).reversed() {
+                var parent = SwiftProtoTesting_Fuzz_Message()
+                if leafInt32 != nil {
+                    parent.singularInt32 = Int32(level + offset)
+                } else {
+                    parent.singularInt64 = Int64(level + offset)
+                }
+                parent.SwiftProtoTesting_Fuzz_singularMessageExt = node
+                node = parent
+            }
+            return node
+        }
+        func teardownHeapChain(_ root: inout SwiftProtoTesting_Fuzz_Message) {
+            for _ in 0..<depth {
+                let next = root.SwiftProtoTesting_Fuzz_singularMessageExt
+                root.clearSwiftProtoTesting_Fuzz_singularMessageExt()
+                root = next
+            }
+        }
+
+        var src = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = buildHeapChain(leafInt32: 777, leafInt64: nil, offset: 0)
+        }
+        var dst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage = buildHeapChain(leafInt32: nil, leafInt64: 888, offset: 1000)
+        }
+        // Tear down iteratively so debug-mode recursive deinit does not overflow 512 KB Darwin worker stacks.
+        defer {
+            var s = src.singularMessage
+            src.clearSingularMessage()
+            teardownHeapChain(&s)
+            var d = dst.singularMessage
+            dst.clearSingularMessage()
+            teardownHeapChain(&d)
+        }
+
+        try dst.merge(from: src, fieldMask: .init(protoPaths: ["singular_message"]))
+
+        var cursor = dst.singularMessage
+        for level in 0..<depth {
+            #expect(cursor.singularInt32 == Int32(level))
+            #expect(cursor.singularInt64 == Int64(level + 1000))
+            cursor = cursor.SwiftProtoTesting_Fuzz_singularMessageExt
+        }
+        #expect(cursor.singularInt32 == 777)
+        #expect(cursor.singularInt64 == 888)
+    }
+
+    @Test func fieldMaskMergeDeepRecursiveInlineExtensionsIteratively() throws {
+        // Build a 250-level chain of recursive inline-backed (`InlineStorage_T0`) extensible messages
+        // (`SwiftProtoTesting_TestAllExtensions`) attached to `Fuzz_Message.singularMessage` to verify
+        // `PendingFieldMaskMerge.rare` merges deep inline extension graphs in O(1) native stack depth.
+        let rootInlineExt = SwiftProtobuf.ExtensionSchema(
+            schema: "\0\u{7e}\u{7}\0\0@\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0test.fuzz_root_inline_ext_m1",
+            extendedMessageResolver: { SwiftProtoTesting_Fuzz_Message.messageSchema },
+            submessageOrEnumResolver: { .message(SwiftProtoTesting_TestAllExtensions.messageSchema) }
+        )
+        let nestedInlineExt = SwiftProtobuf.ExtensionSchema(
+            schema: "\0\u{7f}\u{7}\0\0@\0\0\0\0\0\u{1}\0\u{b}\u{1c}\0test.inline_recursive_ext_m2",
+            extendedMessageResolver: { SwiftProtoTesting_TestAllExtensions.messageSchema },
+            submessageOrEnumResolver: { .message(SwiftProtoTesting_TestAllExtensions.messageSchema) }
+        )
+
+        let depth = 250
+        func buildInlineChain(leafInt32: Int32?, leafInt64: Int64?, offset: Int) -> SwiftProtoTesting_TestAllExtensions
+        {
+            var node = SwiftProtoTesting_TestAllExtensions()
+            if let leafInt32 { node.SwiftProtoTesting_optionalInt32Extension = leafInt32 }
+            if let leafInt64 { node.SwiftProtoTesting_optionalInt64Extension = leafInt64 }
+            for level in (0..<depth).reversed() {
+                var parent = SwiftProtoTesting_TestAllExtensions()
+                if leafInt32 != nil {
+                    parent.SwiftProtoTesting_optionalInt32Extension = Int32(level + offset)
+                } else {
+                    parent.SwiftProtoTesting_optionalInt64Extension = Int64(level + offset)
+                }
+                parent._protobuf_uniqueExtensionStorage().updateValue(of: nestedInlineExt, to: node)
+                node = parent
+            }
+            return node
+        }
+        func teardownInlineChain(_ root: inout SwiftProtoTesting_TestAllExtensions) {
+            for _ in 0..<depth {
+                let next: SwiftProtoTesting_TestAllExtensions = root._protobuf_extensionStorage().value(
+                    of: nestedInlineExt,
+                    default: SwiftProtoTesting_TestAllExtensions()
+                )
+                root._protobuf_uniqueExtensionStorage().clearValue(of: nestedInlineExt)
+                root = next
+            }
+        }
+
+        var src = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage._protobuf_uniqueExtensionStorage().updateValue(
+                of: rootInlineExt,
+                to: buildInlineChain(leafInt32: 777, leafInt64: nil, offset: 0)
+            )
+        }
+        var dst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage._protobuf_uniqueExtensionStorage().updateValue(
+                of: rootInlineExt,
+                to: buildInlineChain(leafInt32: nil, leafInt64: 888, offset: 1000)
+            )
+        }
+        // Tear down iteratively so debug-mode recursive deinit does not overflow 512 KB Darwin worker stacks.
+        defer {
+            var s: SwiftProtoTesting_TestAllExtensions = src.singularMessage._protobuf_extensionStorage().value(
+                of: rootInlineExt,
+                default: SwiftProtoTesting_TestAllExtensions()
+            )
+            src.singularMessage._protobuf_uniqueExtensionStorage().clearValue(of: rootInlineExt)
+            teardownInlineChain(&s)
+            var d: SwiftProtoTesting_TestAllExtensions = dst.singularMessage._protobuf_extensionStorage().value(
+                of: rootInlineExt,
+                default: SwiftProtoTesting_TestAllExtensions()
+            )
+            dst.singularMessage._protobuf_uniqueExtensionStorage().clearValue(of: rootInlineExt)
+            teardownInlineChain(&d)
+        }
+
+        try dst.merge(from: src, fieldMask: .init(protoPaths: ["singular_message"]))
+
+        var cursor: SwiftProtoTesting_TestAllExtensions = dst.singularMessage._protobuf_extensionStorage().value(
+            of: rootInlineExt,
+            default: SwiftProtoTesting_TestAllExtensions()
+        )
+        for level in 0..<depth {
+            #expect(cursor.SwiftProtoTesting_optionalInt32Extension == Int32(level))
+            #expect(cursor.SwiftProtoTesting_optionalInt64Extension == Int64(level + 1000))
+            cursor = cursor._protobuf_extensionStorage().value(
+                of: nestedInlineExt,
+                default: SwiftProtoTesting_TestAllExtensions()
+            )
+        }
+        #expect(cursor.SwiftProtoTesting_optionalInt32Extension == 777)
+        #expect(cursor.SwiftProtoTesting_optionalInt64Extension == 888)
+
+        // Verify merging a source that carries BOTH extensions and unknown fields preserves both
+        // (regression test ensuring `uniqueRareStorage()` is not CoW-detached after enqueuing `.rare`).
+        var bothSrcInline = SwiftProtoTesting_TestAllExtensions()
+        bothSrcInline.SwiftProtoTesting_optionalInt32Extension = 42
+        bothSrcInline.unknownFields.append(protobufData: Data([0xF8, 0x07, 0x09]))
+        let bothSrc = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage.SwiftProtoTesting_Fuzz_singularInt32Ext = 99
+            $0.singularMessage.unknownFields.append(protobufData: Data([0x98, 0x06, 0x05]))
+            $0.singularMessage._protobuf_uniqueExtensionStorage().updateValue(of: rootInlineExt, to: bothSrcInline)
+        }
+        var bothDst = SwiftProtoTesting_Fuzz_Message.with {
+            $0.singularMessage.SwiftProtoTesting_Fuzz_singularInt64Ext = 11
+            $0.singularMessage._protobuf_uniqueExtensionStorage().updateValue(
+                of: rootInlineExt,
+                to: SwiftProtoTesting_TestAllExtensions()
+            )
+        }
+        try bothDst.merge(from: bothSrc, fieldMask: .init(protoPaths: ["singular_message"]))
+        #expect(bothDst.singularMessage.SwiftProtoTesting_Fuzz_singularInt32Ext == 99)
+        #expect(bothDst.singularMessage.SwiftProtoTesting_Fuzz_singularInt64Ext == 11)
+        #expect(bothDst.singularMessage.unknownFields.data == Data([0x98, 0x06, 0x05]))
+        let mergedInline: SwiftProtoTesting_TestAllExtensions = bothDst.singularMessage._protobuf_extensionStorage()
+            .value(
+                of: rootInlineExt,
+                default: SwiftProtoTesting_TestAllExtensions()
+            )
+        #expect(mergedInline.SwiftProtoTesting_optionalInt32Extension == 42)
+        #expect(mergedInline.unknownFields.data == Data([0xF8, 0x07, 0x09]))
+    }
 }
 
 #endif
