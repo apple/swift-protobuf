@@ -42,10 +42,10 @@ nonisolated enum SwiftProtoTesting_Deprecated_MyEnum: Swift.Int, SwiftProtobuf.E
 
   /// Enum comment
   ///
-  /// NOTE: This enum value was marked as deprecated in the .proto file
+  /// NOTE: This enum value was marked as deprecated in the .proto file.
   case two = 2
 
-  /// NOTE: This enum value was marked as deprecated in the .proto file
+  /// NOTE: This enum value was marked as deprecated in the .proto file.
   case three = 3
 
   init() {
