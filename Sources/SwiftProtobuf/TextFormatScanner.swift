@@ -77,6 +77,7 @@ private let asciiLowerU = UInt8(ascii: "u")
 private let asciiUpperU = UInt8(ascii: "U")
 private let asciiLowerV = UInt8(ascii: "v")
 private let asciiLowerX = UInt8(ascii: "x")
+private let asciiUpperX = UInt8(ascii: "X")
 private let asciiLowerY = UInt8(ascii: "y")
 private let asciiLowerZ = UInt8(ascii: "z")
 private let asciiUpperZ = UInt8(ascii: "Z")
@@ -635,7 +636,7 @@ internal struct TextFormatScanner {
                 // The TextFormat ended with a field value of zero.
                 return 0
             }
-            if p[0] == asciiLowerX {  // 'x' => hex
+            if p[0] == asciiLowerX || p[0] == asciiUpperX {  // 'x' or 'X' => hex
                 p += 1
                 let digitsStart = p
                 var n: UInt64 = 0
@@ -1498,7 +1499,7 @@ internal struct TextFormatScanner {
             scan += 1
             if scan == end { return true }  // "(-)0[end]" : parse it as decimal
             c = scan[0]
-            if c == asciiLowerX  // "(-)0x" : hex - must parse as decimal
+            if c == asciiLowerX || c == asciiUpperX  // "(-)0[xX]" : hex - must parse as decimal
                 || (c >= asciiZero && c <= asciiSeven)
             {  // "(-)0[0-7]" : octal - must parse as decimal
                 return true
