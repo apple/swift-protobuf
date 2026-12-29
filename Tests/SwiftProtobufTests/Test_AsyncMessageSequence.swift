@@ -247,6 +247,104 @@ final class Test_AsyncMessageSequence: XCTestCase {
         XCTAssertNil(next, "The sequence should end after an error is thrown.")
     }
 
+    // Truncated streams claiming large message lengths throw .truncated promptly and end the sequence.
+    func testTruncatedStreamWithLargeClaimedLength() async throws {
+        let cases: [[UInt8]] = [
+            encodeVarint(16 * 1024 * 1024),
+            encodeVarint(100 * 1024 * 1024),
+            encodeVarint(100 * 1024 * 1024) + [0x08, 0x01, 0x10, 0x02],
+        ]
+        for bytes in cases {
+            let decoded = asyncByteStream(bytes: bytes).binaryProtobufDelimitedMessages(
+                of: SwiftProtoTesting_TestAllTypes.self
+            )
+            var iterator = decoded.makeAsyncIterator()
+            do {
+                _ = try await iterator.next()
+                XCTFail("Should have thrown for a truncated stream claiming a large length.")
+            } catch BinaryDelimited.Error.truncated {
+                // Expected.
+            }
+            let next = try await iterator.next()
+            XCTAssertNil(next, "The sequence should end after an error is thrown.")
+        }
+
+        // Underlying error after a large claimed length ends the sequence without polling again.
+        let elements: [Result<UInt8, TestError>] =
+            encodeVarint(100 * 1024 * 1024).map { .success($0) } + [
+                .success(0x08), .failure(TestError()), .success(0x00),
+            ]
+        let scripted = ScriptedByteSequence(elements: elements)
+        var iterator = scripted.binaryProtobufDelimitedMessages(
+            of: SwiftProtoTesting_TestAllTypes.self
+        ).makeAsyncIterator()
+        do {
+            _ = try await iterator.next()
+            XCTFail("Should have rethrown the underlying error.")
+        } catch is TestError {
+            // Expected.
+        }
+        let nextCallsAfterError = scripted.counter.nextCalls
+        let next = try await iterator.next()
+        XCTAssertNil(next, "The sequence should end after an error is thrown.")
+        XCTAssertEqual(
+            scripted.counter.nextCalls,
+            nextCallsAfterError,
+            "The underlying sequence should not be polled after an error is thrown."
+        )
+    }
+
+    // Valid messages spanning exact 64 KiB boundary, 64 KiB + 1 byte, and > 128 KiB (multiple buffer growths).
+    func testMultiChunkValidMessages() async throws {
+        // For optionalBytes (field 15): 1B tag + 3B length varint + payload = serialized size.
+        let exact64KiB = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBytes = Data((0..<65_532).map { UInt8(($0 &* 31) & 0xff) })
+        }
+        let justOver64KiB = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBytes = Data((0..<65_533).map { UInt8(($0 &* 17) & 0xff) })
+        }
+        let over128KiB = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalBytes = Data((0..<140_000).map { UInt8(($0 &* 13) & 0xff) })
+        }
+        let trailing = SwiftProtoTesting_TestAllTypes.with {
+            $0.optionalInt32 = 42
+            $0.optionalString = "done"
+        }
+
+        let expected = [exact64KiB, justOver64KiB, over128KiB, trailing]
+        var streamBytes = [UInt8]()
+        for (index, message) in expected.enumerated() {
+            let payload: [UInt8] = try message.serializedBytes()
+            if index == 0 {
+                XCTAssertEqual(payload.count, 64 * 1024)
+            } else if index == 1 {
+                XCTAssertEqual(payload.count, 64 * 1024 + 1)
+            }
+            streamBytes += encodeVarint(UInt64(payload.count))
+            streamBytes += payload
+        }
+
+        let decoded = asyncByteStream(bytes: streamBytes).binaryProtobufDelimitedMessages(
+            of: SwiftProtoTesting_TestAllTypes.self
+        )
+        var observed = [SwiftProtoTesting_TestAllTypes]()
+        for try await message in decoded {
+            observed.append(message)
+        }
+        XCTAssertEqual(observed, expected)
+    }
+
+    private func encodeVarint(_ value: UInt64) -> [UInt8] {
+        var remaining = value
+        var bytes = [UInt8]()
+        while remaining >= 0x80 {
+            bytes.append(UInt8(remaining & 0x7f) | 0x80)
+            remaining >>= 7
+        }
+        bytes.append(UInt8(remaining))
+        return bytes
+    }
+
     private struct TestError: Error {}
 
     // A byte sequence that yields the given bytes and errors in order and counts calls

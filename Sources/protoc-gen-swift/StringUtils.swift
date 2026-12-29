@@ -72,7 +72,7 @@ func escapedToDataLiteral(_ s: String) -> String {
 /// source code
 private let hexdigits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"]
 
-func stringToEscapedStringLiteral(_ s: String) -> String {
+package func stringToEscapedStringLiteral(_ s: String) -> String {
     if s.isEmpty {
         return "String()"
     }
@@ -81,7 +81,7 @@ func stringToEscapedStringLiteral(_ s: String) -> String {
         switch c.value {
         case 0:
             out += "\\0"
-        case 1..<32:
+        case 1..<32, 127:
             let n = Int(c.value)
             let hex1 = hexdigits[(n >> 4) & 15]
             let hex2 = hexdigits[n & 15]

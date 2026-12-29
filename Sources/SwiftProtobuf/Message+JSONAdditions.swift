@@ -12,12 +12,6 @@
 ///
 // -----------------------------------------------------------------------------
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
-
 /// JSON encoding and decoding methods for messages.
 extension Message {
     /// Returns a string containing the JSON serialization of the message.
@@ -90,10 +84,10 @@ extension Message {
         if jsonString.isEmpty {
             throw JSONDecodingError.truncated
         }
-        if let data = jsonString.data(using: String.Encoding.utf8) {
-            try self.init(jsonUTF8Bytes: data, extensions: extensions, options: options)
-        } else {
-            throw JSONDecodingError.truncated
+        self.init()
+        var jsonString = jsonString
+        try jsonString.withUTF8 { buffer in
+            try _decodeJSON(from: UnsafeRawBufferPointer(buffer), extensions: extensions, options: options)
         }
     }
 
@@ -128,30 +122,38 @@ extension Message {
     ) throws {
         self.init()
         try jsonUTF8Bytes.withUnsafeBytes { (body: UnsafeRawBufferPointer) in
-            // Empty input is valid for binary, but not for JSON.
-            guard body.count > 0 else {
-                throw JSONDecodingError.truncated
-            }
-            var decoder = JSONDecoder(
-                source: body,
-                options: options,
-                messageType: Self.self,
-                extensions: extensions
-            )
-            if decoder.scanner.skipOptionalNull() {
-                if let customCodable = Self.self as? any _CustomJSONCodable.Type,
-                    let message = try customCodable.decodedFromJSONNull()
-                {
-                    self = message as! Self
-                } else {
-                    throw JSONDecodingError.illegalNull
-                }
+            try _decodeJSON(from: body, extensions: extensions, options: options)
+        }
+    }
+
+    private mutating func _decodeJSON(
+        from body: UnsafeRawBufferPointer,
+        extensions: (any ExtensionMap)?,
+        options: JSONDecodingOptions
+    ) throws {
+        // Empty input is valid for binary, but not for JSON.
+        guard body.count > 0 else {
+            throw JSONDecodingError.truncated
+        }
+        var decoder = JSONDecoder(
+            source: body,
+            options: options,
+            messageType: Self.self,
+            extensions: extensions
+        )
+        if decoder.scanner.skipOptionalNull() {
+            if let customCodable = Self.self as? any _CustomJSONCodable.Type,
+                let message = try customCodable.decodedFromJSONNull()
+            {
+                self = message as! Self
             } else {
-                try decoder.decodeFullObject(message: &self)
+                throw JSONDecodingError.illegalNull
             }
-            if !decoder.scanner.complete {
-                throw JSONDecodingError.trailingGarbage
-            }
+        } else {
+            try decoder.decodeFullObject(message: &self)
+        }
+        if !decoder.scanner.complete {
+            throw JSONDecodingError.trailingGarbage
         }
     }
 }
