@@ -532,8 +532,7 @@ internal struct JSONScanner {
     private func parseBareUInt64(
         source: UnsafeRawBufferPointer,
         index: inout UnsafeRawBufferPointer.Index,
-        end: UnsafeRawBufferPointer.Index,
-        quoted: Bool = false
+        end: UnsafeRawBufferPointer.Index
     ) throws -> UInt64? {
         if index == end {
             throw JSONDecodingError.truncated
@@ -551,7 +550,7 @@ internal struct JSONScanner {
                     throw JSONDecodingError.leadingZero
                 case asciiPeriod, asciiLowerE, asciiUpperE:  // . e
                     index = start
-                    return try parseDecimalUInt64(source: source, index: &index, end: end, quoted: quoted)
+                    return try parseDecimalUInt64(source: source, index: &index, end: end)
                 case asciiBackslash:
                     return nil
                 default:
@@ -567,16 +566,15 @@ internal struct JSONScanner {
                 case asciiZero...asciiNine:  // 0...9
                     let val = UInt64(digit - asciiZero)
                     if n > UInt64.max / 10 || n * 10 > UInt64.max - val {
-                        // A negative exponent may bring a quoted value back into range.
-                        guard quoted else { throw JSONDecodingError.numberRange }
+                        // A negative exponent may bring the value back into range.
                         index = start
-                        return try parseDecimalUInt64(source: source, index: &index, end: end, quoted: quoted)
+                        return try parseDecimalUInt64(source: source, index: &index, end: end)
                     }
                     source.formIndex(after: &index)
                     n = n * 10 + val
                 case asciiPeriod, asciiLowerE, asciiUpperE:  // . e
                     index = start
-                    return try parseDecimalUInt64(source: source, index: &index, end: end, quoted: quoted)
+                    return try parseDecimalUInt64(source: source, index: &index, end: end)
                 case asciiBackslash:
                     return nil
                 default:
@@ -591,23 +589,12 @@ internal struct JSONScanner {
         }
     }
 
-    // Unquoted decimals use Double precision. For quoted integers, apply the
-    // exponent to the original digits so rounding cannot hide a fraction.
+    // Apply the exponent to the original digits so rounding cannot hide a fraction.
     private func parseDecimalUInt64(
         source: UnsafeRawBufferPointer,
         index: inout UnsafeRawBufferPointer.Index,
-        end: UnsafeRawBufferPointer.Index,
-        quoted: Bool
+        end: UnsafeRawBufferPointer.Index
     ) throws -> UInt64? {
-        if !quoted {
-            guard let d = try parseBareDouble(source: source, index: &index, end: end),
-                let value = UInt64(exactly: d)
-            else {
-                throw JSONDecodingError.malformedNumber
-            }
-            return value
-        }
-
         guard let number = try scanBareNumber(source: source, index: &index, end: end) else {
             return nil
         }
@@ -662,8 +649,7 @@ internal struct JSONScanner {
     private func parseBareSInt64(
         source: UnsafeRawBufferPointer,
         index: inout UnsafeRawBufferPointer.Index,
-        end: UnsafeRawBufferPointer.Index,
-        quoted: Bool = false
+        end: UnsafeRawBufferPointer.Index
     ) throws -> Int64? {
         if index == end {
             throw JSONDecodingError.truncated
@@ -680,7 +666,7 @@ internal struct JSONScanner {
             if digit < asciiZero || digit > asciiNine {
                 throw JSONDecodingError.malformedNumber
             }
-            if let n = try parseBareUInt64(source: source, index: &index, end: end, quoted: quoted) {
+            if let n = try parseBareUInt64(source: source, index: &index, end: end) {
                 let limit: UInt64 = 0x8000_0000_0000_0000  // -Int64.min
                 if n >= limit {
                     if n > limit {
@@ -694,7 +680,7 @@ internal struct JSONScanner {
             } else {
                 return nil
             }
-        } else if let n = try parseBareUInt64(source: source, index: &index, end: end, quoted: quoted) {
+        } else if let n = try parseBareUInt64(source: source, index: &index, end: end) {
             if n > UInt64(bitPattern: Int64.max) {
                 throw JSONDecodingError.numberRange
             }
@@ -719,7 +705,7 @@ internal struct JSONScanner {
     }
 
     // Validate the JSON number grammar before converting to Double or an
-    // exact quoted integer. Return nil for escapes and special float values.
+    // exact integer. Return nil for escapes and special float values.
     private func scanBareNumber(
         source: UnsafeRawBufferPointer,
         index: inout UnsafeRawBufferPointer.Index,
@@ -944,8 +930,7 @@ internal struct JSONScanner {
     /// This also handles cases such as quoted numbers that have
     /// backslash escapes in them.
     ///
-    /// Quoted values preserve all integer digits. Unquoted decimal and
-    /// exponent forms are decoded with Double precision.
+    /// Decimal and exponent forms preserve the full integer precision.
     internal mutating func nextUInt() throws -> UInt64 {
         skipWhitespace()
         guard hasMoreContent else {
@@ -958,8 +943,7 @@ internal struct JSONScanner {
             if let u = try parseBareUInt64(
                 source: source,
                 index: &index,
-                end: source.endIndex,
-                quoted: true
+                end: source.endIndex
             ) {
                 guard hasMoreContent else {
                     throw JSONDecodingError.truncated
@@ -984,8 +968,7 @@ internal struct JSONScanner {
                         if let u = try parseBareUInt64(
                             source: body,
                             index: &index,
-                            end: end,
-                            quoted: true
+                            end: end
                         ) {
                             if index == end {
                                 return u
@@ -1011,8 +994,7 @@ internal struct JSONScanner {
     /// Parse a signed integer, quoted or not, including handling
     /// backslash escapes for quoted values.
     ///
-    /// Quoted values preserve all integer digits. Unquoted decimal and
-    /// exponent forms are decoded with Double precision.
+    /// Decimal and exponent forms preserve the full integer precision.
     internal mutating func nextSInt() throws -> Int64 {
         skipWhitespace()
         guard hasMoreContent else {
@@ -1025,8 +1007,7 @@ internal struct JSONScanner {
             if let s = try parseBareSInt64(
                 source: source,
                 index: &index,
-                end: source.endIndex,
-                quoted: true
+                end: source.endIndex
             ) {
                 guard hasMoreContent else {
                     throw JSONDecodingError.truncated
@@ -1051,8 +1032,7 @@ internal struct JSONScanner {
                         if let s = try parseBareSInt64(
                             source: body,
                             index: &index,
-                            end: end,
-                            quoted: true
+                            end: end
                         ) {
                             if index == end {
                                 return s

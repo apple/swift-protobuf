@@ -396,10 +396,10 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{\"optionalInt64\":\"1\"")
     }
 
-    func testQuotedIntegersInDecimalNotation() {
-        // Quoted integers retain precision even when written with a decimal point or an exponent.
+    func testIntegersInDecimalNotation() {
+        // Quoted and unquoted forms of the same integer must agree.
         assertJSONDecodeSucceeds(#"{"repeatedInt64":["9007199254740993.0",9007199254740993.0]}"#) {
-            $0.repeatedInt64 == [9_007_199_254_740_993, 9_007_199_254_740_992]
+            $0.repeatedInt64 == [9_007_199_254_740_993, 9_007_199_254_740_993]
         }
         assertJSONDecodeSucceeds(#"{"optionalInt64":"-9.007199254740993e15"}"#) {
             $0.optionalInt64 == -9_007_199_254_740_993
@@ -410,7 +410,10 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         assertJSONDecodeSucceeds(#"{"optionalInt64":"-\u0039.223372036854775808e18"}"#) {
             $0.optionalInt64 == Int64.min
         }
-        assertJSONDecodeSucceeds(#"{"optionalUint64":"184467440737095516150e-1"}"#) {
+        assertJSONDecodeSucceeds(#"{"repeatedUint64":["184467440737095516150e-1",184467440737095516150e-1]}"#) {
+            $0.repeatedUint64 == [UInt64.max, UInt64.max]
+        }
+        assertJSONDecodeSucceeds(#"{"optionalUint64":"184467440737095516150\u0065-1"}"#) {
             $0.optionalUint64 == UInt64.max
         }
         assertJSONDecodeSucceeds(#"{"optionalUint64":"1.8446744073709551615e1\u0039"}"#) {
@@ -421,6 +424,21 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         }
         assertJSONDecodeFails(#"{"optionalInt64":"9007199254740992.5"}"#)
         assertJSONDecodeFails(#"{"optionalInt32":"1e-500"}"#)
+        assertJSONDecodeFails(#"{"optionalInt64":9007199254740992.5}"#)
+        assertJSONDecodeFails(#"{"optionalInt32":1e-500}"#)
+        assertJSONDecodeFails(#"{"optionalNestedEnum":1e-500}"#)
+    }
+
+    func testIntegerBoundsInDecimalNotation() {
+        assertJSONDecodeSucceeds(#"{"optionalInt64":"-0.0"}"#) { $0.optionalInt64 == 0 }
+        assertJSONDecodeFails(#"{"optionalUint64":"-0.0"}"#)
+        assertJSONDecodeSucceeds(#"{"optionalInt64":"0e999999999999999999999"}"#) { $0.optionalInt64 == 0 }
+        assertJSONDecodeFails(#"{"optionalInt64":"1e999999999999999999999"}"#)
+        assertJSONDecodeSucceeds(#"{"optionalInt64":"-92233720368547758080e-1"}"#) {
+            $0.optionalInt64 == Int64.min
+        }
+        assertJSONDecodeFails(#"{"optionalInt64":"9223372036854775808.0"}"#)
+        assertJSONDecodeFails(#"{"optionalInt64":"-9223372036854775809.0"}"#)
         assertJSONDecodeFails(#"{"optionalUint64":"18446744073709551616.0"}"#)
     }
 
