@@ -799,6 +799,114 @@ package struct Token: Equatable {
         return val
     }
 
+    /// Returns the exact unsigned integer value of a decimal floating-point token (with optional fractional part and/or
+    /// exponent), respecting an upper bound.
+    ///
+    /// Unlike converting through `Double`, this preserves full 64-bit precision and rejects any non-zero fractional
+    /// digits.
+    ///
+    /// - Throws: An error if the token does not represent an exact unsigned integer within `0...upperBound`.
+    package func exactDecimalIntegerValue(
+        upperBound: UInt64 = UInt64.max,
+        errorCode: SwiftProtobufError.Code
+    ) throws -> UInt64 {
+        func rangeError() -> SwiftProtobufError {
+            SwiftProtobufError.parsingError(
+                code: errorCode,
+                message: "Expected an integer in 0...\(upperBound)",
+                inputLine: line,
+                inputColumn: column
+            )
+        }
+
+        let asciiZero = UInt8(ascii: "0")
+        let asciiNine = UInt8(ascii: "9")
+        let asciiPeriod = UInt8(ascii: ".")
+        let asciiLowerE = UInt8(ascii: "e")
+        let asciiUpperE = UInt8(ascii: "E")
+        let asciiPlus = UInt8(ascii: "+")
+        let asciiMinus = UInt8(ascii: "-")
+
+        var digits = text.prefix { $0 != asciiLowerE && $0 != asciiUpperE }
+        let exponentIndex = digits.endIndex
+        var scale = digits.firstIndex(of: asciiPeriod).map { digits.endIndex - $0 - 1 } ?? 0
+        // Trim trailing zeros and decimal point before accumulating so values such as
+        // `184467440737095516150e-1` fit in `UInt64` and all-zero significands with huge
+        // exponents (e.g. `0e999999999999999999999`) return 0 without overflowing `Int`.
+        var sawZeroDigit = false
+        while let last = digits.last, last == asciiZero || last == asciiPeriod {
+            if last == asciiZero {
+                sawZeroDigit = true
+                scale -= 1
+            }
+            digits.removeLast()
+        }
+        if digits.isEmpty {
+            guard sawZeroDigit else {
+                throw rangeError()
+            }
+            return 0
+        }
+
+        var value: UInt64 = 0
+        var sawPeriod = false
+        for byte in digits {
+            if byte == asciiPeriod {
+                guard !sawPeriod else {
+                    throw rangeError()
+                }
+                sawPeriod = true
+                continue
+            }
+            guard byte >= asciiZero && byte <= asciiNine else {
+                throw rangeError()
+            }
+            let digit = UInt64(byte - asciiZero)
+            guard value <= (UInt64.max - digit) / 10 else {
+                throw rangeError()
+            }
+            value = value * 10 + digit
+        }
+
+        var exponent = 0
+        if exponentIndex < text.endIndex {
+            var suffix = text[(exponentIndex + 1)...]
+            let isNegative = suffix.first == asciiMinus
+            if isNegative || suffix.first == asciiPlus {
+                suffix.removeFirst()
+            }
+            guard !suffix.isEmpty else {
+                throw rangeError()
+            }
+            for byte in suffix {
+                guard byte >= asciiZero && byte <= asciiNine else {
+                    throw rangeError()
+                }
+                let digit = Int(byte - asciiZero)
+                guard exponent <= (Int.max - digit) / 10 else {
+                    throw rangeError()
+                }
+                exponent = exponent * 10 + digit
+            }
+            if isNegative {
+                exponent = -exponent
+            }
+        }
+
+        // The last remaining digit is non-zero, so `exponent < scale` leaves a fractional part.
+        guard exponent >= scale, value <= upperBound else {
+            throw rangeError()
+        }
+        while scale < exponent {
+            guard value <= upperBound / 10 else {
+                throw rangeError()
+            }
+            value *= 10
+            scale += 1
+        }
+        return value
+    }
+
     /// Returns the floating point value of the token.
     ///
     /// - Throws: An error if the token is not a valid floating point number.

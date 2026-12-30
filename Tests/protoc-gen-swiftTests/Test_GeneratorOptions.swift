@@ -8,6 +8,7 @@
 //
 // -----------------------------------------------------------------------------
 
+import Foundation
 import SwiftProtobuf
 import SwiftProtobufPluginLibrary
 import Testing
@@ -19,6 +20,150 @@ private struct FakeParameter: CodeGeneratorParameter {
 
     init(pairs: [(key: String, value: String)]) {
         self.parsedPairs = pairs
+    }
+}
+
+private func withMappingFiles<T>(
+    _ contents: String...,
+    body: ([String]) throws -> T
+) throws -> T {
+    var urls: [URL] = []
+    defer {
+        for url in urls {
+            try? FileManager.default.removeItem(at: url)
+        }
+    }
+    for content in contents {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try content.write(to: url, atomically: true, encoding: .utf8)
+        urls.append(url)
+    }
+    return try body(urls.map(\.path))
+}
+
+private func loadMappings(_ paths: [String], runtime: String? = nil) throws -> ProtoFileToModuleMappings {
+    var pairs = paths.map { ("ProtoPathModuleMappings", $0) }
+    if let runtime = runtime {
+        pairs.append(("SwiftProtobufModuleName", runtime))
+    }
+    return try GeneratorOptions(parameter: FakeParameter(pairs: pairs)).protoToModuleMappings
+}
+
+@Test func repeatedModuleMappings() throws {
+    try withMappingFiles(
+        #"mapping { module_name: "One" proto_file_path: "a.proto" }"#,
+        #"mapping { module_name: "Two" proto_file_path: "b.proto" }"#
+    ) { paths in
+        let mappings = try loadMappings(paths)
+        #expect(mappings.mappings["a.proto"] == "One")
+        #expect(mappings.mappings["b.proto"] == "Two")
+    }
+}
+
+@Test func identicalModuleMappings() throws {
+    let contents = #"mapping { module_name: "One" proto_file_path: "a.proto" }"#
+    try withMappingFiles(contents, contents) { paths in
+        let mappings = try loadMappings(paths)
+        #expect(mappings.mappings["a.proto"] == "One")
+    }
+}
+
+@Test func conflictingModuleMappings() throws {
+    try withMappingFiles(
+        #"mapping { module_name: "One" proto_file_path: "a.proto" }"#,
+        #"mapping { module_name: "Two" proto_file_path: "a.proto" }"#
+    ) { paths in
+        let first = paths[0]
+        let second = paths[1]
+        let error = #expect(throws: (any Error).self) {
+            try loadMappings([first, second])
+        }
+        let expected = ProtoFileToModuleMappings.LoadError.conflictingProtoPathMappings(
+            path: "a.proto",
+            firstModule: "One",
+            firstMappingFile: first,
+            secondModule: "Two",
+            secondMappingFile: second
+        )
+        let message = String(describing: try #require(error))
+        #expect(message.contains(first))
+        #expect(message.contains(second))
+        #expect(message.contains(String(describing: expected)))
+    }
+}
+
+@Test func selfConflictingModuleMapping() throws {
+    try withMappingFiles(
+        """
+        mapping { module_name: "One" proto_file_path: "a.proto" }
+        mapping { module_name: "Two" proto_file_path: "a.proto" }
+        """,
+        #"mapping { module_name: "Three" proto_file_path: "b.proto" }"#
+    ) { files in
+        let path = files[0]
+        let valid = files[1]
+        let expected = ProtoFileToModuleMappings.LoadError.duplicateProtoPathMapping(
+            path: "a.proto",
+            firstModule: "One",
+            secondModule: "Two"
+        )
+        for paths in [[path], [valid, path]] {
+            let error = #expect(throws: (any Error).self) {
+                try loadMappings(paths)
+            }
+            let message = String(describing: try #require(error))
+            #expect(message.contains(path))
+            #expect(!message.contains(valid))
+            #expect(message.contains(String(describing: expected)))
+        }
+    }
+}
+
+@Test func mergingRejectsMalformedModuleMappings() throws {
+    typealias LoadError = ProtoFileToModuleMappings.LoadError
+    let valid = #"mapping { module_name: "One" proto_file_path: "a.proto" }"#
+    let cases: [(String, LoadError)] = [
+        (#"mapping { proto_file_path: "b.proto" }"#, .entryMissingModuleName(mappingIndex: 1)),
+        (#"mapping { module_name: "Two" }"#, .entryHasNoProtoPaths(mappingIndex: 1)),
+    ]
+    for (malformed, expected) in cases {
+        let first = try SwiftProtobuf_GenSwift_ModuleMappings(textFormatString: valid)
+        let second = try SwiftProtobuf_GenSwift_ModuleMappings(textFormatString: valid + malformed)
+        #expect(throws: expected) {
+            try ProtoFileToModuleMappings(
+                mergingModuleMappings: [(path: "first", mappings: first), (path: "second", mappings: second)],
+                swiftProtobufModuleName: nil
+            )
+        }
+    }
+}
+
+@Test func invalidFirstModuleMapping() throws {
+    try withMappingFiles(
+        "mapping {",
+        #"mapping { module_name: "Two" proto_file_path: "b.proto" }"#
+    ) { paths in
+        let first = paths[0]
+        let second = paths[1]
+        let error = #expect(throws: (any Error).self) {
+            try loadMappings([first, second])
+        }
+        let message = String(describing: try #require(error))
+        #expect(message.contains(first))
+        #expect(!message.contains(second))
+    }
+}
+
+@Test func singleAndEmptyModuleMappings() throws {
+    try withMappingFiles(#"mapping { module_name: "One" proto_file_path: "a.proto" }"#) { paths in
+        let path = paths[0]
+        let mappings = try loadMappings(["", path, ""], runtime: "CustomRuntime")
+        #expect(mappings.mappings["a.proto"] == "One")
+        #expect(mappings.mappings["google/protobuf/timestamp.proto"] == "CustomRuntime")
+
+        let empty = try loadMappings([""], runtime: "CustomRuntime")
+        #expect(!empty.hasMappings)
+        #expect(empty.mappings["google/protobuf/timestamp.proto"] == "CustomRuntime")
     }
 }
 

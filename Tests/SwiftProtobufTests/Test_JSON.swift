@@ -396,6 +396,62 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{\"optionalInt64\":\"1\"")
     }
 
+    func testIntegersInDecimalNotation() {
+        // Quoted and unquoted forms of the same integer must agree.
+        assertJSONDecodeSucceeds(#"{"repeatedInt64":["9007199254740993.0",9007199254740993.0]}"#) {
+            $0.repeatedInt64 == [9_007_199_254_740_993, 9_007_199_254_740_993]
+        }
+        assertJSONDecodeSucceeds(#"{"optionalInt64":"-9.007199254740993e15"}"#) {
+            $0.optionalInt64 == -9_007_199_254_740_993
+        }
+        assertJSONDecodeSucceeds(#"{"optionalInt64":"0.9223372036854775807E+19"}"#) {
+            $0.optionalInt64 == Int64.max
+        }
+        assertJSONDecodeSucceeds(#"{"optionalInt64":"-\u0039.223372036854775808e18"}"#) {
+            $0.optionalInt64 == Int64.min
+        }
+        assertJSONDecodeSucceeds(#"{"repeatedUint64":["184467440737095516150e-1",184467440737095516150e-1]}"#) {
+            $0.repeatedUint64 == [UInt64.max, UInt64.max]
+        }
+        assertJSONDecodeSucceeds(#"{"optionalUint64":"184467440737095516150\u0065-1"}"#) {
+            $0.optionalUint64 == UInt64.max
+        }
+        assertJSONDecodeSucceeds(#"{"optionalUint64":"1.8446744073709551615e1\u0039"}"#) {
+            $0.optionalUint64 == UInt64.max
+        }
+        assertJSONDecodeSucceeds(#"{"repeatedUint64":["0.00","1e19","100.00e-2"]}"#) {
+            $0.repeatedUint64 == [0, 10_000_000_000_000_000_000, 1]
+        }
+        assertJSONDecodeFails(#"{"optionalInt64":"9007199254740992.5"}"#)
+        assertJSONDecodeFails(#"{"optionalInt32":"1e-500"}"#)
+        assertJSONDecodeFails(#"{"optionalInt64":9007199254740992.5}"#)
+        assertJSONDecodeFails(#"{"optionalInt32":1e-500}"#)
+        assertJSONDecodeFails(#"{"optionalNestedEnum":1e-500}"#)
+    }
+
+    func testIntegerBoundsInDecimalNotation() {
+        assertJSONDecodeSucceeds(#"{"optionalInt64":"-0.0"}"#) { $0.optionalInt64 == 0 }
+        assertJSONDecodeFails(#"{"optionalUint64":"-0.0"}"#)
+        assertJSONDecodeSucceeds(#"{"optionalInt64":"0e999999999999999999999"}"#) { $0.optionalInt64 == 0 }
+        assertJSONDecodeFails(#"{"optionalInt64":"1e999999999999999999999"}"#)
+        assertJSONDecodeSucceeds(#"{"optionalInt64":"-92233720368547758080e-1"}"#) {
+            $0.optionalInt64 == Int64.min
+        }
+        assertJSONDecodeFails(#"{"optionalInt64":"9223372036854775808.0"}"#)
+        assertJSONDecodeFails(#"{"optionalInt64":"-9223372036854775809.0"}"#)
+        assertJSONDecodeFails(#"{"optionalUint64":"18446744073709551616.0"}"#)
+    }
+
+    func testLongQuotedIntegers() {
+        let zeros = String(repeating: "0", count: 128)
+        assertJSONDecodeSucceeds(#"{"repeatedUint64":["1.\#(zeros)","1\#(zeros)e-128"]}"#) {
+            $0.repeatedUint64 == [1, 1]
+        }
+        XCTAssertThrowsError(try MessageTestType(jsonString: #"{"optionalUint64":"1\#(zeros)"}"#)) { error in
+            XCTAssertEqual((error as? SwiftProtobufError)?.code, .jsonDecodingError)
+        }
+    }
+
     func testOptionalUInt64() {
         assertJSONEncode("{\"optionalUint64\":\"1\"}") { (o: inout MessageTestType) in
             o.optionalUint64 = 1
@@ -970,10 +1026,47 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{\"optionalBytes\":\"a\\r\"}")
         assertJSONDecodeFails("{\"optionalBytes\":\"a\\t\"}")
         assertJSONDecodeFails("{\"optionalBytes\":\"a\\\"\"}")
+    }
 
-        // TODO: For completeness, we should support \u1234 escapes
-        // assertJSONDecodeSucceeds("{\"optionalBytes\":\"\u0061\u0062\"}")
-        // assertJSONDecodeFails("{\"optionalBytes\":\"\u1234\u5678\"}")
+    func testOptionalBytes_unicodeEscapes() {
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"\u002Bw=="}"#) {
+            $0.optionalBytes == Data([251])
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"\u002F\u0077\u003d\u003D"}"#) {
+            $0.optionalBytes == Data([255])
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"\u002d\u005F8"}"#) {
+            $0.optionalBytes == Data([251, 255])
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"QUJDREU\u003D"}"#) {
+            $0.optionalBytes == Data([65, 66, 67, 68, 69])
+        }
+        assertJSONDecodeSucceeds(#"{"repeatedBytes":["/w=\u003D", "/w=="]}"#) {
+            $0.repeatedBytes == [Data([255]), Data([255])]
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"Q U\u0049 \u003D "}"#) {
+            $0.optionalBytes == Data([65, 66])
+        }
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"QQ\u003D ="}"#) {
+            $0.optionalBytes == Data([65])
+        }
+        // Tokenizer unescapes `\u0020` to `' '` before base64 decoding skips ASCII spaces
+        // (matching RFC 8259 and raw `"QQ =="`).
+        assertJSONDecodeSucceeds(#"{"optionalBytes":"QQ\u0020=="}"#) {
+            $0.optionalBytes == Data([65])
+        }
+
+        assertJSONDecodeFails(#"{"optionalBytes":"\u002B\u005F8="}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"Q\u003DQ="}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ=\u0051"}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003D"}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u0021=="}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u0141="}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003"}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003G"}"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003"#)
+        assertJSONDecodeFails(#"{"optionalBytes":"QQ\u003D"#)
     }
 
     func testBytes_shortBase64() {
