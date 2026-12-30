@@ -28,7 +28,7 @@ extension SimpleProvidesDeprecationComment {
     /// Default implementation to provide the depectation comment.
     public func deprecationComment(commentPrefix: String) -> String {
         guard isDeprecated else { return String() }
-        return "\(commentPrefix) NOTE: This \(typeName) was marked as deprecated in the .proto file\n"
+        return "\(commentPrefix) NOTE: This \(typeName) was marked as deprecated in the .proto file.\n"
     }
 }
 
