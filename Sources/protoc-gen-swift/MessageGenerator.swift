@@ -153,29 +153,31 @@ class MessageGenerator {
 
     func generateMainStruct(
         printer p: inout SourcePrinter,
-        parent: MessageGenerator?,
-        errorString: inout String?
-    ) {
+        parent: MessageGenerator?
+    ) throws {
         // protoc does this validation; this is just here as a safety net because what is
         // generated and how the runtime works assumes this.
         if descriptor.useMessageSetWireFormat {
             guard fields.isEmpty else {
-                errorString = "\(descriptor.fullName) has the option message_set_wire_format but it also has fields."
-                return
+                throw GenerationError.message(
+                    message: "\(descriptor.fullName) has the option message_set_wire_format but it also has fields."
+                )
             }
         }
         for e in descriptor.extensions {
             guard e.containingType.useMessageSetWireFormat else { continue }
 
             guard e.type == .message else {
-                errorString =
-                    "\(e.containingType.fullName) has the option message_set_wire_format but \(e.fullName) is a non message extension field."
-                return
+                throw GenerationError.message(
+                    message:
+                        "\(e.containingType.fullName) has the option message_set_wire_format but \(e.fullName) is a non message extension field."
+                )
             }
             guard !e.isRequired && !e.isRepeated else {
-                errorString =
-                    "\(e.containingType.fullName) has the option message_set_wire_format but \(e.fullName) cannot be required nor repeated extension field."
-                return
+                throw GenerationError.message(
+                    message:
+                        "\(e.containingType.fullName) has the option message_set_wire_format but \(e.fullName) cannot be required nor repeated extension field."
+                )
             }
         }
 
@@ -191,7 +193,7 @@ class MessageGenerator {
 
         // Capture nested declarations under the ambient (non-overridden) environment so nested
         // types determine their own visibility independently.
-        let bodyMembers = p.capture { p in
+        let bodyMembers = try p.capture { p in
             for f in fields {
                 f.generateInterface(printer: &p)
             }
@@ -207,7 +209,7 @@ class MessageGenerator {
 
             // Nested messages
             for m in messages {
-                m.generateMainStruct(printer: &p, parent: self, errorString: &errorString)
+                try m.generateMainStruct(printer: &p, parent: self)
             }
         }
 
