@@ -635,6 +635,24 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
             o.optionalDouble == 100000 && o.optionalInt32 == 1
         }
 
+        // Integers larger than UInt64.max still decode as Double (and huge
+        // integers round to infinity like floats).
+        assertTextFormatDecodeSucceeds("optional_double: 18446744073709551616\n") { (o: MessageTestType) in
+            o.optionalDouble == 18446744073709551616.0
+        }
+        assertTextFormatDecodeSucceeds("optional_double: -18446744073709551616\n") { (o: MessageTestType) in
+            o.optionalDouble == -18446744073709551616.0
+        }
+        assertTextFormatDecodeSucceeds("optional_double: 1\(String(repeating: "0", count: 400))\n") {
+            (o: MessageTestType) in
+            o.optionalDouble == Double.infinity
+        }
+
+        // Tokenizer errors on the token following an integer double must not be swallowed.
+        assertTextFormatDecodeFails("optional_double: 123 0x optional_int32: 5")
+        assertTextFormatDecodeFails("optional_double: 123 1e")
+        assertTextFormatDecodeFails("optional_double: 123 \"unterminated")
+
         // A wide range of numbers should exactly round-trip
         assertRoundTripText { $0.optionalDouble = 0.1 }
         assertRoundTripText { $0.optionalDouble = 0.01 }
