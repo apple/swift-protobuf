@@ -14,19 +14,29 @@
 // -----------------------------------------------------------------------------
 
 extension RareStorage {
-    /// Looks up the entry slot for `ext`, returning its non-negative index if present or `~insertionIndex` if absent.
+    /// Looks up the entry slot for `ext`, returning its non-negative index if a compatible entry is present or
+    /// `~insertionIndex` if absent or occupied by an incompatible extension.
     @inline(never)
     public func lookupModifySlot(for ext: ExtensionSchema) -> Int {
         let (index, found) = index(forFieldNumber: ext.cachedFieldNumber)
-        return found ? index : ~index
+        if found, entries.unsafelyUnwrapped[index].value.schema.isCompatible(with: ext) {
+            return index
+        }
+        return ~index
     }
 
-    /// Ensures an entry exists for the weakly-imported singular message extension `ext` and returns its entry index.
+    /// Ensures a compatible entry exists for the weakly-imported singular message extension `ext` and returns its entry
+    /// index.
     @inline(never)
     public func ensureWeakMessageModifySlot(for ext: ExtensionSchema) -> Int {
         let (index, found) = index(forFieldNumber: ext.cachedFieldNumber)
         if !found {
             insertDefaultMessageEntry(for: ext, at: index)
+        } else if !entries.unsafelyUnwrapped[index].value.schema.isCompatible(with: ext) {
+            assert(self !== RareStorage.empty, "The shared empty rare storage must not be mutated")
+            entries.unsafelyUnwrapped[index].value = ExtensionValueStorage(initializingSchema: ext) { pointer in
+                ext.messageSchema.invokeWitness(.directMessageInitializeDefault(pointer: pointer))
+            }
         }
         return index
     }
