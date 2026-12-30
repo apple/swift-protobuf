@@ -931,16 +931,17 @@ internal struct TextFormatScanner {
         return d
     }
 
-    // Skip specified characters if they all match
-    private mutating func skipOptionalCharacters(bytes: [UInt8]) {
+    // Skip specified characters if they all match, reporting whether they did
+    private mutating func skipOptionalCharacters(bytes: [UInt8]) -> Bool {
         let start = p
         for b in bytes {
             if p == end || p[0] != b {
                 p = start
-                return
+                return false
             }
             p += 1
         }
+        return true
     }
 
     // Skip following keyword if it matches (case-insensitively)
@@ -1063,39 +1064,33 @@ internal struct TextFormatScanner {
         case asciiOne:
             result = true
         case asciiLowerF, asciiUpperF:
-            if p != end {
-                let alse = [asciiLowerA, asciiLowerL, asciiLowerS, asciiLowerE]
-                skipOptionalCharacters(bytes: alse)
+            // The accepted spellings are "false", "False" and "f", so the rest
+            // of the word is optional only after a lowercase "f".
+            let alse = [asciiLowerA, asciiLowerL, asciiLowerS, asciiLowerE]
+            let spelledOut = skipOptionalCharacters(bytes: alse)
+            if !spelledOut && c == asciiUpperF {
+                throw TextFormatDecodingError.malformedText
             }
             result = false
         case asciiLowerT, asciiUpperT:
-            if p != end {
-                let rue = [asciiLowerR, asciiLowerU, asciiLowerE]
-                skipOptionalCharacters(bytes: rue)
+            // Likewise "true", "True" and "t".
+            let rue = [asciiLowerR, asciiLowerU, asciiLowerE]
+            let spelledOut = skipOptionalCharacters(bytes: rue)
+            if !spelledOut && c == asciiUpperT {
+                throw TextFormatDecodingError.malformedText
             }
             result = true
         default:
             throw TextFormatDecodingError.malformedText
         }
-        if p == end {
-            return result
-        }
-        switch p[0] {
-        case asciiSpace,
-            asciiTab,
-            asciiNewLine,
-            asciiCarriageReturn,
-            asciiHash,
-            asciiComma,
-            asciiSemicolon,
-            asciiCloseSquareBracket,
-            asciiCloseCurlyBracket,
-            asciiCloseAngleBracket:
-            skipWhitespace()
-            return result
-        default:
+        // The value is a whole token, so what follows it must not continue an
+        // identifier or a number; anything else, including the vertical tab and
+        // form feed that skipWhitespace() handles, can.
+        if isAlphanumericNext() {
             throw TextFormatDecodingError.malformedText
         }
+        skipWhitespace()
+        return result
     }
 
     internal mutating func nextOptionalEnumName() throws -> UnsafeRawBufferPointer? {
