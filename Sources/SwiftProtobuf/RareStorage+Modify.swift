@@ -81,7 +81,7 @@ extension RareStorage {
         } else if slot >= 0 {
             entries.unsafelyUnwrapped[slot].value.putValue(value)
         } else {
-            insertEntry(
+            insertOrReplaceEntry(
                 Entry(fieldNumber: ext.cachedFieldNumber, value: ExtensionValueStorage(schema: ext, value: value)),
                 at: ~slot
             )
@@ -109,7 +109,7 @@ extension RareStorage {
         if slot >= 0 {
             entries.unsafelyUnwrapped[slot].value.putValue(value)
         } else {
-            insertEntry(
+            insertOrReplaceEntry(
                 Entry(fieldNumber: ext.cachedFieldNumber, value: ExtensionValueStorage(schema: ext, value: value)),
                 at: ~slot
             )

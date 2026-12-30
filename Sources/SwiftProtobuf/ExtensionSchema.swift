@@ -133,6 +133,39 @@ extension ExtensionSchema {
     /// The `MessageSchema` of the message that this extension field extends.
     package var extendedMessage: MessageSchema { extendedMessageResolver() }
 
+    /// Returns whether `self` and `other` describe the same extension field type and in-memory storage layout.
+    @inlinable
+    func isCompatible(with other: ExtensionSchema) -> Bool {
+        if self === other {
+            return true
+        }
+        return isStructurallyCompatible(with: other)
+    }
+
+    /// Cold-path structural compatibility check used when two distinct `ExtensionSchema` instances are compared.
+    @usableFromInline @inline(never)
+    func isStructurallyCompatible(with other: ExtensionSchema) -> Bool {
+        guard cachedFieldNumber == other.cachedFieldNumber else {
+            return false
+        }
+        let selfField = self.field
+        let otherField = other.field
+        guard
+            selfField.fieldMode.cardinality == otherField.fieldMode.cardinality,
+            selfField.rawFieldType == otherField.rawFieldType
+        else {
+            return false
+        }
+        switch selfField.rawFieldType {
+        case .group, .message:
+            return self.messageSchema === other.messageSchema
+        case .enum:
+            return self.enumSchema === other.enumSchema
+        default:
+            return true
+        }
+    }
+
     /// Helper function to read the version of the given schema string.
     ///
     /// Currently, the runtime only supports version 0. If the schema needs to change in a breaking way, the generator

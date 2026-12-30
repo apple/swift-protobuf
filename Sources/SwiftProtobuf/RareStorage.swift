@@ -129,8 +129,8 @@ public final class RareStorage {
         return (low, false)
     }
 
-    /// Calls the given closure with the stored value for the given field number and returns its result, or returns nil
-    /// without calling it if no value is stored for that field number.
+    /// Calls the given closure with the stored value for the given extension and returns its result, or returns nil
+    /// without calling it if no compatible value is stored for that extension.
     ///
     /// The value is only borrowed for the duration of the call; the storage must not be mutated until the closure
     /// returns.
@@ -141,11 +141,13 @@ public final class RareStorage {
     /// so they don't need it.
     @inlinable
     func withStoredValue<Result>(
-        forFieldNumber fieldNumber: UInt32,
+        for ext: ExtensionSchema,
         _ body: (borrowing ExtensionValueStorage) throws -> Result
     ) rethrows -> Result? {
-        let (index, found) = index(forFieldNumber: fieldNumber)
-        guard found else { return nil }
+        let (index, found) = index(forFieldNumber: ext.cachedFieldNumber)
+        guard found, entries.unsafelyUnwrapped[index].value.schema.isCompatible(with: ext) else {
+            return nil
+        }
         return try body(entries.unsafelyUnwrapped[index].value)
     }
 
@@ -162,16 +164,33 @@ public final class RareStorage {
     }
 
     /// Calls the given closure with mutable access to the stored value for the given extension and returns its result,
-    /// first storing the value returned by `makeValue` if no value is stored yet.
+    /// or returns nil without calling it if no compatible value is stored for that extension.
+    func withMutableStoredValue<Result>(
+        for ext: ExtensionSchema,
+        _ body: (inout ExtensionValueStorage) throws -> Result
+    ) rethrows -> Result? {
+        assert(self !== RareStorage.empty, "The shared empty rare storage must not be mutated")
+        let (index, found) = index(forFieldNumber: ext.cachedFieldNumber)
+        guard found, entries.unsafelyUnwrapped[index].value.schema.isCompatible(with: ext) else {
+            return nil
+        }
+        return try body(&entries.unsafelyUnwrapped[index].value)
+    }
+
+    /// Calls the given closure with mutable access to the stored value for the given extension and returns its result,
+    /// first storing the value returned by `makeValue` if no compatible value is stored yet.
     func withMutableStoredValue<Result>(
         for ext: ExtensionSchema,
         insertingIfAbsent makeValue: () -> ExtensionValueStorage,
         body: (inout ExtensionValueStorage) throws -> Result
     ) rethrows -> Result {
+        assert(self !== RareStorage.empty, "The shared empty rare storage must not be mutated")
         let fieldNumber = ext.cachedFieldNumber
         let (index, found) = index(forFieldNumber: fieldNumber)
         if !found {
             insertEntry(Entry(fieldNumber: fieldNumber, value: makeValue()), at: index)
+        } else if !entries.unsafelyUnwrapped[index].value.schema.isCompatible(with: ext) {
+            entries.unsafelyUnwrapped[index].value = makeValue()
         }
         return try body(&entries.unsafelyUnwrapped[index].value)
     }
@@ -210,11 +229,13 @@ public final class RareStorage {
         }
     }
 
-    /// Removes and deinitializes the stored value for the given field number, if present.
+    /// Removes and deinitializes the stored value for the given extension, if a compatible value is present.
     @usableFromInline
-    func removeStoredValue(forFieldNumber fieldNumber: UInt32) {
-        let (index, found) = index(forFieldNumber: fieldNumber)
-        guard found else { return }
+    func removeStoredValue(for ext: ExtensionSchema) {
+        let (index, found) = index(forFieldNumber: ext.cachedFieldNumber)
+        guard found, entries.unsafelyUnwrapped[index].value.schema.isCompatible(with: ext) else {
+            return
+        }
         removeEntry(at: index)
     }
 
@@ -232,6 +253,22 @@ public final class RareStorage {
         }
         entryCount &-= 1
         _ = consume removed
+    }
+
+    /// Stores the given entry at `index`, replacing the existing entry in place if one is already stored for the same
+    /// field number or inserting a new entry otherwise.
+    ///
+    /// - Precondition: Either `entries[index].fieldNumber == entry.fieldNumber`, or inserting `entry` at `index` keeps
+    ///   `entries` sorted by field number with no duplicates.
+    @usableFromInline
+    func insertOrReplaceEntry(_ entry: consuming Entry, at index: Int) {
+        assert(index >= 0 && index <= Int(entryCount), "Extension entry index out of range")
+        if index < Int(entryCount), entries.unsafelyUnwrapped[index].fieldNumber == entry.fieldNumber {
+            assert(self !== RareStorage.empty, "The shared empty rare storage must not be mutated")
+            entries.unsafelyUnwrapped[index] = entry
+        } else {
+            insertEntry(entry, at: index)
+        }
     }
 
     /// Inserts the given entry at the given index, growing the buffer if needed.
@@ -417,7 +454,7 @@ extension RareStorage {
         of ext: ExtensionSchema,
         default: @autoclosure () -> Value
     ) -> Value {
-        withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: Value.self) } ?? `default`()
+        withStoredValue(for: ext) { $0.value(as: Value.self) } ?? `default`()
     }
 
     /// Returns the protobuf enum value of the given message extension, or the default value if it is not set.
@@ -426,7 +463,7 @@ extension RareStorage {
         of ext: ExtensionSchema,
         default: @autoclosure () -> Value
     ) -> Value {
-        guard let rawValue = withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Int32.self) }) else {
+        guard let rawValue = withStoredValue(for: ext, { $0.value(as: Int32.self) }) else {
             return `default`()
         }
         return Value(rawValue: Int(rawValue))!
@@ -438,7 +475,7 @@ extension RareStorage {
         of ext: ExtensionSchema,
         default: @autoclosure () -> Value
     ) -> Value {
-        guard let rawValue = withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Int32.self) }) else {
+        guard let rawValue = withStoredValue(for: ext, { $0.value(as: Int32.self) }) else {
             return `default`()
         }
         return Value(rawValue: Int(rawValue))!
@@ -450,7 +487,7 @@ extension RareStorage {
         of ext: ExtensionSchema,
         default: @autoclosure () -> Value
     ) -> Value {
-        withStoredValue(forFieldNumber: ext.cachedFieldNumber) { $0.value(as: Value.self) } ?? `default`()
+        withStoredValue(for: ext) { $0.value(as: Value.self) } ?? `default`()
     }
 
     /// Returns the protobuf enum value of the given message extension, or the default value if it is not set.
@@ -462,7 +499,7 @@ extension RareStorage {
         of ext: ExtensionSchema,
         default defaultValue: @autoclosure () -> Value
     ) -> Value {
-        guard let rawValue = withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Int32.self) }) else {
+        guard let rawValue = withStoredValue(for: ext, { $0.value(as: Int32.self) }) else {
             return defaultValue()
         }
         return withUnsafeTemporaryAllocation(of: Value.self, capacity: 1) { buffer in
@@ -479,7 +516,7 @@ extension RareStorage {
     /// schema rather than calling `Value()` directly, avoiding strong references to weakly imported message types.
     @_alwaysEmitIntoClient @inline(__always)
     public func messageValue<Value: Message>(of ext: ExtensionSchema) -> Value {
-        if let value = withStoredValue(forFieldNumber: ext.cachedFieldNumber, { $0.value(as: Value.self) }) {
+        if let value = withStoredValue(for: ext, { $0.value(as: Value.self) }) {
             return value
         }
         return withUnsafeTemporaryAllocation(of: Value.self, capacity: 1) { buffer in
@@ -493,7 +530,8 @@ extension RareStorage {
     /// Returns a value indicating whether the given message extension is set.
     @_alwaysEmitIntoClient @inline(__always)
     public func hasValue(for ext: ExtensionSchema) -> Bool {
-        index(forFieldNumber: ext.cachedFieldNumber).found
+        let (index, found) = index(forFieldNumber: ext.cachedFieldNumber)
+        return found && entries.unsafelyUnwrapped[index].value.schema.isCompatible(with: ext)
     }
 
     /// Updates the value of the given message extension.
@@ -568,7 +606,7 @@ extension RareStorage {
     /// Clears the value of the given message extension.
     @_alwaysEmitIntoClient @inline(__always)
     public func clearValue(of ext: ExtensionSchema) {
-        removeStoredValue(forFieldNumber: ext.cachedFieldNumber)
+        removeStoredValue(for: ext)
     }
 
     /// Appends the given value to the array-typed value of the message extension, creating a new array if it is not
@@ -621,6 +659,9 @@ extension RareStorage {
         equalTo rhs: borrowing ExtensionValueStorage
     ) -> Bool {
         let ext = lhs.schema
+        guard ext.isCompatible(with: rhs.schema) else {
+            return false
+        }
         let field = ext.field
         switch field.fieldMode.cardinality {
         case .map:

@@ -21,7 +21,7 @@ extension RareStorage {
         _ ext: ExtensionSchema,
         _ body: (MessageStorageView) throws -> Result
     ) rethrows -> Result {
-        let result: Result? = try withStoredValue(forFieldNumber: ext.cachedFieldNumber) { value in
+        let result: Result? = try withStoredValue(for: ext) { value in
             try value.withSingularMessageStorageView(body)
         }
         guard let result else {
@@ -40,7 +40,7 @@ extension RareStorage {
         context: UnsafeMutableRawPointer,
         visitor: MessageWitnessOperation.MutableStorageViewVisitor
     ) {
-        let found: Void? = withMutableStoredValue(forFieldNumber: ext.cachedFieldNumber) { value in
+        let found: Void? = withMutableStoredValue(for: ext) { value in
             value.withUnsafeMutableStoragePointer { ptr in
                 ext.messageSchema.invokeWitness(
                     .directMessageWithMutableStorageView(pointer: ptr, context: context, visitor: visitor)
@@ -75,7 +75,7 @@ extension RareStorage {
         context: UnsafeMutableRawPointer,
         visitor: MessageWitnessOperation.StorageViewVisitor
     ) {
-        let found: Void? = withStoredValue(forFieldNumber: ext.cachedFieldNumber) { value in
+        let found: Void? = withStoredValue(for: ext) { value in
             let count = value.elementCountOfRepeatedMessageField
             for i in 0..<count {
                 value.visitRepeatedMessageElementStorageView(at: i, context: context, visitor: visitor)
@@ -86,26 +86,49 @@ extension RareStorage {
 
     /// Appends a new element to a repeated message extension (initializing the array if absent) and invokes `visitor`
     /// with its `MutableMessageStorageView`.
+    ///
+    /// If no compatible entry is present and `visitor` returns `false`, the entry is not inserted or overwritten.
     func visitNewlyAppendedRepeatedMessageElement(
         in ext: ExtensionSchema,
         context: UnsafeMutableRawPointer,
         visitor: MessageWitnessOperation.MutableStorageViewVisitor
     ) {
-        withMutableStoredValue(
-            for: ext,
-            insertingIfAbsent: {
+        let found: Void? = withMutableStoredValue(for: ext) { value in
+            value.withUnsafeMutableStoragePointer { ptr in
+                ext.messageSchema.invokeWitness(
+                    .arrayAppendAndVisit(pointer: ptr, context: context, visitor: visitor)
+                )
+            }
+        }
+        if found == nil {
+            var wrapCtx = (context: context, visitor: visitor, succeeded: false)
+            let value = withUnsafeMutablePointer(to: &wrapCtx) { wrapPtr in
                 ExtensionValueStorage(initializingSchema: ext) { ptr in
                     ext.messageSchema.invokeWitness(.arrayInitialize(pointer: ptr))
-                }
-            },
-            body: { value in
-                value.withUnsafeMutableStoragePointer { ptr in
                     ext.messageSchema.invokeWitness(
-                        .arrayAppendAndVisit(pointer: ptr, context: context, visitor: visitor)
+                        .arrayAppendAndVisit(
+                            pointer: ptr,
+                            context: UnsafeMutableRawPointer(wrapPtr),
+                            visitor: { view, rawCtx in
+                                let c = rawCtx.assumingMemoryBound(
+                                    to: (
+                                        context: UnsafeMutableRawPointer,
+                                        visitor: MessageWitnessOperation.MutableStorageViewVisitor,
+                                        succeeded: Bool
+                                    ).self
+                                )
+                                let ok = c.pointee.visitor(view, c.pointee.context)
+                                c.pointee.succeeded = ok
+                                return ok
+                            }
+                        )
                     )
                 }
             }
-        )
+            if wrapCtx.succeeded {
+                setStoredValue(value)
+            }
+        }
     }
 }
 
@@ -117,7 +140,7 @@ extension RareStorage {
         inAssumedPresentRepeatedEnumField ext: ExtensionSchema,
         perform: (Int32) throws -> IterationBehavior
     ) rethrows {
-        let found: Void? = try withStoredValue(forFieldNumber: ext.cachedFieldNumber) { value in
+        let found: Void? = try withStoredValue(for: ext) { value in
             let count = value.elementCountOfRepeatedEnumField
             for i in 0..<count {
                 let behavior = try perform(value.rawValue(atRepeatedEnumFieldIndex: i))
