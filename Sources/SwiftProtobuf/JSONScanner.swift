@@ -116,6 +116,38 @@ let base64Values: [Int] = [
     /* 0xf0 */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
 ]
 
+// Returns the Base64 digit or "=" that the escape at `index` stands for, and
+// leaves `index` on the last byte of the escape.
+private func parseBytesEscape(
+    source: UnsafeRawBufferPointer,
+    index: inout UnsafeRawBufferPointer.Index,
+    end: UnsafeRawBufferPointer.Index
+) throws -> UInt8 {
+    source.formIndex(after: &index)
+    guard index != end else {
+        throw JSONDecodingError.malformedString
+    }
+
+    switch source[index] {
+    case asciiForwardSlash:
+        return asciiForwardSlash
+    case asciiLowerU:
+        let hexStart = source.index(after: index)
+        guard end - hexStart >= 4,
+            let codePoint = parseFourHexDigits(source.baseAddress! + hexStart),
+            let digit = UInt8(exactly: codePoint),
+            base64Values[Int(digit)] >= 0 || digit == asciiEqualSign
+        else {
+            throw JSONDecodingError.malformedString
+        }
+        index = hexStart + 3
+        return digit
+    default:
+        // Reject \b \f \n \r \t \" or \\ and all illegal escapes
+        throw JSONDecodingError.malformedString
+    }
+}
+
 /// Returns a `Data` value containing bytes equivalent to the given
 /// Base64-encoded string, or nil if the conversion fails.
 ///
@@ -145,32 +177,9 @@ private func parseBytes(
     var rawChars = 0
     var sawSection4Characters = false
     var sawSection5Characters = false
-    while index != end {
-        var digit = source[index]
-        if digit == asciiDoubleQuote {
-            break
-        }
-
-        if digit == asciiBackslash {
-            source.formIndex(after: &index)
-            if index == end {
-                throw JSONDecodingError.malformedString
-            }
-            let escaped = source[index]
-            switch escaped {
-            case asciiLowerU:
-                // TODO: Parse hex escapes such as \u0041.  Note that
-                // such escapes are going to be extremely rare, so
-                // there's little point in optimizing for them.
-                throw JSONDecodingError.malformedString
-            case asciiForwardSlash:
-                digit = escaped
-            default:
-                // Reject \b \f \n \r \t \" or \\ and all illegal escapes
-                throw JSONDecodingError.malformedString
-            }
-        }
-
+    // Counting is a function with two calls, so that text without any
+    // escape keeps a fast loop of its own.
+    func count(_ digit: UInt8) {
         if digit == asciiPlus || digit == asciiForwardSlash {
             sawSection4Characters = true
         } else if digit == asciiMinus || digit == asciiUnderscore {
@@ -179,6 +188,18 @@ private func parseBytes(
         let k = base64Values[Int(digit)]
         if k >= 0 {
             rawChars += 1
+        }
+    }
+    while index != end {
+        let digit = source[index]
+        if digit == asciiDoubleQuote {
+            break
+        }
+
+        if digit == asciiBackslash {
+            count(try parseBytesEscape(source: source, index: &index, end: end))
+        } else {
+            count(digit)
         }
         source.formIndex(after: &index)
     }
@@ -221,22 +242,21 @@ private func parseBytes(
                 case asciiDoubleQuote:
                     break digits
                 case asciiBackslash:
-                    source.formIndex(after: &index)
-                    let escaped = source[index]
-                    switch escaped {
-                    case asciiForwardSlash:
+                    let escaped = try parseBytesEscape(source: source, index: &index, end: end)
+                    if escaped != asciiEqualSign {
                         k = base64Values[Int(escaped)]
-                    default:
-                        // Note: Invalid backslash escapes were caught
-                        // above; we should never get here.
-                        throw JSONDecodingError.malformedString
+                        break
                     }
-                case asciiSpace:
-                    source.formIndex(after: &index)
-                    continue digits
+                    fallthrough
                 case asciiEqualSign:  // Count padding
+                    padding = 1
                     while true {
-                        switch source[index] {
+                        source.formIndex(after: &index)
+                        var digit = source[index]
+                        if digit == asciiBackslash {
+                            digit = try parseBytesEscape(source: source, index: &index, end: end)
+                        }
+                        switch digit {
                         case asciiDoubleQuote:
                             break digits
                         case asciiSpace:
@@ -246,8 +266,10 @@ private func parseBytes(
                         default:  // Only '=' and whitespace permitted
                             throw JSONDecodingError.malformedString
                         }
-                        source.formIndex(after: &index)
                     }
+                case asciiSpace:
+                    source.formIndex(after: &index)
+                    continue digits
                 default:
                     throw JSONDecodingError.malformedString
                 }

@@ -117,7 +117,7 @@ package class GeneratorOptions {
 
     let outputNaming: OutputNaming
     let enumGeneration: EnumGeneration
-    let protoToModuleMappings: ProtoFileToModuleMappings
+    package let protoToModuleMappings: ProtoFileToModuleMappings
     let visibility: Visibility
     let importDirective: ImportDirective
     let experimentalStripNonfunctionalCodegen: Bool
@@ -148,7 +148,7 @@ package class GeneratorOptions {
     package init(parameter: any CodeGeneratorParameter) throws {
         var outputNaming: OutputNaming = .fullPath
         var enumGeneration: EnumGeneration = .none
-        var moduleMapPath: String?
+        var moduleMapPaths: [String] = []
         var visibility: Visibility = .internal
         var swiftProtobufModuleName: String? = nil
         var implementationOnlyImports: Bool = false
@@ -178,7 +178,7 @@ package class GeneratorOptions {
                 }
             case "ProtoPathModuleMappings":
                 if !pair.value.isEmpty {
-                    moduleMapPath = pair.value
+                    moduleMapPaths.append(pair.value)
                 }
             case "Visibility":
                 if let value = Visibility(flag: pair.value) {
@@ -243,20 +243,73 @@ package class GeneratorOptions {
             }
         }
 
-        if let moduleMapPath = moduleMapPath {
+        if moduleMapPaths.isEmpty {
+            self.protoToModuleMappings = ProtoFileToModuleMappings(swiftProtobufModuleName: swiftProtobufModuleName)
+        } else if moduleMapPaths.count == 1 {
+            let path = moduleMapPaths[0]
             do {
                 self.protoToModuleMappings = try ProtoFileToModuleMappings(
-                    path: moduleMapPath,
+                    path: path,
                     swiftProtobufModuleName: swiftProtobufModuleName
                 )
-            } catch let e {
+            } catch {
                 throw GenerationError.wrappedError(
-                    message: "Parameter 'ProtoPathModuleMappings=\(moduleMapPath)'",
-                    error: e
+                    message: "Parameter 'ProtoPathModuleMappings=\(path)'",
+                    error: error
                 )
             }
         } else {
-            self.protoToModuleMappings = ProtoFileToModuleMappings(swiftProtobufModuleName: swiftProtobufModuleName)
+            var loaded: [(path: String, mappings: SwiftProtobuf_GenSwift_ModuleMappings)] = []
+            for path in moduleMapPaths {
+                do {
+                    let mappings = try ProtoFileToModuleMappings.loadMappingsProto(path: path)
+                    // Validate the file on its own so a self-conflict reports
+                    // duplicateProtoPathMapping.
+                    _ = try ProtoFileToModuleMappings(
+                        moduleMappingsProto: mappings,
+                        swiftProtobufModuleName: swiftProtobufModuleName
+                    )
+                    loaded.append((path: path, mappings: mappings))
+                } catch {
+                    throw GenerationError.wrappedError(
+                        message: "Parameter 'ProtoPathModuleMappings=\(path)'",
+                        error: error
+                    )
+                }
+            }
+            do {
+                self.protoToModuleMappings = try ProtoFileToModuleMappings(
+                    mergingModuleMappings: loaded,
+                    swiftProtobufModuleName: swiftProtobufModuleName
+                )
+            } catch let error as ProtoFileToModuleMappings.LoadError {
+                switch error {
+                case .conflictingProtoPathMappings(
+                    _,
+                    _,
+                    let firstMappingFile,
+                    _,
+                    let secondMappingFile
+                ):
+                    throw GenerationError.wrappedError(
+                        message:
+                            "Parameter 'ProtoPathModuleMappings=\(firstMappingFile), \(secondMappingFile)'",
+                        error: error
+                    )
+                default:
+                    let paths = moduleMapPaths.joined(separator: ", ")
+                    throw GenerationError.wrappedError(
+                        message: "Parameter 'ProtoPathModuleMappings=\(paths)'",
+                        error: error
+                    )
+                }
+            } catch {
+                let paths = moduleMapPaths.joined(separator: ", ")
+                throw GenerationError.wrappedError(
+                    message: "Parameter 'ProtoPathModuleMappings=\(paths)'",
+                    error: error
+                )
+            }
         }
 
         self.outputNaming = outputNaming
