@@ -545,13 +545,8 @@ internal struct JSONScanner {
     //   use this to parse the result.  This is slow but fortunately
     //   rare.
     //
-    // In the common case where the number is written in integer form,
-    // this code does a simple straight conversion.  If the number is in
-    // floating-point format, this uses a slower and less accurate
-    // approach: it identifies a substring comprising a float, and then
-    // uses Double() and UInt64() to convert that string to an unsigned
-    // integer.  In particular, it cannot preserve full 64-bit integer
-    // values when they are written in floating-point format.
+    // Accumulate integer digits directly. Only decimal and exponent forms,
+    // or a significand that needs a negative exponent to fit, take the slow path.
     //
     // If it encounters a "\" backslash character, it returns a nil.  This
     // is used by callers that are parsing quoted numbers.  See nextSInt()
@@ -576,18 +571,8 @@ internal struct JSONScanner {
                     // leading '0' forbidden unless it is the only digit
                     throw JSONDecodingError.leadingZero
                 case asciiPeriod, asciiLowerE, asciiUpperE:  // . e
-                    // Slow path: JSON numbers can be written in floating-point notation
                     index = start
-                    if let d = try parseBareDouble(
-                        source: source,
-                        index: &index,
-                        end: end
-                    ) {
-                        if let u = UInt64(exactly: d) {
-                            return u
-                        }
-                    }
-                    throw JSONDecodingError.malformedNumber
+                    return try parseDecimalUInt64(source: source, index: &index, end: end)
                 case asciiBackslash:
                     return nil
                 default:
@@ -603,23 +588,15 @@ internal struct JSONScanner {
                 case asciiZero...asciiNine:  // 0...9
                     let val = UInt64(digit - asciiZero)
                     if n > UInt64.max / 10 || n * 10 > UInt64.max - val {
-                        throw JSONDecodingError.numberRange
+                        // A negative exponent may bring the value back into range.
+                        index = start
+                        return try parseDecimalUInt64(source: source, index: &index, end: end)
                     }
                     source.formIndex(after: &index)
                     n = n * 10 + val
                 case asciiPeriod, asciiLowerE, asciiUpperE:  // . e
-                    // Slow path: JSON allows floating-point notation for integers
                     index = start
-                    if let d = try parseBareDouble(
-                        source: source,
-                        index: &index,
-                        end: end
-                    ) {
-                        if let u = UInt64(exactly: d) {
-                            return u
-                        }
-                    }
-                    throw JSONDecodingError.malformedNumber
+                    return try parseDecimalUInt64(source: source, index: &index, end: end)
                 case asciiBackslash:
                     return nil
                 default:
@@ -632,6 +609,52 @@ internal struct JSONScanner {
         default:
             throw JSONDecodingError.malformedNumber
         }
+    }
+
+    // Apply the exponent to the original digits so rounding cannot hide a fraction.
+    private func parseDecimalUInt64(
+        source: UnsafeRawBufferPointer,
+        index: inout UnsafeRawBufferPointer.Index,
+        end: UnsafeRawBufferPointer.Index
+    ) throws -> UInt64? {
+        guard let number = try scanBareNumber(source: source, index: &index, end: end) else {
+            return nil
+        }
+        var digits = number.prefix { $0 != asciiLowerE && $0 != asciiUpperE }
+        let exponentIndex = digits.endIndex
+        var scale = digits.firstIndex(of: asciiPeriod).map { digits.endIndex - $0 - 1 } ?? 0
+        // Trim before accumulating so that 184467440737095516150e-1 fits.
+        while let last = digits.last, last == asciiZero || last == asciiPeriod {
+            if last == asciiZero { scale -= 1 }
+            digits.removeLast()
+        }
+        if digits.isEmpty { return 0 }
+
+        var value: UInt64 = 0
+        for byte in digits where byte != asciiPeriod {
+            let digit = UInt64(byte - asciiZero)
+            guard value <= (UInt64.max - digit) / 10 else { throw JSONDecodingError.numberRange }
+            value = value * 10 + digit
+        }
+
+        var exponent = 0
+        if exponentIndex < number.endIndex {
+            let suffix = number[(exponentIndex + 1)...]
+            for byte in suffix where byte != asciiPlus && byte != asciiMinus {
+                let digit = Int(byte - asciiZero)
+                guard exponent <= (Int.max - digit) / 10 else { throw JSONDecodingError.numberRange }
+                exponent = exponent * 10 + digit
+            }
+            if suffix.first == asciiMinus { exponent = -exponent }
+        }
+        // The last significant digit is nonzero, so a negative shift leaves a fraction.
+        guard exponent >= scale else { throw JSONDecodingError.malformedNumber }
+        while scale < exponent {
+            guard value <= UInt64.max / 10 else { throw JSONDecodingError.numberRange }
+            value *= 10
+            scale += 1
+        }
+        return value
     }
 
     // Parse the leading Int64 from the provided utf8.
@@ -661,6 +684,7 @@ internal struct JSONScanner {
             }
             // character after '-' must be digit
             let digit = source[index]
+            if digit == asciiBackslash { return nil }
             if digit < asciiZero || digit > asciiNine {
                 throw JSONDecodingError.malformedNumber
             }
@@ -688,22 +712,27 @@ internal struct JSONScanner {
         }
     }
 
-    // Identify a floating-point token in the upcoming UTF8 bytes.
-    //
-    // This implements the full grammar defined by the JSON RFC 7159.
-    // Note that Swift's string-to-number conversions are much more
-    // lenient, so this is necessary if we want to accurately reject
-    // malformed JSON numbers.
-    //
-    // This is used by nextDouble() and nextFloat() to parse double and
-    // floating-point values, including values that happen to be in quotes.
-    // It's also used by the slow path in parseBareSInt64() and parseBareUInt64()
-    // above to handle integer values that are written in float-point notation.
     private func parseBareDouble(
         source: UnsafeRawBufferPointer,
         index: inout UnsafeRawBufferPointer.Index,
         end: UnsafeRawBufferPointer.Index
     ) throws -> Double? {
+        guard let number = try scanBareNumber(source: source, index: &index, end: end) else {
+            return nil
+        }
+        guard let value = numberParser.utf8ToDouble(bytes: number) else {
+            throw JSONDecodingError.invalidUTF8
+        }
+        return value
+    }
+
+    // Validate the JSON number grammar before converting to Double or an
+    // exact integer. Return nil for escapes and special float values.
+    private func scanBareNumber(
+        source: UnsafeRawBufferPointer,
+        index: inout UnsafeRawBufferPointer.Index,
+        end: UnsafeRawBufferPointer.Index
+    ) throws -> UnsafeRawBufferPointer? {
         // RFC 7159 defines the grammar for JSON numbers as:
         // number = [ minus ] int [ frac ] [ exp ]
         if index == end {
@@ -743,7 +772,8 @@ internal struct JSONScanner {
             // First digit can be zero only if not followed by a digit
             source.formIndex(after: &index)
             if index == end {
-                return 0.0
+                // Keep a terminal zero positive, including a standalone -0.
+                return UnsafeRawBufferPointer(rebasing: source[(index - 1)..<index])
             }
             c = source[index]
             if c == asciiBackslash {
@@ -756,11 +786,7 @@ internal struct JSONScanner {
             while c >= asciiZero && c <= asciiNine {
                 source.formIndex(after: &index)
                 if index == end {
-                    if let d = numberParser.utf8ToDouble(bytes: source, start: start, end: index) {
-                        return d
-                    } else {
-                        throw JSONDecodingError.invalidUTF8
-                    }
+                    return UnsafeRawBufferPointer(rebasing: source[start..<index])
                 }
                 c = source[index]
                 if c == asciiBackslash {
@@ -785,11 +811,7 @@ internal struct JSONScanner {
                 while c >= asciiZero && c <= asciiNine {
                     source.formIndex(after: &index)
                     if index == end {
-                        if let d = numberParser.utf8ToDouble(bytes: source, start: start, end: index) {
-                            return d
-                        } else {
-                            throw JSONDecodingError.invalidUTF8
-                        }
+                        return UnsafeRawBufferPointer(rebasing: source[start..<index])
                     }
                     c = source[index]
                     if c == asciiBackslash {
@@ -831,11 +853,7 @@ internal struct JSONScanner {
                 while c >= asciiZero && c <= asciiNine {
                     source.formIndex(after: &index)
                     if index == end {
-                        if let d = numberParser.utf8ToDouble(bytes: source, start: start, end: index) {
-                            return d
-                        } else {
-                            throw JSONDecodingError.invalidUTF8
-                        }
+                        return UnsafeRawBufferPointer(rebasing: source[start..<index])
                     }
                     c = source[index]
                     if c == asciiBackslash {
@@ -847,11 +865,7 @@ internal struct JSONScanner {
                 throw JSONDecodingError.malformedNumber
             }
         }
-        if let d = numberParser.utf8ToDouble(bytes: source, start: start, end: index) {
-            return d
-        } else {
-            throw JSONDecodingError.invalidUTF8
-        }
+        return UnsafeRawBufferPointer(rebasing: source[start..<index])
     }
 
     /// Scans a quoted JSON string starting at the opening `"`, advancing past
@@ -938,9 +952,7 @@ internal struct JSONScanner {
     /// This also handles cases such as quoted numbers that have
     /// backslash escapes in them.
     ///
-    /// This supports the full range of UInt64 (whether quoted or not)
-    /// unless the number is written in floating-point format.  In that
-    /// case, we decode it with only Double precision.
+    /// Decimal and exponent forms preserve the full integer precision.
     internal mutating func nextUInt() throws -> UInt64 {
         skipWhitespace()
         guard hasMoreContent else {
@@ -1004,9 +1016,7 @@ internal struct JSONScanner {
     /// Parse a signed integer, quoted or not, including handling
     /// backslash escapes for quoted values.
     ///
-    /// This supports the full range of Int64 (whether quoted or not)
-    /// unless the number is written in floating-point format.  In that
-    /// case, we decode it with only Double precision.
+    /// Decimal and exponent forms preserve the full integer precision.
     internal mutating func nextSInt() throws -> Int64 {
         skipWhitespace()
         guard hasMoreContent else {
