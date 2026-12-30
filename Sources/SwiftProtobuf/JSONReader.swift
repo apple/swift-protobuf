@@ -187,12 +187,9 @@ struct JSONReader: TextualParser {
         if at(.float) {
             // Floating-point numbers are allowed as long as they correspond exactly to an integer
             // value.
-            let value = try tokenizer.current.floatValue(errorCode: errorCode)
+            let value = try tokenizer.current.exactDecimalIntegerValue(upperBound: upperBound, errorCode: errorCode)
             _ = try tokenizer.next()
-            guard let result = UInt64(exactly: value), result <= upperBound else {
-                throw parsingError(reason: "Expected an integer in 0...\(upperBound)")
-            }
-            return result
+            return value
         }
 
         // Otherwise, it must be an integer token.
