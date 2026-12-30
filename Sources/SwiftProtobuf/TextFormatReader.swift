@@ -309,16 +309,14 @@ struct TextFormatReader: TextualParser {
             throw parsingError(expected: "a decimal number")
         }
 
-        // Try to parse is as a UInt64 first.
-        do {
-            let integerValue = try tokenizer.current.integerValue(errorCode: errorCode)
-            _ = try tokenizer.next()
-            return Double(integerValue)
-        } catch {
-            // If the integer value is too large to fit in a UInt64, try parsing
-            // it as a double instead.
+        // Try to parse it as a UInt64 first. If it is too large to fit in a
+        // UInt64, fall back to parsing it as a double.
+        let doubleValue: Double
+        if let integerValue = try? tokenizer.current.integerValue(errorCode: errorCode) {
+            doubleValue = Double(integerValue)
+        } else {
+            doubleValue = try tokenizer.current.floatValue(errorCode: errorCode)
         }
-        let doubleValue = try tokenizer.current.floatValue(errorCode: errorCode)
         _ = try tokenizer.next()
         return doubleValue
     }

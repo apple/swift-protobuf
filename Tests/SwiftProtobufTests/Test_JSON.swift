@@ -534,6 +534,28 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         assertJSONDecodeFails("{\"optionalDouble\":\"1e3.2\"}")
         assertJSONDecodeFails("{\"optionalDouble\":1.0.0}")
 
+        // Integers larger than UInt64.max still decode as Double, while values
+        // overflowing Double must fail.
+        assertJSONDecodeSucceeds("{\"optionalDouble\":18446744073709551616}") {
+            $0.optionalDouble == 18446744073709551616.0
+        }
+        assertJSONDecodeSucceeds("{\"optionalDouble\":\"18446744073709551616\"}") {
+            $0.optionalDouble == 18446744073709551616.0
+        }
+        assertJSONDecodeSucceeds("{\"optionalDouble\":-18446744073709551616}") {
+            $0.optionalDouble == -18446744073709551616.0
+        }
+        assertJSONDecodeFails("{\"optionalDouble\":1\(String(repeating: "0", count: 400))}")
+
+        // Tokenizer errors on the token following an integer double must not be swallowed.
+        assertJSONDecodeFails("{\"optionalDouble\": 123@}")
+        assertJSONDecodeFails("{\"optionalDouble\": 123-}")
+        assertJSONDecodeFails("{\"optionalDouble\": 123 0x}")
+        assertJSONDecodeFails("{\"optionalDouble\": \"123\\\"5\"}")
+        XCTAssertThrowsError(try Google_Protobuf_Value(jsonString: "123\"unterminated")) { error in
+            XCTAssertEqual((error as? SwiftProtobufError)?.code, .jsonDecodingError)
+        }
+
         // A wide range of numbers should exactly round-trip
         assertRoundTripJSON { $0.optionalDouble = 0.1 }
         assertRoundTripJSON { $0.optionalDouble = 0.01 }

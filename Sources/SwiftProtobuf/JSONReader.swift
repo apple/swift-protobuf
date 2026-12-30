@@ -370,18 +370,17 @@ struct JSONReader: TextualParser {
             throw parsingError(expected: "a decimal number")
         }
 
-        // Try to parse is as a UInt64 first.
-        do {
-            let integerValue = try tokenizer.current.integerValue(errorCode: errorCode)
-            _ = try tokenizer.next()
-            return try throwIfNotFinite(Double(integerValue))
-        } catch {
-            // If the integer value is too large to fit in a UInt64, try parsing
-            // it as a double instead.
+        // Try to parse it as a UInt64 first. If it is too large to fit in a
+        // UInt64, fall back to parsing it as a double.
+        let doubleValue: Double
+        if let integerValue = try? tokenizer.current.integerValue(errorCode: errorCode) {
+            doubleValue = Double(integerValue)
+        } else {
+            doubleValue = try tokenizer.current.floatValue(errorCode: errorCode)
         }
-        let doubleValue = try tokenizer.current.floatValue(errorCode: errorCode)
+        let result = try throwIfNotFinite(doubleValue)
         _ = try tokenizer.next()
-        return try throwIfNotFinite(doubleValue)
+        return result
     }
 
     /// Verifies that the given floating point value is in the valid range for the given type.
