@@ -319,3 +319,140 @@ public func - (
     )
     return Google_Protobuf_Duration(seconds: s, nanos: n)
 }
+
+/// The counterpart of `normalizeForDuration(seconds:nanos:)` that wraps on
+/// overflow instead of trapping, reporting whether the final normalized
+/// `seconds` overflowed `Int64`.
+private func normalizeForDurationReportingOverflow(
+    seconds: Int64,
+    secondsOverflow: Bool,
+    nanos: Int64
+) -> (seconds: Int64, nanos: Int32, overflow: Bool) {
+    let nanosPerSecond64 = Int64(nanosPerSecond)
+    // Track the exact signed carry (`hi * 2^64 + s`) so intermediate wraps
+    // cancelled by nanos carry/borrow don't produce false-positive overflow.
+    // On two's-complement Int64 add/sub overflow, positive overflow wraps to
+    // `s < 0` (`+1`) and negative overflow wraps to `s >= 0` (`-1`).
+    var hi = secondsOverflow ? (seconds < 0 ? 1 : -1) : 0
+    var s = seconds
+    var n = nanos
+
+    // If the magnitude of n exceeds a second then
+    // we need to factor it into s instead.
+    if n >= nanosPerSecond64 || n <= -nanosPerSecond64 {
+        let carry = n / nanosPerSecond64
+        let (carried, carryOverflow) = s.addingReportingOverflow(carry)
+        s = carried
+        if carryOverflow {
+            hi += carry > 0 ? 1 : -1
+        }
+        n = n % nanosPerSecond64
+    }
+
+    // Normalize sign against the true (unwrapped) seconds `hi * 2^64 + s` so
+    // a borrow can cancel a single wrap when the exact duration fits in Int64.
+    if (hi > 0 || (hi == 0 && s > 0)) && n < 0 {
+        n &+= nanosPerSecond64
+        let (borrowed, borrowOverflow) = s.subtractingReportingOverflow(1)
+        s = borrowed
+        if borrowOverflow {
+            hi -= 1
+        }
+    } else if (hi < 0 || (hi == 0 && s < 0)) && n > 0 {
+        n &-= nanosPerSecond64
+        let (borrowed, borrowOverflow) = s.addingReportingOverflow(1)
+        s = borrowed
+        if borrowOverflow {
+            hi += 1
+        }
+    }
+
+    let overflow = hi != 0
+    // If the final result still overflowed and the wrapped `s` has the
+    // opposite sign from `n`, re-normalize `(s, n)` into same-sign form.
+    if overflow {
+        if s > 0 && n < 0 {
+            n &+= nanosPerSecond64
+            s -= 1
+        } else if s < 0 && n > 0 {
+            n &-= nanosPerSecond64
+            s += 1
+        }
+    }
+
+    return (seconds: s, nanos: Int32(truncatingIfNeeded: n), overflow: overflow)
+}
+
+extension Google_Protobuf_Duration {
+    /// Returns the sum of this duration and the given duration, along with a
+    /// value indicating whether overflow occurred in the operation.
+    ///
+    /// - Parameter rhs: The duration to add to this duration.
+    /// - Returns: A tuple containing the result of the addition and a value
+    ///   indicating whether overflow occurred. If `overflow` is `true`, the
+    ///   `seconds` of `partialValue` have wrapped around, in the same way the
+    ///   stdlib's `Int64.addingReportingOverflow(_:)` wraps.
+    public func addingReportingOverflow(
+        _ rhs: Google_Protobuf_Duration
+    ) -> (partialValue: Google_Protobuf_Duration, overflow: Bool) {
+        let (seconds, secondsOverflow) = self.seconds.addingReportingOverflow(rhs.seconds)
+        let (s, n, overflow) = normalizeForDurationReportingOverflow(
+            seconds: seconds,
+            secondsOverflow: secondsOverflow,
+            nanos: Int64(self.nanos) &+ Int64(rhs.nanos)
+        )
+        return (
+            partialValue: Google_Protobuf_Duration(seconds: s, nanos: n),
+            overflow: overflow
+        )
+    }
+
+    /// Returns the difference of this duration and the given duration, along
+    /// with a value indicating whether overflow occurred in the operation.
+    ///
+    /// - Parameter rhs: The duration to subtract from this duration.
+    /// - Returns: A tuple containing the result of the subtraction and a value
+    ///   indicating whether overflow occurred. If `overflow` is `true`, the
+    ///   `seconds` of `partialValue` have wrapped around, in the same way the
+    ///   stdlib's `Int64.subtractingReportingOverflow(_:)` wraps.
+    public func subtractingReportingOverflow(
+        _ rhs: Google_Protobuf_Duration
+    ) -> (partialValue: Google_Protobuf_Duration, overflow: Bool) {
+        let (seconds, secondsOverflow) = self.seconds.subtractingReportingOverflow(rhs.seconds)
+        let (s, n, overflow) = normalizeForDurationReportingOverflow(
+            seconds: seconds,
+            secondsOverflow: secondsOverflow,
+            nanos: Int64(self.nanos) &- Int64(rhs.nanos)
+        )
+        return (
+            partialValue: Google_Protobuf_Duration(seconds: s, nanos: n),
+            overflow: overflow
+        )
+    }
+}
+
+extension Google_Protobuf_Timestamp {
+    /// Returns the duration between this timestamp and the given timestamp,
+    /// along with a value indicating whether overflow occurred in the
+    /// operation.
+    ///
+    /// - Parameter rhs: The timestamp to subtract from this timestamp.
+    /// - Returns: A tuple containing the result of the subtraction and a value
+    ///   indicating whether overflow occurred. If `overflow` is `true`, the
+    ///   `seconds` of `partialValue` have wrapped around, in the same way the
+    ///   stdlib's `Int64.subtractingReportingOverflow(_:)` wraps.
+    public func subtractingReportingOverflow(
+        _ rhs: Google_Protobuf_Timestamp
+    ) -> (partialValue: Google_Protobuf_Duration, overflow: Bool) {
+        let (seconds, secondsOverflow) = self.seconds.subtractingReportingOverflow(rhs.seconds)
+        let (s, n, overflow) = normalizeForDurationReportingOverflow(
+            seconds: seconds,
+            secondsOverflow: secondsOverflow,
+            nanos: Int64(self.nanos) &- Int64(rhs.nanos)
+        )
+        return (
+            partialValue: Google_Protobuf_Duration(seconds: s, nanos: n),
+            overflow: overflow
+        )
+    }
+}
