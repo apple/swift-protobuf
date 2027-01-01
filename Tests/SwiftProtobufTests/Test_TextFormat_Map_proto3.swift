@@ -94,6 +94,14 @@ final class Test_TextFormat_Map_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeSucceeds("map_int32_int32 [{key:1}, {value:2}]") { (o: MessageTestType) in
             o.mapInt32Int32 == [1: 0, 0: 2]
         }
+        assertTextFormatDecodeSucceeds("map_int32_int32 {value:1} map_int32_int32 {value:2}") {
+            (o: MessageTestType) in
+            o.mapInt32Int32 == [0: 2]
+        }
+        assertTextFormatDecodeSucceeds("map_int32_int32 {key:0 value:1} map_int32_int32 {}") {
+            (o: MessageTestType) in
+            o.mapInt32Int32 == [0: 0]
+        }
         assertTextFormatDecodeFails("map_int32_int32 [{key:1 value:2},]")
         assertTextFormatDecodeFails("map_int32_int32 [{key:1 value:2}")
         assertTextFormatDecodeFails("map_int32_int32 [{key:1 value:2 nonsense:3}")
@@ -167,9 +175,6 @@ final class Test_TextFormat_Map_proto3: XCTestCase, PBTestHelpers {
         }
         assertTextFormatDecodeSucceeds("1 [{1:1 2:2}];1 {1:3 2:4}") { (o: MessageTestType) in
             o.mapInt32Int32 == [1: 2, 3: 4]
-        }
-        assertTextFormatDecodeSucceeds("1 {}") { (o: MessageTestType) in
-            o.mapInt32Int32 == [0: 0]
         }
         assertTextFormatDecodeSucceeds("1 {1:1}") { (o: MessageTestType) in
             o.mapInt32Int32 == [1: 0]
@@ -267,6 +272,18 @@ final class Test_TextFormat_Map_proto3: XCTestCase, PBTestHelpers {
             (o: MessageTestType) in
             o.mapInt32Int32 == [1: 2]
         }
+        assertTextFormatDecodeSucceeds("map_int32_int32 {key: 1, unknown: 6, [ext]: 7}", options: options) {
+            (o: MessageTestType) in
+            o.mapInt32Int32 == [1: 0]
+        }
+        assertTextFormatDecodeSucceeds("map_int32_int32 {value: 2, unknown: 6, [ext]: 7}", options: options) {
+            (o: MessageTestType) in
+            o.mapInt32Int32 == [0: 2]
+        }
+        assertTextFormatDecodeSucceeds("map_int32_int32 {unknown: 6, [ext]: 7}", options: options) {
+            (o: MessageTestType) in
+            o.mapInt32Int32 == [0: 0]
+        }
     }
 
     func test_StringMessage_ignore_unknown_fields() {
@@ -341,6 +358,24 @@ final class Test_TextFormat_Map_proto3: XCTestCase, PBTestHelpers {
             options: options
         ) { (o: MessageTestType) in
             o.mapStringForeignMessage == ["foo": foo]
+        }
+        assertTextFormatDecodeSucceeds(
+            "map_string_foreign_message { key: \"foo\", unknown: 6, [ext]: 7 }",
+            options: options
+        ) { (o: MessageTestType) in
+            o.mapStringForeignMessage == ["foo": SwiftProtoTesting_ForeignMessage()]
+        }
+        assertTextFormatDecodeSucceeds(
+            "map_string_foreign_message { value { c: 999 }, unknown: 6, [ext]: 7 }",
+            options: options
+        ) { (o: MessageTestType) in
+            o.mapStringForeignMessage == ["": foo]
+        }
+        assertTextFormatDecodeSucceeds(
+            "map_string_foreign_message { unknown: 6, [ext]: 7 }",
+            options: options
+        ) { (o: MessageTestType) in
+            o.mapStringForeignMessage == ["": SwiftProtoTesting_ForeignMessage()]
         }
     }
 
@@ -439,6 +474,24 @@ final class Test_TextFormat_Map_proto3: XCTestCase, PBTestHelpers {
             options: options
         ) { (o: MessageTestType) in
             o.mapInt32Enum == [1: .bar]
+        }
+        assertTextFormatDecodeSucceeds(
+            "map_int32_enum { key: 1, unknown: 6, [ext]: 7 }",
+            options: options
+        ) { (o: MessageTestType) in
+            o.mapInt32Enum == [1: .foo]
+        }
+        assertTextFormatDecodeSucceeds(
+            "map_int32_enum { value: MAP_ENUM_BAR, unknown: 6, [ext]: 7 }",
+            options: options
+        ) { (o: MessageTestType) in
+            o.mapInt32Enum == [0: .bar]
+        }
+        assertTextFormatDecodeSucceeds(
+            "map_int32_enum { unknown: 6, [ext]: 7 }",
+            options: options
+        ) { (o: MessageTestType) in
+            o.mapInt32Enum == [0: .foo]
         }
     }
 }
