@@ -617,12 +617,10 @@ internal struct TextFormatDecoder: Decoder {
         let ignoreExtensionFields = options.ignoreUnknownExtensionFields
         while true {
             if scanner.skipOptionalObjectEnd(terminator) {
-                if let keyField = keyField, let valueField = valueField {
-                    value[keyField] = valueField
-                    return
-                } else {
-                    throw TextFormatDecodingError.malformedText
-                }
+                // The key and the value are both optional. A missing one gets the
+                // default for its type.
+                value[keyField ?? KeyType.proto3DefaultValue] = valueField ?? ValueType.proto3DefaultValue
+                return
             }
             if let key = try scanner.nextKey(allowExtensions: ignoreExtensionFields) {
                 switch key {
@@ -690,12 +688,10 @@ internal struct TextFormatDecoder: Decoder {
         let ignoreExtensionFields = options.ignoreUnknownExtensionFields
         while true {
             if scanner.skipOptionalObjectEnd(terminator) {
-                if let keyField = keyField, let valueField = valueField {
-                    value[keyField] = valueField
-                    return
-                } else {
-                    throw TextFormatDecodingError.malformedText
-                }
+                // The key and the value are both optional. A missing one gets the
+                // default for its type.
+                value[keyField ?? KeyType.proto3DefaultValue] = valueField ?? ValueType()
+                return
             }
             if let key = try scanner.nextKey(allowExtensions: ignoreExtensionFields) {
                 switch key {
@@ -763,12 +759,10 @@ internal struct TextFormatDecoder: Decoder {
         let ignoreExtensionFields = options.ignoreUnknownExtensionFields
         while true {
             if scanner.skipOptionalObjectEnd(terminator) {
-                if let keyField = keyField, let valueField = valueField {
-                    value[keyField] = valueField
-                    return
-                } else {
-                    throw TextFormatDecodingError.malformedText
-                }
+                // The key and the value are both optional. A missing one gets the
+                // default for its type.
+                value[keyField ?? KeyType.proto3DefaultValue] = valueField ?? ValueType()
+                return
             }
             if let key = try scanner.nextKey(allowExtensions: ignoreExtensionFields) {
                 switch key {
