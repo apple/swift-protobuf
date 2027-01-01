@@ -709,6 +709,15 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeSucceeds("13:1\n ") { (o: MessageTestType) in
             o.optionalBool == true
         }
+        assertTextFormatDecodeSucceeds("optional_bool:true\u{0b}") { (o: MessageTestType) in
+            o.optionalBool == true
+        }
+        assertTextFormatDecodeSucceeds("optional_bool:false\u{0c}") { (o: MessageTestType) in
+            o.optionalBool == false
+        }
+        assertTextFormatDecodeSucceeds("optional_bool:t\u{0b}optional_double:1.0") { (o: MessageTestType) in
+            o.optionalBool == true && o.optionalDouble == 1.0
+        }
 
         assertTextFormatDecodeFails("optional_bool: 10\n")
         assertTextFormatDecodeFails("optional_bool: 1optional_double: 1.0\n")
@@ -719,7 +728,11 @@ final class Test_TextFormat_proto3: XCTestCase, PBTestHelpers {
         assertTextFormatDecodeFails("optional_bool: tru\n")
         assertTextFormatDecodeFails("optional_bool: truE\n")
         assertTextFormatDecodeFails("optional_bool: TRUE\n")
+        assertTextFormatDecodeFails("optional_bool: T\n")
+        assertTextFormatDecodeFails("optional_bool: T")
         assertTextFormatDecodeFails("optional_bool: faLse\n")
+        assertTextFormatDecodeFails("optional_bool: F\n")
+        assertTextFormatDecodeFails("optional_bool: F")
         assertTextFormatDecodeFails("optional_bool: 2\n")
         assertTextFormatDecodeFails("optional_bool: -0\n")
         assertTextFormatDecodeFails("optional_bool: on\n")

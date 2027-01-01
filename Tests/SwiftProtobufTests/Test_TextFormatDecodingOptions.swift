@@ -336,12 +336,10 @@ final class Test_TextFormatDecodingOptions: XCTestCase {
         assertDecodeIgnoringUnknownsSucceeds("bool", "true")
         assertDecodeIgnoringUnknownsSucceeds("bool", "True")
         assertDecodeIgnoringUnknownsSucceeds("bool", "t")
-        assertDecodeIgnoringUnknownsSucceeds("bool", "T")
         assertDecodeIgnoringUnknownsSucceeds("bool", "1")
         assertDecodeIgnoringUnknownsSucceeds("bool", "false")
         assertDecodeIgnoringUnknownsSucceeds("bool", "False")
         assertDecodeIgnoringUnknownsSucceeds("bool", "f")
-        assertDecodeIgnoringUnknownsSucceeds("bool", "F")
         assertDecodeIgnoringUnknownsSucceeds("bool", "0")
         // Made up values will pass when ignoring unknown fields (as enums)
     }
