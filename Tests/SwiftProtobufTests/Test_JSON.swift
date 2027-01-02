@@ -533,6 +533,18 @@ final class Test_JSON: XCTestCase, PBTestHelpers {
         }
     }
 
+    func testTopLevelNegativeZero() throws {
+        for json in ["-0", "-0\n", #""-0""#, #""\u002d0""#, #""-\u0030""#] {
+            let double = try Google_Protobuf_DoubleValue(jsonString: json)
+            let float = try Google_Protobuf_FloatValue(jsonUTF8Bytes: Array(json.utf8))
+            XCTAssertEqual(double.value.bitPattern, (-Double.zero).bitPattern, json)
+            XCTAssertEqual(float.value.bitPattern, (-Float.zero).bitPattern, json)
+        }
+
+        let value = try Google_Protobuf_Value(jsonString: "-0")
+        XCTAssertEqual(value.numberValue.bitPattern, (-Double.zero).bitPattern)
+    }
+
     func testOptionalDouble() throws {
         assertJSONEncode("{\"optionalDouble\":1.0}") { (o: inout MessageTestType) in
             o.optionalDouble = 1.0
