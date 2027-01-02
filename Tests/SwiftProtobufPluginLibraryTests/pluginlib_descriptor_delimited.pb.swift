@@ -50,12 +50,12 @@ nonisolated struct SwiftDescriptorTest_EditionsMessageForDelimited: @unchecked S
   /// Clears the value of `scalarField`. Subsequent reads from it will return its default value.
   mutating func clearScalarField() {_uniqueStorage()._scalarField = nil}
 
-  var mapField: Dictionary<Int32,String> {
+  var mapField: [Int32: String] {
     get {_storage._mapField}
     set {_uniqueStorage()._mapField = newValue}
   }
 
-  var messageMapField: Dictionary<Int32,SwiftDescriptorTest_EditionsMessageForDelimited> {
+  var messageMapField: [Int32: SwiftDescriptorTest_EditionsMessageForDelimited] {
     get {_storage._messageMapField}
     set {_uniqueStorage()._messageMapField = newValue}
   }
@@ -95,8 +95,8 @@ nonisolated extension SwiftDescriptorTest_EditionsMessageForDelimited: SwiftProt
 
   fileprivate class _StorageClass {
     var _scalarField: Int32? = nil
-    var _mapField: Dictionary<Int32,String> = [:]
-    var _messageMapField: Dictionary<Int32,SwiftDescriptorTest_EditionsMessageForDelimited> = [:]
+    var _mapField: [Int32: String] = [:]
+    var _messageMapField: [Int32: SwiftDescriptorTest_EditionsMessageForDelimited] = [:]
     var _delimitedField: SwiftDescriptorTest_EditionsMessageForDelimited? = nil
     var _lengthPrefixedField: SwiftDescriptorTest_EditionsMessageForDelimited? = nil
 

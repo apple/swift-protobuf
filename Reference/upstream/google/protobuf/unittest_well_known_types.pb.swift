@@ -504,92 +504,92 @@ nonisolated struct Proto2Unittest_MapWellKnownTypes: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var anyField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Any> {
+  var anyField: [Int32: SwiftProtobuf.Google_Protobuf_Any] {
     get {_storage._anyField}
     set {_uniqueStorage()._anyField = newValue}
   }
 
-  var apiField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Api> {
+  var apiField: [Int32: SwiftProtobuf.Google_Protobuf_Api] {
     get {_storage._apiField}
     set {_uniqueStorage()._apiField = newValue}
   }
 
-  var durationField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Duration> {
+  var durationField: [Int32: SwiftProtobuf.Google_Protobuf_Duration] {
     get {_storage._durationField}
     set {_uniqueStorage()._durationField = newValue}
   }
 
-  var emptyField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Empty> {
+  var emptyField: [Int32: SwiftProtobuf.Google_Protobuf_Empty] {
     get {_storage._emptyField}
     set {_uniqueStorage()._emptyField = newValue}
   }
 
-  var fieldMaskField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_FieldMask> {
+  var fieldMaskField: [Int32: SwiftProtobuf.Google_Protobuf_FieldMask] {
     get {_storage._fieldMaskField}
     set {_uniqueStorage()._fieldMaskField = newValue}
   }
 
-  var sourceContextField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_SourceContext> {
+  var sourceContextField: [Int32: SwiftProtobuf.Google_Protobuf_SourceContext] {
     get {_storage._sourceContextField}
     set {_uniqueStorage()._sourceContextField = newValue}
   }
 
-  var structField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Struct> {
+  var structField: [Int32: SwiftProtobuf.Google_Protobuf_Struct] {
     get {_storage._structField}
     set {_uniqueStorage()._structField = newValue}
   }
 
-  var timestampField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Timestamp> {
+  var timestampField: [Int32: SwiftProtobuf.Google_Protobuf_Timestamp] {
     get {_storage._timestampField}
     set {_uniqueStorage()._timestampField = newValue}
   }
 
-  var typeField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Type> {
+  var typeField: [Int32: SwiftProtobuf.Google_Protobuf_Type] {
     get {_storage._typeField}
     set {_uniqueStorage()._typeField = newValue}
   }
 
-  var doubleField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_DoubleValue> {
+  var doubleField: [Int32: SwiftProtobuf.Google_Protobuf_DoubleValue] {
     get {_storage._doubleField}
     set {_uniqueStorage()._doubleField = newValue}
   }
 
-  var floatField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_FloatValue> {
+  var floatField: [Int32: SwiftProtobuf.Google_Protobuf_FloatValue] {
     get {_storage._floatField}
     set {_uniqueStorage()._floatField = newValue}
   }
 
-  var int64Field: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Int64Value> {
+  var int64Field: [Int32: SwiftProtobuf.Google_Protobuf_Int64Value] {
     get {_storage._int64Field}
     set {_uniqueStorage()._int64Field = newValue}
   }
 
-  var uint64Field: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_UInt64Value> {
+  var uint64Field: [Int32: SwiftProtobuf.Google_Protobuf_UInt64Value] {
     get {_storage._uint64Field}
     set {_uniqueStorage()._uint64Field = newValue}
   }
 
-  var int32Field: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Int32Value> {
+  var int32Field: [Int32: SwiftProtobuf.Google_Protobuf_Int32Value] {
     get {_storage._int32Field}
     set {_uniqueStorage()._int32Field = newValue}
   }
 
-  var uint32Field: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_UInt32Value> {
+  var uint32Field: [Int32: SwiftProtobuf.Google_Protobuf_UInt32Value] {
     get {_storage._uint32Field}
     set {_uniqueStorage()._uint32Field = newValue}
   }
 
-  var boolField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_BoolValue> {
+  var boolField: [Int32: SwiftProtobuf.Google_Protobuf_BoolValue] {
     get {_storage._boolField}
     set {_uniqueStorage()._boolField = newValue}
   }
 
-  var stringField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_StringValue> {
+  var stringField: [Int32: SwiftProtobuf.Google_Protobuf_StringValue] {
     get {_storage._stringField}
     set {_uniqueStorage()._stringField = newValue}
   }
 
-  var bytesField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_BytesValue> {
+  var bytesField: [Int32: SwiftProtobuf.Google_Protobuf_BytesValue] {
     get {_storage._bytesField}
     set {_uniqueStorage()._bytesField = newValue}
   }
@@ -1330,24 +1330,24 @@ nonisolated extension Proto2Unittest_MapWellKnownTypes: SwiftProtobuf.Message, S
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}any_field\0\u{3}api_field\0\u{3}duration_field\0\u{3}empty_field\0\u{3}field_mask_field\0\u{3}source_context_field\0\u{3}struct_field\0\u{3}timestamp_field\0\u{3}type_field\0\u{3}double_field\0\u{3}float_field\0\u{3}int64_field\0\u{3}uint64_field\0\u{3}int32_field\0\u{3}uint32_field\0\u{3}bool_field\0\u{3}string_field\0\u{3}bytes_field\0")
 
   fileprivate class _StorageClass {
-    var _anyField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Any> = [:]
-    var _apiField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Api> = [:]
-    var _durationField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Duration> = [:]
-    var _emptyField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Empty> = [:]
-    var _fieldMaskField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_FieldMask> = [:]
-    var _sourceContextField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_SourceContext> = [:]
-    var _structField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Struct> = [:]
-    var _timestampField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Timestamp> = [:]
-    var _typeField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Type> = [:]
-    var _doubleField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_DoubleValue> = [:]
-    var _floatField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_FloatValue> = [:]
-    var _int64Field: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Int64Value> = [:]
-    var _uint64Field: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_UInt64Value> = [:]
-    var _int32Field: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_Int32Value> = [:]
-    var _uint32Field: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_UInt32Value> = [:]
-    var _boolField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_BoolValue> = [:]
-    var _stringField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_StringValue> = [:]
-    var _bytesField: Dictionary<Int32,SwiftProtobuf.Google_Protobuf_BytesValue> = [:]
+    var _anyField: [Int32: SwiftProtobuf.Google_Protobuf_Any] = [:]
+    var _apiField: [Int32: SwiftProtobuf.Google_Protobuf_Api] = [:]
+    var _durationField: [Int32: SwiftProtobuf.Google_Protobuf_Duration] = [:]
+    var _emptyField: [Int32: SwiftProtobuf.Google_Protobuf_Empty] = [:]
+    var _fieldMaskField: [Int32: SwiftProtobuf.Google_Protobuf_FieldMask] = [:]
+    var _sourceContextField: [Int32: SwiftProtobuf.Google_Protobuf_SourceContext] = [:]
+    var _structField: [Int32: SwiftProtobuf.Google_Protobuf_Struct] = [:]
+    var _timestampField: [Int32: SwiftProtobuf.Google_Protobuf_Timestamp] = [:]
+    var _typeField: [Int32: SwiftProtobuf.Google_Protobuf_Type] = [:]
+    var _doubleField: [Int32: SwiftProtobuf.Google_Protobuf_DoubleValue] = [:]
+    var _floatField: [Int32: SwiftProtobuf.Google_Protobuf_FloatValue] = [:]
+    var _int64Field: [Int32: SwiftProtobuf.Google_Protobuf_Int64Value] = [:]
+    var _uint64Field: [Int32: SwiftProtobuf.Google_Protobuf_UInt64Value] = [:]
+    var _int32Field: [Int32: SwiftProtobuf.Google_Protobuf_Int32Value] = [:]
+    var _uint32Field: [Int32: SwiftProtobuf.Google_Protobuf_UInt32Value] = [:]
+    var _boolField: [Int32: SwiftProtobuf.Google_Protobuf_BoolValue] = [:]
+    var _stringField: [Int32: SwiftProtobuf.Google_Protobuf_StringValue] = [:]
+    var _bytesField: [Int32: SwiftProtobuf.Google_Protobuf_BytesValue] = [:]
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.

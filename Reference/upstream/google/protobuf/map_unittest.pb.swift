@@ -76,92 +76,92 @@ nonisolated struct Proto2Unittest_TestMap: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var mapInt32Int32: Dictionary<Int32,Int32> {
+  var mapInt32Int32: [Int32: Int32] {
     get {_storage._mapInt32Int32}
     set {_uniqueStorage()._mapInt32Int32 = newValue}
   }
 
-  var mapInt64Int64: Dictionary<Int64,Int64> {
+  var mapInt64Int64: [Int64: Int64] {
     get {_storage._mapInt64Int64}
     set {_uniqueStorage()._mapInt64Int64 = newValue}
   }
 
-  var mapUint32Uint32: Dictionary<UInt32,UInt32> {
+  var mapUint32Uint32: [UInt32: UInt32] {
     get {_storage._mapUint32Uint32}
     set {_uniqueStorage()._mapUint32Uint32 = newValue}
   }
 
-  var mapUint64Uint64: Dictionary<UInt64,UInt64> {
+  var mapUint64Uint64: [UInt64: UInt64] {
     get {_storage._mapUint64Uint64}
     set {_uniqueStorage()._mapUint64Uint64 = newValue}
   }
 
-  var mapSint32Sint32: Dictionary<Int32,Int32> {
+  var mapSint32Sint32: [Int32: Int32] {
     get {_storage._mapSint32Sint32}
     set {_uniqueStorage()._mapSint32Sint32 = newValue}
   }
 
-  var mapSint64Sint64: Dictionary<Int64,Int64> {
+  var mapSint64Sint64: [Int64: Int64] {
     get {_storage._mapSint64Sint64}
     set {_uniqueStorage()._mapSint64Sint64 = newValue}
   }
 
-  var mapFixed32Fixed32: Dictionary<UInt32,UInt32> {
+  var mapFixed32Fixed32: [UInt32: UInt32] {
     get {_storage._mapFixed32Fixed32}
     set {_uniqueStorage()._mapFixed32Fixed32 = newValue}
   }
 
-  var mapFixed64Fixed64: Dictionary<UInt64,UInt64> {
+  var mapFixed64Fixed64: [UInt64: UInt64] {
     get {_storage._mapFixed64Fixed64}
     set {_uniqueStorage()._mapFixed64Fixed64 = newValue}
   }
 
-  var mapSfixed32Sfixed32: Dictionary<Int32,Int32> {
+  var mapSfixed32Sfixed32: [Int32: Int32] {
     get {_storage._mapSfixed32Sfixed32}
     set {_uniqueStorage()._mapSfixed32Sfixed32 = newValue}
   }
 
-  var mapSfixed64Sfixed64: Dictionary<Int64,Int64> {
+  var mapSfixed64Sfixed64: [Int64: Int64] {
     get {_storage._mapSfixed64Sfixed64}
     set {_uniqueStorage()._mapSfixed64Sfixed64 = newValue}
   }
 
-  var mapInt32Float: Dictionary<Int32,Float> {
+  var mapInt32Float: [Int32: Float] {
     get {_storage._mapInt32Float}
     set {_uniqueStorage()._mapInt32Float = newValue}
   }
 
-  var mapInt32Double: Dictionary<Int32,Double> {
+  var mapInt32Double: [Int32: Double] {
     get {_storage._mapInt32Double}
     set {_uniqueStorage()._mapInt32Double = newValue}
   }
 
-  var mapBoolBool: Dictionary<Bool,Bool> {
+  var mapBoolBool: [Bool: Bool] {
     get {_storage._mapBoolBool}
     set {_uniqueStorage()._mapBoolBool = newValue}
   }
 
-  var mapStringString: Dictionary<String,String> {
+  var mapStringString: [String: String] {
     get {_storage._mapStringString}
     set {_uniqueStorage()._mapStringString = newValue}
   }
 
-  var mapInt32Bytes: Dictionary<Int32,Data> {
+  var mapInt32Bytes: [Int32: Data] {
     get {_storage._mapInt32Bytes}
     set {_uniqueStorage()._mapInt32Bytes = newValue}
   }
 
-  var mapInt32Enum: Dictionary<Int32,Proto2Unittest_MapEnum> {
+  var mapInt32Enum: [Int32: Proto2Unittest_MapEnum] {
     get {_storage._mapInt32Enum}
     set {_uniqueStorage()._mapInt32Enum = newValue}
   }
 
-  var mapInt32ForeignMessage: Dictionary<Int32,Proto2Unittest_ForeignMessage> {
+  var mapInt32ForeignMessage: [Int32: Proto2Unittest_ForeignMessage] {
     get {_storage._mapInt32ForeignMessage}
     set {_uniqueStorage()._mapInt32ForeignMessage = newValue}
   }
 
-  var mapStringForeignMessage: Dictionary<String,Proto2Unittest_ForeignMessage> {
+  var mapStringForeignMessage: [String: Proto2Unittest_ForeignMessage] {
     get {_storage._mapStringForeignMessage}
     set {_uniqueStorage()._mapStringForeignMessage = newValue}
   }
@@ -169,7 +169,7 @@ nonisolated struct Proto2Unittest_TestMap: @unchecked Sendable {
   /// Caveat emptor: be careful adding new fields here.
   /// The TestMap proto is used to generate additional tests and couples tightly
   /// with map_test_util.h, which in turn couples tightly with TestMapLite.
-  var mapInt32AllTypes: Dictionary<Int32,Proto2Unittest_TestAllTypes> {
+  var mapInt32AllTypes: [Int32: Proto2Unittest_TestAllTypes] {
     get {_storage._mapInt32AllTypes}
     set {_uniqueStorage()._mapInt32AllTypes = newValue}
   }
@@ -186,29 +186,29 @@ nonisolated struct Proto2Unittest_TestMapWithMessages: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var mapInt32AllTypes: Dictionary<Int32,Proto2Unittest_TestAllTypes> = [:]
+  var mapInt32AllTypes: [Int32: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapInt64AllTypes: Dictionary<Int64,Proto2Unittest_TestAllTypes> = [:]
+  var mapInt64AllTypes: [Int64: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapUint32AllTypes: Dictionary<UInt32,Proto2Unittest_TestAllTypes> = [:]
+  var mapUint32AllTypes: [UInt32: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapUint64AllTypes: Dictionary<UInt64,Proto2Unittest_TestAllTypes> = [:]
+  var mapUint64AllTypes: [UInt64: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapSint32AllTypes: Dictionary<Int32,Proto2Unittest_TestAllTypes> = [:]
+  var mapSint32AllTypes: [Int32: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapSint64AllTypes: Dictionary<Int64,Proto2Unittest_TestAllTypes> = [:]
+  var mapSint64AllTypes: [Int64: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapFixed32AllTypes: Dictionary<UInt32,Proto2Unittest_TestAllTypes> = [:]
+  var mapFixed32AllTypes: [UInt32: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapFixed64AllTypes: Dictionary<UInt64,Proto2Unittest_TestAllTypes> = [:]
+  var mapFixed64AllTypes: [UInt64: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapSfixed32AllTypes: Dictionary<Int32,Proto2Unittest_TestAllTypes> = [:]
+  var mapSfixed32AllTypes: [Int32: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapSfixed64AllTypes: Dictionary<Int64,Proto2Unittest_TestAllTypes> = [:]
+  var mapSfixed64AllTypes: [Int64: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapBoolAllTypes: Dictionary<Bool,Proto2Unittest_TestAllTypes> = [:]
+  var mapBoolAllTypes: [Bool: Proto2Unittest_TestAllTypes] = [:]
 
-  var mapStringAllTypes: Dictionary<String,Proto2Unittest_TestAllTypes> = [:]
+  var mapStringAllTypes: [String: Proto2Unittest_TestAllTypes] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -241,7 +241,7 @@ nonisolated struct Proto2Unittest_TestMessageMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var mapInt32Message: Dictionary<Int32,Proto2Unittest_TestAllTypes> = [:]
+  var mapInt32Message: [Int32: Proto2Unittest_TestAllTypes] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -254,9 +254,9 @@ nonisolated struct Proto2Unittest_TestSameTypeMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var map1: Dictionary<Int32,Int32> = [:]
+  var map1: [Int32: Int32] = [:]
 
-  var map2: Dictionary<Int32,Int32> = [:]
+  var map2: [Int32: Int32] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -269,7 +269,7 @@ nonisolated struct Proto2Unittest_TestRequiredMessageMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var mapField: Dictionary<Int32,Proto2Unittest_TestRequired> = [:]
+  var mapField: [Int32: Proto2Unittest_TestRequired] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -281,87 +281,87 @@ nonisolated struct Proto2Unittest_TestArenaMap: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var mapInt32Int32: Dictionary<Int32,Int32> {
+  var mapInt32Int32: [Int32: Int32] {
     get {_storage._mapInt32Int32}
     set {_uniqueStorage()._mapInt32Int32 = newValue}
   }
 
-  var mapInt64Int64: Dictionary<Int64,Int64> {
+  var mapInt64Int64: [Int64: Int64] {
     get {_storage._mapInt64Int64}
     set {_uniqueStorage()._mapInt64Int64 = newValue}
   }
 
-  var mapUint32Uint32: Dictionary<UInt32,UInt32> {
+  var mapUint32Uint32: [UInt32: UInt32] {
     get {_storage._mapUint32Uint32}
     set {_uniqueStorage()._mapUint32Uint32 = newValue}
   }
 
-  var mapUint64Uint64: Dictionary<UInt64,UInt64> {
+  var mapUint64Uint64: [UInt64: UInt64] {
     get {_storage._mapUint64Uint64}
     set {_uniqueStorage()._mapUint64Uint64 = newValue}
   }
 
-  var mapSint32Sint32: Dictionary<Int32,Int32> {
+  var mapSint32Sint32: [Int32: Int32] {
     get {_storage._mapSint32Sint32}
     set {_uniqueStorage()._mapSint32Sint32 = newValue}
   }
 
-  var mapSint64Sint64: Dictionary<Int64,Int64> {
+  var mapSint64Sint64: [Int64: Int64] {
     get {_storage._mapSint64Sint64}
     set {_uniqueStorage()._mapSint64Sint64 = newValue}
   }
 
-  var mapFixed32Fixed32: Dictionary<UInt32,UInt32> {
+  var mapFixed32Fixed32: [UInt32: UInt32] {
     get {_storage._mapFixed32Fixed32}
     set {_uniqueStorage()._mapFixed32Fixed32 = newValue}
   }
 
-  var mapFixed64Fixed64: Dictionary<UInt64,UInt64> {
+  var mapFixed64Fixed64: [UInt64: UInt64] {
     get {_storage._mapFixed64Fixed64}
     set {_uniqueStorage()._mapFixed64Fixed64 = newValue}
   }
 
-  var mapSfixed32Sfixed32: Dictionary<Int32,Int32> {
+  var mapSfixed32Sfixed32: [Int32: Int32] {
     get {_storage._mapSfixed32Sfixed32}
     set {_uniqueStorage()._mapSfixed32Sfixed32 = newValue}
   }
 
-  var mapSfixed64Sfixed64: Dictionary<Int64,Int64> {
+  var mapSfixed64Sfixed64: [Int64: Int64] {
     get {_storage._mapSfixed64Sfixed64}
     set {_uniqueStorage()._mapSfixed64Sfixed64 = newValue}
   }
 
-  var mapInt32Float: Dictionary<Int32,Float> {
+  var mapInt32Float: [Int32: Float] {
     get {_storage._mapInt32Float}
     set {_uniqueStorage()._mapInt32Float = newValue}
   }
 
-  var mapInt32Double: Dictionary<Int32,Double> {
+  var mapInt32Double: [Int32: Double] {
     get {_storage._mapInt32Double}
     set {_uniqueStorage()._mapInt32Double = newValue}
   }
 
-  var mapBoolBool: Dictionary<Bool,Bool> {
+  var mapBoolBool: [Bool: Bool] {
     get {_storage._mapBoolBool}
     set {_uniqueStorage()._mapBoolBool = newValue}
   }
 
-  var mapStringString: Dictionary<String,String> {
+  var mapStringString: [String: String] {
     get {_storage._mapStringString}
     set {_uniqueStorage()._mapStringString = newValue}
   }
 
-  var mapInt32Bytes: Dictionary<Int32,Data> {
+  var mapInt32Bytes: [Int32: Data] {
     get {_storage._mapInt32Bytes}
     set {_uniqueStorage()._mapInt32Bytes = newValue}
   }
 
-  var mapInt32Enum: Dictionary<Int32,Proto2Unittest_MapEnum> {
+  var mapInt32Enum: [Int32: Proto2Unittest_MapEnum] {
     get {_storage._mapInt32Enum}
     set {_uniqueStorage()._mapInt32Enum = newValue}
   }
 
-  var mapInt32ForeignMessage: Dictionary<Int32,Proto2Unittest_ForeignMessage> {
+  var mapInt32ForeignMessage: [Int32: Proto2Unittest_ForeignMessage] {
     get {_storage._mapInt32ForeignMessage}
     set {_uniqueStorage()._mapInt32ForeignMessage = newValue}
   }
@@ -380,7 +380,7 @@ nonisolated struct Proto2Unittest_MessageContainingEnumCalledType: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var type: Dictionary<String,Proto2Unittest_MessageContainingEnumCalledType> = [:]
+  var type: [String: Proto2Unittest_MessageContainingEnumCalledType] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -423,7 +423,7 @@ nonisolated struct Proto2Unittest_MessageContainingMapCalledEntry: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var entry: Dictionary<Int32,Int32> = [:]
+  var entry: [Int32: Int32] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -435,7 +435,7 @@ nonisolated struct Proto2Unittest_TestRecursiveMapMessage: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var a: Dictionary<String,Proto2Unittest_TestRecursiveMapMessage> = [:]
+  var a: [String: Proto2Unittest_TestRecursiveMapMessage] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -447,7 +447,7 @@ nonisolated struct Proto2Unittest_TestI32StrMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var m32Str: Dictionary<Int32,String> = [:]
+  var m32Str: [Int32: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -467,25 +467,25 @@ nonisolated extension Proto2Unittest_TestMap: SwiftProtobuf.Message, SwiftProtob
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}map_int32_int32\0\u{3}map_int64_int64\0\u{3}map_uint32_uint32\0\u{3}map_uint64_uint64\0\u{3}map_sint32_sint32\0\u{3}map_sint64_sint64\0\u{3}map_fixed32_fixed32\0\u{3}map_fixed64_fixed64\0\u{3}map_sfixed32_sfixed32\0\u{3}map_sfixed64_sfixed64\0\u{3}map_int32_float\0\u{3}map_int32_double\0\u{3}map_bool_bool\0\u{3}map_string_string\0\u{3}map_int32_bytes\0\u{3}map_int32_enum\0\u{3}map_int32_foreign_message\0\u{3}map_string_foreign_message\0\u{3}map_int32_all_types\0")
 
   fileprivate class _StorageClass {
-    var _mapInt32Int32: Dictionary<Int32,Int32> = [:]
-    var _mapInt64Int64: Dictionary<Int64,Int64> = [:]
-    var _mapUint32Uint32: Dictionary<UInt32,UInt32> = [:]
-    var _mapUint64Uint64: Dictionary<UInt64,UInt64> = [:]
-    var _mapSint32Sint32: Dictionary<Int32,Int32> = [:]
-    var _mapSint64Sint64: Dictionary<Int64,Int64> = [:]
-    var _mapFixed32Fixed32: Dictionary<UInt32,UInt32> = [:]
-    var _mapFixed64Fixed64: Dictionary<UInt64,UInt64> = [:]
-    var _mapSfixed32Sfixed32: Dictionary<Int32,Int32> = [:]
-    var _mapSfixed64Sfixed64: Dictionary<Int64,Int64> = [:]
-    var _mapInt32Float: Dictionary<Int32,Float> = [:]
-    var _mapInt32Double: Dictionary<Int32,Double> = [:]
-    var _mapBoolBool: Dictionary<Bool,Bool> = [:]
-    var _mapStringString: Dictionary<String,String> = [:]
-    var _mapInt32Bytes: Dictionary<Int32,Data> = [:]
-    var _mapInt32Enum: Dictionary<Int32,Proto2Unittest_MapEnum> = [:]
-    var _mapInt32ForeignMessage: Dictionary<Int32,Proto2Unittest_ForeignMessage> = [:]
-    var _mapStringForeignMessage: Dictionary<String,Proto2Unittest_ForeignMessage> = [:]
-    var _mapInt32AllTypes: Dictionary<Int32,Proto2Unittest_TestAllTypes> = [:]
+    var _mapInt32Int32: [Int32: Int32] = [:]
+    var _mapInt64Int64: [Int64: Int64] = [:]
+    var _mapUint32Uint32: [UInt32: UInt32] = [:]
+    var _mapUint64Uint64: [UInt64: UInt64] = [:]
+    var _mapSint32Sint32: [Int32: Int32] = [:]
+    var _mapSint64Sint64: [Int64: Int64] = [:]
+    var _mapFixed32Fixed32: [UInt32: UInt32] = [:]
+    var _mapFixed64Fixed64: [UInt64: UInt64] = [:]
+    var _mapSfixed32Sfixed32: [Int32: Int32] = [:]
+    var _mapSfixed64Sfixed64: [Int64: Int64] = [:]
+    var _mapInt32Float: [Int32: Float] = [:]
+    var _mapInt32Double: [Int32: Double] = [:]
+    var _mapBoolBool: [Bool: Bool] = [:]
+    var _mapStringString: [String: String] = [:]
+    var _mapInt32Bytes: [Int32: Data] = [:]
+    var _mapInt32Enum: [Int32: Proto2Unittest_MapEnum] = [:]
+    var _mapInt32ForeignMessage: [Int32: Proto2Unittest_ForeignMessage] = [:]
+    var _mapStringForeignMessage: [String: Proto2Unittest_ForeignMessage] = [:]
+    var _mapInt32AllTypes: [Int32: Proto2Unittest_TestAllTypes] = [:]
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.
@@ -878,23 +878,23 @@ nonisolated extension Proto2Unittest_TestArenaMap: SwiftProtobuf.Message, SwiftP
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}map_int32_int32\0\u{3}map_int64_int64\0\u{3}map_uint32_uint32\0\u{3}map_uint64_uint64\0\u{3}map_sint32_sint32\0\u{3}map_sint64_sint64\0\u{3}map_fixed32_fixed32\0\u{3}map_fixed64_fixed64\0\u{3}map_sfixed32_sfixed32\0\u{3}map_sfixed64_sfixed64\0\u{3}map_int32_float\0\u{3}map_int32_double\0\u{3}map_bool_bool\0\u{3}map_string_string\0\u{3}map_int32_bytes\0\u{3}map_int32_enum\0\u{3}map_int32_foreign_message\0")
 
   fileprivate class _StorageClass {
-    var _mapInt32Int32: Dictionary<Int32,Int32> = [:]
-    var _mapInt64Int64: Dictionary<Int64,Int64> = [:]
-    var _mapUint32Uint32: Dictionary<UInt32,UInt32> = [:]
-    var _mapUint64Uint64: Dictionary<UInt64,UInt64> = [:]
-    var _mapSint32Sint32: Dictionary<Int32,Int32> = [:]
-    var _mapSint64Sint64: Dictionary<Int64,Int64> = [:]
-    var _mapFixed32Fixed32: Dictionary<UInt32,UInt32> = [:]
-    var _mapFixed64Fixed64: Dictionary<UInt64,UInt64> = [:]
-    var _mapSfixed32Sfixed32: Dictionary<Int32,Int32> = [:]
-    var _mapSfixed64Sfixed64: Dictionary<Int64,Int64> = [:]
-    var _mapInt32Float: Dictionary<Int32,Float> = [:]
-    var _mapInt32Double: Dictionary<Int32,Double> = [:]
-    var _mapBoolBool: Dictionary<Bool,Bool> = [:]
-    var _mapStringString: Dictionary<String,String> = [:]
-    var _mapInt32Bytes: Dictionary<Int32,Data> = [:]
-    var _mapInt32Enum: Dictionary<Int32,Proto2Unittest_MapEnum> = [:]
-    var _mapInt32ForeignMessage: Dictionary<Int32,Proto2Unittest_ForeignMessage> = [:]
+    var _mapInt32Int32: [Int32: Int32] = [:]
+    var _mapInt64Int64: [Int64: Int64] = [:]
+    var _mapUint32Uint32: [UInt32: UInt32] = [:]
+    var _mapUint64Uint64: [UInt64: UInt64] = [:]
+    var _mapSint32Sint32: [Int32: Int32] = [:]
+    var _mapSint64Sint64: [Int64: Int64] = [:]
+    var _mapFixed32Fixed32: [UInt32: UInt32] = [:]
+    var _mapFixed64Fixed64: [UInt64: UInt64] = [:]
+    var _mapSfixed32Sfixed32: [Int32: Int32] = [:]
+    var _mapSfixed64Sfixed64: [Int64: Int64] = [:]
+    var _mapInt32Float: [Int32: Float] = [:]
+    var _mapInt32Double: [Int32: Double] = [:]
+    var _mapBoolBool: [Bool: Bool] = [:]
+    var _mapStringString: [String: String] = [:]
+    var _mapInt32Bytes: [Int32: Data] = [:]
+    var _mapInt32Enum: [Int32: Proto2Unittest_MapEnum] = [:]
+    var _mapInt32ForeignMessage: [Int32: Proto2Unittest_ForeignMessage] = [:]
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.

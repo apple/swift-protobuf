@@ -200,7 +200,7 @@ results in the obvious properties on the generated struct:
 
 ```swift
 struct Foo {
-  var fieldMap: Dictionary<String,Int32> = [:]
+  var fieldMap: [String: Int32] = [:]
   var fieldRepeated: [Int32] = []
 }
 ```
@@ -324,7 +324,7 @@ The storage class and the generated `traverse()` look like this:
     var _field2: Int32 = 0
     var _field3: [String] = []
     var _fooField: Foo? = nil
-    var _mapField: Dictionary<Int32,Bool> = [:]
+    var _mapField: [Int32: Bool] = [:]
   }
 
   func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {

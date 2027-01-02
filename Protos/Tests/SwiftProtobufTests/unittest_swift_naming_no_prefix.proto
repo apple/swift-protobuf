@@ -101,3 +101,23 @@ message BaseMessage {
 extend BaseMessage {
   optional int32 new_value = 1;
 }
+
+// If the generated code compiles, things are good.
+//
+// A nested type named `Dictionary` hides the Swift one, so the type of a map field must not depend
+// on that name.
+message DictionaryMessage {
+  message Dictionary {
+    optional string language = 1;
+  }
+  repeated Dictionary dictionaries = 1;
+  map<string, int32> word_counts = 2;
+  map<string, Dictionary> by_name = 3;
+}
+message DictionaryEnum {
+  enum Dictionary {
+    UNKNOWN = 0;
+    ENGLISH = 1;
+  }
+  map<string, Dictionary> by_name = 1;
+}

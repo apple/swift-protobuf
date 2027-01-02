@@ -2139,7 +2139,7 @@ nonisolated struct Proto2Unittest_TestRequired: @unchecked Sendable {
   /// Clears the value of `optionalForeign`. Subsequent reads from it will return its default value.
   mutating func clearOptionalForeign() {_uniqueStorage()._optionalForeign = nil}
 
-  var mapField: Dictionary<String,Proto2Unittest_TestRequired> {
+  var mapField: [String: Proto2Unittest_TestRequired] {
     get {_storage._mapField}
     set {_uniqueStorage()._mapField = newValue}
   }
@@ -5538,7 +5538,7 @@ nonisolated struct Proto2Unittest_TestHugeFieldNumbers: SwiftProtobuf.Extensible
   /// Clears the value of `optionalGroup`. Subsequent reads from it will return its default value.
   mutating func clearOptionalGroup() {_uniqueStorage()._optionalGroup = nil}
 
-  var stringStringMap: Dictionary<String,String> {
+  var stringStringMap: [String: String] {
     get {_storage._stringStringMap}
     set {_uniqueStorage()._stringStringMap = newValue}
   }
@@ -7525,9 +7525,9 @@ nonisolated struct Proto2Unittest_RedactedFields: SwiftProtobuf.ExtensibleMessag
 
   var repeatedUnredactedMessage: [Proto2Unittest_TestNestedMessageRedaction] = []
 
-  var mapRedactedString: Dictionary<String,String> = [:]
+  var mapRedactedString: [String: String] = [:]
 
-  var mapUnredactedString: Dictionary<String,String> = [:]
+  var mapUnredactedString: [String: String] = [:]
 
   var optionalRedactedFalseString: String {
     get {_optionalRedactedFalseString ?? String()}
@@ -7993,7 +7993,7 @@ nonisolated struct Proto2Unittest_MessageCreatorMemcpy: @unchecked Sendable {
   /// Clears the value of `m`. Subsequent reads from it will return its default value.
   mutating func clearM() {_uniqueStorage()._m = nil}
 
-  var m2: Dictionary<Int32,Int32> {
+  var m2: [Int32: Int32] {
     get {_storage._m2}
     set {_uniqueStorage()._m2 = newValue}
   }
@@ -12940,7 +12940,7 @@ nonisolated extension Proto2Unittest_TestRequired: SwiftProtobuf.Message, SwiftP
     var _dummy32: Int32? = nil
     var _c: Int32? = nil
     var _optionalForeign: Proto2Unittest_ForeignMessage? = nil
-    var _mapField: Dictionary<String,Proto2Unittest_TestRequired> = [:]
+    var _mapField: [String: Proto2Unittest_TestRequired] = [:]
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.
@@ -17979,7 +17979,7 @@ nonisolated extension Proto2Unittest_TestHugeFieldNumbers: SwiftProtobuf.Message
     var _optionalBytes: Data? = nil
     var _optionalMessage: Proto2Unittest_ForeignMessage? = nil
     var _optionalGroup: Proto2Unittest_TestHugeFieldNumbers.OptionalGroup? = nil
-    var _stringStringMap: Dictionary<String,String> = [:]
+    var _stringStringMap: [String: String] = [:]
     var _oneofField: Proto2Unittest_TestHugeFieldNumbers.OneOf_OneofField?
     var _optionalBool: Bool? = nil
     var _optionalInt64: Int64? = nil
@@ -20899,7 +20899,7 @@ nonisolated extension Proto2Unittest_MessageCreatorMemcpy: SwiftProtobuf.Message
     var _s: String? = nil
     var _i: [Int32] = []
     var _m: Proto2Unittest_MessageCreatorMemcpy? = nil
-    var _m2: Dictionary<Int32,Int32> = [:]
+    var _m2: [Int32: Int32] = [:]
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.

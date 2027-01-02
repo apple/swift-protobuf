@@ -1348,7 +1348,7 @@ nonisolated struct Proto2Unittest_TestHugeFieldNumbersLite: SwiftProtobuf.Extens
   /// Clears the value of `optionalGroup`. Subsequent reads from it will return its default value.
   mutating func clearOptionalGroup() {self._optionalGroup = nil}
 
-  var stringStringMap: Dictionary<String,String> = [:]
+  var stringStringMap: [String: String] = [:]
 
   var oneofField: Proto2Unittest_TestHugeFieldNumbersLite.OneOf_OneofField? = nil
 

@@ -448,7 +448,7 @@ nonisolated struct Proto2Unittest_TestBoolMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var boolMap: Dictionary<Bool,Int32> = [:]
+  var boolMap: [Bool: Int32] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -490,7 +490,7 @@ nonisolated struct Proto2Unittest_TestStringMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var stringMap: Dictionary<String,String> = [:]
+  var stringMap: [String: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -513,7 +513,7 @@ nonisolated struct Proto2Unittest_TestStringSerializer: Sendable {
 
   var repeatedString: [String] = []
 
-  var stringMap: Dictionary<String,String> = [:]
+  var stringMap: [String: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -581,7 +581,7 @@ nonisolated struct Proto2Unittest_TestMapOfEnums: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var enumMap: Dictionary<String,Proto2Unittest_EnumValue> = [:]
+  var enumMap: [String: Proto2Unittest_EnumValue] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 

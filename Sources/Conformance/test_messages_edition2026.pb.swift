@@ -200,9 +200,9 @@ nonisolated struct ProtobufTestMessages_Editions_TestAllTypesEdition2026: Sendab
 
   var repeatedForeignEnum: [ProtobufTestMessages_Editions_ForeignEnumEdition2026] = []
 
-  var mapStringForeignEnum: Dictionary<String,ProtobufTestMessages_Editions_ForeignEnumEdition2026> = [:]
+  var mapStringForeignEnum: [String: ProtobufTestMessages_Editions_ForeignEnumEdition2026] = [:]
 
-  var mapInt32Int32: Dictionary<Int32,Int32> = [:]
+  var mapInt32Int32: [Int32: Int32] = [:]
 
   var optionalEmptyOptionEnum: ProtobufTestMessages_Editions_EnumOnlyEmptyOptionEdition2026 {
     get {_optionalEmptyOptionEnum ?? .unspecified}

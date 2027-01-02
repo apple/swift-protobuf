@@ -161,7 +161,7 @@ nonisolated struct Proto2Unittest_TestMessageWithCustomOptions: Sendable {
     set {anOneof = .oneofField(newValue)}
   }
 
-  var mapField: Dictionary<String,String> = [:]
+  var mapField: [String: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -381,9 +381,9 @@ nonisolated struct Proto2Unittest_ComplexOptionType1: SwiftProtobuf.ExtensibleMe
 
   var foo4: [Int32] = []
 
-  var myMap: Dictionary<String,Int32> = [:]
+  var myMap: [String: Int32] = [:]
 
-  var submsgMap: Dictionary<String,Proto2Unittest_ComplexOptionType3> = [:]
+  var submsgMap: [String: Proto2Unittest_ComplexOptionType3] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 

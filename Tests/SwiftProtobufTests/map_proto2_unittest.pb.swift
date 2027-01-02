@@ -78,34 +78,34 @@ nonisolated struct SwiftProtoTesting_TestEnumMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var knownMapField: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var knownMapField: [Int32: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapField: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapField: [Int32: SwiftProtoTesting_Proto2MapEnum] = [:]
 
   /// Other maps with all key types to test the unknown entry serialization
-  var unknownMapFieldInt64: Dictionary<Int64,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldInt64: [Int64: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldUint64: Dictionary<UInt64,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldUint64: [UInt64: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldInt32: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldInt32: [Int32: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldUint32: Dictionary<UInt32,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldUint32: [UInt32: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldFixed32: Dictionary<UInt32,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldFixed32: [UInt32: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldFixed64: Dictionary<UInt64,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldFixed64: [UInt64: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldBool: Dictionary<Bool,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldBool: [Bool: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldString: Dictionary<String,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldString: [String: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldSint32: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldSint32: [Int32: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldSint64: Dictionary<Int64,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldSint64: [Int64: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldSfixed32: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldSfixed32: [Int32: SwiftProtoTesting_Proto2MapEnum] = [:]
 
-  var unknownMapFieldSfixed64: Dictionary<Int64,SwiftProtoTesting_Proto2MapEnum> = [:]
+  var unknownMapFieldSfixed64: [Int64: SwiftProtoTesting_Proto2MapEnum] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -117,34 +117,34 @@ nonisolated struct SwiftProtoTesting_TestEnumMapPlusExtra: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var knownMapField: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var knownMapField: [Int32: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapField: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapField: [Int32: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
   /// Other maps with all key types to test the unknown entry serialization
-  var unknownMapFieldInt64: Dictionary<Int64,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldInt64: [Int64: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldUint64: Dictionary<UInt64,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldUint64: [UInt64: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldInt32: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldInt32: [Int32: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldUint32: Dictionary<UInt32,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldUint32: [UInt32: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldFixed32: Dictionary<UInt32,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldFixed32: [UInt32: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldFixed64: Dictionary<UInt64,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldFixed64: [UInt64: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldBool: Dictionary<Bool,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldBool: [Bool: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldString: Dictionary<String,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldString: [String: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldSint32: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldSint32: [Int32: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldSint64: Dictionary<Int64,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldSint64: [Int64: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldSfixed32: Dictionary<Int32,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldSfixed32: [Int32: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
-  var unknownMapFieldSfixed64: Dictionary<Int64,SwiftProtoTesting_Proto2MapEnumPlusExtra> = [:]
+  var unknownMapFieldSfixed64: [Int64: SwiftProtoTesting_Proto2MapEnumPlusExtra] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 

@@ -5159,7 +5159,7 @@ nonisolated struct EditionUnittest_TestHugeFieldNumbers: SwiftProtobuf.Extensibl
   /// Clears the value of `optionalGroup`. Subsequent reads from it will return its default value.
   mutating func clearOptionalGroup() {self._optionalGroup = nil}
 
-  var stringStringMap: Dictionary<String,String> = [:]
+  var stringStringMap: [String: String] = [:]
 
   var oneofField: EditionUnittest_TestHugeFieldNumbers.OneOf_OneofField? = nil
 
@@ -7079,9 +7079,9 @@ nonisolated struct EditionUnittest_RedactedFields: Sendable {
 
   var repeatedUnredactedMessage: [EditionUnittest_TestNestedMessageRedaction] = []
 
-  var mapRedactedString: Dictionary<String,String> = [:]
+  var mapRedactedString: [String: String] = [:]
 
-  var mapUnredactedString: Dictionary<String,String> = [:]
+  var mapUnredactedString: [String: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
