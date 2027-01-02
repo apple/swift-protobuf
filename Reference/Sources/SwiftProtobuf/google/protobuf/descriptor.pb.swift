@@ -389,7 +389,7 @@ nonisolated struct Google_Protobuf_DescriptorProto: @unchecked Sendable {
 
   init() {}
 
-  fileprivate var _storage = _StorageClass.defaultInstance
+  fileprivate var _storage = unsafe _StorageClass.defaultInstance
 }
 
 nonisolated struct Google_Protobuf_ExtensionRangeOptions: ExtensibleMessage, Sendable {
@@ -879,7 +879,7 @@ nonisolated struct Google_Protobuf_EnumDescriptorProto: @unchecked Sendable {
 
   init() {}
 
-  fileprivate var _storage = _StorageClass.defaultInstance
+  fileprivate var _storage = unsafe _StorageClass.defaultInstance
 }
 
 /// Describes a value within an enum.
@@ -1026,7 +1026,7 @@ nonisolated struct Google_Protobuf_MethodDescriptorProto: @unchecked Sendable {
 
   init() {}
 
-  fileprivate var _storage = _StorageClass.defaultInstance
+  fileprivate var _storage = unsafe _StorageClass.defaultInstance
 }
 
 nonisolated struct Google_Protobuf_FileOptions: ExtensibleMessage, @unchecked Sendable {
@@ -1317,7 +1317,7 @@ nonisolated struct Google_Protobuf_FileOptions: ExtensibleMessage, @unchecked Se
   init() {}
 
   var _protobuf_extensionFieldValues = ExtensionFieldValueSet()
-  fileprivate var _storage = _StorageClass.defaultInstance
+  fileprivate var _storage = unsafe _StorageClass.defaultInstance
 }
 
 nonisolated struct Google_Protobuf_MessageOptions: ExtensibleMessage, Sendable {
@@ -1826,7 +1826,7 @@ nonisolated struct Google_Protobuf_FieldOptions: ExtensibleMessage, @unchecked S
   init() {}
 
   var _protobuf_extensionFieldValues = ExtensionFieldValueSet()
-  fileprivate var _storage = _StorageClass.defaultInstance
+  fileprivate var _storage = unsafe _StorageClass.defaultInstance
 }
 
 nonisolated struct Google_Protobuf_OneofOptions: ExtensibleMessage, Sendable {
@@ -2001,7 +2001,7 @@ nonisolated struct Google_Protobuf_EnumValueOptions: ExtensibleMessage, @uncheck
   init() {}
 
   var _protobuf_extensionFieldValues = ExtensionFieldValueSet()
-  fileprivate var _storage = _StorageClass.defaultInstance
+  fileprivate var _storage = unsafe _StorageClass.defaultInstance
 }
 
 nonisolated struct Google_Protobuf_ServiceOptions: ExtensibleMessage, Sendable {
@@ -2693,7 +2693,7 @@ nonisolated struct Google_Protobuf_FeatureSetDefaults: Sendable {
 
     init() {}
 
-    fileprivate var _storage = _StorageClass.defaultInstance
+    fileprivate var _storage = unsafe _StorageClass.defaultInstance
   }
 
   init() {}
