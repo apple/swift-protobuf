@@ -772,8 +772,7 @@ internal struct JSONScanner {
             // First digit can be zero only if not followed by a digit
             source.formIndex(after: &index)
             if index == end {
-                // Keep a terminal zero positive, including a standalone -0.
-                return UnsafeRawBufferPointer(rebasing: source[(index - 1)..<index])
+                return UnsafeRawBufferPointer(rebasing: source[start..<index])
             }
             c = source[index]
             if c == asciiBackslash {
