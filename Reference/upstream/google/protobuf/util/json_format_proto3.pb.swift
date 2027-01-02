@@ -431,17 +431,17 @@ nonisolated struct Proto3_TestMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var boolMap: Dictionary<Bool,Int32> = [:]
+  var boolMap: [Bool: Int32] = [:]
 
-  var int32Map: Dictionary<Int32,Int32> = [:]
+  var int32Map: [Int32: Int32] = [:]
 
-  var int64Map: Dictionary<Int64,Int32> = [:]
+  var int64Map: [Int64: Int32] = [:]
 
-  var uint32Map: Dictionary<UInt32,Int32> = [:]
+  var uint32Map: [UInt32: Int32] = [:]
 
-  var uint64Map: Dictionary<UInt64,Int32> = [:]
+  var uint64Map: [UInt64: Int32] = [:]
 
-  var stringMap: Dictionary<String,Int32> = [:]
+  var stringMap: [String: Int32] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -453,19 +453,19 @@ nonisolated struct Proto3_TestNestedMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var boolMap: Dictionary<Bool,Int32> = [:]
+  var boolMap: [Bool: Int32] = [:]
 
-  var int32Map: Dictionary<Int32,Int32> = [:]
+  var int32Map: [Int32: Int32] = [:]
 
-  var int64Map: Dictionary<Int64,Int32> = [:]
+  var int64Map: [Int64: Int32] = [:]
 
-  var uint32Map: Dictionary<UInt32,Int32> = [:]
+  var uint32Map: [UInt32: Int32] = [:]
 
-  var uint64Map: Dictionary<UInt64,Int32> = [:]
+  var uint64Map: [UInt64: Int32] = [:]
 
-  var stringMap: Dictionary<String,Int32> = [:]
+  var stringMap: [String: Int32] = [:]
 
-  var mapMap: Dictionary<String,Proto3_TestNestedMap> = [:]
+  var mapMap: [String: Proto3_TestNestedMap] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -477,7 +477,7 @@ nonisolated struct Proto3_TestStringMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var stringMap: Dictionary<String,String> = [:]
+  var stringMap: [String: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -816,7 +816,7 @@ nonisolated struct Proto3_TestBoolValue: Sendable {
 
   var boolValue: Bool = false
 
-  var boolMap: Dictionary<Bool,Int32> = [:]
+  var boolMap: [Bool: Int32] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1057,7 +1057,7 @@ nonisolated struct Proto3_EmptyMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var map: Dictionary<Int32,Int32> = [:]
+  var map: [Int32: Int32] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1069,7 +1069,7 @@ nonisolated struct Proto3_StringtoInt: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var map: Dictionary<String,Int32> = [:]
+  var map: [String: Int32] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1081,7 +1081,7 @@ nonisolated struct Proto3_IntToString: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var map: Dictionary<Int32,String> = [:]
+  var map: [Int32: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1093,7 +1093,7 @@ nonisolated struct Proto3_BoolToString: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var map: Dictionary<Bool,String> = [:]
+  var map: [Bool: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1107,7 +1107,7 @@ nonisolated struct Proto3_Mixed1: Sendable {
 
   var msg: String = String()
 
-  var map: Dictionary<String,Float> = [:]
+  var map: [String: Float] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1119,7 +1119,7 @@ nonisolated struct Proto3_Mixed2: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var map: Dictionary<Int32,Bool> = [:]
+  var map: [Int32: Bool] = [:]
 
   var ee: Proto3_Mixed2.E = .e0
 
@@ -1175,7 +1175,7 @@ nonisolated struct Proto3_MapOfObjects: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var map: Dictionary<String,Proto3_MapOfObjects.M> = [:]
+  var map: [String: Proto3_MapOfObjects.M] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1199,7 +1199,7 @@ nonisolated struct Proto3_MapOfEnums: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var map: Dictionary<String,Proto3_EnumType> = [:]
+  var map: [String: Proto3_EnumType] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1215,9 +1215,9 @@ nonisolated struct Proto3_MapIn: Sendable {
 
   var things: [String] = []
 
-  var mapInput: Dictionary<String,String> = [:]
+  var mapInput: [String: String] = [:]
 
-  var mapAny: Dictionary<String,SwiftProtobuf.Google_Protobuf_Any> = [:]
+  var mapAny: [String: SwiftProtobuf.Google_Protobuf_Any] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1229,13 +1229,13 @@ nonisolated struct Proto3_MapOut: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var map1: Dictionary<String,Proto3_MapM> = [:]
+  var map1: [String: Proto3_MapM] = [:]
 
-  var map2: Dictionary<String,Proto3_MapOut> = [:]
+  var map2: [String: Proto3_MapOut] = [:]
 
-  var map3: Dictionary<Int32,String> = [:]
+  var map3: [Int32: String] = [:]
 
-  var map4: Dictionary<Bool,String> = [:]
+  var map4: [Bool: String] = [:]
 
   var bar: String = String()
 

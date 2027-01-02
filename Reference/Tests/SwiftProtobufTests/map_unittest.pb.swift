@@ -99,97 +99,97 @@ nonisolated struct SwiftProtoTesting_TestMap: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var mapInt32Int32: Dictionary<Int32,Int32> {
+  var mapInt32Int32: [Int32: Int32] {
     get {_storage._mapInt32Int32}
     set {_uniqueStorage()._mapInt32Int32 = newValue}
   }
 
-  var mapInt64Int64: Dictionary<Int64,Int64> {
+  var mapInt64Int64: [Int64: Int64] {
     get {_storage._mapInt64Int64}
     set {_uniqueStorage()._mapInt64Int64 = newValue}
   }
 
-  var mapUint32Uint32: Dictionary<UInt32,UInt32> {
+  var mapUint32Uint32: [UInt32: UInt32] {
     get {_storage._mapUint32Uint32}
     set {_uniqueStorage()._mapUint32Uint32 = newValue}
   }
 
-  var mapUint64Uint64: Dictionary<UInt64,UInt64> {
+  var mapUint64Uint64: [UInt64: UInt64] {
     get {_storage._mapUint64Uint64}
     set {_uniqueStorage()._mapUint64Uint64 = newValue}
   }
 
-  var mapSint32Sint32: Dictionary<Int32,Int32> {
+  var mapSint32Sint32: [Int32: Int32] {
     get {_storage._mapSint32Sint32}
     set {_uniqueStorage()._mapSint32Sint32 = newValue}
   }
 
-  var mapSint64Sint64: Dictionary<Int64,Int64> {
+  var mapSint64Sint64: [Int64: Int64] {
     get {_storage._mapSint64Sint64}
     set {_uniqueStorage()._mapSint64Sint64 = newValue}
   }
 
-  var mapFixed32Fixed32: Dictionary<UInt32,UInt32> {
+  var mapFixed32Fixed32: [UInt32: UInt32] {
     get {_storage._mapFixed32Fixed32}
     set {_uniqueStorage()._mapFixed32Fixed32 = newValue}
   }
 
-  var mapFixed64Fixed64: Dictionary<UInt64,UInt64> {
+  var mapFixed64Fixed64: [UInt64: UInt64] {
     get {_storage._mapFixed64Fixed64}
     set {_uniqueStorage()._mapFixed64Fixed64 = newValue}
   }
 
-  var mapSfixed32Sfixed32: Dictionary<Int32,Int32> {
+  var mapSfixed32Sfixed32: [Int32: Int32] {
     get {_storage._mapSfixed32Sfixed32}
     set {_uniqueStorage()._mapSfixed32Sfixed32 = newValue}
   }
 
-  var mapSfixed64Sfixed64: Dictionary<Int64,Int64> {
+  var mapSfixed64Sfixed64: [Int64: Int64] {
     get {_storage._mapSfixed64Sfixed64}
     set {_uniqueStorage()._mapSfixed64Sfixed64 = newValue}
   }
 
-  var mapInt32Float: Dictionary<Int32,Float> {
+  var mapInt32Float: [Int32: Float] {
     get {_storage._mapInt32Float}
     set {_uniqueStorage()._mapInt32Float = newValue}
   }
 
-  var mapInt32Double: Dictionary<Int32,Double> {
+  var mapInt32Double: [Int32: Double] {
     get {_storage._mapInt32Double}
     set {_uniqueStorage()._mapInt32Double = newValue}
   }
 
-  var mapBoolBool: Dictionary<Bool,Bool> {
+  var mapBoolBool: [Bool: Bool] {
     get {_storage._mapBoolBool}
     set {_uniqueStorage()._mapBoolBool = newValue}
   }
 
-  var mapStringString: Dictionary<String,String> {
+  var mapStringString: [String: String] {
     get {_storage._mapStringString}
     set {_uniqueStorage()._mapStringString = newValue}
   }
 
-  var mapInt32Bytes: Dictionary<Int32,Data> {
+  var mapInt32Bytes: [Int32: Data] {
     get {_storage._mapInt32Bytes}
     set {_uniqueStorage()._mapInt32Bytes = newValue}
   }
 
-  var mapInt32Enum: Dictionary<Int32,SwiftProtoTesting_MapEnum> {
+  var mapInt32Enum: [Int32: SwiftProtoTesting_MapEnum] {
     get {_storage._mapInt32Enum}
     set {_uniqueStorage()._mapInt32Enum = newValue}
   }
 
-  var mapInt32ForeignMessage: Dictionary<Int32,SwiftProtoTesting_ForeignMessage> {
+  var mapInt32ForeignMessage: [Int32: SwiftProtoTesting_ForeignMessage] {
     get {_storage._mapInt32ForeignMessage}
     set {_uniqueStorage()._mapInt32ForeignMessage = newValue}
   }
 
-  var mapStringForeignMessage: Dictionary<String,SwiftProtoTesting_ForeignMessage> {
+  var mapStringForeignMessage: [String: SwiftProtoTesting_ForeignMessage] {
     get {_storage._mapStringForeignMessage}
     set {_uniqueStorage()._mapStringForeignMessage = newValue}
   }
 
-  var mapInt32AllTypes: Dictionary<Int32,SwiftProtoTesting_TestAllTypes> {
+  var mapInt32AllTypes: [Int32: SwiftProtoTesting_TestAllTypes] {
     get {_storage._mapInt32AllTypes}
     set {_uniqueStorage()._mapInt32AllTypes = newValue}
   }
@@ -207,7 +207,7 @@ nonisolated struct SwiftProtoTesting_TestRequiredMessageMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var mapField: Dictionary<Int32,SwiftProtoTesting_TestRequired> = [:]
+  var mapField: [Int32: SwiftProtoTesting_TestRequired] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -219,7 +219,7 @@ nonisolated struct SwiftProtoTesting_TestRecursiveMapMessage: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var a: Dictionary<String,SwiftProtoTesting_TestRecursiveMapMessage> = [:]
+  var a: [String: SwiftProtoTesting_TestRecursiveMapMessage] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -239,25 +239,25 @@ nonisolated extension SwiftProtoTesting_TestMap: SwiftProtobuf.Message, SwiftPro
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}map_int32_int32\0\u{3}map_int64_int64\0\u{3}map_uint32_uint32\0\u{3}map_uint64_uint64\0\u{3}map_sint32_sint32\0\u{3}map_sint64_sint64\0\u{3}map_fixed32_fixed32\0\u{3}map_fixed64_fixed64\0\u{3}map_sfixed32_sfixed32\0\u{3}map_sfixed64_sfixed64\0\u{3}map_int32_float\0\u{3}map_int32_double\0\u{3}map_bool_bool\0\u{3}map_string_string\0\u{3}map_int32_bytes\0\u{3}map_int32_enum\0\u{3}map_int32_foreign_message\0\u{3}map_string_foreign_message\0\u{3}map_int32_all_types\0")
 
   fileprivate class _StorageClass {
-    var _mapInt32Int32: Dictionary<Int32,Int32> = [:]
-    var _mapInt64Int64: Dictionary<Int64,Int64> = [:]
-    var _mapUint32Uint32: Dictionary<UInt32,UInt32> = [:]
-    var _mapUint64Uint64: Dictionary<UInt64,UInt64> = [:]
-    var _mapSint32Sint32: Dictionary<Int32,Int32> = [:]
-    var _mapSint64Sint64: Dictionary<Int64,Int64> = [:]
-    var _mapFixed32Fixed32: Dictionary<UInt32,UInt32> = [:]
-    var _mapFixed64Fixed64: Dictionary<UInt64,UInt64> = [:]
-    var _mapSfixed32Sfixed32: Dictionary<Int32,Int32> = [:]
-    var _mapSfixed64Sfixed64: Dictionary<Int64,Int64> = [:]
-    var _mapInt32Float: Dictionary<Int32,Float> = [:]
-    var _mapInt32Double: Dictionary<Int32,Double> = [:]
-    var _mapBoolBool: Dictionary<Bool,Bool> = [:]
-    var _mapStringString: Dictionary<String,String> = [:]
-    var _mapInt32Bytes: Dictionary<Int32,Data> = [:]
-    var _mapInt32Enum: Dictionary<Int32,SwiftProtoTesting_MapEnum> = [:]
-    var _mapInt32ForeignMessage: Dictionary<Int32,SwiftProtoTesting_ForeignMessage> = [:]
-    var _mapStringForeignMessage: Dictionary<String,SwiftProtoTesting_ForeignMessage> = [:]
-    var _mapInt32AllTypes: Dictionary<Int32,SwiftProtoTesting_TestAllTypes> = [:]
+    var _mapInt32Int32: [Int32: Int32] = [:]
+    var _mapInt64Int64: [Int64: Int64] = [:]
+    var _mapUint32Uint32: [UInt32: UInt32] = [:]
+    var _mapUint64Uint64: [UInt64: UInt64] = [:]
+    var _mapSint32Sint32: [Int32: Int32] = [:]
+    var _mapSint64Sint64: [Int64: Int64] = [:]
+    var _mapFixed32Fixed32: [UInt32: UInt32] = [:]
+    var _mapFixed64Fixed64: [UInt64: UInt64] = [:]
+    var _mapSfixed32Sfixed32: [Int32: Int32] = [:]
+    var _mapSfixed64Sfixed64: [Int64: Int64] = [:]
+    var _mapInt32Float: [Int32: Float] = [:]
+    var _mapInt32Double: [Int32: Double] = [:]
+    var _mapBoolBool: [Bool: Bool] = [:]
+    var _mapStringString: [String: String] = [:]
+    var _mapInt32Bytes: [Int32: Data] = [:]
+    var _mapInt32Enum: [Int32: SwiftProtoTesting_MapEnum] = [:]
+    var _mapInt32ForeignMessage: [Int32: SwiftProtoTesting_ForeignMessage] = [:]
+    var _mapStringForeignMessage: [String: SwiftProtoTesting_ForeignMessage] = [:]
+    var _mapInt32AllTypes: [Int32: SwiftProtoTesting_TestAllTypes] = [:]
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.

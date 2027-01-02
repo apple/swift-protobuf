@@ -249,9 +249,9 @@ nonisolated struct SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONStringsMe
 
   var repeatedTestCase: [SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString] = []
 
-  var mapTestCase: Dictionary<String,SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString> = [:]
+  var mapTestCase: [String: SwiftProtoTesting_EnumValueJsonString_EnumCustomJSONString] = [:]
 
-  var mapNullValue: Dictionary<String,SwiftProtobuf.Google_Protobuf_NullValue> = [:]
+  var mapNullValue: [String: SwiftProtobuf.Google_Protobuf_NullValue] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 

@@ -110,7 +110,7 @@ nonisolated struct JsonEnumvalCustomString_Knight: Sendable {
 
   var armors: [JsonEnumvalCustomString_Armor] = []
 
-  var armorMap: Dictionary<String,JsonEnumvalCustomString_Armor> = [:]
+  var armorMap: [String: JsonEnumvalCustomString_Armor] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 

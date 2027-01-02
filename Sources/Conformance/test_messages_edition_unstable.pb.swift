@@ -150,27 +150,27 @@ nonisolated struct ProtobufTestMessages_EditionUnstable_TestAllTypesEditionUnsta
   }
 
   /// Map
-  var mapInt32Int32: Dictionary<Int32,Int32> {
+  var mapInt32Int32: [Int32: Int32] {
     get {_storage._mapInt32Int32}
     set {_uniqueStorage()._mapInt32Int32 = newValue}
   }
 
-  var mapBoolBool: Dictionary<Bool,Bool> {
+  var mapBoolBool: [Bool: Bool] {
     get {_storage._mapBoolBool}
     set {_uniqueStorage()._mapBoolBool = newValue}
   }
 
-  var mapStringString: Dictionary<String,String> {
+  var mapStringString: [String: String] {
     get {_storage._mapStringString}
     set {_uniqueStorage()._mapStringString = newValue}
   }
 
-  var mapStringForeignMessage: Dictionary<String,ProtobufTestMessages_EditionUnstable_ForeignMessageEditionUnstable> {
+  var mapStringForeignMessage: [String: ProtobufTestMessages_EditionUnstable_ForeignMessageEditionUnstable] {
     get {_storage._mapStringForeignMessage}
     set {_uniqueStorage()._mapStringForeignMessage = newValue}
   }
 
-  var mapStringForeignEnum: Dictionary<String,ProtobufTestMessages_EditionUnstable_ForeignEnumEditionUnstable> {
+  var mapStringForeignEnum: [String: ProtobufTestMessages_EditionUnstable_ForeignEnumEditionUnstable] {
     get {_storage._mapStringForeignEnum}
     set {_uniqueStorage()._mapStringForeignEnum = newValue}
   }
@@ -190,7 +190,7 @@ nonisolated struct ProtobufTestMessages_EditionUnstable_TestAllTypesEditionUnsta
     set {_uniqueStorage()._repeatedBytes = newValue}
   }
 
-  var mapStringBytes: Dictionary<String,Data> {
+  var mapStringBytes: [String: Data] {
     get {_storage._mapStringBytes}
     set {_uniqueStorage()._mapStringBytes = newValue}
   }
@@ -325,14 +325,14 @@ nonisolated extension ProtobufTestMessages_EditionUnstable_TestAllTypesEditionUn
     var _repeatedInt32: [Int32] = []
     var _repeatedForeignMessage: [ProtobufTestMessages_EditionUnstable_ForeignMessageEditionUnstable] = []
     var _repeatedForeignEnum: [ProtobufTestMessages_EditionUnstable_ForeignEnumEditionUnstable] = []
-    var _mapInt32Int32: Dictionary<Int32,Int32> = [:]
-    var _mapBoolBool: Dictionary<Bool,Bool> = [:]
-    var _mapStringString: Dictionary<String,String> = [:]
-    var _mapStringForeignMessage: Dictionary<String,ProtobufTestMessages_EditionUnstable_ForeignMessageEditionUnstable> = [:]
-    var _mapStringForeignEnum: Dictionary<String,ProtobufTestMessages_EditionUnstable_ForeignEnumEditionUnstable> = [:]
+    var _mapInt32Int32: [Int32: Int32] = [:]
+    var _mapBoolBool: [Bool: Bool] = [:]
+    var _mapStringString: [String: String] = [:]
+    var _mapStringForeignMessage: [String: ProtobufTestMessages_EditionUnstable_ForeignMessageEditionUnstable] = [:]
+    var _mapStringForeignEnum: [String: ProtobufTestMessages_EditionUnstable_ForeignEnumEditionUnstable] = [:]
     var _optionalBytes: Data? = nil
     var _repeatedBytes: [Data] = []
-    var _mapStringBytes: Dictionary<String,Data> = [:]
+    var _mapStringBytes: [String: Data] = [:]
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.

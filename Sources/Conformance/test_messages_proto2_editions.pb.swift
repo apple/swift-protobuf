@@ -510,107 +510,107 @@ nonisolated struct ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2: Swif
   }
 
   /// Map
-  var mapInt32Int32: Dictionary<Int32,Int32> {
+  var mapInt32Int32: [Int32: Int32] {
     get {_storage._mapInt32Int32}
     set {_uniqueStorage()._mapInt32Int32 = newValue}
   }
 
-  var mapInt64Int64: Dictionary<Int64,Int64> {
+  var mapInt64Int64: [Int64: Int64] {
     get {_storage._mapInt64Int64}
     set {_uniqueStorage()._mapInt64Int64 = newValue}
   }
 
-  var mapUint32Uint32: Dictionary<UInt32,UInt32> {
+  var mapUint32Uint32: [UInt32: UInt32] {
     get {_storage._mapUint32Uint32}
     set {_uniqueStorage()._mapUint32Uint32 = newValue}
   }
 
-  var mapUint64Uint64: Dictionary<UInt64,UInt64> {
+  var mapUint64Uint64: [UInt64: UInt64] {
     get {_storage._mapUint64Uint64}
     set {_uniqueStorage()._mapUint64Uint64 = newValue}
   }
 
-  var mapSint32Sint32: Dictionary<Int32,Int32> {
+  var mapSint32Sint32: [Int32: Int32] {
     get {_storage._mapSint32Sint32}
     set {_uniqueStorage()._mapSint32Sint32 = newValue}
   }
 
-  var mapSint64Sint64: Dictionary<Int64,Int64> {
+  var mapSint64Sint64: [Int64: Int64] {
     get {_storage._mapSint64Sint64}
     set {_uniqueStorage()._mapSint64Sint64 = newValue}
   }
 
-  var mapFixed32Fixed32: Dictionary<UInt32,UInt32> {
+  var mapFixed32Fixed32: [UInt32: UInt32] {
     get {_storage._mapFixed32Fixed32}
     set {_uniqueStorage()._mapFixed32Fixed32 = newValue}
   }
 
-  var mapFixed64Fixed64: Dictionary<UInt64,UInt64> {
+  var mapFixed64Fixed64: [UInt64: UInt64] {
     get {_storage._mapFixed64Fixed64}
     set {_uniqueStorage()._mapFixed64Fixed64 = newValue}
   }
 
-  var mapSfixed32Sfixed32: Dictionary<Int32,Int32> {
+  var mapSfixed32Sfixed32: [Int32: Int32] {
     get {_storage._mapSfixed32Sfixed32}
     set {_uniqueStorage()._mapSfixed32Sfixed32 = newValue}
   }
 
-  var mapSfixed64Sfixed64: Dictionary<Int64,Int64> {
+  var mapSfixed64Sfixed64: [Int64: Int64] {
     get {_storage._mapSfixed64Sfixed64}
     set {_uniqueStorage()._mapSfixed64Sfixed64 = newValue}
   }
 
-  var mapInt32Bool: Dictionary<Int32,Bool> {
+  var mapInt32Bool: [Int32: Bool] {
     get {_storage._mapInt32Bool}
     set {_uniqueStorage()._mapInt32Bool = newValue}
   }
 
-  var mapInt32Float: Dictionary<Int32,Float> {
+  var mapInt32Float: [Int32: Float] {
     get {_storage._mapInt32Float}
     set {_uniqueStorage()._mapInt32Float = newValue}
   }
 
-  var mapInt32Double: Dictionary<Int32,Double> {
+  var mapInt32Double: [Int32: Double] {
     get {_storage._mapInt32Double}
     set {_uniqueStorage()._mapInt32Double = newValue}
   }
 
-  var mapInt32NestedMessage: Dictionary<Int32,ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedMessage> {
+  var mapInt32NestedMessage: [Int32: ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedMessage] {
     get {_storage._mapInt32NestedMessage}
     set {_uniqueStorage()._mapInt32NestedMessage = newValue}
   }
 
-  var mapBoolBool: Dictionary<Bool,Bool> {
+  var mapBoolBool: [Bool: Bool] {
     get {_storage._mapBoolBool}
     set {_uniqueStorage()._mapBoolBool = newValue}
   }
 
-  var mapStringString: Dictionary<String,String> {
+  var mapStringString: [String: String] {
     get {_storage._mapStringString}
     set {_uniqueStorage()._mapStringString = newValue}
   }
 
-  var mapStringBytes: Dictionary<String,Data> {
+  var mapStringBytes: [String: Data] {
     get {_storage._mapStringBytes}
     set {_uniqueStorage()._mapStringBytes = newValue}
   }
 
-  var mapStringNestedMessage: Dictionary<String,ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedMessage> {
+  var mapStringNestedMessage: [String: ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedMessage] {
     get {_storage._mapStringNestedMessage}
     set {_uniqueStorage()._mapStringNestedMessage = newValue}
   }
 
-  var mapStringForeignMessage: Dictionary<String,ProtobufTestMessages_Editions_Proto2_ForeignMessageProto2> {
+  var mapStringForeignMessage: [String: ProtobufTestMessages_Editions_Proto2_ForeignMessageProto2] {
     get {_storage._mapStringForeignMessage}
     set {_uniqueStorage()._mapStringForeignMessage = newValue}
   }
 
-  var mapStringNestedEnum: Dictionary<String,ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedEnum> {
+  var mapStringNestedEnum: [String: ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedEnum] {
     get {_storage._mapStringNestedEnum}
     set {_uniqueStorage()._mapStringNestedEnum = newValue}
   }
 
-  var mapStringForeignEnum: Dictionary<String,ProtobufTestMessages_Editions_Proto2_ForeignEnumProto2> {
+  var mapStringForeignEnum: [String: ProtobufTestMessages_Editions_Proto2_ForeignEnumProto2] {
     get {_storage._mapStringForeignEnum}
     set {_uniqueStorage()._mapStringForeignEnum = newValue}
   }
@@ -2413,27 +2413,27 @@ nonisolated extension ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2: S
     var _unpackedDouble: [Double] = []
     var _unpackedBool: [Bool] = []
     var _unpackedNestedEnum: [ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedEnum] = []
-    var _mapInt32Int32: Dictionary<Int32,Int32> = [:]
-    var _mapInt64Int64: Dictionary<Int64,Int64> = [:]
-    var _mapUint32Uint32: Dictionary<UInt32,UInt32> = [:]
-    var _mapUint64Uint64: Dictionary<UInt64,UInt64> = [:]
-    var _mapSint32Sint32: Dictionary<Int32,Int32> = [:]
-    var _mapSint64Sint64: Dictionary<Int64,Int64> = [:]
-    var _mapFixed32Fixed32: Dictionary<UInt32,UInt32> = [:]
-    var _mapFixed64Fixed64: Dictionary<UInt64,UInt64> = [:]
-    var _mapSfixed32Sfixed32: Dictionary<Int32,Int32> = [:]
-    var _mapSfixed64Sfixed64: Dictionary<Int64,Int64> = [:]
-    var _mapInt32Bool: Dictionary<Int32,Bool> = [:]
-    var _mapInt32Float: Dictionary<Int32,Float> = [:]
-    var _mapInt32Double: Dictionary<Int32,Double> = [:]
-    var _mapInt32NestedMessage: Dictionary<Int32,ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedMessage> = [:]
-    var _mapBoolBool: Dictionary<Bool,Bool> = [:]
-    var _mapStringString: Dictionary<String,String> = [:]
-    var _mapStringBytes: Dictionary<String,Data> = [:]
-    var _mapStringNestedMessage: Dictionary<String,ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedMessage> = [:]
-    var _mapStringForeignMessage: Dictionary<String,ProtobufTestMessages_Editions_Proto2_ForeignMessageProto2> = [:]
-    var _mapStringNestedEnum: Dictionary<String,ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedEnum> = [:]
-    var _mapStringForeignEnum: Dictionary<String,ProtobufTestMessages_Editions_Proto2_ForeignEnumProto2> = [:]
+    var _mapInt32Int32: [Int32: Int32] = [:]
+    var _mapInt64Int64: [Int64: Int64] = [:]
+    var _mapUint32Uint32: [UInt32: UInt32] = [:]
+    var _mapUint64Uint64: [UInt64: UInt64] = [:]
+    var _mapSint32Sint32: [Int32: Int32] = [:]
+    var _mapSint64Sint64: [Int64: Int64] = [:]
+    var _mapFixed32Fixed32: [UInt32: UInt32] = [:]
+    var _mapFixed64Fixed64: [UInt64: UInt64] = [:]
+    var _mapSfixed32Sfixed32: [Int32: Int32] = [:]
+    var _mapSfixed64Sfixed64: [Int64: Int64] = [:]
+    var _mapInt32Bool: [Int32: Bool] = [:]
+    var _mapInt32Float: [Int32: Float] = [:]
+    var _mapInt32Double: [Int32: Double] = [:]
+    var _mapInt32NestedMessage: [Int32: ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedMessage] = [:]
+    var _mapBoolBool: [Bool: Bool] = [:]
+    var _mapStringString: [String: String] = [:]
+    var _mapStringBytes: [String: Data] = [:]
+    var _mapStringNestedMessage: [String: ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedMessage] = [:]
+    var _mapStringForeignMessage: [String: ProtobufTestMessages_Editions_Proto2_ForeignMessageProto2] = [:]
+    var _mapStringNestedEnum: [String: ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.NestedEnum] = [:]
+    var _mapStringForeignEnum: [String: ProtobufTestMessages_Editions_Proto2_ForeignEnumProto2] = [:]
     var _oneofField: ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.OneOf_OneofField?
     var _data: ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.DataMessage? = nil
     var _multiWordGroupField: ProtobufTestMessages_Editions_Proto2_TestAllTypesProto2.MultiWordGroupField? = nil

@@ -532,937 +532,937 @@ public nonisolated struct SwiftProtoTesting_Fuzz_Message: SwiftProtobuf.Extensib
   }
 
   /// map<>
-  public var mapInt32Int32: Dictionary<Int32,Int32> {
+  public var mapInt32Int32: [Int32: Int32] {
     get {_storage._mapInt32Int32}
     set {_uniqueStorage()._mapInt32Int32 = newValue}
   }
 
-  public var mapInt32Int64: Dictionary<Int32,Int64> {
+  public var mapInt32Int64: [Int32: Int64] {
     get {_storage._mapInt32Int64}
     set {_uniqueStorage()._mapInt32Int64 = newValue}
   }
 
-  public var mapInt32Uint32: Dictionary<Int32,UInt32> {
+  public var mapInt32Uint32: [Int32: UInt32] {
     get {_storage._mapInt32Uint32}
     set {_uniqueStorage()._mapInt32Uint32 = newValue}
   }
 
-  public var mapInt32Uint64: Dictionary<Int32,UInt64> {
+  public var mapInt32Uint64: [Int32: UInt64] {
     get {_storage._mapInt32Uint64}
     set {_uniqueStorage()._mapInt32Uint64 = newValue}
   }
 
-  public var mapInt32Sint32: Dictionary<Int32,Int32> {
+  public var mapInt32Sint32: [Int32: Int32] {
     get {_storage._mapInt32Sint32}
     set {_uniqueStorage()._mapInt32Sint32 = newValue}
   }
 
-  public var mapInt32Sint64: Dictionary<Int32,Int64> {
+  public var mapInt32Sint64: [Int32: Int64] {
     get {_storage._mapInt32Sint64}
     set {_uniqueStorage()._mapInt32Sint64 = newValue}
   }
 
-  public var mapInt32Fixed32: Dictionary<Int32,UInt32> {
+  public var mapInt32Fixed32: [Int32: UInt32] {
     get {_storage._mapInt32Fixed32}
     set {_uniqueStorage()._mapInt32Fixed32 = newValue}
   }
 
-  public var mapInt32Fixed64: Dictionary<Int32,UInt64> {
+  public var mapInt32Fixed64: [Int32: UInt64] {
     get {_storage._mapInt32Fixed64}
     set {_uniqueStorage()._mapInt32Fixed64 = newValue}
   }
 
-  public var mapInt32Sfixed32: Dictionary<Int32,Int32> {
+  public var mapInt32Sfixed32: [Int32: Int32] {
     get {_storage._mapInt32Sfixed32}
     set {_uniqueStorage()._mapInt32Sfixed32 = newValue}
   }
 
-  public var mapInt32Sfixed64: Dictionary<Int32,Int64> {
+  public var mapInt32Sfixed64: [Int32: Int64] {
     get {_storage._mapInt32Sfixed64}
     set {_uniqueStorage()._mapInt32Sfixed64 = newValue}
   }
 
-  public var mapInt32Float: Dictionary<Int32,Float> {
+  public var mapInt32Float: [Int32: Float] {
     get {_storage._mapInt32Float}
     set {_uniqueStorage()._mapInt32Float = newValue}
   }
 
-  public var mapInt32Double: Dictionary<Int32,Double> {
+  public var mapInt32Double: [Int32: Double] {
     get {_storage._mapInt32Double}
     set {_uniqueStorage()._mapInt32Double = newValue}
   }
 
-  public var mapInt32Bool: Dictionary<Int32,Bool> {
+  public var mapInt32Bool: [Int32: Bool] {
     get {_storage._mapInt32Bool}
     set {_uniqueStorage()._mapInt32Bool = newValue}
   }
 
-  public var mapInt32String: Dictionary<Int32,String> {
+  public var mapInt32String: [Int32: String] {
     get {_storage._mapInt32String}
     set {_uniqueStorage()._mapInt32String = newValue}
   }
 
-  public var mapInt32Bytes: Dictionary<Int32,Data> {
+  public var mapInt32Bytes: [Int32: Data] {
     get {_storage._mapInt32Bytes}
     set {_uniqueStorage()._mapInt32Bytes = newValue}
   }
 
-  public var mapInt32AnEnum: Dictionary<Int32,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapInt32AnEnum: [Int32: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapInt32AnEnum}
     set {_uniqueStorage()._mapInt32AnEnum = newValue}
   }
 
-  public var mapInt32Message: Dictionary<Int32,SwiftProtoTesting_Fuzz_Message> {
+  public var mapInt32Message: [Int32: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapInt32Message}
     set {_uniqueStorage()._mapInt32Message = newValue}
   }
 
-  public var mapInt64Int32: Dictionary<Int64,Int32> {
+  public var mapInt64Int32: [Int64: Int32] {
     get {_storage._mapInt64Int32}
     set {_uniqueStorage()._mapInt64Int32 = newValue}
   }
 
-  public var mapInt64Int64: Dictionary<Int64,Int64> {
+  public var mapInt64Int64: [Int64: Int64] {
     get {_storage._mapInt64Int64}
     set {_uniqueStorage()._mapInt64Int64 = newValue}
   }
 
-  public var mapInt64Uint32: Dictionary<Int64,UInt32> {
+  public var mapInt64Uint32: [Int64: UInt32] {
     get {_storage._mapInt64Uint32}
     set {_uniqueStorage()._mapInt64Uint32 = newValue}
   }
 
-  public var mapInt64Uint64: Dictionary<Int64,UInt64> {
+  public var mapInt64Uint64: [Int64: UInt64] {
     get {_storage._mapInt64Uint64}
     set {_uniqueStorage()._mapInt64Uint64 = newValue}
   }
 
-  public var mapInt64Sint32: Dictionary<Int64,Int32> {
+  public var mapInt64Sint32: [Int64: Int32] {
     get {_storage._mapInt64Sint32}
     set {_uniqueStorage()._mapInt64Sint32 = newValue}
   }
 
-  public var mapInt64Sint64: Dictionary<Int64,Int64> {
+  public var mapInt64Sint64: [Int64: Int64] {
     get {_storage._mapInt64Sint64}
     set {_uniqueStorage()._mapInt64Sint64 = newValue}
   }
 
-  public var mapInt64Fixed32: Dictionary<Int64,UInt32> {
+  public var mapInt64Fixed32: [Int64: UInt32] {
     get {_storage._mapInt64Fixed32}
     set {_uniqueStorage()._mapInt64Fixed32 = newValue}
   }
 
-  public var mapInt64Fixed64: Dictionary<Int64,UInt64> {
+  public var mapInt64Fixed64: [Int64: UInt64] {
     get {_storage._mapInt64Fixed64}
     set {_uniqueStorage()._mapInt64Fixed64 = newValue}
   }
 
-  public var mapInt64Sfixed32: Dictionary<Int64,Int32> {
+  public var mapInt64Sfixed32: [Int64: Int32] {
     get {_storage._mapInt64Sfixed32}
     set {_uniqueStorage()._mapInt64Sfixed32 = newValue}
   }
 
-  public var mapInt64Sfixed64: Dictionary<Int64,Int64> {
+  public var mapInt64Sfixed64: [Int64: Int64] {
     get {_storage._mapInt64Sfixed64}
     set {_uniqueStorage()._mapInt64Sfixed64 = newValue}
   }
 
-  public var mapInt64Float: Dictionary<Int64,Float> {
+  public var mapInt64Float: [Int64: Float] {
     get {_storage._mapInt64Float}
     set {_uniqueStorage()._mapInt64Float = newValue}
   }
 
-  public var mapInt64Double: Dictionary<Int64,Double> {
+  public var mapInt64Double: [Int64: Double] {
     get {_storage._mapInt64Double}
     set {_uniqueStorage()._mapInt64Double = newValue}
   }
 
-  public var mapInt64Bool: Dictionary<Int64,Bool> {
+  public var mapInt64Bool: [Int64: Bool] {
     get {_storage._mapInt64Bool}
     set {_uniqueStorage()._mapInt64Bool = newValue}
   }
 
-  public var mapInt64String: Dictionary<Int64,String> {
+  public var mapInt64String: [Int64: String] {
     get {_storage._mapInt64String}
     set {_uniqueStorage()._mapInt64String = newValue}
   }
 
-  public var mapInt64Bytes: Dictionary<Int64,Data> {
+  public var mapInt64Bytes: [Int64: Data] {
     get {_storage._mapInt64Bytes}
     set {_uniqueStorage()._mapInt64Bytes = newValue}
   }
 
-  public var mapInt64AnEnum: Dictionary<Int64,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapInt64AnEnum: [Int64: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapInt64AnEnum}
     set {_uniqueStorage()._mapInt64AnEnum = newValue}
   }
 
-  public var mapInt64Message: Dictionary<Int64,SwiftProtoTesting_Fuzz_Message> {
+  public var mapInt64Message: [Int64: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapInt64Message}
     set {_uniqueStorage()._mapInt64Message = newValue}
   }
 
-  public var mapUint32Int32: Dictionary<UInt32,Int32> {
+  public var mapUint32Int32: [UInt32: Int32] {
     get {_storage._mapUint32Int32}
     set {_uniqueStorage()._mapUint32Int32 = newValue}
   }
 
-  public var mapUint32Int64: Dictionary<UInt32,Int64> {
+  public var mapUint32Int64: [UInt32: Int64] {
     get {_storage._mapUint32Int64}
     set {_uniqueStorage()._mapUint32Int64 = newValue}
   }
 
-  public var mapUint32Uint32: Dictionary<UInt32,UInt32> {
+  public var mapUint32Uint32: [UInt32: UInt32] {
     get {_storage._mapUint32Uint32}
     set {_uniqueStorage()._mapUint32Uint32 = newValue}
   }
 
-  public var mapUint32Uint64: Dictionary<UInt32,UInt64> {
+  public var mapUint32Uint64: [UInt32: UInt64] {
     get {_storage._mapUint32Uint64}
     set {_uniqueStorage()._mapUint32Uint64 = newValue}
   }
 
-  public var mapUint32Sint32: Dictionary<UInt32,Int32> {
+  public var mapUint32Sint32: [UInt32: Int32] {
     get {_storage._mapUint32Sint32}
     set {_uniqueStorage()._mapUint32Sint32 = newValue}
   }
 
-  public var mapUint32Sint64: Dictionary<UInt32,Int64> {
+  public var mapUint32Sint64: [UInt32: Int64] {
     get {_storage._mapUint32Sint64}
     set {_uniqueStorage()._mapUint32Sint64 = newValue}
   }
 
-  public var mapUint32Fixed32: Dictionary<UInt32,UInt32> {
+  public var mapUint32Fixed32: [UInt32: UInt32] {
     get {_storage._mapUint32Fixed32}
     set {_uniqueStorage()._mapUint32Fixed32 = newValue}
   }
 
-  public var mapUint32Fixed64: Dictionary<UInt32,UInt64> {
+  public var mapUint32Fixed64: [UInt32: UInt64] {
     get {_storage._mapUint32Fixed64}
     set {_uniqueStorage()._mapUint32Fixed64 = newValue}
   }
 
-  public var mapUint32Sfixed32: Dictionary<UInt32,Int32> {
+  public var mapUint32Sfixed32: [UInt32: Int32] {
     get {_storage._mapUint32Sfixed32}
     set {_uniqueStorage()._mapUint32Sfixed32 = newValue}
   }
 
-  public var mapUint32Sfixed64: Dictionary<UInt32,Int64> {
+  public var mapUint32Sfixed64: [UInt32: Int64] {
     get {_storage._mapUint32Sfixed64}
     set {_uniqueStorage()._mapUint32Sfixed64 = newValue}
   }
 
-  public var mapUint32Float: Dictionary<UInt32,Float> {
+  public var mapUint32Float: [UInt32: Float] {
     get {_storage._mapUint32Float}
     set {_uniqueStorage()._mapUint32Float = newValue}
   }
 
-  public var mapUint32Double: Dictionary<UInt32,Double> {
+  public var mapUint32Double: [UInt32: Double] {
     get {_storage._mapUint32Double}
     set {_uniqueStorage()._mapUint32Double = newValue}
   }
 
-  public var mapUint32Bool: Dictionary<UInt32,Bool> {
+  public var mapUint32Bool: [UInt32: Bool] {
     get {_storage._mapUint32Bool}
     set {_uniqueStorage()._mapUint32Bool = newValue}
   }
 
-  public var mapUint32String: Dictionary<UInt32,String> {
+  public var mapUint32String: [UInt32: String] {
     get {_storage._mapUint32String}
     set {_uniqueStorage()._mapUint32String = newValue}
   }
 
-  public var mapUint32Bytes: Dictionary<UInt32,Data> {
+  public var mapUint32Bytes: [UInt32: Data] {
     get {_storage._mapUint32Bytes}
     set {_uniqueStorage()._mapUint32Bytes = newValue}
   }
 
-  public var mapUint32AnEnum: Dictionary<UInt32,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapUint32AnEnum: [UInt32: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapUint32AnEnum}
     set {_uniqueStorage()._mapUint32AnEnum = newValue}
   }
 
-  public var mapUint32Message: Dictionary<UInt32,SwiftProtoTesting_Fuzz_Message> {
+  public var mapUint32Message: [UInt32: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapUint32Message}
     set {_uniqueStorage()._mapUint32Message = newValue}
   }
 
-  public var mapUint64Int32: Dictionary<UInt64,Int32> {
+  public var mapUint64Int32: [UInt64: Int32] {
     get {_storage._mapUint64Int32}
     set {_uniqueStorage()._mapUint64Int32 = newValue}
   }
 
-  public var mapUint64Int64: Dictionary<UInt64,Int64> {
+  public var mapUint64Int64: [UInt64: Int64] {
     get {_storage._mapUint64Int64}
     set {_uniqueStorage()._mapUint64Int64 = newValue}
   }
 
-  public var mapUint64Uint32: Dictionary<UInt64,UInt32> {
+  public var mapUint64Uint32: [UInt64: UInt32] {
     get {_storage._mapUint64Uint32}
     set {_uniqueStorage()._mapUint64Uint32 = newValue}
   }
 
-  public var mapUint64Uint64: Dictionary<UInt64,UInt64> {
+  public var mapUint64Uint64: [UInt64: UInt64] {
     get {_storage._mapUint64Uint64}
     set {_uniqueStorage()._mapUint64Uint64 = newValue}
   }
 
-  public var mapUint64Sint32: Dictionary<UInt64,Int32> {
+  public var mapUint64Sint32: [UInt64: Int32] {
     get {_storage._mapUint64Sint32}
     set {_uniqueStorage()._mapUint64Sint32 = newValue}
   }
 
-  public var mapUint64Sint64: Dictionary<UInt64,Int64> {
+  public var mapUint64Sint64: [UInt64: Int64] {
     get {_storage._mapUint64Sint64}
     set {_uniqueStorage()._mapUint64Sint64 = newValue}
   }
 
-  public var mapUint64Fixed32: Dictionary<UInt64,UInt32> {
+  public var mapUint64Fixed32: [UInt64: UInt32] {
     get {_storage._mapUint64Fixed32}
     set {_uniqueStorage()._mapUint64Fixed32 = newValue}
   }
 
-  public var mapUint64Fixed64: Dictionary<UInt64,UInt64> {
+  public var mapUint64Fixed64: [UInt64: UInt64] {
     get {_storage._mapUint64Fixed64}
     set {_uniqueStorage()._mapUint64Fixed64 = newValue}
   }
 
-  public var mapUint64Sfixed32: Dictionary<UInt64,Int32> {
+  public var mapUint64Sfixed32: [UInt64: Int32] {
     get {_storage._mapUint64Sfixed32}
     set {_uniqueStorage()._mapUint64Sfixed32 = newValue}
   }
 
-  public var mapUint64Sfixed64: Dictionary<UInt64,Int64> {
+  public var mapUint64Sfixed64: [UInt64: Int64] {
     get {_storage._mapUint64Sfixed64}
     set {_uniqueStorage()._mapUint64Sfixed64 = newValue}
   }
 
-  public var mapUint64Float: Dictionary<UInt64,Float> {
+  public var mapUint64Float: [UInt64: Float] {
     get {_storage._mapUint64Float}
     set {_uniqueStorage()._mapUint64Float = newValue}
   }
 
-  public var mapUint64Double: Dictionary<UInt64,Double> {
+  public var mapUint64Double: [UInt64: Double] {
     get {_storage._mapUint64Double}
     set {_uniqueStorage()._mapUint64Double = newValue}
   }
 
-  public var mapUint64Bool: Dictionary<UInt64,Bool> {
+  public var mapUint64Bool: [UInt64: Bool] {
     get {_storage._mapUint64Bool}
     set {_uniqueStorage()._mapUint64Bool = newValue}
   }
 
-  public var mapUint64String: Dictionary<UInt64,String> {
+  public var mapUint64String: [UInt64: String] {
     get {_storage._mapUint64String}
     set {_uniqueStorage()._mapUint64String = newValue}
   }
 
-  public var mapUint64Bytes: Dictionary<UInt64,Data> {
+  public var mapUint64Bytes: [UInt64: Data] {
     get {_storage._mapUint64Bytes}
     set {_uniqueStorage()._mapUint64Bytes = newValue}
   }
 
-  public var mapUint64AnEnum: Dictionary<UInt64,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapUint64AnEnum: [UInt64: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapUint64AnEnum}
     set {_uniqueStorage()._mapUint64AnEnum = newValue}
   }
 
-  public var mapUint64Message: Dictionary<UInt64,SwiftProtoTesting_Fuzz_Message> {
+  public var mapUint64Message: [UInt64: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapUint64Message}
     set {_uniqueStorage()._mapUint64Message = newValue}
   }
 
-  public var mapSint32Int32: Dictionary<Int32,Int32> {
+  public var mapSint32Int32: [Int32: Int32] {
     get {_storage._mapSint32Int32}
     set {_uniqueStorage()._mapSint32Int32 = newValue}
   }
 
-  public var mapSint32Int64: Dictionary<Int32,Int64> {
+  public var mapSint32Int64: [Int32: Int64] {
     get {_storage._mapSint32Int64}
     set {_uniqueStorage()._mapSint32Int64 = newValue}
   }
 
-  public var mapSint32Uint32: Dictionary<Int32,UInt32> {
+  public var mapSint32Uint32: [Int32: UInt32] {
     get {_storage._mapSint32Uint32}
     set {_uniqueStorage()._mapSint32Uint32 = newValue}
   }
 
-  public var mapSint32Uint64: Dictionary<Int32,UInt64> {
+  public var mapSint32Uint64: [Int32: UInt64] {
     get {_storage._mapSint32Uint64}
     set {_uniqueStorage()._mapSint32Uint64 = newValue}
   }
 
-  public var mapSint32Sint32: Dictionary<Int32,Int32> {
+  public var mapSint32Sint32: [Int32: Int32] {
     get {_storage._mapSint32Sint32}
     set {_uniqueStorage()._mapSint32Sint32 = newValue}
   }
 
-  public var mapSint32Sint64: Dictionary<Int32,Int64> {
+  public var mapSint32Sint64: [Int32: Int64] {
     get {_storage._mapSint32Sint64}
     set {_uniqueStorage()._mapSint32Sint64 = newValue}
   }
 
-  public var mapSint32Fixed32: Dictionary<Int32,UInt32> {
+  public var mapSint32Fixed32: [Int32: UInt32] {
     get {_storage._mapSint32Fixed32}
     set {_uniqueStorage()._mapSint32Fixed32 = newValue}
   }
 
-  public var mapSint32Fixed64: Dictionary<Int32,UInt64> {
+  public var mapSint32Fixed64: [Int32: UInt64] {
     get {_storage._mapSint32Fixed64}
     set {_uniqueStorage()._mapSint32Fixed64 = newValue}
   }
 
-  public var mapSint32Sfixed32: Dictionary<Int32,Int32> {
+  public var mapSint32Sfixed32: [Int32: Int32] {
     get {_storage._mapSint32Sfixed32}
     set {_uniqueStorage()._mapSint32Sfixed32 = newValue}
   }
 
-  public var mapSint32Sfixed64: Dictionary<Int32,Int64> {
+  public var mapSint32Sfixed64: [Int32: Int64] {
     get {_storage._mapSint32Sfixed64}
     set {_uniqueStorage()._mapSint32Sfixed64 = newValue}
   }
 
-  public var mapSint32Float: Dictionary<Int32,Float> {
+  public var mapSint32Float: [Int32: Float] {
     get {_storage._mapSint32Float}
     set {_uniqueStorage()._mapSint32Float = newValue}
   }
 
-  public var mapSint32Double: Dictionary<Int32,Double> {
+  public var mapSint32Double: [Int32: Double] {
     get {_storage._mapSint32Double}
     set {_uniqueStorage()._mapSint32Double = newValue}
   }
 
-  public var mapSint32Bool: Dictionary<Int32,Bool> {
+  public var mapSint32Bool: [Int32: Bool] {
     get {_storage._mapSint32Bool}
     set {_uniqueStorage()._mapSint32Bool = newValue}
   }
 
-  public var mapSint32String: Dictionary<Int32,String> {
+  public var mapSint32String: [Int32: String] {
     get {_storage._mapSint32String}
     set {_uniqueStorage()._mapSint32String = newValue}
   }
 
-  public var mapSint32Bytes: Dictionary<Int32,Data> {
+  public var mapSint32Bytes: [Int32: Data] {
     get {_storage._mapSint32Bytes}
     set {_uniqueStorage()._mapSint32Bytes = newValue}
   }
 
-  public var mapSint32AnEnum: Dictionary<Int32,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapSint32AnEnum: [Int32: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapSint32AnEnum}
     set {_uniqueStorage()._mapSint32AnEnum = newValue}
   }
 
-  public var mapSint32Message: Dictionary<Int32,SwiftProtoTesting_Fuzz_Message> {
+  public var mapSint32Message: [Int32: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapSint32Message}
     set {_uniqueStorage()._mapSint32Message = newValue}
   }
 
-  public var mapSint64Int32: Dictionary<Int64,Int32> {
+  public var mapSint64Int32: [Int64: Int32] {
     get {_storage._mapSint64Int32}
     set {_uniqueStorage()._mapSint64Int32 = newValue}
   }
 
-  public var mapSint64Int64: Dictionary<Int64,Int64> {
+  public var mapSint64Int64: [Int64: Int64] {
     get {_storage._mapSint64Int64}
     set {_uniqueStorage()._mapSint64Int64 = newValue}
   }
 
-  public var mapSint64Uint32: Dictionary<Int64,UInt32> {
+  public var mapSint64Uint32: [Int64: UInt32] {
     get {_storage._mapSint64Uint32}
     set {_uniqueStorage()._mapSint64Uint32 = newValue}
   }
 
-  public var mapSint64Uint64: Dictionary<Int64,UInt64> {
+  public var mapSint64Uint64: [Int64: UInt64] {
     get {_storage._mapSint64Uint64}
     set {_uniqueStorage()._mapSint64Uint64 = newValue}
   }
 
-  public var mapSint64Sint32: Dictionary<Int64,Int32> {
+  public var mapSint64Sint32: [Int64: Int32] {
     get {_storage._mapSint64Sint32}
     set {_uniqueStorage()._mapSint64Sint32 = newValue}
   }
 
-  public var mapSint64Sint64: Dictionary<Int64,Int64> {
+  public var mapSint64Sint64: [Int64: Int64] {
     get {_storage._mapSint64Sint64}
     set {_uniqueStorage()._mapSint64Sint64 = newValue}
   }
 
-  public var mapSint64Fixed32: Dictionary<Int64,UInt32> {
+  public var mapSint64Fixed32: [Int64: UInt32] {
     get {_storage._mapSint64Fixed32}
     set {_uniqueStorage()._mapSint64Fixed32 = newValue}
   }
 
-  public var mapSint64Fixed64: Dictionary<Int64,UInt64> {
+  public var mapSint64Fixed64: [Int64: UInt64] {
     get {_storage._mapSint64Fixed64}
     set {_uniqueStorage()._mapSint64Fixed64 = newValue}
   }
 
-  public var mapSint64Sfixed32: Dictionary<Int64,Int32> {
+  public var mapSint64Sfixed32: [Int64: Int32] {
     get {_storage._mapSint64Sfixed32}
     set {_uniqueStorage()._mapSint64Sfixed32 = newValue}
   }
 
-  public var mapSint64Sfixed64: Dictionary<Int64,Int64> {
+  public var mapSint64Sfixed64: [Int64: Int64] {
     get {_storage._mapSint64Sfixed64}
     set {_uniqueStorage()._mapSint64Sfixed64 = newValue}
   }
 
-  public var mapSint64Float: Dictionary<Int64,Float> {
+  public var mapSint64Float: [Int64: Float] {
     get {_storage._mapSint64Float}
     set {_uniqueStorage()._mapSint64Float = newValue}
   }
 
-  public var mapSint64Double: Dictionary<Int64,Double> {
+  public var mapSint64Double: [Int64: Double] {
     get {_storage._mapSint64Double}
     set {_uniqueStorage()._mapSint64Double = newValue}
   }
 
-  public var mapSint64Bool: Dictionary<Int64,Bool> {
+  public var mapSint64Bool: [Int64: Bool] {
     get {_storage._mapSint64Bool}
     set {_uniqueStorage()._mapSint64Bool = newValue}
   }
 
-  public var mapSint64String: Dictionary<Int64,String> {
+  public var mapSint64String: [Int64: String] {
     get {_storage._mapSint64String}
     set {_uniqueStorage()._mapSint64String = newValue}
   }
 
-  public var mapSint64Bytes: Dictionary<Int64,Data> {
+  public var mapSint64Bytes: [Int64: Data] {
     get {_storage._mapSint64Bytes}
     set {_uniqueStorage()._mapSint64Bytes = newValue}
   }
 
-  public var mapSint64AnEnum: Dictionary<Int64,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapSint64AnEnum: [Int64: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapSint64AnEnum}
     set {_uniqueStorage()._mapSint64AnEnum = newValue}
   }
 
-  public var mapSint64Message: Dictionary<Int64,SwiftProtoTesting_Fuzz_Message> {
+  public var mapSint64Message: [Int64: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapSint64Message}
     set {_uniqueStorage()._mapSint64Message = newValue}
   }
 
-  public var mapFixed32Int32: Dictionary<UInt32,Int32> {
+  public var mapFixed32Int32: [UInt32: Int32] {
     get {_storage._mapFixed32Int32}
     set {_uniqueStorage()._mapFixed32Int32 = newValue}
   }
 
-  public var mapFixed32Int64: Dictionary<UInt32,Int64> {
+  public var mapFixed32Int64: [UInt32: Int64] {
     get {_storage._mapFixed32Int64}
     set {_uniqueStorage()._mapFixed32Int64 = newValue}
   }
 
-  public var mapFixed32Uint32: Dictionary<UInt32,UInt32> {
+  public var mapFixed32Uint32: [UInt32: UInt32] {
     get {_storage._mapFixed32Uint32}
     set {_uniqueStorage()._mapFixed32Uint32 = newValue}
   }
 
-  public var mapFixed32Uint64: Dictionary<UInt32,UInt64> {
+  public var mapFixed32Uint64: [UInt32: UInt64] {
     get {_storage._mapFixed32Uint64}
     set {_uniqueStorage()._mapFixed32Uint64 = newValue}
   }
 
-  public var mapFixed32Sint32: Dictionary<UInt32,Int32> {
+  public var mapFixed32Sint32: [UInt32: Int32] {
     get {_storage._mapFixed32Sint32}
     set {_uniqueStorage()._mapFixed32Sint32 = newValue}
   }
 
-  public var mapFixed32Sint64: Dictionary<UInt32,Int64> {
+  public var mapFixed32Sint64: [UInt32: Int64] {
     get {_storage._mapFixed32Sint64}
     set {_uniqueStorage()._mapFixed32Sint64 = newValue}
   }
 
-  public var mapFixed32Fixed32: Dictionary<UInt32,UInt32> {
+  public var mapFixed32Fixed32: [UInt32: UInt32] {
     get {_storage._mapFixed32Fixed32}
     set {_uniqueStorage()._mapFixed32Fixed32 = newValue}
   }
 
-  public var mapFixed32Fixed64: Dictionary<UInt32,UInt64> {
+  public var mapFixed32Fixed64: [UInt32: UInt64] {
     get {_storage._mapFixed32Fixed64}
     set {_uniqueStorage()._mapFixed32Fixed64 = newValue}
   }
 
-  public var mapFixed32Sfixed32: Dictionary<UInt32,Int32> {
+  public var mapFixed32Sfixed32: [UInt32: Int32] {
     get {_storage._mapFixed32Sfixed32}
     set {_uniqueStorage()._mapFixed32Sfixed32 = newValue}
   }
 
-  public var mapFixed32Sfixed64: Dictionary<UInt32,Int64> {
+  public var mapFixed32Sfixed64: [UInt32: Int64] {
     get {_storage._mapFixed32Sfixed64}
     set {_uniqueStorage()._mapFixed32Sfixed64 = newValue}
   }
 
-  public var mapFixed32Float: Dictionary<UInt32,Float> {
+  public var mapFixed32Float: [UInt32: Float] {
     get {_storage._mapFixed32Float}
     set {_uniqueStorage()._mapFixed32Float = newValue}
   }
 
-  public var mapFixed32Double: Dictionary<UInt32,Double> {
+  public var mapFixed32Double: [UInt32: Double] {
     get {_storage._mapFixed32Double}
     set {_uniqueStorage()._mapFixed32Double = newValue}
   }
 
-  public var mapFixed32Bool: Dictionary<UInt32,Bool> {
+  public var mapFixed32Bool: [UInt32: Bool] {
     get {_storage._mapFixed32Bool}
     set {_uniqueStorage()._mapFixed32Bool = newValue}
   }
 
-  public var mapFixed32String: Dictionary<UInt32,String> {
+  public var mapFixed32String: [UInt32: String] {
     get {_storage._mapFixed32String}
     set {_uniqueStorage()._mapFixed32String = newValue}
   }
 
-  public var mapFixed32Bytes: Dictionary<UInt32,Data> {
+  public var mapFixed32Bytes: [UInt32: Data] {
     get {_storage._mapFixed32Bytes}
     set {_uniqueStorage()._mapFixed32Bytes = newValue}
   }
 
-  public var mapFixed32AnEnum: Dictionary<UInt32,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapFixed32AnEnum: [UInt32: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapFixed32AnEnum}
     set {_uniqueStorage()._mapFixed32AnEnum = newValue}
   }
 
-  public var mapFixed32Message: Dictionary<UInt32,SwiftProtoTesting_Fuzz_Message> {
+  public var mapFixed32Message: [UInt32: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapFixed32Message}
     set {_uniqueStorage()._mapFixed32Message = newValue}
   }
 
-  public var mapFixed64Int32: Dictionary<UInt64,Int32> {
+  public var mapFixed64Int32: [UInt64: Int32] {
     get {_storage._mapFixed64Int32}
     set {_uniqueStorage()._mapFixed64Int32 = newValue}
   }
 
-  public var mapFixed64Int64: Dictionary<UInt64,Int64> {
+  public var mapFixed64Int64: [UInt64: Int64] {
     get {_storage._mapFixed64Int64}
     set {_uniqueStorage()._mapFixed64Int64 = newValue}
   }
 
-  public var mapFixed64Uint32: Dictionary<UInt64,UInt32> {
+  public var mapFixed64Uint32: [UInt64: UInt32] {
     get {_storage._mapFixed64Uint32}
     set {_uniqueStorage()._mapFixed64Uint32 = newValue}
   }
 
-  public var mapFixed64Uint64: Dictionary<UInt64,UInt64> {
+  public var mapFixed64Uint64: [UInt64: UInt64] {
     get {_storage._mapFixed64Uint64}
     set {_uniqueStorage()._mapFixed64Uint64 = newValue}
   }
 
-  public var mapFixed64Sint32: Dictionary<UInt64,Int32> {
+  public var mapFixed64Sint32: [UInt64: Int32] {
     get {_storage._mapFixed64Sint32}
     set {_uniqueStorage()._mapFixed64Sint32 = newValue}
   }
 
-  public var mapFixed64Sint64: Dictionary<UInt64,Int64> {
+  public var mapFixed64Sint64: [UInt64: Int64] {
     get {_storage._mapFixed64Sint64}
     set {_uniqueStorage()._mapFixed64Sint64 = newValue}
   }
 
-  public var mapFixed64Fixed32: Dictionary<UInt64,UInt32> {
+  public var mapFixed64Fixed32: [UInt64: UInt32] {
     get {_storage._mapFixed64Fixed32}
     set {_uniqueStorage()._mapFixed64Fixed32 = newValue}
   }
 
-  public var mapFixed64Fixed64: Dictionary<UInt64,UInt64> {
+  public var mapFixed64Fixed64: [UInt64: UInt64] {
     get {_storage._mapFixed64Fixed64}
     set {_uniqueStorage()._mapFixed64Fixed64 = newValue}
   }
 
-  public var mapFixed64Sfixed32: Dictionary<UInt64,Int32> {
+  public var mapFixed64Sfixed32: [UInt64: Int32] {
     get {_storage._mapFixed64Sfixed32}
     set {_uniqueStorage()._mapFixed64Sfixed32 = newValue}
   }
 
-  public var mapFixed64Sfixed64: Dictionary<UInt64,Int64> {
+  public var mapFixed64Sfixed64: [UInt64: Int64] {
     get {_storage._mapFixed64Sfixed64}
     set {_uniqueStorage()._mapFixed64Sfixed64 = newValue}
   }
 
-  public var mapFixed64Float: Dictionary<UInt64,Float> {
+  public var mapFixed64Float: [UInt64: Float] {
     get {_storage._mapFixed64Float}
     set {_uniqueStorage()._mapFixed64Float = newValue}
   }
 
-  public var mapFixed64Double: Dictionary<UInt64,Double> {
+  public var mapFixed64Double: [UInt64: Double] {
     get {_storage._mapFixed64Double}
     set {_uniqueStorage()._mapFixed64Double = newValue}
   }
 
-  public var mapFixed64Bool: Dictionary<UInt64,Bool> {
+  public var mapFixed64Bool: [UInt64: Bool] {
     get {_storage._mapFixed64Bool}
     set {_uniqueStorage()._mapFixed64Bool = newValue}
   }
 
-  public var mapFixed64String: Dictionary<UInt64,String> {
+  public var mapFixed64String: [UInt64: String] {
     get {_storage._mapFixed64String}
     set {_uniqueStorage()._mapFixed64String = newValue}
   }
 
-  public var mapFixed64Bytes: Dictionary<UInt64,Data> {
+  public var mapFixed64Bytes: [UInt64: Data] {
     get {_storage._mapFixed64Bytes}
     set {_uniqueStorage()._mapFixed64Bytes = newValue}
   }
 
-  public var mapFixed64AnEnum: Dictionary<UInt64,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapFixed64AnEnum: [UInt64: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapFixed64AnEnum}
     set {_uniqueStorage()._mapFixed64AnEnum = newValue}
   }
 
-  public var mapFixed64Message: Dictionary<UInt64,SwiftProtoTesting_Fuzz_Message> {
+  public var mapFixed64Message: [UInt64: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapFixed64Message}
     set {_uniqueStorage()._mapFixed64Message = newValue}
   }
 
-  public var mapSfixed32Int32: Dictionary<Int32,Int32> {
+  public var mapSfixed32Int32: [Int32: Int32] {
     get {_storage._mapSfixed32Int32}
     set {_uniqueStorage()._mapSfixed32Int32 = newValue}
   }
 
-  public var mapSfixed32Int64: Dictionary<Int32,Int64> {
+  public var mapSfixed32Int64: [Int32: Int64] {
     get {_storage._mapSfixed32Int64}
     set {_uniqueStorage()._mapSfixed32Int64 = newValue}
   }
 
-  public var mapSfixed32Uint32: Dictionary<Int32,UInt32> {
+  public var mapSfixed32Uint32: [Int32: UInt32] {
     get {_storage._mapSfixed32Uint32}
     set {_uniqueStorage()._mapSfixed32Uint32 = newValue}
   }
 
-  public var mapSfixed32Uint64: Dictionary<Int32,UInt64> {
+  public var mapSfixed32Uint64: [Int32: UInt64] {
     get {_storage._mapSfixed32Uint64}
     set {_uniqueStorage()._mapSfixed32Uint64 = newValue}
   }
 
-  public var mapSfixed32Sint32: Dictionary<Int32,Int32> {
+  public var mapSfixed32Sint32: [Int32: Int32] {
     get {_storage._mapSfixed32Sint32}
     set {_uniqueStorage()._mapSfixed32Sint32 = newValue}
   }
 
-  public var mapSfixed32Sint64: Dictionary<Int32,Int64> {
+  public var mapSfixed32Sint64: [Int32: Int64] {
     get {_storage._mapSfixed32Sint64}
     set {_uniqueStorage()._mapSfixed32Sint64 = newValue}
   }
 
-  public var mapSfixed32Fixed32: Dictionary<Int32,UInt32> {
+  public var mapSfixed32Fixed32: [Int32: UInt32] {
     get {_storage._mapSfixed32Fixed32}
     set {_uniqueStorage()._mapSfixed32Fixed32 = newValue}
   }
 
-  public var mapSfixed32Fixed64: Dictionary<Int32,UInt64> {
+  public var mapSfixed32Fixed64: [Int32: UInt64] {
     get {_storage._mapSfixed32Fixed64}
     set {_uniqueStorage()._mapSfixed32Fixed64 = newValue}
   }
 
-  public var mapSfixed32Sfixed32: Dictionary<Int32,Int32> {
+  public var mapSfixed32Sfixed32: [Int32: Int32] {
     get {_storage._mapSfixed32Sfixed32}
     set {_uniqueStorage()._mapSfixed32Sfixed32 = newValue}
   }
 
-  public var mapSfixed32Sfixed64: Dictionary<Int32,Int64> {
+  public var mapSfixed32Sfixed64: [Int32: Int64] {
     get {_storage._mapSfixed32Sfixed64}
     set {_uniqueStorage()._mapSfixed32Sfixed64 = newValue}
   }
 
-  public var mapSfixed32Float: Dictionary<Int32,Float> {
+  public var mapSfixed32Float: [Int32: Float] {
     get {_storage._mapSfixed32Float}
     set {_uniqueStorage()._mapSfixed32Float = newValue}
   }
 
-  public var mapSfixed32Double: Dictionary<Int32,Double> {
+  public var mapSfixed32Double: [Int32: Double] {
     get {_storage._mapSfixed32Double}
     set {_uniqueStorage()._mapSfixed32Double = newValue}
   }
 
-  public var mapSfixed32Bool: Dictionary<Int32,Bool> {
+  public var mapSfixed32Bool: [Int32: Bool] {
     get {_storage._mapSfixed32Bool}
     set {_uniqueStorage()._mapSfixed32Bool = newValue}
   }
 
-  public var mapSfixed32String: Dictionary<Int32,String> {
+  public var mapSfixed32String: [Int32: String] {
     get {_storage._mapSfixed32String}
     set {_uniqueStorage()._mapSfixed32String = newValue}
   }
 
-  public var mapSfixed32Bytes: Dictionary<Int32,Data> {
+  public var mapSfixed32Bytes: [Int32: Data] {
     get {_storage._mapSfixed32Bytes}
     set {_uniqueStorage()._mapSfixed32Bytes = newValue}
   }
 
-  public var mapSfixed32AnEnum: Dictionary<Int32,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapSfixed32AnEnum: [Int32: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapSfixed32AnEnum}
     set {_uniqueStorage()._mapSfixed32AnEnum = newValue}
   }
 
-  public var mapSfixed32Message: Dictionary<Int32,SwiftProtoTesting_Fuzz_Message> {
+  public var mapSfixed32Message: [Int32: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapSfixed32Message}
     set {_uniqueStorage()._mapSfixed32Message = newValue}
   }
 
-  public var mapSfixed64Int32: Dictionary<Int64,Int32> {
+  public var mapSfixed64Int32: [Int64: Int32] {
     get {_storage._mapSfixed64Int32}
     set {_uniqueStorage()._mapSfixed64Int32 = newValue}
   }
 
-  public var mapSfixed64Int64: Dictionary<Int64,Int64> {
+  public var mapSfixed64Int64: [Int64: Int64] {
     get {_storage._mapSfixed64Int64}
     set {_uniqueStorage()._mapSfixed64Int64 = newValue}
   }
 
-  public var mapSfixed64Uint32: Dictionary<Int64,UInt32> {
+  public var mapSfixed64Uint32: [Int64: UInt32] {
     get {_storage._mapSfixed64Uint32}
     set {_uniqueStorage()._mapSfixed64Uint32 = newValue}
   }
 
-  public var mapSfixed64Uint64: Dictionary<Int64,UInt64> {
+  public var mapSfixed64Uint64: [Int64: UInt64] {
     get {_storage._mapSfixed64Uint64}
     set {_uniqueStorage()._mapSfixed64Uint64 = newValue}
   }
 
-  public var mapSfixed64Sint32: Dictionary<Int64,Int32> {
+  public var mapSfixed64Sint32: [Int64: Int32] {
     get {_storage._mapSfixed64Sint32}
     set {_uniqueStorage()._mapSfixed64Sint32 = newValue}
   }
 
-  public var mapSfixed64Sint64: Dictionary<Int64,Int64> {
+  public var mapSfixed64Sint64: [Int64: Int64] {
     get {_storage._mapSfixed64Sint64}
     set {_uniqueStorage()._mapSfixed64Sint64 = newValue}
   }
 
-  public var mapSfixed64Fixed32: Dictionary<Int64,UInt32> {
+  public var mapSfixed64Fixed32: [Int64: UInt32] {
     get {_storage._mapSfixed64Fixed32}
     set {_uniqueStorage()._mapSfixed64Fixed32 = newValue}
   }
 
-  public var mapSfixed64Fixed64: Dictionary<Int64,UInt64> {
+  public var mapSfixed64Fixed64: [Int64: UInt64] {
     get {_storage._mapSfixed64Fixed64}
     set {_uniqueStorage()._mapSfixed64Fixed64 = newValue}
   }
 
-  public var mapSfixed64Sfixed32: Dictionary<Int64,Int32> {
+  public var mapSfixed64Sfixed32: [Int64: Int32] {
     get {_storage._mapSfixed64Sfixed32}
     set {_uniqueStorage()._mapSfixed64Sfixed32 = newValue}
   }
 
-  public var mapSfixed64Sfixed64: Dictionary<Int64,Int64> {
+  public var mapSfixed64Sfixed64: [Int64: Int64] {
     get {_storage._mapSfixed64Sfixed64}
     set {_uniqueStorage()._mapSfixed64Sfixed64 = newValue}
   }
 
-  public var mapSfixed64Float: Dictionary<Int64,Float> {
+  public var mapSfixed64Float: [Int64: Float] {
     get {_storage._mapSfixed64Float}
     set {_uniqueStorage()._mapSfixed64Float = newValue}
   }
 
-  public var mapSfixed64Double: Dictionary<Int64,Double> {
+  public var mapSfixed64Double: [Int64: Double] {
     get {_storage._mapSfixed64Double}
     set {_uniqueStorage()._mapSfixed64Double = newValue}
   }
 
-  public var mapSfixed64Bool: Dictionary<Int64,Bool> {
+  public var mapSfixed64Bool: [Int64: Bool] {
     get {_storage._mapSfixed64Bool}
     set {_uniqueStorage()._mapSfixed64Bool = newValue}
   }
 
-  public var mapSfixed64String: Dictionary<Int64,String> {
+  public var mapSfixed64String: [Int64: String] {
     get {_storage._mapSfixed64String}
     set {_uniqueStorage()._mapSfixed64String = newValue}
   }
 
-  public var mapSfixed64Bytes: Dictionary<Int64,Data> {
+  public var mapSfixed64Bytes: [Int64: Data] {
     get {_storage._mapSfixed64Bytes}
     set {_uniqueStorage()._mapSfixed64Bytes = newValue}
   }
 
-  public var mapSfixed64AnEnum: Dictionary<Int64,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapSfixed64AnEnum: [Int64: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapSfixed64AnEnum}
     set {_uniqueStorage()._mapSfixed64AnEnum = newValue}
   }
 
-  public var mapSfixed64Message: Dictionary<Int64,SwiftProtoTesting_Fuzz_Message> {
+  public var mapSfixed64Message: [Int64: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapSfixed64Message}
     set {_uniqueStorage()._mapSfixed64Message = newValue}
   }
 
-  public var mapBoolInt32: Dictionary<Bool,Int32> {
+  public var mapBoolInt32: [Bool: Int32] {
     get {_storage._mapBoolInt32}
     set {_uniqueStorage()._mapBoolInt32 = newValue}
   }
 
-  public var mapBoolInt64: Dictionary<Bool,Int64> {
+  public var mapBoolInt64: [Bool: Int64] {
     get {_storage._mapBoolInt64}
     set {_uniqueStorage()._mapBoolInt64 = newValue}
   }
 
-  public var mapBoolUint32: Dictionary<Bool,UInt32> {
+  public var mapBoolUint32: [Bool: UInt32] {
     get {_storage._mapBoolUint32}
     set {_uniqueStorage()._mapBoolUint32 = newValue}
   }
 
-  public var mapBoolUint64: Dictionary<Bool,UInt64> {
+  public var mapBoolUint64: [Bool: UInt64] {
     get {_storage._mapBoolUint64}
     set {_uniqueStorage()._mapBoolUint64 = newValue}
   }
 
-  public var mapBoolSint32: Dictionary<Bool,Int32> {
+  public var mapBoolSint32: [Bool: Int32] {
     get {_storage._mapBoolSint32}
     set {_uniqueStorage()._mapBoolSint32 = newValue}
   }
 
-  public var mapBoolSint64: Dictionary<Bool,Int64> {
+  public var mapBoolSint64: [Bool: Int64] {
     get {_storage._mapBoolSint64}
     set {_uniqueStorage()._mapBoolSint64 = newValue}
   }
 
-  public var mapBoolFixed32: Dictionary<Bool,UInt32> {
+  public var mapBoolFixed32: [Bool: UInt32] {
     get {_storage._mapBoolFixed32}
     set {_uniqueStorage()._mapBoolFixed32 = newValue}
   }
 
-  public var mapBoolFixed64: Dictionary<Bool,UInt64> {
+  public var mapBoolFixed64: [Bool: UInt64] {
     get {_storage._mapBoolFixed64}
     set {_uniqueStorage()._mapBoolFixed64 = newValue}
   }
 
-  public var mapBoolSfixed32: Dictionary<Bool,Int32> {
+  public var mapBoolSfixed32: [Bool: Int32] {
     get {_storage._mapBoolSfixed32}
     set {_uniqueStorage()._mapBoolSfixed32 = newValue}
   }
 
-  public var mapBoolSfixed64: Dictionary<Bool,Int64> {
+  public var mapBoolSfixed64: [Bool: Int64] {
     get {_storage._mapBoolSfixed64}
     set {_uniqueStorage()._mapBoolSfixed64 = newValue}
   }
 
-  public var mapBoolFloat: Dictionary<Bool,Float> {
+  public var mapBoolFloat: [Bool: Float] {
     get {_storage._mapBoolFloat}
     set {_uniqueStorage()._mapBoolFloat = newValue}
   }
 
-  public var mapBoolDouble: Dictionary<Bool,Double> {
+  public var mapBoolDouble: [Bool: Double] {
     get {_storage._mapBoolDouble}
     set {_uniqueStorage()._mapBoolDouble = newValue}
   }
 
-  public var mapBoolBool: Dictionary<Bool,Bool> {
+  public var mapBoolBool: [Bool: Bool] {
     get {_storage._mapBoolBool}
     set {_uniqueStorage()._mapBoolBool = newValue}
   }
 
-  public var mapBoolString: Dictionary<Bool,String> {
+  public var mapBoolString: [Bool: String] {
     get {_storage._mapBoolString}
     set {_uniqueStorage()._mapBoolString = newValue}
   }
 
-  public var mapBoolBytes: Dictionary<Bool,Data> {
+  public var mapBoolBytes: [Bool: Data] {
     get {_storage._mapBoolBytes}
     set {_uniqueStorage()._mapBoolBytes = newValue}
   }
 
-  public var mapBoolAnEnum: Dictionary<Bool,SwiftProtoTesting_Fuzz_AnEnum> {
+  public var mapBoolAnEnum: [Bool: SwiftProtoTesting_Fuzz_AnEnum] {
     get {_storage._mapBoolAnEnum}
     set {_uniqueStorage()._mapBoolAnEnum = newValue}
   }
 
-  public var mapBoolMessage: Dictionary<Bool,SwiftProtoTesting_Fuzz_Message> {
+  public var mapBoolMessage: [Bool: SwiftProtoTesting_Fuzz_Message] {
     get {_storage._mapBoolMessage}
     set {_uniqueStorage()._mapBoolMessage = newValue}
   }
@@ -2759,193 +2759,193 @@ nonisolated extension SwiftProtoTesting_Fuzz_Message: SwiftProtobuf.Message, Swi
     var _repeatedPackedDouble: [Double] = []
     var _repeatedPackedBool: [Bool] = []
     var _repeatedPackedEnum: [SwiftProtoTesting_Fuzz_AnEnum] = []
-    var _mapInt32Int32: Dictionary<Int32,Int32> = [:]
-    var _mapInt32Int64: Dictionary<Int32,Int64> = [:]
-    var _mapInt32Uint32: Dictionary<Int32,UInt32> = [:]
-    var _mapInt32Uint64: Dictionary<Int32,UInt64> = [:]
-    var _mapInt32Sint32: Dictionary<Int32,Int32> = [:]
-    var _mapInt32Sint64: Dictionary<Int32,Int64> = [:]
-    var _mapInt32Fixed32: Dictionary<Int32,UInt32> = [:]
-    var _mapInt32Fixed64: Dictionary<Int32,UInt64> = [:]
-    var _mapInt32Sfixed32: Dictionary<Int32,Int32> = [:]
-    var _mapInt32Sfixed64: Dictionary<Int32,Int64> = [:]
-    var _mapInt32Float: Dictionary<Int32,Float> = [:]
-    var _mapInt32Double: Dictionary<Int32,Double> = [:]
-    var _mapInt32Bool: Dictionary<Int32,Bool> = [:]
-    var _mapInt32String: Dictionary<Int32,String> = [:]
-    var _mapInt32Bytes: Dictionary<Int32,Data> = [:]
-    var _mapInt32AnEnum: Dictionary<Int32,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapInt32Message: Dictionary<Int32,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapInt64Int32: Dictionary<Int64,Int32> = [:]
-    var _mapInt64Int64: Dictionary<Int64,Int64> = [:]
-    var _mapInt64Uint32: Dictionary<Int64,UInt32> = [:]
-    var _mapInt64Uint64: Dictionary<Int64,UInt64> = [:]
-    var _mapInt64Sint32: Dictionary<Int64,Int32> = [:]
-    var _mapInt64Sint64: Dictionary<Int64,Int64> = [:]
-    var _mapInt64Fixed32: Dictionary<Int64,UInt32> = [:]
-    var _mapInt64Fixed64: Dictionary<Int64,UInt64> = [:]
-    var _mapInt64Sfixed32: Dictionary<Int64,Int32> = [:]
-    var _mapInt64Sfixed64: Dictionary<Int64,Int64> = [:]
-    var _mapInt64Float: Dictionary<Int64,Float> = [:]
-    var _mapInt64Double: Dictionary<Int64,Double> = [:]
-    var _mapInt64Bool: Dictionary<Int64,Bool> = [:]
-    var _mapInt64String: Dictionary<Int64,String> = [:]
-    var _mapInt64Bytes: Dictionary<Int64,Data> = [:]
-    var _mapInt64AnEnum: Dictionary<Int64,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapInt64Message: Dictionary<Int64,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapUint32Int32: Dictionary<UInt32,Int32> = [:]
-    var _mapUint32Int64: Dictionary<UInt32,Int64> = [:]
-    var _mapUint32Uint32: Dictionary<UInt32,UInt32> = [:]
-    var _mapUint32Uint64: Dictionary<UInt32,UInt64> = [:]
-    var _mapUint32Sint32: Dictionary<UInt32,Int32> = [:]
-    var _mapUint32Sint64: Dictionary<UInt32,Int64> = [:]
-    var _mapUint32Fixed32: Dictionary<UInt32,UInt32> = [:]
-    var _mapUint32Fixed64: Dictionary<UInt32,UInt64> = [:]
-    var _mapUint32Sfixed32: Dictionary<UInt32,Int32> = [:]
-    var _mapUint32Sfixed64: Dictionary<UInt32,Int64> = [:]
-    var _mapUint32Float: Dictionary<UInt32,Float> = [:]
-    var _mapUint32Double: Dictionary<UInt32,Double> = [:]
-    var _mapUint32Bool: Dictionary<UInt32,Bool> = [:]
-    var _mapUint32String: Dictionary<UInt32,String> = [:]
-    var _mapUint32Bytes: Dictionary<UInt32,Data> = [:]
-    var _mapUint32AnEnum: Dictionary<UInt32,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapUint32Message: Dictionary<UInt32,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapUint64Int32: Dictionary<UInt64,Int32> = [:]
-    var _mapUint64Int64: Dictionary<UInt64,Int64> = [:]
-    var _mapUint64Uint32: Dictionary<UInt64,UInt32> = [:]
-    var _mapUint64Uint64: Dictionary<UInt64,UInt64> = [:]
-    var _mapUint64Sint32: Dictionary<UInt64,Int32> = [:]
-    var _mapUint64Sint64: Dictionary<UInt64,Int64> = [:]
-    var _mapUint64Fixed32: Dictionary<UInt64,UInt32> = [:]
-    var _mapUint64Fixed64: Dictionary<UInt64,UInt64> = [:]
-    var _mapUint64Sfixed32: Dictionary<UInt64,Int32> = [:]
-    var _mapUint64Sfixed64: Dictionary<UInt64,Int64> = [:]
-    var _mapUint64Float: Dictionary<UInt64,Float> = [:]
-    var _mapUint64Double: Dictionary<UInt64,Double> = [:]
-    var _mapUint64Bool: Dictionary<UInt64,Bool> = [:]
-    var _mapUint64String: Dictionary<UInt64,String> = [:]
-    var _mapUint64Bytes: Dictionary<UInt64,Data> = [:]
-    var _mapUint64AnEnum: Dictionary<UInt64,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapUint64Message: Dictionary<UInt64,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapSint32Int32: Dictionary<Int32,Int32> = [:]
-    var _mapSint32Int64: Dictionary<Int32,Int64> = [:]
-    var _mapSint32Uint32: Dictionary<Int32,UInt32> = [:]
-    var _mapSint32Uint64: Dictionary<Int32,UInt64> = [:]
-    var _mapSint32Sint32: Dictionary<Int32,Int32> = [:]
-    var _mapSint32Sint64: Dictionary<Int32,Int64> = [:]
-    var _mapSint32Fixed32: Dictionary<Int32,UInt32> = [:]
-    var _mapSint32Fixed64: Dictionary<Int32,UInt64> = [:]
-    var _mapSint32Sfixed32: Dictionary<Int32,Int32> = [:]
-    var _mapSint32Sfixed64: Dictionary<Int32,Int64> = [:]
-    var _mapSint32Float: Dictionary<Int32,Float> = [:]
-    var _mapSint32Double: Dictionary<Int32,Double> = [:]
-    var _mapSint32Bool: Dictionary<Int32,Bool> = [:]
-    var _mapSint32String: Dictionary<Int32,String> = [:]
-    var _mapSint32Bytes: Dictionary<Int32,Data> = [:]
-    var _mapSint32AnEnum: Dictionary<Int32,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapSint32Message: Dictionary<Int32,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapSint64Int32: Dictionary<Int64,Int32> = [:]
-    var _mapSint64Int64: Dictionary<Int64,Int64> = [:]
-    var _mapSint64Uint32: Dictionary<Int64,UInt32> = [:]
-    var _mapSint64Uint64: Dictionary<Int64,UInt64> = [:]
-    var _mapSint64Sint32: Dictionary<Int64,Int32> = [:]
-    var _mapSint64Sint64: Dictionary<Int64,Int64> = [:]
-    var _mapSint64Fixed32: Dictionary<Int64,UInt32> = [:]
-    var _mapSint64Fixed64: Dictionary<Int64,UInt64> = [:]
-    var _mapSint64Sfixed32: Dictionary<Int64,Int32> = [:]
-    var _mapSint64Sfixed64: Dictionary<Int64,Int64> = [:]
-    var _mapSint64Float: Dictionary<Int64,Float> = [:]
-    var _mapSint64Double: Dictionary<Int64,Double> = [:]
-    var _mapSint64Bool: Dictionary<Int64,Bool> = [:]
-    var _mapSint64String: Dictionary<Int64,String> = [:]
-    var _mapSint64Bytes: Dictionary<Int64,Data> = [:]
-    var _mapSint64AnEnum: Dictionary<Int64,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapSint64Message: Dictionary<Int64,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapFixed32Int32: Dictionary<UInt32,Int32> = [:]
-    var _mapFixed32Int64: Dictionary<UInt32,Int64> = [:]
-    var _mapFixed32Uint32: Dictionary<UInt32,UInt32> = [:]
-    var _mapFixed32Uint64: Dictionary<UInt32,UInt64> = [:]
-    var _mapFixed32Sint32: Dictionary<UInt32,Int32> = [:]
-    var _mapFixed32Sint64: Dictionary<UInt32,Int64> = [:]
-    var _mapFixed32Fixed32: Dictionary<UInt32,UInt32> = [:]
-    var _mapFixed32Fixed64: Dictionary<UInt32,UInt64> = [:]
-    var _mapFixed32Sfixed32: Dictionary<UInt32,Int32> = [:]
-    var _mapFixed32Sfixed64: Dictionary<UInt32,Int64> = [:]
-    var _mapFixed32Float: Dictionary<UInt32,Float> = [:]
-    var _mapFixed32Double: Dictionary<UInt32,Double> = [:]
-    var _mapFixed32Bool: Dictionary<UInt32,Bool> = [:]
-    var _mapFixed32String: Dictionary<UInt32,String> = [:]
-    var _mapFixed32Bytes: Dictionary<UInt32,Data> = [:]
-    var _mapFixed32AnEnum: Dictionary<UInt32,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapFixed32Message: Dictionary<UInt32,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapFixed64Int32: Dictionary<UInt64,Int32> = [:]
-    var _mapFixed64Int64: Dictionary<UInt64,Int64> = [:]
-    var _mapFixed64Uint32: Dictionary<UInt64,UInt32> = [:]
-    var _mapFixed64Uint64: Dictionary<UInt64,UInt64> = [:]
-    var _mapFixed64Sint32: Dictionary<UInt64,Int32> = [:]
-    var _mapFixed64Sint64: Dictionary<UInt64,Int64> = [:]
-    var _mapFixed64Fixed32: Dictionary<UInt64,UInt32> = [:]
-    var _mapFixed64Fixed64: Dictionary<UInt64,UInt64> = [:]
-    var _mapFixed64Sfixed32: Dictionary<UInt64,Int32> = [:]
-    var _mapFixed64Sfixed64: Dictionary<UInt64,Int64> = [:]
-    var _mapFixed64Float: Dictionary<UInt64,Float> = [:]
-    var _mapFixed64Double: Dictionary<UInt64,Double> = [:]
-    var _mapFixed64Bool: Dictionary<UInt64,Bool> = [:]
-    var _mapFixed64String: Dictionary<UInt64,String> = [:]
-    var _mapFixed64Bytes: Dictionary<UInt64,Data> = [:]
-    var _mapFixed64AnEnum: Dictionary<UInt64,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapFixed64Message: Dictionary<UInt64,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapSfixed32Int32: Dictionary<Int32,Int32> = [:]
-    var _mapSfixed32Int64: Dictionary<Int32,Int64> = [:]
-    var _mapSfixed32Uint32: Dictionary<Int32,UInt32> = [:]
-    var _mapSfixed32Uint64: Dictionary<Int32,UInt64> = [:]
-    var _mapSfixed32Sint32: Dictionary<Int32,Int32> = [:]
-    var _mapSfixed32Sint64: Dictionary<Int32,Int64> = [:]
-    var _mapSfixed32Fixed32: Dictionary<Int32,UInt32> = [:]
-    var _mapSfixed32Fixed64: Dictionary<Int32,UInt64> = [:]
-    var _mapSfixed32Sfixed32: Dictionary<Int32,Int32> = [:]
-    var _mapSfixed32Sfixed64: Dictionary<Int32,Int64> = [:]
-    var _mapSfixed32Float: Dictionary<Int32,Float> = [:]
-    var _mapSfixed32Double: Dictionary<Int32,Double> = [:]
-    var _mapSfixed32Bool: Dictionary<Int32,Bool> = [:]
-    var _mapSfixed32String: Dictionary<Int32,String> = [:]
-    var _mapSfixed32Bytes: Dictionary<Int32,Data> = [:]
-    var _mapSfixed32AnEnum: Dictionary<Int32,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapSfixed32Message: Dictionary<Int32,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapSfixed64Int32: Dictionary<Int64,Int32> = [:]
-    var _mapSfixed64Int64: Dictionary<Int64,Int64> = [:]
-    var _mapSfixed64Uint32: Dictionary<Int64,UInt32> = [:]
-    var _mapSfixed64Uint64: Dictionary<Int64,UInt64> = [:]
-    var _mapSfixed64Sint32: Dictionary<Int64,Int32> = [:]
-    var _mapSfixed64Sint64: Dictionary<Int64,Int64> = [:]
-    var _mapSfixed64Fixed32: Dictionary<Int64,UInt32> = [:]
-    var _mapSfixed64Fixed64: Dictionary<Int64,UInt64> = [:]
-    var _mapSfixed64Sfixed32: Dictionary<Int64,Int32> = [:]
-    var _mapSfixed64Sfixed64: Dictionary<Int64,Int64> = [:]
-    var _mapSfixed64Float: Dictionary<Int64,Float> = [:]
-    var _mapSfixed64Double: Dictionary<Int64,Double> = [:]
-    var _mapSfixed64Bool: Dictionary<Int64,Bool> = [:]
-    var _mapSfixed64String: Dictionary<Int64,String> = [:]
-    var _mapSfixed64Bytes: Dictionary<Int64,Data> = [:]
-    var _mapSfixed64AnEnum: Dictionary<Int64,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapSfixed64Message: Dictionary<Int64,SwiftProtoTesting_Fuzz_Message> = [:]
-    var _mapBoolInt32: Dictionary<Bool,Int32> = [:]
-    var _mapBoolInt64: Dictionary<Bool,Int64> = [:]
-    var _mapBoolUint32: Dictionary<Bool,UInt32> = [:]
-    var _mapBoolUint64: Dictionary<Bool,UInt64> = [:]
-    var _mapBoolSint32: Dictionary<Bool,Int32> = [:]
-    var _mapBoolSint64: Dictionary<Bool,Int64> = [:]
-    var _mapBoolFixed32: Dictionary<Bool,UInt32> = [:]
-    var _mapBoolFixed64: Dictionary<Bool,UInt64> = [:]
-    var _mapBoolSfixed32: Dictionary<Bool,Int32> = [:]
-    var _mapBoolSfixed64: Dictionary<Bool,Int64> = [:]
-    var _mapBoolFloat: Dictionary<Bool,Float> = [:]
-    var _mapBoolDouble: Dictionary<Bool,Double> = [:]
-    var _mapBoolBool: Dictionary<Bool,Bool> = [:]
-    var _mapBoolString: Dictionary<Bool,String> = [:]
-    var _mapBoolBytes: Dictionary<Bool,Data> = [:]
-    var _mapBoolAnEnum: Dictionary<Bool,SwiftProtoTesting_Fuzz_AnEnum> = [:]
-    var _mapBoolMessage: Dictionary<Bool,SwiftProtoTesting_Fuzz_Message> = [:]
+    var _mapInt32Int32: [Int32: Int32] = [:]
+    var _mapInt32Int64: [Int32: Int64] = [:]
+    var _mapInt32Uint32: [Int32: UInt32] = [:]
+    var _mapInt32Uint64: [Int32: UInt64] = [:]
+    var _mapInt32Sint32: [Int32: Int32] = [:]
+    var _mapInt32Sint64: [Int32: Int64] = [:]
+    var _mapInt32Fixed32: [Int32: UInt32] = [:]
+    var _mapInt32Fixed64: [Int32: UInt64] = [:]
+    var _mapInt32Sfixed32: [Int32: Int32] = [:]
+    var _mapInt32Sfixed64: [Int32: Int64] = [:]
+    var _mapInt32Float: [Int32: Float] = [:]
+    var _mapInt32Double: [Int32: Double] = [:]
+    var _mapInt32Bool: [Int32: Bool] = [:]
+    var _mapInt32String: [Int32: String] = [:]
+    var _mapInt32Bytes: [Int32: Data] = [:]
+    var _mapInt32AnEnum: [Int32: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapInt32Message: [Int32: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapInt64Int32: [Int64: Int32] = [:]
+    var _mapInt64Int64: [Int64: Int64] = [:]
+    var _mapInt64Uint32: [Int64: UInt32] = [:]
+    var _mapInt64Uint64: [Int64: UInt64] = [:]
+    var _mapInt64Sint32: [Int64: Int32] = [:]
+    var _mapInt64Sint64: [Int64: Int64] = [:]
+    var _mapInt64Fixed32: [Int64: UInt32] = [:]
+    var _mapInt64Fixed64: [Int64: UInt64] = [:]
+    var _mapInt64Sfixed32: [Int64: Int32] = [:]
+    var _mapInt64Sfixed64: [Int64: Int64] = [:]
+    var _mapInt64Float: [Int64: Float] = [:]
+    var _mapInt64Double: [Int64: Double] = [:]
+    var _mapInt64Bool: [Int64: Bool] = [:]
+    var _mapInt64String: [Int64: String] = [:]
+    var _mapInt64Bytes: [Int64: Data] = [:]
+    var _mapInt64AnEnum: [Int64: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapInt64Message: [Int64: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapUint32Int32: [UInt32: Int32] = [:]
+    var _mapUint32Int64: [UInt32: Int64] = [:]
+    var _mapUint32Uint32: [UInt32: UInt32] = [:]
+    var _mapUint32Uint64: [UInt32: UInt64] = [:]
+    var _mapUint32Sint32: [UInt32: Int32] = [:]
+    var _mapUint32Sint64: [UInt32: Int64] = [:]
+    var _mapUint32Fixed32: [UInt32: UInt32] = [:]
+    var _mapUint32Fixed64: [UInt32: UInt64] = [:]
+    var _mapUint32Sfixed32: [UInt32: Int32] = [:]
+    var _mapUint32Sfixed64: [UInt32: Int64] = [:]
+    var _mapUint32Float: [UInt32: Float] = [:]
+    var _mapUint32Double: [UInt32: Double] = [:]
+    var _mapUint32Bool: [UInt32: Bool] = [:]
+    var _mapUint32String: [UInt32: String] = [:]
+    var _mapUint32Bytes: [UInt32: Data] = [:]
+    var _mapUint32AnEnum: [UInt32: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapUint32Message: [UInt32: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapUint64Int32: [UInt64: Int32] = [:]
+    var _mapUint64Int64: [UInt64: Int64] = [:]
+    var _mapUint64Uint32: [UInt64: UInt32] = [:]
+    var _mapUint64Uint64: [UInt64: UInt64] = [:]
+    var _mapUint64Sint32: [UInt64: Int32] = [:]
+    var _mapUint64Sint64: [UInt64: Int64] = [:]
+    var _mapUint64Fixed32: [UInt64: UInt32] = [:]
+    var _mapUint64Fixed64: [UInt64: UInt64] = [:]
+    var _mapUint64Sfixed32: [UInt64: Int32] = [:]
+    var _mapUint64Sfixed64: [UInt64: Int64] = [:]
+    var _mapUint64Float: [UInt64: Float] = [:]
+    var _mapUint64Double: [UInt64: Double] = [:]
+    var _mapUint64Bool: [UInt64: Bool] = [:]
+    var _mapUint64String: [UInt64: String] = [:]
+    var _mapUint64Bytes: [UInt64: Data] = [:]
+    var _mapUint64AnEnum: [UInt64: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapUint64Message: [UInt64: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapSint32Int32: [Int32: Int32] = [:]
+    var _mapSint32Int64: [Int32: Int64] = [:]
+    var _mapSint32Uint32: [Int32: UInt32] = [:]
+    var _mapSint32Uint64: [Int32: UInt64] = [:]
+    var _mapSint32Sint32: [Int32: Int32] = [:]
+    var _mapSint32Sint64: [Int32: Int64] = [:]
+    var _mapSint32Fixed32: [Int32: UInt32] = [:]
+    var _mapSint32Fixed64: [Int32: UInt64] = [:]
+    var _mapSint32Sfixed32: [Int32: Int32] = [:]
+    var _mapSint32Sfixed64: [Int32: Int64] = [:]
+    var _mapSint32Float: [Int32: Float] = [:]
+    var _mapSint32Double: [Int32: Double] = [:]
+    var _mapSint32Bool: [Int32: Bool] = [:]
+    var _mapSint32String: [Int32: String] = [:]
+    var _mapSint32Bytes: [Int32: Data] = [:]
+    var _mapSint32AnEnum: [Int32: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapSint32Message: [Int32: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapSint64Int32: [Int64: Int32] = [:]
+    var _mapSint64Int64: [Int64: Int64] = [:]
+    var _mapSint64Uint32: [Int64: UInt32] = [:]
+    var _mapSint64Uint64: [Int64: UInt64] = [:]
+    var _mapSint64Sint32: [Int64: Int32] = [:]
+    var _mapSint64Sint64: [Int64: Int64] = [:]
+    var _mapSint64Fixed32: [Int64: UInt32] = [:]
+    var _mapSint64Fixed64: [Int64: UInt64] = [:]
+    var _mapSint64Sfixed32: [Int64: Int32] = [:]
+    var _mapSint64Sfixed64: [Int64: Int64] = [:]
+    var _mapSint64Float: [Int64: Float] = [:]
+    var _mapSint64Double: [Int64: Double] = [:]
+    var _mapSint64Bool: [Int64: Bool] = [:]
+    var _mapSint64String: [Int64: String] = [:]
+    var _mapSint64Bytes: [Int64: Data] = [:]
+    var _mapSint64AnEnum: [Int64: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapSint64Message: [Int64: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapFixed32Int32: [UInt32: Int32] = [:]
+    var _mapFixed32Int64: [UInt32: Int64] = [:]
+    var _mapFixed32Uint32: [UInt32: UInt32] = [:]
+    var _mapFixed32Uint64: [UInt32: UInt64] = [:]
+    var _mapFixed32Sint32: [UInt32: Int32] = [:]
+    var _mapFixed32Sint64: [UInt32: Int64] = [:]
+    var _mapFixed32Fixed32: [UInt32: UInt32] = [:]
+    var _mapFixed32Fixed64: [UInt32: UInt64] = [:]
+    var _mapFixed32Sfixed32: [UInt32: Int32] = [:]
+    var _mapFixed32Sfixed64: [UInt32: Int64] = [:]
+    var _mapFixed32Float: [UInt32: Float] = [:]
+    var _mapFixed32Double: [UInt32: Double] = [:]
+    var _mapFixed32Bool: [UInt32: Bool] = [:]
+    var _mapFixed32String: [UInt32: String] = [:]
+    var _mapFixed32Bytes: [UInt32: Data] = [:]
+    var _mapFixed32AnEnum: [UInt32: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapFixed32Message: [UInt32: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapFixed64Int32: [UInt64: Int32] = [:]
+    var _mapFixed64Int64: [UInt64: Int64] = [:]
+    var _mapFixed64Uint32: [UInt64: UInt32] = [:]
+    var _mapFixed64Uint64: [UInt64: UInt64] = [:]
+    var _mapFixed64Sint32: [UInt64: Int32] = [:]
+    var _mapFixed64Sint64: [UInt64: Int64] = [:]
+    var _mapFixed64Fixed32: [UInt64: UInt32] = [:]
+    var _mapFixed64Fixed64: [UInt64: UInt64] = [:]
+    var _mapFixed64Sfixed32: [UInt64: Int32] = [:]
+    var _mapFixed64Sfixed64: [UInt64: Int64] = [:]
+    var _mapFixed64Float: [UInt64: Float] = [:]
+    var _mapFixed64Double: [UInt64: Double] = [:]
+    var _mapFixed64Bool: [UInt64: Bool] = [:]
+    var _mapFixed64String: [UInt64: String] = [:]
+    var _mapFixed64Bytes: [UInt64: Data] = [:]
+    var _mapFixed64AnEnum: [UInt64: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapFixed64Message: [UInt64: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapSfixed32Int32: [Int32: Int32] = [:]
+    var _mapSfixed32Int64: [Int32: Int64] = [:]
+    var _mapSfixed32Uint32: [Int32: UInt32] = [:]
+    var _mapSfixed32Uint64: [Int32: UInt64] = [:]
+    var _mapSfixed32Sint32: [Int32: Int32] = [:]
+    var _mapSfixed32Sint64: [Int32: Int64] = [:]
+    var _mapSfixed32Fixed32: [Int32: UInt32] = [:]
+    var _mapSfixed32Fixed64: [Int32: UInt64] = [:]
+    var _mapSfixed32Sfixed32: [Int32: Int32] = [:]
+    var _mapSfixed32Sfixed64: [Int32: Int64] = [:]
+    var _mapSfixed32Float: [Int32: Float] = [:]
+    var _mapSfixed32Double: [Int32: Double] = [:]
+    var _mapSfixed32Bool: [Int32: Bool] = [:]
+    var _mapSfixed32String: [Int32: String] = [:]
+    var _mapSfixed32Bytes: [Int32: Data] = [:]
+    var _mapSfixed32AnEnum: [Int32: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapSfixed32Message: [Int32: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapSfixed64Int32: [Int64: Int32] = [:]
+    var _mapSfixed64Int64: [Int64: Int64] = [:]
+    var _mapSfixed64Uint32: [Int64: UInt32] = [:]
+    var _mapSfixed64Uint64: [Int64: UInt64] = [:]
+    var _mapSfixed64Sint32: [Int64: Int32] = [:]
+    var _mapSfixed64Sint64: [Int64: Int64] = [:]
+    var _mapSfixed64Fixed32: [Int64: UInt32] = [:]
+    var _mapSfixed64Fixed64: [Int64: UInt64] = [:]
+    var _mapSfixed64Sfixed32: [Int64: Int32] = [:]
+    var _mapSfixed64Sfixed64: [Int64: Int64] = [:]
+    var _mapSfixed64Float: [Int64: Float] = [:]
+    var _mapSfixed64Double: [Int64: Double] = [:]
+    var _mapSfixed64Bool: [Int64: Bool] = [:]
+    var _mapSfixed64String: [Int64: String] = [:]
+    var _mapSfixed64Bytes: [Int64: Data] = [:]
+    var _mapSfixed64AnEnum: [Int64: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapSfixed64Message: [Int64: SwiftProtoTesting_Fuzz_Message] = [:]
+    var _mapBoolInt32: [Bool: Int32] = [:]
+    var _mapBoolInt64: [Bool: Int64] = [:]
+    var _mapBoolUint32: [Bool: UInt32] = [:]
+    var _mapBoolUint64: [Bool: UInt64] = [:]
+    var _mapBoolSint32: [Bool: Int32] = [:]
+    var _mapBoolSint64: [Bool: Int64] = [:]
+    var _mapBoolFixed32: [Bool: UInt32] = [:]
+    var _mapBoolFixed64: [Bool: UInt64] = [:]
+    var _mapBoolSfixed32: [Bool: Int32] = [:]
+    var _mapBoolSfixed64: [Bool: Int64] = [:]
+    var _mapBoolFloat: [Bool: Float] = [:]
+    var _mapBoolDouble: [Bool: Double] = [:]
+    var _mapBoolBool: [Bool: Bool] = [:]
+    var _mapBoolString: [Bool: String] = [:]
+    var _mapBoolBytes: [Bool: Data] = [:]
+    var _mapBoolAnEnum: [Bool: SwiftProtoTesting_Fuzz_AnEnum] = [:]
+    var _mapBoolMessage: [Bool: SwiftProtoTesting_Fuzz_Message] = [:]
     var _wktAny: SwiftProtobuf.Google_Protobuf_Any? = nil
     var _wktApi: SwiftProtobuf.Google_Protobuf_Api? = nil
     var _wktDuration: SwiftProtobuf.Google_Protobuf_Duration? = nil

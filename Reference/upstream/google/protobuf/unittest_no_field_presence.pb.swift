@@ -440,13 +440,13 @@ nonisolated struct Proto2NofieldpresenceUnittest_TestAllMapTypes: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var mapInt32Bytes: Dictionary<Int32,Data> = [:]
+  var mapInt32Bytes: [Int32: Data] = [:]
 
-  var mapInt32ForeignEnum: Dictionary<Int32,Proto2NofieldpresenceUnittest_ForeignEnum> = [:]
+  var mapInt32ForeignEnum: [Int32: Proto2NofieldpresenceUnittest_ForeignEnum] = [:]
 
-  var mapInt32ForeignMessage: Dictionary<Int32,Proto2NofieldpresenceUnittest_ForeignMessage> = [:]
+  var mapInt32ForeignMessage: [Int32: Proto2NofieldpresenceUnittest_ForeignMessage] = [:]
 
-  var mapInt32ExplicitForeignMessage: Dictionary<Int32,Proto2NofieldpresenceUnittest_ExplicitForeignMessage> = [:]
+  var mapInt32ExplicitForeignMessage: [Int32: Proto2NofieldpresenceUnittest_ExplicitForeignMessage] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 

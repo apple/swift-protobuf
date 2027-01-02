@@ -188,7 +188,7 @@ nonisolated struct Proto2Unittest_TestDiffMessage: SwiftProtobuf.ExtensibleMessa
     var rm: [Proto2Unittest_TestField] = []
 
     /// message
-    var mp: Dictionary<String,Int32> = [:]
+    var mp: [String: Int32] = [:]
 
     var unknownFields = SwiftProtobuf.UnknownStorage()
 

@@ -37,9 +37,9 @@ nonisolated struct Proto3Unittest_TestProto3BytesMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var mapBytes: Dictionary<Int32,Data> = [:]
+  var mapBytes: [Int32: Data] = [:]
 
-  var mapString: Dictionary<Int32,String> = [:]
+  var mapString: [Int32: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -51,7 +51,7 @@ nonisolated struct Proto3Unittest_TestI32StrMap: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var m32Str: Dictionary<Int32,String> = [:]
+  var m32Str: [Int32: String] = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 

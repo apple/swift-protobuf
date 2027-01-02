@@ -87,7 +87,7 @@ public nonisolated struct Google_Protobuf_Struct: Sendable {
   // methods supported on all messages.
 
   /// Unordered map of dynamically typed values.
-  public var fields: Dictionary<String,Google_Protobuf_Value> = [:]
+  public var fields: [String: Google_Protobuf_Value] = [:]
 
   public var unknownFields = UnknownStorage()
 
